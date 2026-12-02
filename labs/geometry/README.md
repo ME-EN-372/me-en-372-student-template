@@ -28,8 +28,10 @@ below is also downloadable from the course template repository:
 | Not used | `lab11-pressfit-axisym.step` | press fit, 2D axisymmetric, with a 0.05 mm modeled overlap |
 | Not used | `lab11-cylinder-sector-3d.step` | 5 degree 3D wedge of the same cylinder |
 | 12 | `lab12-bolted-joint.step` | two plates plus an M10 bolt, as three separate bodies |
-| 13 | `lab13-column-straight.step` | 12 mm diameter by 1000 mm column |
-| 13 | `lab13-column-bowed.step` | the same column with a 2 mm midspan bow, about L/500 |
+| 13 | `lab13-column-straight.step` | 12 mm diameter by 1000 mm round rod, the Lab 13 column until Dec 2, 2026; not used from Dec 3 |
+| 13 | `lab13-column-bowed.step` | the same rod with a 2 mm midspan bow; not used from Dec 3 |
+| 13 | [`lab13-ibeam-straight.step`](lab13-ibeam-straight.step) | **the Lab 13 column from Dec 3, 2026:** a steel I-beam 1000 mm long, 20 mm deep and 20 mm wide, with 2 mm flanges and a 2 mm web; the web lies in the YZ plane, so the weak axis is Y |
+| 13 | [`lab13-ibeam-bowed.step`](lab13-ibeam-bowed.step) | the same I-beam with a 2 mm midspan bow in X, about the weak axis, about L/500 |
 | Dynamics | [`dyn1-actuator.step`](dyn1-actuator.step) | an air cylinder on a mounting foot whose piston rod is a rack, driving a 16, a 32 and a 24 tooth gear; five separate parts |
 | 11 | [`dyn4-slider-crank.step`](dyn4-slider-crank.step) | a single-cylinder engine: a crank of 40 mm radius, a 140 mm connecting rod and a 70 mm piston; three separate parts |
 | Dynamics | [`dyn5-valve-spring.step`](dyn5-valve-spring.step) | a valve spring: 4 mm wire on a 28 mm mean coil diameter, 6 coils at 9 mm pitch |
@@ -153,6 +155,7 @@ licensed Ansys seat, not by looking at the file:
 | 2026-09-30 | [`lab05-tee-fillet.step`](lab05-tee-fillet.step), `lab05-stageA-beam.step` | Added the filleted tee as an optional Lab 5 file; Lab 5 no longer has extra credit. Removed the Lab 5 Stage A beam: Lab 5 no longer has a Stage A, and the file, two line segments with no solid, gave an error on import in Workbench. |
 | 2026-11-09 | [`dyn1-actuator.step`](dyn1-actuator.step), [`dyn4-slider-crank.step`](dyn4-slider-crank.step), [`dyn5-valve-spring.step`](dyn5-valve-spring.step) | Added for the dynamics lab. These are the models in the dynamics-lab recordings, with root fillets on the gear and rack teeth and shank-to-eye fillets on the connecting rod added so their peak stresses converge. |
 | 2026-11-10 | [`dyn6-gear-pair.step`](dyn6-gear-pair.step) | Added for the transient gear-mesh lab, which follows the Transient Structural gear tutorial at https://www.youtube.com/watch?v=r6xBZUw81ZY. The gears in `dyn1-actuator.step` cannot stand in for it: their teeth are trapezoids that do not roll on each other in a contact model. Set up and run in Ansys 2024 R1 on CAEDM before it was added, with every time step converging. |
+| 2026-12-02 | [`lab13-ibeam-straight.step`](lab13-ibeam-straight.step), [`lab13-ibeam-bowed.step`](lab13-ibeam-bowed.step) | Added. Lab 13 moved from the 12 mm round rod to an I-beam of the same steel area, which has a weak axis: its first two buckling modes are in different planes at different loads, where the rod gave the same load twice. The rod files stay here but are not used. |
 
 If a file here disagrees with what the lab sheet says, that is worth reporting:
 it means the generator and the sheet have drifted, and both are ours to fix.
