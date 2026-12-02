@@ -12,14 +12,16 @@ course organization on GitHub), which every teammate can push to.
 
 ## The five submissions
 
-| # | Due, 5:00 pm Mountain Time | Points | File to fill in |
+| # | Due (Mountain Time) | Points | File to fill in |
 |---|---|---:|---|
-| P1, product selection | Fri Sep 18 | 10 | [`p1-selection.md`](p1-selection.md) |
-| P2, teardown package | Wed Oct 14 | 20 | [`p2-teardown/`](p2-teardown/) |
-| P3, analysis plan, hand calcs, preliminary FEA | Fri Nov 13 | 29 | [`p3-analysis.md`](p3-analysis.md) |
-| P4a, showcase video | Wed Dec 9 | 10 | [`p4a-video.md`](p4a-video.md) |
-| P4, final analysis package | Fri Dec 11 | 31 | [`p4-report.md`](p4-report.md) |
+| P1, product selection | Fri Sep 18, 5:00 pm | 10 | [`p1-selection.md`](p1-selection.md) |
+| P2, teardown package | Thu Oct 15, 11:59 pm | 20 | [`p2-teardown/`](p2-teardown/) |
+| P3, analysis plan, hand calcs, preliminary FEA | Fri Nov 13, 11:59 pm | 29 | [`p3-analysis.md`](p3-analysis.md) |
+| P4a, showcase video | Wed Dec 9, 11:59 pm | 10 | [`p4a-video.md`](p4a-video.md) |
+| P4, final analysis package | Fri Dec 11, 11:59 pm | 31 | [`p4-report.md`](p4-report.md) |
 | **Total** | | **100** | |
+
+P4a and P4 are graded on the items in [`p4-assignment.md`](p4-assignment.md).
 
 ## Your model starts in week 7, not in December
 
