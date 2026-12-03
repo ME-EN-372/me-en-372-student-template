@@ -17,10 +17,10 @@ is Part 1 of Exam 1, in the same room and time slot.
 | Lab 8, fatigue of an engine piston | Thu Oct 22 | Wed Oct 28 |
 | Lab 11, moving parts: a gear pair and a slider-crank | Thu Nov 12 | Wed Nov 18 |
 | Lab 12, bolted joint | Thu Nov 19 | **Tue Nov 24** |
-| Lab 13, buckling | Thu Dec 3 | **Tue Dec 8** |
+| Lab 13, buckling | Thu Dec 3 | Wed Dec 9 |
 
-The last two are pulled one day earlier than the pattern: Wed Nov 25 is a BYU
-no-class day, and Wed Dec 9 already carries HW 13 and P4a. Each lab sheet
+Lab 12 is pulled one day earlier than the pattern, because Wed Nov 25 is a BYU
+no-class day. Each lab sheet
 repeats its own due date at the top. If a date on a sheet ever disagrees with
 this table, the sheet is the authority.
 
@@ -106,12 +106,13 @@ agreement**. A 30% difference with a correct diagnosis earns full credit; a 2%
 match with no diagnosis does not.
 
 Some lab sheets ask for extra items. Those fold into the Results section, and
-the lab sheet says so. **Labs 5, 8, 11 and 12 are the exceptions:** each one's
+the lab sheet says so. **Labs 5, 8, 11, 12 and 13 are the exceptions:** each one's
 whole deliverable is one to three screenshots, plus a few blanks to fill in for
 Labs 5 and 8, in its own README ([`labs/lab-05/README.md`](lab-05/README.md),
 [`labs/lab-08/README.md`](lab-08/README.md),
 [`labs/lab-11/README.md`](lab-11/README.md),
-[`labs/lab-12/README.md`](lab-12/README.md)), which says exactly what they are.
+[`labs/lab-12/README.md`](lab-12/README.md),
+[`labs/lab-13/README.md`](lab-13/README.md)), which says exactly what they are.
 
 ## How to hand it in
 
