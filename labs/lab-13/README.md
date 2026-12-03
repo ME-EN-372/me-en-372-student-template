@@ -32,13 +32,15 @@ Follow [the Lab 13 walkthrough video](https://youtu.be/b6orsvT_oVQ) (8 min). The
 
 Any mode, from either support case. Capture the whole graphics window with the legend and the load multiplier readable.
 
-(add screenshot)
+<img width="1626" height="739" alt="image" src="https://github.com/user-attachments/assets/9479596c-c3f4-4ebc-bb34-17ff7598e228" />
+
 
 ## 2. Load multipliers, both ends pinned
 
 The Tabular Data with the load multiplier of each mode.
 
-(add screenshot)
+<img width="162" height="229" alt="image" src="https://github.com/user-attachments/assets/95eab869-a436-45cd-8791-a9e64679d7dd" />
+
 
 ## 3. Load multipliers, fixed-free
 
