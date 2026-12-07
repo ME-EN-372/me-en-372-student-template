@@ -70,7 +70,7 @@ This course is **flipped**: you review the week's material on your own before cl
 |---|---|
 | Exam 1 (in class, then a take-home) | 14% |
 | Exam 2 (Testing Center) | 16% |
-| Exam 3 / Final (finals window) | 16% |
+| Exam 3 / Final (Mon Dec 14, 325 EB) | 16% |
 | Design project (team, semester-long) | 24% |
 | Oral defense of the design project | 10% |
 | Homework (13 problem sets) | 8% |
@@ -125,14 +125,14 @@ If illness, university travel, or a family emergency will keep you from a deadli
 
 ## Exams
 
-All three exams are **closed-AI, closed-internet, and proctored**, with one exception: the Exam 1 take-home is open from 4:00 pm Thursday, October 8 to 7:00 pm Saturday, October 10, and the only AI allowed on it is Claude in your own course repository. Allowed materials for the proctored exams: a non-CAS calculator, one student-prepared single-sided 8.5 by 11 inch reference sheet, and the formula sheet handed out for that exam. Required material properties are printed on the exam. Exam 3 is taken on a proctored, internet-disabled lab computer with FEA software available for a short verification task.
+All three exams are **closed-AI, closed-internet, and proctored**, with one exception: the Exam 1 take-home is open from 4:00 pm Thursday, October 8 to 7:00 pm Saturday, October 10, and the only AI allowed on it is Claude in your own course repository. Allowed materials for the proctored exams: a non-CAS calculator, one student-prepared single-sided 8.5 by 11 inch reference sheet, and the formula sheet handed out for that exam. Required material properties are printed on the exam. Exam 3 is a paper exam with no FEA or computer portion.
 
 | Exam | Window | Scope |
 |---|---|---|
 | [Exam 1, in class](https://byu.instructure.com/courses/36965/assignments/1440421) (50 min) | **Thu Oct 8**, in your lab slot in EB 221 (section 001 from 2:00 to 2:50 pm, section 002 from 3:00 to 3:50 pm) | Loads and reactions, shear and moment diagrams, stress basics, Mohr's circle for plane stress, deflection (LO 1, 3, 8). Six multiple-choice items, then the two of five problems you circle on the cover: 70 of Exam 1's 100 points |
 | [Exam 1, take-home](https://byu.instructure.com/courses/36965/assignments/1504709) | **Thu Oct 8, 4:00 pm to Sat Oct 10, 7:00 pm** | The three problems you did not circle in class, with the same numbers, 10 points each: 30 of Exam 1's 100 points. You may use your textbook and your notes (your single-sided page of notes, your homework, in-class notes, and the practice exam). The only AI allowed is Claude through `@claude` in your own course repository; no other AI, no web search, and no help from other people |
 | Exam 2 (3 hours) | **Wed Nov 18 to Sat Nov 21** (BYU Testing Center). No Testing Center fee until 7:00 pm Fri Nov 20, then a five-dollar late fee. To have the full 3 hours, start by 7:00 pm Wednesday to Friday or by 1:00 pm Saturday | Cumulative, through curved beams: Exam 1's topics (loads and reactions, shear and moment diagrams, stress basics, Mohr's circle, deflection) plus combined loading, stress concentrations, static failure theories, fatigue through Miner's rule, pressure vessels, press and shrink fits, and curved beams (LO 1 to 5, 8). Multiple-choice questions and worked problems |
-| Exam 3 / Final (2 h 30 min) | **Sat Dec 12 to Thu Dec 17** (university finals window; no exams Sun Dec 13) | Pressure vessels, press fits, curved beams, bolted joints and bolt patterns, buckling, FEA verification; partly cumulative (LO 5, 6, 7, 8) |
+| Exam 3 / Final (3 hours) | **Mon Dec 14, 11:00 am to 2:00 pm**, in 325 EB, both sections together | Pressure vessels, press fits, curved beams, bolted joints and bolt patterns, and buckling; partly cumulative (LO 5, 6, 8). A paper exam, with no FEA or computer portion |
 
 ## Design project: product teardown
 
@@ -183,7 +183,7 @@ The section above is the complete policy. Where a specific assignment adds to it
 | Wed Nov 25 to Fri Nov 27 | No classes (Thanksgiving break) |
 | Thu Dec 10 | Last day of classes |
 | Fri Dec 11 | Exam preparation day (P4 due) |
-| Sat Dec 12 to Thu Dec 17 | Final exams (Exam 3 window; no exams Sun Dec 13) |
+| Mon Dec 14 | Exam 3, the final, 11:00 am to 2:00 pm in 325 EB |
 
 ## Semester overview
 
@@ -197,7 +197,7 @@ The section above is the complete policy. Where a specific assignment adds to it
 | 11-12 | Press and shrink fits; curved beams; bolted joints, bolt fatigue, and bolt patterns (Ch. 3, 8); the Exam 2 review on Mon Nov 16 and **Exam 2** in week 12, cumulative through curved beams (everything through Miner's rule, plus pressure vessels, press and shrink fits, and curved beams) |
 | 13 | Project showcase, part 1 (Thanksgiving week, Monday only) |
 | 14-15 | Buckling: Euler and Johnson columns, eccentric loading, buckling design (Ch. 4); FEA credibility capstone; course review; showcase part 2 |
-| Finals | **Exam 3** in the university finals window |
+| Finals | **Exam 3**, Mon Dec 14, 11:00 am to 2:00 pm in 325 EB |
 
 A detailed lecture-by-lecture schedule with homework due dates is maintained on Canvas.
 
