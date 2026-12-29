@@ -44,4 +44,5 @@ The Tabular Data with the load multiplier of each mode.
 
 The Tabular Data again, after the Fixed Support replaces the two Remote Displacements.
 
-(add screenshot)
+<img width="169" height="230" alt="image" src="https://github.com/user-attachments/assets/6952103d-b967-4f89-a5d4-6b7547cc7116" />
+
