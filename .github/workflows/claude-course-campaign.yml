@@ -1,0 +1,236 @@
+name: Claude (open course campaign)
+run-name: ${{ contains(github.event.comment.body || github.event.issue.body, '@claude-campaign') && format('Campaign on {0}', github.event.issue.number) || 'Not a campaign' }}
+
+# @claude-campaign: one goal, worked on for up to a week by back-to-back Claude
+# sessions (legs) of at most 6 hours. Tag it once; each leg starts the next until
+# the goal is met. The comment is the goal. Adapted from vertical-cloud-lab/robot-arms.
+#
+#   Settings   anywhere in the comment: days=1..7 or legs=1..28 (default 3 days,
+#              12 legs), model=opus|sonnet|fable, effort=low|medium|high|xhigh|max
+#   Steer      reply in the thread, no tag needed; legs read new comments
+#   Stop       comment "stop" (or add the campaign-stop label) to end it before
+#              the next leg, or cancel the run to stop at once
+#   Failures   one broken leg is retried by the next; two in a row stop it
+#
+# Only sgbaird can start one, and that is the approval.
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+  actions: read
+
+jobs:
+  start:
+    if: |
+      github.repository == 'ME-EN-372/me-en-372-student-template' &&
+      github.actor == 'sgbaird' && github.event.sender.type != 'Bot' && (
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude-campaign')) ||
+        (github.event_name == 'issues' && contains(github.event.issue.body, '@claude-campaign'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      legs: ${{ steps.read.outputs.legs }}
+      model: ${{ steps.read.outputs.model }}
+      effort: ${{ steps.read.outputs.effort }}
+    steps:
+      - name: Read the settings
+        id: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THREAD: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.comment.body || github.event.issue.body }}
+        run: |
+          set -euo pipefail
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          say() { gh api "repos/$GITHUB_REPOSITORY/issues/$THREAD/comments" --silent -f body="$1"; }
+          get() { grep -oE "(^|[^[:alnum:]])$1=[[:alnum:]]+" <<< "$BODY" | sed -n '1s/.*=//p' || true; }
+          days=$(get days); legs=$(get legs); model=$(get model); effort=$(get effort)
+          if [ -z "$legs" ] && [[ "$days" =~ ^[1-7]$ ]]; then legs=$((days * 4)); days=; fi
+          legs=${legs:-12}; model=${model:-opus}; effort=${effort:-max}
+          if ! [[ "$legs" =~ ^([1-9]|1[0-9]|2[0-8])$ && "$days" =~ ^[1-7]?$ && "$model" =~ ^(opus|sonnet|fable)$ && "$effort" =~ ^(low|medium|high|xhigh|max)$ ]]; then
+            say "Campaign not started. Settings: \`days=1\` to \`7\` or \`legs=1\` to \`28\`; \`model=opus\`, \`sonnet\` or \`fable\`; \`effort=low\`, \`medium\`, \`high\`, \`xhigh\` or \`max\`."
+            exit 1
+          fi
+          other=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/claude-course-campaign.yml/runs?per_page=100" --jq "[.workflow_runs[] | select(.status != \"completed\" and .display_title == \"Campaign on $THREAD\" and .id != $GITHUB_RUN_ID) | .html_url] | first // empty")
+          if [ -n "$other" ]; then say "Campaign not started: [another one]($other) is running in this thread."; exit 1; fi
+          gh label create campaign-stop -R "$GITHUB_REPOSITORY" --color B60205 --description "Stops a campaign before its next leg" 2>/dev/null || true
+          { echo "legs=$legs"; echo "model=$model"; echo "effort=$effort"; } >> "$GITHUB_OUTPUT"
+          say "[Campaign]($RUN) started: up to **$legs** legs of 6 hours, $model at $effort effort. Each leg starts the next. Reply here to steer it (no tag needed). To end it before the next leg, comment **stop**. To end it at once, cancel the run."
+
+  leg1:
+    needs: [start]
+    if: ${{ !cancelled() && needs.start.result == 'success' }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 1, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "" }
+  leg2:
+    needs: [start, leg1]
+    if: ${{ !cancelled() && needs.leg1.result != 'skipped' && needs.leg1.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 2 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 2, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg1.outputs.branch }}" }
+  leg3:
+    needs: [start, leg2]
+    if: ${{ !cancelled() && needs.leg2.result != 'skipped' && needs.leg2.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 3 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 3, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg2.outputs.branch }}" }
+  leg4:
+    needs: [start, leg3]
+    if: ${{ !cancelled() && needs.leg3.result != 'skipped' && needs.leg3.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 4 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 4, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg3.outputs.branch }}" }
+  leg5:
+    needs: [start, leg4]
+    if: ${{ !cancelled() && needs.leg4.result != 'skipped' && needs.leg4.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 5 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 5, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg4.outputs.branch }}" }
+  leg6:
+    needs: [start, leg5]
+    if: ${{ !cancelled() && needs.leg5.result != 'skipped' && needs.leg5.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 6 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 6, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg5.outputs.branch }}" }
+  leg7:
+    needs: [start, leg6]
+    if: ${{ !cancelled() && needs.leg6.result != 'skipped' && needs.leg6.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 7 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 7, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg6.outputs.branch }}" }
+  leg8:
+    needs: [start, leg7]
+    if: ${{ !cancelled() && needs.leg7.result != 'skipped' && needs.leg7.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 8 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 8, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg7.outputs.branch }}" }
+  leg9:
+    needs: [start, leg8]
+    if: ${{ !cancelled() && needs.leg8.result != 'skipped' && needs.leg8.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 9 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 9, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg8.outputs.branch }}" }
+  leg10:
+    needs: [start, leg9]
+    if: ${{ !cancelled() && needs.leg9.result != 'skipped' && needs.leg9.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 10 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 10, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg9.outputs.branch }}" }
+  leg11:
+    needs: [start, leg10]
+    if: ${{ !cancelled() && needs.leg10.result != 'skipped' && needs.leg10.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 11 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 11, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg10.outputs.branch }}" }
+  leg12:
+    needs: [start, leg11]
+    if: ${{ !cancelled() && needs.leg11.result != 'skipped' && needs.leg11.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 12 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 12, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg11.outputs.branch }}" }
+  leg13:
+    needs: [start, leg12]
+    if: ${{ !cancelled() && needs.leg12.result != 'skipped' && needs.leg12.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 13 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 13, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg12.outputs.branch }}" }
+  leg14:
+    needs: [start, leg13]
+    if: ${{ !cancelled() && needs.leg13.result != 'skipped' && needs.leg13.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 14 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 14, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg13.outputs.branch }}" }
+  leg15:
+    needs: [start, leg14]
+    if: ${{ !cancelled() && needs.leg14.result != 'skipped' && needs.leg14.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 15 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 15, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg14.outputs.branch }}" }
+  leg16:
+    needs: [start, leg15]
+    if: ${{ !cancelled() && needs.leg15.result != 'skipped' && needs.leg15.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 16 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 16, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg15.outputs.branch }}" }
+  leg17:
+    needs: [start, leg16]
+    if: ${{ !cancelled() && needs.leg16.result != 'skipped' && needs.leg16.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 17 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 17, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg16.outputs.branch }}" }
+  leg18:
+    needs: [start, leg17]
+    if: ${{ !cancelled() && needs.leg17.result != 'skipped' && needs.leg17.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 18 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 18, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg17.outputs.branch }}" }
+  leg19:
+    needs: [start, leg18]
+    if: ${{ !cancelled() && needs.leg18.result != 'skipped' && needs.leg18.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 19 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 19, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg18.outputs.branch }}" }
+  leg20:
+    needs: [start, leg19]
+    if: ${{ !cancelled() && needs.leg19.result != 'skipped' && needs.leg19.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 20 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 20, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg19.outputs.branch }}" }
+  leg21:
+    needs: [start, leg20]
+    if: ${{ !cancelled() && needs.leg20.result != 'skipped' && needs.leg20.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 21 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 21, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg20.outputs.branch }}" }
+  leg22:
+    needs: [start, leg21]
+    if: ${{ !cancelled() && needs.leg21.result != 'skipped' && needs.leg21.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 22 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 22, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg21.outputs.branch }}" }
+  leg23:
+    needs: [start, leg22]
+    if: ${{ !cancelled() && needs.leg22.result != 'skipped' && needs.leg22.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 23 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 23, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg22.outputs.branch }}" }
+  leg24:
+    needs: [start, leg23]
+    if: ${{ !cancelled() && needs.leg23.result != 'skipped' && needs.leg23.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 24 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 24, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg23.outputs.branch }}" }
+  leg25:
+    needs: [start, leg24]
+    if: ${{ !cancelled() && needs.leg24.result != 'skipped' && needs.leg24.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 25 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 25, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg24.outputs.branch }}" }
+  leg26:
+    needs: [start, leg25]
+    if: ${{ !cancelled() && needs.leg25.result != 'skipped' && needs.leg25.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 26 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 26, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg25.outputs.branch }}" }
+  leg27:
+    needs: [start, leg26]
+    if: ${{ !cancelled() && needs.leg26.result != 'skipped' && needs.leg26.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 27 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 27, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg26.outputs.branch }}" }
+  leg28:
+    needs: [start, leg27]
+    if: ${{ !cancelled() && needs.leg27.result != 'skipped' && needs.leg27.outputs.next != 'stop' && fromJSON(needs.start.outputs.legs) >= 28 }}
+    uses: ./.github/workflows/claude-course-campaign-leg.yml
+    secrets: inherit
+    with: { leg: 28, legs: "${{ fromJSON(needs.start.outputs.legs) }}", model: "${{ needs.start.outputs.model }}", effort: "${{ needs.start.outputs.effort }}", branch: "${{ needs.leg27.outputs.branch }}" }
