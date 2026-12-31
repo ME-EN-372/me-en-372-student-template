@@ -653,62 +653,41 @@ at c7369d7 and needs a PR.
   - 22:03: **#39 merged** (squash 762bfb4, app token): Pages run
     53045424952 started.
 
-## Next (leg 4, in order; rewritten at the end of leg 3)
+## Status at the end of leg 4 (22:10 UTC Dec 31): the goal is met
+
+Parts 1 to 5 are finished and checked, and open-course (762bfb4, #39) is live:
+- every week has practice pieces: 41 pieces in 25 of the 39 decks. Screenshots
+  of all 15 weeks are posted on #18, and Week 2's are in its body;
+- the hosting, assistant and demos-to-film pages are merged;
+- the chalk, taffy and photoelasticity clips each follow a question;
+- all nine run PRs and the campaign's parts #28 to #39 are merged;
+- every week, lab, activity sheet and course page has had a read as a student;
+- keys are linked, with 0 broken links;
+- no `campaign/` folder is on open-course.
+
+Leg 4 wrote `stop` to campaign-next.
+
+## If sgbaird restarts the campaign
 
 Credentials: the app token (`gh` default, and the token in the remote URL)
 works for a leg's first 60 minutes only, and only it can open a pull
 request or start the Pages workflow (a push or merge made with it rebuilds
 the site). After that use `GH_TOKEN=$GH_JOB_TOKEN gh ...` and
 `git push https://x-access-token:$GH_JOB_TOKEN@github.com/ME-EN-372/me-en-372-student-template.git <refspec>`.
-The job token can mark a PR ready and merge it, but its merges do not
-rebuild the site. Tools: set them up from `campaign/17/tools/README.md`.
+Tools: set them up from `campaign/17/tools/README.md`; `full_check.sh` runs
+the whole pre-merge check in about 5 minutes.
 
-1. First hour, with the app token:
-   - Read #17 for news and answers.
-   - The live site was last built at 20:45 Dec 31, from a hand-started
-     Pages run, and shows #36.
-   - Check `campaign-17/part-9`: it starts from open-course at 0a3e342
-     and has the notation h bullet, L36 "Week 14", the paper's count of
-     presentations with pieces, the deck credit lines and the required
-     Shigley sections on By topic (head c7369d7; see the log for its
-     last full check).
-   - Open part-9 as a PR to open-course with the app token, using the
-     title and body drafted in `campaign/17/pr-part9.md`. Then point its
-     35 ledger rows at the new PR with `ledger_touch.py <wt> <PR number>`
-     (they point at the branch for now), and commit and push that.
-   - Run `campaign/17/tools/full_check.sh <worktree>`. It takes about 10
-     minutes and runs check_tree, test_resume and all 15 piece tests.
-     Then squash-merge with the app token inside the hour, so the site
-     rebuilds.
-   - Check the deploy run and the live site: home page, a week page, a
-     deck with a piece.
-   - The commands, in order (N is the new PR's number; set up the tools
-     first, from `campaign/17/tools/README.md`):
-
-     ```bash
-     R=ME-EN-372/me-en-372-student-template; ID=(-c user.name="claude[bot]" -c user.email="41898282+claude[bot]@users.noreply.github.com")
-     git fetch origin open-course campaign-17/part-9
-     git worktree add -B campaign-17/part-9 /home/runner/p9 origin/campaign-17/part-9
-     gh pr create --repo $R --base open-course --head campaign-17/part-9 \
-       --title "$(sed -n 's/^Title: //p' campaign/17/pr-part9.md)" --body "$(sed '1,2d' campaign/17/pr-part9.md)"
-     /home/runner/venv17/bin/python /home/runner/tools17/ledger_touch.py /home/runner/p9 N
-     git -C /home/runner/p9 "${ID[@]}" commit -qam "Ledger: part-9's rows point at #N" -m "Co-Authored-By: ..."
-     git -C /home/runner/p9 push origin HEAD:campaign-17/part-9
-     /home/runner/tools17/full_check.sh /home/runner/p9
-     gh pr merge N --repo $R --squash --match-head-commit "$(git -C /home/runner/p9 rev-parse HEAD)"
-     gh run list --repo $R --branch open-course --limit 3
-     ```
-2. If nothing more is asked in the thread, the goal is met. Write `stop`
-   once the live site shows #36 and part-9. Before that, decide with
-   sgbaird what to do with #18, whose branch only carries `campaign/17/`
-   and is far behind open-course: close it, or remove `campaign/17/` and
-   merge. Don't merge #18 as it is.
-3. Optional, only if asked or time allows:
-   - The activity sheets and their tutorials run different designs
-     (paper clip, bolted joint, chalk, bracket): the instructor's call.
-   - Done in leg 3, so don't redo them:
-     - The paper's count of decks with pieces, on part-9.
-     - The NTRS links, which are valid (archive captures).
-     - The two YouTube links that refuse embedding, which are linked and
-       not embedded.
-     - The 16 bot-blocked shop and BYU links, which exist.
+Questions waiting for the instructor (asked in the leg 3 and leg 4 comments):
+1. #18 holds only `campaign/17/` (state, tools, drafts, screenshots).
+   Recommendation: close it unmerged; the branch keeps the record. Do not
+   merge it as it is.
+2. Do the scripts that drew the 279 PNG build frames in L3, L4, L8 to L13,
+   L20 to L28 and L36 to L40 exist outside the repository? If they do and
+   are committed, the 112 "Course figure." credits can name them.
+3. Instructor's calls, which leg 3 found and which are left as they are:
+   - the activity sheets and their tutorials run different designs (paper
+     clip, bolted joint, chalk, bracket);
+   - the bolted activity's 3/8-16 Grade 5 bolt passes its proof load at
+     30 lbf ft with anti-seize (K about 0.12).
+4. Seen, no change: MkDocs pages ask api.github.com for repository facts
+   and log a 404 for `releases/latest` until a release exists.
