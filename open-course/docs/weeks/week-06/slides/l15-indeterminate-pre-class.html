@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L15 pre-class: statically indeterminate members</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.widget{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#fff}
+.widget svg{width:100%;flex:1;min-height:0}
+.sliderrow{display:flex;align-items:center;gap:14px;font-size:19px}
+.sliderrow input[type=range]{flex:1;accent-color:#7252a6;height:26px}
+.sliderrow output{font-size:20px;font-weight:700;min-width:3em;font-variant-numeric:tabular-nums}
+.readout{font-size:19px;line-height:1.35;min-height:2.7em}
+.overlay{position:relative;flex:1;min-height:0}
+.overlay img,.overlay svg{position:absolute;inset:0;width:100%;height:100%}
+.overlay img{object-fit:contain}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>When a part has one support more than statics needs, a condition on its deflection supplies the missing equation</h1>
+  <p class="sub">ME EN 372, Lecture 15, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M40 20 V120" stroke="#14203f" stroke-width="5"/>
+    <g stroke="#14203f" stroke-width="2"><path d="M18 32 L40 20"/><path d="M18 56 L40 44"/><path d="M18 80 L40 68"/><path d="M18 104 L40 92"/></g>
+    <path d="M40 70 C150 88 260 88 350 70" fill="none" stroke="#166487" stroke-width="7"/>
+    <path d="M350 76 L336 100 H364 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <g stroke="#b84f32" stroke-width="3"><path d="M80 20 V58"/><path d="M130 20 V66"/><path d="M180 20 V70"/><path d="M230 20 V70"/><path d="M280 20 V66"/><path d="M330 20 V60"/></g>
+    <path d="M75 20 H335" stroke="#b84f32" stroke-width="3"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A shaft held at both bearings: the question">
+  <h2>Q: A shaft held axially in both of its bearings runs 30 °C warmer than its housing. How much thrust do the bearings feel?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-shaft-cad.png"
+        alt="CAD model of a 40 mm steel shaft in two ball bearings 400 mm apart in one housing, with each bearing held between a shoulder on the shaft and a cover on the housing"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A 40 mm steel shaft runs in two ball bearings 400 mm apart. Each bearing is held between a shoulder on the shaft and a cover on the housing. In service the shaft runs 30 °C warmer than the housing.</p></div>
+      <div class="q"><p><b>Q:</b> Next to nothing, a few kilonewtons, or tens of kilonewtons? Pick one.</p></div>
+      <div class="frag a"><p>Tens of kilonewtons: 12.5 kN on each bearing with this housing, and 93.6 kN if the housing were rigid. Nothing outside pushes along the shaft; the thrust comes from the growth the bearings prevent. Example 1 in this deck works it out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Count the unknowns">
+  <h2>Count first: a member with more unknown reactions than statics has equations is statically indeterminate</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l15-deck-unknowns-step1.png" alt="Four members with their unknown reactions: a shaft on two bearings under a load, a shaft on three bearings in a line under two loads, a bar fixed between two walls and warmed by delta T, and a beam built in at one end and propped at the other under a load">
+        <img class="frag" data-step="1" src="../../../assets/figures/l15-deck-unknowns-step2.png" alt="The counts: two bearings, 2 unknowns and 2 equations; three bearings, 3 unknowns and 2 equations; fixed at both ends, 2 unknowns and 1 equation; built in and propped, 3 unknowns and 2 equations">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>What you already know.</b> Every reaction so far came from statics alone: one equation for a bar loaded only along its axis, two for a beam under transverse forces and moments in a plane, three for a general planar free body. <a href="../../week-05/l11-deflection.html">L11</a> and <a href="../../week-05/l12-deflection-design.html">L12</a> found deflections once the reactions were known; this lecture uses a deflection to find a reaction.</p></div>
+      <div class="q"><p><b>Q:</b> Which of these four members are statically indeterminate, and by how many?</p></div>
+      <div class="frag a" data-step="1"><p>The last three, each by one: three bearings in a line, a bar fixed at both ends, a beam built in and propped. The difference is the number of extra conditions needed.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/184[data-uuid-7f15680a0f2d4c59a3d2c6d3739135a5]!/4">Shigley Section 4-10, p. 212</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="The method: release and restore">
+  <h2>Remove the redundant support, find how far the member moves there, and choose the support force that puts it back</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 540px">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l15-deck-chuck-release-step1.png" alt="A beam built in at one end and supported at the other, a distance l away, with a force F at a distance a from the built-in end and the support force R">
+        <img class="frag" data-step="1" src="../../../assets/figures/l15-deck-chuck-release-step2.png" alt="The support removed: the cantilever bends under F, and its free end moves F a squared times 3 l minus a, over 6 E I">
+        <img class="frag" data-step="2" src="../../../assets/figures/l15-deck-chuck-release-step3.png" alt="The cantilever under R alone at its free end, which moves back by R l cubed over 3 E I">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="step"><span class="n">1</span><div><p style="font-size:18px">Draw the free body and count the unknowns against the equations of statics.</p></div></div>
+      <div class="frag step" data-step="1"><span class="n">2</span><div><p style="font-size:18px">Choose a redundant reaction and remove its support.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">3</span><div><p style="font-size:18px">Find the deflection at that point from the loads, and the deflection per unit of the redundant force, from <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a> cases or integration.</p></div></div>
+      <div class="frag step" data-step="3"><span class="n">4</span><div><p style="font-size:18px">Write compatibility: the two deflections add to what the support allows. Solve for the redundant force, then finish the reactions with statics.</p>
+        <div class="eq small">\(y_{\text{loads}} + y_{\text{redundant}} = y_{\text{support}}\)</div>
+        <p class="mini">\(y_{\text{support}}\): zero for a rigid support, or the support's own give for a flexible one.</p></div></div>
+      <div class="q"><p><b>Q:</b> The supports do more than push. What else do they do that statics never uses?</p></div>
+      <div class="frag a" data-step="4"><p>They hold the member at fixed points. That condition on the shape, compatibility, is the extra equation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="A bar held at both ends">
+  <h2>A bar held rigidly at both ends cannot grow, and its thermal stress <span style="white-space:nowrap">\(-E\alpha\,\Delta T\)</span> does not depend on its length or area</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 500px">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l15-deck-growth-step1.png" alt="A bar of length l between two rigid walls">
+        <img class="frag" data-step="1" src="../../../assets/figures/l15-deck-growth-step2.png" alt="With one wall removed, the warmed bar grows by delta equal to alpha delta T l">
+        <img class="frag" data-step="2" src="../../../assets/figures/l15-deck-growth-step3.png" alt="Held between the walls, the bar cannot grow, and the walls push on its ends with equal forces F">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <div class="eq small">\(\delta = \dfrac{F l}{AE}, \qquad k = \dfrac{AE}{l}\)</div>
+        <p class="gloss">A bar of length \(l\), area \(A\) and modulus \(E\) under an axial force \(F\) changes length by \(\delta\): a spring of stiffness \(k\).</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/168[data-uuid-0f9d708f4a3f42d8852d3a6762e20f19]!/4/2[data-uuid-fb3f960131214b679126d881d15fd9b5]/8[data-uuid-06ab1fd1358e4b6faac03bcae660bccc]/11:62[ing%2C%20co]">Section 4-2, p. 181</a></p>
+      </div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\delta = \alpha\,\Delta T\,l\)</div>
+        <p class="gloss">Free growth of a bar warmed by \(\Delta T\). \(\alpha\): coefficient of thermal expansion.</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/154[data-uuid-5718136b54104776b4bd39fb8114bae2]!/4">Section 3-17, p. 145</a></p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sigma = -E\alpha\,\Delta T\)</div>
+        <p class="gloss">Held rigidly at both ends: compressive for a rise in temperature.</p>
+      </div>
+      <div class="q"><p><b>Q:</b> A longer bar of the same steel, between the same rigid walls, is warmed by the same amount. More stress, less, or the same?</p></div>
+      <div class="frag a" data-step="3"><p>The same. It tries to grow more, but it is also softer, \(k = AE/l\), and the two cancel: \(\sigma = -E\alpha\,\Delta T\) for any length or area.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Supports that give">
+  <h2>If the supports give, the shaft and its supports act as springs in series that share the free growth</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 500px">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l15-deck-growth-step3.png" alt="A bar between rigid walls that push on its ends with equal forces F">
+        <img class="frag" data-step="1" src="../../../assets/figures/l15-deck-growth-step4.png" alt="With the far support a spring of stiffness k h, the bar, itself a spring of stiffness k s equal to A E over l, grows partway: the support gives F over k h and the bar is squeezed back F over k s, the two adding to the free growth">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">The free growth is shared between squeezing the shaft back and stretching the supports:</p>
+        <div class="eq small">\(\delta = \alpha\,\Delta T\,l = \dfrac{F}{k_s} + \dfrac{F}{k_h}\)</div>
+        <div class="eq small" style="margin-top:8px">\(F = \dfrac{\alpha\,\Delta T\,l}{1/k_s + 1/k_h}\)</div>
+        <p class="gloss">\(k_s = AE/l\): the shaft. \(k_h\): whatever holds its ends.</p>
+      </div>
+      <div class="card"><p><b>Stiffness decides who carries the load.</b> In a determinate member the reactions follow from the loads and the geometry alone. In an indeterminate one, a stiffer path takes more of the load.</p></div>
+      <div class="q"><p><b>Q:</b> Which takes most of the growth: the stiffer spring or the softer one?</p></div>
+      <div class="frag a" data-step="2"><p>The softer. The same force \(F\) passes through both, so each gives \(F/k\), and the smaller \(k\) gives more. A soft housing stretches and keeps the force down.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Beams: the propped cantilever">
+  <h2>A beam built in at one end and propped at the other puts <span style="white-space:nowrap">\(5F/16\)</span> of a midspan force on the prop, whatever its <span style="white-space:nowrap">\(E\)</span>, <span style="white-space:nowrap">\(I\)</span> and <span style="white-space:nowrap">\(l\)</span></h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 540px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-chuck-release-step3.png"
+        alt="A propped cantilever split into two cantilevers: one under the force F, whose free end moves F a squared times 3 l minus a, over 6 E I, and one under the prop force R, whose free end moves back R l cubed over 3 E I"></div>
+      <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <p class="lead">Remove the prop and write compatibility, with \(F\) at midspan:</p>
+        <div class="eq">\(R = \dfrac{5F}{16}\)</div>
+        <p class="gloss">Any uniform beam. Table A-9 lists this case and the uniform-load one under fixed and simple supports, and the beam built in at both ends under fixed supports: use them to check a compatibility solution, not to replace it.</p>
+      </div>
+      <div class="card"><p>A third bearing shares a shaft's load, but it also fights any misalignment; two bearings that both hold a shaft axially fight its thermal growth.</p></div>
+      <div class="q"><p><b>Q:</b> The prop is as far from the force as the built-in end is, yet it carries less than half. Why?</p></div>
+      <div class="frag a"><p>The built-in end also holds the slope, so it is the stiffer support and takes the larger share.</p></div>
+      <p class="mini">A propped-cantilever ruler shows what the redundant support does to the deflected shape: the <a href="../../../ruler-buckling/index.html">ruler buckling tutorial</a> (optional).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Example 1: a shaft held at both bearings">
+  <h2>Example 1: a 40 mm steel shaft, located axially at both bearings, runs 30 °C warmer than its housing</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-shaft-cad.png"
+        alt="CAD model of a 40 mm steel shaft in two ball bearings 400 mm apart in one housing, with each bearing held between a shoulder on the shaft and a cover on the housing"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col" style="flex:0 0 500px">
+      <div class="card blue"><p><b>Given.</b> \(d = 40\) mm, bearings \(l = 400\) mm apart, both holding the shaft axially. \(\Delta T = 30\) °C. \(\alpha = 12 \times 10^{-6}\) per °C, \(E = 207\) GPa. Housing, covers and bearings: a spring of \(k_h = 100\) kN/mm along the axis.</p></div>
+      <div class="card"><p><b>Find.</b> The axial force on the bearings and the stress in the shaft, with a rigid housing and then with this one.</p></div>
+      <div class="card"><p><b>Assumptions.</b> No axial preload at assembly. The housing stays at its assembly temperature. \(k_h\) is an estimate, so the answer's sensitivity to it is checked.</p></div>
+      <div class="q"><p><b>Q:</b> What does statics say about the two bearing forces?</p></div>
+      <div class="frag a"><p>Only that they are equal: nothing else acts along the shaft's axis. Their size needs compatibility.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Free growth and a rigid housing">
+  <h2>The shaft would grow 0.144 mm; a rigid housing would hold it at <span style="white-space:nowrap">\(-74.5\)</span> MPa and 93.6 kN on each bearing</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 500px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-growth-step3.png"
+        alt="A bar of length l, its free growth alpha delta T l, and the bar held between rigid walls that push on its ends with equal forces F"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="frag step"><span class="n">2</span><div>
+        <div class="eq small">\(\delta = \alpha\,\Delta T\,l = (12 \times 10^{-6})(30)(400) = 0.144\ \text{mm}\)</div>
+        <p class="mini">The free growth.</p></div></div>
+      <div class="frag step"><span class="n">3</span><div>
+        <div class="eq small">\(\sigma = -E\alpha\,\Delta T = -(207\,000)(12 \times 10^{-6})(30) = -74.5\ \text{MPa}\)</div>
+        <div class="eq small" style="margin-top:8px">\(A = \dfrac{\pi d^2}{4} = 1257\ \text{mm}^2, \qquad F = 74.5 \times 1257 = 93.6\ \text{kN}\)</div>
+        <p class="mini">A rigid housing holds the shaft at its cold length.</p></div></div>
+      <div class="q"><p><b>Q:</b> The real housing is not rigid. Will the real thrust be larger or smaller than 93.6 kN?</p></div>
+      <div class="frag a"><p>Smaller. The housing stretches, so the shaft grows partway and is squeezed back less; the rigid housing is the upper bound.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="The real housing">
+  <h2>With the real housing the thrust is 12.5 kN: the housing stretches 0.125 mm and takes nearly all of the growth</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-shaft-springs.png"
+        alt="Left: the shaft and the housing as two springs in series, 650 and 100 kN/mm, sharing the 0.144 mm free growth as 0.019 mm of shaft shortening and 0.125 mm of housing stretch. Right: the bearing thrust, 93.6 kN with a rigid housing and 12.5 kN with the real one"></div>
+      <div class="body" style="flex:0 0 auto">
+        <div class="col">
+          <div class="frag step"><span class="n">4</span><div>
+            <div class="eq small">\(k_s = \dfrac{AE}{l} = \dfrac{(1257)(207\,000)}{400} = 650\ \text{kN/mm}\)</div>
+            <div class="eq small" style="margin-top:8px">\(F = \dfrac{0.144}{1/650\,310 + 1/100\,000} = 12\,480\ \text{N}\)</div>
+            <p class="mini">12.5 kN, and \(\sigma = -12\,480/1257 = -9.93\) MPa.</p></div></div>
+        </div>
+        <div class="col">
+          <div class="frag step"><span class="n">5</span><div>
+        <p class="mini">Where the growth went: the housing stretches \(F/k_h = 0.125\) mm and the shaft is squeezed back \(F/k_s = 0.019\) mm, which add to 0.144 mm.</p></div></div>
+        </div>
+      </div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="The thrust, and the fix">
+  <h2>The stress is small, but 12.5 kN of thrust appears every time the machine warms up: locate the shaft at one bearing only</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-shaft-cad.png"
+        alt="The shaft in its two bearings, each held between a shoulder on the shaft and a cover on the housing"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card violet"><p><b>Critical result:</b> 12.5 kN of thrust on each bearing and \(-9.9\) MPa in the shaft. The thrust is a load no one designed the bearings for. The usual fix: locate the shaft axially at one bearing and let the other slide in its housing, so the shaft grows freely and the thrust falls to the friction of the sliding bearing.</p></div>
+      <div class="q"><p><b>Q:</b> Is 12.5 kN plausible?</p></div>
+      <div class="frag a"><p>Yes. It lies between zero, for a housing of no stiffness, and the rigid-housing 93.6 kN, and because \(k_h\) is the softer spring, nearly all of the growth goes into the housing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Example 2: a chuck and a tailstock">
+  <h2>Example 2: the lathe bar of L14, now gripped in a chuck at one end and held by a tailstock center at the other</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-chuck-cad.png"
+        alt="CAD model of a lathe set-up: a 25 mm bar gripped in a three-jaw chuck, supported 400 mm away by a tailstock center, with a cutting tool at midspan pushing it with 300 N"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col" style="flex:0 0 500px">
+      <div class="card blue"><p><b>Given.</b> \(d = 25\) mm steel, \(EI = 3.969 \times 10^9\ \text{N mm}^2\). The chuck acts as a built-in end; the tailstock center, \(l = 400\) mm away, as a simple support. The tool, at \(a = 200\) mm from the chuck, pushes with \(F = 300\) N.</p></div>
+      <div class="card"><p><b>Find.</b> The force on the tailstock center, and how far the bar moves under the tool, against turning between centers and the chuck alone.</p></div>
+      <div class="card"><p><b>Assumptions.</b> The chuck holds the bar rigidly in position and slope; the tailstock center does not move.</p></div>
+      <div class="q"><p><b>Q:</b> How many unknown reactions, against how many equations?</p></div>
+      <div class="frag a"><p>Three: a force and a moment at the chuck and a force at the tailstock, against two equations of statics. One compatibility condition is needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="The tailstock force">
+  <h2>Compatibility at the tailstock end gives the tailstock force: 93.75 N, which is <span style="white-space:nowrap">\(5F/16\)</span></h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 540px">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l15-deck-chuck-release-step1.png" alt="The bar as a beam built in at the chuck, supported by the tailstock center 400 mm away, with the cutting force F at a from the chuck and the tailstock force R">
+        <img class="frag" data-step="1" src="../../../assets/figures/l15-deck-chuck-release-step2.png" alt="The tailstock removed: the bar bends as a cantilever under F, and its free end moves">
+        <img class="frag" data-step="2" src="../../../assets/figures/l15-deck-chuck-release-step3.png" alt="The cantilever under R alone, whose free end moves back by R l cubed over 3 E I">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
+    </div>
+    <div class="col">
+      <div class="frag step" data-step="1"><span class="n">2</span><div>
+        <p class="mini">Remove the tailstock: a cantilever with \(F\) at \(a = 200\) mm. Its free end moves</p>
+        <div class="eq small">\(\dfrac{F a^2 (3l - a)}{6EI} = \dfrac{(300)(200)^2(1000)}{6(3.969 \times 10^9)} = 0.504\ \text{mm}\)</div></div></div>
+      <div class="frag step" data-step="2"><span class="n">3</span><div>
+        <p class="mini">A force \(R\) at the free end moves it back by \(R l^3/(3EI)\), which is</p>
+        <div class="eq small">\(5.375 \times 10^{-3}\ \text{mm per newton}\)</div></div></div>
+      <div class="frag step" data-step="3"><span class="n">4</span><div>
+        <p class="mini">Compatibility: the tailstock end does not move.</p>
+        <div class="eq small">\(R = \dfrac{0.504}{5.375 \times 10^{-3}} = 93.75\ \text{N} = \dfrac{5F}{16}\)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="The chuck's share and the movement">
+  <h2>The chuck carries 206.25 N and 22.5 N m, and the bar moves only 0.0441 mm under the tool</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 540px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-chuck-release-step1.png"
+        alt="The bar built in at the chuck and supported by the tailstock center, with the cutting force F at a from the chuck and the tailstock force R"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="frag step"><span class="n">5</span><div>
+        <p class="mini">Statics finishes the reactions. The chuck carries</p>
+        <div class="eq small">\(F - R = 206.25\ \text{N}\)</div>
+        <div class="eq small" style="margin-top:8px">\(F a - R l = 60\,000 - 37\,500 = 22\,500\ \text{N mm} = 22.5\ \text{N m}\)</div></div></div>
+      <div class="frag step"><span class="n">6</span><div>
+        <p class="mini">Under the tool, the cantilever moves \(F a^3/(3EI) = 0.2016\) mm under \(F\), and \(R\) pulls that point back by \(R a^2 (3l - a)/(6EI) = 0.1575\) mm:</p>
+        <div class="eq small">\(0.2016 - 0.1575 = 0.0441\ \text{mm}\)</div></div></div>
+      <div class="q"><p><b>Q:</b> Should the chuck carry more or less than the tailstock center?</p></div>
+      <div class="frag a"><p>More: it holds the slope as well as the position, so it is the stiffer support. 206.25 N against 93.75 N.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Three set-ups compared">
+  <h2>Chuck and tailstock together cut the movement under the tool to 0.044 mm, 0.44 times the 0.101 mm between centers</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-chuck-supports.png"
+        alt="Deflection along the bar for three set-ups with the tool at midspan: chuck only, 0.202 mm at the tool; between centers, 0.101 mm; chuck and tailstock center, 0.044 mm"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card violet"><p><b>Critical result:</b> the tailstock center carries 93.75 N, and the bar moves 0.044 mm under the tool, 0.44 times the 0.101 mm between centers and less than a quarter of the 0.202 mm with the chuck alone. Doubled, the diameter errors at midspan: 0.088 mm, against 0.202 mm between centers and 0.403 mm in the chuck alone.</p></div>
+      <div class="q"><p><b>Q:</b> Could adding the tailstock center ever have increased the movement under the tool?</p></div>
+      <div class="frag a"><p>No. Adding a support can only reduce the deflection, and 0.044 mm is below both the 0.101 mm and the 0.202 mm.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Check yourself 1: a stiffer housing">
+  <h2>Q: The housing in Example 1 is made twice as stiff, <span style="white-space:nowrap">\(k_h = 200\)</span> kN/mm. What happens to the bearing thrust?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 500px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-growth-step4.png"
+        alt="The bar and its support as springs in series: the support gives F over k h and the bar is squeezed back F over k s, the two adding to the free growth"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="card"><p>Example 1: free growth 0.144 mm, \(k_s = 650\) kN/mm, and 12.5 kN of thrust with \(k_h = 100\) kN/mm.</p></div>
+      <div class="frag a"><p>It rises:</p>
+        <div class="eq small">\(F = \dfrac{0.144}{1/650\,310 + 1/200\,000} = 22.0\ \text{kN}\)</div>
+        <p>Against thermal growth, a stiffer housing is worse; only removing the second axial location removes the thrust.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="Check yourself 2: the tailstock's share">
+  <h2>Q: In Example 2, would a longer bar of the same diameter, tool still at midspan, or a stiffer material change the tailstock center's share of <span style="white-space:nowrap">\(F\)</span>?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 540px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-chuck-release-step3.png"
+        alt="The two cantilever deflections in the compatibility equation: F a squared times 3 l minus a, over 6 E I, and R l cubed over 3 E I"></div>
+      <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
+    </div>
+    <div class="col">
+      <div class="frag a"><p>No. Both deflections in the compatibility equation are proportional to \(1/(EI)\) and to the cube of a length, so \(E\), \(I\) and \(l\) cancel, and the tailstock takes \(5/16\) of a midspan force for any uniform bar.</p></div>
+      <div class="frag card"><p>The deflections change; the share does not.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-menu="Check yourself 3: three bearings">
+  <h2>Q: A long shaft runs in three bearings in a line, loaded by transverse forces. How many unknowns, how many equations, and what is the extra condition?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-unknowns-step1.png"
+        alt="Four members with their unknown reactions, among them a shaft on three bearings in a line under two loads"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag a"><p>Three unknown forces against two equations (forces and moments in the plane), so one extra condition: the shaft's deflection at the middle bearing equals whatever that bearing allows, zero if it is rigid and in line with the other two.</p></div>
+      <div class="frag card"><p>A middle bearing set slightly out of line adds a force that no load asked for.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-menu="Lecture page and reading">
+  <h2>The lecture page holds both examples in full, and Shigley Sections 4-10 and 3-17 hold the method and the thermal growth</h2>
+  <div class="body">
+    <div class="col narrow" style="flex:0 0 330px">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a propped cantilever on the left page and a bar between two walls on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <path d="M60 200 V280" stroke="#14203f" stroke-width="4"/>
+        <path d="M60 240 C100 252 140 252 180 240" fill="none" stroke="#166487" stroke-width="5"/>
+        <path d="M180 244 L170 262 H190 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+        <path d="M240 210 V290 M370 210 V290" stroke="#14203f" stroke-width="4"/>
+        <rect x="240" y="238" width="130" height="24" fill="#fff" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3"><path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M238 124 H366"/><path d="M238 157 H366"/></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card green reading"><b>This lecture in full</b><br>
+        The <a href="../l15-indeterminate.html">Lecture 15 page</a>: the method, both worked examples step by step, the check-yourself answers and the equation summary. The <a href="../index.html">Week 6 page</a>: the week's goals, reading, lectures and homework.</div>
+      <div class="card violet reading"><b>Required: statically indeterminate problems</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/184[data-uuid-7f15680a0f2d4c59a3d2c6d3739135a5]!/4">Section 4-10, p. 212</a>, with its worked Examples 4-14 and 4-15 (no link available): the release-and-restore procedure applied to beams.</div>
+      <div class="card blue reading"><b>Required: temperature effects</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/154[data-uuid-5718136b54104776b4bd39fb8114bae2]!/4">Section 3-17, p. 145</a>: thermal strain, and the stress in a bar whose growth is prevented.</div>
+      <div class="card amber reading"><b>Axial stiffness and the beam cases</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/168[data-uuid-0f9d708f4a3f42d8852d3a6762e20f19]!/4/2[data-uuid-fb3f960131214b679126d881d15fd9b5]/8[data-uuid-06ab1fd1358e4b6faac03bcae660bccc]/11:62[ing%2C%20co]">Section 4-2, p. 181</a>, a bar as a spring; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a>, the cantilever cases released here and the propped and fixed cases to check against.</div>
+      <p class="mini">The Shigley links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1 style="font-size:36px">Count the unknowns, release the redundant support, and make the deflection there what the support allows</h1>
+  <table style="font-size:15px;margin-top:16px;max-width:1184px">
+    <thead><tr><th style="padding:5px 9px">Name</th><th style="padding:5px 9px">Equation</th><th style="padding:5px 9px">Used for</th><th style="padding:5px 9px">Applies when</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:4px 9px">Axial stiffness</td><td style="padding:4px 9px;white-space:nowrap">\(k = \dfrac{AE}{l}\)</td><td style="padding:4px 9px">a bar as a spring</td><td style="padding:4px 9px">uniform bar, elastic</td></tr>
+      <tr><td style="padding:4px 9px">Free thermal growth</td><td style="padding:4px 9px;white-space:nowrap">\(\delta = \alpha\,\Delta T\,l\)</td><td style="padding:4px 9px">how much a part tries to grow</td><td style="padding:4px 9px">uniform temperature change</td></tr>
+      <tr><td style="padding:4px 9px">Fully restrained thermal stress</td><td style="padding:4px 9px;white-space:nowrap">\(\sigma = -E\alpha\,\Delta T\)</td><td style="padding:4px 9px">stress when growth is prevented</td><td style="padding:4px 9px">rigid supports, elastic</td></tr>
+      <tr><td style="padding:4px 9px">Springs in series</td><td style="padding:4px 9px;white-space:nowrap">\(F = \dfrac{\alpha\,\Delta T\,l}{1/k_s + 1/k_h}\)</td><td style="padding:4px 9px">force when the supports give</td><td style="padding:4px 9px">shaft and supports elastic</td></tr>
+      <tr><td style="padding:4px 9px">Compatibility</td><td style="padding:4px 9px;white-space:nowrap">\(y_{\text{loads}} + y_{\text{redundant}} = y_{\text{support}}\)</td><td style="padding:4px 9px">the extra equation</td><td style="padding:4px 9px">one redundant support</td></tr>
+      <tr><td style="padding:4px 9px">Propped cantilever, midspan force</td><td style="padding:4px 9px;white-space:nowrap">\(R = \dfrac{5F}{16}\)</td><td style="padding:4px 9px">force on the propped end</td><td style="padding:4px 9px">uniform beam, built-in other end</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:10px;max-width:1184px">\(A\): cross-sectional area. \(E\): modulus of elasticity. \(l\): length or span. \(\alpha\): coefficient of thermal expansion. \(\Delta T\): temperature rise. \(k_s\), \(k_h\): stiffness of the shaft and of what holds its ends. \(y\): deflection at the released support. \(F\): force. Full examples on the <a href="../l15-indeterminate.html">lecture page</a>; the rest of the week on the <a href="../index.html">week page</a>.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+// Slide 9: move a 100 g weight along a propped ruler, 280 mm between the clamp and
+// the prop. The prop's share is Shigley Table A-9, fixed and simple supports with an
+// intermediate load: R2/F = t^2 (3 - t)/2, t = a/l. The pixel mapping comes from
+// scripts/ppt/make_l15_deck_figures.py (the "influence mapping" line it prints).
+(function(){
+"use strict";
+var input=document.getElementById("wpos");
+if(!input)return;
+var MAP={x0:284.2,y0:720.8,x1:1065.6,y1:300.6,beamY:132.3};
+var L=280,F=100;
+function share(t){return t*t*(3-t)/2;}
+function draw(){
+  var a=25*parseInt(input.value,10), t=a/L, s=share(t);
+  var X=MAP.x0+(MAP.x1-MAP.x0)*t, Y=MAP.y0+(MAP.y1-MAP.y0)*s;
+  var top=MAP.beamY-100, tip=MAP.beamY-10;
+  var wl=document.getElementById("wline");
+  wl.setAttribute("x1",X);wl.setAttribute("x2",X);wl.setAttribute("y1",top);wl.setAttribute("y2",tip-22);
+  document.getElementById("whead").setAttribute("points",
+    (X-14)+","+(tip-26)+" "+(X+14)+","+(tip-26)+" "+X+","+tip);
+  var g=document.getElementById("guide");g.setAttribute("x1",X);g.setAttribute("x2",X);g.setAttribute("y1",Y);
+  var h=document.getElementById("hguide");h.setAttribute("x2",X);h.setAttribute("y1",Y);h.setAttribute("y2",Y);
+  var d=document.getElementById("sdot");d.setAttribute("cx",X);d.setAttribute("cy",Y);
+  document.getElementById("wval").textContent=a+" mm";
+  var p=Math.round(F*s);
+  document.getElementById("wread").textContent=
+    "Weight "+a+" mm from the clamp: the scale under the tip reads "+p+" g of the "+F+
+    " g, and the clamp carries the other "+(F-p)+" g.";
+}
+input.addEventListener("input",draw);
+// The deck turns the page on arrow keys; keep them for the slider while it has focus.
+input.addEventListener("keydown",function(e){e.stopPropagation();});
+draw();
+})();
+</script>
+</body>
+</html>

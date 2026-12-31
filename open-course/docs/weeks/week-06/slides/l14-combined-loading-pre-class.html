@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L14 pre-class: worked examples, combined loading and deflection</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.widget{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#fff}
+.widget svg{width:100%;flex:1;min-height:0}
+.sliderrow{display:flex;align-items:center;gap:14px;font-size:19px}
+.sliderrow input[type=range]{flex:1;accent-color:#7252a6;height:26px}
+.sliderrow output{font-size:20px;font-weight:700;min-width:3em;font-variant-numeric:tabular-nums}
+.readout{font-size:19px;line-height:1.35;min-height:2.7em}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>The loads that stress a shaft also move it, so a design has to pass a stress check and a deflection check</h1>
+  <p class="sub">ME EN 372, Lecture 14, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M20 90 H330" stroke="#14203f" stroke-width="8"/>
+    <rect x="60" y="68" width="90" height="44" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M40 96 L28 118 H52 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M200 96 L188 118 H212 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <rect x="322" y="30" width="16" height="120" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M330 150 V175" stroke="#b84f32" stroke-width="5"/><path d="M321 164 L330 178 L339 164" fill="#b84f32"/>
+    <path d="M270 70 C290 60 300 110 270 110" fill="none" stroke="#166487" stroke-width="4"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A dough mixer: the question">
+  <h2>Q: A mixer's paddle is pushed sideways and resists a torque. Is the shaft's stress or the paddle's movement closer to its limit?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 420px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-mixer-cad.png"
+        alt="CAD model of a vertical dough mixer: a motor on a column drives a 25 mm shaft through bearings A and B, 150 mm apart; the shaft reaches 600 mm below bearing B to a paddle in a bowl, which is pushed sideways by 150 N and resists a torque of 60 N m"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="card"><p>A dough mixer drives its paddle through a solid steel shaft in two bearings, A above B. The dough resists the paddle with a torque and pushes it sideways. The paddle clears the bowl wall by 5 mm.</p></div>
+      <div class="q"><p><b>Q:</b> Which check is closer to its limit: the stress in the steel shaft, or the paddle's movement against its 5 mm of clearance? Pick one.</p></div>
+      <div class="frag a"><p>The movement. The largest principal stress in the shaft is 64.6 MPa, modest for steel, but the paddle moves 3.40 mm, 68 percent of its clearance. Example 1 in this deck works the numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="The idea: one free body">
+  <h2>One free body serves both checks: its moment and torque give the stress, and the same moment, through <span style="white-space:nowrap">\(EI\)</span>, gives the deflection</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l14-deck-fbd-symbols-step1.png" alt="A vertical shaft from a motor at the top through bearings A and B, a distance l apart, to a paddle a distance a below B; the paddle is pushed sideways by F and resists the torque T that the motor supplies">
+        <img class="frag" data-step="1" src="../../../assets/figures/l14-deck-fbd-symbols-step2.png" alt="The bearing reactions: R_A at A, in the direction of F, and R_B at B, opposite to it">
+        <img class="frag" data-step="2" src="../../../assets/figures/l14-deck-fbd-symbols-step3.png" alt="Beside the shaft, the bending moment magnitude, zero at A, rising to F a at bearing B and falling to zero at the paddle, and the torque T, constant from the motor to the paddle; the critical section is at B">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>What you already know.</b> Week 1 drew Mohr's circle for a stress element, and Week 4 found the critical point of a part loaded several ways at once. <a href="../../week-05/l11-deflection.html">L11</a> and <a href="../../week-05/l12-deflection-design.html">L12</a> found how far a shaft deflects, overhang included.</p></div>
+      <div class="frag card blue" data-step="1"><p>Draw the part with its loads and reactions once.</p></div>
+      <div class="frag card violet" data-step="2"><p>The moment and torque diagrams give the stress at every section; the same moment, through \(EI\), gives the deflection.</p></div>
+      <div class="q"><p><b>Q:</b> Which of the two diagrams feeds both checks?</p></div>
+      <div class="frag a" data-step="3"><p>The bending moment. \(Mc/I\) is the bending stress, and \(M/(EI)\) is the curvature that adds up to the deflection (L11).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="The critical point for stress">
+  <h2>The critical point for stress is where the loads add: on the surface at the section of largest moment, on the tension side</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l14-deck-section-step1.png" alt="A round shaft cut at its section of largest moment, the round cut face seen at an angle">
+        <img class="frag" data-step="1" src="../../../assets/figures/l14-deck-section-step2.png" alt="The bending stress acts normal to the cut face and grows linearly from zero at the neutral axis: tension on one side, compression on the other">
+        <img class="frag" data-step="2" src="../../../assets/figures/l14-deck-section-step3.png" alt="The torsional shear runs around in the plane of the face and grows linearly from zero at the axis to its largest at the surface">
+        <img class="frag" data-step="3" src="../../../assets/figures/l14-deck-section-step4.png" alt="The critical point: on the surface, on the tension side">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> In the section of largest moment, where do the bending stress and the torsional shear both reach their largest values?</p></div>
+      <div class="frag card amber" data-step="1"><p>Bending stress: zero at the neutral axis, largest on the surface, and largest of all at the section of largest moment.</p></div>
+      <div class="frag card blue" data-step="2"><p>Torsional shear: zero at the axis, largest on the whole surface wherever the torque is carried.</p></div>
+      <div class="frag a" data-step="3"><p>On the surface, on the side the bending stretches: that point carries both at their largest. Its stress element has one normal stress and one shear stress, and Mohr's circle turns them into principal stresses.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="The critical place for deflection">
+  <h2>The deflection that matters is the one where the part does its job, which is often not the largest along the part</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-lathe-cad.png"
+        alt="CAD model of a lathe set-up: a 25 mm bar 400 mm long between a headstock center and a tailstock center, with a cutting tool 100 mm from the tailstock center pushing the bar away with 300 N"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A paddle has to clear its bowl, a cutting tool sets a diameter, a gear has to stay in mesh. Each sets the point where the deflection is checked.</p></div>
+      <div class="q"><p><b>Q:</b> A lathe tool cuts to a fixed radius from the line of centers, and the bar under it has been pushed a distance \(\delta\) away from the tool. How far off is the diameter?</p></div>
+      <div class="frag a"><p>Oversize by \(2\delta\). The tool leaves the surface at its fixed radius from the line of centers, but the bar's own axis has moved \(\delta\) away, so the radius about that axis comes out \(\delta\) too large all the way around.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Stresses on a shaft's surface">
+  <h2>On the surface of a solid round shaft, bending gives <span style="white-space:nowrap">\(\sigma = 32M/(\pi d^3)\)</span> and torsion gives <span style="white-space:nowrap">\(\tau = 16T/(\pi d^3)\)</span></h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 430px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-stress-element.png"
+        alt="A square stress element at the critical point, x along the shaft axis: the normal stress sigma x equal to sigma on the x faces, the shear tau x y equal to tau on all four faces, and sigma y equal to zero"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <div class="eq">\(\sigma = \dfrac{Mc}{I} = \dfrac{32 M}{\pi d^3}\)</div>
+        <p class="src">Bending stress at the surface: Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a></p>
+      </div>
+      <div class="eqblock">
+        <div class="eq">\(\tau = \dfrac{Tr}{J} = \dfrac{16 T}{\pi d^3}\)</div>
+        <p class="src">Torsional shear at the surface: Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a></p>
+        <p class="gloss">\(M\): bending moment and \(T\): torque at the section. \(d\): diameter. \(c = r = d/2\), \(I = \pi d^4/64\), \(J = \pi d^4/32\). Both hold for a solid round section in the elastic range, away from shoulders, keyways and holes, which raise the stress (Week 3).</p>
+      </div>
+      <div class="card"><p>With \(x\) along the shaft axis: \(\sigma_x = \sigma\), \(\sigma_y = 0\) and \(\tau_{xy} = \pm\tau\), the sign following the direction of the torque.</p></div>
+      <div class="q"><p><b>Q:</b> Double the diameter and keep \(M\) and \(T\). By what factor do both stresses fall?</p></div>
+      <div class="frag a"><p>By 8: both go as \(1/d^3\), and \(2^3 = 8\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Mohr's circle for that element">
+  <h2>Mohr's circle gives the principal stresses <span style="white-space:nowrap">\(\sigma_1 = C + R\)</span>, <span style="white-space:nowrap">\(\sigma_2 = 0\)</span> and <span style="white-space:nowrap">\(\sigma_3 = C - R\)</span>, and the largest shear <span style="white-space:nowrap">\(\tau_{\max} = R\)</span></h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 530px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-mohr-symbols.png"
+        alt="Mohr's circle with clockwise shear plotted up: point X at sigma x and the counterclockwise shear below the axis, point Y at zero and the clockwise shear above it, the center C, the radius R, sigma 1 equal to C plus R, sigma 3 equal to C minus R, tau max equal to R at the top, and the angle 2 phi p from line CX to sigma 1"></div>
+      <p class="credit">Course figure, make_deck_figures.py, drawn to Shigley's convention: clockwise shear plotted up.</p>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <div class="eq">\(C = \dfrac{\sigma_x + \sigma_y}{2}, \qquad R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Eq. (3-14)</a>, Section 3-6</p>
+      </div>
+      <div class="card"><p>The in-plane principal stresses are \(C \pm R\), and the free surface supplies a third, zero. Here \(C - R\) is negative, so \(\sigma_1 = C + R\), \(\sigma_2 = 0\), \(\sigma_3 = C - R\), and \(\tau_{\max} = (\sigma_1 - \sigma_3)/2 = R\).</p></div>
+      <div class="eqblock">
+        <div class="eq small">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}\)</div>
+        <p class="gloss">\(\phi_p\): the angle from the \(x\) axis to a principal direction.</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/6[data-uuid-7e376cf8afc944c68a9fcaf1819e46cc]/2[data-uuid-ef55bb9b65824fd08c8860843d6ab380]/2[data-uuid-7553d3b8377f4b30b2a0b1174fbc0145]/2/2/4[data-uuid-5293d669ca144cf5886a8a594c64aafe]">Eq. (3-13), p. 104</a></p>
+      </div>
+      <div class="q"><p><b>Q:</b> With \(\sigma_y = 0\), why is \(C - R\) negative whenever the element carries shear?</p></div>
+      <div class="frag a"><p>\(C = \sigma_x/2\), so \(R = \sqrt{C^2 + \tau_{xy}^2}\) is larger than \(C\) whenever \(\tau_{xy} \ne 0\): the circle reaches past the origin.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Deflection of an overhang">
+  <h2>An overhang moves because it bends as a cantilever from B and because it turns with the shaft as the shaft tilts in its bearings</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 600px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-overhang-symbols.png"
+        alt="Three deflected shafts: the shaft tilting in bearings A and B with a straight overhang, moving its end by F a squared l over 3 E I; the overhang bending as a cantilever fixed at B, moving its end by F a cubed over 3 E I; and their sum, F a squared times l plus a, over 3 E I"></div>
+      <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <p class="lead">End of an overhang \(a\) beyond bearing B, with the bearings \(l\) apart (from <a href="../../week-05/l12-deflection-design.html">L12</a>):</p>
+        <div class="eq">\(y_C = -\dfrac{F a^2 (l + a)}{3EI}\)</div>
+        <p class="gloss">\(F\): force at the end of the overhang. \(E\): modulus of elasticity. \(I\): second moment of area of the shaft.</p>
+      </div>
+      <div class="card"><p>\(F a^3/(3EI)\) is the overhang bending as a cantilever from B. \(F a^2 l/(3EI)\) is the overhang turning with the shaft as it tilts in the bearings. Both treat the bearings as simple supports.</p></div>
+      <div class="q"><p><b>Q:</b> The bearings are moved farther apart. Which part of the deflection grows?</p></div>
+      <div class="frag a"><p>The tilt part, \(F a^2 l/(3EI)\): the moment \(F a\) at B bends a longer span between the bearings, so the shaft tilts more at B. The cantilever part does not change.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Deflection under an off-center force">
+  <h2>Under an off-center force on a simple span, the beam moves <span style="white-space:nowrap">\(F a^2 b^2/(3EIl)\)</span>, and its largest deflection lies in the longer segment</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 600px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-offcenter-symbols.png"
+        alt="A simply supported beam of span l with a downward force F at a from the left support and b from the right; the deflected shape has y under the force and its lowest point y max in the longer segment, at the square root of l squared minus b squared over 3 from the far support"></div>
+      <p class="credit">Course figure, make_deck_figures.py; deflection exaggerated.</p>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <p class="lead">Under the force, at \(a\) from one support and \(b = l - a\) from the other:</p>
+        <div class="eq">\(y = -\dfrac{F a^2 b^2}{3EIl}\)</div>
+        <p class="src">The simple-supports, intermediate-load case of Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a>, read at \(x = a\)</p>
+      </div>
+      <div class="eqblock">
+        <p class="lead">The largest deflection is not under the force. When \(b &lt; a\) it lies in the longer segment, at</p>
+        <div class="eq">\(x = \sqrt{\dfrac{l^2 - b^2}{3}}\)</div>
+        <p class="gloss">measured from the far support.</p>
+      </div>
+      <div class="q"><p><b>Q:</b> Put the force at midspan, \(a = b = l/2\). What does the formula become?</p></div>
+      <div class="frag a"><p>\(y = -F l^3/(48EI)\), the center-load case. The largest deflection is now under the force: \(x = l/2\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Example 1: the mixer shaft">
+  <h2>Example 1: the mixer's 25 mm shaft carries a 150 N side force and a 60 N m torque, and its paddle has 5 mm of clearance</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 380px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-mixer-cad.png"
+        alt="CAD model of a vertical dough mixer: a motor on a column drives a 25 mm shaft through bearings A and B, 150 mm apart; the shaft reaches 600 mm below bearing B to a paddle in a bowl, which is pushed sideways by 150 N and resists a torque of 60 N m"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="card blue"><p><b>Given.</b> Solid steel shaft, \(d = 25\) mm, in bearings A above B, \(l = 150\) mm apart. The paddle hangs \(a = 600\) mm below B. The dough resists it with \(T = 60\) N m (1.5 kW at 240 rev/min) and pushes it sideways with \(F = 150\) N. \(E = 207\) GPa. The paddle clears the bowl wall by 5 mm.</p></div>
+      <div class="card"><p><b>Find.</b> The principal stresses at the critical point, and how much of the 5 mm clearance the paddle's deflection uses.</p></div>
+      <div class="card"><p><b>Assumptions.</b> The bearings act as simple supports. The motor delivers the torque above A, so the whole shaft below it carries \(T\). The paddle's weight acts along the shaft and is left out.</p></div>
+      <div class="q"><p><b>Q:</b> Which bearing carries more force, and is it more or less than the 150 N on the paddle?</p></div>
+      <div class="frag a"><p>Bearing B, and more: 5 times the paddle force, with A carrying 4 times it the other way. A long overhang on a short bearing spacing makes the bearing forces large.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Reactions and the critical section">
+  <h2>The bearings carry 600 N and 750 N, and the moment peaks at 90 N m at bearing B, where the full 60 N m torque also acts</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l14-deck-mixer-fbd-step1.png" alt="The mixer shaft: bearings A and B 150 mm apart, the paddle 600 mm below B pushed sideways by 150 N, and the 60 N m torque">
+        <img class="frag" data-step="1" src="../../../assets/figures/l14-deck-mixer-fbd-step2.png" alt="The bearing reactions: 600 N at A in the direction of the paddle force, and 750 N at B opposite to it">
+        <img class="frag" data-step="2" src="../../../assets/figures/l14-deck-mixer-fbd-step3.png" alt="The bending moment magnitude, zero at A, 90 N m at B and zero at the paddle, and the torque, 60 N m along the whole shaft below the motor; the critical section is at B">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <div class="eq small">\(R_A = \dfrac{F a}{l} = \dfrac{(150)(600)}{150} = 600\ \text{N}\)</div>
+        <div class="eq small" style="margin-top:8px">\(R_B = \dfrac{F (l + a)}{l} = \dfrac{(150)(750)}{150} = 750\ \text{N}\)</div>
+        <p class="mini">Moments about A and then about B; the two act in opposite directions. Each bearing carries 4 to 5 times the paddle force.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <div class="eq small">\(M = F a = (150)(0.600) = 90\ \text{N m}\)</div>
+        <p class="mini">The moment is largest at bearing B, and the torque there is the full 60 N m. The critical point is on the shaft's surface at B, on the side the bending stretches.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="The stresses at B">
+  <h2>At the critical point the bending stress is 58.7 MPa and the torsional shear is 19.6 MPa</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 430px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-stress-element.png"
+        alt="The stress element at the critical point, x along the shaft axis: sigma x on the x faces, tau x y on all four faces, and sigma y equal to zero"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="frag step"><span class="n">3</span><div>
+        <div class="eq small">\(\sigma = \dfrac{32M}{\pi d^3} = \dfrac{32(90\,000)}{\pi (25)^3} = 58.7\ \text{MPa}\)</div>
+        <div class="eq small" style="margin-top:8px">\(\tau = \dfrac{16T}{\pi d^3} = \dfrac{16(60\,000)}{\pi (25)^3} = 19.6\ \text{MPa}\)</div>
+        <p class="mini">\(M\) and \(T\) in N mm, \(d\) in mm, so the stresses come out in MPa.</p></div></div>
+      <div class="frag card"><p>On the element: \(\sigma_x = 58.7\) MPa, \(\sigma_y = 0\), and \(\tau_{xy} = 19.6\) MPa in size, with its sign set by the direction of the torque.</p></div>
+      <div class="q"><p><b>Q:</b> Bending stress or torsional shear: which dominates here, and roughly by how much?</p></div>
+      <div class="frag a"><p>Bending: 58.7 MPa against 19.6 MPa, three times as large. The long overhang makes a large moment out of a modest side force.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Principal stresses">
+  <h2>Mohr's circle turns 58.7 MPa and 19.6 MPa into principal stresses of 64.6, 0 and <span style="white-space:nowrap">\(-5.9\)</span> MPa</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-mixer-mohr.png"
+        alt="Left: the stress element at the critical point, 58.7 MPa normal stress along the shaft axis and 19.6 MPa shear. Right: its Mohr's circle, center 29.3 MPa and radius 35.3 MPa, giving principal stresses of 64.6 and -5.9 MPa at 2 phi_p = 33.7 degrees from point x"></div>
+      <div class="body" style="flex:0 0 auto">
+        <div class="col">
+          <div class="frag step" data-step="1"><span class="n">4</span><div>
+            <div class="eq small">\(C = 58.7/2 = 29.3\ \text{MPa}\)</div>
+            <div class="eq small" style="margin-top:8px">\(R = \sqrt{29.3^2 + 19.6^2} = 35.3\ \text{MPa}\)</div>
+            <p class="mini">\(\sigma_1 = 64.6\) MPa, \(\sigma_2 = 0\), \(\sigma_3 = -5.9\) MPa, and \(\tau_{\max} = 35.3\) MPa.</p>
+            <div class="eq small">\(\tan 2\phi_p = 2(19.6)/58.7, \quad \phi_p = 16.8^\circ\)</div>
+            <p class="mini">\(\sigma_1\) is turned 16.8° from the shaft axis toward the direction of the shear on the \(x\) face.</p></div></div>
+        </div>
+        <div class="col">
+          <div class="q"><p><b>Q:</b> The torque alone would give principal stresses of \(\pm 19.6\) MPa, and the bending alone 58.7 MPa. Is \(\sigma_1 = 64.6\) MPa plausible?</p></div>
+          <div class="frag a" data-step="2"><p>Yes. Together, \(\sigma_1\) is larger than either alone, and \(\tau_{\max} = 35.3\) MPa exceeds both \(\tau = 19.6\) MPa and \(\sigma/2 = 29.3\) MPa, as it must when both act on the same element.</p></div>
+        </div>
+      </div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="The paddle's deflection">
+  <h2>The paddle moves 3.40 mm, 68 percent of its clearance: the stress is modest, and the deflection is the check that is close</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 600px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-mixer-deflection.png"
+        alt="The mixer shaft's deflection in two parts: 0.68 mm at the paddle from the shaft tilting in its bearings, plus 2.72 mm from the overhang bending, adding to 3.40 mm against the 5 mm clearance to the bowl wall"></div>
+      <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
+    </div>
+    <div class="col">
+      <div class="frag step"><span class="n">5</span><div>
+        <div class="eq small">\(I = \dfrac{\pi d^4}{64} = 19\,175\ \text{mm}^4\)</div>
+        <div class="eq small" style="margin-top:8px">\(EI = 3.969 \times 10^9\ \text{N mm}^2\)</div>
+        <div class="eq small" style="margin-top:8px">\(|y_C| = \dfrac{F a^2 (l + a)}{3EI} = \dfrac{(150)(600)^2(750)}{3(3.969 \times 10^9)} = 3.40\ \text{mm}\)</div>
+        <p class="mini">Of that, 2.72 mm is the overhang bending and 0.68 mm (20 percent) is the shaft tilting in its bearings.</p></div></div>
+      <div class="frag card violet"><p><b>Critical result:</b> \(\sigma_1 = 64.6\) MPa and \(\sigma_3 = -5.9\) MPa at the surface by bearing B, and the paddle moves 3.40 mm, 68 percent of its clearance. The stress is modest for steel; the deflection is the check that is close.</p></div>
+      <p class="frag mini">L16 turns this stress state into one number to compare with the steel's yield strength.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Example 2: a lathe bar">
+  <h2>Example 2: a 300 N cutting force pushes a 25 mm bar, turned between centers 400 mm apart, away from the tool</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-lathe-cad.png"
+        alt="CAD model of a lathe set-up: a 25 mm bar 400 mm long between a headstock center and a tailstock center, with a cutting tool 100 mm from the tailstock center pushing the bar away with 300 N"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col" style="flex:0 0 500px">
+      <div class="card blue"><p><b>Given.</b> Steel bar, \(d = 25\) mm, between a headstock center and a tailstock center \(l = 400\) mm apart, which act as simple supports. \(F = 300\) N. <span style="white-space:nowrap">\(EI = 3.969 \times 10^9\ \text{N mm}^2\),</span> as in Example 1.</p></div>
+      <div class="card"><p><b>Find.</b> How far oversize the diameter is cut with the tool 100 mm from the tailstock center, and the largest diameter error along the bar.</p></div>
+      <div class="card"><p><b>Assumptions.</b> The centers do not move, and the cutting force is constant along the cut. The diameter comes out oversize by twice the bar's movement under the tool.</p></div>
+      <div class="q"><p><b>Q:</b> Where along the bar will the diameter error be largest?</p></div>
+      <div class="frag a"><p>With the tool at midspan: \(a^2 b^2\) is largest when <span style="white-space:nowrap">\(a = b = l/2\).</span> The error is zero at the centers, where the bar cannot move.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="The error under the tool">
+  <h2>With the tool 100 mm from the tailstock center, the bar moves 0.0567 mm under it and the diameter comes out 0.113 mm oversize</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l14-deck-lathe-model-step1.png" alt="The bar as a simple span of 400 mm between the headstock and tailstock centers, with the 300 N cutting force 300 mm from the headstock center and 100 mm from the tailstock center">
+        <img class="frag" data-step="1" src="../../../assets/figures/l14-deck-lathe-model-step2.png" alt="The deflected bar, which moves 0.0567 mm under the tool">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py; deflection exaggerated.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <p class="mini">\(a = 300\) mm and \(b = 100\) mm. Under the tool:</p>
+        <div class="eq small">\(|y| = \dfrac{F a^2 b^2}{3EIl}\)</div>
+        <div class="eq small" style="margin-top:8px">\(= \dfrac{(300)(300)^2(100)^2}{3(3.969 \times 10^9)(400)} = 0.0567\ \text{mm}\)</div></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <div class="eq small">\(2(0.0567) = 0.113\ \text{mm}\)</div>
+        <p class="mini">The diameter error there: twice the movement.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="The error along the bar">
+  <h2>As the tool travels, the error peaks at midspan at 0.202 mm, so the bar comes out barrel-shaped</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-lathe-error.png"
+        alt="Diameter error against tool position along the bar: zero at both centers, 0.113 mm with the tool 100 mm from the tailstock center, and largest, 0.202 mm, at midspan"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag step" data-step="1"><span class="n">3</span><div>
+        <p class="mini">\(a^2 b^2\) is largest when \(a = b = l/2\), so the error is largest with the tool at midspan:</p>
+        <div class="eq small">\(2\,\dfrac{F l^3}{48EI} = 2\,\dfrac{(300)(400)^3}{48(3.969 \times 10^9)}\)</div>
+        <div class="eq small" style="margin-top:8px">\(= 2(0.1008) = 0.202\ \text{mm}\)</div></div></div>
+      <div class="frag card violet" data-step="2"><p><b>Critical result:</b> 0.113 mm oversize at the tool and 0.202 mm at midspan: true at the centers and fattest in the middle. A steady rest under the middle of the bar, or a lighter finishing cut, reduces the error; <a href="../l15-indeterminate.html">L15</a> shows what holding one end in a chuck does.</p></div>
+      <div class="q"><p><b>Q:</b> Why must the error curve be symmetric about midspan?</p></div>
+      <div class="frag a" data-step="3"><p>A force at \(a\) from one center moves the bar under it as much as a force at \(a\) from the other. The error is zero at the centers, where the bar cannot move.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-menu="Check yourself 1: torque reversed">
+  <h2>Q: The mixer runs in reverse, so its torque changes direction. What happens to the principal stresses at the critical point?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-mohr-symbols.png"
+        alt="Mohr's circle for the shaft's surface element: point X at sigma x and the counterclockwise shear below the axis, point Y at zero and the clockwise shear above it, and the principal stresses where the circle crosses the sigma axis"></div>
+      <p class="credit">Course figure, make_deck_figures.py, drawn to Shigley's convention: clockwise shear plotted up.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Example 1: \(\sigma_x = 58.7\) MPa, \(\tau_{xy} = 19.6\) MPa, giving \(\sigma_1 = 64.6\) MPa and \(\sigma_3 = -5.9\) MPa at \(\phi_p = 16.8^\circ\).</p></div>
+      <div class="frag a"><p>Their values do not change: \(\sigma_1 = 64.6\) MPa and \(\sigma_3 = -5.9\) MPa, because \(\tau_{xy}\) enters \(R\) squared. Only the principal direction changes: \(\sigma_1\) is now turned 16.8° from the shaft axis to the other side.</p></div>
+      <div class="frag card"><p>On the circle, X and Y swap sides of the \(\sigma\) axis; the circle itself is the same.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-menu="Check yourself 2: a 30 mm shaft">
+  <h2>Q: The mixer's shaft is changed to <span style="white-space:nowrap">\(d = 30\)</span> mm, with everything else the same. Find the new <span style="white-space:nowrap">\(\sigma_1\)</span> and the paddle's deflection</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 600px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-mixer-deflection.png"
+        alt="The 25 mm mixer shaft's deflection: 0.68 mm from the tilt in the bearings plus 2.72 mm from the overhang bending, 3.40 mm against the 5 mm clearance"></div>
+      <p class="credit">Course figure, make_deck_figures.py; the 25 mm shaft of Example 1.</p>
+    </div>
+    <div class="col">
+      <div class="frag a" data-step="1"><p>Stress scales with \(1/d^3\) and deflection with \(1/d^4\).</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sigma = 34.0\ \text{MPa}, \qquad \tau = 11.3\ \text{MPa}\)</div>
+        <div class="eq small" style="margin-top:8px">\(\sigma_1 = 17.0 + \sqrt{17.0^2 + 11.3^2} = 37.4\ \text{MPa}\)</div>
+        <p class="gloss">which is \(64.6\,(25/30)^3\).</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(|y_C| = 3.40\,(25/30)^4 = 1.64\ \text{mm}\)</div>
+        <p class="gloss">a third of the clearance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-menu="Check yourself 3: the largest deflection">
+  <h2>Q: With the tool 100 mm from the tailstock center, where is the bar's largest deflection, and does it matter for the cut?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l14-deck-lathe-model-step2.png" alt="The deflected bar between centers, which moves 0.0567 mm under the tool 100 mm from the tailstock center">
+        <img class="frag" data-step="1" src="../../../assets/figures/l14-deck-lathe-model-step3.png" alt="The bar's lowest point, 0.0704 mm, lies 223.6 mm from the headstock center, in the longer segment">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py; deflection exaggerated.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag a" data-step="1"><p>In the longer segment, at <span style="white-space:nowrap">\(x = \sqrt{(400^2 - 100^2)/3} = 223.6\) mm</span> from the headstock center:</p>
+        <div class="eq small">\(|y_{\max}| = \dfrac{F b (l^2 - b^2)^{3/2}}{9\sqrt{3}\,EIl} = 0.0704\ \text{mm}\)</div></div>
+      <div class="frag a" data-step="2"><p>It does not set the diameter: the tool cuts only where it is, so only the 0.0567 mm under the tool matters.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-menu="Lecture page and reading">
+  <h2>The lecture page holds both examples in full, and Shigley Sections 3-6 and 3-12 hold the theory behind them</h2>
+  <div class="body">
+    <div class="col narrow" style="flex:0 0 330px">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a Mohr's circle on the left page and a twisted shaft on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <path d="M50 250 H190 M80 180 V320" stroke="#9aa3b5" stroke-width="3"/>
+        <circle cx="125" cy="250" r="48" fill="none" stroke="#7252a6" stroke-width="4"/>
+        <g stroke="#9aa3b5" stroke-width="3"><path d="M238 124 H366"/><path d="M238 157 H366"/></g>
+        <path d="M240 230 H370 V290 H240 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+        <path d="M262 230 L282 290 M302 230 L322 290 M342 230 L362 290" stroke="#166487" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card green reading"><b>This lecture in full</b><br>
+        The <a href="../l14-combined-loading.html">Lecture 14 page</a>: the equations, both worked examples step by step, the check-yourself answers and the equation summary. The <a href="../index.html">Week 6 page</a>: the week's goals, reading, lectures and homework.</div>
+      <div class="card violet reading"><b>Required: Mohr's circle for plane stress</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/32[data-uuid-fe39aedd869749f2bd84000a848c1a7e]/2[data-uuid-76624eabb9334c899f48777524fe3dde]/1:9[e%203%2C%E2%80%934]">Example 3-4, p. 104</a>: the circle's construction and its sign convention for shear.</div>
+      <div class="card blue reading"><b>Required: torsion</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>: the shear stress in a round shaft, \(\tau = Tr/J\).</div>
+      <div class="card amber reading"><b>Deflection cases</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a>: the simple-supports cases with an intermediate load and an overhanging load.</div>
+      <p class="mini">The Shigley links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1 style="font-size:36px">Find the critical point for stress and the working point for deflection, both from one free body</h1>
+  <table style="font-size:15px;margin-top:16px;max-width:1184px">
+    <thead><tr><th style="padding:5px 9px">Name</th><th style="padding:5px 9px">Equation</th><th style="padding:5px 9px">Used for</th><th style="padding:5px 9px">Applies when</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:4px 9px">Bending stress, solid round shaft</td><td style="padding:4px 9px;white-space:nowrap">\(\sigma = \dfrac{32M}{\pi d^3}\)</td><td style="padding:4px 9px">normal stress at the surface</td><td style="padding:4px 9px">elastic, away from stress raisers</td></tr>
+      <tr><td style="padding:4px 9px">Torsional shear, solid round shaft</td><td style="padding:4px 9px;white-space:nowrap">\(\tau = \dfrac{16T}{\pi d^3}\)</td><td style="padding:4px 9px">shear stress at the surface</td><td style="padding:4px 9px">same</td></tr>
+      <tr><td style="padding:4px 9px">Mohr's circle</td><td style="padding:4px 9px;white-space:nowrap">\(C = \dfrac{\sigma_x + \sigma_y}{2}, \quad R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</td><td style="padding:4px 9px">in-plane principal stresses \(C \pm R\)</td><td style="padding:4px 9px">plane stress</td></tr>
+      <tr><td style="padding:4px 9px">Principal direction</td><td style="padding:4px 9px;white-space:nowrap">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}\)</td><td style="padding:4px 9px">angle from \(x\) to a principal direction</td><td style="padding:4px 9px">plane stress</td></tr>
+      <tr><td style="padding:4px 9px">Largest shear stress</td><td style="padding:4px 9px;white-space:nowrap">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</td><td style="padding:4px 9px">shear on the critical plane</td><td style="padding:4px 9px">any stress state, principal stresses ordered</td></tr>
+      <tr><td style="padding:4px 9px">Overhang deflection</td><td style="padding:4px 9px;white-space:nowrap">\(y_C = -\dfrac{F a^2 (l + a)}{3EI}\)</td><td style="padding:4px 9px">movement of an overhung paddle, impeller or gear</td><td style="padding:4px 9px">simple supports, force at the overhang's end</td></tr>
+      <tr><td style="padding:4px 9px">Deflection under an off-center force</td><td style="padding:4px 9px;white-space:nowrap">\(y = -\dfrac{F a^2 b^2}{3EIl}\)</td><td style="padding:4px 9px">movement at the point of the force</td><td style="padding:4px 9px">simple supports, \(a + b = l\)</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:10px;max-width:1184px">\(M\): bending moment. \(T\): torque. \(d\): diameter. \(\sigma_1 \ge \sigma_2 \ge \sigma_3\): principal stresses. \(F\): force. \(l\): span or bearing spacing. \(a\), \(b\): distances. \(EI\): bending stiffness. \(y\): deflection, positive up. Full examples on the <a href="../l14-combined-loading.html">lecture page</a>; the rest of the week on the <a href="../index.html">week page</a>.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+// Slide 12: move the box along the shelf. Shigley Table A-9, simple supports with an
+// intermediate load, with l = 1 and the load a from the left support (a <= l/2).
+(function(){
+"use strict";
+var input=document.getElementById("boxpos");
+if(!input)return;
+var X0=50,X1=590,Y0=80,DEPTH=120;
+function y(x,a){var b=1-a;
+  return x<=a ? b*x*(x*x+b*b-1) : a*(1-x)*(x*x+a*a-2*x);}
+function px(x){return X0+(X1-X0)*x;}
+function draw(){
+  var a=0.05*parseInt(input.value,10);
+  var u=Math.sqrt((1-a*a)/3), xs=1-u, ymax=y(xs,a);
+  var d="";
+  for(var i=0;i<=120;i++){var x=i/120;
+    d+=(i?"L":"M")+px(x).toFixed(1)+" "+(Y0+DEPTH*y(x,a)/ymax).toFixed(1);}
+  document.getElementById("shelfcurve").setAttribute("d",d);
+  var yb=Y0+DEPTH*y(a,a)/ymax;
+  // The box rests on the highest point of the curve under its 44 px width, so the
+  // sloping shelf never cuts through it.
+  var half=22/(X1-X0), top=yb;
+  for(var j=-4;j<=4;j++){var xx=Math.min(1,Math.max(0,a+half*j/4));top=Math.min(top,Y0+DEPTH*y(xx,a)/ymax);}
+  var box=document.getElementById("shelfbox");
+  box.setAttribute("x",(px(a)-22).toFixed(1));box.setAttribute("y",(top-42).toFixed(1));
+  var bl=document.getElementById("boxline");
+  bl.setAttribute("x1",px(a));bl.setAttribute("x2",px(a));bl.setAttribute("y1",(top-2).toFixed(1));bl.setAttribute("y2",yb);
+  var bd=document.getElementById("boxdot");bd.setAttribute("cx",px(a));bd.setAttribute("cy",yb);
+  var ld=document.getElementById("lowdot");ld.setAttribute("cx",px(xs));ld.setAttribute("cy",Y0+DEPTH);
+  document.getElementById("boxval").textContent=a.toFixed(2);
+  document.getElementById("shelfread").textContent=
+    "Box at "+a.toFixed(2)+" of the span from the left bracket. Lowest point at "+xs.toFixed(3)+
+    " of the span, "+(0.5-xs).toFixed(3)+" of the span from midspan. Sag under the box: "+
+    Math.round(100*y(a,a)/ymax)+" percent of the largest; at midspan: "+Math.round(100*y(0.5,a)/ymax)+" percent.";
+}
+input.addEventListener("input",draw);
+// The deck turns the page on arrow keys; keep them for the slider while it has focus.
+input.addEventListener("keydown",function(e){e.stopPropagation();});
+draw();
+})();
+</script>
+</body>
+</html>
