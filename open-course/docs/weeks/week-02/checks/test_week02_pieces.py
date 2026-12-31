@@ -292,6 +292,14 @@ def phone(browser, base: str, shots: Path):
         shaft.get_by_role("button", name="Check").first.tap()
         expect(shaft.locator(".fb").nth(0)).to_contain_text("Right")
         page.locator(".slide").nth(16).screenshot(path=str(shots / f"phone-{name}-shaft.png"))
+        # The progress panel opens from the button after the last slide.
+        end = page.locator(".deck-end button")
+        end.scroll_into_view_if_needed()
+        end.tap()
+        expect(page.locator("#progress-panel")).to_be_visible()
+        expect(page.locator("#progress-panel")).to_contain_text("Your problem number is 4321")
+        page.keyboard.press("Escape")
+        expect(page.locator("#progress-panel")).to_be_hidden()
         ctx.close()
 
 

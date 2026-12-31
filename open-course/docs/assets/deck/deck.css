@@ -47,7 +47,6 @@
 html:not(.deck-js) .frag{opacity:1;transform:none}
 html:not(.deck-js) .build img.frag{position:relative;margin-top:8px}
 html:not(.deck-js) .deck-tools,
-html:not(.deck-js) .pp-fixed,
 html:not(.deck-js) .step-btn{display:none}
 /* Page view with scripts: answers wait for a tap on the step button. */
 html.deck-pages .frag:not(.shown){display:none}
@@ -59,12 +58,11 @@ html.deck-pages .step-btn[hidden]{display:none}
 
 /* ------------------------------------------------------------ title slide tools */
 .deck-tools{display:flex;gap:10px;margin-top:18px}
-.deck-tools button,.pp-fixed{font:inherit;font-size:15px;padding:7px 13px;border-radius:8px;
+.deck-tools button{font:inherit;font-size:15px;padding:7px 13px;min-height:40px;border-radius:8px;
   border:1.5px solid #91a5de;background:#f4f6fa;color:#000;cursor:pointer}
 .deck-tools button:hover{background:#e6ebf4}
-.pp-fixed{display:none}
-html.deck-pages .pp-fixed{display:block;position:fixed;bottom:10px;right:10px;z-index:50;min-height:40px;
-  font-size:14px;padding:6px 11px;opacity:.92;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.deck-end{display:none}
+html.deck-pages .deck-end{display:flex;padding:18px 18px 40px;margin-top:0}
 .jump button.has-piece::after{content:" (interactive)";color:#7252a6;font-size:13px}
 
 /* ------------------------------------------------------------ 2. pieces */

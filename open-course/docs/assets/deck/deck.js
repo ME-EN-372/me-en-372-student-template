@@ -385,17 +385,19 @@ function closePanel() {
   panel.hidden = true;
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
-// A progress button on the title slide, and a small fixed one in page view.
+// A progress button on the title slide, and one after the last slide in page
+// view. Neither floats over the slides, so no text is ever hidden under it.
 (function () {
-  var title = slides[0];
-  var tools = el("div", { "class": "deck-tools" });
-  var b = el("button", { type: "button" }, "Your progress");
-  b.addEventListener("click", openPanel);
-  tools.appendChild(b);
-  if (title) title.appendChild(tools);
-  var fixed = el("button", { type: "button", "class": "pp-fixed", "aria-label": "Your progress" }, "Progress");
-  fixed.addEventListener("click", openPanel);
-  document.body.appendChild(fixed);
+  function tools(cls) {
+    var t = el("div", { "class": cls });
+    var b = el("button", { type: "button" }, "Your progress");
+    b.addEventListener("click", openPanel);
+    t.appendChild(b);
+    return t;
+  }
+  var title = slides[0], last = slides[slides.length - 1];
+  if (title) title.appendChild(tools("deck-tools"));
+  if (last && last.parentNode) last.parentNode.insertBefore(tools("deck-tools deck-end"), last.nextSibling);
 })();
 
 /* ------------------------------------------------------------ interactive pieces */
