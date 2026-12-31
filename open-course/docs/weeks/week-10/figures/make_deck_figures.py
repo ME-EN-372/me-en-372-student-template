@@ -1,6 +1,8 @@
-"""Stress-element figures for the L28 presentation (matplotlib only).
+"""Redrawn figures for the L26 and L28 presentations (matplotlib only).
 
-Redraws the wall-element build on slide 4 (l28-deck-element-step1.png to
+L26: the design-factor build (l26-deck-design-factor-step1.png and step2.png),
+with the design factor labeled n-bar as on the L26 page and in the deck's
+text. L28: redraws the wall-element build on slide 4 (l28-deck-element-step1.png to
 step5.png) and the bore element on the von Mises slide
 (l28-deck-bore-element.png) into docs/assets/figures/, at the size and in the
 colors of the figures they replace. Every normal stress is drawn in its
@@ -46,6 +48,48 @@ def arrow(ax, start, end, color, lw=2.6, head=22, z=5):
     ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=head,
                                  color=color, lw=lw, shrinkA=0, shrinkB=0,
                                  joinstyle="miter", capstyle="butt", zorder=z))
+
+
+# ------------------------------------------------------------ L26 design factor
+def n_bar(z, c_s, c_sigma):
+    """Ratio of mean strength to mean stress that a target z needs, for normal
+    strength and stress with coefficients of variation c_s and c_sigma."""
+    a = 1 - z**2 * c_s**2
+    return (1 + np.sqrt(1 - a * (1 - z**2 * c_sigma**2))) / a
+
+
+def design_factor(step):
+    fig = plt.figure(figsize=(1152 / 160, 784 / 160), dpi=160)
+    ax = fig.add_axes([276 / 1152, 1 - 651 / 784, (1094 - 276) / 1152, (651 - 125) / 784])
+    z = np.linspace(0, 4, 300)
+    ax.plot(z, n_bar(z, 0.10, 0.10), color=TANGENT, lw=2.8, solid_capstyle="butt", clip_on=False)
+    ax.set_xlim(0, 4)
+    ax.set_ylim(1, 2)
+    ax.set_xticks([0, 4])
+    ax.set_yticks([1, 2])
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color("#283f55")
+    ax.tick_params(colors=INK, labelsize=16)
+    ax.set_xlabel(r"$|z|$, standard deviations of margin", fontsize=17, color=INK, labelpad=6)
+    fig.text(254 / 1152, 1 - 58 / 784, "design\nfactor, " + r"$\bar n$", fontsize=17, color=INK,
+             ha="right", va="center", linespacing=1.3)
+    if step == 1:
+        ax.annotate(r"$C_S = C_\sigma = 0.10$", xy=(3.45, n_bar(3.45, 0.10, 0.10)), xytext=(0.83, 1.79),
+                    fontsize=17, ha="center", va="center", color=INK,
+                    bbox=dict(boxstyle="round,pad=0.35,rounding_size=0.5", fc=CALLOUT_FILL,
+                              ec=CALLOUT_EDGE, lw=1.4),
+                    arrowprops=dict(arrowstyle="-|>", color=CALLOUT_EDGE, lw=1.8, mutation_scale=18,
+                                    shrinkA=0, shrinkB=2))
+    if step == 2:
+        for zz, label in ((2.00, "R = 0.977"), (3.09, "R = 0.999")):
+            nn = n_bar(zz, 0.10, 0.10)
+            ax.plot([zz], [nn], "o", color=PRESSURE, ms=10, zorder=5, clip_on=False)
+            ax.text(zz - 0.12, nn + 0.05, f"${label}$: {nn:.2f}",
+                    color=PRESSURE, fontsize=17, ha="right", va="bottom")
+    fig.savefig(OUT / f"l26-deck-design-factor-step{step}.png", dpi=160, facecolor="white")
+    plt.close(fig)
 
 
 # ------------------------------------------------------------ the wall element
@@ -142,7 +186,10 @@ def bore_element():
 
 
 if __name__ == "__main__":
+    for k in (1, 2):
+        design_factor(k)
     for k in range(1, 6):
         element_figure(k)
     bore_element()
-    print("wrote l28-deck-element-step1.png to step5.png and l28-deck-bore-element.png")
+    print("wrote l26-deck-design-factor-step1.png and step2.png, l28-deck-element-step1.png "
+          "to step5.png and l28-deck-bore-element.png")
