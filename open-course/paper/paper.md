@@ -128,7 +128,7 @@ licenses.
 # Experience of use
 
 These materials were used to teach the course at BYU in Fall 2026. The lab
-handouts show the labs as planned: from Lab 5 on, the finite element labs ran
+handouts show the labs as planned. From Lab 5 on, the finite element labs ran
 in a shorter form, with a walkthrough video and screenshots handed in, and
 Labs 8, 9 and 11 changed exercise, to an engine piston in fatigue, topology
 optimization of a beam, and a gear pair with a slider-crank. The student
