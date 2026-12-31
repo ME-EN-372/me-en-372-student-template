@@ -1,0 +1,133 @@
+ScissorJack:
+  Name: Scissor lab jack (or small automotive scissor jack)
+  Description: 'A 4-6 in steel scissor-style lab jack (or a small automotive scissor jack)
+    whose central screw raises and lowers the platform. This is the demonstration power screw.
+    One per section, the demo is instructor-run under a document camera while teams compute.
+    Choose a steel (not aluminum-platform "optics") jack rated well above the demo weight.
+
+
+    **Instrument limit:** Use the automotive jack, not a laboratory scissor-lift platform.
+    The lab jacks that come back from that search are rated 15 kg (33 lb) and the demonstration
+    puts a 30 lb plate on the platform, which is 91 percent of rating before anyone leans
+    on it. The automotive jack carries the same load at 1 percent of rating and is the machine
+    element Shigley Ch. 8 actually describes.
+
+    '
+  Specs:
+    Type: Screw-driven scissor mechanism
+    Platform travel: ~2-4 in typical
+    Rated load: 3000 lb for the linked automotive jack, far above any load this demonstration
+      uses (including the raised load the instrument-sizing block may call for)
+  Suppliers:
+    Amazon:
+      PartNo: B004PX8BC2 (BIG RED T10152 Torin steel scissor jack, 1.5 ton / 3000 lb, $23.43)
+      Link: https://www.amazon.com/dp/B004PX8BC2
+TorqueScrewdriver:
+  Name: Torque screwdriver, 10-50 in·lb (or low-range torque wrench)
+  Description: '**Dial or beam type, reading from zero**, used to measure the input torque
+    while raising and lowering the load. Drive the jack''s screw through the drive adapter.
+    Read under the document camera so the whole class sees the value.
+
+
+    **A click-type wrench is the wrong instrument here and the demonstration page says so.**
+    A click wrench releases at a set value; it is a setting device, not a meter, and bracketing
+    upward from below is least accurate at the bottom of its range, which is exactly where
+    this measurement lives.
+
+
+    **Instrument limit:** The bolted-joint lab torques to 72 and 96 in-lb (6 and 8 ft-lb).
+    A 1/2 in drive 10-150 ft-lb wrench cannot be set that low at all, its bottom stop is above
+    both test points. Inch-pound wrench or no data.
+
+
+    **The supplier line below is the wrong instrument for this activity, and it is synced
+    from the shared parts catalog, so it is not corrected here.** The linked 20-200 in-lb
+    click wrench is right for the bolted-joint lab and cannot read this demonstration. At
+    the 30 lb load in this bill of materials, an effective lead near 0.1 in per turn and an
+    efficiency near 25 % put the raising torque at about **1.9 in-lb**, ten times below that
+    wrench''s lowest setting; a 0-50 in-lb dial screwdriver reading to plus or minus 6 percent
+    of full scale gives plus or minus 3 in-lb on the same reading. The fixes, worked through
+    with the class on the demonstration page, are to raise the load (200 lb puts the torque
+    near 13 in-lb) or to measure torque as force times lever arm on a 5 lb spring scale.
+    Decide which before ordering, because it changes what you order.
+
+    '
+  Specs:
+    Type: Dial or beam, reading from zero. Not click-type; a click wrench is a setting device
+      rather than a meter, and is least accurate at the bottom of its range.
+    Range: Choose it against the sizing calculation on the demonstration page, not from this
+      line
+    Drive: 1/4-in hex, through the drive adapter
+  Suppliers:
+    Harbor Freight:
+      PartNo: Item 63881 (Pittsburgh Pro 1/4 in drive, 20-200 in-lb, $15.99)
+      Link: https://www.harborfreight.com/14-in-drive-20-to-200-in-lb-click-torque-wrench-63881.html
+DriveAdapter:
+  Name: Drive adapter, 1/4 in hex to the jack's screw drive
+  Description: 'A short socket or bit that couples the torque instrument to whatever the jack
+    screw actually presents, usually a 3/4 in or 7/8 in hex on the crank end, sometimes a
+    formed loop. Listed separately because it is the piece that decides whether the instrument
+    can be fitted at all, and because it varies with the jack: check it against the jack in
+    hand before class rather than on the day. Any hardware-store socket and 1/4 in adapter.
+    **No purchase link needed.**
+
+    '
+  Specs:
+    Fit: Match to the jack's crank drive; verify with the jack in hand
+KnownWeight:
+  Name: Known weight, 20-40 lb
+  Description: 'Standard weight plates (20-40 lb) or a jug of sand of known weight, placed
+    on the jack platform as the load F. Borrowable from a gym or weighed on any scale, **no
+    purchase needed**; if buying, any sporting-goods supplier stocks weight plates (search
+    "25 lb weight plate"). Confirm the weight on a scale and write it on masking tape stuck
+    to the plate.
+
+    '
+  Specs:
+    Weight: 20-40 lb, known to ±0.5 lb, as written. See the sizing note.
+    Sizing note: 'Read the instrument-sizing block on the demonstration page before settling
+      on a load. At 30 lb the raising torque is around 1.9 in-lb, which no torque wrench in
+      the ordinary range can read. Raising the load to about 200 lb brings the torque to
+      roughly 13 in-lb and makes the measurement possible, and the jack is rated 3000 lb so
+      the jack is not the constraint. The bench is, so decide the load with the instructor
+      before class rather than on the day.'
+Caliper:
+  Name: Digital caliper, 6 in
+  Description: 'Digital caliper used in the screw-forensics step to measure the screw''s major
+    and minor diameters (mean diameter is their average) and to check the axial distance the
+    nut advances per revolution. Shared from the Tier-2 instrument set.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-6 in / 0-150 mm
+    Resolution: 0.0005 in / 0.01 mm
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+ThreadGauge:
+  Name: Thread pitch gauge (SAE + metric)
+  Description: 'Leaf-type screw pitch gauge used to confirm the thread pitch and (with a straight-on
+    look at the profile) the thread form, Acme (29° trapezoidal), square, or V (UNC/metric).
+    Optional if the caliper measurement of advance-per-revolution is clean. **No specific
+    product link**, any SAE+metric leaf gauge works; search "thread pitch gauge SAE metric"
+    at Amazon or a local hardware supplier (~$8, $12).
+
+    '
+  Specs:
+    Coverage: SAE + metric pitches, leaf type
+Ruler:
+  Name: Steel rule or tape measure
+  Description: 'Used to measure the platform height before and after a counted number of handle
+    turns, this gives the effective lead at the load, which the scissor linkage makes different
+    from the screw lead. Any rule or tape readable to 1/32 in (1 mm) works; most labs already
+    have one. **No purchase link needed.**
+
+    '
+  Specs:
+    Resolution: 1/32 in (1 mm) or better

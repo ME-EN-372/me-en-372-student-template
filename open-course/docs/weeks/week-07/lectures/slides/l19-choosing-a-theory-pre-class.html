@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L19 pre-class: choosing a static failure theory</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+
+table.six td{font-size:17px}
+table.six td:first-child{width:42%}
+table.six td span.frag{color:#24784c;font-weight:600}
+
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Choosing a static failure theory from two questions about the material</h1>
+  <p class="sub">ME EN 372, Lecture 19, pre-class for Friday, October 16</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M195 14 L235 40 L195 66 L155 40 Z" fill="#fff8e1" stroke="#c98f00" stroke-width="3"/>
+    <path d="M170 56 L95 120 M220 56 L295 120" stroke="#8a8a8a" stroke-width="3"/>
+    <rect x="45" y="120" width="100" height="40" rx="8" fill="none" stroke="#166487" stroke-width="4"/>
+    <rect x="245" y="120" width="100" height="40" rx="8" fill="none" stroke="#7252a6" stroke-width="4"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="An anti-roll bar: the question">
+  <h2>Q: Rate a steel anti-roll bar with a brittle theory. How far off is the rating?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The underside of a car, with a red steel anti-roll bar running across it</div></div>
+      <p class="credit">Photo: Nick Ares, <a href="https://commons.wikimedia.org/wiki/File:88_IROC_Painted_Rear_Sway_Bar.jpg">88 IROC Painted Rear Sway Bar</a>, CC BY-SA 2.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>When the car leans, the ends of the bar move opposite ways and its middle is twisted: pure shear, \(\sigma_1 = \tau\) and \(\sigma_3 = -\tau\).</p></div>
+      <div class="q"><p><b>Q:</b> The maximum-normal-stress theory says the bar fails when \(\sigma_1\) reaches the strength. Is its rating for this steel bar close, too low, or too high?</p></div>
+      <p class="mini">The deck answers it after the two questions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="A plastic fork">
+  <h2>A plastic fork whitens and stays bent before it snaps: it warns you first</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../../assets/figures/l19-deck-fork-step1.png" alt="A plastic fork seen from above">
+  <img class="frag" data-step="1" src="../../../../assets/figures/l19-deck-fork-step2.png" alt="The outer tine bent sideways, white at the bend, and staying bent">
+  <img class="frag" data-step="2" src="../../../../assets/figures/l19-deck-fork-step3.png" alt="Bent further, the tine snaps at the white bend">
+</div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Bend one tine of a disposable plastic fork until it breaks. What happens before it snaps?</p></div>
+      <div class="frag a" data-step="1"><p>The bend turns white and the tine keeps a permanent set. The plastic yields first, the behavior of the ductile family.</p></div>
+      <div class="frag card" data-step="2"><p>A mug gives no such warning, and neither does a steel plate below its transition temperature. That difference is the first question of the flowchart.</p></div>
+      <p class="frag mini" data-step="2">A polymer's strength depends on the loading rate and the temperature, so the metal theories only approximate it; the fork shows the behavior.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="The first question">
+  <h2>The first question is the strain at fracture: about 5 percent splits ductile from brittle</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: MEchanicsSimplified (Dr. G), <a href="https://youtu.be/-2YgORWSqvc?t=447">Why Do Machine Parts Fail? Failure Theories You Should Know</a>, 7:27 to 7:51.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Which number decides whether the ductile or the brittle theories apply, and where does it come from?</p></div>
+      <div class="frag a"><p>The true strain at fracture, \(\varepsilon_f\), from a tension test. At least 0.05: ductile, with a usable yield strength. Below it: brittle.</p></div>
+      <p class="frag src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/210[data-uuid-157c0bf43d7d4b0aa6468fd8ec9f1008]!/4">Shigley Section 5-3, p. 259</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Two questions">
+  <h2>Two questions pick the theory: does it yield, and are its tensile and compressive strengths roughly equal?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../../assets/figures/l19-deck-flowchart-step1.png" alt="First question: is the strain at fracture at least 0.05?">
+  <img class="frag" data-step="1" src="../../../../assets/figures/l19-deck-flowchart-step2.png" alt="Ductile branch: equal strengths lead to distortion energy, or maximum shear stress if conservative; unequal strengths to ductile Coulomb-Mohr">
+  <img class="frag" data-step="2" src="../../../../assets/figures/l19-deck-flowchart-step3.png" alt="Brittle branch: modified Mohr, or brittle Coulomb-Mohr if conservative">
+</div></div>
+    </div>
+    <div class="col narrow">
+      <p class="gloss" style="border-top:none">\(S_{yt}\), \(S_{yc}\): yield strengths in tension and compression. Steels and most aluminum alloys: both equal.</p>
+      <div class="frag card blue" data-step="1"><p class="mini"><b>Ductile, equal strengths:</b> distortion energy for the best estimate; maximum shear stress as the conservative bound. The best estimate is never more than 15.5 percent higher.</p></div>
+      <div class="frag card violet" data-step="2"><p class="mini"><b>Brittle:</b> modified Mohr for the best estimate; Coulomb-Mohr as the conservative bound. How much higher the best estimate is depends on the stress state: not at all in tension alone, 17 percent for the Lecture 18 cast base, 28 percent in pure torsion (31 against 24.1 kpsi).</p></div>
+      <p class="frag mini" data-step="2">Ductile Coulomb-Mohr, for ductile materials with unequal strengths, is in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/216[data-uuid-48a6d8cd670c400c90992abccfb5310b]!/4">Shigley Section 5-6, p. 267</a>; this course does not work it with numbers.</p>
+      <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/226[data-uuid-69a26e135e2a405ebc278589a2e40d86]!/4/2[data-uuid-d66ca7131eeb45cb883a4fbdb3eb3a83]/8[data-uuid-735b3e816ce54b51840be4fd5cd55f37]/3:106[ail%2Cure]">Shigley Section 5-11, p. 278</a>, Figure 5-21</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="The wrong family">
+  <h2>The brittle theory rates the steel bar 73 percent too high, on the unsafe side</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Modern Engineering Professor, <a href="https://youtu.be/cPTqfF9G_Q0?t=26">Comparing Failure Theories with Experiment</a>, 0:26 to 0:50.</p>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock"><p class="lead">Pure shear, \(\sigma_1 = \tau\):</p>
+        <div class="eq small">maximum normal stress: \(\tau = S_y\)</div>
+        <div class="eq small">distortion energy: \(\tau = 0.577\,S_y\)</div></div>
+      <div class="frag a"><p>\(1/0.577 = 1.73\): the brittle theory lets the bar carry 73 percent more torque than it can. In the fourth quadrant, test points on ductile metals fall inside its square.</p></div>
+      <div class="frag callout"><p>A theory from the wrong family is not merely conservative or generous: here it is unsafe. Classify the material first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="A hole in steel and in acrylic">
+  <h2>Under one static load, a small hole costs a steel strip 5 percent of its strength and acrylic 67 percent</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../../assets/figures/l19-deck-hole-step1.png" alt="Elastic stress across half the strip: three times the nominal stress at the hole edge, where it first reaches the yield strength">
+  <img class="frag" data-step="1" src="../../../../assets/figures/l19-deck-hole-step2.png" alt="With more load the edge region is capped at the yield strength and the stress spreads outward">
+  <img class="frag" data-step="2" src="../../../../assets/figures/l19-deck-hole-step3.png" alt="At collapse the whole net section carries the yield strength: the nominal stress is 0.95 times the yield strength">
+  <img class="frag" data-step="3" src="../../../../assets/figures/l19-deck-hole-step4.png" alt="The collapse state: nominal stress 0.95 times the yield strength">
+</div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> A 2.5 mm hole in a 50 mm strip triples the peak stress, \(K_t \approx 3\) (Lecture 7). Does it cut the static strength of a steel strip and of an acrylic strip to a third?</p></div>
+      <p class="frag gloss" data-step="1">Acrylic is brittle: it fractures at the hole edge when \(K_t \sigma_{\text{nom}}\) reaches \(S_{ut}\), at a third of its plain strength. \(\sigma_{\text{nom}}\): the stress away from the hole.</p>
+      <div class="frag a" data-step="3"><p>Only the acrylic's. The steel yields at the edge and the load moves outward, until the whole net section carries \(S_y\): 95 percent of the plain strength. A brittle part feels the full effect of a stress concentration, because nothing yields to blunt the peak.</p></div>
+      <p class="frag mini" data-step="3">So for a ductile part under one static load, \(K_t\) is usually left out (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">Shigley Section 5-2, p. 257</a>). Under repeated loads it is not: Lecture 21 on Wednesday, October 21.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="A steel bracket pin">
+  <h2>A 1018 steel bracket pin: distortion energy gives \(n = 1.95\), and the fillet is left out</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../../assets/figures/l19-deck-pin-steel-step1.png" alt="The steel pin's stress state inside both ductile envelopes">
+  <img class="frag" data-step="1" src="../../../../assets/figures/l19-deck-pin-steel-step2.png" alt="Its load line meets the hexagon at n equal to 1.87">
+  <img class="frag" data-step="2" src="../../../../assets/figures/l19-deck-pin-steel-step3.png" alt="and the ellipse at 1.95">
+</div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini">Critical element: \(\sigma_x = 24\) kpsi, \(\tau_{xy} = 8\) kpsi. Cold-drawn 1018 steel, \(S_y = 54\) kpsi (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>). A fillet nearby has \(K_t = 2\). Required: \(n \ge 1.8\).</p></div>
+      <div class="q"><p><b>Q:</b> Answer the two questions first. Which theory, and what do you do about the fillet?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma' = \left(24^2 + 3(8)^2\right)^{1/2} = 27.7\ \text{kpsi}\)</div>
+        <div class="eq small">\(n = 54/27.7 = 1.95\)</div>
+        <p class="gloss">Ductile and equal strengths: distortion energy.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sigma_A, \sigma_B = 12 \pm 14.4 = 26.4,\ -2.4\ \text{kpsi}\)</div>
+        <div class="eq small">\(n = \dfrac{54}{26.4 - (-2.4)} = 1.87\)</div>
+        <p class="gloss">Maximum shear stress, the conservative check.</p>
+      </div>
+      <div class="frag a" data-step="3"><p>Both clear 1.8, so the verdict does not depend on the theory. The fillet is left out: a ductile part under one static load.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="The same bracket pin in gray iron">
+  <h2>Cast in gray iron, the same bracket pin is rejected: the fillet drops \(n\) to 0.59</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../../assets/figures/l19-deck-pin-iron-step1.png" alt="The pin's nominal stress state near the flat branch of the brittle envelopes">
+  <img class="frag" data-step="1" src="../../../../assets/figures/l19-deck-pin-iron-step2.png" alt="Modified Mohr: n equal to 1.17 on the nominal stresses">
+  <img class="frag" data-step="2" src="../../../../assets/figures/l19-deck-pin-iron-step3.png" alt="At the fillet both principal stresses double, far outside the envelope">
+</div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Same geometry and loads, cast in grade 30 gray iron (\(S_{ut} = 31\), \(S_{uc} = 109\) kpsi) to save money. Approve it?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(|\sigma_B/\sigma_A| = 0.09 \le 1\)</div>
+        <div class="eq small">\(n = S_{ut}/\sigma_A = 31/26.4 = 1.17\)</div>
+        <p class="gloss">Brittle and unequal strengths: modified Mohr, flat branch. Coulomb-Mohr gives 1.14.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(K_t \sigma_A = 2(26.4) = 52.8\ \text{kpsi}\)</div>
+        <div class="eq small">\(n = 31/52.8 = 0.59\)</div>
+        <p class="gloss">A brittle part takes the full \(K_t\). One \(K_t\) on both \(\sigma_x\) and \(\tau_{xy}\) doubles both principal stresses.</p>
+      </div>
+      <div class="frag a" data-step="3"><p>Rejected: the fillet drops \(n\) below 1, so the casting would crack at the fillet on the first full load. Steel 1.95, gray iron 0.59, mostly from the \(K_t\) the steel bracket pin could leave out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Try it: six parts">
+  <h2>Q: Which theory would you use for each of these six parts? Decide, then reveal each row</h2>
+  <div class="body">
+    <div class="col" style="flex:1.05">
+      <table class="six">
+        <thead><tr><th>Part</th><th>Your call</th></tr></thead>
+        <tbody>
+          <tr><td>Steel bolt, checked for its tightening load</td><td><span class="frag">Distortion energy: ductile, equal strengths</span></td></tr>
+          <tr><td>Gray-iron engine block wall</td><td><span class="frag">Modified Mohr; Coulomb-Mohr to be conservative</span></td></tr>
+          <tr><td>Ceramic mug handle</td><td><span class="frag">Brittle: modified Mohr or Coulomb-Mohr</span></td></tr>
+          <tr><td>Aluminum handlebar, first yield</td><td><span class="frag">Distortion energy: ductile, equal strengths</span></td></tr>
+          <tr><td>Steel deck plate at \(-2\ ^\circ\text{C}\), at a square corner</td><td><span class="frag">Treat it as brittle and keep \(K_t\): the cold steel may be below its transition</span></td></tr>
+          <tr><td>Polystyrene fork</td><td><span class="frag">Ductile family, since it whitens first; the theories only approximate a polymer</span></td></tr>
+        </tbody>
+      </table>
+      <div class="card"><p>Ask both questions of the material as it is used: at its temperature, with its notches, under its load. In class on Friday, October 16, you do this with real broken parts and defend each call.</p></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l19-deck-flowchart-step3.png"
+        alt="The selection flowchart: strain at fracture, then equal strengths, then conservative or not"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 5-11 sets out the selection, and Section 5-2 the rule for stress concentrations</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Selection of failure criteria</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/226[data-uuid-69a26e135e2a405ebc278589a2e40d86]!/4/2[data-uuid-d66ca7131eeb45cb883a4fbdb3eb3a83]/8[data-uuid-735b3e816ce54b51840be4fd5cd55f37]/3:106[ail%2Cure]">Section 5-11, p. 278</a>, with the flowchart, Figure 5-21.</div>
+      <div class="card amber reading"><b>When a stress concentration counts</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">Section 5-2, p. 257</a>; the \(K_t\) charts are in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Table A-15, p. 1060</a>, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">Section 3-13, p. 136</a>.</div>
+      <div class="card violet reading"><b>The summaries to compare</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/218[data-uuid-85c248449c274d00aef2eabad05163b5]!/4">Section 5-7, Failure of ductile materials summary, p. 270</a>, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/224[data-uuid-b23f1b20c2714e8b888c9212265a085b]!/4">Section 5-10, Failure of brittle materials summary, p. 277</a>.</div>
+      <div class="card reading"><b>Strengths</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>, for steels; Table A-24, Appendix A, for gray cast iron.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Classify the material, choose the theory, decide about \(K_t\), then report \(n\)</h1>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1150px">
+    <div class="card blue" style="flex:1">
+      <div class="eq small">\(n = \dfrac{S_y}{\sigma'}\) or \(n = \dfrac{S_y}{\sigma_1 - \sigma_3}\)</div>
+      <p class="mini">Ductile (\(\varepsilon_f \ge 0.05\)), equal strengths: distortion energy, or maximum shear stress to be conservative.</p>
+    </div>
+    <div class="card violet" style="flex:1">
+      <div class="eq small">\(n = \dfrac{S_{ut}}{\sigma_A}\) or \(\dfrac{\sigma_A}{S_{ut}} - \dfrac{\sigma_B}{S_{uc}} = \dfrac{1}{n}\)</div>
+      <p class="mini">Brittle: modified Mohr (its flat branch shown), or Coulomb-Mohr to be conservative.</p>
+    </div>
+    <div class="card amber" style="flex:0.8">
+      <div class="eq small">\(\sigma_{\max} = K_t\,\sigma_{\text{nom}}\)</div>
+      <p class="mini">Applied in full to brittle parts; usually left out for a ductile part under one static load.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">Every theory here assumes a load applied once and held. Lecture 20 on Monday, October 19 starts on loads that repeat.</p>
+  <p class="sub" style="font-size:18px;margin-top:6px">For the Week 7 check-in, read this before Monday, October 12 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>

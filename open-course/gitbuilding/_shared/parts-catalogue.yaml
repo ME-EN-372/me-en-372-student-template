@@ -1,0 +1,878 @@
+# Verified supplier catalog for the hands-on tutorial bills of materials.
+#
+# Why this file exists
+# --------------------
+# Every tutorial used to carry its own supplier link, copied from whatever the
+# bill of materials said on the day the tutorial was written. On 2026-08-15,
+# 15 of the 21 distinct Amazon links in those tutorials were dead and 3 more
+# had been reassigned to unrelated products: the Tootsie Roll listing served a
+# slow cooker, and the "110 lb luggage scale" served an 11 lb kitchen scale.
+# That is Edison finding C-13, and it is a link-rot problem, not a one-off
+# mistake. Amazon ASINs get delisted and reissued constantly.
+#
+# So supplier information lives here once, and `scripts/sync_tutorial_boms.py`
+# pushes it into every `gitbuilding/*/Parts.yaml` that needs it. Fixing a rotted
+# link is then a one-line edit here rather than a hunt through 32 projects.
+#
+# Rules
+# -----
+# * `Spec` is authoritative, the link is not. When a link dies, search the spec
+#   and substitute. Never bulk-order against an ASIN without re-reading the
+#   title first.
+# * `verified` is the date the live page was fetched and its title read. Do not
+#   copy a date forward without re-fetching: that is how the stale set survived
+#   three months of edits.
+# * `verified_from` records where the fetch came from. Amazon serves the GitHub
+#   runner a mix of real pages, robot interstitials that return HTTP 200 with no
+#   product, and spurious 404s, so runner results are not trustworthy. The Pi
+#   egresses from a BYU campus address and returns clean Amazon and Uline pages.
+#   `pi-headed` means the page was opened in the Pi's own desktop Chromium
+#   (see `scripts/pi/headed_fetch.py`), which reads two vendors that no plain
+#   fetch can reach.
+# * Never record a bare search URL as a supplier link. A search returns a
+#   different product every month, and on 2026-08-15 two of them returned the
+#   wrong class of tool entirely (a bolt-size checker instead of a pitch gauge,
+#   a 33 lb lab platform instead of a jack that holds the demonstration load).
+# * `qty_basis` (optional) is the basis every step reference to this item must
+#   state in its `Qty`. Edison finding C-16: a line reading `Qty: 1` next to a
+#   sentence saying everyone within arm's reach wears these orders one pair for
+#   a section of ninety. Twenty-two such lines were corrected by hand across
+#   twelve activities on 2026-08-15, and this field is what stops the
+#   twenty-third from being written. Two forms:
+#     qty_basis: per student   the quantity must contain that exact phrase
+#     qty_basis: required      the quantity must state some basis, any of
+#                              per student / per team / per station /
+#                              per section / per kit / per class
+#   `python scripts/check_tutorial_boms.py --check --only basis` enforces it.
+#   Personal protective equipment always carries one, because it is worn rather
+#   than shared. A shared instrument does not need one: a scale that three pairs
+#   pass between them is genuinely `Qty: 1`.
+#
+# Re-check with:  python scripts/validate_supplier_links.py --via-pi
+
+meta:
+  last_full_verification: 2026-08-15
+  method: >
+    Live page fetch through the course Raspberry Pi (campus IP), reading the
+    Amazon productTitle element, the displayed price, and the availability
+    block. A link counts as verified only when the page shows a product title,
+    a price, and an add-to-cart button: HTTP 200 alone is not verification,
+    because several vendors answer 200 with a bot wall. Prices are
+    single-quantity retail on the date shown and move often, confirm in cart
+    before a large order. Vendors that refuse a plain fetch are re-tried in the
+    Pi's own desktop Chromium via scripts/pi/headed_fetch.py, which is how
+    harborfreight.com is now readable.
+  bom_of_record: hands-on-activities/hands-on-activities-bill-of-materials.md
+  # What each vendor does when a machine asks. Measured 2026-08-15 from the
+  # GitHub runner, from the Pi with full browser headers, and from a headed
+  # Chromium on the Pi's own desktop session, which is a real browser with a
+  # real GPU rather than a headless one. The browser changes the answer for two
+  # of these vendors, so the previous blanket "cannot be read from anywhere we
+  # control" was too pessimistic.
+  vendor_access:
+    harborfreight.com: >
+      Readable in the headed browser for the first visit or two. Plain fetches
+      get 403 and headless times out, but the desktop browser renders the full
+      product page, and the page's own JSON-LD carries the name, SKU, price and
+      availability. It then escalates to a hard 403 after about half a dozen
+      automated loads, so this is a one-shot check, not something to poll.
+    mcmaster.com: >
+      Fully readable when signed in to the course account, which is how the
+      seven McMaster entries below are pinned. Anonymously it renders in the
+      headed browser (the JavaScript shell fills in) so the catalog can be
+      navigated, but every price cell reads "Log in to view Product Detail",
+      and a plain fetch gets a shell whose title is always "McMaster-Carr".
+      Use scripts/pi/mcmaster_lookup.py, which signs in on the Pi. Two traps
+      worth knowing before re-checking a part: a family row lists one price
+      per available length, so filter the category to the length you want
+      instead of counting along the ladder, and the facet slugs are only
+      sometimes guessable, McMaster silently drops one it does not recognize
+      and returns the unfiltered page, which looks like an empty result rather
+      than a bad URL.
+    walmart.com: >
+      Still walled. The home page loads, then /ip/ product pages and /search
+      both return a "Robot or human?" interstitial even from the desktop
+      browser after warm-up. A 404 does come back honestly, so a dead Walmart
+      link can be detected even though a live one cannot be read.
+    homedepot.com: >
+      Still blocked, and it is the edge rather than the browser: the home page
+      answers 200 while /p/ product pages and /s/ search both answer 403 in
+      about a second.
+    tapplastics.com: rate-limits to 403 after a few requests
+  # Consequence, and the rule that follows from it: a part sourced only from a
+  # vendor that cannot be read must carry enough dimensional specification to
+  # be bought without the link. Where that was not possible, the entry names a
+  # second supplier that can be verified.
+
+items:
+
+  luggage_scale_110lb:
+    Name: Digital luggage scale, 110 lb / 50 kg
+    Spec: 110 lb / 50 kg capacity, 0.1 lb graduation, hanging hook
+    Caution: >
+      Reads tension only, and its display lock waits for the reading to settle,
+      so it is NOT a transient peak-capture instrument. Any test that needs the
+      force at a sudden failure must be filmed and read back frame by frame.
+    Suppliers:
+      Amazon:
+        PartNo: B00NW62PCA (Etekcity 110 lb hanging luggage scale, $11.98)
+        Link: https://www.amazon.com/dp/B00NW62PCA
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B0113UZJE2 (reassigned to an Etekcity 11 lb kitchen scale)
+
+  kitchen_scale_10kg:
+    Name: Flat-platform kitchen scale, 10 kg / 22 lb
+    Spec: 10 kg / 22 lb capacity, 1 g graduation, flat platform
+    Caution: >
+      This is the instrument for loading a solid column in compression. It is
+      not interchangeable with the luggage scale, which cannot be pressed on.
+    Suppliers:
+      Amazon:
+        PartNo: B0BTSJK226 (Mik-Nana 10 kg / 22 lb digital kitchen scale, $9.98)
+        Link: https://www.amazon.com/dp/B0BTSJK226
+    verified: 2026-08-15
+    verified_from: pi
+
+  pocket_scale_100g:
+    Name: Mini digital pocket scale, 100 g x 0.01 g
+    Spec: 100 g capacity, 0.01 g resolution
+    Caution: >
+      100 g is a real ceiling, not a formality. Compute the force your test
+      displacement will produce before choosing it: a spring test that reaches
+      134 g destroys the scale and returns nothing.
+    Suppliers:
+      Amazon:
+        PartNo: B0012LOQUQ (AWS-100 digital pocket scale, 100 g x 0.01 g, $13.99)
+        Link: https://www.amazon.com/dp/B0012LOQUQ
+    verified: 2026-08-15
+    verified_from: pi
+
+  dial_indicator_1in:
+    Name: Dial indicator, 0.001 in graduation, 0-1 in travel
+    Spec: 1 in travel, 0.001 in graduation, AGD group 2, lug back
+    Caution: >
+      Travel is the specification that matters here. The 0.200 in / 0.0001 in
+      model (Shars 303-3113) reads finer but runs out of travel part way
+      through a beam-deflection test.
+    Suppliers:
+      Amazon:
+        PartNo: B08SR9XJDT (Shars 303-3111B, 1 in travel, 0.001 in graduation, $33.95)
+        Link: https://www.amazon.com/dp/B08SR9XJDT
+      Shars direct:
+        PartNo: 303-3111B, $15.95 direct, cheaper than Amazon for quantity
+        Link: https://www.shars.com/products/measuring/dial-indicators
+      Harbor Freight (in store):
+        PartNo: 1 in. Travel Machinists Dial Indicator, SKU 63521, $19.99, in-store item
+        Link: https://www.harborfreight.com/1-in-travel-machinists-dial-indicator-623.html
+    verified: 2026-08-15
+    verified_from: pi
+    verify_note: 'The Harbor Freight line was read on 2026-09-12 through the Pi''s desktop
+      Chromium (scripts/pi/headed_fetch.py): JSON-LD name, SKU 63521, price 19.99, InStock,
+      flagged in-store only. Harbor Freight hard-blocks after a few automated loads, so do
+      not re-check it in a loop. It is the one dial indicator a person in Provo or Orem can
+      pick up the same day, which is why it sits beside the cheaper mail-order Shars line.
+
+      '
+    replaces: B006SD15HM (Shars 303-3113, 0.200 in travel, wrong instrument)
+
+  caliper_6in:
+    Name: Digital caliper, 6 in / 150 mm
+    Spec: 0-6 in / 0-150 mm range, 0.0005 in / 0.01 mm resolution
+    Caution: >
+      0.0005 in is display resolution, not accuracy. Typical permissible error
+      on this class of caliper is around plus or minus 0.001 in, so do not
+      quote a tolerance tighter than the instrument can hold.
+    Suppliers:
+      Amazon:
+        PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+        Link: https://www.amazon.com/dp/B017KUC6XQ
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B07L8RFC7G (delisted)
+
+  torque_wrench_in_lb:
+    Name: Click torque wrench, 20-200 in-lb
+    Spec: 1/4 in drive, 20-200 in-lb, plus or minus 4 percent
+    Caution: >
+      The bolted-joint lab torques to 72 and 96 in-lb (6 and 8 ft-lb). A
+      1/2 in drive 10-150 ft-lb wrench cannot be set that low at all, its
+      bottom stop is above both test points. Inch-pound wrench or no data.
+    Suppliers:
+      Harbor Freight:
+        PartNo: Item 63881 (Pittsburgh Pro 1/4 in drive, 20-200 in-lb, $15.99)
+        Link: https://www.harborfreight.com/14-in-drive-20-to-200-in-lb-click-torque-wrench-63881.html
+    verified: 2026-08-15
+    verified_from: pi-headed
+    verify_note: >
+      Read in the Pi's desktop Chromium, which gets the page that plain
+      fetches cannot: the product's own JSON-LD gives name "1/4 in. Drive, 20
+      to 200 in-lb Click Torque Wrench", sku 63881, price 15.99, InStock. The
+      catalog had carried $17.99. The page also reads In-Store Only, so the
+      department card has to be taken to a store rather than used online;
+      Harbor Freight geolocates that block, so confirm against the Provo store
+      before planning a purchase run. Re-check this one sparingly: the vendor
+      escalated to a hard 403 after about half a dozen automated loads, and a
+      403 there means it is refusing, not that the listing died.
+
+  arbor_press_half_ton:
+    Name: Arbor press, 1/2 ton bench-top
+    Spec: 1/2 ton (1000 lbf) rated capacity, rack and pinion
+    Caution: >
+      Sold and shipped as "heavy duty" but rated 0.5 ton, confirmed on the live
+      listing. Do not describe it as a 1-ton press. Its lever ratio is a
+      geometric estimate, calibrate against a scale before quoting ram force.
+    Suppliers:
+      Amazon:
+        PartNo: B00E0NFKP8 (HHIP 8600-0031, .5 ton capacity, $70.94)
+        Link: https://www.amazon.com/dp/B00E0NFKP8
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B00JQH2W2I (delisted)
+
+  c_clamp_2in:
+    Name: C-clamp, 2 in (4-pack)
+    Spec: 2 in jaw capacity, steel
+    Suppliers:
+      Amazon:
+        PartNo: B0CPHSBKVG (2 in C-clamp set, 4 pc, $12.99)
+        Link: https://www.amazon.com/dp/B0CPHSBKVG
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B07RRY6VQM (delisted)
+
+  ruler_12in_steel:
+    Name: Stainless steel ruler, 12 in (10-pack)
+    Spec: 12 in / 30 cm, inch and metric graduations, non-slip back
+    Suppliers:
+      Amazon:
+        PartNo: B0CWGWW2W9 (LEXININ 12 in stainless ruler, 10-pack, $13.49)
+        Link: https://www.amazon.com/dp/B0CWGWW2W9
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B07FXB6T33 (delisted)
+
+  paper_clips_jumbo:
+    Name: Jumbo paper clips (1000 count)
+    Spec: Jumbo size, non-skid, steel wire
+    qty_basis: required
+    Suppliers:
+      Amazon:
+        PartNo: B074K7NQVQ (Amazon Basics jumbo paper clips, 1000 ct, $12.13)
+        Link: https://www.amazon.com/dp/B074K7NQVQ
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B073V5RNV9 (delisted)
+
+  binder_clips_medium:
+    Name: Binder clips, medium (1.25 in)
+    Spec: Medium, 1.25 in width
+    Suppliers:
+      Amazon:
+        PartNo: B074XTSCWK (Amazon Basics sturdy binder clips, medium, $5.04)
+        Link: https://www.amazon.com/dp/B074XTSCWK
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B06XKZDVYV (delisted)
+
+  grade8_bolts_kit:
+    Name: Grade 8 bolt, nut and washer assortment
+    Spec: SAE J429 Grade 8, includes 1/4-20, marked heads
+    Suppliers:
+      Amazon:
+        PartNo: B0C7TK5RR6 (236 pc Grade 8 bolt/nut/washer kit, $27.99)
+        Link: https://www.amazon.com/dp/B0C7TK5RR6
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B01A13O1GE (delisted)
+
+  pla_filament:
+    Name: PLA filament, 1.75 mm, 1 kg spool
+    Spec: 1.75 mm diameter, 1 kg spool, PLA
+    Suppliers:
+      Amazon:
+        PartNo: B07PDW8QWJ (Overture PLA 1.75 mm, 1 kg, $18.98)
+        Link: https://www.amazon.com/dp/B07PDW8QWJ
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B07PGY19N8 (delisted)
+
+  polarizing_film:
+    Name: Linear polarizing film sheets
+    Spec: Linear polarizer, 2 sheets, approx A4 (7.87 x 11.81 in)
+    Suppliers:
+      Amazon:
+        PartNo: B0C2PCFBCB (K&F Concept linear polarizing film, 2 pc, $20.24)
+        Link: https://www.amazon.com/dp/B0C2PCFBCB
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B09N24BL74 (delisted)
+
+  hot_glue_gun_mini:
+    Name: Mini hot glue gun
+    Spec: Mini size, high temperature
+    Suppliers:
+      Amazon:
+        PartNo: B003L264JA (Surebonder GM-160 mini hot glue gun, $5.29)
+        Link: https://www.amazon.com/dp/B003L264JA
+    verified: 2026-08-15
+    verified_from: pi
+
+  hot_glue_sticks_mini:
+    Name: Mini hot glue sticks (100-pack)
+    Spec: Mini size, 0.27 in diameter, all-temperature
+    Suppliers:
+      Amazon:
+        PartNo: B003JZII34 (Surebonder mini hot glue sticks, $5.97)
+        Link: https://www.amazon.com/dp/B003JZII34
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: B005IVL0FE (delisted)
+
+  chalk_white:
+    Name: White chalk (12 count)
+    Spec: Standard white classroom chalk
+    # C-16's worked example: two boxes (24 sticks) were specified for an
+    # activity that snaps two sticks per student across thirty, and the same
+    # two boxes were promised to a second activity as well.
+    qty_basis: required
+    Suppliers:
+      Amazon:
+        PartNo: B002UJRRXW (Crayola white chalk, 12 ct, $0.71)
+        Link: https://www.amazon.com/dp/B002UJRRXW
+    verified: 2026-08-15
+    verified_from: pi
+
+  tootsie_rolls:
+    Name: Tootsie Roll Midgees (360 count)
+    Spec: Midgees, approx 1 in long
+    qty_basis: required
+    Suppliers:
+      Walmart:
+        PartNo: Item 25268452 (Tootsie Roll Midgees, 360 ct)
+        Link: https://www.walmart.com/ip/Tootsie-Roll-Tootsie-Roll-Midgees-360-ea/25268452
+    verified: 2026-07-23
+    verified_from: pr63-unverifiable
+    verify_note: >
+      Walmart answers automated requests with a "Robot or human?" interstitial
+      that still returns HTTP 200, so the earlier report recorded this link as
+      reachable when nothing had been read. Opens normally in a human browser.
+    replaces: B003HF6PUO (reassigned to a Crock-Pot slow cooker)
+
+  chocolate_bars:
+    Name: Milk chocolate bars (36 count)
+    Spec: 1.55 oz standard bars, moulded break segments
+    qty_basis: required
+    Suppliers:
+      Walmart:
+        PartNo: Hershey's milk chocolate bars, 1.55 oz, 36 ct
+        Link: https://www.walmart.com/ip/Hershey-s-Milk-Chocolate-Candy-Bars-1-55-oz-36-Count/10295585
+    verified: 2026-07-23
+    verified_from: pr63-unverifiable
+    verify_note: >
+      Walmart answers automated requests with a "Robot or human?" interstitial
+      that still returns HTTP 200, so the earlier report recorded this link as
+      reachable when nothing had been read. Opens normally in a human browser.
+    replaces: B000A0P1L4 (delisted)
+
+  safety_glasses:
+    Name: Safety glasses (ANSI Z87.1+, clear lens)
+    Spec: ANSI Z87.1+, clear polycarbonate lens, wraparound
+    qty_basis: per student
+    Caution: >
+      Order one product for the whole course, not two. Twenty-one tutorials
+      cited S-13390C and three cited S-17944C, which does the same job for
+      2.3 times the price. S-13390C is the one whose page states "Meets ANSI
+      Z87.1+", so it is the entry of record.
+    Suppliers:
+      Uline:
+        PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+        Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+    verified: 2026-08-15
+    verified_from: runner
+    replaces: S-17944C (Flash, $5.75 each, same duty, 2.3x the price)
+
+  # ---------------------------------------------------------------------------
+  # Added 2026-08-15, replacing bare Amazon `?k=` search URLs. Each was chosen
+  # against the part's declared Specs, then opened by ASIN through the Pi and
+  # confirmed to show a product title, a price, and an add-to-cart button. A
+  # search URL is not a bill of materials: it returns different products on
+  # different days, and for two of these it returned the wrong instrument
+  # entirely (see thread_pitch_gauge and scissor_jack_auto).
+  # ---------------------------------------------------------------------------
+
+  hooked_weight_set_500g:
+    Name: Slotted mass set with hanger, 50-500 g
+    Spec: 9 slotted masses plus hanger, 50 g steps, 500 g total
+    Caution: >
+      The set tops out at 500 g. Compute the deflection your longest, most
+      flexible beam reaches at 500 g before ordering: if you need more load you
+      need a second set, not a heavier single mass.
+    Suppliers:
+      Amazon:
+        PartNo: B01EI61QYK (EISCO slotted mass set with hanger, stainless, 500 g, $31.49)
+        Link: https://www.amazon.com/dp/B01EI61QYK
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "hooked weight set 500g lab"
+
+  bearing_608_10pk:
+    Name: 608-2RS deep-groove ball bearing (10-pack)
+    Spec: 8 mm bore, 22 mm OD, 7 mm wide, double rubber sealed
+    Suppliers:
+      Amazon:
+        PartNo: B0CX8CDL7D (608-2RS, 10 pc, double rubber sealed, $4.99)
+        Link: https://www.amazon.com/dp/B0CX8CDL7D
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "608 bearing 10 pack"
+
+  mechanics_stethoscope:
+    Name: Mechanic's stethoscope
+    Spec: Rod-probe mechanic's stethoscope, for locating bearing noise by ear
+    Suppliers:
+      Amazon:
+        PartNo: B000CMHKQ8 (OEMTOOLS 25210 mechanic's stethoscope, $12.59)
+        Link: https://www.amazon.com/dp/B000CMHKQ8
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "mechanics stethoscope"
+
+  thread_pitch_gauge:
+    Name: Screw pitch gauge, inch and metric leaves
+    Spec: Leaf gauge, 4-56 TPI inch plus 0.5-6 mm metric
+    Caution: >
+      A screw pitch gauge is not a thread checker. Searching "thread pitch
+      gauge sae metric" returns mostly nut-and-bolt checker boards, which tell
+      you a bolt's nominal size but cannot read a pitch off a thread you are
+      holding. The step needs leaves.
+    Suppliers:
+      Amazon:
+        PartNo: B0FJSMXF12 (PEC Tools screw pitch gauge, 28 leaves, inch + metric, $28.99)
+        Link: https://www.amazon.com/dp/B0FJSMXF12
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "thread pitch gauge sae metric" (returned the wrong tool)
+
+  anti_seize:
+    Name: Anti-seize thread lubricant, 8 oz brush top
+    Spec: Copper/graphite anti-seize, brush-top bottle
+    Suppliers:
+      Amazon:
+        PartNo: B000FW7VGE (Permatex 80078 anti-seize lubricant, 8 oz brush top, $9.99)
+        Link: https://www.amazon.com/dp/B000FW7VGE
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "permatex anti seize lubricant"
+
+  marker_fine_permanent:
+    Name: Fine-tip permanent marker (12 count)
+    Spec: Fine point (approx 1 mm), permanent, quick-dry, black
+    Caution: >
+      Fine point, not ultra-fine. The ultra-fine Sharpie draws a 0.5 mm line
+      that a phone camera loses against a matte specimen.
+    Suppliers:
+      Amazon:
+        PartNo: B00006IFHD (Sharpie fine tip, black, 12 ct, $7.89)
+        Link: https://www.amazon.com/dp/B00006IFHD
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "fine tip permanent markers"
+
+  pool_noodle_solid:
+    Name: Pool noodle, extra-dense foam (6-pack)
+    Spec: Approx 55 in long, approx 2.5 in diameter, extra-dense closed-cell foam
+    Caution: >
+      Buy solid extra-dense noodles, not hollow-core or pre-slit ones. A
+      hollow noodle sags visibly under its own weight, so the deflection you
+      measure is not the deflection you loaded, and a pre-slit noodle is a
+      C-section rather than a circular beam: its I is wrong and it twists.
+    Suppliers:
+      Amazon:
+        PartNo: B01L094C62 (Oodles of Noodles Deluxe, extra dense, 6-pack, $34.99)
+        Link: https://www.amazon.com/dp/B01L094C62
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "pool noodles bulk 8 pack" (top hits were hollow or pre-slit)
+
+  teardown_tool_kit:
+    Name: Precision screwdriver and teardown kit
+    Spec: Phillips, flat, hex and Torx bits including T10-T25, plus pry tools
+    Suppliers:
+      Amazon:
+        PartNo: B0968D5PSC (STREBITO 124-piece precision electronics tool kit, $19.99)
+        Link: https://www.amazon.com/dp/B0968D5PSC
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "electronics teardown tool kit"
+
+  cut_resistant_gloves:
+    Name: Cut-resistant gloves, ANSI level 5 / A4
+    Spec: Level 5 (A4) cut resistance, sized S-XL
+    qty_basis: per student
+    Caution: >
+      Ordered separately because no precision-screwdriver kit includes them,
+      and the teardown activity's own parts list asks for them. Cut-resistant
+      is not puncture-resistant: they do not make a sheared sheet-metal edge
+      safe to run a finger along.
+    Suppliers:
+      Amazon:
+        PartNo: B0F894F5J4 (Level 5 cut-resistant gloves, multiple sizes, $8.99)
+        Link: https://www.amazon.com/dp/B0F894F5J4
+    verified: 2026-08-15
+    verified_from: pi
+
+  nitrile_gloves_100:
+    Name: Nitrile disposable gloves (100 count)
+    Spec: Powder-free nitrile, latex-free, box of 100
+    qty_basis: per student
+    Suppliers:
+      Amazon:
+        PartNo: B0G8TRBJX7 (SUP powder-free nitrile exam gloves, 100 ct, $6.98)
+        Link: https://www.amazon.com/dp/B0G8TRBJX7
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "nitrile gloves 100 pack large"
+
+  first_aid_kit:
+    Name: First-aid kit, classroom size
+    Spec: 100+ piece general-purpose kit
+    Suppliers:
+      Amazon:
+        PartNo: B08127GKPR (Care Science first aid kit, 110 pieces, $9.99)
+        Link: https://www.amazon.com/dp/B08127GKPR
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "first aid kit classroom"
+
+  isopropyl_99:
+    Name: Isopropyl alcohol, 99 percent, 16 oz
+    Spec: 99 percent IPA, technical grade
+    Caution: >
+      99 percent, not the 70 percent sold as rubbing alcohol. The 30 percent
+      water in the drugstore bottle leaves a film that strain-gauge adhesive
+      will not bond through.
+    Suppliers:
+      Amazon:
+        PartNo: B07NFSFBXQ (Amazon Basics 99 percent isopropyl alcohol, 16 fl oz, $7.65)
+        Link: https://www.amazon.com/dp/B07NFSFBXQ
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "99 isopropyl alcohol 400 grit sandpaper" (two products in one link)
+
+  sandpaper_400:
+    Name: Wet-or-dry sandpaper, 400 grit
+    Spec: 400 grit, 9 x 11 in sheets, wet or dry
+    Suppliers:
+      Amazon:
+        PartNo: B00004Z4BE (3M Wetordry 400 grit, 9 x 11 in, 5 sheets, $6.03)
+        Link: https://www.amazon.com/dp/B00004Z4BE
+    verified: 2026-08-15
+    verified_from: pi
+
+  tweezers_fine:
+    Name: Fine-point tweezers set
+    Spec: Fine point, non-serrated, anti-static stainless
+    Suppliers:
+      Amazon:
+        PartNo: B0D1V6R9QH (precision tweezers set, 6 pc, anti-static, $4.98)
+        Link: https://www.amazon.com/dp/B0D1V6R9QH
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "fine point precision tweezers esd"
+
+  scissors_office:
+    Name: Office scissors, 8 in (3-pack)
+    Spec: 8 in stainless, general purpose
+    Suppliers:
+      Amazon:
+        PartNo: B0GYHGPW5J (8 in stainless scissors, 3-pack, $3.99)
+        Link: https://www.amazon.com/dp/B0GYHGPW5J
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "office scissors"
+
+  fillet_weld_gauge:
+    Name: Fillet-weld gauge set, 7 piece
+    Spec: 7 blades, 1/8 in to 1 in leg length, inch and metric
+    Suppliers:
+      Amazon:
+        PartNo: B01MFBAPDM (Ally Tools 7-piece fillet weld gauge set with case, 1/8-1 in, $15.97)
+        Link: https://www.amazon.com/dp/B01MFBAPDM
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "fillet weld gauge set"
+
+  click_pen_bulk:
+    Name: Retractable ballpoint pen (60 count)
+    Spec: Retractable click ballpoint, helical music-wire spring
+    Caution: >
+      Order one named model rather than "bulk pens". The measured quantity in
+      this activity is the spring, so ninety students must be holding the same
+      spring: wire diameter, coil count and free length all change between
+      no-name batches, and the class then cannot compare results.
+    Suppliers:
+      Amazon:
+        PartNo: B08NTSYT3D (BIC PrevaGuard Clic Stic ballpoint, black, 60 ct, $16.64)
+        Link: https://www.amazon.com/dp/B08NTSYT3D
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "retractable ballpoint pens bulk 60 pack"
+
+  spring_scale_50n:
+    Name: Tubular spring scale, 50 N / 5 kg
+    Spec: 50 N capacity, dual newton and gram scales, 0.5 N graduation
+    Caution: >
+      50 N is 11.2 lbf. Predict the lever-arm force before the demo: a longer
+      arm than planned puts the reading off the top of the scale, and a
+      spring scale that bottoms out gives no warning, it just stops moving.
+    Suppliers:
+      Amazon:
+        PartNo: B016QVMHYS (Eisco Labs newton force meter, 50 N / 5 kg, $12.89)
+        Link: https://www.amazon.com/dp/B016QVMHYS
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "spring scale 50n"
+
+  worm_gearbox_nmrv030:
+    Name: NMRV-030 worm gear reducer
+    Spec: NMRV-030 worm speed reducer, select a 20:1 to 60:1 ratio
+    Caution: >
+      Budget $90, not the $45 the activity used to quote. The listing is a
+      variation set covering 5:1 to 80:1, so the ratio must be chosen at
+      checkout: a 5:1 unit is back-drivable and destroys the self-locking
+      point the station is built around.
+    Suppliers:
+      Amazon:
+        PartNo: B0CCHQ6LKG (NMRV030 worm gear speed reducer, 5:1-80:1, 9/11 mm input, $89.58)
+        Link: https://www.amazon.com/dp/B0CCHQ6LKG
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "nmrv030 worm gear reducer"
+
+  scissor_jack_auto:
+    Name: Automotive scissor jack, 1.5 ton
+    Spec: Screw-driven scissor jack, 3000 lb rated, crank drive
+    Caution: >
+      Use the automotive jack, not a laboratory scissor-lift platform. The lab
+      jacks that come back from that search are rated 15 kg (33 lb) and the
+      demonstration puts a 30 lb plate on the platform, which is 91 percent of
+      rating before anyone leans on it. The automotive jack carries the same
+      load at 1 percent of rating and is the machine element Shigley Ch. 8
+      actually describes.
+    Suppliers:
+      Amazon:
+        PartNo: B004PX8BC2 (BIG RED T10152 Torin steel scissor jack, 1.5 ton / 3000 lb, $23.43)
+        Link: https://www.amazon.com/dp/B004PX8BC2
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: bare search "scissor lab jack steel" (returned 6.6-33 lb lab jacks)
+
+  polycarbonate_sheet_12x12:
+    Name: Clear polycarbonate sheet, 1/4 x 12 x 12 in
+    Spec: Clear polycarbonate, 0.236 in (1/4 in) thick, 12 x 12 in
+    Suppliers:
+      Amazon:
+        PartNo: B07VXKYBNP (clear polycarbonate sheet, 12 x 12 x 0.236 in, $13.99)
+        Link: https://www.amazon.com/dp/B07VXKYBNP
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: TAP Plastics product 519 (404, the URL no longer resolves)
+
+  polycarbonate_sheet_12x48:
+    Name: Clear polycarbonate sheet, 1/4 x 12 x 48 in
+    Spec: Clear polycarbonate, 1/4 in thick, 12 x 48 in, cuts into 30 in beams
+    Suppliers:
+      Amazon:
+        PartNo: B06XH12GLT (clear polycarbonate Lexan sheet, 1/4 in, 12 x 48 in, $40.00)
+        Link: https://www.amazon.com/dp/B06XH12GLT
+    verified: 2026-08-15
+    verified_from: pi
+    replaces: TAP Plastics product 519 (404, the URL no longer resolves)
+
+  acrylic_sheet_12x12:
+    Name: Clear cast acrylic sheet, 1/4 x 12 x 12 in
+    Spec: Clear cast acrylic, 1/4 in thick, 12 x 12 in
+    Suppliers:
+      Amazon:
+        PartNo: B085L5V796 (CALPALMY clear acrylic sheet, 12 x 12 x 1/4 in, 2-pack, $15.99)
+        Link: https://www.amazon.com/dp/B085L5V796
+    verified: 2026-08-15
+    verified_from: pi
+
+  hdpe_sheet_12x24:
+    Name: HDPE sheet, 1/4 x 12 x 24 in
+    Spec: High-density polyethylene, 1/4 in thick, 12 x 24 in
+    Suppliers:
+      Amazon:
+        PartNo: B0GWFNTD4V (black HDPE sheet, 24 x 12 x 1/4 in, $19.99)
+        Link: https://www.amazon.com/dp/B0GWFNTD4V
+    verified: 2026-08-15
+    verified_from: pi
+
+  basswood_stick:
+    Name: Basswood stick, 1/4 x 1/2 x 36 in
+    Spec: 1/4 x 1/2 in cross-section, 36 in long, basswood
+    Suppliers:
+      Balsa USA:
+        PartNo: 1/4 x 1/2 x 36 basswood stick
+        Link: https://balsausa.com/products/1-4-x-1-2-x-36-basswood-stick
+    verified: 2026-07-23
+    verified_from: pr63
+    replaces: B078GX79LN (delisted)
+
+  protractor_set:
+    Name: Protractor set
+    Spec: Clear plastic protractor, 180 degree
+    Suppliers:
+      Amazon:
+        PartNo: B0FPL8T1WY (10 pack, 6 in clear polystyrene protractor, 180 degree, $6.99)
+        Link: https://www.amazon.com/dp/B0FPL8T1WY
+    verified: 2026-08-15
+    verified_from: pi-headed
+    verify_note: >
+      The Walmart listing this replaces is dead. Walmart's bot wall had hidden
+      that: automated requests got a "Robot or human?" page, which was recorded
+      as reachable, and the desktop browser instead gets an honest 404, "We
+      couldn't find this page". Both protractor links this entry has ever
+      carried are now delisted, which is the argument for the Spec line rather
+      than the link. A 10 pack at $0.70 each also suits four tutorials that
+      each need a class set. Polystyrene matters for one of them: the
+      photoelasticity tutorial uses a protractor as a birefringent specimen,
+      and this listing states the material.
+    replaces: >
+      Walmart 634221101 (404 as of 2026-08-15), which itself replaced
+      B07CVNYYSR (delisted)
+
+  # ---------------------------------------------------------------------------
+  # McMaster-Carr, pinned 2026-08-15 from the course account.
+  #
+  # These seven entries used to read "No validated part number, search ... on
+  # mcmaster.com", which is an instruction, not a citation. McMaster publishes
+  # no prices to anonymous visitors and is not indexed by search engines, so
+  # neither a plain fetch nor the Pi's desktop browser could ever confirm one:
+  # every price cell read "Log in to view Product Detail". With the course
+  # account signed in (scripts/pi/mcmaster_lookup.py) the detail renders, so
+  # they are now ordinary pinned parts.
+  #
+  # Prices are single-quantity list price on the date shown and exclude
+  # shipping. Pack sizes are stated because McMaster sells most fasteners by
+  # the pack: the price is for the pack, not the piece.
+  # ---------------------------------------------------------------------------
+
+  aluminum_bar_6061_quarter_x_1_3ft:
+    Name: Multipurpose 6061 aluminum bar, 1/4 in x 1 in x 3 ft
+    Spec: 6061-T6511 extruded bar, 1/4 in thick x 1 in wide, 3 ft long, ASTM B221
+    Suppliers:
+      McMaster-Carr:
+        PartNo: 8975K596 (1/4 in thick x 1 in wide, 3 ft, $13.20)
+        Link: https://www.mcmaster.com/8975K596/
+    verified: 2026-08-15
+    verified_from: pi-headed-account
+    verify_note: >
+      Read against the length-filtered category page rather than a price
+      ladder. The family row lists nine prices for nine lengths, and reading
+      the fifth number as "3 ft" is a positional guess; filtering the category
+      to 3 ft returns one row and one price.
+    replaces: >
+      8975K113, which is the same product family at 1/2 in thick rather than
+      1/4 in ($22.32). Its own page title says so. The beam-bending kit's Specs
+      block calls for 1/4 in, and bending stiffness goes as thickness cubed, so
+      the wrong bar is eight times stiffer than the tutorial's numbers assume.
+
+  aluminum_bar_6061_eighth_x_1_3ft:
+    Name: Multipurpose 6061 aluminum bar, 1/8 in x 1 in x 3 ft
+    Spec: 6061-T6511 extruded bar, 1/8 in thick x 1 in wide, 3 ft long, ASTM B221
+    Suppliers:
+      McMaster-Carr:
+        PartNo: 8975K578 (1/8 in thick x 1 in wide, 3 ft, $6.58)
+        Link: https://www.mcmaster.com/8975K578/
+    verified: 2026-08-15
+    verified_from: pi-headed-account
+
+  steel_bar_lowcarbon_eighth_x_1_3ft:
+    Name: Low-carbon steel bar, 1/8 in x 1 in x 3 ft
+    Spec: Low-carbon steel flat bar, 1/8 in thick x 1 in wide, 3 ft long, ASTM A108
+    Suppliers:
+      McMaster-Carr:
+        PartNo: 8910K395 (1/8 in thick x 1 in wide, 3 ft, cold drawn, $10.28)
+        Link: https://www.mcmaster.com/8910K395/
+    verified: 2026-08-15
+    verified_from: pi-headed-account
+    verify_note: >
+      Paired deliberately with the 1/8 in x 1 in aluminum bar above. The
+      material-comparison experiment only isolates E if the two specimens share
+      a cross-section, so these two entries move together or not at all.
+
+  hex_screws_1420_comparison_set:
+    Name: Hex head screws, 1/4-20 x 2 in, Grade 5 and 18-8 stainless
+    Spec: >
+      1/4-20 UNC x 2 in, fully threaded, coarse. Grade 5 zinc-plated steel
+      (120,000 psi tensile, 85,000 psi proof, three radial head dashes) and
+      18-8 stainless (70,000 psi tensile, typically unmarked head).
+    Caution: >
+      Both are 2 in long on purpose, matching the Grade 8 bolts the lab
+      already uses. The comparison is only about material if grip length is
+      held constant, so substituting a shorter screw for one material quietly
+      changes the stiffness of the joint as well as its strength.
+    Suppliers:
+      McMaster-Carr (Grade 5):
+        PartNo: 92865A549 (Grade 5 zinc-plated, 1/4-20 x 2 in, pack of 50, $13.54)
+        Link: https://www.mcmaster.com/92865A549/
+      McMaster-Carr (18-8 stainless):
+        PartNo: 92240A550 (18-8 stainless, 1/4-20 x 2 in, pack of 25, $8.87)
+        Link: https://www.mcmaster.com/92240A550/
+    verified: 2026-08-15
+    verified_from: pi-headed-account
+
+  hex_screw_brass_1420_2in:
+    Name: Brass flanged hex head screw, 1/4-20 x 2 in
+    Spec: Brass, 1/4-20 UNC x 2 in, flanged hex head, 40,000 psi tensile
+    Caution: >
+      This is a flanged head, not a plain hex head: McMaster's 1/4-20 x 2 in
+      brass screw comes with an integral flange. For the sacrificial
+      over-torque demonstration that is harmless, and the flange removes the
+      need for a washer under the head, but it is not interchangeable with the
+      plain-head Grade 5 and stainless screws if head geometry is being
+      compared rather than material.
+    Suppliers:
+      McMaster-Carr:
+        PartNo: 94616A616 (brass flanged hex head, 1/4-20 x 2 in, pack of 5, $10.53)
+        Link: https://www.mcmaster.com/94616A616/
+    verified: 2026-08-15
+    verified_from: pi-headed-account
+
+  dowel_pin_quarter_x_1in:
+    Name: Dowel pin, alloy steel, 1/4 in diameter x 1 in long
+    Spec: >
+      Alloy steel dowel pin, 1/4 in nominal diameter x 1 in long, ground
+      0.0001 in to 0.0003 in oversize, Rockwell C47 minimum, ASME B18.8.2
+    Caution: >
+      The oversize tolerance is the whole point of using a dowel pin for a
+      press fit, and it is tighter than the tutorial's round number suggests:
+      the pin measures 0.2501 in to 0.2503 in, not a flat 0.2502 in. Measure
+      the pin you actually have before choosing a bore, because the
+      interference is the difference of two numbers of that size.
+    Suppliers:
+      McMaster-Carr:
+        PartNo: 98381A542 (alloy steel, 1/4 in dia x 1 in, pack of 25, $10.55)
+        Link: https://www.mcmaster.com/98381A542/
+    verified: 2026-08-15
+    verified_from: pi-headed-account
+
+  delrin_rod_three_quarter_x_5ft:
+    Name: Black Delrin acetal resin rod, 3/4 in diameter x 5 ft
+    Spec: >
+      Delrin acetal homopolymer rod, easy-to-machine grade, 3/4 in diameter,
+      5 ft long, diameter tolerance 0.000 in to 0.005 in oversize
+    Caution: >
+      Take the plain easy-to-machine grade. McMaster's 3/4 in Delrin rods also
+      come glass-filled (8719K13) and PTFE-filled "AF" (8579K26), both of which
+      cost more and neither of which behaves like the unfilled acetal the
+      shaft-analysis blanks assume.
+    Suppliers:
+      McMaster-Carr:
+        PartNo: 8576K188 (black Delrin acetal, 3/4 in dia x 5 ft, $19.41)
+        Link: https://www.mcmaster.com/8576K188/
+    verified: 2026-08-15
+    verified_from: pi-headed-account

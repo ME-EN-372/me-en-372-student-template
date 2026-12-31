@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L30 pre-class: curved beams</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.slider-row{display:flex;align-items:center;gap:12px;font-size:18px}
+.slider-row input{flex:1;accent-color:var(--violet)}
+.readout{font-variant-numeric:tabular-nums}
+table.small{font-size:16px}table.small th{font-size:14px}table.small td{padding:6px 9px}
+.plotwrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+.plotwrap .ylab{font-size:16px;color:var(--ink);line-height:1.25;margin:0 0 2px 0}
+.plotwrap .xlab{font-size:16px;color:var(--ink);text-align:center;margin-top:2px}
+.key{font-size:17px;color:#333;display:flex;gap:22px;flex-wrap:wrap}
+.key .item{white-space:nowrap}
+.key .sw{display:inline-block;width:22px;height:0;border-top:4px solid;margin-right:6px;vertical-align:middle}
+.gloss a{color:inherit}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Curved beams: why the inside of a hook carries the most stress</h1>
+  <p class="sub">ME EN 372, Lecture 30, pre-class for Wednesday, November 11</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M300 20 V70 A60 60 0 1 1 240 130" fill="none" stroke="#14203f" stroke-width="14"/>
+    <path d="M300 70 A60 60 0 1 1 240 130" fill="none" stroke="#b84f32" stroke-width="3" transform="translate(0,0)"/>
+    <path d="M40 150 C90 150 120 110 150 40" fill="none" stroke="#7252a6" stroke-width="6"/>
+    <path d="M40 150 L150 60" fill="none" stroke="#9aa3b5" stroke-width="4" stroke-dasharray="10 6"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A crane hook: the question">
+  <h2>Q: A crane hook's load tries to open its curve. Which surface of the hook carries the highest stress?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 420px">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A steel lifting hook with a safety latch hanging from a bridge crane block</div></div>
+      <p class="credit">Photo: W.carter, <a href="https://commons.wikimedia.org/wiki/File:Lifting_hook_with_a_safety_latch_hanging_from_a_bridge_crane_-_2.jpg">Lifting hook with a safety latch</a>, CC0, Wikimedia Commons.</p>
+    </div>
+    <div class="col">
+      <div class="card"><p><b>A beam with a sharply curved axis</b></p>
+        <p>The bowl of a hook, the back of a C-clamp and a chain link are all beams whose axis curves around a center only a little farther away than the section is deep.</p></div>
+      <div class="q"><p><b>Q:</b> The inner surface of the bowl, the outer surface, or neither? And does \(Mc/I\) get the stress right?</p></div>
+      <div class="frag a"><p>The inner surface, the one nearest the center of curvature, and more than \(Mc/I\) predicts. The rest of this deck finds how much more, and when \(Mc/I\) is close enough.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Radii of a curved section">
+  <h2>A curved section is described by four radii measured from the center of curvature</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l30-deck-geometry-step1.png" alt="A curved beam around a center of curvature, with the section to be analyzed marked">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l30-deck-geometry-step2.png" alt="The inner radius r i, outer radius r o, depth h and centroidal radius r c">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l30-deck-geometry-step3.png" alt="The neutral-axis radius r n, a little inside r c">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l30-deck-geometry-step4.png" alt="The section with its four radii: r i, r n, r c and r o">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <p class="frag gloss" data-step="1">\(r_i\), \(r_o\): radii of the inner and outer fibers. \(h = r_o - r_i\): depth of the section. \(r_c\): radius of its centroid.</p>
+      <p class="frag gloss" data-step="2">\(r_n\): radius of the neutral axis, where the bending stress is zero. \(e = r_c - r_n\): how far inside the centroid it sits.</p>
+      <p class="frag gloss" data-step="3">\(c_i = r_n - r_i\), \(c_o = r_o - r_n\): distances from the neutral axis to the inner and outer fibers.</p>
+      <p class="frag src" data-step="3"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4">Shigley Section 3-18, p. 146</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Why the stress is not linear">
+  <h2>The same rotation stretches a short inner fiber more than a long outer one</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l30-deck-fibers.png"
+        alt="A curved beam element spanning angle phi; the inner fiber is short and the outer fiber long, and the end section rotates"></div>
+    </div>
+    <div class="col">
+      <div class="q"><p><b>Q:</b> In a straight beam every fiber starts the same length, so strain is linear in the distance from the neutral axis. What changes here?</p></div>
+      <div class="frag eqblock">
+        <p class="lead">A fiber at radius \(r\) is \(r\phi\) long. When the end section rotates by \(d\phi\) about the neutral axis, it stretches by \((r_n - r)\,d\phi\):</p>
+        <div class="eq">\(\epsilon = \dfrac{(r_n - r)\,d\phi}{r\phi}, \qquad \sigma = E\epsilon = E\,\dfrac{d\phi}{\phi}\cdot\dfrac{r_n - r}{r}\)</div>
+        <p class="gloss">\(\phi\): the angle the element spans. \(d\phi\): the rotation of one end section. \(E\): modulus of elasticity. Plane sections stay plane.</p>
+      </div>
+      <div class="frag a"><p>The \(r\) in the denominator. The stress is hyperbolic across the section, not linear, and it is largest at the short inner fiber.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4">Shigley Section 3-18, p. 146</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Where the neutral axis is">
+  <h2>Zero net force on the section puts the neutral axis inside the centroid</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l30-deck-geometry-step4.png"
+        alt="The neutral axis r n sits a small distance e inside the centroid r c"></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <p class="lead">Pure bending: \(\int \sigma\,dA = 0\), so \(\int \dfrac{r_n - r}{r}\,dA = 0\):</p>
+        <div class="eq">\(r_n = \dfrac{A}{\displaystyle\int \dfrac{dA}{r}}\)</div>
+        <p class="gloss">\(A\): area of the section. \(dA\): an element of it at radius \(r\).</p>
+      </div>
+      <div class="frag eqblock">
+        <p class="lead">For a rectangle, \(dA = b\,dr\):</p>
+        <div class="eq">\(r_n = \dfrac{h}{\ln(r_o/r_i)}\)</div>
+        <p class="gloss">\(b\): width of the section. Other shapes: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4">Shigley Table 3-4, Section 3-18</a>.</p>
+      </div>
+      <div class="frag q"><p><b>Q:</b> For \(r_i = 30\) mm and \(r_o = 60\) mm, is \(r_n\) inside or outside \(r_c = 45\) mm?</p></div>
+      <div class="frag a"><p>Inside: \(r_n = 30/\ln 2 = 43.281\) mm, so \(e = 1.719\) mm. The stresses on the inner side are larger, so less area is needed on that side of the neutral axis to balance the outer side.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="The stress equation">
+  <h2>A moment balance gives the stress at any radius, and at the two fibers</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l30-deck-distribution-step1.png" alt="The section from inner to outer fiber, above empty axes of bending stress">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l30-deck-distribution-step2.png" alt="The straight-beam stress, linear and zero at the centroid">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l30-deck-distribution-step3.png" alt="The curved-beam stress, hyperbolic and zero at r n">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l30-deck-distribution-step5.png" alt="The curved-beam stress against the straight-beam line across the section">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <p class="lead">Moments of the stress about the neutral axis:</p>
+        <div class="eq small">\(M = \displaystyle\int (r_n - r)\,\sigma\,dA\)</div>
+        <div class="eq small">\(= E\,\dfrac{d\phi}{\phi}\displaystyle\int \dfrac{(r_n - r)^2}{r}\,dA = E\,\dfrac{d\phi}{\phi}\,Ae\)</div>
+        <p class="gloss">The integral expands to \(r_nA - 2r_nA + r_cA = Ae\). Dividing \(\sigma\) by \(M\):</p>
+        <div class="eq">\(\sigma = \dfrac{M(r_n - r)}{Ae\,r}\)</div>
+        <p class="gloss">\(M\): bending moment, positive when it opens the curve. With \(y = r_n - r\), Shigley's form:</p>
+        <div class="eq small">\(\sigma = \dfrac{My}{Ae(r_n - y)}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sigma_i = \dfrac{Mc_i}{Ae\,r_i}, \qquad \sigma_o = -\dfrac{Mc_o}{Ae\,r_o}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4">Shigley Section 3-18, p. 147</a></p>
+      </div>
+      <div class="frag card amber" data-step="3"><p>\(e\) is a small difference of two close numbers. Round \(r_n\) to 43 mm and \(e\) becomes 2.000 mm: the inner-fiber bending stress comes out 16 percent low. Keep four or five figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="A hook: the set-up">
+  <h2>A hook's critical section carries the load as tension plus an opening moment</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l30-deck-hook-step1.png" alt="A hook with its load F on a line through the center of curvature, and the critical section through the center">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l30-deck-hook-step2.png" alt="The free body below the section: F down at the load; at the cut, F in tension and a moment M at radius r c from the load line">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Rectangular section \(b = 20\) mm by \(h = 30\) mm, \(r_i = 30\) mm, \(r_o = 60\) mm, \(F = 5\) kN.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(M = Fr_c = 5000(45) = 225\,000\ \text{N}\cdot\text{mm}\)</div>
+        <div class="eq small">\(\dfrac{F}{A} = \dfrac{5000}{600} = 8.3\ \text{MPa}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">Straight-beam estimate, \(I = bh^3/12 = 45\,000\ \text{mm}^4\):</p>
+        <div class="eq small">\(\dfrac{Mc}{I} + \dfrac{F}{A} = \dfrac{225\,000(15)}{45\,000} + 8.3 = 83.3\ \text{MPa}\)</div>
+        <p class="gloss">\(c = h/2\): distance from the centroid to a fiber. \(I\): second-area moment. \(A = bh\).</p>
+      </div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> Is the true inner-fiber stress about the same, 10 percent higher, 25 percent higher, or double? Commit before advancing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="A hook: the answer">
+  <h2>The inner fiber sees 104.9 MPa, 26 percent more than \(Mc/I + F/A\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l30-deck-distribution-step4.png"
+        alt="Bending stress across the hook section: 96.6 megapascals at the inner fiber and minus 60.8 at the outer, against 75.0 from Mc over I"></div>
+    </div>
+    <div class="col narrow">
+      <table class="small">
+        <tbody>
+          <tr><td>\(r_n = 30/\ln 2\)</td><td>43.281 mm</td></tr>
+          <tr><td>\(e = r_c - r_n\)</td><td>1.719 mm</td></tr>
+          <tr><td>\(c_i\), \(c_o\)</td><td>13.281, 16.719 mm</td></tr>
+        </tbody>
+      </table>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma_i = \dfrac{225\,000(13.281)}{600(1.719)(30)} + 8.3\)</div>
+        <div class="eq small">\(= 96.6 + 8.3 = 104.9\ \text{MPa}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sigma_o = -\dfrac{225\,000(16.719)}{600(1.719)(60)} + 8.3\)</div>
+        <div class="eq small">\(= -60.8 + 8.3 = -52.4\ \text{MPa}\)</div>
+      </div>
+      <div class="frag a" data-step="3"><p>25 percent higher is the closest choice: 104.9 against 83.3 MPa is 26 percent. \(Mc/I\) errs on the unsafe side, at the surface where cracks start.</p></div>
+      <p class="frag mini" data-step="3">A nominal stress for this load and geometry. Thread roots, contact at the saddle, forging defects, wear and fatigue are separate checks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="When Mc/I is close enough">
+  <h2>For a rectangle, \(Mc/I\) comes within about 3 percent once \(r_c\) is about ten times \(h\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l30-deck-sweep-step1.png" alt="Empty axes: inner-fiber bending stress over Mc over I against r c over h">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l30-deck-sweep-step2.png" alt="The ratio falls from 1.29 at the worked hook toward 1">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l30-deck-sweep-step3.png" alt="A line at 3 percent above Mc over I">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l30-deck-sweep-step4.png" alt="At r c over h of 10 the ratio is 1.034">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> How gently must a rectangular beam curve before \(Mc/I\) is within a few percent at the inner fiber?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">With \(h = 1\) and \(r_i = r_c - \tfrac12\), \(r_o = r_c + \tfrac12\):</p>
+        <div class="eq small">\(\dfrac{\sigma_i}{Mc/I} = \dfrac{c_i\,h}{6\,e\,r_i}\)</div>
+      </div>
+      <div class="frag a" data-step="3"><p>At \(r_c/h = 10\) it is 3.4 percent high; it is inside 3 percent from about \(r_c/h = 11.4\). At 5 it is still 7.1 percent high. Hooks and clamp frames sit near 1 to 2.</p></div>
+      <p class="frag mini" data-step="4">The 3 percent line is a screening choice, not a limit Shigley sets. The curve is for a rectangle and the bending term only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Try it: the curvature slider">
+  <h2>Move the curvature and watch the stress across the section bend away from a straight line</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain" style="padding:4px 8px">
+        <div class="plotwrap">
+          <p class="ylab">bending stress across the section,<br>divided by \(Mc/I\)</p>
+          <svg id="curveplot" viewBox="0 0 640 380" style="flex:1;min-height:0;width:100%" aria-label="Curved-beam and straight-beam stress across a rectangular section for the chosen curvature"></svg>
+          <p class="xlab">position across the section, from the inner fiber to the outer fiber</p>
+          <div class="key"><span class="item"><i class="sw" style="border-color:#7252a6"></i>curved beam</span><span class="item"><i class="sw" style="border-color:#8a8a8a;border-top-style:dashed"></i>straight beam, \(Mc/I\)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="slider-row"><span>\(r_c/h\)</span><input id="rch" type="range" min="1.5" max="20" step="0.5" value="1.5" aria-label="centroidal radius over depth"><b class="readout" id="rchv">1.5</b></div>
+      <table class="small">
+        <tbody>
+          <tr><td>\(e/h\)</td><td class="readout" id="eh"></td></tr>
+          <tr><td>inner fiber over \(Mc/I\)</td><td class="readout" id="ri"></td></tr>
+          <tr><td>outer fiber over \(Mc/I\)</td><td class="readout" id="ro"></td></tr>
+        </tbody>
+      </table>
+      <div class="q"><p><b>Q:</b> Slide until the inner fiber is within 3 percent of \(Mc/I\). What happens to \(e/h\) on the way?</p></div>
+      <div class="frag a"><p>It shrinks toward zero: at \(r_c/h = 11.5\) the inner fiber reads 1.030 and \(e/h\) is about 0.007. The neutral axis returns to the centroid and the curve becomes the straight line.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Moving material inward">
+  <h2>Moving material toward the inside lowers the inner stress and raises the outer</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l30-deck-sections.png"
+        alt="The rectangular hook section, inner fiber 104.9 and outer minus 52.4 megapascals, beside a trapezoid of the same area, 28 millimeters wide at the inner fiber and 12 at the outer, inner 92.5 and outer minus 60.5"></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Same area, same radii, same load, but a trapezoid wide at the inside. What happens at each fiber?</p></div>
+      <div class="frag eqblock">
+        <p class="lead">Table 3-4's trapezoid gives \(r_c = 43.00\) mm, \(r_n = 41.38\) mm, \(e = 1.616\) mm; \(M = Fr_c\) is smaller too.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4">Shigley Table 3-4, Section 3-18</a></p>
+      </div>
+      <div class="frag a"><p>The inner fiber falls from 104.9 to 92.5 MPa; the outer, in compression, rises from 52.4 to 60.5 MPa. Real hooks and clamp frames are trapezoids, T or I sections with the wide side in, and both fibers must be rechecked after any change.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="A C-clamp at your desk">
+  <h2>A C-clamp frame puts its extra material at the inside of the curve</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A 3 inch C-clamp seen from the side: the frame is thickest around the back of the C</div></div>
+      <p class="credit">Photo: Bff, <a href="https://commons.wikimedia.org/wiki/File:C-clamp_3in_20141224_0996.jpg">C-clamp 3in</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Tightening the screw pulls the jaws apart along the screw line, which opens the C: the back of the frame is a curved beam in tension plus bending.</p></div>
+      <div class="q"><p><b>Q:</b> Find a C-clamp, or use this photo, and look at the back of the C end-on. Which side of the frame's section has more material, and why?</p></div>
+      <div class="frag a"><p>The inside. The frame is usually a T or I section with its flange facing the screw, where the curved-beam tension peaks.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Case: inspecting hooks">
+  <h2>Hooks are retired for a spread throat or for a crack, often at the inside of the bowl</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Crosby, <a href="https://youtu.be/uhuViip2qfs?t=3">Hook Inspection, Lifting and Rigging</a>, 0:03 to 0:37.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> On a used hook, where would you look first for a crack?</p></div>
+      <div class="frag a"><p>The inside of the bowl, where the opening moment adds to the direct tension. A published failure analysis of a crane hook found its brittle fracture started there, at the inner radius of the saddle.</p>
+        <p class="src">Torres, Gallardo, Dominguez and Jimenez, <a href="https://doi.org/10.1016/j.engfailanal.2008.11.011">Brittle fracture of a crane hook</a>, Engineering Failure Analysis 17 (2010) 38 to 47.</p></div>
+      <div class="frag card"><p>A spread throat means the hook yielded: the inner fiber passed \(S_y\) at some load. Inspection catches what a single calculation cannot.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 3-18 derives the curved-beam stress and tabulates the neutral axis of common sections</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Curved beams in bending</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4">Section 3-18, pp. 146 to 150</a>: the neutral axis, the stress equation, the assumptions, and worked Examples 3-19 and 3-20.</div>
+      <div class="card violet reading"><b>Neutral-axis formulas</b><br>
+        Table 3-4, in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4">Section 3-18</a>: rectangle, trapezoid, T, hollow square, I and circle.</div>
+      <div class="card amber reading"><b>The straight-beam formula it corrects</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+    <div class="col" style="flex:0 0 400px">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l30-deck-hook-step1.png"
+        alt="A hook with its load on a line through the center of curvature and its critical section"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Find the neutral axis, then check both fibers with the direct stress added</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;margin-top:22px;max-width:1180px">
+    <div class="card blue">
+      <div class="eq small">\(r_n = \dfrac{A}{\displaystyle\int dA/r}, \quad e = r_c - r_n\)</div>
+      <p class="mini">\(r_n\): neutral-axis radius. \(r_c\): centroidal radius. \(A\): area.</p>
+    </div>
+    <div class="card violet">
+      <div class="eq small">\(r_n = \dfrac{h}{\ln(r_o/r_i)}\)</div>
+      <p class="mini">Rectangle of depth \(h\), inner and outer radii \(r_i\), \(r_o\). Other shapes: Table 3-4.</p>
+    </div>
+    <div class="card green">
+      <div class="eq small">\(\sigma_i = \dfrac{Mc_i}{Aer_i} + \dfrac{F}{A}, \quad \sigma_o = -\dfrac{Mc_o}{Aer_o} + \dfrac{F}{A}\)</div>
+      <p class="mini">\(c_i = r_n - r_i\), \(c_o = r_o - r_n\). \(M\) opens the curve; \(F\): direct load on the section.</p>
+    </div>
+    <div class="card amber">
+      <div class="eq small">\(\sigma = \dfrac{M(r_n - r)}{Ae\,r}\)</div>
+      <p class="mini">Hyperbolic across the section, largest at the inner fiber for an opening moment.</p>
+    </div>
+    <div class="card">
+      <p class="mini" style="margin-top:4px">Keep four or five figures in \(r_n\): \(e\) is a small difference.</p>
+    </div>
+    <div class="card">
+      <p class="mini" style="margin-top:4px">For a rectangle, the inner fiber is 3.4 percent above \(Mc/I\) at \(r_c/h = 10\). Hooks and clamps, near 1 to 2, need the curved-beam equations.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">In class on Wednesday, November 11: a curved hook worked on the whiteboard down to its inner-fiber stress.</p>
+  <p class="sub" style="font-size:18px;margin-top:6px">For the Week 11 check-in, read this before Monday, November 9 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+(function(){
+  // The curvature activity: stress across a rectangular section (h = 1) for the
+  // r_c/h the slider sets, curved beam against Mc/I, both divided by Mc/I.
+  var svg=document.getElementById("curveplot"),inp=document.getElementById("rch");
+  if(!svg||!inp)return;
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+  function draw(){
+    var k=parseFloat(inp.value),ri=k-0.5,ro=k+0.5,rn=1/Math.log(ro/ri),e=k-rn;
+    function curved(r){return (rn-r)/(e*r)/6;}
+    function straight(r){return 2*(k-r);}
+    document.getElementById("rchv").textContent=k.toFixed(1);
+    document.getElementById("eh").textContent=e.toFixed(4);
+    document.getElementById("ri").textContent=curved(ri).toFixed(3);
+    document.getElementById("ro").textContent=curved(ro).toFixed(3);
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var X0=70,X1=610,Y=function(v){return 200-130*v;};
+    el("line",{x1:X0,y1:Y(0),x2:X1,y2:Y(0),stroke:"#b9bfcc","stroke-width":1.5});
+    el("line",{x1:X0,y1:Y(1.35),x2:X0,y2:Y(-1.3),stroke:"#14203f","stroke-width":1.5});
+    [[1,"1"],[0,"0"],[-1,"−"+"1"]].forEach(function(t){
+      el("line",{x1:X0-6,y1:Y(t[0]),x2:X0,y2:Y(t[0]),stroke:"#14203f","stroke-width":1.5});
+      var tx=el("text",{x:X0-12,y:Y(t[0])+7,"text-anchor":"end","font-size":20,fill:"#14203f"});tx.textContent=t[1];});
+    var pc=[],ps=[];
+    for(var i=0;i<=80;i++){var f=i/80,r=ri+f,x=X0+f*(X1-X0);pc.push(x+","+Y(curved(r)));ps.push(x+","+Y(straight(r)));}
+    el("polyline",{points:ps.join(" "),fill:"none",stroke:"#8a8a8a","stroke-width":3,"stroke-dasharray":"9 6"});
+    el("polyline",{points:pc.join(" "),fill:"none",stroke:"#7252a6","stroke-width":4});
+    var xn=X0+(rn-ri)*(X1-X0);
+    el("line",{x1:xn,y1:Y(0)-14,x2:xn,y2:Y(0)+14,stroke:"#7252a6","stroke-width":3});
+  }
+  inp.addEventListener("input",draw);
+  // Arrow keys move the slider rather than the slides while it has focus.
+  inp.addEventListener("keydown",function(e){if(/^Arrow/.test(e.key))e.stopPropagation();});
+  draw();
+})();
+</script>
+</body>
+</html>

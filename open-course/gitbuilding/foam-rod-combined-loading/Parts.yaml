@@ -1,0 +1,77 @@
+FoamRod:
+  Name: Foam rod (pool noodle or pipe insulation)
+  Description: 'A soft foam cylinder is the "shaft", compliant enough that hand loads produce
+    large, visible deformations of the stress elements drawn on its surface. A standard pool
+    noodle cut in half (~30 in lengths) gives one rod per student from every two students; foam pipe
+    insulation works equally well. Solid-core noodles hold marker lines better than large-hole
+    cores. The same noodle pack also supplies Activities 1.2 and 3.1.
+
+
+    **Instrument limit:** Buy solid extra-dense noodles, not hollow-core or pre-slit ones.
+    A hollow noodle sags visibly under its own weight, so the deflection you measure is not
+    the deflection you loaded, and a pre-slit noodle is a C-section rather than a circular
+    beam: its I is wrong and it twists.
+
+    '
+  Specs:
+    Quantity basis: >-
+      1 per student. Half a noodle is one rod. The elements are drawn in
+      permanent marker and the foam takes a set after repeated large twists,
+      so treat a rod as lasting a few semesters rather than indefinitely.
+    Modulus is not quoted: >-
+      Closed-cell polyethylene foam moduli vary widely between products and
+      are not constant with strain, so no number is given here and none
+      should be used in a calculation. This activity is qualitative by
+      design.
+    Length: ~60 in as sold; cut to ~30 in per student
+    Diameter: ~2.5 in
+    Material: Closed-cell polyethylene foam
+  Suppliers:
+    Amazon:
+      PartNo: B01L094C62 (Oodles of Noodles Deluxe, extra dense, 6-pack, $34.99)
+      Link: https://www.amazon.com/dp/B01L094C62
+Markers:
+  Name: Fine-tip permanent markers
+  Description: 'Used to draw the square stress elements, the 45° diamond, and the longitudinal
+    and circumferential reference lines on the foam. Dark permanent ink stays visible while
+    the foam stretches and twists; ballpoint pens tear the foam surface. One marker per student.
+    **Sourcing:** no specific part number, any fine- or medium-tip permanent marker works;
+    on Amazon search "Sharpie fine point permanent markers 12 pack" (~$8, $12/dozen).
+
+    '
+  Specs:
+    Quantity basis: 1 per student. Reused, not consumed.
+    Tip: Fine or medium point
+    Ink: Permanent, dark (black on light foam, silver on dark foam)
+RubberEraser:
+  Name: Rubber eraser (optional cheap alternative)
+  Description: 'The simpler/cheaper variant of the whole activity: draw a pen grid on a rubber
+    eraser and stretch, bend, and twist it. Smaller deformations than the noodle, but one
+    eraser per student costs almost nothing and works at a desk. Keep a few on hand for students
+    who want to repeat the experiment while studying. **Sourcing:** no specific part number,
+    any large soft eraser works; on Amazon search "Pink Pearl eraser 3 pack" (~$3, $5).
+
+    '
+  Specs:
+    Quantity basis: 1 per student, optional
+    Type: Soft rubber/vinyl block eraser
+    Size: Large (~2.5 in)
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. The observer works
+    with their face close to the specimen while a partner loads it, which is the position
+    that needs the protection.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

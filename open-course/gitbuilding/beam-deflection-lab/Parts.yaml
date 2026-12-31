@@ -1,0 +1,356 @@
+BasswoodPlank:
+  Name: Basswood plank, 1/4 × 1/2 × 36 in
+  Description: 'The workhorse specimen, used in Experiments 1 and 2 (flat), in Experiment
+    3 (flat vs. on-edge), and as the "wood" material point in Experiment 4. Basswood is straight-grained
+    and consistent (*E* ≈ 1.4-1.6 × 10⁶ psi). Buy the 10-pack: specimens slowly take a set
+    and occasionally snap, so budget replacements each semester.
+
+    '
+  Specs:
+    Cross-section: 1/4 × 1/2 in
+    Length: 36 in
+    Material: Basswood
+    E: ~1.5 × 10^6 psi (verify against your own Experiment-1 data; handbook basswood scatters
+      about plus or minus 20 percent with grain and moisture)
+    Quantity basis: 1 per station, so 1 per team of 3-4. Buy the 10-pack per section, since
+      specimens take a set over a semester and occasionally snap.
+  Suppliers:
+    Balsa USA:
+      PartNo: 1/4 x 1/2 x 36 basswood stick
+      Link: https://balsausa.com/products/1-4-x-1-2-x-36-basswood-stick
+AluminumPlank:
+  Name: Aluminum plank, 1/8 × 1 × 36 in (6061)
+  Description: 'Metal specimen for Experiment 4 (material comparison). 6061-T6 multipurpose
+    aluminum bar, *E* ≈ 10.4 × 10⁶ psi. One per station; reusable indefinitely.
+
+    '
+  Specs:
+    Cross-section: 1/8 × 1 in
+    Length: 36 in
+    Material: Aluminum 6061-T6
+    E: 10.4 × 10^6 psi
+    Quantity basis: 1 per station, so 1 per team of 3-4. Reusable indefinitely at these loads,
+      so this is a one-time purchase.
+    Sourcing: McMaster-Carr 8975K578, multipurpose 6061 aluminum bar, 1/8 in x 1 in x 3 ft,
+      $6.58 (https://www.mcmaster.com/8975K578/, price read from the course account 2026-08-15;
+      the earlier "~$20" estimate was three times the real figure)
+SteelPlank:
+  Name: Steel plank, 1/8 × 1 × 36 in (low-carbon)
+  Description: 'Second metal specimen for Experiment 4, chosen with the same nominal cross-section
+    as the aluminum plank so that *E* is the dominant difference between the two metal tests
+    (about 30 × 10⁶ psi against 10.4 × 10⁶ psi). Nominal is not exact: measure both bars and
+    compare *E I*, not *E*. One per station; reusable indefinitely.
+
+    '
+  Specs:
+    Cross-section: 1/8 × 1 in
+    Length: 36 in
+    Material: Low-carbon (mild) steel
+    E: 30 × 10^6 psi
+    Quantity basis: 1 per station, so 1 per team of 3-4. Reusable indefinitely at these loads.
+    Nominally the same section as the aluminum plank, not exactly: Mill tolerance on 1/8 in
+      stock is a mil or two, and h enters I cubed, so the two bars' I values can differ by
+      several percent. Experiment 4 measures both rather than assuming they cancel.
+    Sourcing: McMaster-Carr 8910K395, low-carbon steel bar, 1/8 in x 1 in x 3 ft, cold drawn,
+      ASTM A108, $10.28 (https://www.mcmaster.com/8910K395/, price read from the course account
+      2026-08-15). Same nominal cross-section as the aluminum plank on purpose, so that E
+      dominates the difference between the two metal tests
+BasswoodIBeam:
+  Name: Basswood I-beam, 1 in deep
+  Description: 'The third section in the Experiment 3 shape comparison. It parks its material
+    far from the neutral axis, which is the entire reason structural sections look the way
+    they do.
+
+
+    **Buy it dimensioned, or build it to the plan below.** Either way the station needs the
+    real numbers, because students compute its theoretical deflection in A-1 and cannot do
+    that from the word "instructor-provided". Whichever route you take, write the actual dimensions
+    on the specimen and have students measure them like any other.
+
+
+    **Glue-up plan**, from the same 1/4 × 1/2 × 36 in stock as the plank: two flanges laid
+    flat (1/2 in wide, 1/4 in thick) with one web standing on edge between them (1/4 in wide,
+    1/2 in tall). Total depth is 1/4 + 1/2 + 1/4 = **1.0 in**, not the ~1/2 in an earlier
+    version of this entry claimed. Bond with wood glue, clamp along the length, and cure overnight
+    before the specimen is used.
+
+
+    **It is not the same amount of wood.** Three strips is three times the plank''s cross-sectional
+    area, so this is not a shape-only comparison and the tutorial does not claim it is. What
+    Experiment 3 shows is the *I* per unit of area, which is the point: compare *I* against
+    the flat plank''s and against the area you spent to get it.
+
+    '
+  Specs:
+    Flanges: 2 off, 1/2 in wide × 1/4 in thick, laid flat
+    Web: 1 off, 1/4 in wide × 1/2 in tall, standing on edge between the flanges
+    Total depth: 1.0 in
+    Total width: 1/2 in
+    Length: 24-36 in
+    Material: Basswood, same stock as the plank
+    Cross-sectional area: 3 × (0.25 × 0.5) = 0.375 in², three times the plank's 0.125 in²
+    Nominal I about the horizontal axis: about 0.036 in⁴ by the parallel-axis theorem, against
+      0.00260 in⁴ for the plank flat. Compute it rather than quoting this, and measure the
+      specimen you actually have.
+    Quantity basis: 1 per station, so 1 per team of 3-4. Handle gently; the flanges snap if
+      the beam is twisted.
+  Suppliers:
+    Hobby stockists:
+      PartNo: Search "basswood I beam" at Midwest Products dealers, or glue up from the basswood
+        10-pack using the plan in the description
+Adhesive:
+  Name: Wood glue and spring clamps
+  Description: 'Instructor preparation, not a student step, and needed only if the I-beams
+    are glued up in-house rather than bought. Cure overnight before the specimens go out:
+    a joint that is still green makes the I-beam read as far more flexible than its geometry,
+    and the Experiment 3 comparison is then measuring the glue.
+
+    '
+  Specs:
+    Glue: PVA wood glue
+    Clamps: 6 or more spring clamps per beam, spaced along the length
+    Cure: Overnight, at room temperature, before first use
+    Quantity basis: 1 bottle and 1 set of clamps per section, held by the instructor. One
+      bottle glues far more than the 8 beams a section needs.
+  Suppliers:
+    Any:
+      PartNo: Any PVA wood glue; any spring clamps
+SupportBlocks:
+  Name: Support blocks (knife-edge), pair, with lateral guide slots
+  Description: 'A pair of blocks that approximate a simple support: a rounded ridge the beam
+    rests on, so the end can rotate freely and the block pushes only upward.
+
+
+    **They approximate it, they are not it.** A textbook determinate model gives one end a
+    pin (no axial motion) and the other a roller (free axial motion). Two identical rounded
+    ridges give neither exactly: friction at the contact resists axial motion at both ends,
+    and under load the ridge indents a wood specimen slightly, which reads as extra deflection.
+    Neither effect is large at these loads, and both are on the list of suspects students
+    rank in A-3. To get closer to the model, seat the beam against the registration lip on
+    the left-hand block only and leave the right-hand end free to slide.
+
+
+    **Guide slots are required, not optional.** Experiment 3 stands the plank on edge, where
+    it is laterally unstable. The slots restrain it sideways without touching it vertically
+    or stopping it rotating. Steadying an on-edge beam with a finger instead applies a load
+    nobody measured and puts a hand under a loaded beam.
+
+
+    A wood block with a dowel glued on top works as a fallback for the knife edge, but it
+    needs a separate lateral guide added before Experiment 3.
+
+    '
+  Specs:
+    Support type: Rounded knife edge, 1/8 in ridge radius
+    Height: Tall enough for 1 in of midspan deflection clearance below the beam
+    Span markings: Engraved at 12, 18 and 24 in
+    Lateral guides: Slot 0.02 in wider than the on-edge specimen's width, deep enough to restrain
+      it sideways without contacting it vertically
+    Registration: A lip on one block of the pair only, so the other end is free to slide axially
+    Quantity basis: 1 pair per station, so 1 pair per team of 3-4
+    Sourcing: BYU Prototyping Lab, 3D-printed support block set (course STL; ask the teaching
+      team), ~$0
+IndicatorStand:
+  Name: Rigid dial-gauge stand
+  Description: 'What holds the dial gauge over midspan. It is listed separately from the support
+    blocks because it has a job neither block can do: **midspan moves when the span changes.**
+    Experiment 2 runs at 24, 18 and 12 in, all sharing the same midpoint, so a stand fixed
+    to the base board at that midpoint serves all three. A gauge mounted on a support block
+    would move with the block and stop reading midspan.
+
+
+    Stiffness is the specification. The stand must not deflect measurably under the gauge''s
+    own roughly 0.2 lb plunger force: any flex it has is added to every reading, and unlike
+    the plunger preload it does not zero out. The setup step''s tap test is what confirms
+    it.
+
+
+    It also has to allow the full travel used: the gauge is preloaded 0.45 in and follows
+    the beam down as far as 0.33 in, so the stand needs at least 0.8 in of clear vertical
+    adjustment above the beam.
+
+    '
+  Specs:
+    Type: Magnetic base on a steel plate, or a rigid post clamped to the base board
+    Clear travel: At least 0.8 in of vertical adjustment above the beam surface
+    Position: Fixed at the common midpoint of the 12, 18 and 24 in spans
+    Quantity basis: 1 per station, so 1 per team of 3-4
+  Suppliers:
+    Any:
+      PartNo: Any rigid indicator stand with a 3/8 in lug clamp; check what the lab owns before
+        ordering
+DialIndicator:
+  Name: Dial indicator, 0.001 in × 0-1 in
+  Description: 'Measures midspan deflection. Mount it on the indicator stand above the beam,
+    plunger vertical, resting on the top face of the beam at midspan. **Pre-compress the plunger
+    0.45 in**, about half its travel, then zero the bezel after each configuration change.
+
+
+    The preload is not a guess. A top-mounted plunger follows the beam down only as far as
+    it was pushed in to begin with; past that it lifts off and the needle stops while still
+    showing a number. The largest deflection in this lab is 0.33 in, so the preload has to
+    exceed that with margin while staying inside the 1 in travel, and half travel does both.
+    An earlier version of this entry said 0.1 in, which runs out partway through the first
+    specimen.
+
+
+    **Its spring force is part of your load.** The plunger pushes down with roughly 0.2 lb.
+    Zeroing removes the constant part, but the force changes as the plunger extends, so a
+    systematic error remains that is largest for light loads on flexible specimens.
+
+
+    **Instrument limit:** Travel is the specification that matters here. The 0.200 in / 0.0001
+    in model (Shars 303-3113) reads finer but runs out of travel part way through a beam-deflection
+    test.
+
+    '
+  Specs:
+    Resolution: 0.001 in
+    Travel: 0-1 in
+  Suppliers:
+    Amazon:
+      PartNo: B08SR9XJDT (Shars 303-3111B, 1 in travel, 0.001 in graduation, $33.95)
+      Link: https://www.amazon.com/dp/B08SR9XJDT
+    Shars direct:
+      PartNo: 303-3111B, $15.95 direct, cheaper than Amazon for quantity
+      Link: https://www.shars.com/products/measuring/dial-indicators
+    Harbor Freight (in store):
+      PartNo: 1 in. Travel Machinists Dial Indicator, SKU 63521, $19.99, in-store item
+      Link: https://www.harborfreight.com/1-in-travel-machinists-dial-indicator-623.html
+HookedWeights:
+  Name: Hooked weight set with hanger, 50-500 g
+  Description: 'Slotted/hooked lab masses (50 g steps to 500 g) plus a weight hanger that
+    sits astride the beam at midspan. Gives clean, repeatable load increments for the linearity
+    test. One set per station.
+
+
+    **Instrument limit:** The set tops out at 500 g. Compute the deflection your longest,
+    most flexible beam reaches at 500 g before ordering: if you need more load you need a
+    second set, not a heavier single mass.
+
+    '
+  Specs:
+    Range: 50-500 g in 50 g steps
+    Includes: Hanger
+    Quantity basis: 1 set per station, so 1 per team of 3-4. One set is the entire load this
+      lab ever applies, and the load ceiling on the landing page is set at exactly that, so
+      no station needs a second set.
+  Suppliers:
+    Amazon:
+      PartNo: B01EI61QYK (EISCO slotted mass set with hanger, stainless, 500 g, $31.49)
+      Link: https://www.amazon.com/dp/B01EI61QYK
+FishScale:
+  Name: Hanging digital scale ("fish scale"), 110 lb / 50 kg
+  Description: 'Used to verify the actual weight of the hooked-mass stack and of any improvised
+    loads, and to sanity-check the heaviest metal-beam loads. One per two stations is enough
+    - pass it around.
+
+
+    **Instrument limit:** Reads tension only, and its display lock waits for the reading to
+    settle, so it is NOT a transient peak-capture instrument. Any test that needs the force
+    at a sudden failure must be filmed and read back frame by frame.
+
+    '
+  Specs:
+    Capacity: 110 lb / 50 kg
+    Resolution: 0.1 lb / 50 g
+    Quantity basis: 1 per two stations, passed around. It is used for an occasional spot check,
+      not during the runs.
+    Not the datum: At 0.1 lb (about 50 g) resolution this scale cannot resolve a 100 g increment
+      to better than about half of it, so it cannot certify the individual masses. The calibrated
+      set is the datum. Use the scale to catch a gross error, such as a mislabelled or missing
+      mass in the stack, by weighing the whole 500 g stack at once.
+  Suppliers:
+    Amazon:
+      PartNo: B00NW62PCA (Etekcity 110 lb hanging luggage scale, $11.98)
+      Link: https://www.amazon.com/dp/B00NW62PCA
+Ruler12in:
+  Name: 12-inch metal ruler
+  Description: 'For laying out span markings on the base board and as a coarse cross-check
+    on the dial gauge (the simpler/cheaper variant of this lab uses only the ruler to read
+    center deflection).
+
+    '
+  Specs:
+    Length: 12 in
+    Material: Stainless steel
+    Quantity basis: 1 per station, so 1 per team of 3-4. The 10-pack covers a section.
+  Suppliers:
+    Amazon:
+      PartNo: B0CWGWW2W9 (LEXININ 12 in stainless ruler, 10-pack, $13.49)
+      Link: https://www.amazon.com/dp/B0CWGWW2W9
+Caliper:
+  Name: Digital caliper, 6 in
+  Description: 'Measures each specimen''s actual width *b* and thickness *h*. Because *I*
+    = *b h*³/12 depends on the **cube** of thickness, a 5 % error in *h* becomes a 15 % error
+    in predicted deflection - measure *h* at three stations along the beam and average. One
+    caliper per two stations.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-6 in
+    Resolution: 0.0005 in
+    Quantity basis: 1 per two stations, shared. Every specimen is measured once at setup,
+      not during the runs.
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+BaseBoard:
+  Name: Base board, 32 × 8 in
+  Description: 'Rigid wood board the support blocks sit on, so the whole station can be set
+    up on any classroom table and moved without re-alignment. Mark span positions along its
+    edge in permanent marker, symmetric about the center: 12, 18 and 24 in spans share one
+    midpoint, which is where the indicator stand is fixed.
+
+
+    **It has to be longer than the longest span.** The bearing lines are 24 in apart at the
+    widest setting, and the blocks have bodies of their own on either side of those lines,
+    so a 24 in board leaves them hanging off the ends. 32 in gives about 3 in of board beyond
+    each bearing line at the widest span, which is enough for the block bodies and for the
+    clamps that hold the board to the table.
+
+    '
+  Specs:
+    Size: 32 × 8 in
+    Material: Plywood or MDF, >= 1/2 in thick
+    Markings: Bearing-line pairs for 12, 18 and 24 in spans, symmetric about the board's center,
+      plus a center line for the indicator stand
+    Quantity basis: 1 per station, so 1 per team of 3-4
+    Sourcing: Home Depot, search "2 ft project panel plywood" in-store (~$5); any offcut of
+      at least 32 in works
+Worksheet:
+  Name: Prediction / recording worksheet
+  Description: 'One file per team, `scratch/beam-deflection-lab.md` in one member''s repository,
+    with the prediction prompts and the four experiment tables from these pages (the tables
+    on each step page are formatted to be copied straight in). Nothing is printed or handed
+    in.
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3-4.
+    Sourcing: Committed file (no purchase)
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. Basswood specimens
+    pushed past 0.5 in of deflection snap without warning and throw both halves along the
+    beam plane.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7 pre-class: stress concentrations</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+.widget{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;background:#fff}
+.widget svg{width:100%;flex:1;min-height:0}
+.sliderrow{display:flex;align-items:center;gap:14px;font-size:19px}
+.sliderrow input[type=range]{flex:1;accent-color:#7252a6;height:26px}
+.sliderrow output{font-size:20px;font-weight:700;min-width:2em;font-variant-numeric:tabular-nums}
+.barrow{display:grid;grid-template-columns:70px 1fr 110px;align-items:center;gap:12px;font-size:19px}
+.barrow .lab{text-align:right;font-size:20px}
+.barrow .track{height:22px;background:#eef1f6;border-radius:4px;overflow:hidden}
+.barrow .fill{height:100%;width:0;transition:width .15s}
+.barrow .val{font-variant-numeric:tabular-nums;font-weight:700}
+.step p{font-size:19px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Stress concentrations: how much a hole, a notch or a fillet raises the stress</h1>
+  <p class="sub">ME EN 372, Lecture 7, pre-class for Friday, September 18</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <rect x="60" y="30" width="270" height="120" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <circle cx="195" cy="90" r="20" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M60 48 C150 48 160 56 195 64 C230 56 240 48 330 48" fill="none" stroke="#166487" stroke-width="2.5"/>
+    <path d="M60 132 C150 132 160 124 195 116 C230 124 240 132 330 132" fill="none" stroke="#166487" stroke-width="2.5"/>
+    <path d="M60 68 C140 68 165 76 177 80" fill="none" stroke="#166487" stroke-width="2.5"/>
+    <path d="M213 80 C225 76 250 68 330 68" fill="none" stroke="#166487" stroke-width="2.5"/>
+    <path d="M60 112 C140 112 165 104 177 100" fill="none" stroke="#166487" stroke-width="2.5"/>
+    <path d="M213 100 C225 104 250 112 330 112" fill="none" stroke="#166487" stroke-width="2.5"/>
+    <path d="M330 90 H375" stroke="#b84f32" stroke-width="5"/><path d="M366 80 L384 90 L366 100" fill="#b84f32"/>
+    <path d="M60 90 H15" stroke="#b84f32" stroke-width="5"/><path d="M24 80 L6 90 L24 100" fill="#b84f32"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="The Comet: the question">
+  <h2>Q: Two Comet jetliners broke up in 1954, and suspicion fell on the window corners. Why a corner?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The de Havilland Comet 1 G-ALYP in flight in BOAC colors, with its rectangular cabin windows</div></div>
+      <p class="credit">Photo: photographer unknown, <a href="https://commons.wikimedia.org/wiki/File:British_Overseas_Airways_Corporation_-_de_Havilland_DH-106_Comet_1_G-ALYP.jpg">Comet 1 G-ALYP</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The de Havilland Comet was the first jet airliner. This one, G-ALYP, broke up in flight off Elba on January 10, 1954, and a second Comet came apart three months later. The aluminum cabin skin was pressurized on every flight.</p></div>
+      <div class="q"><p><b>Q:</b> The skin was sized to stay well below the strength of the aluminum. Why would anyone suspect the corners of the window cut-outs? Decide before advancing.</p></div>
+      <div class="frag a"><p>Where the shape changes sharply, the stress rises above the stress the skin was sized for. Strain gauges beside one cut-out corner later read about twice the stress in the plain skin nearby. This deck shows how to read such a factor off a chart.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="The stress-concentration factor">
+  <h2>The stress-concentration factor is the peak stress divided by the nominal stress</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l7-deck-nominal-step1.png" alt="A bar with a hole in the middle, pulled by a force F at each end">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l7-deck-nominal-step2.png" alt="The left piece of the bar, cut through the hole: the stress on the cut is largest at the edge of the hole">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l7-deck-nominal-step3.png" alt="The peak stress sigma max at the edge of the hole, and the nominal stress sigma zero, uniform over the net section">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Pull a bar with a hole in it, then cut it through the middle of the hole.</p></div>
+      <div class="frag card" data-step="1"><p>The stress across the cut is not uniform. It peaks at the edge of the hole and falls off within a few hole radii.</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(K_t = \dfrac{\sigma_{\max}}{\sigma_0}\)</div>
+        <p class="gloss">\(K_t\): the theoretical, or geometric, stress-concentration factor. \(\sigma_{\max}\): the largest stress, at the discontinuity. \(\sigma_0\): the nominal stress, a simple stress on a stated section; here the pulling force \(F\) over the net section beside the hole. For shear, \(K_{ts} = \tau_{\max}/\tau_0\).</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">Shigley Section 3-13, Eq. (3-48), p. 136</a></p>
+      </div>
+      <div class="frag callout" data-step="2"><p>\(K_t\) depends only on the shape of the part.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Where the charts come from">
+  <h2>Each chart plots that ratio, measured or computed for one family of shapes</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Less Boring Lectures, <a href="https://youtu.be/kZN0xdPMQzw?t=183">Stress CONCENTRATION Factors and Factor of Safety in 11 Minutes!</a>, 3:03 to 3:40.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The clip writes the ratio as \(K\) and the average stress as \(P/A\). Shigley writes \(K_t\) and \(\sigma_0\), and each chart in Table A-15 plots \(K_t\) against a geometry ratio of one shape.</p></div>
+      <div class="q"><p><b>Q:</b> Double the force on the bar with the hole. What happens to \(K_t\)?</p></div>
+      <div class="frag a"><p>Nothing. \(\sigma_{\max}\) and \(\sigma_0\) both double, so their ratio stays the same. \(K_t\) changes only when the geometry ratios change.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Photoelasticity">
+  <h2>Under polarized light the colored bands crowd at a notch, where the stress changes fastest</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Elliott Slamovich, <a href="https://youtu.be/vDZ5yISiADM?t=67">Photoelastic demonstration of stress concentration</a>, 1:08 to 1:33.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A clear plastic beam with a notch in its lower edge, bent between two polarizing filters. Each colored band is a line of constant \(\sigma_1 - \sigma_2\), the difference of the principal stresses. Where the bands pack close together, the stress changes quickly.</p></div>
+      <div class="q"><p><b>Q:</b> Besides the notch, where else do the bands crowd, and why there?</p></div>
+      <div class="frag a"><p>Under the four pins that load and support the beam. Each pin pushes its force into a small patch of plastic, so the stress there changes quickly too: a concentrated load raises the local stress the way a notch does.</p></div>
+      <div class="frag card violet"><p>The photoelasticity demonstration (Activity 4.3), the same test on a hole, a sharp notch and a generous fillet, runs in class later in the semester. The <a href="https://me-en-372.github.io/me-en-372-student-template/photoelasticity/">photoelasticity tutorial</a> is optional.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Reading Figure A-15-1">
+  <h2>Figure A-15-1: compute \(d/w\), read \(K_t\), and use the nominal stress the chart names</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l7-deck-chart-hole-step1.png" alt="Empty axes: K t against d over w, from 0 to 0.8, with the bar and its hole drawn above">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l7-deck-chart-hole-step2.png" alt="The curve of Figure A-15-1: K t falls from 3.0 at a very small hole to about 2.07 at d over w of 0.8">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l7-deck-chart-hole-step3.png" alt="At d over w of 0.20 the curve reads K t of 2.50">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="step"><div class="n">1</div><p>Compute the geometry ratio on the horizontal axis: \(d/w\), hole diameter over bar width.</p></div>
+      <div class="frag step" data-step="1"><div class="n">2</div><p>Go up to the curve and across to \(K_t\). At \(d/w = 0.20\), \(K_t = 2.50\).</p></div>
+      <div class="frag step" data-step="2"><div class="n">3</div><div class="eqblock"><p>Use the nominal stress the chart defines:</p>
+        <div class="eq small">\(\sigma_0 = \dfrac{F}{A},\quad A = (w - d)t\)</div>
+        <p class="gloss">\(w\): bar width. \(d\): hole diameter. \(t\): thickness. \(A\): the net section, the area left beside the hole.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4/2[data-uuid-d79de405ff5c40a9ada9511c4a95eb21]/22[data-uuid-5a6841ae6b4d49a88acc478bf8d1eb76]/4/2[data-uuid-bcc43b26c8d34b9a846f2ba53ed8ab2f]/4/1:19[nsi%2Con%20]">Shigley Figure 3-34, p. 136</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Table A-15, p. 1060</a></p></div></div>
+      <div class="frag callout" data-step="3"><p>Some sources use the gross section instead. Shigley: "it is always wise to double check the source of \(K_t\) or \(K_{ts}\) before calculating the maximum stress."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Worked example 1: the bar">
+  <h2>Worked example 1: find the stress at the edge of an 8 mm hole in a 40 mm bar</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l7-deck-bar-step1.png" alt="A steel bar 40 millimeters wide and 5 millimeters thick with a central 8 millimeter hole, pulled by 12 kilonewtons">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l7-deck-bar-step2.png" alt="The net section: the two 16 millimeter strips beside the hole">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l7-deck-bar-step3.png" alt="The peak stress sits at the top and bottom of the hole, the two points across the pull">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> A steady 12 kN pulls the bar. Work out \(d/w\), \(K_t\), \(\sigma_0\) and \(\sigma_{\max}\) before advancing.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(d/w = 8/40 = 0.20 \;\Rightarrow\; K_t = 2.50\)</div>
+        <div class="eq small">\(A = (w - d)t = (40 - 8)(5) = 160\ \text{mm}^2\)</div>
+        <div class="eq small">\(\sigma_0 = \dfrac{F}{A} = \dfrac{12\,000}{160} = 75.0\ \text{MPa}\)</div>
+        <p class="gloss">\(K_t\) read from Figure A-15-1 at \(d/w = 0.20\). N/mm² is MPa.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(\sigma_{\max} = K_t\sigma_0 = 2.50(75.0) = 188\ \text{MPa}\)</div>
+        <p class="gloss">At the top and bottom of the hole, the two points across the line of pull.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Net section or gross section">
+  <h2>Across the net section the stress averages 75.0 MPa; only the edge of the hole reaches 188</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l7-deck-ligament-step1.png" alt="The 16 millimeter strip between the hole edge and the bar edge, above empty axes of stress against x">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l7-deck-ligament-step2.png" alt="The stress across the strip: 188 megapascals at the hole edge, falling quickly toward the bar edge">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l7-deck-ligament-step3.png" alt="The nominal stress, 75.0 megapascals, is the average of the curve">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l7-deck-ligament-step4.png" alt="The gross-section stress F over w t, 60 megapascals, lies below the nominal stress">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <p class="gloss" style="border-top:none">\(x\): distance from the edge of the hole, across the strip between the hole and the edge of the bar.</p>
+      <div class="frag card" data-step="2"><p>The average of the curve is \(\sigma_0\): all 12 kN has to cross the 160 mm² of net section.</p></div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> Someone multiplies \(K_t\) by \(F/(wt) = 60\) MPa instead. How far off is the answer?</p></div>
+      <div class="frag a" data-step="3"><p>\(2.50(60) = 150\) MPa: 20 percent low, on the unsafe side. It pairs a net-section \(K_t\) with a gross-section stress. The true peak, 188 MPa, is 3.1 times the 60 MPa in the plain bar away from the hole.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Try it: change the hole">
+  <h2>Try it: change the hole in the worked example and watch \(K_t\) and the peak stress</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="card widget">
+        <svg id="holesvg" viewBox="0 0 640 170" aria-label="The bar of worked example 1 with a hole of the chosen diameter">
+          <path d="M60 85 H18" stroke="#b84f32" stroke-width="5"/><path d="M28 75 L10 85 L28 95" fill="#b84f32"/>
+          <path d="M580 85 H622" stroke="#b84f32" stroke-width="5"/><path d="M612 75 L630 85 L612 95" fill="#b84f32"/>
+          <rect x="60" y="10" width="520" height="150" fill="#dce3ec" stroke="#14203f" stroke-width="2.5"/>
+          <rect id="netTop" x="316" y="10" width="8" height="45" fill="#166487" opacity="0.55"/>
+          <rect id="netBot" x="316" y="115" width="8" height="45" fill="#166487" opacity="0.55"/>
+          <circle id="hole" cx="320" cy="85" r="15" fill="#fff" stroke="#14203f" stroke-width="2.5"/>
+          <circle id="pk1" cx="320" cy="70" r="6" fill="#b84f32"/>
+          <circle id="pk2" cx="320" cy="100" r="6" fill="#b84f32"/>
+        </svg>
+        <div class="sliderrow">
+          <label for="holed">Hole diameter \(d\) (mm)</label>
+          <input id="holed" type="range" min="2" max="28" step="1" value="8">
+          <output id="holeval">8</output>
+        </div>
+        <div class="barrow"><span class="lab">\(K_t\)</span><div class="track"><div class="fill" id="ktbar" style="background:#166487"></div></div><span class="val" id="ktval"></span></div>
+        <div class="barrow"><span class="lab">\(\sigma_0\)</span><div class="track"><div class="fill" id="s0bar" style="background:#8a93a6"></div></div><span class="val" id="s0val"></span></div>
+        <div class="barrow"><span class="lab">\(\sigma_{\max}\)</span><div class="track"><div class="fill" id="smbar" style="background:#b84f32"></div></div><span class="val" id="smval"></span></div>
+        <p class="mini">\(w = 40\) mm, \(t = 5\) mm, \(F = 12\) kN. \(K_t\) from Figure A-15-1, read every 0.05 in \(d/w\) and interpolated.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The chart says \(K_t\) falls as the hole grows. Before you move the slider: does the peak stress fall too?</p></div>
+      <div class="frag a"><p>No. \(\sigma_{\max} = K_t F/[(w - d)t]\), and the net area shrinks faster than \(K_t\) falls. From \(d = 8\) to 16 mm, \(K_t\) drops from 2.50 to 2.26 and the peak rises from 188 to 226 MPa.</p></div>
+      <div class="frag card"><p>A small hole still nearly triples the stress: at \(d = 2\) mm, \(K_t = 2.82\) on a net section 95 percent of the gross, so the peak is 178 MPa, about 3 times the 60 MPa in the plain bar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Worked example 2: the shoulder">
+  <h2>Worked example 2: a shoulder fillet in bending, with the nominal stress on the small diameter</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l7-deck-shaft-step1.png" alt="A round shaft stepping from D of 60 millimeters to d of 40 millimeters through a 4 millimeter fillet, bent by a moment M of 200 newton meters">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l7-deck-shaft-step2.png" alt="The section just past the fillet, on the small diameter, where the nominal stress is computed">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Which chart, and which diameter goes into the nominal stress? Set up both ratios before advancing.</p></div>
+      <div class="frag a" data-step="1"><p>Figure A-15-9, the shoulder fillet in bending (Figure A-15-8 beside it is the same shaft in torsion), with \(\sigma_0\) on the small diameter \(d\).</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(D/d = 60/40 = 1.5,\quad r/d = 4/40 = 0.10\)</div>
+        <div class="eq small">\(\begin{aligned}\sigma_0 &= \dfrac{Mc}{I} = \dfrac{32M}{\pi d^3}\\[4pt] &= \dfrac{32(200)}{\pi(0.040)^3} = 31.8\ \text{MPa}\end{aligned}\)</div>
+        <p class="gloss">\(D\), \(d\): the large and small diameters. \(r\): fillet radius. \(M\): bending moment. \(c = d/2\). \(I = \pi d^4/64\): second-area moment of the small section.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Shigley Figure A-15-9, in Table A-15 (from p. 1060)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Reading Figure A-15-9">
+  <h2>At \(D/d = 1.5\) and \(r/d = 0.10\), Figure A-15-9 reads \(K_t = 1.67\): the fillet sees 53 MPa</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l7-deck-chart-fillet-step1.png" alt="The D over d of 1.5 curve of Figure A-15-9: K t against r over d, with the stepped shaft drawn above">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l7-deck-chart-fillet-step2.png" alt="At r over d of 0.10 the curve reads K t of 1.67">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l7-deck-chart-fillet-step3.png" alt="At r over d of 0.20 the curve reads K t of 1.42">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(\sigma_{\max} = K_t\sigma_0 = 1.67(31.8) = 53.2\ \text{MPa}\)</div>
+        <p class="gloss">\(K_t\) read on the \(D/d = 1.5\) curve at \(r/d = 0.10\).</p>
+      </div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> Double the fillet radius to 8 mm. How much lower is the peak?</p></div>
+      <div class="frag a" data-step="2"><p>\(r/d = 0.20\) reads \(K_t = 1.42\), by eye near the end of the \(D/d = 1.5\) curve, so \(\sigma_{\max} = 1.42(31.8) = 45.2\) MPa: 15 percent lower. The bearing or gear that seats against the shoulder has to clear the larger radius.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Ductile parts under one static load">
+  <h2>Under one static load, a ductile notch yields and passes load to its neighbors, so \(K_t\) drops out</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l7-deck-yield-step1.png" alt="The stress across the strip beside the hole at 12 kilonewtons: elastic, peak 188 megapascals, well below the yield strength of 370">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l7-deck-yield-step2.png" alt="At 23.7 kilonewtons the edge of the hole reaches the yield strength">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l7-deck-yield-step3.png" alt="At 47 kilonewtons the edge has yielded and holds the yield strength while the rest of the strip carries more">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l7-deck-yield-step4.png" alt="At 59.2 kilonewtons the whole strip is at the yield strength">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The bar of worked example 1, made of 1018 cold-drawn steel: \(S_y = 370\) MPa.</p>
+        <p class="src">\(S_y\): <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a></p></div>
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">The edge of the hole yields first at</p>
+        <div class="eq small">\(F = \dfrac{S_y A}{K_t} = \dfrac{370(160)}{2.50} = 23.7\ \text{kN}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <p class="lead">The whole net section yields at</p>
+        <div class="eq small">\(F = S_y A = 370(160) = 59.2\ \text{kN}\)</div>
+      </div>
+      <div class="frag callout" data-step="3"><p>Shigley, p. 137: in a ductile material (true strain at fracture \(\varepsilon_f \ge 0.05\)) under static load, \(K_t\) is not usually applied. In a brittle one, apply it to \(\sigma_0\) before comparing with the strength.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">Shigley Section 3-13, p. 137</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="The Comet: a load that repeats">
+  <h2>A static test is one load; the Comet's cabin was loaded again on every flight</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l7-deck-flights-step1.png" alt="Cabin pressure difference against flights: one flight pressurizes the cabin to 8.25 psi and lets it down, one load cycle">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l7-deck-flights-step2.png" alt="The same pressurization repeated flight after flight">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <p class="gloss" style="border-top:none">\(\Delta p\): the pressure inside the cabin minus the pressure outside, 8.25 psi at cruise.</p>
+      <div class="q"><p><b>Q:</b> De Havilland had tested the cabin at well above its working pressure, and it held. Why was that not enough?</p></div>
+      <div class="frag a" data-step="1"><p>A proof test shows the cabin survives one load: a ductile aluminum corner can yield locally and hold. In service the cabin was pressurized and let down on every flight, more than a thousand times on G-ALYP. For a load that repeats, \(K_t\) is not set aside: the peak at a notch is where a fatigue crack starts.</p></div>
+      <div class="frag card violet" data-step="1"><p>Lecture 21, on Wednesday, October 21, turns \(K_t\) into the fatigue factor \(K_f\) and follows the Comet investigation to where the cracks began.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="A ketchup packet">
+  <h2>Q: Why is the sealed edge of a ketchup packet cut in a zigzag?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A single-serving ketchup packet whose sealed ends are cut in a zigzag, with a tear-here mark on the right end</div></div>
+      <p class="credit">Photo: TaurusEmerald, <a href="https://commons.wikimedia.org/wiki/File:Chef%E2%80%99s_Quality_Tomato_Ketchup_Packet.jpg">Chef's Quality Tomato Ketchup Packet</a>, CC BY-SA 4.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The film stretches when you pull on a plain edge. Why does it tear at the zigzag?</p></div>
+      <div class="frag a"><p>Each V is a notch with a very small tip radius, and a sharp tip concentrates stress far more than a round hole. The tear starts at a tip, and the sharper the tip, the higher the peak.</p></div>
+      <div class="frag card green"><p><b>Try it at your desk.</b> Cut two strips of paper about 2 cm wide. Pull one apart by its ends. Snip a 2 mm cut into one edge of the other and pull again. Where does it tear, and how hard did you have to pull?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="A sharp notch: the ellipse">
+  <h2>The sharper the tip, the higher the peak: an ellipse gives \(K_t = 1 + 2\sqrt{a/\rho}\)</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l7-deck-ellipse.png"
+        alt="An elliptical hole of half-length a across the pull and half-height b along it, in a plate under a remote stress sigma; the peak stress is at the tip, whose radius is rho"></div>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <div class="eq">\(\sigma_{\max} = \sigma\left(1 + \dfrac{2a}{b}\right)\)</div>
+        <p class="gloss">\(\sigma\): the stress in the plate far from the hole. \(a\): half-length of the ellipse across the pull. \(b\): its half-height along the pull.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/228[data-uuid-8c6e6ebdde694346b1e098d1b962b004]!/4">Shigley Section 5-12, p. 278</a></p>
+      </div>
+      <div class="frag eqblock">
+        <p class="lead">The tip radius of an ellipse is \(\rho = b^2/a\), so \(b = \sqrt{a\rho}\) and \(2a/b = 2\sqrt{a/\rho}\):</p>
+        <div class="eq">\(K_t = \dfrac{\sigma_{\max}}{\sigma} = 1 + 2\sqrt{\dfrac{a}{\rho}}\)</div>
+      </div>
+      <div class="frag card"><p>A round hole has \(\rho = a\): \(K_t = 3\), the small-hole value of Figure A-15-1. A notch 1 mm deep with an assumed tip radius of 0.05 mm: \(K_t = 1 + 2\sqrt{20} \approx 10\).</p></div>
+      <div class="frag q"><p><b>Q:</b> A crack in a plastic panel has a sharp tip. Why do repair guides say to drill a small hole at the end of it?</p></div>
+      <div class="frag a"><p>The hole replaces the sharp tip with a radius of a millimeter or more, so \(a/\rho\) and \(K_t\) drop sharply.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 3-13 defines \(K_t\), and the Table A-15 charts give its values</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Stress concentration</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">Section 3-13, p. 136</a>: the definition, Eq. (3-48); <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4/2[data-uuid-d79de405ff5c40a9ada9511c4a95eb21]/22[data-uuid-5a6841ae6b4d49a88acc478bf8d1eb76]/4/2[data-uuid-bcc43b26c8d34b9a846f2ba53ed8ab2f]/4/1:19[nsi%2Con%20]">Figure 3-34, p. 136</a>, the plate with a hole and its net section; the rule for static loading, p. 137; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4/2[data-uuid-d79de405ff5c40a9ada9511c4a95eb21]/34[data-uuid-f06a15aa872c49218b4957c7a9be20cf]/2[data-uuid-f989d49c6fb14f17ba43aacea15e822e]/1:10[%203%E2%80%93%2C16]">Example 3-16, p. 137</a>, a worked example with the charts.</div>
+      <div class="card violet reading"><b>The charts</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Table A-15, p. 1060</a>: Figure A-15-1, the bar with a transverse hole in tension, and Figure A-15-9, the shoulder fillet in bending, with its torsion twin, Figure A-15-8.</div>
+      <div class="card amber reading"><b>The same idea from the failure side</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">Section 5-2, p. 257</a>, stress concentration in static failure; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/228[data-uuid-8c6e6ebdde694346b1e098d1b962b004]!/4">Section 5-12, p. 278</a>, the elliptical hole.</div>
+      <div class="card reading"><b>In class on Friday, September 18</b><br>
+        The teardown briefing; photoelasticity (Activity 4.3) on a hole, a sharp notch and a fillet runs later in the semester. In your team's product, look for the same raisers: the first engaged thread of a bolt, the corners of a keyseat, the toe of a weld.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Compute the chart's ratio, read \(K_t\), and multiply the nominal stress that chart names</h1>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
+    <div class="card blue" style="flex:1">
+      <div class="eq">\(K_t = \dfrac{\sigma_{\max}}{\sigma_0}\)</div>
+      <p class="mini">\(\sigma_{\max}\): peak stress at the discontinuity. \(\sigma_0\): the nominal stress the chart defines.</p>
+    </div>
+    <div class="card violet" style="flex:1">
+      <div class="eq">\(\sigma_0 = \dfrac{F}{(w - d)t}\)</div>
+      <p class="mini">Bar with a hole in tension, Figure A-15-1: net section. \(w\): width, \(d\): hole diameter, \(t\): thickness.</p>
+    </div>
+    <div class="card amber" style="flex:1">
+      <div class="eq">\(\sigma_0 = \dfrac{32M}{\pi d^3}\)</div>
+      <p class="mini">Shoulder fillet in bending, Figure A-15-9: small diameter \(d\). \(M\): bending moment.</p>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="eq">\(K_t = 1 + 2\sqrt{\dfrac{a}{\rho}}\)</div>
+      <p class="mini">Elliptical hole, Section 5-12. \(a\): half-length across the pull. \(\rho\): tip radius.</p>
+    </div>
+    <div class="card green" style="flex:1">
+      <p class="mini" style="color:#14203f;font-size:17px">Ductile part, one static load: \(K_t\) is not usually applied. Brittle part, or a load that repeats: it is.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">For the Week 3 check-in, read this before Monday, September 14 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+// Slide 9: the bar of worked example 1 (w = 40 mm, t = 5 mm, F = 12 kN) with a hole of
+// diameter d. K_t is Shigley Figure A-15-1 (net section), read every 0.05 in d/w
+// (scripts/ppt/make_l7_deck_figures.py, K_TABLE_A151) and interpolated linearly.
+(function(){
+"use strict";
+var input=document.getElementById("holed");
+if(!input)return;
+var W=40,T=5,F=12000;
+var KX=[0,0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.45,0.50,0.55,0.60,0.65,0.70,0.75,0.80];
+var KY=[3.00,2.82,2.69,2.58,2.50,2.42,2.36,2.31,2.26,2.22,2.19,2.16,2.13,2.11,2.09,2.08,2.07];
+function kt(x){for(var i=1;i<KX.length;i++){if(x<=KX[i]){var f=(x-KX[i-1])/(KX[i]-KX[i-1]);return KY[i-1]+f*(KY[i]-KY[i-1]);}}return KY[KY.length-1];}
+// Drawing: the bar is 150 px tall for w = 40 mm, centred at y = 85, hole at x = 320.
+var PX=150/W;
+function set(id,attrs){var el=document.getElementById(id);for(var k in attrs)el.setAttribute(k,attrs[k]);}
+function draw(){
+  var d=parseInt(input.value,10), x=d/W, k=kt(x), s0=F/((W-d)*T), sm=k*s0, r=d/2*PX;
+  set("hole",{r:r.toFixed(1)});
+  set("pk1",{cy:(85-r).toFixed(1)});set("pk2",{cy:(85+r).toFixed(1)});
+  set("netTop",{y:10,height:(75-r).toFixed(1)});set("netBot",{y:(85+r).toFixed(1),height:(75-r).toFixed(1)});
+  document.getElementById("holeval").textContent=d;
+  document.getElementById("ktbar").style.width=(100*k/3).toFixed(1)+"%";
+  document.getElementById("s0bar").style.width=(100*s0/450).toFixed(1)+"%";
+  document.getElementById("smbar").style.width=(100*sm/450).toFixed(1)+"%";
+  document.getElementById("ktval").textContent=k.toFixed(2);
+  document.getElementById("s0val").textContent=s0.toFixed(1)+" MPa";
+  document.getElementById("smval").textContent=Math.round(sm)+" MPa";
+}
+input.addEventListener("input",draw);
+// The deck turns the page on arrow keys; keep them for the slider while it has focus.
+input.addEventListener("keydown",function(e){e.stopPropagation();});
+draw();
+})();
+</script>
+</body>
+</html>

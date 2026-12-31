@@ -1,0 +1,123 @@
+/* BYU web theme for the GitBuilding site, per https://brand.byu.edu/web-theme.
+ *
+ * GitBuilding automatically links every CSS file in `assets/` after its own
+ * base-style.css and site-style.css, so the rules below override the stock
+ * theme. Brand values:
+ *   BYU Navy  #002E5D  (primary — header, footer, headings, nav)
+ *   BYU Royal #0047BA  (accent — links, hover states)
+ *   Font: IBM Plex Sans (BYU's current web typeface; Ringside is print-only
+ *   and no longer licensed for web use)
+ * Logo: official BYU monogram (white) from cdn.byu.edu, vendored alongside
+ * this file as byu-monogram-white.svg.
+ */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
+:root {
+    --byu-navy: #002E5D;
+    --byu-royal: #0047BA;
+}
+
+body {
+    font-family: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+    color: #141414;
+    /* Remove the default gutter so the navy header/footer bands run
+     * edge-to-edge like the official BYU page header. */
+    margin: 0;
+    padding: 0;
+}
+
+/* base-style.css sets heading fonts with the `font:` shorthand, which resets
+ * the family to `sans-serif`; restore the brand face and color them navy. */
+h1, h2, h3, h4, h5, h6 {
+    font-family: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+    color: var(--byu-navy);
+}
+
+a {
+    color: var(--byu-royal);
+}
+
+a:hover,
+a:active {
+    color: var(--byu-navy);
+}
+
+/* --- Header: navy band with the white BYU monogram above the site title --- */
+.site-header {
+    background: var(--byu-navy);
+    border-bottom: none;
+    padding-bottom: 12px;
+}
+
+.header-text::before {
+    content: "";
+    display: block;
+    width: 155px;
+    height: 45px;
+    margin: 18px 0 10px;
+    background: url("byu-monogram-white.svg") no-repeat left center / contain;
+}
+
+.site-title {
+    color: #ffffff;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.header-text .author,
+.header-text .affiliation {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* --- Sidebar navigation --- */
+/* Home link and hover use PrimaryColor/HoverColor from buildconf.yaml
+ * (navy / royal); the rules here cover the remaining hard-coded grays. */
+.sidebar {
+    border-color: #d1d8de;
+}
+
+.sidebar a {
+    color: var(--byu-navy);
+}
+
+.nav-list li.active {
+    background-color: #e6edf4;
+}
+
+/* --- Content --- */
+th {
+    background: var(--byu-navy);
+    color: #ffffff;
+    border-color: var(--byu-navy);
+}
+
+.pagebom {
+    border-color: var(--byu-navy);
+}
+
+/* --- Footer: navy band with light text, per the BYU footer pattern --- */
+.site-footer {
+    background: var(--byu-navy);
+    border-top: none;
+    color: #ffffff;
+    padding: 24px 0;
+}
+
+.site-footer p,
+.site-footer .author,
+.site-footer .email,
+.site-footer .license,
+.site-footer .doc-info {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer a {
+    color: #ffffff;
+}
+
+/* Keep the GitBuilding attribution logo legible on the navy footer. */
+.site-footer .icon {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 6px;
+}

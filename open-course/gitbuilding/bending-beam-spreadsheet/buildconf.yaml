@@ -1,0 +1,20 @@
+Title: 'Bending Beam Kit, Boundary Conditions with Spreadsheet Verification'
+
+Authors:
+    - ME EN 372 Teaching Team
+
+Affiliation: Brigham Young University, Department of Mechanical Engineering
+
+License: CC-BY-4.0
+
+# Title of the bill-of-materials section as it appears on each step page.
+PageBOMTitle: '## For this step you will need'
+
+# Don't fail the build on minor link/asset warnings.
+Fussy: False
+
+# BYU brand theme colors (https://brand.byu.edu/colors). Used by GitBuilding's
+# nav/search styling; the full theme lives in assets/byu-theme.css.
+PrimaryColor: '#002E5D'   # BYU Navy, nav home link, search highlight
+SecondaryColor: '#D8E4F0' # light navy tint, active nav item (black text)
+HoverColor: '#0047BA'     # BYU Royal, nav hover (white text)

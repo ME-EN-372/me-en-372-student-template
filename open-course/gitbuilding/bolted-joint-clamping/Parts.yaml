@@ -1,0 +1,259 @@
+TorqueWrench:
+  Name: Click-type torque wrench (3/8 in drive, 10-100 in·lb)
+  Description: 'Click-type torque wrench used to apply known, repeatable torque to each test
+    bolt. **It has to be an inch-pound wrench.** This lab torques 1/4-20 bolts to 6 and 8
+    ft·lb, which is **72 and 96 in·lb**, and a common 1/2 in drive 10-150 ft·lb wrench cannot
+    be set that low at all: its bottom stop is above both test points. A click wrench is also
+    least accurate in the bottom fifth of its range, so a wrench whose span ends at 100 in·lb
+    puts both readings in the part of the scale worth trusting. One wrench per class, passed
+    between stations, is enough. **Always store a click wrench dialed back to its lowest setting**
+    so the internal spring does not take a set and lose calibration.
+
+
+    **Instrument limit:** The bolted-joint lab torques to 72 and 96 in-lb (6 and 8 ft-lb).
+    A 1/2 in drive 10-150 ft-lb wrench cannot be set that low at all, its bottom stop is above
+    both test points. Inch-pound wrench or no data.
+
+    '
+  Specs:
+    Drive: 3/8 in
+    Range: 10-100 in·lb (covers the 72 and 96 in·lb test points)
+    Type: Click (breakaway)
+  Suppliers:
+    Harbor Freight:
+      PartNo: Item 63881 (Pittsburgh Pro 1/4 in drive, 20-200 in-lb, $15.99)
+      Link: https://www.harborfreight.com/14-in-drive-20-to-200-in-lb-click-torque-wrench-63881.html
+Grade8Bolts:
+  Name: Grade 8 hex bolts, 1/4-20, with nuts and washers
+  Description: 'High-strength test bolts (proof strength 120 ksi; head marked with **6 radial
+    dashes**). The 55-piece kit supplies every station plus replacements, bolts torqued to
+    near proof load in this lab are single-use for classroom purposes (retired after the lab,
+    never reused in a real joint).
+
+    '
+  Specs:
+    Quantity basis: >-
+      9 per team of 3-4, consumed. The runs need 3 dry trials and 3
+      lubricated trials, each on a fresh bolt and nut because burnished
+      threads change K, plus 3 spares. A section of 90 in teams of 4 is 23
+      teams, so 207 bolts, and every one torqued to or past proof is scrapped
+      afterward rather than reused.
+    Size: 1/4-20 UNC
+    Grade: SAE J429 Grade 8
+    Proof strength: 120 ksi (S_p)
+    Tensile area: 0.0318 in² (A_t)
+  Suppliers:
+    Amazon:
+      PartNo: B0C7TK5RR6 (236 pc Grade 8 bolt/nut/washer kit, $27.99)
+      Link: https://www.amazon.com/dp/B0C7TK5RR6
+Grade5Bolts:
+  Name: Grade 5 and stainless hex bolts, 1/4-20 (comparison set)
+  Description: 'Medium-strength comparison bolts: Grade 5 (proof 85 ksi, head marked with
+    **3 radial dashes**) and 18-8 stainless (typically *unmarked* head, proof ≈ 40-65 ksi
+    depending on condition). A handful of each per station lets students compare grade markings
+    and torque-tension behavior against Grade 8.
+
+
+    **Instrument limit:** Both are 2 in long on purpose, matching the Grade 8 bolts the lab
+    already uses. The comparison is only about material if grip length is held constant, so
+    substituting a shorter screw for one material quietly changes the stiffness of the joint
+    as well as its strength.
+
+    '
+  Specs:
+    Quantity basis: >-
+      Per team of 3-4: 3 Grade 5 bolts (1 for the single dry Grade 5 run, 2
+      spare) plus 1 stainless bolt for the identification station and the
+      optional galling run. A section of 90 in teams of 4 needs 69 and 23.
+    Size: 1/4-20 UNC
+    Grade 5 proof strength: 85 ksi
+    Ratio to Grade 8: >-
+      120/85 = 1.41 is the proof-strength ratio across the two graded bolts,
+      and the number the identification station quotes. Do not describe the
+      pile as spanning 3x in strength: brass and stainless publish no SAE
+      proof strength, so a single figure for the mixed set has no common
+      basis.
+    Stainless: >-
+      Usually 18-8 (304), or A2-70 to ISO 3506, and often unmarked. It is not
+      SAE J429 Grade 5 and must not be recorded as such. It is in the pile
+      because it does not fit the SAE grade scheme, which is the point of the
+      station.
+  Suppliers:
+    McMaster-Carr (Grade 5):
+      PartNo: 92865A549 (Grade 5 zinc-plated, 1/4-20 x 2 in, pack of 50, $13.54)
+      Link: https://www.mcmaster.com/92865A549/
+    McMaster-Carr (18-8 stainless):
+      PartNo: 92240A550 (18-8 stainless, 1/4-20 x 2 in, pack of 25, $8.87)
+      Link: https://www.mcmaster.com/92240A550/
+BrassBolt:
+  Name: Brass hex bolt, 1/4-20 (sacrificial, for the failure demo)
+  Description: 'Soft sacrificial bolt for the instructor''s over-torque demonstration. Brass
+    yields at roughly a third of the Grade 8 torque, so it fails dramatically but safely inside
+    the fixture, students watch the wrench "go soft" (yield) and then the shank twist off.
+    Two or three per class section (one demo plus spares).
+
+
+    **Instrument limit:** This is a flanged head, not a plain hex head: McMaster''s 1/4-20
+    x 2 in brass screw comes with an integral flange. For the sacrificial over-torque demonstration
+    that is harmless, and the flange removes the need for a washer under the head, but it
+    is not interchangeable with the plain-head Grade 5 and stainless screws if head geometry
+    is being compared rather than material.
+
+    '
+  Specs:
+    Quantity basis: >-
+      1 per section. It is taken to failure once, in a single instructor demo
+      behind the guard, not once per team. Order a small pack so the demo can
+      be repeated in a later section.
+    Size: 1/4-20 UNC
+    Material: Brass (tensile ≈ 40-50 ksi)
+  Suppliers:
+    McMaster-Carr:
+      PartNo: 94616A616 (brass flanged hex head, 1/4-20 x 2 in, pack of 5, $10.53)
+      Link: https://www.mcmaster.com/94616A616/
+InstrumentedBushing:
+  Name: Instrumented bushing / bolt-force load cell
+  Description: 'The heart of the full lab: a strain-gauged steel bushing (hollow cylinder)
+    that the test bolt clamps through, so the DAQ reads the actual clamping force F while
+    students apply torque T. Fabricated by the BYU Prototyping Lab (turn a ~1 in steel bushing,
+    bond two axial gauges on opposite faces, wire as a half bridge) or bought surplus. A donut-style
+    compression load cell or a surplus Skidmore-Wilhelm bolt-tension calibrator are drop-in
+    equivalents. **Simplified no-instrument variant:** skip this part entirely and compare
+    calculated preloads only (see the warm-up).
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3-4
+    Bore: clearance for 1/4 in bolt
+    Capacity: ≥ 4000 lbf
+    Output: Half- or full-bridge strain gauge
+  Suppliers:
+    eBay:
+      PartNo: Surplus search, deliberately not a fixed listing. Every other search URL in
+        these bills of materials was replaced with a specific product on 2026-08-15; this
+        one is kept because surplus load-cell listings are one-off and expire, so a pinned
+        listing would be dead within weeks. Buy on the Specs above, not on the search rank,
+        and confirm the capacity and bridge type before ordering.
+      Link: https://www.ebay.com/sch/i.html?_nkw=through+hole+compression+load+cell
+DAQ:
+  Name: Strain indicator or DAQ (for the instrumented bushing)
+  Description: 'Reads the instrumented bushing''s bridge. The validated purchase option is
+    a LabJack U3-HV USB DAQ; a Vishay P-3500 strain indicator or an Arduino + HX711 bridge
+    ADC also works. Shared with Activity 5.1 (Soda Can Pressure Vessel), buy once, use for
+    both.
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3-4, paired with the bushing
+    Bridge: Quarter/half bridge, 120 Ω completion
+  Suppliers:
+    LabJack:
+      PartNo: U3-HV (12-bit, 8 analog inputs, USB-powered, ~$217.74)
+      Link: https://labjack.com/products/u3
+ThreadPitchGauge:
+  Name: Thread pitch gauge (SAE + metric)
+  Description: 'Leaf-style gauge set used to identify thread pitch by matching leaves against
+    the bolt threads. One per station. A steel rule works as a backup (count threads across
+    1 in).
+
+
+    **Instrument limit:** A screw pitch gauge is not a thread checker. Searching "thread pitch
+    gauge sae metric" returns mostly nut-and-bolt checker boards, which tell you a bolt''s
+    nominal size but cannot read a pitch off a thread you are holding. The step needs leaves.
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3-4
+    Coverage: UNC/UNF SAE + metric pitches
+  Suppliers:
+    Amazon:
+      PartNo: B0FJSMXF12 (PEC Tools screw pitch gauge, 28 leaves, inch + metric, $28.99)
+      Link: https://www.amazon.com/dp/B0FJSMXF12
+GradeChart:
+  Name: Bolt grade identification chart (printout)
+  Description: 'One-page reference chart mapping head markings to SAE/metric grades and proof
+    strengths (equivalent to Shigley Tables 8-9 to 8-11). **No purchase needed:** print one
+    per station in-house, reproduce Shigley Tables 8-9/8-10, or search "bolt grade marking
+    chart" for a fastener-supplier PDF.
+
+
+    Include a line for **stainless** (18-8 / 304 / A2-70) saying that it is not an SAE grade,
+    since one stainless bolt is in every station pile precisely so students meet a fastener
+    the chart cannot grade.
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3-4, a committed file
+Lubricant:
+  Name: Anti-seize / thread lubricant
+  Description: 'Thread lubricant for the lubricated test series. Anti-seize compound (nickel
+    or copper based) gives the most dramatic K-factor drop (K ≈ 0.12-0.16 vs. ≈ 0.2 dry, per
+    Shigley Table 8-15 values for lubricated conditions); ordinary motor oil also works. One
+    small tube or brush-top bottle per class. Keep rags handy, anti-seize migrates onto everything
+    it touches.
+
+    '
+  Specs:
+    Quantity basis: >-
+      1 tub per section; a tub outlasts several semesters. Keep it in one
+      place rather than issuing one per team, and keep it off the wrench, the
+      socket drive, and the bench faces of the joint stack: beyond the mess,
+      lubricating a surface the test does not intend to lubricate silently
+      changes the K factor you are trying to measure.
+    Type: Copper/nickel anti-seize or machine oil
+  Suppliers:
+    Amazon:
+      PartNo: B000FW7VGE (Permatex 80078 anti-seize lubricant, 8 oz brush top, $9.99)
+      Link: https://www.amazon.com/dp/B000FW7VGE
+Sockets:
+  Name: Socket, wrench, and bench vise (over-torque station)
+  Description: 'A 7/16 in socket for the 1/4-20 hex heads, a combination wrench or second
+    socket to hold the nut, and a bench-mounted vise holding the joint fixture for the instructor''s
+    brass-bolt failure demonstration. **No purchase needed:** standard shop items, borrow
+    from the department tool crib.
+
+    '
+  Specs:
+    Quantity basis: >-
+      1 socket and 1 holding wrench per team of 3-4. The bench vise is 1 per
+      section, at the instructor's demo station only.
+Calipers:
+  Name: Digital calipers (6 in)
+  Description: 'Used to measure bolt nominal diameter and (with the pitch gauge) to verify
+    thread designation. Shared with Activity 5.1. One per two stations.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Quantity basis: >-
+      1 per 2 teams, shared between adjacent stations, so 12 for a section of
+      90 in teams of 4.
+    Range: 0-6 in
+    Resolution: 0.0005 in / 0.01 mm
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student, worn for every
+    torquing operation. A bolt loaded to proof stores real elastic energy, and the over-torque
+    demo intentionally breaks one, fragments and the released wrench are eye hazards.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

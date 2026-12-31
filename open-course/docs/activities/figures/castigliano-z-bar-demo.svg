@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 640" font-family="sans-serif" font-size="13">
+  <title>Castigliano Z-bar demo: segment-by-segment summation of bending and torsion integrals</title>
+  <desc>Panel (a): a Z-shaped (staircase) cantilever bar fixed to a wall, loaded at the free tip by a transverse force P out of the plane of the frame. Each of the three segments is labeled with its internal bending moment and torsion, and the tip deflection is written as the sum of the corresponding Castigliano integrals. Panel (b): the "move the wall" manipulation. Re-clamping the bar at successive joints truncates the sum of integrals, so the measured tip deflections are the partial sums of the series.</desc>
+
+  <defs>
+    <pattern id="hatchCZ" patternUnits="userSpaceOnUse" width="8" height="8">
+      <path d="M 0 8 L 8 0" stroke="#888" stroke-width="1"/>
+    </pattern>
+    <marker id="arrCZ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrCZgrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#666"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-weight="bold" font-size="15" fill="#222">(a) The Z-bar and its five Castigliano integrals (tip load P out of plane; lengths 2u : 5u : 6u)</text>
+
+  <!-- ============ Panel (a): oblique view of the Z-bar ============ -->
+  <!-- Projection: seg 1 &amp; 3 direction u1 = (0.98, 0.18); seg 2 direction u2 = (0.815, -0.58); vertical = (0,-1) -->
+  <!-- D = wall = (110,250); B = D + 240*u1 = (345,293); C = B + 200*u2 = (508,177); A = C + 80*u1 = (586,191) -->
+  <g>
+    <!-- wall -->
+    <rect x="82" y="195" width="16" height="110" fill="url(#hatchCZ)" stroke="#666"/>
+    <text x="90" y="325" text-anchor="middle" font-size="12" fill="#444">wall (clamp D)</text>
+
+    <!-- segment 3 (base) -->
+    <line x1="98" y1="248" x2="345" y2="293" stroke="#1d76b3" stroke-width="9" stroke-linecap="round"/>
+    <!-- segment 2 (middle) -->
+    <line x1="345" y1="293" x2="508" y2="177" stroke="#4da3d6" stroke-width="9" stroke-linecap="round"/>
+    <!-- segment 1 (tip) -->
+    <line x1="508" y1="177" x2="586" y2="191" stroke="#9ecfe8" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- joints -->
+    <circle cx="345" cy="293" r="6" fill="#fff" stroke="#666" stroke-width="1.5"/>
+    <circle cx="508" cy="177" r="6" fill="#fff" stroke="#666" stroke-width="1.5"/>
+    <text x="345" y="315" text-anchor="middle" font-size="12" fill="#444">joint B</text>
+    <text x="520" y="163" text-anchor="start" font-size="12" fill="#444">joint C</text>
+
+    <!-- load P at tip A, acting straight down (out of the frame plane) -->
+    <line x1="586" y1="140" x2="586" y2="183" stroke="#c0392b" stroke-width="3" marker-end="url(#arrCZ)"/>
+    <text x="596" y="150" font-weight="bold" fill="#c0392b" font-size="15">P</text>
+    <!-- tip deflection hint -->
+    <line x1="586" y1="199" x2="586" y2="240" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="596" y="232" font-style="italic" fill="#c0392b">δ_tip</text>
+    <text x="586" y="130" text-anchor="middle" font-size="12" fill="#444">tip A</text>
+
+    <!-- segment labels -->
+    <text x="200" y="300" text-anchor="middle" font-weight="bold" fill="#1d76b3">Segment 3: ℓ₃ = 6u</text>
+    <text x="452" y="252" text-anchor="middle" font-weight="bold" fill="#2a7fb0">Segment 2: ℓ₂ = 5u</text>
+    <text x="556" y="215" text-anchor="middle" font-weight="bold" fill="#5b96b5">Segment 1: ℓ₁ = 2u</text>
+
+    <!-- torsion arrows (curved) on segments 2 and 3 -->
+    <path d="M 210 240 a 16 10 12 1 1 24 8" fill="none" stroke="#666" stroke-width="1.5" marker-end="url(#arrCZgrey)"/>
+    <text x="248" y="238" font-size="12" fill="#666">T₃ = P·ℓ₂ (twist)</text>
+    <path d="M 415 218 a 16 10 -35 1 1 22 -10" fill="none" stroke="#666" stroke-width="1.5" marker-end="url(#arrCZgrey)"/>
+    <text x="415" y="196" font-size="12" fill="#666">T₂ = P·ℓ₁ (twist)</text>
+  </g>
+
+  <!-- per-segment integral rows -->
+  <g font-size="13">
+    <rect x="30" y="352" width="12" height="12" fill="#9ecfe8"/>
+    <text x="50" y="363">Segment 1 (bending only): <tspan font-style="italic">δ₁ = ∫ (M₁/EI)(∂M₁/∂P) dx₁</tspan>, with M₁ = P·x₁</text>
+    <text x="770" y="363" font-weight="bold" fill="#c0392b">≈ 0.7%</text>
+
+    <rect x="30" y="377" width="12" height="12" fill="#4da3d6"/>
+    <text x="50" y="388">Segment 2 (bending + torsion): <tspan font-style="italic">δ₂ = ∫ (M₂/EI)(∂M₂/∂P) dx₂ + ∫ (T₂/GJ)(∂T₂/∂P) dx₂</tspan>, with M₂ = P·x₂, T₂ = P·ℓ₁</text>
+    <text x="770" y="388" font-weight="bold" fill="#c0392b">≈ 16%</text>
+
+    <rect x="30" y="402" width="12" height="12" fill="#1d76b3"/>
+    <text x="50" y="413">Segment 3 (bending + torsion): <tspan font-style="italic">δ₃ = ∫ (M₃/EI)(∂M₃/∂P) dx₃ + ∫ (T₃/GJ)(∂T₃/∂P) dx₃</tspan>, with M₃ = P(ℓ₁ + x₃), T₃ = P·ℓ₂</text>
+    <text x="770" y="413" font-weight="bold" fill="#c0392b">≈ 83%</text>
+
+    <text x="30" y="440" font-weight="bold">δ_tip = δ₁ + δ₂ + δ₃: the integrals add because the segments&#8217; compliances act in series.</text>
+    <text x="30" y="458" font-size="12" fill="#444">(Shares computed for uniform EI = GJ; percentages barely move for GJ ≈ 0.8·EI, typical of a round foam rod.)</text>
+  </g>
+
+  <!-- ============ Panel (b): move the wall = truncate the sum ============ -->
+  <text x="20" y="492" font-weight="bold" font-size="15" fill="#222">(b) &#8220;Move the wall&#8221;: re-clamping at successive joints measures the partial sums of the series</text>
+
+  <!-- mini Z-bar template: D=(0,0), B=(106,19), C=(179,-33), A=(214,-27); draw inside translated groups -->
+  <!-- Config 1: clamp at D (full sum) -->
+  <g transform="translate(45,560)">
+    <rect x="-14" y="-26" width="10" height="52" fill="url(#hatchCZ)" stroke="#666"/>
+    <line x1="-4" y1="0" x2="106" y2="19" stroke="#1d76b3" stroke-width="6" stroke-linecap="round"/>
+    <line x1="106" y1="19" x2="179" y2="-33" stroke="#4da3d6" stroke-width="6" stroke-linecap="round"/>
+    <line x1="179" y1="-33" x2="214" y2="-27" stroke="#9ecfe8" stroke-width="6" stroke-linecap="round"/>
+    <line x1="214" y1="-58" x2="214" y2="-33" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrCZ)"/>
+    <text x="105" y="52" text-anchor="middle" font-weight="bold">clamp at wall D</text>
+    <text x="105" y="70" text-anchor="middle" font-style="italic" fill="#c0392b">δ₁₂₃ = all five integrals (100%)</text>
+  </g>
+
+  <!-- Config 2: clamp at B (segment 3 removed from the sum) -->
+  <g transform="translate(330,560)">
+    <line x1="-4" y1="0" x2="106" y2="19" stroke="#ccc" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 5"/>
+    <rect x="98" y="-7" width="10" height="52" fill="url(#hatchCZ)" stroke="#666"/>
+    <line x1="106" y1="19" x2="179" y2="-33" stroke="#4da3d6" stroke-width="6" stroke-linecap="round"/>
+    <line x1="179" y1="-33" x2="214" y2="-27" stroke="#9ecfe8" stroke-width="6" stroke-linecap="round"/>
+    <line x1="214" y1="-58" x2="214" y2="-33" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrCZ)"/>
+    <text x="105" y="52" text-anchor="middle" font-weight="bold">re-clamp at joint B</text>
+    <text x="105" y="70" text-anchor="middle" font-style="italic" fill="#c0392b">δ₁₂ = segment 1 + 2 integrals (≈ 17%)</text>
+  </g>
+
+  <!-- Config 3: clamp at C (only segment 1 left) -->
+  <g transform="translate(615,560)">
+    <line x1="-4" y1="0" x2="106" y2="19" stroke="#ccc" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 5"/>
+    <line x1="106" y1="19" x2="179" y2="-33" stroke="#ccc" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 5"/>
+    <rect x="171" y="-59" width="10" height="52" fill="url(#hatchCZ)" stroke="#666"/>
+    <line x1="179" y1="-33" x2="214" y2="-27" stroke="#9ecfe8" stroke-width="6" stroke-linecap="round"/>
+    <line x1="214" y1="-58" x2="214" y2="-33" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrCZ)"/>
+    <text x="105" y="52" text-anchor="middle" font-weight="bold">re-clamp at joint C</text>
+    <text x="105" y="70" text-anchor="middle" font-style="italic" fill="#c0392b">δ₁ = segment-1 bending only (≈ 0.7%)</text>
+  </g>
+</svg>

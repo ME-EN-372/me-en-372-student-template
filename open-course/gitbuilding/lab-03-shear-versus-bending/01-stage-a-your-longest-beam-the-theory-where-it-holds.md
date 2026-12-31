@@ -1,0 +1,17 @@
+# Stage A: your longest beam, the theory where it holds (0-20 min, 4 pts)
+
+Work at a lab workstation, with somewhere to write the numbers down as you take them.
+
+Work in pairs at adjacent stations, each on your own three beams; swap who drives and who checks at stage B.
+
+1. Start **Workbench**; in the Toolbox double-click **Static Structural**.
+2. Right-click **Geometry**, then **Import Geometry**, then **Browse**, and pick your **longest** beam file. (A first launch may pop an *ANSYS LICENSE MANAGER MESSAGE* about a license expiring in some days. It is a server notice. Click OK.)
+3. Double-click **Model** to open Mechanical. **Set the unit system first**: the **Units** menu, **Metric (mm, kg, N, s, mV, mA)**. Every stress below is read in MPa. To rotate the view hold the middle mouse button and drag; to pan, hold Ctrl and the middle button; to see the whole beam, press the **Zoom to Fit** button.
+4. Select **Mesh**, set **Element Size** to `20` mm, right-click **Mesh**, then **Generate Mesh**. The beam sweeps into bricks, five through the depth.
+5. Select **Static Structural**, then right-click **Insert**, then **Fixed Support**. Pick **one square end face** (rotate to reach it; the status bar shows an area of 10 000 mm² when you have an end face and not a side) and **Apply**.
+6. Right-click **Static Structural**, **Insert**, then **Force**. Pick the **other square end face**, **Apply**. Set **Define By** to **Components** and type `-100` N in the **Y** component. Check the triad in the corner of the graphics window: Y runs through the 100 mm depth, and the length runs along X. A force typed into X pulls the beam instead of bending it, and the model still solves.
+7. Right-click **Solution**, **Insert**, **Stress**, **Normal**, and set its **Orientation** to **X Axis**. Then **Insert**, **Stress**, **Shear**, and set its **Orientation** to **XY Plane**. Click **Solve**.
+8. Click **Normal Stress**. On the **Result** ribbon tab set the scale to **True Scale**. The **Maximum** in the Details panel is the largest bending stress: write it into Table 1 for this beam, and note where it sits (rotate to the fixed end: top and bottom faces, at the wall). This contour is **Figure 1** of the report. Zoom in on the fixed end so the colour band on the top face is readable, with only the beam in frame.
+9. Click **Shear Stress**. Its Maximum is the largest shear stress; write it into Table 1. Look at a side face at mid-length: a band of one colour along the middle, and the top and bottom faces at nearly zero. That is the foam beam from Wed Sep 16, computed.
+10. Draw the parabola. Right-click **Model**, **Insert**, **Construction Geometry**, then right-click it and **Insert**, **Path**. Set **Path Type** to **Two Points** and type the coordinates in millimetres: start at X = half your length, Y = `-50`, Z = `0`; end at X = the same, Y = `50`, Z = `0`. Right-click **Solution**, **Insert**, **Stress**, **Shear**, set **Orientation** to **XY Plane**, set **Scoping Method** to **Path** and pick the path, then **Solve**. The graph under the result window is the shear stress through the depth: about `0.015` MPa at mid-depth and about zero at both faces. Read the mid-depth value and the two face values into Table 2. This graph is **Figure 2** of the report.
+11. Type your two maxima into the class workbook on the row that carries your name and this beam's file name: the yellow cells only, in MPa, exactly as the Details panel shows them.

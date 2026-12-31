@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L11 pre-class: deflection by integration and superposition</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Deflection tells us when a part moves too far even though it remains strong</h1>
+  <p class="sub">ME EN 372, Lecture 11, pre-class for Monday, September 28</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M25 55 H350" fill="none" stroke="#14203f" stroke-width="8"/>
+    <path d="M25 55 C125 55 245 79 350 139" fill="none" stroke="#166487" stroke-width="8"/>
+    <path d="M25 20 V90" stroke="#14203f" stroke-width="5"/>
+    <g stroke="#14203f" stroke-width="2"><path d="M0 32 L25 20"/><path d="M0 52 L25 40"/><path d="M0 72 L25 60"/><path d="M0 92 L25 80"/></g>
+    <path d="M350 8 V45" stroke="#b84f32" stroke-width="6"/><path d="M339 34 L350 49 L361 34" fill="#b84f32"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Why stiffness matters">
+  <h2>Q: How much can these shafts deflect before the gears are damaged?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 470px">
+      <div class="media-card plain"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A two-shaft spur gear train modeled in SolidWorks: two parallel steel shafts, each carrying a large and a small spur gear, with the gears meshing between the shafts</div></div>
+    </div>
+    <div class="col">
+      <div class="frag" data-step="1" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px">
+        <div class="media-card dark">
+          <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+        </div>
+        <p class="credit">Clip: Kelly Crittenden, <a href="https://youtu.be/TLYvDjn06tU?t=2778">shaft deflection lecture on YouTube</a>, 46:18 to 46:50; model view at 5:35.</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <div class="frag card blue" data-step="2" style="flex:1"><span class="tag blue">predicted</span>
+          <p><b>0.36 mm</b> at the gear</p></div>
+        <div class="frag card amber" data-step="2" style="flex:1"><span class="tag amber">allowed</span>
+          <p><b>0.127 mm</b> at a spur-gear mesh</p><p class="mini"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/288[data-uuid-4b8cc6ed97ee414089cdf1682d891bab]!/4">Shigley Table 7-2, in Section 7-5, pp. 403 to 406</a></p></div>
+      </div>
+      <div class="frag callout" data-step="3"><p>The shaft passes its stress checks and still fails, because it moves too far.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Loaded shelf">
+  <h2>The same stiffness failure appears in a loaded shelf</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card"><img class="media" src="../../../../assets/figures/l11-deck-shelf.png"
+        alt="A loaded shelf on two supports, sagging 6 millimeters at midspan under a row of books"></div>
+    </div>
+    <div class="col narrow">
+      <div class="metrics">
+        <div class="metric"><strong>6.0 mm</strong><span>sag</span></div>
+        <div class="metric"><strong>2 MPa</strong><span>bending stress</span></div>
+        <div class="metric"><strong>12 MPa</strong><span>strength</span></div>
+      </div>
+      <div class="q"><p><b>Q:</b> Does this shelf pass?</p></div>
+      <div class="frag a"><p>Its strength check passes with a factor of 6, yet it sags 6 mm. It fails on stiffness, not strength.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Two ways to find deflection">
+  <h2>When calculating deflection, we can either integrate or use superposition</h2>
+  <div class="body">
+    <div class="col">
+      <div class="frag card blue" data-step="1" style="flex:1;display:flex;flex-direction:column"><span class="tag blue">integration</span>
+        <h3>What is the whole elastic curve?</h3>
+        <div class="build">
+          <img src="../../../../assets/figures/l11-deck-method-integration-step1.png" alt="A steel bracket arm fixed to a wall with a load F at its tip, above empty axes of deflection against position">
+          <img class="frag" data-step="2" src="../../../../assets/figures/l11-deck-method-integration-step2.png" alt="The horizontal axis is the distance x from the wall">
+          <img class="frag" data-step="3" src="../../../../assets/figures/l11-deck-method-integration-step3.png" alt="The vertical axis is the deflection y, positive upward">
+          <img class="frag" data-step="4" src="../../../../assets/figures/l11-deck-method-integration-step4.png" alt="The deflection curve of the arm, with one point marked">
+          <img class="frag" data-step="5" src="../../../../assets/figures/l11-deck-method-integration-step5.png" alt="The deflection curve: at x equals 0.4 meters, y is minus 0.67 millimeters">
+        </div>
+        <p class="frag gloss" data-step="3">\(y\): deflection, positive upward, as in Shigley. \(F\): the tip load. \(l\): the arm length.</p>
+        <div class="frag eqblock" data-step="5">
+          <div class="eq">\(y = \dfrac{Fx^2(x - 3l)}{6EI}\)</div>
+          <p class="src">Derived over the next four slides. Also <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a>, cantilever with end load. \(E\), \(I\): defined on the next slide.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="frag card violet" data-step="6" style="flex:1;display:flex;flex-direction:column"><span class="tag violet">superposition</span>
+        <h3>What is the deflection at one point?</h3>
+        <div class="build">
+          <img src="../../../../assets/figures/l11-deck-method-superposition-step1.png" alt="Deflection of the arm under its tip load F alone">
+          <img class="frag" data-step="7" src="../../../../assets/figures/l11-deck-method-superposition-step2.png" alt="The arm with only the uniform load w, and its deflection alone">
+          <img class="frag" data-step="8" src="../../../../assets/figures/l11-deck-method-superposition-step3.png" alt="Both loads on the arm: the two deflections add at the tip, minus 1.30 plus minus 0.15 is minus 1.45 millimeters">
+          <img class="frag" data-step="9" src="../../../../assets/figures/l11-deck-method-superposition-step4.png" alt="Both single-load curves and their sum">
+        </div>
+        <p class="frag gloss" data-step="7">\(w\): load per unit length along the arm. \(y_F\), \(y_w\): deflection from \(F\) alone and from \(w\) alone, each a case in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a>.</p>
+        <div class="frag q" data-step="7"><p><b>Q:</b> Alone, \(F\) gives \(-1.30\) mm at the tip and \(w\) gives \(-0.15\) mm. With both on?</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Moment sets the curvature">
+  <h2>The bending moment sets how sharply the arm curves at each point</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l11-deck-stack-moment-step1.png" alt="The bracket arm cut at a distance x from the wall, above empty bending-moment axes">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l11-deck-stack-moment-step2.png" alt="The free body from the cut to the tip: F at the tip and the internal moment M at the cut">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l11-deck-stack-moment-step3.png" alt="The bending moment grows linearly from zero at the tip to minus 240 newton meters at the wall">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l11-deck-stack-moment-step4.png" alt="The bending-moment diagram of the arm">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Where along the arm is the bending moment largest?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">Moments about the cut, on the free body of the arm from the cut to the tip:</p>
+        <div class="eq">\(M + F(l - x) = 0 \;\Rightarrow\; M = F(x - l)\)</div>
+        <p class="gloss">\(M\): bending moment, positive when it bends the beam concave upward.</p>
+        <p class="src">Cutting a beam and the sign of \(M\): <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Shigley Section 3-2, p. 94</a>. The same \(M\) is listed for this cantilever in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9</a>.</p>
+      </div>
+      <div class="frag a" data-step="2"><p>At the wall: \(M = -Fl = -240\ \text{N}\cdot\text{m}\).</p></div>
+      <div class="frag eqblock" data-step="3">
+        <p class="lead">Moment and curvature:</p>
+        <div class="eq">\(\dfrac{d^2y}{dx^2} = \dfrac{M}{EI} \;\Rightarrow\; EI\dfrac{d^2y}{dx^2} = F(x - l)\)</div>
+        <p class="gloss">\(E\): modulus of elasticity. \(I\): second-area moment of the cross section. Separate properties that appear only as the product \(EI\).</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4">Shigley Section 4-3, p. 182</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Integrate once: slope">
+  <h2>Integrating once gives the slope, plus one unknown constant</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l11-deck-stack-slope-step1.png" alt="The moment diagram in gray, above empty slope axes">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l11-deck-stack-slope-step2.png" alt="The slope is zero at the wall and steepest at the tip, minus 3.25 milliradians">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l11-deck-stack-slope-step3.png" alt="Moment and slope diagrams of the arm">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> At the wall, what must the slope be?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(EI\dfrac{dy}{dx} = \displaystyle\int F(x - l)\,dx\)</div>
+        <p class="gloss">\(\theta = dy/dx\): the slope of the elastic curve.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(EI\dfrac{dy}{dx} = F\left(\dfrac{x^2}{2} - lx\right) + C_1\)</div>
+        <p class="gloss">\(C_1\): a constant of integration.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4">Shigley Section 4-3, p. 182</a></p>
+      </div>
+      <div class="frag a" data-step="3"><p>Zero. The wall prevents rotation, so \(\theta(0) = 0\), and that will fix \(C_1\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Integrate again: deflection">
+  <h2>Integrating again gives the deflection, plus a second constant</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l11-deck-stack-deflection-step1.png" alt="Moment and slope diagrams in gray, above empty deflection axes">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l11-deck-stack-deflection-step2.png" alt="The deflection is zero at the wall and minus 1.30 millimeters at the tip">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l11-deck-stack-deflection-step3.png" alt="Moment, slope and deflection diagrams of the arm">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Two constants are now unknown. What two facts about the arm can fix them?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(EIy = \displaystyle\int \left[F\left(\dfrac{x^2}{2} - lx\right) + C_1\right]dx\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(EIy = F\left(\dfrac{x^3}{6} - \dfrac{lx^2}{2}\right) + C_1x + C_2\)</div>
+        <p class="gloss">\(C_2\): the second constant of integration.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4">Shigley Section 4-3, p. 182</a></p>
+      </div>
+      <div class="frag a" data-step="3"><p>The wall: no deflection there and no rotation there, \(y(0) = 0\) and \(\theta(0) = 0\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Apply the boundary conditions">
+  <h2>The wall supplies the two conditions that fix the constants</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l11-deck-boundary-step1.png" alt="The cantilever fixed at the left wall with a load F at its free end, x along the beam and y upward">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l11-deck-boundary-step2.png" alt="Zero deflection marked at the wall">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l11-deck-boundary-step3.png" alt="Zero slope also marked at the wall">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l11-deck-boundary-step4.png" alt="The deflected cantilever, flat at the wall, reaching minus F l cubed over 3 E I at the tip">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Should the tip deflection come out positive or negative?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">No deflection at the wall:</p>
+        <div class="eq">\(EI\,y(0) = 0 + 0 + C_2 = 0 \;\Rightarrow\; C_2 = 0\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">No rotation at the wall:</p>
+        <div class="eq">\(EI\,\theta(0) = F(0 - 0) + C_1 = 0 \;\Rightarrow\; C_1 = 0\)</div>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq">\(y = \dfrac{F}{EI}\left(\dfrac{x^3}{6} - \dfrac{lx^2}{2}\right) = \dfrac{Fx^2(x - 3l)}{6EI}\)</div>
+        <p class="src">The same curve as <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a>, cantilever with end load</p>
+      </div>
+      <div class="frag callout" data-step="4"><div class="eq">\(y_{\max} = y(l) = -\dfrac{Fl^3}{3EI} = -1.30\ \text{mm}\)</div>
+        <p class="mini">Negative: the arm droops, and \(y\) is positive upward. For the arm, \(F = 400\ \text{N}\), \(l = 0.6\ \text{m}\), \(EI = 22.1\ \text{kN}\cdot\text{m}^2\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Supports change the curve">
+  <h2>The same load produces different elastic curves when the supports change</h2>
+  <div class="body">
+    <div class="col">
+      <div class="q"><p><b>Q:</b> Same beam, same load. Which support case deflects least?</p></div>
+      <div class="media-card"><img class="media" src="../../../../assets/figures/l11-deck-support-shapes.png"
+        alt="Simply supported, cantilever, and both-ends-fixed beams with their deflected shapes"></div>
+      <div class="frag a"><p>Both ends fixed: the walls hold the slope at zero at both ends.</p></div>
+    </div>
+    <div class="col">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit"><a href="https://youtu.be/MvBqCeZllpQ?t=391">Understanding the Deflection of Beams</a>, The Efficient Engineer, 6:31 to 6:57.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Loaded ruler callback">
+  <h2>The loaded ruler worked because two signed deflections nearly canceled</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card"><img class="media" src="../../../../assets/figures/l11-loaded-ruler-superposition.png"
+        alt="Loaded ruler activity with middle and overhang loads split into two signed deflection contributions"></div>
+      <p class="caption">Pencils at 5 and 20 cm; loads at 12.5 and 30 cm.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> With both loads on, the middle of the ruler barely moved. Why?</p></div>
+      <div class="frag card blue"><span class="tag blue">middle load</span><div class="eq">\(y_1 = -0.6\ \text{mm}\)</div></div>
+      <div class="frag card amber"><span class="tag amber">overhang load</span><div class="eq">\(y_2 = +0.4\ \text{mm}\)</div></div>
+      <div class="frag card violet"><span class="tag violet">signed sum</span><div class="eq">\(y = -0.6 + 0.4 = -0.2\ \text{mm}\)</div><p class="mini">Both at the middle station. The small motion came from cancellation, not a small bending moment.</p></div>
+      <p class="frag mini"><a href="https://me-en-372.github.io/me-en-372-student-template/beam-bending-kit/">Loaded ruler activity</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Superposition requirements">
+  <h2>Superposition is valid for linear-elastic behavior and small deflections</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l11-deck-superposition-step1.png" alt="The arm with only the tip load, deflecting minus 1.30 millimeters">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l11-deck-superposition-step2.png" alt="The arm with only the uniform load, deflecting minus 0.15 millimeters">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l11-deck-superposition-step3.png" alt="Both loads together: the tip deflections add to minus 1.45 millimeters">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag callout" data-step="2"><div class="eq big">\(y = y_F + y_w\)</div></div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> Would adding the two cases still work if the arm started to yield?</p></div>
+      <div class="frag card green" data-step="4"><span class="tag green">requirement 1</span><p>Linear-elastic material: no, not once it yields</p></div>
+      <div class="frag card green" data-step="5"><span class="tag green">requirement 2</span><p>Small deflections, so loading does not change the geometry</p></div>
+      <div class="frag card amber" data-step="6"><p>A <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a> case must match both the loading and the supports.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Bracket setup">
+  <h2>Split the bracket arm into a tip-load case and a distributed-load case</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card"><img class="media" src="../../../../assets/figures/l11-deck-bracket.png"
+        alt="Cantilevered steel bracket arm 0.6 meters long carrying a 400 newton tip load and a 200 newton per meter uniform load"></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>Steel arm</b></p><div class="eq small">\(l = 0.6\ \text{m},\quad E = 207\ \text{GPa}\)</div><div class="eq small">\(I = 1.07 \times 10^{-7}\ \text{m}^4\)</div></div>
+      <div class="q"><p><b>Q:</b> Which two <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a> cases apply?</p></div>
+      <div class="frag card blue"><p>Cantilever, end load:</p><div class="eq">\(y_F = -\dfrac{Fl^3}{3EI}\)</div></div>
+      <div class="frag card amber"><p>Cantilever, uniform load:</p><div class="eq">\(y_w = -\dfrac{wl^4}{8EI}\)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Bracket answer">
+  <h2>The two bracket cases add to 1.45 mm of droop at the tip</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l11-deck-bracket-contributions-step0.png" alt="Empty bar chart of downward tip deflection in millimeters">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l11-deck-bracket-contributions-step1.png" alt="Tip load alone: 1.30 millimeters down">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l11-deck-bracket-contributions-step2.png" alt="Tray load alone: 0.15 millimeters down">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l11-deck-bracket-contributions-step3.png" alt="Both loads: 1.45 millimeters down, of which the tip load is 90 percent">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l11-deck-bracket-contributions-step4.png" alt="All three bars">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> 400 N at the tip, or 200 N/m along the arm (120 N in all): which drives the droop?</p></div>
+      <div class="frag card blue" data-step="1"><p>End load</p><div class="eq">\(y_F = -1.30\ \text{mm}\)</div></div>
+      <div class="frag card amber" data-step="2"><p>Uniform load</p><div class="eq">\(y_w = -0.15\ \text{mm}\)</div></div>
+      <div class="frag callout" data-step="3"><div class="eq big">\(y = -1.45\ \text{mm}\)</div></div>
+      <div class="frag card violet" data-step="4"><p>Doubling \(l\) multiplies the end-load term by 8 and the uniform-load term by 16.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Choosing the method">
+  <h2>Choose the method from the answer you need</h2>
+  <div class="body">
+    <div class="col wide">
+      <svg viewBox="0 0 650 470" width="100%" height="100%" aria-label="Decision tree for selecting integration or superposition">
+        <rect x="140" y="20" width="370" height="70" rx="14" fill="#f5f1fb" stroke="#7252a6" stroke-width="3"/>
+        <text x="325" y="49" text-anchor="middle" font-size="20" font-weight="700" fill="#14203f">What answer do you need?</text>
+        <text x="325" y="73" text-anchor="middle" font-size="17" fill="#687187">whole curve or deflection at one point</text>
+        <path d="M325 90 V140 M325 140 H145 V187 M325 140 H505 V187" fill="none" stroke="#687187" stroke-width="3"/>
+        <rect x="35" y="187" width="220" height="90" rx="14" fill="#edf7fb" stroke="#166487" stroke-width="3"/>
+        <text x="145" y="221" text-anchor="middle" font-size="21" font-weight="700" fill="#166487">Whole elastic curve</text>
+        <text x="145" y="249" text-anchor="middle" font-size="17" fill="#14203f">Integrate the moment twice</text>
+        <rect x="395" y="187" width="220" height="90" rx="14" fill="#fff4ee" stroke="#b84f32" stroke-width="3"/>
+        <text x="505" y="221" text-anchor="middle" font-size="21" font-weight="700" fill="#b84f32">One point</text>
+        <text x="505" y="249" text-anchor="middle" font-size="17" fill="#14203f">Check Table A-9</text>
+        <path d="M505 277 V324" fill="none" stroke="#687187" stroke-width="3"/>
+        <rect x="383" y="324" width="244" height="112" rx="14" fill="#eff9f3" stroke="#24784c" stroke-width="3"/>
+        <text x="505" y="354" text-anchor="middle" font-size="20" font-weight="700" fill="#24784c">Cases match?</text>
+        <text x="505" y="384" text-anchor="middle" font-size="17" fill="#14203f">Yes: add signed deflections</text>
+        <text x="505" y="411" text-anchor="middle" font-size="17" fill="#14203f">No: integrate by segments</text>
+      </svg>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> A shaft on two bearings carries three gears. You need the deflection at each gear. Which method?</p></div>
+      <div class="frag a"><p>Superposition: three Table A-9 cases (simple supports, intermediate load), added at each gear.</p></div>
+      <table>
+        <thead><tr><th>Method</th><th>Main check</th></tr></thead>
+        <tbody>
+          <tr class="frag"><td>Integration</td><td>Apply every boundary and continuity condition.</td></tr>
+          <tr class="frag"><td>Superposition</td><td>Add deflections at the same point and in the same direction.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Shelf redesign">
+  <h2>Thickness and span are the strongest levers on shelf deflection</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card"><img class="media" src="../../../../assets/figures/l11-deck-shelf.png"
+        alt="The loaded shelf again, used to compare thickness and span changes"></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Which cuts the 6.0 mm sag more: a 25 mm shelf instead of 18 mm, or half the span?</p></div>
+      <div class="frag card blue"><div class="eq">\(I = \dfrac{bh^3}{12}\)</div>
+        <p class="gloss">\(b\): shelf depth. \(h\): shelf thickness.</p></div>
+      <div class="frag card violet"><div class="eq">\(y_{\max} = -\dfrac{5wl^4}{384EI}\)</div>
+        <p class="gloss">\(l\) here is the span between the supports. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a>, simple supports, uniform load.</p></div>
+      <div class="frag a"><p>Thicker: \(6.0 \times (18/25)^3 = 2.2\) mm. Half the span: \(6.0/2^4 = 0.38\) mm. The span wins.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley sections 4-3 to 4-5 connect the derivation to Table A-9</h2>
+  <div class="body">
+    <div class="col narrow">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a beam table on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3">
+          <path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M58 190 H176"/><path d="M58 223 H176"/>
+        </g>
+        <path d="M238 137 H366 M238 137 V319 M366 137 V319 M238 197 H366 M238 258 H366 M238 319 H366" fill="none" stroke="#9aa3b5" stroke-width="3"/>
+        <path d="M253 178 Q302 143 351 178" fill="none" stroke="#166487" stroke-width="4"/>
+        <path d="M253 239 Q302 255 351 223" fill="none" stroke="#b84f32" stroke-width="4"/>
+        <path d="M253 300 Q302 270 351 300" fill="none" stroke="#7252a6" stroke-width="4"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card blue reading"><b>Why stiffness matters</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/288[data-uuid-4b8cc6ed97ee414089cdf1682d891bab]!/4">Section 7-5, pp. 403 to 406</a>, especially the gear-shaft guidance in Table 7-2.</div>
+      <div class="card reading"><b>Double integration</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4">Section 4-3, p. 182</a>, including <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4/2[data-uuid-c0fe2eb5cd614bbfaaa4beab1f4d3154]/6[data-uuid-7da25ef874677b75fd5ffaf5728386f7]/52[data-uuid-08394682a50147f2b9e473fac049bc3d]/2[data-uuid-6a570648959b40ed817a3a2e9ac74dc8]/1:9[e%204%2C%E2%80%931]">Example 4-1 on p. 184</a>.</div>
+      <div class="card violet reading"><b>Choosing a deflection method</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/172[data-uuid-e7d2f304bc194794b78de135a435ec6a]!/4">Section 4-4, p. 186</a>, then
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4">Section 4-5, pp. 187 to 189</a>.</div>
+      <div class="card amber reading"><b>Standard beam cases</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Use integration for the curve, superposition for compatible standard cases</h1>
+  <p class="sub">In either method, the supports determine the allowable shape. Keep signs, points, and directions consistent.</p>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1030px">
+    <div class="card blue" style="flex:1">
+      <div class="eq big">\(EI\dfrac{d^2y}{dx^2} = M\)</div>
+      <p class="mini">Integrate twice and apply the boundary conditions (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4">Shigley Section 4-3</a>).</p>
+    </div>
+    <div class="card violet" style="flex:1">
+      <div class="eq big">\(y = y_1 + y_2 + \cdots\)</div>
+      <p class="mini">Add signed deflections at the same point. \(y_1\), \(y_2\): deflection from each load case alone (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4">Section 4-5</a>).</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">For the Week 5 check-in, also read L12 and L13 before Monday, September 28 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>

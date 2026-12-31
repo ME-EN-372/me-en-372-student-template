@@ -1,0 +1,66 @@
+# GitHub Pages workflow for the open course (issue 547). INACTIVE.
+#
+# It lives here, not in .github/workflows/, so it does nothing until the
+# instructor lifts the hold on Pages. To turn the site on:
+#   1. move this file to .github/workflows/pages.yml on the open-course branch
+#      (a person has to do this: the agents' tokens cannot write workflows);
+#   2. Settings, Pages, Source: GitHub Actions;
+#   3. Settings, Environments, github-pages: allow deployments from open-course.
+# The site then builds on every push to open-course and is served at
+# https://me-en-372.github.io/me-en-372-student-template/
+name: Build and deploy the open course site
+
+on:
+  push:
+    branches: [open-course]
+    paths: ["open-course/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: open-course
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the site tools
+        run: pip install -r requirements.txt
+      - name: Check the pages and the review ledger
+        run: python tools/check_open_course.py
+      - name: Build the MkDocs pages
+        run: mkdocs build -d ../_site
+      - name: Build the tutorials at /<slug>/
+        if: hashFiles('open-course/gitbuilding/build_site.py') != ''
+        run: |
+          cd gitbuilding
+          python build_site.py --skip-pdf --skip-bom-check
+          for d in _site/*/; do
+            slug=$(basename "$d")
+            [ -e "../../_site/$slug" ] || cp -r "$d" "../../_site/$slug"
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

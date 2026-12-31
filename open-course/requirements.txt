@@ -1,0 +1,7 @@
+mkdocs-material>=9.5
+pyyaml>=6
+gitbuilding
+markdown
+pillow
+matplotlib
+numpy

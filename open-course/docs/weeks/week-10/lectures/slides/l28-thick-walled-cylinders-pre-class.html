@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L28 pre-class: thick-walled cylinders</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.slider-row{display:flex;align-items:center;gap:12px;font-size:18px}
+.slider-row input{flex:1;accent-color:var(--violet)}
+.readout{font-variant-numeric:tabular-nums}
+table.small{font-size:16px}table.small th{font-size:14px}table.small td{padding:6px 9px}
+.plotwrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+.plotwrap .ylab{font-size:16px;color:var(--ink);line-height:1.25;margin:0 0 2px 0}
+.plotwrap .xlab{font-size:16px;color:var(--ink);text-align:center;margin-top:2px}
+.key{font-size:17px;color:#333;display:flex;gap:22px;flex-wrap:wrap}
+.key .item{white-space:nowrap}
+.key .sw{margin-right:6px;vertical-align:middle}
+.sw{display:inline-block;width:22px;height:0;border-top:4px solid}
+.gloss a{color:inherit}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Thick-walled cylinders: how the stress changes through the wall</h1>
+  <p class="sub">ME EN 372, Lecture 28, pre-class for Friday, November 6</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <circle cx="300" cy="90" r="78" fill="#c9d3e0" stroke="#14203f" stroke-width="3"/>
+    <circle cx="300" cy="90" r="46" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <g stroke="#b84f32" stroke-width="3"><path d="M300 90 V52"/><path d="M300 90 H338"/><path d="M300 90 V128"/><path d="M300 90 H262"/></g>
+    <path d="M40 150 C120 150 170 120 205 60" fill="none" stroke="#7252a6" stroke-width="6"/>
+    <path d="M40 170 C120 170 170 165 205 160" fill="none" stroke="#166487" stroke-width="6"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Hydraulic cylinders: the question">
+  <h2>Q: If you keep thickening a hydraulic cylinder's wall, will it hold any pressure you like?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: An excavator arm with its hydraulic cylinders along the boom and the stick</div></div>
+      <p class="credit">Photo: Bernard Spragg, NZ, <a href="https://commons.wikimedia.org/wiki/File:Dancing_diggers_(10129084095).jpg">Dancing diggers</a>, CC0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>Hydraulic cylinders</b></p>
+        <p>The oil inside an excavator's cylinders typically works near 30 MPa (300 bar). The bore carries the pressure; the outside of the barrel is open to the air.</p></div>
+      <div class="q"><p><b>Q:</b> Yes or no? Pick one before advancing.</p></div>
+      <div class="frag a"><p>No. Past a certain wall thickness, more steel barely lowers the stress at the bore. The Lamé equations in this deck show why, and the deck comes back to this question with numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Thin wall or thick wall">
+  <h2>A pressure cooker has a thin wall; a hydraulic cylinder does not</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: An aluminum pressure cooker with its lid and weighted valve beside it on a table</div></div>
+      <p class="credit">Photo: Cantons-de-l'Est, <a href="https://commons.wikimedia.org/wiki/File:Pressure_cooker_-_Hawkins,_Contura_Model_-_3_litres_-_1.jpg">Pressure cooker, Hawkins Contura</a>, CC BY-SA 4.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col">
+      <div class="media-card plain" style="flex:0 0 250px"><img class="media" src="../../../../assets/figures/l28-deck-two-walls.png"
+        alt="Two cross sections drawn at the same outside size: a cooker wall so thin it is almost a line, radius over thickness about 37, and a hydraulic cylinder wall with inside radius over thickness of 2"></div>
+      <div class="q"><p><b>Q:</b> Shigley's thin-wall stresses hold when the wall is about one-tenth of the radius or less. Which wall can \(pr/t\) describe?</p></div>
+      <div class="frag a"><p>The cooker: at \(r/t \approx 37\) and 100 kPa, \(\sigma_t = pr/t \approx 3.7\) MPa. The cylinder, at \(r_i/t = 2\), needs the thick-wall solution in this deck.</p>
+        <p class="src">Thin-wall limit: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 140</a>. Cooker about 220 mm across with a 3 mm wall, assumed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Stresses in the wall">
+  <h2>Pressure on the bore puts every element of the wall under radial and tangential stress</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l28-deck-element-step1.png" alt="A cylinder cross section, inside radius r i and outside radius r o, with pressure p i pushing on the bore">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l28-deck-element-step2.png" alt="A small element of the wall at radius r">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l28-deck-element-step3.png" alt="Radial stress on the element, acting along a radius">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l28-deck-element-step4.png" alt="Tangential stress on the element, acting around the circumference">
+        <img class="frag" data-step="5" src="../../../../assets/figures/l28-deck-element-step5.png" alt="The element at radius r with its radial and tangential stresses">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <p class="gloss">\(p_i\), \(p_o\): pressure inside and outside. \(r_i\), \(r_o\): inside and outside radii.</p>
+      <p class="frag gloss" data-step="2">\(r\): the radius of the element, anywhere from \(r_i\) to \(r_o\).</p>
+      <p class="frag gloss" data-step="3">\(\sigma_r\): radial stress, along a radius.</p>
+      <p class="frag gloss" data-step="4">\(\sigma_t\): tangential stress, around the circumference. With closed ends there is a third, the longitudinal stress \(\sigma_l\), along the axis. Tension is positive.</p>
+      <div class="frag q" data-step="5"><p><b>Q:</b> What is \(\sigma_r\) at the bore, and at an outside surface open to the air?</p></div>
+      <div class="frag a" data-step="6"><p>\(\sigma_r = -p_i\) at the bore and \(\sigma_r = 0\) at the free outside surface: a surface's radial stress is the pressure pushing on it, negative because it compresses.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Equilibrium of an element">
+  <h2>A force balance on one small element ties the radial stress to the tangential stress</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l28-deck-ring.png"
+        alt="A curved element of the wall spanning angle d theta and thickness d r, with radial stress sigma r on its inner face, sigma r plus d sigma r on its outer face, and tangential stress sigma t on both side faces"></div>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <p class="lead">Forces along the radius, per unit length of cylinder, stresses drawn as tension:</p>
+        <div class="eq small">\((\sigma_r + d\sigma_r)(r + dr)\,d\theta - \sigma_r r\,d\theta - 2\sigma_t\,dr\,\sin\dfrac{d\theta}{2} = 0\)</div>
+        <p class="gloss">\(d\theta\): the angle the element spans. \(dr\): its thickness. Each \(\sigma_t\) face leans inward by \(d\theta/2\), so its force has a component toward the center.</p>
+      </div>
+      <div class="frag eqblock">
+        <p class="lead">With \(\sin(d\theta/2) \approx d\theta/2\), divide by \(dr\,d\theta\) and drop \(d\sigma_r\,dr\), a product of two small quantities:</p>
+        <div class="eq">\(\sigma_t - \sigma_r = r\,\dfrac{d\sigma_r}{dr}\)</div>
+      </div>
+      <div class="frag q"><p><b>Q:</b> One equation, two unknown stresses. What else is needed to find both?</p></div>
+      <div class="frag a"><p>A condition on how the wall deforms. Shigley takes the longitudinal strain to be the same everywhere in the wall, so a cross section stays plane.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="The Lamé solution">
+  <h2>The stresses that satisfy both conditions have two constants, A and B</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l28-deck-form.png"
+        alt="Through the wall, A plus B over r squared falls from the bore outward and A minus B over r squared rises; the two curves mirror each other about the constant A"></div>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <p class="lead">With \(\sigma_l\) and the longitudinal strain \(\epsilon_l\) the same at every radius, Hooke's law fixes the sum of the other two:</p>
+        <div class="eq small">\(\epsilon_l = \dfrac{\sigma_l - \nu(\sigma_t + \sigma_r)}{E} \;\Rightarrow\; \sigma_t + \sigma_r = 2A\)</div>
+        <p class="gloss">\(\nu\): Poisson's ratio. \(E\): modulus of elasticity. \(A\): a constant, the same at every radius.</p>
+      </div>
+      <div class="frag eqblock">
+        <p class="lead">Put \(\sigma_t = 2A - \sigma_r\) into the force balance and integrate:</p>
+        <div class="eq small">\(r\,\dfrac{d\sigma_r}{dr} + 2\sigma_r = 2A, \quad\text{that is}\quad \dfrac{d}{dr}\left(r^2\sigma_r\right) = 2Ar\)</div>
+        <div class="eq small">\(r^2\sigma_r = Ar^2 - B\)</div>
+        <div class="eq">\(\sigma_t = A + \dfrac{B}{r^2}, \qquad \sigma_r = A - \dfrac{B}{r^2}\)</div>
+        <p class="gloss">\(B\): the constant of integration. \(A\) and \(B\) are fixed for a given cylinder and pair of pressures.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p>
+      </div>
+      <div class="frag q"><p><b>Q:</b> Neither \(A\) nor \(B\) contains the modulus \(E\). Do a steel and an aluminum cylinder of the same size, at the same pressure, carry the same stresses?</p></div>
+      <div class="frag a"><p>Yes. \(E\) and \(\nu\) dropped out on the way, so the material sets how far the bore grows, not the stress. A free check on your algebra: \(\sigma_t + \sigma_r = 2A\) at every radius.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Constants from the pressures">
+  <h2>The pressure on each surface fixes the two constants</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 560px">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l28-deck-bcs.png"
+        alt="A cylinder with pressure p i on the bore and p o on the outside; sigma r equals minus p i at r i and minus p o at r o"></div>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <p class="lead">At the two surfaces:</p>
+        <div class="eq">\(\sigma_r(r_i) = -p_i, \qquad \sigma_r(r_o) = -p_o\)</div>
+      </div>
+      <div class="frag eqblock">
+        <p class="lead">Two equations in \(A\) and \(B\), solved:</p>
+        <div class="eq">\(A = \dfrac{p_i r_i^2 - p_o r_o^2}{r_o^2 - r_i^2}, \qquad B = \dfrac{r_i^2 r_o^2\,(p_i - p_o)}{r_o^2 - r_i^2}\)</div>
+      </div>
+      <div class="frag eqblock">
+        <p class="lead">Substituted back, the stresses at any radius \(r\):</p>
+        <div class="eq small">\(\sigma_t = \dfrac{p_i r_i^2 - p_o r_o^2 - r_i^2 r_o^2 (p_o - p_i)/r^2}{r_o^2 - r_i^2}\)</div>
+        <div class="eq small">\(\sigma_r = \dfrac{p_i r_i^2 - p_o r_o^2 + r_i^2 r_o^2 (p_o - p_i)/r^2}{r_o^2 - r_i^2}\)</div>
+        <p class="src">The form Shigley prints: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Section 3-14, p. 138</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Internal pressure: the worked cylinder">
+  <h2>Under internal pressure, the bore carries the largest tangential stress and the most compressive radial stress</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l28-deck-internal-step1.png" alt="The wall from bore to outside, above empty axes of stress against radius">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l28-deck-internal-step2.png" alt="Tension is plotted up and compression down">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l28-deck-internal-step3.png" alt="The tangential stress, largest at the bore and falling toward the outside">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l28-deck-internal-step4.png" alt="The radial stress, minus p i at the bore rising to zero at the outside">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l28-deck-internal-step5.png" alt="At the bore the tangential stress is 78.0 megapascals and the radial stress minus 30.0">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>80 mm bore (\(r_i = 40\) mm), 120 mm outside (\(r_o = 60\) mm), \(p_i = 30\) MPa, \(p_o = 0\).</p></div>
+      <div class="q"><p><b>Q:</b> Where in the wall does yielding start?</p></div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">Shigley's equations with \(p_o = 0\):</p>
+        <div class="eq small">\(\sigma_t = \dfrac{r_i^2 p_i}{r_o^2 - r_i^2}\left(1 + \dfrac{r_o^2}{r^2}\right)\)</div>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(\sigma_r = \dfrac{r_i^2 p_i}{r_o^2 - r_i^2}\left(1 - \dfrac{r_o^2}{r^2}\right)\)</div>
+        <div class="eq small">\(\dfrac{r_i^2 p_i}{r_o^2 - r_i^2} = \dfrac{40^2(30)}{60^2 - 40^2} = 24.0\ \text{MPa}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 139</a></p>
+      </div>
+      <div class="frag a" data-step="4"><p>At the bore, the one surface you cannot easily inspect: \(\sigma_t = 24.0(1 + 2.25) = 78.0\) MPa and \(\sigma_r = -30.0\) MPa. At the outside, \(\sigma_t = 48.0\) MPa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Von Mises at the bore">
+  <h2>With closed ends, the bore element carries three principal stresses and a von Mises stress of 93.5 MPa</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 440px">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l28-deck-bore-element.png"
+        alt="A stress element at the bore: tangential stress 78.0, longitudinal stress 24.0, and radial stress minus 30.0 megapascals"></div>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <p class="lead">Pressure on the end caps adds a longitudinal stress, the same at every radius:</p>
+        <div class="eq">\(\sigma_l = \dfrac{p_i r_i^2}{r_o^2 - r_i^2} = 24.0\ \text{MPa}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 139</a>, closed ends only</p>
+      </div>
+      <div class="frag eqblock">
+        <p class="lead">Distortion energy, with \(\sigma_1 = 78.0\), \(\sigma_2 = 24.0\) and \(\sigma_3 = -30.0\) MPa:</p>
+        <div class="eq small">\(\sigma' = \sqrt{\dfrac{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}{2}} = 93.5\ \text{MPa}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Shigley Section 5-5, p. 261</a></p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq">\(n = \dfrac{S_y}{\sigma'} = \dfrac{490}{93.5} = 5.2\)</div>
+        <p class="gloss">\(S_y\): yield strength, 490 MPa for AISI 1040 cold-drawn steel, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>. \(n\): factor of safety.</p>
+      </div>
+      <div class="frag q"><p><b>Q:</b> Which of the three principal stresses does thin-wall theory leave out?</p></div>
+      <div class="frag a"><p>\(\sigma_3 = \sigma_r = -30.0\) MPa. The next slide shows what that costs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Thin-wall theory on this cylinder">
+  <h2>Thin-wall theory gets this hoop stress within 4 percent but the von Mises stress 30 percent low</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l28-deck-audit-step1.png" alt="Empty axes: stress at the bore, thin-wall theory against Lamé">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l28-deck-audit-step2.png" alt="Tangential stress: thin wall 75.0, Lamé 78.0 megapascals">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l28-deck-audit-step3.png" alt="Von Mises stress: thin wall 65.4, Lamé 93.5 megapascals">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Thin-wall theory gives a hoop stress of 75.0 MPa against Lamé's 78.0. Is its factor of safety just as close?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\((\sigma_t)_{\max} = \dfrac{p\,(d_i + t)}{2t}\)</div>
+        <div class="eq small">\(= \dfrac{30(80 + 20)}{2(20)} = 75.0\ \text{MPa}\)</div>
+        <p class="gloss">\(d_i\): inside diameter. \(t\): wall thickness. Shigley's thin-wall form, with \(\sigma_l = pd_i/(4t) = 30.0\) MPa and \(\sigma_r\) taken as zero.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 140</a></p>
+      </div>
+      <div class="frag a" data-step="2"><p>No. Thin-wall theory omits the radial stress, \(-30.0\) MPa at the bore, so its von Mises stress is 65.4 MPa, 30 percent low. Its factor of safety would read 7.5 instead of 5.2, on the unsafe side.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Try it: the wall proportion">
+  <h2>Move the wall proportion and watch where thin-wall theory drifts from Lamé</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain" style="padding:4px 8px">
+        <div class="plotwrap">
+          <p class="ylab">stress through the wall, divided by<br>the Lamé tangential stress at the bore</p>
+          <svg id="wallplot" viewBox="0 0 640 380" style="flex:1;min-height:0;width:100%" aria-label="Tangential and radial stress through the wall for the chosen wall proportion"></svg>
+          <p class="xlab">position through the wall, from the bore to the outside</p>
+          <div class="key"><span class="item"><i class="sw" style="border-color:#7252a6"></i>Lamé \(\sigma_t\)</span><span class="item"><i class="sw" style="border-color:#166487"></i>Lamé \(\sigma_r\)</span><span class="item"><i class="sw" style="border-color:#8a8a8a;border-top-style:dashed"></i>thin wall \(\sigma_t\)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="slider-row"><span>\(r_i/t\)</span><input id="rt" type="range" min="1.5" max="20" step="0.5" value="2" aria-label="inside radius over wall thickness"><b class="readout" id="rtv">2</b></div>
+      <table class="small">
+        <thead><tr><th>At the bore, divided by \(p\)</th><th>Lamé</th><th>thin wall</th><th>thin wall is</th></tr></thead>
+        <tbody>
+          <tr><td>\(\sigma_t\)</td><td class="readout" id="lt"></td><td class="readout" id="tt"></td><td class="readout" id="et"></td></tr>
+          <tr><td>\(\sigma'\)</td><td class="readout" id="lv"></td><td class="readout" id="tv"></td><td class="readout" id="ev"></td></tr>
+        </tbody>
+      </table>
+      <p class="mini">Closed ends. Thin wall: \((\sigma_t)_{\max} = p(d_i + t)/(2t)\), \(\sigma_l = pd_i/(4t)\), \(\sigma_r = 0\).</p>
+      <div class="q"><p><b>Q:</b> Set \(r_i/t = 10\), the edge of Shigley's thin-wall range. How far off is each number?</p></div>
+      <div class="frag a"><p>The hoop stress is within 0.2 percent, but the von Mises stress is still 9 percent low, because \(\sigma_r = -p\) is still left out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="External pressure">
+  <h2>Under external pressure the tangential stress is compressive and still largest in magnitude at the bore</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l28-deck-external-step1.png" alt="The same wall, now with pressure p o on the outside, above empty axes">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l28-deck-external-step2.png" alt="The tangential stress is compressive through the whole wall">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l28-deck-external-step3.png" alt="The radial stress runs from zero at the bore to minus p o at the outside">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l28-deck-external-step4.png" alt="Tangential stress minus 108 megapascals at the bore and minus 78 at the outside">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Same cylinder, now with \(p_o = 30\) MPa outside and \(p_i = 0\). Where is the tangential stress largest in magnitude?</p></div>
+      <div class="frag eqblock" data-step="3">
+        <p class="lead">Shigley's equations with \(p_i = 0\), at \(r = r_i\):</p>
+        <div class="eq small">\(\sigma_t(r_i) = -\dfrac{2p_o r_o^2}{r_o^2 - r_i^2}\)</div>
+        <div class="eq small">\(= -\dfrac{2(30)(60^2)}{60^2 - 40^2} = -108\ \text{MPa}\)</div>
+      </div>
+      <div class="frag a" data-step="3"><p>Still at the bore: \(-108\) MPa there against \(-78\) MPa at the loaded outside. The radial stress is the one that is largest at the outside, \(-p_o\).</p></div>
+      <div class="frag callout" data-step="4"><p>A solid shaft has no bore: with \(r_i = 0\), \(A = -p_o\) and \(B = 0\), so \(\sigma_t = \sigma_r = -p_o\) everywhere. That is the shaft of a press fit, Lecture 29.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Back to the question">
+  <h2>A thicker wall cannot bring the bore stress below the pressure itself</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l28-deck-thicker-step1.png" alt="Empty axes: stress at the bore divided by p i against the wall proportion r o over r i">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l28-deck-thicker-step2.png" alt="The tangential stress at the bore falls toward p i and never below it">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l28-deck-thicker-step3.png" alt="The von Mises stress at the bore falls toward the square root of 3 times p i">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l28-deck-thicker-step4.png" alt="The worked cylinder, r o over r i of 1.5, sits at 3.12 times p i">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(\sigma_t(r_i) = p_i\,\dfrac{r_o^2 + r_i^2}{r_o^2 - r_i^2} \;\to\; p_i\)</div>
+        <p class="gloss">as \(r_o\) grows without limit.</p>
+      </div>
+      <div class="frag a" data-step="2"><p>With \(\sigma_r = -p_i\) also at the bore, the von Mises stress there never falls below \(\sqrt{3}\,p_i\). So once \(p_i\) reaches \(S_y/\sqrt{3}\), 283 MPa for 1040 cold-drawn steel, the bore yields however thick the wall.</p></div>
+      <div class="frag card" data-step="3"><p>Doubling \(r_o/r_i\) from 1.5 to 3 lowers the bore's von Mises stress from \(3.12\,p_i\) to \(1.95\,p_i\); the next doubling buys far less.</p></div>
+      <div class="frag callout" data-step="4"><p>Higher pressures use a second cylinder shrunk onto the first, which leaves the inner bore in compression before the oil arrives: shrink fits, Lecture 29.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Case: a tank under vacuum">
+  <h2>Q: A long, thin tank collapses when a vacuum forms inside it. Was its wall too weak?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Pressure Equipment Academy, <a href="https://youtu.be/v8Qyojm1kZY?t=89">The "Soda Can" Effect: Why Tanks Implode</a>, 1:29 to 2:03.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A sealed tank that is steam-cleaned and then cools can end with a near vacuum inside, so the air outside pushes with 0.101 MPa. Take a rail tank car: 1.5 m radius, 11 mm wall (assumed, typical).</p></div>
+      <div class="q"><p><b>Q:</b> Estimate the hoop stress before advancing. Was the wall too weak?</p></div>
+      <div class="frag eqblock">
+        <div class="eq">\(\sigma_t \approx -\dfrac{p_o r}{t} = -\dfrac{0.101(1506)}{11} = -13.8\ \text{MPa}\)</div>
+        <p class="gloss">\(r\): mean radius. At \(r/t \approx 137\), thin-wall theory and Lamé agree.</p>
+      </div>
+      <div class="frag a"><p>No. 13.8 MPa is far below the yield strength of any tank steel. A long, thin shell under outside pressure buckles, a loss of stability, long before it yields. Lamé gives the stress and says nothing about buckling, which is Lectures 36 to 38.</p></div>
+      <p class="frag mini">At your desk: seal your lips on an empty plastic water bottle and draw out a little air. The wall folds under a pressure difference your lungs can make.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 3-14 derives the thick-wall stresses and gives the thin-wall limit</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Stresses in pressurized cylinders</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Section 3-14, pp. 138 to 141</a>: the tangential and radial stresses, the closed-end longitudinal stress, and the thin-wall forms with their limit. Worked Example 3-17 is in this section.</div>
+      <div class="card violet reading"><b>Distortion energy</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Section 5-5, p. 261</a>: the von Mises stress from three principal stresses.</div>
+      <div class="card amber reading"><b>Yield strengths</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>.</div>
+      <div class="card reading"><b>Ahead: press and shrink fits</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4">Section 3-16, p. 144</a>, for Lecture 29 on Monday, November 9.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+    <div class="col" style="flex:0 0 360px">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l28-deck-bcs.png"
+        alt="A cylinder with pressure on the bore and on the outside"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Get the constants from the two surface pressures, then check the bore</h1>
+  <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;margin-top:22px;max-width:1180px">
+    <div class="card blue">
+      <div class="eq small">\(\sigma_t = A + \dfrac{B}{r^2}, \quad \sigma_r = A - \dfrac{B}{r^2}\)</div>
+      <p class="mini">\(\sigma_t\), \(\sigma_r\): tangential and radial stress at radius \(r\). \(\sigma_t + \sigma_r = 2A\) at every radius.</p>
+    </div>
+    <div class="card violet">
+      <div class="eq small">\(A = \dfrac{p_i r_i^2 - p_o r_o^2}{r_o^2 - r_i^2}, \quad B = \dfrac{r_i^2 r_o^2 (p_i - p_o)}{r_o^2 - r_i^2}\)</div>
+      <p class="mini">From \(\sigma_r(r_i) = -p_i\) and \(\sigma_r(r_o) = -p_o\). \(r_i\), \(r_o\): inside and outside radii.</p>
+    </div>
+    <div class="card green">
+      <div class="eq small">\(\sigma_l = \dfrac{p_i r_i^2}{r_o^2 - r_i^2}\)</div>
+      <p class="mini">Longitudinal stress, closed ends, internal pressure.</p>
+    </div>
+    <div class="card amber">
+      <div class="eq small">\(\sigma_t(r_i) = p_i\,\dfrac{r_o^2 + r_i^2}{r_o^2 - r_i^2}\)</div>
+      <p class="mini">Internal pressure: largest at the bore, where \(\sigma_r = -p_i\). It never falls below \(p_i\).</p>
+    </div>
+    <div class="card">
+      <div class="eq small">\(\sigma' = \sqrt{\dfrac{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}{2}}\)</div>
+      <p class="mini">Von Mises at the bore from \(\sigma_t\), \(\sigma_l\), \(\sigma_r\). Thin-wall theory drops \(\sigma_r\) and reads low.</p>
+    </div>
+    <div class="card">
+      <div class="eq small">\(\sigma_t(r_i) = -\dfrac{2p_o r_o^2}{r_o^2 - r_i^2}\)</div>
+      <p class="mini">External pressure: still largest at the bore. A solid shaft: \(\sigma_t = \sigma_r = -p_o\).</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">In class on Friday, November 6: more thick-wall examples, worked on the whiteboard.</p>
+  <p class="sub" style="font-size:18px;margin-top:6px">For the Week 10 check-in, read this before Monday, November 2 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+(function(){
+  // The wall-proportion activity: Lamé and thin-wall stresses at the bore,
+  // closed ends, for the r_i/t the slider sets. Plain numbers only; the
+  // symbols are typeset by KaTeX in the page around the plot.
+  var svg=document.getElementById("wallplot"),inp=document.getElementById("rt");
+  if(!svg||!inp)return;
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+  function vm(a,b,c){return Math.sqrt(((a-b)*(a-b)+(b-c)*(b-c)+(c-a)*(c-a))/2);}
+  function pct(x){var v=Math.round(x*1000)/10;return (v>=0?v:"−"+Math.abs(v))+" %";}
+  function draw(){
+    var rt=parseFloat(inp.value),k=1+1/rt;
+    var st=(k*k+1)/(k*k-1),sl=1/(k*k-1),lv=vm(st,sl,-1);
+    var tt=(2*rt+1)/2,tl=rt/2,tv=vm(tt,tl,0);
+    document.getElementById("rtv").textContent=rt;
+    document.getElementById("lt").textContent=st.toFixed(2);
+    document.getElementById("tt").textContent=tt.toFixed(2);
+    document.getElementById("et").textContent=pct((tt-st)/st);
+    document.getElementById("lv").textContent=lv.toFixed(2);
+    document.getElementById("tv").textContent=tv.toFixed(2);
+    document.getElementById("ev").textContent=pct((tv-lv)/lv);
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var X0=60,X1=600,Y=function(v){return 190-170*v;};
+    el("line",{x1:X0,y1:Y(0),x2:X1,y2:Y(0),stroke:"#b9bfcc","stroke-width":1.5});
+    el("line",{x1:X0,y1:Y(1.05),x2:X0,y2:Y(-1.05),stroke:"#14203f","stroke-width":1.5});
+    el("line",{x1:X0-6,y1:Y(1),x2:X0,y2:Y(1),stroke:"#14203f","stroke-width":1.5});
+    el("line",{x1:X0-6,y1:Y(-1),x2:X0,y2:Y(-1),stroke:"#14203f","stroke-width":1.5});
+    [[1,"1"],[0,"0"],[-1,"−"+"1"]].forEach(function(t){var e=el("text",{x:X0-12,y:Y(t[0])+7,"text-anchor":"end","font-size":20,fill:"#14203f"});e.textContent=t[1];});
+    var pt=[],pr=[];
+    for(var i=0;i<=80;i++){var f=i/80,r=1+f*(k-1),a=1/(k*k-1),b=k*k/(k*k-1);
+      var x=X0+f*(X1-X0);pt.push(x+","+Y((a+b/(r*r))/st));pr.push(x+","+Y((a-b/(r*r))/st));}
+    el("line",{x1:X0,y1:Y(tt/st),x2:X1,y2:Y(tt/st),stroke:"#8a8a8a","stroke-width":3,"stroke-dasharray":"9 6"});
+    el("polyline",{points:pt.join(" "),fill:"none",stroke:"#7252a6","stroke-width":4});
+    el("polyline",{points:pr.join(" "),fill:"none",stroke:"#166487","stroke-width":4});
+  }
+  inp.addEventListener("input",draw);
+  // Arrow keys move the slider rather than the slides while it has focus.
+  inp.addEventListener("keydown",function(e){if(/^Arrow/.test(e.key))e.stopPropagation();});
+  draw();
+})();
+</script>
+</body>
+</html>

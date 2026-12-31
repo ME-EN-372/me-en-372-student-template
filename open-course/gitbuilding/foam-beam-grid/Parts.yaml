@@ -1,0 +1,30 @@
+FoamBlock:
+  Name: Foam block, about 4 x 1.5 x 1 in
+  Description: 'A small rectangular block of soft foam, about 4 in long, 1.5 in tall and
+    1 in wide, handed out in class. It is soft enough that a marker grid drawn on it
+    visibly stretches, shortens and skews under hand loads. To make your own, cut a piece
+    of 1 in upholstery foam to size, or use a rectangular kitchen sponge, which is the
+    same shape and works the same way.
+
+    '
+  Specs:
+    Quantity basis: 1 per student. Reused; the marker lines last as long as the foam.
+    Size: about 4 x 1.5 x 1 in
+    Material: Soft open-cell polyurethane (upholstery) foam, or a cellulose sponge
+  Suppliers:
+    Handed out in class:
+      PartNo: No purchase needed. To buy your own, search "upholstery foam sheet 1 inch"
+        at a fabric or craft store, or use any rectangular kitchen sponge.
+Marker:
+  Name: Permanent marker (fine or medium tip)
+  Description: 'Fine or medium tip permanent marker for the grid lines. Dark ink on light
+    foam reads best; a ballpoint pen tears foam.
+
+    '
+  Specs:
+    Quantity basis: 1 per student. Reused, not consumed.
+    Tip: Fine or medium
+    Color: Black
+  Suppliers:
+    Amazon:
+      PartNo: Search "Sharpie fine point permanent markers" on amazon.com (~$1-2 per marker)

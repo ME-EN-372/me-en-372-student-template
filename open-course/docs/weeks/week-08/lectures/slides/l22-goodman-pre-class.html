@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L22 pre-class: fluctuating stresses and the Goodman diagram</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.snplot{position:relative;width:640px;max-width:100%}
+.snplot img{display:block;width:100%;height:auto}
+.snplot .dot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--amber);
+  border:2px solid #fff;box-shadow:0 0 0 1.5px var(--amber);transform:translate(-50%,-50%)}
+.snplot .guide{position:absolute;border-color:var(--amber);border-style:dashed;border-width:0}
+.snplot .guide.h{border-top-width:2px;height:0}
+.snplot .guide.v{border-left-width:2px;width:0}
+input[type=range]{width:100%;accent-color:var(--amber)}
+.gmplot{position:relative;width:640px;max-width:100%}
+.gmplot img{display:block;width:100%;height:auto}
+.gmplot .dot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--amber);
+  border:2px solid #fff;box-shadow:0 0 0 1.5px var(--amber);transform:translate(-50%,-50%)}
+.ctl{display:flex;flex-direction:column;gap:2px;font-size:18px;color:#000}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Fluctuating stresses and the Goodman diagram</h1>
+  <p class="sub">ME EN 372, Lecture 22, pre-class for Friday, October 23</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M40 10 V165 H380" fill="none" stroke="#14203f" stroke-width="4"/>
+    <path d="M40 60 L330 165" fill="none" stroke="#166487" stroke-width="7"/>
+    <path d="M40 60 Q200 70 330 165" fill="none" stroke="#24784c" stroke-width="4"/>
+    <circle cx="120" cy="105" r="8" fill="#b84f32"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Leaf spring: the question">
+  <h2>Q: A truck's leaf spring is already bent while the truck is parked. Does that cost it fatigue life?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The underside of a hot-rod truck: a leaf spring of stacked steel strips clamped under the frame, beside a tire</div></div>
+      <p class="credit">Photo: John Lloyd, <a href="https://commons.wikimedia.org/wiki/File:Leaf_Spring_on_Hot_Rod_Truck_(4847601036).jpg">Leaf Spring on Hot Rod Truck</a>, CC BY 2.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The truck's weight bends the spring before it moves: a steady stress. Every bump adds a swing on top of it.</p></div>
+      <div class="q"><p><b>Q:</b> The S-N curves of Lecture 20 were all measured with the mean stress at zero. Does a steady tensile stress under the swings matter?</p></div>
+      <div class="frag a"><p>Yes. A tensile mean stress lowers the stress amplitude a part can survive. This deck shows how much, with the Goodman diagram, and comes back to the spring at the end.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Mean and amplitude">
+  <h2>Any constant-amplitude cycle is a mean stress plus an amplitude, and the amplitude is half the range</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l22-deck-cycle-step1.png" alt="A stress cycling between 250 and minus 50 megapascals">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l22-deck-cycle-step2.png" alt="The largest and smallest stresses marked">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l22-deck-cycle-step3.png" alt="The mean stress halfway between them">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l22-deck-cycle-step4.png" alt="The amplitude, from the mean to the largest stress">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> A point cycles between \(\sigma_{\max} = 250\ \text{MPa}\) and \(\sigma_{\min} = -50\ \text{MPa}\). Find \(\sigma_m\), \(\sigma_a\) and \(R\).</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma_m = \dfrac{\sigma_{\max} + \sigma_{\min}}{2}, \qquad \sigma_a = \left|\dfrac{\sigma_{\max} - \sigma_{\min}}{2}\right|\)</div>
+        <p class="gloss">\(\sigma_m\): midrange (mean) stress. \(\sigma_a\): alternating stress amplitude. \(\sigma_{\max}\), \(\sigma_{\min}\): largest and smallest stress.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/256[data-uuid-1d7b185dd4c242aba29c6642e38325a7]!/4">Shigley Section 6-11, Eqs. (6-38) and (6-39), p. 339</a></p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(R = \dfrac{\sigma_{\min}}{\sigma_{\max}}\)</div>
+        <p class="gloss">\(R\): stress ratio. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/256[data-uuid-1d7b185dd4c242aba29c6642e38325a7]!/4">Eq. (6-37), p. 338</a></p>
+      </div>
+      <div class="frag a" data-step="3"><p>\(\sigma_m = (250 + (-50))/2 = 100\ \text{MPa}\). \(\sigma_a = (250 - (-50))/2 = 150\ \text{MPa}\), half the 300 MPa range. \(R = -50/250 = -0.2\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="The stress ratio R">
+  <h2>The stress ratio \(R\) names the shape of a cycle in one number</h2>
+  <div class="body" style="flex-direction:column">
+    <div class="media-card plain" style="flex:0 0 330px"><div class="build">
+      <img src="../../../../assets/figures/l22-deck-rvals-step1.png" alt="A completely reversed cycle: mean zero, R equals minus 1">
+      <img class="frag" data-step="1" src="../../../../assets/figures/l22-deck-rvals-step2.png" alt="A repeated cycle from zero: R equals 0">
+      <img class="frag" data-step="2" src="../../../../assets/figures/l22-deck-rvals-step3.png" alt="A cycle with a large mean: R equals 0.6">
+    </div></div>
+    <div style="display:flex;gap:18px">
+      <div class="q" style="flex:1"><p><b>Q:</b> A bolt is tightened hard, then carries a small vibration. Is its \(R\) near \(-1\), near 0, or near 1?</p></div>
+      <div class="frag a" style="flex:1" data-step="3"><p>Near 1: the preload makes a large mean and the vibration a small amplitude, so \(\sigma_{\min}\) is almost \(\sigma_{\max}\). A static load is \(R = 1\) exactly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Why the mean matters">
+  <h2>A tensile mean stress holds fatigue cracks open for more of each cycle</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l22-deck-crack-step1.png" alt="A cycle with zero mean: in tension half of each cycle">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l22-deck-crack-step2.png" alt="The same amplitude plus a tensile mean">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l22-deck-crack-step3.png" alt="With the tensile mean, the point is in tension 71 percent of each cycle">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Why would a steady tensile stress lower the amplitude a part survives?</p></div>
+      <div class="frag a" data-step="2"><p>A crack grows while it is pulled open. A tensile mean holds fatigue cracks open for more of each cycle, so a smaller swing keeps them growing. A compressive mean, such as the residual stress left by shot peening, does the opposite.</p></div>
+      <div class="frag" data-step="3" style="display:flex;flex-direction:column;gap:4px">
+        <div class="media-card dark" style="flex:0 0 232px">
+          <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+        </div>
+        <p class="credit">Clip: The Efficient Engineer, <a href="https://youtu.be/o-6V_JoRX1g?t=344">Understanding Fatigue Failure and S-N Curves</a>, 5:44 to 6:17.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="The Goodman line">
+  <h2>The Goodman line joins \(S_e\) on the amplitude axis to \(S_{ut}\) on the mean axis</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l22-deck-goodman-step1.png" alt="Axes of stress amplitude against mean stress; each cycle is one point">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l22-deck-goodman-step2.png" alt="With no mean stress, the limit is the endurance limit S e on the amplitude axis">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l22-deck-goodman-step3.png" alt="With no amplitude, the limit is the ultimate strength S ut on the mean axis">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l22-deck-goodman-step4.png" alt="The Goodman line, straight between them">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l22-deck-goodman-step5.png" alt="The region under the line: infinite life by the Goodman criterion">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Where must the failure line meet each axis?</p></div>
+      <div class="frag a" data-step="2"><p>On the amplitude axis at \(S_e\), the Marin-corrected endurance limit, because there the mean is zero. On the mean axis at \(S_{ut}\), because there the load is steady.</p></div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq">\(\dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_{ut}} = 1\)</div>
+        <p class="gloss">\(S_e\): endurance limit of the part, from Lecture 21. \(S_{ut}\): ultimate tensile strength. Shigley calls this plane the fluctuating-stress diagram.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, Eq. (6-40), p. 340</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="The factor of safety">
+  <h2>Scale both stresses by \(n_f\) until the point reaches the line: that gives the factor of safety</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l22-deck-loadline-step1.png" alt="The Goodman line for the 1050 shaft, S e 213 and S ut 690 megapascals, with the point sigma m 100, sigma a 150">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l22-deck-loadline-step2.png" alt="A load line from the origin through the point, to where it meets the Goodman line">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l22-deck-loadline-step3.png" alt="The scaled point n sigma m, n sigma a lies on the line">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <p class="lead">An overload usually grows \(\sigma_m\) and \(\sigma_a\) together. Put the scaled point \((n_f\sigma_m, n_f\sigma_a)\) on the line:</p>
+        <div class="eq small">\(\dfrac{n_f\sigma_a}{S_e} + \dfrac{n_f\sigma_m}{S_{ut}} = 1\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">Divide through by \(n_f\):</p>
+        <div class="eq">\(\dfrac{1}{n_f} = \dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_{ut}}\)</div>
+        <p class="gloss">\(n_f\): fatigue factor of safety, modified Goodman.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, Eq. (6-41), p. 341</a></p>
+      </div>
+      <div class="frag card amber" data-step="3"><p>If only the amplitude grows while the mean stays fixed, as with a preloaded spring or bolt, the path is vertical instead, and the factor of safety differs. The leaf spring at the end of this deck is that case.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Soderberg, Gerber, Langer">
+  <h2>Soderberg is more conservative than Goodman, Gerber less; Langer checks yield on the first cycle</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l22-deck-criteria-step1.png" alt="The Goodman line and the point">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l22-deck-criteria-step2.png" alt="The Soderberg line runs to the yield strength, inside Goodman">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l22-deck-criteria-step3.png" alt="The Gerber parabola bulges outside Goodman">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l22-deck-criteria-step4.png" alt="The Langer line, sigma a plus sigma m equals S y">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l22-deck-criteria-step5.png" alt="All four lines">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">Soderberg: \(\dfrac{1}{n_f} = \dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_y}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4">Section 6-13, Eq. (6-50), p. 347</a></p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">Gerber: \(\dfrac{n_f\sigma_a}{S_e} + \left(\dfrac{n_f\sigma_m}{S_{ut}}\right)^2 = 1\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4">Section 6-13, Eqs. (6-47) and (6-48), p. 346</a></p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">Langer: \(n_y = \dfrac{S_y}{\sigma_a + \sigma_m}\)</div>
+        <p class="gloss">\(S_y\): yield strength. \(n_y\): factor of safety against yield on the first cycle. \(\sigma_a + \sigma_m = \sigma_{\max}\).</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Section 6-12, Eq. (6-43), p. 342</a></p>
+      </div>
+      <div class="frag q" data-step="4"><p><b>Q:</b> A shaft cycles with no mean stress, \(\sigma_m = 0\). Do Goodman, Soderberg and Gerber give different \(n_f\)?</p></div>
+      <div class="frag a" data-step="5"><p>No. All three meet the amplitude axis at \(S_e\), so each gives \(n_f = S_e/\sigma_a\). They part only when there is a mean stress. Goodman is this course's default, always with the separate Langer check.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Worked: the 1050 shaft">
+  <h2>Plot the 1050 shaft's cycle, then read off its fatigue and yield margins</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l22-deck-criteria-step5.png"
+        alt="The fluctuating-stress diagram for the 1050 shaft with the Goodman, Soderberg, Gerber and Langer lines and the point sigma m 100, sigma a 150"></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The machined 40 mm 1050 shaft of Lecture 21, smooth section: \(S_e = 213\ \text{MPa}\), \(S_{ut} = 690\ \text{MPa}\), \(S_y = 580\ \text{MPa}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>). The cycle: \(\sigma_m = 100\), \(\sigma_a = 150\ \text{MPa}\).</p></div>
+      <div class="q"><p><b>Q:</b> Before computing: is the point inside the Goodman line? Then find \(n_f\) and \(n_y\).</p></div>
+      <div class="frag eqblock">
+        <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{150}{213} + \dfrac{100}{690} = 0.704 + 0.145 = 0.849\)</div>
+        <div class="eq small">\(n_f = 1.18\)</div>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq small">\(n_y = \dfrac{580}{150 + 100} = 2.32\)</div>
+      </div>
+      <div class="frag callout"><p>Fatigue governs: report \(n_f = 1.18\). For comparison, Soderberg gives 1.14 and Gerber 1.36.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Try it: move the cycle">
+  <h2>Try it: set the largest and smallest stress, and watch the point and the margins</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain">
+        <div class="gmplot" id="gmplot">
+          <img src="../../../../assets/figures/l22-deck-slider-base.png" alt="The fluctuating-stress diagram for the 1050 shaft with the Goodman and Langer lines; a point moves as the sliders change the cycle">
+          <div class="dot" id="gmdot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card blue" style="display:flex;flex-direction:column;gap:6px">
+        <label class="ctl"><span id="gmmaxlab"></span>
+          <input type="range" id="gmmax" min="0" max="450" step="5" value="250" aria-label="largest stress in megapascals"></label>
+        <label class="ctl"><span id="gmminlab"></span>
+          <input type="range" id="gmmin" min="-300" max="450" step="5" value="-50" aria-label="smallest stress in megapascals"></label>
+        <div id="gmread" style="font-size:18px"></div>
+      </div>
+      <div class="q"><p><b>Q:</b> Set \(\pm150\ \text{MPa}\), then 0 to 300 MPa. Same amplitude, twice the peak. Is the second twice as bad?</p></div>
+      <div class="frag a"><p>No, but worse: \(n_f\) falls from 1.42 to 1.08. The mean is charged against \(S_{ut}\), three times \(S_e\), so doubling the peak costs a quarter of the margin, not half.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Everyday: a pen spring">
+  <h2>The spring in a retractable pen carries a mean stress and an amplitude with every click</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l22-deck-pen-step1.png" alt="The pen spring at its free length">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l22-deck-pen-step2.png" alt="At rest in the pen it is already 4 millimeters shorter">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l22-deck-pen-step3.png" alt="With the button pressed it is 10 millimeters shorter; force and stress run from 4 to 10 units per click">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>At your desk (optional):</b> unscrew a retractable pen and measure its spring free, at rest in the pen, and with the button pressed, with a ruler. The numbers here are an example.</p></div>
+      <div class="q"><p><b>Q:</b> The spring force is \(k\) times the shortening, and the wire's stress follows the force. With 4 mm and 10 mm, what are the stress ratio, the mean and the amplitude?</p></div>
+      <div class="frag a" data-step="3"><p>\(R = 4/10 = 0.4\). Mean \((10 + 4)/2 = 7\) and amplitude \((10 - 4)/2 = 3\), in units of \(k\) times a millimeter. A coil spring's wire carries shear, so these are \(\tau_m\) and \(\tau_a\).</p></div>
+      <p class="frag mini" data-step="3">In class on Friday, October 23, you take a pen spring apart and predict its rate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Leaf spring: the answer">
+  <h2>Back to the leaf spring: the parked weight fixes the mean, so bumps can grow only to the Goodman line</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l22-deck-spring-step1.png" alt="The spring's operating point: the parked weight sets the mean, ordinary bumps the amplitude">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l22-deck-spring-step2.png" alt="Bigger bumps move the point straight up, at the same mean">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l22-deck-spring-step3.png" alt="The largest amplitude it can take is S e times 1 minus sigma m over S ut">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Answer the opening question: does the parked bend cost the spring fatigue life?</p></div>
+      <div class="frag a" data-step="1"><p>Yes. At a fixed mean, the amplitude it can carry forever is not \(S_e\) but \(S_e(1 - \sigma_m/S_{ut})\). The heavier the parked load, the smaller the bumps it can survive.</p></div>
+      <div class="frag card" data-step="2"><p>A designer can lower the mean (a stiffer or longer spring), lower the amplitude (softer suspension travel), or raise \(S_e\) (a better surface, shot peening).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Sections 6-11 to 6-13 cover fluctuating stresses and the failure criteria</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Mean, amplitude and stress ratio</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/256[data-uuid-1d7b185dd4c242aba29c6642e38325a7]!/4">Section 6-11, Characterizing Fluctuating Stresses, pp. 337 to 339</a>, Figure 6-29.</div>
+      <div class="card violet reading"><b>The fluctuating-stress diagram</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Section 6-12, The Fluctuating-Stress Diagram, pp. 339 to 345</a>: the Goodman line, the Langer yield line, and worked Examples 6-9 to 6-11.</div>
+      <div class="card amber reading"><b>Fatigue failure criteria</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4">Section 6-13, Fatigue Failure Criteria, pp. 345 to 353</a>: Goodman, Gerber, Soderberg and others compared (Figure 6-36), and worked Examples 6-12 to 6-14.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Split the cycle, plot the point, and report the smaller margin</h1>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:22px;max-width:1150px">
+    <div class="card blue">
+      <div class="eq small">\(\sigma_m = \dfrac{\sigma_{\max} + \sigma_{\min}}{2},\quad \sigma_a = \left|\dfrac{\sigma_{\max} - \sigma_{\min}}{2}\right|\)</div>
+      <p class="mini">\(\sigma_m\): midrange (mean) stress. \(\sigma_a\): amplitude, half the range. \(R = \sigma_{\min}/\sigma_{\max}\).</p>
+    </div>
+    <div class="card violet">
+      <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_{ut}}\)</div>
+      <p class="mini">Modified Goodman, the line from \(S_e\) on the amplitude axis to \(S_{ut}\) on the mean axis. \(S_e\): Marin-corrected.</p>
+    </div>
+    <div class="card green">
+      <div class="eq small">\(n_y = \dfrac{S_y}{\sigma_a + \sigma_m}\)</div>
+      <p class="mini">Langer: yield on the first cycle. \(S_y\): yield strength. Always check it.</p>
+    </div>
+    <div class="card amber">
+      <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_y}\)</div>
+      <p class="mini">Soderberg: more conservative than Goodman, because \(S_y < S_{ut}\).</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">For the Week 8 check-in, read this before Monday, October 19 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+// The interactive fluctuating-stress slide. S_e = 212.6 MPa comes from
+// scripts/ppt/make_l21_deck_figures.py (machined 1050 shaft, d = 40 mm);
+// S_ut = 690 and S_y = 580 MPa (Shigley Table A-20). The axes box is the one
+// scripts/ppt/make_l22_deck_figures.py prints for l22-deck-slider-base.png.
+(function(){
+"use strict";
+var SE=212.6, SUT=690, SY=580, BOX={x0:0.27,x1:0.95,y0:0.15,y1:0.8,xmax:760,ymax:330};
+var smax=document.getElementById("gmmax"), smin=document.getElementById("gmmin");
+if(!smax)return;
+var dot=document.getElementById("gmdot"), out=document.getElementById("gmread");
+var lmax=document.getElementById("gmmaxlab"), lmin=document.getElementById("gmminlab");
+[smax,smin].forEach(function(el){el.addEventListener("keydown",function(e){e.stopPropagation();});});
+function tex(s){return window.katex?katex.renderToString(s,{throwOnError:false}):s;}
+function update(e){
+  var a=parseFloat(smax.value), b=parseFloat(smin.value);
+  if(b>a){ if(e&&e.target===smin){smax.value=b;a=b;} else {smin.value=a;b=a;} }
+  var sm=(a+b)/2, sa=Math.abs(a-b)/2;
+  lmax.innerHTML=tex("\\sigma_{\\max} = "+a.toFixed(0)+"\\ \\text{MPa}");
+  lmin.innerHTML=tex("\\sigma_{\\min} = "+b.toFixed(0)+"\\ \\text{MPa}");
+  var inside=sm>=0&&sm<=BOX.xmax&&sa<=BOX.ymax;
+  dot.style.display=inside?"block":"none";
+  if(inside){
+    dot.style.left=(100*(BOX.x0+sm/BOX.xmax*(BOX.x1-BOX.x0)))+"%";
+    dot.style.top=(100*(1-(BOX.y0+sa/BOX.ymax*(BOX.y1-BOX.y0))))+"%";
+  }
+  var nf, note="";
+  if(sa===0){nf=Infinity;}
+  else if(sm<0){nf=SE/sa;note=" (compressive mean: no credit taken)";}
+  else{nf=1/(sa/SE+sm/SUT);}
+  var peak=Math.max(Math.abs(a),Math.abs(b)), ny=peak>0?SY/peak:Infinity;
+  var R=a!==0?(b/a).toFixed(2):"\\text{undefined}";
+  function f(x){return isFinite(x)?x.toFixed(2):"\\infty";}
+  out.innerHTML="<p>"+tex("\\sigma_m = "+sm.toFixed(0)+",\\ \\ \\sigma_a = "+sa.toFixed(0)+"\\ \\text{MPa},\\ \\ R = "+R)+"</p>"+
+    "<p>"+tex("n_f = "+f(nf))+" Goodman"+note+"</p><p>"+tex("n_y = "+f(ny))+" Langer</p>";
+}
+[smax,smin].forEach(function(el){el.addEventListener("input",update);});
+if(document.readyState==="complete"){update();}else{addEventListener("load",function(){update();});}
+})();
+</script>
+</body>
+</html>

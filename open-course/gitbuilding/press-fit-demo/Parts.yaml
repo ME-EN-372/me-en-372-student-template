@@ -1,0 +1,181 @@
+ArborPress:
+  Name: Arbor press (1/2-ton, bench-top)
+  Description: 'Small rack-and-pinion bench press used to push the pin into and out of the
+    hub. One press at the front of the room is enough, this is a whole-lecture demonstration,
+    not a per-group station. Bolt or clamp it to the bench before class; a wobbling press
+    ruins the force readings and is a safety hazard. A large C-clamp is the no-press fallback
+    for small interferences.
+
+
+    **Instrument limit:** Sold and shipped as "heavy duty" but rated 0.5 ton, confirmed on
+    the live listing. Do not describe it as a 1-ton press. Its lever ratio is a geometric
+    estimate, calibrate against a scale before quoting ram force.
+
+    '
+  Specs:
+    Capacity: 0.5 ton (1000 lbf) rated
+    Type: Rack-and-pinion, lever-operated
+  Suppliers:
+    Amazon:
+      PartNo: B00E0NFKP8 (HHIP 8600-0031, .5 ton capacity, $70.94)
+      Link: https://www.amazon.com/dp/B00E0NFKP8
+DowelPins:
+  Name: Steel dowel pins (assorted diameters)
+  Description: 'Precision-ground steel dowel pins, the "shaft" side of the interference fit.
+    Standard dowel pins are ground a few tenths **over** nominal (e.g., a 1/4 in pin at 0.2502
+    in), which is exactly what makes controlled interference easy: pair them with a reamed
+    or drilled bore slightly under pin size. Get an assortment around 1/4 in × 1 in plus one
+    or two other diameters for the "what if interference is too large?" discussion.
+
+
+    **Instrument limit:** The oversize tolerance is the whole point of using a dowel pin for
+    a press fit, and it is tighter than the tutorial''s round number suggests: the pin measures
+    0.2501 in to 0.2503 in, not a flat 0.2502 in. Measure the pin you actually have before
+    choosing a bore, because the interference is the difference of two numbers of that size.
+
+    '
+  Specs:
+    Diameter: 1/4 in nominal (plus assorted)
+    Length: 1 in
+    Material: Alloy steel, ground, E = 30 × 10^6 psi, ν = 0.29
+  Suppliers:
+    McMaster-Carr:
+      PartNo: 98381A542 (alloy steel, 1/4 in dia x 1 in, pack of 25, $10.55)
+      Link: https://www.mcmaster.com/98381A542/
+PVCHub:
+  Name: PVC hub (turned from solid PVC rod, machined bore)
+  Description: 'Hub blanks cut as ~3/4 in long slugs from **solid PVC rod**, then drilled and
+    reamed to a known bore a thou or two under the pin diameter (for example a 0.248 in bore
+    for a 0.2502 in pin, about 0.002 in interference). PVC''s low modulus (E ≈ 4 × 10^5 psi)
+    keeps press forces in the tens to hundreds of lbf: big enough to feel, small enough for
+    the bench press. Machine several with different bores so the class can compare
+    interference levels; hubs are cheap consumables.
+
+
+    **This used to say "cut from 1/2 in Schedule 40 pipe" and that hub cannot be made.** Half
+    inch Schedule 40 PVC has an OD of 0.840 in and a 0.109 in wall, so its bore is already
+    0.622 in. No amount of drilling or reaming takes an existing 0.622 in hole down to
+    0.248 in. Solid rod is the fix, and 1 in rod also gives a diameter ratio close enough to
+    the old 0.84 in OD that the worked example on the prediction page still lands within a
+    few percent. Check the OD of the rod you get and use *that* number in the Lamé
+    calculation rather than the one printed in the example.
+
+
+    **No pinned purchase link yet:** any 1 in diameter solid PVC rod works (a 1 ft length
+    makes about 15 hubs); pin the exact part from the course McMaster account before
+    ordering.
+
+
+    **Quantity basis: 3 per section** (one at the demonstrated interference plus two others
+    for the comparison), consumable.
+
+    '
+  Specs:
+    Stock: Solid PVC rod, 1 in diameter. NOT pipe.
+    Length: ~0.75 in per hub
+    Bore: Drilled and reamed, size measured and engraved on each hub
+    Chamfer: 0.02 in × 45° at the entry end, deburred, so the pin starts square and does
+      not scrape a sharp edge on the way in
+    Material: PVC, E ≈ 4 × 10^5 psi, ν ≈ 0.38
+    Quantity basis: 3 per section, consumable
+AluminumHub:
+  Name: Aluminum hub (machined, known interference), optional upgrade
+  Description: '**Do not press an aluminum hub at the same interference as the PVC one.** The
+    optional aluminum encore used to promise "about 25× the force" by scaling the elastic
+    result from PVC to 6061. Work it through and the encore fails twice over: at the same
+    0.002 in interference on the same geometry the elastic model gives an interface pressure
+    around 45 ksi, a bore hoop stress around 54 ksi and a von Mises stress around 86 ksi,
+    which is past 6061 yield, so the elastic equation that produced the number no longer
+    applies. And the press force it predicts, over 5000 lbf, is about five times what the
+    bench press is actually rated for (0.5 ton; see the arbor press entry).
+
+
+    If an aluminum comparison is wanted, it has to be designed backwards from an allowable
+    stress rather than forwards from the PVC interference: pick the hub stress you are
+    willing to reach, solve Lamé for the interference that produces it, and check the
+    resulting force against the press rating with margin. That is a good exercise and a
+    different one. Until a set has been designed that way and assembled once outside class,
+    this line is a placeholder rather than a part to order.
+
+
+    Clear FDM-printed PETG hubs are a separate and safe option for *visualizing* hub
+    expansion during assembly, at PVC-level forces.
+
+    '
+  Specs:
+    Status: Not specified for ordering. See the description before designing a set.
+    Material: 6061 aluminum, E ≈ 10 × 10^6 psi, ν ≈ 0.33
+    Quantity basis: none; optional and currently not runnable as previously described
+SpringScale:
+  Name: Spring scale (0-50 lbf)
+  Description: 'Hooked to the end of the arbor-press handle: the demonstrator pulls the handle
+    *through* the scale so the class reads the handle force, and ram force = handle force
+    × the press''s mechanical advantage (calibrated before class. See the press-in step).
+    A 110 lb digital luggage scale (already in the course kit for Activity 6.1) works the
+    same way and is easier to read aloud.
+
+
+    **Instrument limit:** Reads tension only, and its display lock waits for the reading to
+    settle, so it is NOT a transient peak-capture instrument. Any test that needs the force
+    at a sudden failure must be filmed and read back frame by frame.
+
+    '
+  Specs:
+    Range: 0-50 lbf (spring) or 0-110 lb (digital luggage scale)
+    Resolution: ≤ 0.5 lbf preferred
+  Suppliers:
+    Amazon:
+      PartNo: B00NW62PCA (Etekcity 110 lb hanging luggage scale, $11.98)
+      Link: https://www.amazon.com/dp/B00NW62PCA
+Calipers:
+  Name: Digital calipers (6 in)
+  Description: 'Used to measure pin diameter and hub bore to ±0.0005 in so the interference
+    δ is known before pressing. The whole prediction hinges on δ, which is a *difference of
+    two nearly equal numbers*, measure each diameter three times and average. Shared with
+    Activities 5.1 and 5.2.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-6 in
+    Resolution: 0.0005 in / 0.01 mm
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+CClamp:
+  Name: C-clamps, 2 in (no-press fallback)
+  Description: 'For sections without an arbor press: a sturdy C-clamp can press a small-interference
+    (≤ 0.001 in) pin into a PVC hub. Slower and without a good force readout, but the prediction/observation
+    contrast still works qualitatively. Also handy for holding the hub fixture.
+
+    '
+  Specs:
+    Jaw capacity: 2 in
+  Suppliers:
+    Amazon:
+      PartNo: B0CPHSBKVG (2 in C-clamp set, 4 pc, $12.99)
+      Link: https://www.amazon.com/dp/B0CPHSBKVG
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'For the demonstrator and front-row students. An over-pressed brittle hub (especially
+    PVC at high interference) can crack and eject fragments, and a slipping pin can fly off
+    the ram.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

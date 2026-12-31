@@ -1,0 +1,163 @@
+Ruler12in:
+  Name: 12-inch metal ruler
+  Description: 'Stainless-steel ruler approximately 1.0 in wide and 0.030 in thick. Used as
+    the slender column specimen. A second ruler of the same kind is reused as the horizontal
+    deflection gauge. **Two rulers per pair is enough, the same two rulers are reused for
+    every end condition** (only the fixtures change).
+
+    '
+  Specs:
+    Length: 12 in
+    Width: ~1.0 in
+    Thickness: ~0.030 in
+    Material: Stainless steel
+    E: 30 × 10^6 psi
+  Suppliers:
+    Amazon:
+      PartNo: B0CWGWW2W9 (LEXININ 12 in stainless ruler, 10-pack, $13.49)
+      Link: https://www.amazon.com/dp/B0CWGWW2W9
+CClamp2in:
+  Name: Small clamp (C-clamp or Quick-Grip)
+  Description: 'Small clamp used to create a "fixed" boundary condition by clamping ~1 in
+    of the ruler flat against the desk or a book. A one-handed trigger ("Quick-Grip") bar
+    clamp works as well as a traditional C-clamp and is easier to apply and release with one
+    hand.
+
+    '
+  Specs:
+    Jaw capacity: ≥ 2 in
+  Suppliers:
+    Amazon:
+      PartNo: B0CPHSBKVG (2 in C-clamp set, 4 pc, $12.99, about $3.25 per clamp)
+      Link: https://www.amazon.com/dp/B0CPHSBKVG
+    Uline:
+      PartNo: 'H-10782 (Irwin Quick-Grip Clamp, 12 in, $33 each). Convenient but ten times
+        the price per clamp of the 2 in C-clamp set above, which is what the ≥ 2 in jaw
+        specification actually asks for. Buy this only if the one-handed action matters.'
+      Link: https://www.uline.com/Product/Detail/H-10782/Hand-Tools/Irwin-Clamp-12
+KitchenScale:
+  Name: Digital kitchen / postal scale (≥ 15 kg / 33 lb, compression platform)
+  Description: 'A flat-platform digital scale that reads compressive force when something
+    pushes down on it (i.e., the same kind used to weigh food). **Aim for ≥ 15 kg / 33 lb
+    capacity** so the theoretical fixed-fixed *P*<sub>cr</sub> for a 12 in steel ruler (≈
+    26 lb / 12 kg) is comfortably within range; a 10 kg / 22 lb scale can over-range in the
+    fixed-fixed test if the C-clamps grip well. Place the scale on the desk, set the bottom
+    fixture (V-groove block or C-clamp) on the platform, press the **Tare** button, then apply
+    axial load to the top of the ruler, the scale reads the compressive force directly. One
+    per ~3 pairs is enough; pass between stations.
+
+
+    **Instrument limit:** This is the instrument for loading a solid column in compression.
+    It is not interchangeable with the luggage scale, which cannot be pressed on.
+
+    '
+  Specs:
+    Range: ≥ 15 kg (≈ 33 lb) preferred; 10 kg / 22 lb minimum
+    Type: Flat-platform digital (compression-loaded)
+    Tare: Required
+  Suppliers:
+    Amazon:
+      PartNo: B0BTSJK226 (Mik-Nana 10 kg / 22 lb digital kitchen scale, $9.98)
+      Link: https://www.amazon.com/dp/B0BTSJK226
+VGrooveBlock:
+  Name: 'V-groove (pair of #2 pencils)'
+  Description: 'Two #2 wood pencils laid parallel with a ~1 mm gap form a knife-edge "V" that
+    approximates a pinned (rotation-free) end condition. A 1 in wide wood scrap with a shallow
+    saw cut works equivalently if one is already in the lab, but the pencil pair is the validated,
+    off-the-shelf option.
+
+
+    **Quantity basis: two pairs (4 pencils) per group.** The pinned-pinned and fixed-pinned
+    tests use two pinned fixtures at once: one pair on the scale as the bottom V-groove and a
+    second pair taped to the underside of the push board as the integrated top pin. One pair
+    per group leaves the top fixture unbuildable. The Uline 72-pack covers ~18 groups.
+
+    '
+  Specs:
+    Material: Wood (cedar) with graphite core, hex barrel ~7 mm
+    Gap between pencils: ~1 mm
+  Suppliers:
+    Uline:
+      PartNo: 'S-24333 (Ticonderoga #2 pencils, 72 per pack, $25 per pack)'
+      Link: https://www.uline.com/Product/Detail/S-24333/Pencils/2-Pencils
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. A thin steel ruler
+    can snap laterally at the onset of buckling and eject the upper fixture toward face level,
+    eye protection is required throughout each test.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+CalibrationMass:
+  Name: Known calibration mass (1 kg, ASTM Class 5)
+  Description: 'A labeled 1 kg stainless-steel calibration weight, placed on the kitchen scale
+    at the start of each lab session as a ±5 % calibration check. Any clearly labeled mass
+    (a 2 lb dumbbell, a sealed 1 L water bottle ≈ 1.00 kg) is acceptable as a substitute;
+    the Uline weight is the validated, traceable option. One per scale (≈ 3 per ~90-student
+    section).
+
+    '
+  Specs:
+    Mass: 1 kg (≈ 2.205 lb)
+    Class: ASTM Class 5
+    Material: Stainless steel
+  Suppliers:
+    Uline:
+      PartNo: S-15292 (Stainless Steel Weight, 1 kg, ASTM Class 5, $88 each)
+      Link: https://www.uline.com/Product/Detail/S-15292/Scale-Accessories/Stainless-Steel-Weight-Class-5-1-kg
+PushBoard:
+  Name: Push board (hardboard clipboard)
+  Description: 'A 9 in × 12.5 in pressboard clipboard (or any rigid flat panel / thick hardcover
+    book / second ruler laid flat) used in every test to spread the loader''s hand pressure
+    across the top fixture instead of pressing with a bare fingertip. This keeps the load
+    centered and comfortable over repeated trials. One per pair.
+
+    '
+  Specs:
+    Overall: Letter size, about 9 × 12.5 in
+    Material: Pressboard/hardboard panel, rigid enough not to flex under hand pressure
+  Suppliers:
+    Uline:
+      PartNo: S-6615 (Pressboard Clipboard, letter size, $3 each in 12-pack min)
+      Link: https://www.uline.com/Product/Detail/S-6615/Office-Supplies/Hardboard-Clipboards-Letter-Size
+Worksheet:
+  Name: Worksheet file (committed markdown, laid out like the PDF)
+  Description: 'The pair''s data file, `scratch/ruler-buckling.md` in one partner''s repository,
+    with the tables the PDF below lays out: the warm-up questions, ruler geometry, the three
+    measured *P*<sub>cr</sub> trials per end condition (with mean ± standard deviation), and
+    the A-1-A-5 analysis. Nothing is printed or handed in; the file is committed before the
+    end of class.
+
+    '
+  Suppliers:
+    Download:
+      PartNo: ruler-buckling-worksheet.pdf (the layout to reproduce)
+      Link: /ruler-buckling-worksheet.pdf
+MaskingTape:
+  Name: Masking tape (1 in × 60 yd)
+  Description: 'A small piece of masking / painter''s tape is used to (a) tape down the kitchen-scale
+    base if it is light enough to shift, and (b) secure the horizontal deflection-gauge ruler
+    to the desk behind the column. One roll is shared across the entire class.
+
+    '
+  Specs:
+    Width: 1 in
+    Length: 60 yd
+    Backing: Tan crepe paper
+    Adhesive: Synthetic rubber, medium tack
+  Suppliers:
+    Uline:
+      PartNo: S-11736 (General Purpose Masking Tape, 1 in × 60 yd, ~$2.15/roll in 12-roll
+        min)
+      Link: https://www.uline.com/Product/Detail/S-11736/Masking-Tape/Uline-General-Purpose-Masking-Tape-1-x-60-yds

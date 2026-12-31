@@ -1,0 +1,156 @@
+PaperClips:
+  Name: Standard jumbo paper clips (steel wire)
+  Description: 'Ordinary jumbo steel-wire paper clips are the fatigue specimens. Every clip
+    is nominally identical, which is exactly what makes the scatter in your cycle counts so
+    instructive: identical specimens, identical loading, wildly different lives.
+
+
+    **Quantity basis: 3 clips per pair, required.** A section of ~90 students works as ~45
+    pairs, so the required run is 45 x 3 = 135 clips, or 180 if every pair also runs the
+    optional fourth specimen at a different amplitude. The listed pack is 1000 clips, which
+    covers a section about five times over, so one pack is a semester purchase rather than
+    a per-section one. Draw the instructor pilot specimens from the same pack.
+
+
+    Do not substitute plastic-coated or non-standard clips mid-session: mixing wire batches
+    adds a variable you cannot control for. Buy one pack and use it for every section, for
+    the same reason.
+
+    '
+  Specs:
+    Size: Jumbo (nominal, uncoated steel wire)
+    Wire diameter: ~1 mm nominal, not measured in this activity
+    Count: 1000 per pack (see supplier line)
+  Suppliers:
+    Amazon:
+      PartNo: B074K7NQVQ (Amazon Basics jumbo paper clips, 1000 ct, $12.13)
+      Link: https://www.amazon.com/dp/B074K7NQVQ
+Protractor:
+  Name: Protractor (6 in, plastic)
+  Description: 'Used as the bend-angle reference: laid flat on the desk under the clip, it
+    lets the bender stop each stroke at the same amplitude (±30°, ±45° or ±90°) every cycle.
+    It is a visual reference, not a jig with stops, so amplitude repeatability is only as
+    good as the bender''s hand. Consistent amplitude is the difference between a readable
+    trend and noise.
+
+
+    **Quantity basis: 1 per pair.** ~45 per section of ~90 students, from the listed 10-pack,
+    so 5 packs cover a section. The same protractors are reused for the free-body-diagram
+    worksheets in Activities 1.1 and 1.3, so buy once for the course.
+
+    '
+  Specs:
+    Size: 6 in
+    Material: Clear plastic
+    Graduation: 1°
+  Suppliers:
+    Amazon:
+      PartNo: B0FPL8T1WY (10 pack, 6 in clear polystyrene protractor, 180 degree, $6.99)
+      Link: https://www.amazon.com/dp/B0FPL8T1WY
+Pliers:
+  Name: Small pliers
+  Description: 'Required, for two jobs. Holding the clip''s fixed leg in small needle-nose
+    or slip-joint pliers keeps the clamped end from rotating, so the plastic bending stays
+    in one place, which is more repeatable than bare fingers and easier on the fingertips
+    over dozens of cycles. They are also how broken halves get picked out of the tray, because
+    a fresh fracture on 1 mm wire carries a burr.
+
+
+    **Quantity basis: 1 pair per student pair.** ~45 per section of ~90 students. **Sourcing:**
+    no specific part number, any hardware-store pliers work; on Amazon search "6 inch needle
+    nose pliers" (about $6 to $10 each).
+
+    '
+  Specs:
+    Type: Needle-nose or slip-joint
+    Length: ~6 in
+SpecimenTray:
+  Name: Shallow specimen tray with lid
+  Description: 'The bending happens inside this tray, and every broken half ends up in it.
+    A cycling clip separates on a cycle nobody can predict, and the free end leaves the fingers
+    at hand speed; the tray is what keeps fragments off the floor and off the next person''s
+    desk. Any rigid shallow tray works: a lidded plastic food container, a photo developing
+    tray, or a cafeteria tray with a zip bag for the fragments. At the end of the period the
+    lid goes on and the tray goes back to the front, so nobody sweeps wire off a lecture-hall
+    floor.
+
+
+    **Quantity basis: 1 per pair.** ~45 per section of ~90 students. **Sourcing:** no purchase
+    needed if the department already stocks parts trays; otherwise any bulk lidded food-storage
+    container set.
+
+    '
+  Specs:
+    Type: Rigid, shallow, with a lid
+    Size: About 8 x 10 in, deep enough that a 1.5 in wire arm cannot flick out
+TallySheet:
+  Name: Tally sheet + class spreadsheet
+  Description: 'One tally file per pair, `scratch/paper-clip-fatigue.md` in one partner''s repository, carrying every field this activity asks
+    for: the Q-1 to Q-3 predictions, the four-row specimen table from the Bend-and-Count page,
+    the per-amplitude summary row from the pooling page, a blank set of axes for the sketch,
+    and ruled space for A-1 to A-5. A quarter-sheet with only the data table is not enough,
+    because most of the recorded work is not the cycle counts.
+
+
+    Plus one shared class spreadsheet (Google Sheets or Excel, projected at the front) that
+    pools every pair''s cycle counts, computes count, median, geometric mean, min and max per
+    amplitude, and plots amplitude against log N. The instructor supplies the projected display
+    and the spreadsheet; students need no device of their own.
+
+
+    **Quantity basis: 1 file per pair** plus **1 spreadsheet per section**. Nothing is
+    printed and no purchase is required.
+
+    '
+HeatTreatedClips:
+  Name: Pre-heat-treated comparison clips (optional, instructor-prepared)
+  Description: 'A batch of clips from the same pack, heat-treated by the instructor **before
+    class** (heated to red heat and either quenched, for a hard condition, or cooled slowly,
+    for an annealed condition), then labeled and fully cooled.
+
+
+    **This is optional, and it is a demonstration rather than a measurement.** Office paper
+    clips are an undocumented low-carbon steel: the carbon content, any coating, the actual
+    austenitizing temperature and the quench rate are all unknown, so the two conditions may
+    differ a lot, a little, or not measurably. Present whatever happens as an observation,
+    not as a predicted result, and do not put the counts in the pooled class data.
+
+
+    **Safety:** the treatment happens before class, never in the room. Only uncoated clips
+    go in the flame, because zinc or polymer coatings give off hazardous fumes when heated.
+    Students handle specimens only after they are labeled and fully cooled. If the department
+    has a hot-work permit process, this needs one.
+
+
+    **Quantity basis: 3 per condition per section**, so 6 total, plus 3 untreated clips from
+    the same pack as the control, all run at the same amplitude. One specimen per condition
+    cannot separate a treatment effect from ordinary fatigue scatter, which the class will
+    have just measured at a factor of 2 to 3. **Sourcing:** prepared by the instructor from
+    the same pack; no separate purchase.
+
+    '
+  Specs:
+    Source: Same pack as the untreated specimens (same wire batch)
+    Condition: Quenched (hard), annealed (soft), and untreated control, labeled
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses. A work-hardened wire separates on an
+    unpredictable cycle and the free end leaves at the height of the person bending it.
+
+
+    **Quantity basis: 1 per student**, ~90 per section, worn by everyone at the table rather
+    than only by the person bending.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

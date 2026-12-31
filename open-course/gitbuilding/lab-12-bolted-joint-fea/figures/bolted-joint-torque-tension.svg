@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="sans-serif" font-size="13">
+  <title>Bolted joint cross-section: applied torque, bolt preload, and the torque-tension relation T = K Fi d</title>
+  <desc>Cross-section of a two-plate bolted joint with a hex bolt and nut. An applied wrench torque T at the head generates bolt preload Fi (tension in the bolt shank) and an equal clamping force compressing the plates. The torque-tension relation T = K times Fi times d is shown with typical nut-factor K values: about 0.30 for a plain black-oxide bolt, 0.20 for zinc-plated, and 0.18 lubricated.</desc>
+
+  <text x="20" y="22" font-weight="bold" font-size="15" fill="#222">Bolted Joint: Torque In, Preload Out. T = K · F_i · d</text>
+
+  <defs>
+    <pattern id="hatchJ" patternUnits="userSpaceOnUse" width="8" height="8">
+      <path d="M 0 8 L 8 0" stroke="#999" stroke-width="1"/>
+    </pattern>
+    <marker id="arrBk" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#222"/>
+    </marker>
+    <marker id="arrRd" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrBl" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#1d76b3"/>
+    </marker>
+  </defs>
+
+  <!-- Joint cross-section -->
+  <g transform="translate(70,70)">
+    <!-- plates -->
+    <rect x="0" y="60" width="260" height="45" fill="url(#hatchJ)" stroke="#666"/>
+    <rect x="0" y="105" width="260" height="45" fill="url(#hatchJ)" stroke="#666"/>
+    <text x="270" y="88" font-size="11" fill="#666">member 1</text>
+    <text x="270" y="133" font-size="11" fill="#666">member 2</text>
+
+    <!-- bolt shank -->
+    <rect x="115" y="30" width="30" height="150" fill="#cfd8e0" stroke="#456"/>
+    <!-- head -->
+    <rect x="95" y="30" width="70" height="30" fill="#b6c2cc" stroke="#456"/>
+    <!-- nut -->
+    <rect x="98" y="180" width="64" height="26" fill="#b6c2cc" stroke="#456"/>
+    <!-- washer lines -->
+    <line x1="90" y1="60" x2="170" y2="60" stroke="#456" stroke-width="2"/>
+    <line x1="90" y1="180" x2="170" y2="180" stroke="#456" stroke-width="2"/>
+
+    <!-- torque arrow at head -->
+    <path d="M 62 20 A 60 32 0 0 1 128 6" stroke="#c0392b" stroke-width="2.5" fill="none" marker-end="url(#arrRd)"/>
+    <text x="30" y="14" font-size="13" fill="#c0392b" font-weight="bold">wrench torque T</text>
+
+    <!-- bolt tension arrows (inside shank) -->
+    <line x1="130" y1="115" x2="130" y2="75" stroke="#1d76b3" stroke-width="2.5" marker-end="url(#arrBl)"/>
+    <line x1="130" y1="125" x2="130" y2="165" stroke="#1d76b3" stroke-width="2.5" marker-end="url(#arrBl)"/>
+    <text x="140" y="124" font-size="12" fill="#1d76b3" font-weight="bold">bolt tension F_i</text>
+
+    <!-- clamp arrows on members -->
+    <line x1="50" y1="40" x2="50" y2="58" stroke="#222" stroke-width="2" marker-end="url(#arrBk)"/>
+    <line x1="50" y1="170" x2="50" y2="152" stroke="#222" stroke-width="2" marker-end="url(#arrBk)"/>
+    <text x="8" y="115" font-size="11.5" fill="#222">members clamped</text>
+    <text x="8" y="130" font-size="11.5" fill="#222">by F_i</text>
+
+    <!-- bolt diameter callout -->
+    <line x1="115" y1="220" x2="145" y2="220" stroke="#222" stroke-width="1" marker-start="url(#arrBk)" marker-end="url(#arrBk)"/>
+    <text x="152" y="224" font-size="11.5">nominal diameter d</text>
+  </g>
+
+  <!-- Right: relation + K table -->
+  <g transform="translate(440,80)">
+    <rect x="0" y="0" width="250" height="60" fill="#eef4fa" stroke="#1d76b3"/>
+    <text x="125" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d76b3">T = K · F_i · d</text>
+    <text x="125" y="47" text-anchor="middle" font-size="11.5" fill="#222">K = "nut factor" (mostly friction!)</text>
+
+    <text x="0" y="92" font-size="12.5" font-weight="bold" fill="#222">Typical K (Shigley Table 8-15):</text>
+    <g font-size="12">
+      <text x="10" y="114">plain (black-oxide), dry</text><text x="220" y="114" text-anchor="end">≈ 0.30</text>
+      <text x="10" y="134">zinc-plated</text><text x="220" y="134" text-anchor="end">≈ 0.20</text>
+      <text x="10" y="154">lubricated</text><text x="220" y="154" text-anchor="end">≈ 0.18</text>
+    </g>
+    <text x="0" y="186" font-size="11.5" fill="#c0392b">Same wrench torque + lower K</text>
+    <text x="0" y="202" font-size="11.5" fill="#c0392b">→ substantially higher preload F_i.</text>
+    <text x="0" y="226" font-size="11.5" fill="#222">≈ 90% of T fights thread + bearing-face</text>
+    <text x="0" y="242" font-size="11.5" fill="#222">friction; only ≈ 10% stretches the bolt.</text>
+  </g>
+</svg>

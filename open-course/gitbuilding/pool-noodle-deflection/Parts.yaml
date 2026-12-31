@@ -1,0 +1,82 @@
+PoolNoodle:
+  Name: Pool noodle (foam beam)
+  Description: 'Standard solid-core foam pool noodle, ~60 in long × ~2.5 in diameter. Its
+    very low stiffness (foam *E* is tiny) makes deflected shapes visible from the back row
+    with only a water-bottle load. Get 4-6 noodles of assorted lengths; cut one to half length
+    with scissors so you can show the *L*³ effect. Noodles slowly take a set, budget one fresh
+    pack per two semesters.
+
+
+    **Instrument limit:** Buy solid extra-dense noodles, not hollow-core or pre-slit ones.
+    A hollow noodle sags visibly under its own weight, so the deflection you measure is not
+    the deflection you loaded, and a pre-slit noodle is a C-section rather than a circular
+    beam: its I is wrong and it twists.
+
+    '
+  Specs:
+    Length: ~60 in (cut one to ~30 in)
+    Diameter: ~2.5 in
+    Core: Solid foam preferred (hollow-core works but sags under its own weight)
+  Suppliers:
+    Amazon:
+      PartNo: B01L094C62 (Oodles of Noodles Deluxe, extra dense, 6-pack, $34.99)
+      Link: https://www.amazon.com/dp/B01L094C62
+MaskingTape:
+  Name: Masking tape (1 in × 60 yd)
+  Description: 'Used to (a) wrap "fixed" supports, several tight turns clamping the noodle
+    flat to the desk kill the end rotation, and (b) mark evenly spaced rings along each noodle
+    so the audience can see where curvature concentrates. One roll is shared across the whole
+    class.
+
+    '
+  Specs:
+    Width: 1 in
+    Length: 60 yd
+    Backing: Tan crepe paper
+    Adhesive: Synthetic rubber, medium tack
+  Suppliers:
+    Uline:
+      PartNo: S-11736 (General Purpose Masking Tape, 1 in × 60 yd, ~$2.15/roll in 12-roll
+        min)
+      Link: https://www.uline.com/Product/Detail/S-11736/Masking-Tape/Uline-General-Purpose-Masking-Tape-1-x-60-yds
+KnownWeight:
+  Name: Known weight (filled water bottle or textbook)
+  Description: 'Any repeatable, roughly known load. Two or three **identical** 500 mL water
+    bottles work best, each is ≈ 0.5 kg ≈ 1.1 lb when full, and having identical bottles lets
+    you double the load exactly for the linearity check. A textbook (weigh it once and write
+    the weight on the cover in tape) works for the fixed-fixed demo. **Household item, no
+    purchase needed**; any grocery-store bottled water works.
+
+    '
+  Specs:
+    Water bottle: 500 mL ≈ 1.1 lb full
+    Quantity: 2-3 identical bottles + 1 pre-weighed textbook
+    Sourcing: Household / any grocery store, no purchase needed
+BinderClip:
+  Name: Binder clip (medium)
+  Description: 'Clipped onto the noodle at the load point, a medium binder clip gives the
+    water bottle a hanging point, thread the bottle neck (or a tape loop on the bottle) through
+    the wire handles. Keeps the load applied at a single, repeatable station along the beam.
+
+    '
+  Specs:
+    Size: Medium (1.25 in)
+    Quantity: 2-3 (one per load point)
+  Suppliers:
+    Amazon:
+      PartNo: B074XTSCWK (Amazon Basics sturdy binder clips, medium, $5.04)
+      Link: https://www.amazon.com/dp/B074XTSCWK
+Ruler12in:
+  Name: 12-inch metal ruler
+  Description: 'Two jobs: (1) measure tip/midspan deflections during the quantitative checks,
+    and (2) the $0 "simpler alternative" demo, a flexible steel ruler held flat on the desk
+    edge is itself a cantilever beam every student can repeat at their seat.
+
+    '
+  Specs:
+    Length: 12 in
+    Material: Stainless steel
+  Suppliers:
+    Amazon:
+      PartNo: B0CWGWW2W9 (LEXININ 12 in stainless ruler, 10-pack, $13.49)
+      Link: https://www.amazon.com/dp/B0CWGWW2W9

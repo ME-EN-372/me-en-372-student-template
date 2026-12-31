@@ -1,0 +1,431 @@
+# Manifest of all hands-on tutorial projects on the course GitBuilding site.
+#
+# Each entry is one GitBuilding project living at gitbuilding/<slug>/ and
+# published at https://<site>/<slug>/. build_site.py reads this file to decide
+# what to build and how to group the landing page. Order within a group is the
+# order shown on the landing page.
+#
+# status: published  -> built and linked from the landing page
+#         draft      -> built (reachable by URL) but listed under "drafts"
+#
+# activity: the activity id in hands-on-activities/hands-on-activities.md.
+#
+# course_use (optional): where the activity sits in the Fall 2026 schedule
+#   (calendar/example-schedules/schedule-d-lecture-by-lecture-consolidated.md).
+#   This is prose, written for the student reading the card.
+#   - "Fall 2026, <placement>": scheduled, and the landing page prints it.
+#   - "reference": published for reference/enrichment but not scheduled in
+#     any Fall 2026 lecture or lab.
+#   Entries without course_use still build and simply show no badge.
+#
+#   Record BOTH lecture and lab/project placements here. Through 2026-08-14 the
+#   field only ever held lecture demos, so five activities that students sit in
+#   during the Thursday lab track: the whole Ansys spine among them, were
+#   badged "Not scheduled". Schedule D's Lab rows and the lab sheets in
+#   lab-sheets/thursday-labs/ are as much a placement as the demo column.
+#
+# placements (required whenever course_use names a Fall 2026 placement): the
+#   same information as data, one "L<n>" or "Lab <n>" per meeting, and the ONLY
+#   thing build_site.py sorts the cards by. Edison finding C-29: build_site.py
+#   used to scan the prose for anything shaped like a lecture number, which
+#   makes an aside into a placement. Two live examples on 2026-08-15, both of
+#   them wrong and neither visible without reading the generated page:
+#     * ruler-buckling ends "props previewed at Lecture 15". Spell that "L15"
+#       and the Week 14 buckling demo files itself under Week 6.
+#     * di-field-trip reads "(Labs 4, 9, 10 & 14; showcase L35 ...)". The
+#       scanner could not read "Labs 4, 9" at all, matched the showcase, and
+#       filed a project that starts in week 4 under week 13.
+#   Prose can now say whatever reads best. Keep the two in step:
+#   `python scripts/check_tutorial_boms.py --check --only placement` fails if a
+#   placement is missing, is not a meeting build_site.py knows, or is named in
+#   the leading course_use clause without being listed here.
+#
+# blurb (required): one sentence in the student's own terms saying what they
+#   will build, break or measure. It is the card's first line of prose, above
+#   the scheduling text. Recheck row D-02: the cards used to lead with where the
+#   activity sits in the course plan, which is what an instructor needs, not
+#   what a student choosing one wants to read.
+#
+# reference_role (optional): only for course_use "reference". One phrase saying
+#   why the tutorial is published at all, shown on the card in place of a
+#   placement. A bare "Reference" chip reads as "nobody placed this"; these
+#   activities are mostly deliberate teardown-project support.
+
+site_title: "ME EN 372, Hands-On Tutorials"
+site_tagline: "Build-and-measure activities for Machine Design at BYU"
+
+groups:
+  - title: "LO1, Free Body & Shear/Moment Diagrams"
+    tutorials:
+      - slug: beam-bending-kit
+        title: "Configurable Beam-Bending Kit"
+        blurb: "Load one beam as a simple span and again as a cantilever, and find out how far off your guess about the worst spot was."
+        activity: "1.1"
+        status: published
+        course_use: "Fall 2026, L5 lecture demo (bending stress, Mon Sep 14)"
+        placements: ["L5"]
+      - slug: foam-beam-grid
+        title: "Foam Beam with Grid Lines"
+        blurb: "Draw a grid on a small foam block, then bend and twist it, and watch the tension face stretch while the compression face shortens."
+        activity: "1.2"
+        status: published
+        course_use: "Fall 2026, self-guided alongside L3 and L6 (shear and moment, Wed Sep 9; transverse shear, Wed Sep 16)"
+        placements: ["L3", "L6"]
+      - slug: statics-modeling-kit
+        title: "Statics Modeling Kit (3D-Printed)"
+        blurb: "Handle printed pins, rollers and ball-and-sockets until you can feel which motions each one blocks, then draw the free bodies."
+        activity: "1.3"
+        status: published
+        course_use: "reference"
+        reference_role: "optional physical complement to Lab 2's Ansys truss"
+
+  - title: "LO2, Static & Fatigue Combined Loadings"
+    tutorials:
+      - slug: paper-clip-fatigue
+        title: "Paper Clip Fatigue Demonstration"
+        blurb: "Bend a paper clip back and forth until it snaps, count the cycles, and pool the class numbers into a scatter you can argue about."
+        activity: "2.1"
+        status: published
+        course_use: "Fall 2026, L20, L21 & L26 lecture demos (fatigue unit, Oct 19-Nov 2)"
+        placements: ["L20", "L21", "L26"]
+      - slug: chalk-tootsie-failure
+        title: "Chalk & Tootsie Roll Brittle/Ductile Failure Demo"
+        blurb: "Twist chalk until it breaks on a 45 degree spiral, twist a Tootsie Roll until it does not, and see the two failure planes side by side."
+        activity: "2.2"
+        status: published
+        course_use: "Fall 2026, L1, L2 & L17 lecture demos (first class period, Wed Sep 2; Mohr's-circle review, Fri Sep 4; failure theories, Mon Oct 12)"
+        placements: ["L2", "L17"]
+      - slug: foam-rod-combined-loading
+        title: "Combined-Loading Foam Rod with Stress Elements"
+        blurb: "Pull, twist, and then do both at once to a foam rod with stress elements drawn on it, and watch the element rotate."
+        activity: "2.3"
+        status: published
+        course_use: "Fall 2026, self-guided alongside L8 (combined loading I, Mon Sep 21)"
+        placements: ["L8"]
+
+  - title: "LO3, Estimating Deflection"
+    tutorials:
+      - slug: pool-noodle-deflection
+        title: "Pool Noodle Deflection Shapes"
+        blurb: "Push a pool noodle into cantilever, simple-span and fixed-fixed shapes, and see the deflected curve before you calculate one."
+        activity: "3.1"
+        status: published
+        course_use: "Fall 2026, L11 lecture demo (deflection, Mon Sep 28)"
+        placements: ["L11"]
+      - slug: beam-deflection-lab
+        title: "Four-Part Beam Deflection Lab"
+        blurb: "Measure deflection four times over, changing load, span, cross-section and material one at a time, and find which one dominates."
+        activity: "3.2"
+        status: published
+        course_use: "reference"
+        reference_role: "optional hands-on companion to the deflection lectures"
+      - slug: bending-beam-spreadsheet
+        title: "Bending Beam Kit with Spreadsheet Verification"
+        blurb: "Run six beam configurations, then build the spreadsheet that predicts them and see how close your own numbers come."
+        activity: "3.3"
+        status: published
+        course_use: "Fall 2026, L12 lecture demo (superposition & strain energy, Wed Sep 30)"
+        placements: ["L12"]
+
+  - title: "LO4, Static Failure Theories"
+    tutorials:
+      - slug: brittle-ductile-failure
+        title: "Brittle vs. Ductile Failure Theory Demonstration"
+        blurb: "Break chalk and a Tootsie Roll in the same loading modes, then decide which failure theory each one obeys."
+        activity: "4.1"
+        status: published
+        course_use: "Fall 2026, L17 lecture demo (ductile failure theories, Mon Oct 12)"
+        placements: ["L17"]
+      - slug: chocolate-fracture
+        title: "Chocolate Fracture Competition"
+        blurb: "Design a chocolate specimen to survive an impact jig, test it, and compare its energy against the rest of the class."
+        activity: "4.2"
+        status: published
+        course_use: "Fall 2026, L18 lecture demo (brittle failure theories, Wed Oct 14)"
+        placements: ["L18"]
+      - slug: photoelasticity
+        title: "Photoelasticity Stress Visualization"
+        blurb: "Load a clear plastic specimen between polarizers and watch coloured fringes crowd into the notch, which is where the Kt charts came from."
+        activity: "4.3"
+        status: published
+        course_use: "Fall 2026, L7 & L34 lecture demos (stress concentrations, Fri Sep 18; bolt fatigue, Fri Nov 20)"
+        placements: ["L7", "L34"]
+
+  - title: "LO5, Stress Analysis"
+    tutorials:
+      - slug: soda-can-pressure-vessel
+        title: "Soda Can Pressure Vessel"
+        blurb: "Strain-gauge an unopened soda can, pop the tab, and measure the hoop and axial strain a real pressure vessel was carrying."
+        activity: "5.1"
+        status: published
+        course_use: "Fall 2026, L27 lecture demo (pressure vessels I, Wed Nov 4)"
+        placements: ["L27"]
+      - slug: bolted-joint-clamping
+        title: "Bolted Joint Clamping Force Lab"
+        blurb: "Torque a bolt dry and then lubricated, measure the tension you actually got, and watch the K factor move under your hands."
+        activity: "5.2"
+        status: published
+        course_use: "Fall 2026, L33 lecture demo (bolted joints II, Wed Nov 18)"
+        placements: ["L33"]
+      - slug: press-fit-demo
+        title: "Press Fit Demonstration"
+        blurb: "Measure an interference to the micrometer, predict the press force, then push the parts together and see how close you were."
+        activity: "5.3"
+        status: published
+        course_use: "Fall 2026, L29 lecture demo (press & shrink fits, Mon Nov 9)"
+        placements: ["L29"]
+
+  - title: "LO6, Buckling Prediction"
+    tutorials:
+      - slug: pvc-pipe-buckling
+        title: "PVC Pipe Buckling with Luggage Scale"
+        blurb: "Load a PVC pipe through a luggage scale until it bows, and compare the load it went at with the Euler prediction."
+        activity: "6.1"
+        status: published
+        course_use: "Fall 2026, L36 lecture demo (Euler buckling, Mon Nov 30)"
+        placements: ["L36"]
+      - slug: spaghetti-truss
+        title: "Spaghetti Truss Buckling Competition"
+        blurb: "Design and glue a spaghetti truss, predict which member goes first, then load it to failure and find out."
+        activity: "6.2"
+        status: published
+        course_use: "Fall 2026, L38 lecture demo (buckling design, Fri Dec 4)"
+        placements: ["L38"]
+      - slug: ruler-buckling
+        thumbnail: images/ME-3501L-Column-Buckling-Experiment-snapshots.png
+        title: "Ruler Column Buckling, Four Euler End Conditions"
+        blurb: "Buckle a plastic ruler under four different end conditions and watch the critical load change by a factor of sixteen."
+        activity: "6.3"
+        status: published
+        course_use: "Fall 2026, L37 lecture demo (Johnson & intermediate columns, Wed Dec 2); props previewed at Lecture 15"
+        placements: ["L37"]
+
+  - title: "LO7, FEA Software"
+    tutorials:
+      # ansys-guided-tutorials (Activity 7.1) retired 2026-09-03 at the
+      # instructor's direction (issue 244): the Thursday lab track carries its
+      # content. /ansys-guided-tutorials/ 301s to the landing page
+      # (build_site.py LEGACY_REDIRECTS).
+      - slug: solidworks-model-exploration
+        title: "SolidWorks Pre-Built Model Exploration"
+        blurb: "Start from a model somebody else built and change one thing at a time: the load, the fillet radius, the supports."
+        activity: "7.2"
+        status: published
+        course_use: "Fall 2026, Lab 1 (SolidWorks setup) & Lab 9 (project-component CAD)"
+        placements: ["Lab 1", "Lab 9"]
+      - slug: fea-validation-project
+        title: "3D-Printed FEA Validation Mini-Project"
+        blurb: "Design a bracket, predict its failure load by hand and by FEA, print it, then break it and see which prediction survived."
+        activity: "7.3"
+        status: published
+        course_use: "Fall 2026, L39 lecture demo (FEA credibility, Mon Dec 7)"
+        placements: ["L39"]
+
+  - title: "LO8, Structured Problem Solving"
+    tutorials:
+      - slug: product-teardown
+        title: "Product Teardown & Reverse Engineering Analysis"
+        blurb: "Take a real product apart, document what is inside, and analyze one component the way an engineer reverse-engineering it would."
+        activity: "8.1"
+        status: published
+        # Base recipe for the semester teardown project, which runs through
+        # the DI Field Trip flow (see di-field-trip) rather than this lab.
+        course_use: "Fall 2026, the teardown procedure for the own-time window (Sep 18-23) and Lab 4 (teardown bazaar)"
+        placements: ["Lab 4"]
+      - slug: problem-solving-case-study
+        title: "In-Class Structured Problem-Solving Case Study"
+        blurb: "Work a real failure case as a class, one stage at a time, with the method this course grades you on."
+        activity: "8.2"
+        status: published
+
+        course_use: "Fall 2026, L19 lecture demo (choosing a failure theory, Fri Oct 16)"
+        placements: ["L19"]
+  - title: "LO9, Real-World Applications & Lifelong Learning"
+    tutorials:
+      - slug: design-build-test
+        title: "Design-Build-Test Mini Competition"
+        blurb: "Design a cantilever bracket, analyze it, build it, seal a prediction, and load it to failure on test day."
+        activity: "9.1"
+        status: published
+        course_use: "reference"
+        reference_role: "enrichment, needs two class periods, which Schedule D has no room for"
+      - slug: learning-portfolio
+        title: "Independent Learning Portfolio"
+        blurb: "Find a machine part in the wild, document it, and analyze it yourself. This is the habit that outlasts the course."
+        activity: "9.2"
+        status: published
+        course_use: "Fall 2026, semester-long portfolio, wrapped at Lab 14"
+        placements: ["Lab 14"]
+      - slug: di-field-trip
+        title: "DI Field Trip & Student-Selected Teardown"
+        blurb: "Hunt a thrift store for a product under fifteen dollars, take it apart with your team, and find the machine elements inside it."
+        activity: "CC.4"
+        status: published
+        course_use: "Fall 2026, semester teardown project (Labs 4, 9, 10 & 14; showcase L35; deliverables P1-P4)"
+        placements: ["Lab 4", "Lab 9", "Lab 10", "Lab 14", "L35"]
+
+  - title: "Machine Elements (Shigley Ch. 7-14)"
+    tutorials:
+      - slug: shaft-analysis
+        title: "Shaft Analysis Case Study (Ch. 7)"
+        blurb: "Mark where you think a real shaft should fail, measure it, draw its diagrams, and compute the fatigue safety factor."
+        activity: "ME.1"
+        status: published
+        course_use: "Fall 2026, L23 lecture demo (fracture-surface specimens, Mon Oct 26)"
+        placements: ["L23"]
+      - slug: power-screw-jack
+        title: "Power Screw Efficiency, Scissor Lab Jack (Ch. 8)"
+        blurb: "Measure a scissor jack's screw, predict the crank torque and its efficiency, then raise the load and read the torque."
+        activity: "ME.2"
+        status: published
+        course_use: "Fall 2026, L31 lecture demo (bolted joints I, Fri Nov 13)"
+        placements: ["L31"]
+      - slug: weld-coupon-inspection
+        title: "Weld Coupon Inspection & Allowable Load (Ch. 9)"
+        blurb: "Rank weld coupons by eye, then measure the throats with a fillet gauge and find out what your eye missed."
+        activity: "ME.3"
+        status: published
+        course_use: "reference"
+        reference_role: "element ID for the teardown project; welds get their own course"
+      - slug: pen-spring-teardown
+        title: "Pen-Spring Teardown & Rate Prediction (Ch. 10)"
+        blurb: "Pull the spring out of a ballpoint pen, measure it, compute its rate, and check it against a known weight."
+        activity: "ME.4"
+        status: published
+        course_use: "Fall 2026, L22 lecture demo (fluctuating stresses and the Goodman diagram, Fri Oct 23)"
+        placements: ["L22"]
+      - slug: bearing-inspection
+        title: "Bearing Inspection & L10 Life Selection (Ch. 11)"
+        blurb: "Feel the difference between a new and a worn skateboard bearing, then compute how long the good one should last."
+        activity: "ME.5"
+        status: published
+        course_use: "Fall 2026, L40 lecture demo (course review beside the ISS SARJ bearing case, Wed Dec 9)"
+        placements: ["L40"]
+      - slug: gear-teardown
+        title: "Gear Teardown, Ratio & AGMA Force Analysis (Ch. 13-14)"
+        blurb: "Open a drill gearbox, count the teeth, and check the ratio on the nameplate against the one you measured."
+        activity: "ME.6"
+        status: published
+        course_use: "reference"
+        reference_role: "element ID for the teardown project; gears get their own course"
+
+  - title: "LO7, Thursday Lab Track (Ansys)"
+    # A scheduled Thursday computer-lab session, not an in-class demo. The
+    # gallery colors the two apart, so this is the fact it reads.
+    kind: lab
+    # The 14 Thursday computer-lab sessions, generated from
+    # lab-sheets/thursday-labs/ by scripts/build_lab_tutorials.py. Every one is
+    # a scheduled class meeting, so none of these is ever "reference".
+    tutorials:
+      - slug: lab-01-fea-onboarding
+        title: "Lab 1: FEA Onboarding: Teams, Tools, and a First Look at Stress"
+        blurb: "Get Ansys, SolidWorks and GitHub working, form your teardown team, and build your first stress model after committing a written guess."
+        activity: "Lab 1"
+        status: published
+        course_use: "Fall 2026, Lab 1 (Th Sep 3), Thursday computer lab"
+        placements: ["Lab 1"]
+        thumbnail: thumb.png
+      - slug: lab-02-chalk-torsion
+        title: "Lab 2: Chalk in Torsion: Why It Breaks on a 45 Degree Spiral"
+        blurb: "Build the stick of chalk you twisted in class, read its shear stress against the hand equation, then make Ansys draw the 45 degree direction it broke on."
+        activity: "Lab 2"
+        status: published
+        course_use: "Fall 2026, Lab 2 (Th Sep 10), Thursday computer lab"
+        placements: ["Lab 2"]
+        thumbnail: thumb.png
+      - slug: lab-03-shear-versus-bending
+        title: "Lab 3: Shear Versus Bending: How Short a Beam Has to Be Before Shear Matters"
+        blurb: "Cantilever the same square beam at three lengths, pool the section's maxima in one workbook, and find where shear stops mattering."
+        activity: "Lab 3"
+        status: published
+        course_use: "Fall 2026, Lab 3 (Th Sep 17), Thursday computer lab"
+        placements: ["Lab 3"]
+        thumbnail: thumb.png
+      - slug: lab-04-teardown-bazaar
+        title: "Lab 4: Teardown Bazaar (Project Lab 1)"
+        blurb: "Bring your torn-down product to the bazaar, staff a table, and walk the room to see what everyone else found inside theirs."
+        activity: "Lab 4"
+        status: published
+        course_use: "Fall 2026, Lab 4 (Th Sep 24), Thursday computer lab"
+        placements: ["Lab 4"]
+        thumbnail: thumb.png
+      - slug: lab-05-mesh-convergence
+        title: "Lab 5: Mesh-Convergence Study: Is Your Kt Real?"
+        blurb: "Refine the mesh on your plate model until the peak stress stops moving, and find out whether your Kt was real."
+        activity: "Lab 5"
+        status: published
+        course_use: "Fall 2026, Lab 5 (Th Oct 1), Thursday computer lab"
+        placements: ["Lab 5"]
+        thumbnail: thumb.png
+      # lab-06-beam-elements retired 2026-09-24 at the instructor's direction:
+      # Exam 1 Part 1 took its Thursday, Oct 8 slot
+      # (assessments/exam-1-split-context.md). The sheet is in
+      # lab-sheets/thursday-labs/retired/; /lab-06-beam-elements/ 301s to the
+      # landing page (build_site.py LEGACY_REDIRECTS).
+      # lab-07-combined-loading retired 2026-10-12 at the instructor's
+      # direction: the Th Oct 15 slot became a project studio (issue 400). The
+      # sheet is in lab-sheets/thursday-labs/retired/; /lab-07-combined-loading/
+      # 301s to the studio (build_site.py LEGACY_REDIRECTS).
+      - slug: lab-07-project-studio
+        title: "Lab 7: Project Studio, Model Your Component"
+        blurb: "Sit with your team, pick the component your project analysis rides on, start its geometry, and write down the loads it carries."
+        activity: "Lab 7"
+        status: published
+        course_use: "Fall 2026, Lab 7 (Th Oct 15), Thursday computer lab"
+        placements: ["Lab 7"]
+      - slug: lab-08-shaft-keyway-kt
+        title: "Lab 8: Shaft with Keyway: Extracting Kt from FEA vs. Charts"
+        blurb: "Extract your own Kt from a converged model of a keyseat fillet, then check it against the published chart."
+        activity: "Lab 8"
+        status: published
+        course_use: "Fall 2026, Lab 8 (Th Oct 22), Thursday computer lab"
+        placements: ["Lab 8"]
+        thumbnail: thumb.png
+      - slug: lab-09-analysis-studio
+        title: "Lab 9: Analysis Studio (Project Lab 2)"
+        blurb: "Pick the component your project grade rides on, do a first-pass hand calculation, and get the scope signed off before you leave."
+        activity: "Lab 9"
+        status: published
+        course_use: "Fall 2026, Lab 9 (Th Oct 29), Thursday computer lab"
+        placements: ["Lab 9"]
+        thumbnail: thumb.png
+      - slug: lab-10-fea-studio
+        title: "Lab 10: FEA Studio (Project Lab 3)"
+        blurb: "Turn your project component into a running Ansys model with a mesh you can defend to a TA."
+        activity: "Lab 10"
+        status: published
+        course_use: "Fall 2026, Lab 10 (Th Nov 5), Thursday computer lab"
+        placements: ["Lab 10"]
+        thumbnail: thumb.png
+      - slug: lab-11-pressure-vessel-press-fit
+        title: "Lab 11: Pressure-Vessel Shell Model & Press-Fit Interference Model"
+        blurb: "Build two quick models in one session, a thick-walled cylinder and a press fit, and check both against the equations from that week."
+        activity: "Lab 11"
+        status: published
+        course_use: "Fall 2026, Lab 11 (Th Nov 12), Thursday computer lab"
+        placements: ["Lab 11"]
+        thumbnail: thumb.png
+      - slug: lab-12-bolted-joint-fea
+        title: "Lab 12: Bolted-Joint FEA: Pretension and Contact"
+        blurb: "Model a bolted joint with real preload and contact, then sweep the external load and watch how the joint shares it."
+        activity: "Lab 12"
+        status: published
+        course_use: "Fall 2026, Lab 12 (Th Nov 19), Thursday computer lab"
+        placements: ["Lab 12"]
+        thumbnail: thumb.png
+      - slug: lab-13-buckling-fea
+        title: "Lab 13: Buckling FEA: Eigenvalue and Nonlinear Analysis"
+        blurb: "Run an eigenvalue buckling analysis two ways, then a nonlinear one, and see where the neat Euler answer stops being true."
+        activity: "Lab 13"
+        status: published
+        course_use: "Fall 2026, Lab 13 (Th Dec 3), Thursday computer lab"
+        placements: ["Lab 13"]
+        thumbnail: thumb.png
+      - slug: lab-14-showcase-fea-wrap
+        title: "Lab 14: Showcase Part 2 & FEA Validation Wrap (Project Lab 4)"
+        blurb: "Watch the showcase videos, finish the reconciliation between your model and your hand numbers, and close out the course."
+        activity: "Lab 14"
+        status: published
+        course_use: "Fall 2026, Lab 14 (Th Dec 10, final course meeting), Thursday computer lab"
+        placements: ["Lab 14"]
+        thumbnail: thumb.png

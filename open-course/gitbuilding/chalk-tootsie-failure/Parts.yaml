@@ -1,0 +1,88 @@
+Chalk:
+  Name: White chalkboard chalk (12-count box)
+  Description: 'Standard white chalk sticks are the **brittle** specimens: chalk is weak in
+    tension and fails by fracture with essentially no plastic deformation. Each student twists
+    one stick and bends a second, so budget 2 sticks per student, consumed. Activity 4.1
+    budgets its own chalk separately. Dustless chalk is preferred, it sheds
+    fewer fragments when it snaps.
+
+    '
+  Specs:
+    Quantity basis: >-
+      2 sticks per student, consumed. Each student breaks one in torsion (the
+      T specimen) and one in bending (the B specimen), and a broken stick
+      cannot be reused. A section of 90 needs 180 sticks, which is 15 boxes of
+      12; add 2 boxes per section for retries. Not shared stock: the
+      brittle-versus-ductile theory demonstration (Activity 4.1) consumes its
+      own chalk and budgets it in its own bill of materials.
+    Count: 12 sticks per box
+    Color: White (marker lines show best on white)
+    Shape: Round stick, ~3/8 in dia × 3.25 in
+  Suppliers:
+    Amazon:
+      PartNo: B002UJRRXW (Crayola white chalk, 12 ct, $0.71)
+      Link: https://www.amazon.com/dp/B002UJRRXW
+TootsieRolls:
+  Name: Tootsie Roll Midgees (360-count bag)
+  Description: 'Tootsie Rolls are the **ductile** specimens: at room temperature they deform
+    plastically and fail on shear-dominated planes, a qualitative stand-in for ductile metal.
+    Keep them at room temperature, a cold Tootsie Roll behaves far more brittle (a bonus teaching
+    point on temperature dependence, worth demonstrating deliberately if you have a fridge
+    handy). Budget 2 per student plus retries; one 360-count bag covers a section of 90 with
+    margin. Activity 4.1 budgets its own bag separately.
+
+    '
+  Specs:
+    Quantity basis: >-
+      2 pieces per student, consumed, so 180 for a section of 90. That is half
+      a 360-count bag, but order a full bag per section: the ductile specimens
+      often need a second attempt, and the brittle-versus-ductile theory
+      demonstration (Activity 4.1) draws on its own allocation rather than
+      this one.
+    Allergens: Contains soy and milk; the activity only needs students to
+      handle the specimens, not eat them.
+    Not eaten: Every piece handed out is a test specimen and goes in the
+      trash afterward, tested or not.
+    Count: 360 Midgees per bag
+    Size: Midgee (~1 in long × 1/2 in dia)
+    Test temperature: Room temperature (~70 °F) for ductile behavior. A cold
+      specimen is much less ductile, which is the optional variant on the
+      bending page.
+  Suppliers:
+    Walmart:
+      PartNo: Item 25268452 (Tootsie Roll Midgees, 360 ct)
+      Link: https://www.walmart.com/ip/Tootsie-Roll-Tootsie-Roll-Midgees-360-ea/25268452
+Markers:
+  Name: Fine-tip permanent markers
+  Description: 'Used to draw stress elements (small squares) and a longitudinal reference
+    line on each specimen before testing, the whole point of the activity is comparing the
+    drawn element to the actual fracture plane. Fine tips draw a legible square on a 3/8 in
+    chalk stick; permanent ink also marks the Tootsie Roll wrapper. One marker per pair. **Sourcing:**
+    no specific part number, any fine-tip permanent marker works; on Amazon search "Sharpie
+    fine point permanent markers 12 pack" (~$8, $12/dozen).
+
+    '
+  Specs:
+    Quantity basis: 1 per pair, shared and reused, so about 45 for a section
+      of 90. Not consumed.
+    Tip: Fine point
+    Ink: Permanent, dark (black or blue)
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. Chalk snaps suddenly
+    in torsion and bending and can eject small fragments; eye protection is worn whenever
+    anyone nearby is breaking chalk.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

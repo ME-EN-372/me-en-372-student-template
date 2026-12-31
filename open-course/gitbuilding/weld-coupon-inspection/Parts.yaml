@@ -1,0 +1,114 @@
+WeldCoupons:
+  Name: Fillet-weld coupons (10-15, including deliberately defective beads)
+  Description: 'Real fillet-weld coupons, T-joints or lap joints with a bead along one or
+    both sides, including several **deliberately defective** beads: undercut, porosity, lack
+    of fusion, and insufficient leg. Donated, not purchased: BYU welding / manufacturing shop
+    practice pieces, capstone leftovers, or a local fab shop''s practice beads. Enhancement:
+    ask BYU welding facilities to run a batch with one parameter off per coupon. Number the
+    coupons with paint marker; deburr or tape any razor edges before class. **Donated ($0),
+    item 39 in the course bill of materials; no purchase link.**
+
+    '
+  Specs:
+    Quantity basis: 3 per station, so 9 to 15 across 3 to 5 stations; reusable across
+      semesters until an edge is damaged. Each coupon carries a number and a coupon card.
+    Joint: Fillet (T- or lap-joint), leg sizes ~1/8-3/8 in
+    Defects included: undercut, porosity, lack of fusion, insufficient leg
+FilletGauge:
+  Name: Fillet-weld gauge set, 7-piece
+  Description: 'Standard 7-piece fillet-weld gauge set for reading weld leg size (and, on
+    the concave faces, throat adequacy). Each blade is cut for one nominal size, hold blades
+    against the weld until one fits flush on both legs. One set per station.
+
+    '
+  Specs:
+    Pieces: 7 blades
+    Sizes: 1/8-1 in typical coverage
+    Quantity basis: 1 set per station (3 to 5 per section). One set for the whole class
+      means the other stations wait on it.
+  Suppliers:
+    Amazon:
+      PartNo: B01MFBAPDM (Ally Tools 7-piece fillet weld gauge set with case, 1/8-1 in, $15.97)
+      Link: https://www.amazon.com/dp/B01MFBAPDM
+Caliper:
+  Name: Digital caliper, 6 in
+  Description: 'Digital caliper for measuring weld length, plate thickness, and cross-checking
+    gauge readings of leg size. Shared from the Tier-2 instrument set.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-6 in / 0-150 mm
+    Resolution: 0.0005 in / 0.01 mm
+    Quantity basis: 1 per station (3 to 5 per section)
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+Worksheet:
+  Name: Inspection worksheet (committed file) + Ch. 9 allowable-stress table excerpt
+  Description: 'One worksheet file per team, `scratch/weld-coupon-inspection.md` in one
+    member''s repository, with the coupon data tables from this guide and the
+    defect-identification matching exercise; plus a reference card, printed in-house, with
+    an excerpt of Shigley''s Ch. 9 allowable-stress tables (Table 9-3 minimum weld-metal
+    properties, Table 9-6 allowable loads) and a lookup of allowable load per inch across
+    every leg size the gauge set covers, so the arithmetic does not become the queue. No
+    purchase link.
+
+
+    **Quantity basis: 1 per team** (~25 per section).
+
+    '
+  Specs:
+    Quantity basis: 1 per team (~25 per section)
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student, worn whenever
+    handling coupons, weld spatter balls can flake off and coupon corners are at eye level
+    when leaning in to gauge a bead.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+WorkGloves:
+  Name: Cut-resistant work gloves (one pair per station)
+  Description: 'Light cut-resistant gloves for handling coupons with sharp plate edges, weld
+    spatter, and slag. One pair per station is enough, the measurer wears them, teammates
+    record. **No specific product link**, any ANSI A2+ cut-resistant glove works; search "cut
+    resistant work gloves" at Uline or Amazon (~$2, $5/pair).
+
+    '
+  Specs:
+    Cut level: ANSI A2 or better
+CouponCards:
+  Name: Coupon cards
+  Description: 'One numbered card per coupon, prepared before class, carrying the data the
+    analysis needs and cannot otherwise get: the coupon number, the **specified leg**
+    *h*<sub>spec</sub>, the plate thickness, the base metal, the electrode classification
+    (which sets the weld-metal strength), and the load direction the capacity calculation
+    should assume. Without the card, "compare to the specified leg" and "would it meet the
+    spec" have no referent, and the whole-coupon allowable load is undefined because nobody
+    knows which weld lines share the load. Number the coupons themselves with a paint marker
+    to match.
+
+
+    **Quantity basis: 1 card per coupon** (9 to 15 per section), printed in-house.
+
+    '
+  Specs:
+    Content: Coupon no., h_spec, plate thickness, base metal, electrode class, load direction
+    Quantity basis: 1 per coupon, printed in-house

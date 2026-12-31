@@ -1,0 +1,199 @@
+SodaCan:
+  Name: Unopened 12 oz soda can
+  Description: 'An ordinary unopened, carbonated 12 oz aluminum beverage can, this is the
+    pressure vessel. Carbonation pressurizes the can to roughly 30-45 psig at room temperature,
+    which is what stiffens the paper-thin (~0.004 in) wall. One can per group plus a few extras
+    for re-runs and for the crush comparison at the end. Any carbonated brand works; avoid
+    dented cans (dents are pre-buckled regions that skew strain readings).
+
+    '
+  Specs:
+    Volume: 12 fl oz
+    Wall thickness: ~0.004 in (sidewall)
+    Diameter: ~2.6 in (r ≈ 1.3 in)
+    Material: 3004-H19 aluminum body, E ≈ 10 × 10^6 psi, ν ≈ 0.33
+  Suppliers:
+    Walmart:
+      PartNo: 12 fl oz Coca-Cola, 24-pack (~$13.48 / 24-pack ≈ $0.56 each)
+      Link: https://www.walmart.com/ip/Coca-Cola-Soda-Soft-Drinks-12-fl-oz-24-Pack-Cans/10450534
+StrainGauge:
+  Name: Foil strain gauge (120 Ω general-purpose, or 0°/90° rosette)
+  Description: 'Bondable foil strain gauge. Ideally use a 0°/90° "tee" rosette so one installation
+    reads hoop and axial strain simultaneously; two single-element gauges mounted at 90° to
+    each other work identically. The CEA-06-240UZ-120 single-element gauge (5-pack) is the
+    validated budget option, each group needs two elements (one hoop, one axial), so one 5-pack
+    covers two groups with a spare. **Instructor tip:** pre-bond gauges to the cans the day
+    before if class time is short,  bonding takes 10-15 min per can.
+
+    '
+  Specs:
+    Resistance: 120 Ω
+    Gauge factor: ~2.1 (see package data sheet)
+    Grid length: ~0.24 in (CEA-06-240UZ-120)
+  Suppliers:
+    Micro-Measurements:
+      PartNo: CEA-06-240UZ-120 (5 single-element foil gauges, ~$52/pack)
+      Link: https://micro-measurements.com/stress-analysis-strain-gages
+StrainAdhesive:
+  Name: Strain gauge adhesive kit (M-Bond 200)
+  Description: 'Standard cyanoacrylate adhesive kit for foil-gauge bonding (adhesive + catalyst).
+    One kit serves the whole class for several semesters. Ordinary hardware-store CA glue
+    can substitute in a pinch but cures less predictably on the can''s polymer coating, the
+    M-Bond 200 kit is the validated option.
+
+    '
+  Specs:
+    Type: Cyanoacrylate with catalyst
+    Cure: ~1 min thumb pressure at room temperature
+  Suppliers:
+    Micro-Measurements:
+      PartNo: M-Bond 200 adhesive kit (~$35)
+      Link: https://micro-measurements.com/adhesives
+SurfacePrepKit:
+  Name: Surface prep chemicals (degreaser, conditioner, neutralizer)
+  Description: 'The can''s printed, lacquered surface must be degreased, lightly abraded,
+    conditioned (mild acid), and neutralized (mild base) before the gauge will bond. A few
+    cotton swabs and gauze pads per group are also needed. Isopropyl alcohol plus 400-grit
+    sandpaper is an acceptable low-budget substitute for the full chemical set.
+
+    '
+  Specs:
+    Contents: Degreaser, M-Prep Conditioner A, M-Prep Neutralizer 5A, swabs, gauze
+  Suppliers:
+    Micro-Measurements:
+      PartNo: No validated part number, search "M-Prep Conditioner A" and "Neutralizer 5A"
+        on micro-measurements.com (their validated storefront also hosts the gauges and adhesive)
+      Link: https://micro-measurements.com/products
+    Amazon (substitute, part 1 of 2):
+      PartNo: B07NFSFBXQ (Amazon Basics 99 % isopropyl alcohol, 16 fl oz, $7.65). It has to
+        be the 99 % grade, not the 70 % sold as rubbing alcohol, because the water left
+        behind by the 70 % bottle keeps the adhesive from bonding.
+      Link: https://www.amazon.com/dp/B07NFSFBXQ
+    Amazon (substitute, part 2 of 2):
+      PartNo: B00004Z4BE (3M Wetordry sandpaper, 400 grit, 9 × 11 in, 5 sheets, $6.03)
+      Link: https://www.amazon.com/dp/B00004Z4BE
+DAQ:
+  Name: Bridge amplifier or strain indicator (quarter-bridge, 120 ohm)
+  Description: 'Reads the Wheatstone quarter-bridge. **The amplifier is the part that decides
+    whether this lab produces data**, so pick it from the arithmetic below rather than from
+    price.
+
+
+    This lab needs to resolve about 5 microstrain. A 120 ohm quarter bridge at 5 V excitation
+    with GF = 2.1 puts out only **2.6 microvolts per microstrain**, so 5 microstrain is a
+    **13 microvolt** signal. That is why a general-purpose USB DAQ cannot be pointed at the
+    bridge directly: a LabJack U3-HV covers a 4.8 V differential span with 12 bits, which
+    is 1.17 mV per count, and **one count is about 446 microstrain**, roughly 89 times coarser
+    than this lab needs. The instrument is not faulty, it is simply built for volts while
+    this signal is microvolts. Any bare general-purpose DAQ has the same problem.
+
+
+    Use one of these instead, in order of preference:
+
+
+    1. **A real strain indicator** (Vishay P-3500 or similar). Bridge completion, excitation,
+    amplification and a calibrated readout in one box, plug and read. Check the BYU MSE and
+    Civil labs before buying anything, these are common.
+
+    2. **Arduino + HX711 24-bit bridge ADC** (about $10). Purpose-built for bridges, with
+    a built-in 128x front-end amplifier, so it resolves well under 1 microstrain. This is
+    the validated budget route.
+
+    3. A general-purpose DAQ **plus an instrumentation-amplifier front end** with gain of
+    at least 500. Only take this path if you are prepared to specify and test the amplifier,
+    and to shunt-calibrate the finished chain.
+
+
+    Whatever you use, **shunt-calibrate before trusting a number**: switch a known resistor
+    across one bridge arm, confirm the reading matches the strain that resistor should simulate,
+    and record it. One unit per two groups.
+
+    '
+  Specs:
+    Required resolution: <= 5 microstrain (a 13 microvolt bridge output)
+    Bridge: Quarter-bridge, 120 ohm completion
+    Excitation: 5 V (state whatever you actually use, it scales the output)
+    Minimum gain if amplifying: ~500
+  Suppliers:
+    SparkFun (HX711):
+      PartNo: SEN-13879 HX711 load cell amplifier breakout, about $10, pairs with any Arduino
+      Link: https://www.sparkfun.com/products/13879
+    BYU MSE / Civil labs:
+      PartNo: Borrow a P-3500 or equivalent strain indicator before purchasing
+    LabJack:
+      PartNo: U3-HV, about $217.74. Adequate ONLY behind an instrumentation amplifier of gain
+        500 or more, never wired straight to the bridge
+      Link: https://labjack.com/products/u3
+Calipers:
+  Name: Digital calipers (6 in)
+  Description: 'Used to measure can diameter (for radius *r*) and, on the sacrificed can after
+    the lab, wall thickness *t*, cut a sidewall coupon with scissors and mic it at several
+    spots, or measure with the caliper jaws'' knife edges. One caliper per two groups is enough.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-6 in
+    Resolution: 0.0005 in / 0.01 mm
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+Tweezers:
+  Name: Fine-point tweezers
+  Description: 'For positioning the gauge on its handling tape during bonding without touching
+    the bonding surface with fingers (skin oils ruin the bond). One pair per group.
+
+    '
+  Specs:
+    Tip: Fine point, non-serrated
+  Suppliers:
+    Amazon:
+      PartNo: B0D1V6R9QH (precision tweezers set, 6 pc, anti-static, $4.98)
+      Link: https://www.amazon.com/dp/B0D1V6R9QH
+Scissors:
+  Name: Scissors (wall-coupon cutting)
+  Description: 'Ordinary scissors used after the lab to cut a sidewall coupon from the emptied
+    can so its wall thickness can be measured. The cut edge of an aluminum can is razor sharp.
+    See the Safety section.
+
+    '
+  Suppliers:
+    Amazon:
+      PartNo: B0GYHGPW5J (8 in stainless scissors, 3-pack, $3.99)
+      Link: https://www.amazon.com/dp/B0GYHGPW5J
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. Worn while handling
+    the pressurized can, during surface abrasion, and while cutting the wall coupon (freshly
+    cut can edges are razor sharp).
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+PaperTowels:
+  Name: Paper towels / catch tray
+  Description: 'Opening a warm, gauge-instrumented can occasionally fizzes over. Protect the
+    DAQ and wiring: open the can over a tray or a wad of paper towels, and keep all liquids
+    away from electronics.
+
+    '
+  Suppliers:
+    Department stock:
+      PartNo: Any roll of paper towels, plus a shallow tray or a baking sheet. No purchase
+        should be needed. This is the one line in the bill of materials that genuinely does
+        not want a supplier link.

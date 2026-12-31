@@ -1,0 +1,196 @@
+ClickPen:
+  Name: Retractable click pen
+  Description: 'A spring-return retractable ballpoint pen. Each student gets one, takes it
+    apart at their seat, extracts the helical compression spring, and must reassemble it into
+    a working pen at the end; students keep the pen afterward.
+
+
+    **Buy one named model and pilot it.** "Any click pen" is not a specification: some are
+    snap-fit, crimped, or otherwise not meant to open, and some split at the clicker end rather
+    than behind the tip. Before ordering for a section, take three of the exact model apart,
+    measure the spring, and put them back together. The step pages assume a pen that unscrews
+    and reassembles by hand.
+
+
+    **Instrument limit:** Order one named model rather than "bulk pens". The measured quantity
+    in this activity is the spring, so ninety students must be holding the same spring: wire
+    diameter, coil count and free length all change between no-name batches, and the class
+    then cannot compare results.
+
+    '
+  Specs:
+    Type: Retractable (click) ballpoint
+    Spring: Helical compression, hard-drawn steel wire, typically d ≈ 0.3-0.5 mm
+    Quantity basis: 1 per student, ~90 per section, plus 10 % spares (~10) for pens that
+      turn out to be crimped, captive or otherwise not serviceable
+  Suppliers:
+    Amazon:
+      PartNo: B08NTSYT3D (BIC PrevaGuard Clic Stic ballpoint, black, 60 ct, $16.64)
+      Link: https://www.amazon.com/dp/B08NTSYT3D
+Calipers:
+  Name: Digital calipers (0-150 mm)
+  Description: 'Standard 6 in / 150 mm digital calipers for measuring wire diameter *d*, the
+    outside coil diameter *D*<sub>o</sub>, and, used as a depth gauge, the deflection in Step
+    4. Any 0.01 mm-resolution caliper already in the lab is fine.
+
+
+    **Quantity basis: 1 per 3 students, ~30 per section.** The earlier figure of 10 per section
+    does not work: 10 calipers shared by 90 students over a 10-minute measuring step is 67
+    seconds of instrument time each, and this activity asks for three wire readings, an outside
+    diameter, and a free length before the deflection test even starts. If only 10 are available,
+    run the activity in three rotations rather than pretending the queue does not exist.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-150 mm (0-6 in)
+    Resolution: 0.01 mm
+    Quantity basis: 1 per 3 students (~30 per section)
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+MmGridCard:
+  Name: Printed mm-grid card
+  Description: 'A card printed with a 1 mm grid, printed at 100 % scale and checked against
+    a steel rule before class. It is a coil-counting aid and a rough length check while students
+    wait for the shared calipers: lay the spring on the grid to count total coils
+    *N*<sub>t</sub> and read free length *L*<sub>0</sub> to the nearest millimeter.
+
+
+    **It is not a deflection instrument.** The card reads to about ±0.5 mm, and the whole
+    deflection in the Step 4 nickel test is under a millimeter, so a deflection read against
+    the grid is smaller than the error on reading it. Step 4 uses the calipers as a depth
+    gauge instead. Do not use the grid for wire diameter *d* or for outside coil diameter
+    *D*<sub>o</sub> either; both need the calipers.
+
+
+    **Quantity basis: 1 per student**, ~90 per section, about $3 of cardstock printing.
+
+    '
+  Specs:
+    Grid: 1 mm squares, printed at 100 % scale
+    Reading uncertainty: about ±0.5 mm, which is why it is not used for deflection
+    Quantity basis: 1 per student (~90 per section)
+  Suppliers:
+    Print in-house:
+      PartNo: Print a 1 mm grid (search "printable millimeter grid paper PDF") on cardstock;
+        verify scale against a steel rule before class
+Nickels:
+  Name: US nickels (5.00 g each)
+  Description: 'The zero-cost known load for the verification step. A US nickel is minted
+    at 5.00 g, so a stack of *n* nickels applies a force *F* = *n* × 0.00500 kg × 9.81 m/s²
+    = *n* × 49.1 mN.
+
+
+    **Quantity basis: 5 per student**, which is the five-point table on the Step 4 page. That
+    is ~450 per section, or about 12 rolls, so this is a float the instructor brings and
+    collects back rather than a consumable. Students may bring their own instead.
+
+    '
+  Specs:
+    Mass: 5.00 g each (US Mint specification)
+    Quantity basis: 5 per student (~450 per section, ~12 rolls, collected back)
+  Suppliers:
+    Bank / pocket change:
+      PartNo: Any US nickels, $2 buys a roll of 40
+MiniScale:
+  Name: Mini digital pocket scale (100 g × 0.01 g)
+  Description: 'Alternative to the nickel stack for the verification step: press the spring
+    down a measured deflection against the scale platform and read the force (as grams) directly.
+    Optional, because the nickel method needs none.
+
+
+    **Quantity basis: 1 per 12 students, ~8 per section**, shared. That is a real constraint
+    on the Step 4 timing, so pairs who cannot reach one run Method A instead of queueing.
+
+
+    **Instrument limit:** 100 g is a real ceiling, not a formality. Compute the force your
+    test displacement will produce before choosing it: a spring test that reaches 134 g destroys
+    the scale and returns nothing.
+
+    '
+  Specs:
+    Range: 100 g
+    Resolution: 0.01 g
+    Quantity basis: 1 per 12 students (~8 per section), shared, optional
+  Suppliers:
+    Amazon:
+      PartNo: B0012LOQUQ (AWS-100 digital pocket scale, 100 g x 0.01 g, $13.99)
+      Link: https://www.amazon.com/dp/B0012LOQUQ
+Worksheet:
+  Name: Spring worksheet (with the assumed G)
+  Description: 'One-page worksheet, `scratch/pen-spring-teardown.md` in your own repository, with blanks for the committed prediction,
+    the measured *d*, *D*<sub>o</sub>, *D*, *N*<sub>t</sub>, *N*<sub>a</sub> and
+    *L*<sub>0</sub>, the Step 4 instrument-ceiling calculation, the nickel or scale table,
+    the computed and measured *k*, the percent difference, and ruled space for R-1 to R-3.
+
+
+    It also states the assumed shear modulus, *G* = 79 GPa (11.5 x 10⁶ psi), so no textbook
+    lookup is needed mid-class. That value is an **assumed classroom value for hard-drawn
+    steel spring wire**, not a measurement of the pen you are holding: the alloy is not
+    documented by the pen manufacturer, and shear modulus varies by a few percent across
+    steel wire grades. Say so on the worksheet where the number appears.
+
+
+    **Quantity basis: 1 per student**; nothing is printed.
+
+    '
+  Specs:
+    Content: Prediction blank, geometry table, instrument-ceiling calculation, k calculation,
+      percent difference, R-1 to R-3
+    Quantity basis: 1 per student, a committed file
+  Suppliers:
+    Repository:
+      PartNo: Committed file, no purchase required
+PartsTray:
+  Name: Shallow parts tray
+  Description: 'The pen comes apart inside this tray and every piece stays in it until
+    reassembly. A pen spring released by its detent travels, and the cam and thrust tube are
+    small enough to vanish into a lecture-hall seat. Any rigid shallow tray works: a lidded
+    food container, a photo tray, or a cafeteria tray.
+
+
+    **Quantity basis: 1 per pair**, ~45 per section. No purchase needed if the department
+    already stocks parts trays.
+
+    '
+  Specs:
+    Type: Rigid, shallow, light enough to pass along a bench
+    Size: About 8 x 10 in
+Calculator:
+  Name: Scientific calculator
+  Description: 'Step 3 evaluates *d*<sup>4</sup> and *D*<sup>3</sup> and Step 4 works out an
+    instrument ceiling, all inside 15 minutes. A phone calculator is fine. It is listed here
+    because the activity cannot be completed without one and the rest of the BOM is
+    self-contained.
+
+
+    **Quantity basis: 1 per student**, students supply their own.
+
+    '
+  Specs:
+    Type: Any scientific calculator or phone calculator app
+    Quantity basis: 1 per student, student-supplied
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. A pen''s compression
+    spring releases at seated eye height when the detent lets go.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

@@ -1,0 +1,258 @@
+PolarizerSheet:
+  Name: Linear polarizer film sheets, 12 × 12 in (pack of 2)
+  Description: 'Two large linear polarizing film sheets, one is the **polarizer** (between
+    light source and specimen), the other the **analyzer** (between specimen and viewers),
+    crossed at 90°. The 12 × 12 in size is large enough for whole-class visibility when held
+    in front of a monitor. Handle by the edges; the film scratches easily. If the light source
+    is an LCD screen (already polarized), only the analyzer sheet is strictly needed. Keep
+    the second as a spare or for a second station.
+
+    '
+  Specs:
+    Size: 12 x 12 in per sheet
+    Quantity basis: 2 sheets per section (one pack), reusable
+    Type: Linear polarizing film
+    Limitation: 'Two crossed linear sheets make a *plane* polariscope, which shows isoclinics
+      mixed in with the isochromatics. Quarter-wave plates would make it a circular polariscope
+      and remove the isoclinics; they are not in this BOM, so the demonstration separates the
+      two families by rotating both sheets together instead.'
+  Suppliers:
+    Amazon:
+      PartNo: B0C2PCFBCB (K&F Concept linear polarizing film, 2 pc, $20.24)
+      Link: https://www.amazon.com/dp/B0C2PCFBCB
+PolycarbonateSpecimens:
+  Name: Clear polycarbonate specimens (cut from 1/4 in × 12 × 12 in sheet)
+  Description: 'Transparent, birefringent specimens cut from one polycarbonate sheet. Polycarbonate
+    shows strong, colorful fringes at hand-level loads (acrylic also works but shows weaker
+    fringes and cracks more easily).
+
+
+    **Do not laser-cut 1/4 in polycarbonate.** Thick polycarbonate cuts badly on a laser,
+    chars and discolours the edge, can ignite, and is prohibited by most university laser-cutter
+    standard operating procedures. Cut these on a band saw or CNC router under the shop SOP,
+    then deburr without letting the edge overheat, because a heat-affected edge carries residual
+    fringes that sit on top of every reading. If acrylic is substituted and laser-cut, shield
+    the cutting and handle it as a brittle material afterwards.
+
+
+    **Every specimen needs a dimensioned drawing before it is cut**, because the step pages
+    ask students to look up K<sub>t</sub> at the specimen''s own ratios and the demonstration
+    compares two notch radii against each other. A description like "one sharp corner" is
+    not a specification, and a truly sharp re-entrant corner has no finite theoretical
+    K<sub>t</sub> at all. Recommended set from one 12 x 12 in sheet, with the numbers the
+    step pages assume:
+
+
+    (a) plain strip, 1 x 6 in, for the control; (b) 1.5 x 6 in strip with a centered 3/8 in
+    hole, giving d/w = 0.25; (c) two otherwise identical 1.5 x 6 in strips with semicircular
+    edge notches, one at r = 1/8 in and one at r = 1/32 in, so the pair differs only in root
+    radius; (d) a stepped strip, 1.5 in down to 1.0 in, with a 1/32 in radius at one shoulder
+    and a 1/4 in radius at the other, both radii specified rather than "sharp" and "generous";
+    (e) tabbed ends or 1/4 in pin holes on the tension specimens so the tension fixture has
+    something to grip. Save offcuts; scraps show contact stresses.
+
+    '
+  Specs:
+    Sheet: 1/4 in x 12 x 12 in
+    Material: Clear polycarbonate (preferred) or acrylic
+    Fabrication: Band saw or CNC router, not a laser cutter
+    Edges: Deburred without overheating; avoid saw-blade chatter marks at test features
+    Quantity basis: 1 set per section, reusable across sections until an edge chips
+  Suppliers:
+    Amazon:
+      PartNo: B07VXKYBNP (clear polycarbonate sheet, 12 x 12 x 0.236 in, $13.99)
+      Link: https://www.amazon.com/dp/B07VXKYBNP
+LightSource:
+  Name: Diffuse white light source (LCD monitor or laptop screen)
+  Description: 'Any LCD monitor, laptop screen, or tablet displaying a plain white image works
+    excellently, LCDs are bright, diffuse, and already emit **polarized** light, so the screen
+    itself can serve as the polarizer (you may only need the analyzer sheet; rotate it until
+    the screen goes dark). A projector screen or a lamp behind a paper diffuser plus the second
+    polarizer sheet also works. Existing classroom equipment; no purchase required.
+
+    '
+  Specs:
+    Display: Plain white full-screen image at full brightness
+    Note: Most LCDs emit polarized light (typically at 45 deg); OLED phones may differ
+CClamp:
+  Name: Small C-clamps, 2 in (pack of 4)
+  Description: 'Applies steady, hands-free compressive or bending load to a specimen so the
+    fringe pattern holds still for discussion and photos. Pad the jaws (and to show how padding
+    kills the contact-stress fringe concentration). Hand pressure works for quick demonstrations.
+
+
+    **A C-clamp cannot pull.** Every tension test on the step pages uses the tension fixture
+    instead. The clamp does bending, compression, and the contact-stress specimen.
+
+
+    **Quantity basis: 2 per section**, from the 4-pack, reusable.
+
+    '
+  Specs:
+    Jaw capacity: 2 in
+    Quantity basis: 2 per section (4 per pack), reusable
+  Suppliers:
+    Amazon:
+      PartNo: B0CPHSBKVG (2 in C-clamp set, 4 pc, $12.99)
+      Link: https://www.amazon.com/dp/B0CPHSBKVG
+ClearProtractor:
+  Name: Clear plastic protractor or ruler (low-cost alternative specimen)
+  Description: 'Any clear injection-molded plastic item (protractor, ruler, CD case, cutlery)
+    doubles as a free photoelastic specimen: molded-in **residual stresses** show as frozen
+    fringe patterns even with no load, and finger pressure adds live fringes. This is the
+    ~$5 simpler alternative: two polarized sunglass lenses + a clear ruler replicate the whole
+    demo at desk scale.
+
+    '
+  Specs:
+    Material: Clear injection-molded plastic
+  Suppliers:
+    Amazon:
+      PartNo: B0FPL8T1WY (10 pack, 6 in clear polystyrene protractor, 180 degree, $6.99)
+      Link: https://www.amazon.com/dp/B0FPL8T1WY
+PolarizedSunglasses:
+  Name: Polarized sunglasses (2 pairs, for the desk-scale alternative)
+  Description: 'Polarized sunglass lenses substitute for the film sheets in the desk-scale
+    version. **Against an LCD screen, which already emits polarized light, use one lens
+    only**: screen, then specimen, then the lens at your eye. A second lens against the
+    screen adds a third polarizer and can extinguish the view depending on its orientation.
+    Two lenses are needed only with an unpolarized source such as a lamp or a window.
+
+
+    Most students own a pair, so ask before buying. No specific product is required; any lens
+    labeled "polarized" works, and crossing two lenses to see them black out settles it in
+    five seconds.
+
+
+    **Quantity basis: 1 pair per student for the screen version** (student-supplied), or 2
+    pairs per station if an unpolarized lamp is used instead.
+
+    '
+  Specs:
+    Lens: Polarized (check by crossing two lenses -- they black out at 90 deg)
+  Suppliers:
+    Amazon:
+      PartNo: B0GF7RSC79 (JATEBI polarized aviator sunglasses, 4 pack, $7.99). Any pair labeled
+        polarized works, so buy nothing if two pairs are already in the room. What matters
+        is polarized rather than UV-only, and the two-lens cross test settles it in five seconds.
+        Order four so a station always has a matched pair.
+      Link: https://www.amazon.com/dp/B0GF7RSC79
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Polycarbonate is tough, but acrylic substitutes can crack suddenly under a
+    hard clamp point, and specimen edges can be sharp. A released strip travels toward whoever
+    is in front of it, not only toward the person turning the clamp.
+
+
+    **Quantity basis: 1 per student**, worn by everyone inside the 3 ft test zone. For the
+    whole-class front-of-room version that is the demonstrator plus the front row rather than
+    all ninety students, since the rest of the room is beyond the zone and watching the
+    projected feed. At desk-scale group stations it is every student, ~90 per section.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+Worksheet:
+  Name: Prediction & observation worksheet
+  Description: 'One file per student, `scratch/photoelasticity.md` in your own repository, carrying, in order: the P-1 to P-5 prediction sketch
+    boxes, a blank for the Table A-15 lookup in P-1b (d, w, d/w, K<sub>t</sub>, and which
+    nominal stress the chart uses), the five-row observation table from the load-and-observe
+    page including its residual-fringe column, and ruled space for C-1 to C-3 and the exit
+    question. Recreate it from the tables on the step pages of this guide.
+
+
+    **Quantity basis: 1 per student.** Nothing is printed and no purchase is required.
+
+    '
+  Specs:
+    Format: one markdown file per student, committed before you leave
+    Quantity basis: 1 per student (~90 per section)
+TensionFixture:
+  Name: Screw-driven tension fixture for flat strips
+  Description: 'The tension tests on the load-and-observe page need something that pulls. A
+    C-clamp pushes, so it cannot do them, and this is what the fixture is for: two grips or
+    two 1/4 in pins through the specimen''s end holes, mounted on a bar with a threaded rod
+    and wing nut to draw them apart, sized so the specimen sits inside the polariscope with
+    the grips outside the viewing area.
+
+
+    **Shop-built, not purchased.** Two pieces of aluminum angle, a length of 1/4-20 threaded
+    rod, four nuts, and two 1/4 in dowel pins. The BYU Prototyping Lab can make one in an
+    afternoon from the drawing that goes with the specimen set.
+
+
+    **There is no load measurement in this fixture, and the demonstration does not need one**,
+    because it is qualitative and the ceiling is set by turns of the nut rather than by a
+    reading. If a future version wants a number out of the fringe pattern, this is the first
+    thing that has to change.
+
+
+    **Quantity basis: 1 per section**, reusable.
+
+    '
+  Specs:
+    Grip: Two 1/4 in pins through the specimen end holes, or flat faced grips
+    Drive: 1/4-20 threaded rod and wing nut, hand-turned
+    Instrumentation: None; there is no load reading in this activity
+JawPads:
+  Name: Jaw pads (cardboard or leather scraps)
+  Description: 'Squares of stiff cardboard or scrap leather that go between a clamp jaw and
+    the plastic. They spread the contact load so the specimen does not craze at the jaw, and
+    they are also a demonstration in their own right: padding visibly spreads and weakens the
+    contact-stress bulls-eye on the last specimen.
+
+
+    **Quantity basis: 4 per section**, free from packaging offcuts.
+
+    '
+  Specs:
+    Size: About 1 x 1 in, 1 to 3 mm thick
+    Quantity basis: 4 per section, free
+Indenter:
+  Name: Rounded steel indenter (1/4 in dowel pin or ball-end rod)
+  Description: 'The contact-stress specimen needs a defined, rounded contact rather than a
+    screwdriver tip. A 1/4 in dowel pin held on its end, or any rod with a ball end, gives a
+    repeatable curved contact that will not slip off the edge or scratch the polarizer film.
+
+
+    A screwdriver tip is the wrong tool here for three reasons: the tip geometry varies from
+    driver to driver, so no two demonstrations match; a chisel tip skates off a curved plastic
+    edge under load; and a sharp corner concentrates the contact into local yielding rather
+    than the elastic field the fringes are supposed to show.
+
+
+    **Quantity basis: 1 per section.** The press-fit demo already buys 1/4 in dowel pins, so
+    borrow one rather than ordering.
+
+    '
+  Specs:
+    Contact: Rounded, 1/4 in diameter
+    Quantity basis: 1 per section, reusable
+DocumentCamera:
+  Name: Document camera or phone on a stand, plus the room projector
+  Description: 'Required for the whole-class version. A 1.5 in wide specimen at the front of
+    a lecture hall is not readable past the first few rows, and a 12 in analyzer sheet cannot
+    give ninety people a common viewing axis through it, so the projected image is how the
+    class actually sees the fringes. It also captures each pattern for the debrief.
+
+
+    Optional at desk-scale group stations, where students look through the sheets themselves.
+
+
+    **Quantity basis: 1 per section.** Existing classroom equipment, or any phone on a small
+    tripod with a video cable or wireless share to the projector. No purchase expected.
+
+    '
+  Specs:
+    Function: Live feed through the analyzer, projected
+    Quantity basis: 1 per section, existing equipment

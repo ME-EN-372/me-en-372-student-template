@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L24 pre-class: fatigue design of a shaft</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+
+<style>
+.gloss a{color:inherit}
+.card a,.a a,.q a,.callout a{color:inherit}
+.nw{white-space:nowrap}
+.eqblock .eq+.eq{margin-top:5px}
+table.num td,table.num th{text-align:center}
+table.num td:first-child{text-align:left}
+table.num{font-size:17px}
+table.num td,table.num th{padding:7px 9px}
+.slider-row{display:grid;grid-template-columns:190px 1fr 50px;align-items:center;gap:10px}
+.slider-row label{font-size:17px}
+.slider-row .val{font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+.slider-row input[type=range]{width:100%;accent-color:#b84f32}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.bar{display:grid;grid-template-columns:90px 1fr 56px;align-items:center;gap:10px;font-size:17px}
+.bar .track{height:26px;background:#f0f3f8;border-radius:6px;position:relative}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.tag.try{background:#24784c}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Fatigue design of a shaft: run the method at every notch, and the smallest factor of safety governs</h1>
+  <p class="sub">ME EN 372, Lecture 24, pre-class for Wednesday, October 28</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M20 70 H200 V58 H370 V122 H200 V110 H20 Z" fill="#d9e3ec" stroke="#14203f" stroke-width="3"/>
+    <rect x="70" y="70" width="70" height="9" fill="#fff" stroke="#b84f32" stroke-width="3"/>
+    <path d="M8 90 H382" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="12 5 3 5"/>
+    <circle cx="200" cy="110" r="14" fill="none" stroke="#166487" stroke-width="3" stroke-dasharray="5 4"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Meudon, 1842">
+  <h2>Q: The locomotive axle that broke at Meudon in 1842 carried a load that never changed. Why did it break?</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.6">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A period lithograph of the Meudon railway disaster: overturned locomotives burning beside the track, carriages piled behind them</div></div>
+      <p class="credit">Lithograph: unknown artist, <a href="https://commons.wikimedia.org/wiki/File:Meudon_1842.jpg">Meudon 1842</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow" style="flex:0 0 420px">
+      <div class="card"><p>May 8, 1842, on the Versailles to Paris line: the front axle of the leading locomotive broke near Meudon. The carriages behind piled onto the wreck and burned. Reported death tolls run from about 55 to well over 100.</p></div>
+      <div class="q"><p><b>Q:</b> What evidence would you need before calling this a fatigue failure?</p></div>
+      <div class="frag a"><p>Photographs of the fracture surface, the axle's geometry and loads, its material, and how many revolutions it had made. None of it survives from 1842.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Clip: the axle breaks">
+  <h2>In 1842 the break was blamed on iron that had "crystallized"; the modern reading is a crack grown turn by turn</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.5">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Anthony Dawson, <a href="https://youtu.be/RxV0v1lYHKU?t=224">Tragedy at Meudon</a>, 3:44 to 4:15.</p>
+    </div>
+    <div class="col narrow">
+      <table>
+        <thead><tr><th>Said in 1842</th><th>Said now</th></tr></thead>
+        <tbody>
+          <tr class="frag"><td>Vibration crystallized the iron.</td><td>Iron is crystalline from the start; nothing changed.</td></tr>
+          <tr class="frag"><td>A sudden, unforeseeable break.</td><td>A crack from a stress raiser, growing a little each revolution.</td></tr>
+        </tbody>
+      </table>
+      <p class="frag mini">The right column is the modern reading of many axle failures, not a diagnosis of this axle, whose fracture surface was never recorded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Why a turning axle fatigues">
+  <h2>A fixed load on a turning axle reverses the bending stress once every revolution</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.5">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Less Boring Lectures, <a href="https://youtu.be/Fp5-jjmaksM?t=507">Shaft Design for Infinite Life and Fatigue Failure</a>, 8:27 to 8:42. The clip works in pound-inch units.</p>
+    </div>
+    <div class="col narrow">
+      <div class="a"><p>The load stays put while the axle turns through it, so a point on the surface goes from tension to compression and back once per revolution: fully reversed bending, \(\sigma_m = 0\).</p></div>
+      <div class="q"><p><b>Q:</b> A railway wheel 1.0 m in diameter rolls at 60 km/h. How long until its axle has seen a million cycles?</p></div>
+      <div class="frag eqblock">
+        <div class="eq small">\(f = \dfrac{v}{\pi D} = \dfrac{16.7\ \text{m/s}}{\pi(1.0\ \text{m})} = 5.3\ \text{rev/s}\)</div>
+        <p class="gloss">\(f\): revolutions per second, one stress cycle each. \(v\): speed. \(D\): wheel diameter.</p>
+      </div>
+      <div class="frag a"><p>19,100 cycles an hour, so \(10^6\) cycles in 52 hours of running. Months of service put an axle deep into the range where the endurance limit decides.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Everyday: a mixer spindle">
+  <h2>A kitchen mixer's spindle carries the same kinds of stress raisers as an axle</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.5">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l24-deck-spindle.png"
+        alt="A mixer spindle drawn with a threaded end, a retaining-ring groove, a bearing, a shoulder fillet, a keyway and a press-fit hub"></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Which of these six features could start a fatigue crack?</p></div>
+      <div class="frag a"><p>Every one. Each is a stress concentration with its own \(K_t\), so the fatigue check is run at each feature, not once at the largest moment.</p></div>
+      <div class="frag card green"><span class="tag try">try it</span>
+        <p>Find a shaft at home: a fan, a mixer beater, a bicycle hub axle. Sketch it and mark every stress raiser, including the first engaged thread.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="The worked shaft">
+  <h2>Q: The shoulder carries more moment, the keyseat has the sharper notch. Which governs?</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.45">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l24-deck-gear-shaft.png"
+        alt="A rotating gear shaft on two bearings: a keyed gear on the 30 millimeter step and a shoulder fillet of radius 3 millimeters up to 36 millimeters"></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Rotating, steady torque \(T = 120\ \text{N}\cdot\text{m}\) through both features. Bending moment fixed in space: \(M = 150\ \text{N}\cdot\text{m}\) at the shoulder, \(120\ \text{N}\cdot\text{m}\) at the keyseat.</p>
+        <p>Machined AISI 1045 cold drawn: \(S_{ut} = 630\), \(S_y = 530\ \text{MPa}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>).</p></div>
+      <div class="q"><p><b>Q:</b> Pick one before advancing.</p></div>
+      <div class="frag card"><p>Four steps at each feature: \(S_e\) from the Marin factors; \(K_f\) and \(K_{fs}\) from \(K_t\) and \(q\); \(\sigma_a'\) and \(\sigma_m'\) by von Mises; \(n\) by Goodman.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Step 1: Marin factors">
+  <h2>The Marin factors take the specimen's 315 MPa down to 204 MPa for this shaft</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l24-deck-marin-step1.png" alt="The rotating-beam specimen's endurance limit, 315 megapascals">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l24-deck-marin-step2.png" alt="The machined surface cuts it to 236 megapascals">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l24-deck-marin-step3.png" alt="The 30 millimeter size cuts it to 204 megapascals">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l24-deck-marin-step4.png" alt="The three bars: 315, 236 and 204 megapascals">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(S_e' = 0.5S_{ut} = 315\ \text{MPa}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8</a>, Eq. (6-10), p. 317</p>
+      </div>
+      <div class="q"><p><b>Q:</b> Which Marin factor costs the most here?</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(k_a = 3.04(630)^{-0.217} = 0.751\)</div>
+        <p class="gloss">\(k_a\): surface factor, machined, \(S_{ut}\) in MPa (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Table 6-2</a>). The largest cut.</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(k_b = \left(\dfrac{30}{7.62}\right)^{-0.107} = 0.864\)</div>
+        <p class="gloss">\(k_b\): size factor, \(d\) in mm.</p>
+      </div>
+      <div class="frag eqblock" data-step="4">
+        <div class="eq small">\(S_e = k_a k_b S_e'\)</div>
+        <div class="eq small">\(= 0.751(0.864)(315) = 204\ \text{MPa}\)</div>
+        <p class="gloss">\(k_c = 1\): von Mises carries the torsion, so the 0.59 torsion factor is not taken as well. \(k_d = k_e = 1\): room temperature, 50 percent reliability.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9</a>, Eqs. (6-17) to (6-19), pp. 321 to 324</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Step 2: notch factors">
+  <h2>The shoulder's notch sensitivity softens its factors; the keyseat takes the full chart values</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.2">
+      <div class="media-card plain" style="flex:0 0 auto;height:250px"><img class="media" src="../../../../assets/figures/l24-deck-notches.png"
+        alt="Close-ups of the shoulder fillet of radius r between diameters d and D, and of the square end of an end-milled keyseat"></div>
+      <table class="num">
+        <thead><tr><th></th><th>\(K_t\)</th><th>\(K_{ts}\)</th><th>\(q\)</th><th>\(q_s\)</th><th>\(K_f\)</th><th>\(K_{fs}\)</th></tr></thead>
+        <tbody>
+          <tr class="frag" data-step="1"><td>shoulder, \(r = 3\) mm</td><td>1.63</td><td>1.34</td><td>0.83</td><td>0.87</td><td>1.52</td><td>1.30</td></tr>
+          <tr class="frag" data-step="2"><td>keyseat</td><td>2.14</td><td>3.0</td><td>1</td><td>1</td><td>2.14</td><td>3.0</td></tr>
+        </tbody>
+      </table>
+      <div class="frag card" style="margin-top:12px" data-step="1"><p><b>Shoulder:</b> \(D/d = 1.2\), \(r/d = 0.1\). \(K_t = 1.63\) from <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Figure A-15-9</a>, between its \(D/d = 1.10\) and 1.5 curves; \(K_{ts} = 1.34\) from <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Figure A-15-8</a>, its \(D/d = 1.20\) curve. \(K_f = 1 + 0.83(1.63 - 1) = 1.52\).</p></div>
+      <div class="frag card amber" data-step="2"><p><b>Keyseat:</b> first-pass \(K_t = 2.14\), \(K_{ts} = 3.0\) for an end-milled keyseat, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4/2[data-uuid-a6e988fe7a39420e9e4941e3ecff63f0]/8[data-uuid-c95c6a41d85446cda0cdfad764471f38]/26[data-uuid-c6d586a3282b4b838e7c85e0bc07ab8d]/2[data-uuid-e3b4241f4f934700a15ed4c2e174a153]">Shigley Table 7-1</a>, in <span class="nw">Section 7-4, p. 398</span>.</p></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(K_f = 1 + q(K_t - 1)\)</div>
+        <div class="eq small">\(K_{fs} = 1 + q_s(K_{ts} - 1)\)</div>
+        <p class="gloss">\(K_t\), \(K_{ts}\): theoretical factors in bending and torsion. \(q\), \(q_s\): notch sensitivity, 0 to 1, each from its own curve.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Shigley Section 6-10</a>, Eqs. (6-32) to (6-36), pp. 333 to 334</p>
+      </div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> Why take \(q = 1\) at the keyseat?</p></div>
+      <div class="frag a" data-step="4"><p>No corner radius is given, and \(q\) rises toward 1 as the radius shrinks: \(K_f = K_t\) is the conservative choice.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Step 3: two von Mises stresses">
+  <h2>With less moment, the keyseat still carries the larger von Mises stresses</h2>
+  <div class="body">
+    <div class="col">
+      <table class="num">
+        <thead><tr><th>MPa</th><th>shoulder</th><th>keyseat</th></tr></thead>
+        <tbody>
+          <tr><td>nominal \(\sigma = 32M/(\pi d^3)\)</td><td>56.6</td><td>45.3</td></tr>
+          <tr><td>nominal \(\tau = 16T/(\pi d^3)\)</td><td>22.6</td><td>22.6</td></tr>
+          <tr class="frag" data-step="1"><td>\(\sigma_a' = K_f\sigma\)</td><td>1.52(56.6) = 86.0</td><td>2.14(45.3) = 96.9</td></tr>
+          <tr class="frag" data-step="2"><td>\(\sigma_m' = \sqrt{3}K_{fs}\tau\)</td><td>\(\sqrt{3}\)(1.30)(22.6) = 51.0</td><td>\(\sqrt{3}\)(3.0)(22.6) = 117.6</td></tr>
+        </tbody>
+      </table>
+      <div class="frag a" data-step="3" style="margin-top:14px"><p>The keyseat leads on both: its notch factors more than make up for 20 percent less moment.</p></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Which feature has the larger alternating stress? The larger midrange stress?</p></div>
+      <div class="eqblock">
+        <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}, \qquad \sigma_m' = \sqrt{3}\,K_{fs}\dfrac{16T}{\pi d^3}\)</div>
+        <p class="gloss">Rotating shaft only: the bending moment \(M\) is fixed in space, so it alternates; the torque \(T\) is steady, so it is midrange. \(d = 30\ \text{mm}\) at both features.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4</a>, Eqs. (7-4) and (7-5), p. 393</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Step 4: Goodman verdict">
+  <h2>The keyseat governs at n = 1.51, not the shoulder with the larger moment</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l24-deck-goodman-step1.png" alt="The modified Goodman line from 204 to 630 megapascals">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l24-deck-goodman-step2.png" alt="The shoulder's point">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l24-deck-goodman-step3.png" alt="The keyseat's point, higher and farther right">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l24-deck-goodman-step4.png" alt="Load lines to the Goodman line: n equals 1.99 at the shoulder and 1.51 at the keyseat">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq">\(\dfrac{1}{n} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12</a>, Eq. (6-41), p. 341; for shafts, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Section 7-4</a>, Eq. (7-7), p. 394</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <p class="lead">Shoulder:</p>
+        <div class="eq small">\(\dfrac{86.0}{204} + \dfrac{51.0}{630} = 0.421 + 0.081, \quad n = 1.99\)</div>
+        <p class="lead">Keyseat:</p>
+        <div class="eq small">\(\dfrac{96.9}{204} + \dfrac{117.6}{630} = 0.474 + 0.187, \quad n = 1.51\)</div>
+      </div>
+      <div class="frag callout" data-step="4"><p>Run the method at every feature and believe the smallest factor of safety. The governing feature need not sit at the largest moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="What 1.51 means">
+  <h2>Yield is not the limit here, and 1.51 is a margin at 50 percent reliability</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l24-deck-goodman-step4.png"
+        alt="The Goodman diagram with both features: n equals 1.99 at the shoulder and 1.51 at the keyseat"></div>
+    </div>
+    <div class="col narrow" style="flex:0 0 470px">
+      <div class="eqblock">
+        <p class="lead">Keyseat, at the peak of the cycle:</p>
+        <div class="eq small">\(n_y = \dfrac{S_y}{\sqrt{(K_f\sigma)^2 + 3(K_{fs}\tau)^2}} = \dfrac{530}{152} = 3.48\)</div>
+        <p class="gloss">\(n_y\): factor of safety against first-cycle yield, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4</a>, <span class="nw">Eqs. (7-15)</span> and <span class="nw">(7-16)</span>, p. 394. The quick, conservative \(S_y/(\sigma_a' + \sigma_m')\) gives 2.47. Fatigue governs.</p>
+      </div>
+      <div class="q"><p><b>Q:</b> The endurance limit behind \(n = 1.51\) is a median. What happens at 99 percent reliability?</p></div>
+      <div class="frag a"><p>\(k_e = 0.814\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Table 6-4</a>, p. 329), \(S_e = 166\ \text{MPa}\), and the keyseat's \(n\) falls to 1.30.</p></div>
+      <div class="frag card"><p>Ways to raise it: a sled-runner keyseat (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4/2[data-uuid-a6e988fe7a39420e9e4941e3ecff63f0]/8[data-uuid-c95c6a41d85446cda0cdfad764471f38]/26[data-uuid-c6d586a3282b4b838e7c85e0bc07ab8d]/2[data-uuid-e3b4241f4f934700a15ed4c2e174a153]">Table 7-1</a>, p. 398, gives \(K_t = 1.7\) rather than 2.14), a larger diameter at the keyseat, moving the keyseat away from high moment, a finer surface.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Try it: a groove far from the peak">
+  <h2>Q: A retaining-ring groove sits where the moment is 40 percent of the peak. Can it be the weak spot?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l24-deck-groove.png"
+        alt="A shaft with a retaining-ring groove near a bearing and a gear against a well-rounded shoulder at midspan, above its triangular bending-moment diagram; the groove sits at 40 percent of the peak moment"></div>
+    </div>
+    <div class="col narrow" style="flex:0 0 480px">
+      <div class="card"><p>First-pass factors, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4/2[data-uuid-a6e988fe7a39420e9e4941e3ecff63f0]/8[data-uuid-c95c6a41d85446cda0cdfad764471f38]/26[data-uuid-c6d586a3282b4b838e7c85e0bc07ab8d]/2[data-uuid-e3b4241f4f934700a15ed4c2e174a153]">Shigley Table 7-1</a>, in <span class="nw">Section 7-4, p. 398</span>: retaining-ring groove \(K_t = 5.0\); well-rounded shoulder \(K_t = 1.7\). At one diameter, peak stress goes as \(K_tM\); each bar is \(K_tM/M_{\max}\), with \(M_{\max}\) the peak moment, at the shoulder.</p></div>
+      <div class="slider-row"><label for="gr-x">moment at the groove, percent of peak</label><input id="gr-x" type="range" min="0" max="100" step="1" value="40"><span class="val" id="gr-xv">40</span></div>
+      <div class="bars">
+        <div class="bar"><span>groove</span><div class="track"><div class="fill" id="gr-b1" style="background:#b84f32"></div></div><span class="v" id="gr-v1">2.00</span></div>
+        <div class="bar"><span>shoulder</span><div class="track"><div class="fill" id="gr-b2" style="background:#166487"></div></div><span class="v" id="gr-v2">1.70</span></div>
+      </div>
+      <div class="frag a"><p>Yes. At 40 percent, \(5.0(0.40) = 2.0\) against \(1.7\): the groove's peak stress is 18 percent higher. They break even at \(1.7/5.0 = 34\) percent of the peak moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Back to Meudon">
+  <h2>A modern shaft shows the mechanism; the Meudon axle itself can no longer be diagnosed</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.4">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A painting of the Versailles railway disaster of 1842: burning carriages and fleeing passengers</div></div>
+      <p class="credit">Painting: A. Provost, <a href="https://commons.wikimedia.org/wiki/File:A._Provost_-_Versailles_-_Railroad_Disaster.jpg">Versailles, Railroad Disaster</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The worked shaft came with what the 1842 axle lacks: loads, geometry, material data and a corrected \(S_e\).</p></div>
+      <div class="q"><p><b>Q:</b> A shaft breaks in service next year. What do you look at first?</p></div>
+      <div class="frag a"><p>The fracture surface: the origin and the feature it sits on, the beach marks, the final overload. Then the loads and the cycle count, and the method at that feature.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 7-4 runs this method on shafts; Sections 6-9 and 6-10 supply its factors</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Shaft design for stress</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Section 7-4, pp. 392 to 396</a>: Eqs. (7-4) to (7-7), (7-15) and (7-16); <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4/2[data-uuid-a6e988fe7a39420e9e4941e3ecff63f0]/8[data-uuid-c95c6a41d85446cda0cdfad764471f38]/26[data-uuid-c6d586a3282b4b838e7c85e0bc07ab8d]/2[data-uuid-e3b4241f4f934700a15ed4c2e174a153]">Table 7-1, p. 398</a>, for first-pass stress concentrations.</div>
+      <div class="card violet reading"><b>Marin factors</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, pp. 321 to 331</a>, with Table 6-2 (surface) and Table 6-4 (reliability).</div>
+      <div class="card amber reading"><b>Notch sensitivity</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, pp. 332 to 336</a>; shoulder charts in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Table A-15, p. 1060</a>, Figures A-15-8 and A-15-9.</div>
+      <div class="card reading"><b>Combined loading and Goodman</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4">Section 6-16, p. 359</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Section 6-12, pp. 339 to 345</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>At every feature: Marin, notch factors, two von Mises stresses, Goodman</h1>
+  <div style="display:flex;gap:14px;margin-top:22px;max-width:1180px">
+    <div class="card blue" style="flex:1">
+      <div class="eq small">\(S_e = k_a k_b S_e'\)</div>
+      <div class="eq small">\(K_f = 1 + q(K_t - 1)\)</div>
+      <p class="mini">\(k_a\), \(k_b\): surface and size factors. \(q\): notch sensitivity; \(K_t\): chart value.</p>
+    </div>
+    <div class="card violet" style="flex:1.25">
+      <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}, \ \ \sigma_m' = \sqrt{3}K_{fs}\dfrac{16T}{\pi d^3}\)</div>
+      <p class="mini">Rotating shaft, bending moment \(M\) fixed in space, steady torque \(T\), diameter \(d\).</p>
+    </div>
+    <div class="card green" style="flex:1">
+      <div class="eq small">\(\dfrac{1}{n} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
+      <p class="mini">At each feature; the smallest \(n\) governs.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">In class on Wednesday, October 28, another shaft is worked end to end on the whiteboard.</p>
+  <p class="sub" style="font-size:18px;margin-top:6px">For the Week 9 check-in, read this before Monday, October 26 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var s=document.getElementById("gr-x");
+if(!s)return;
+function update(){
+  var x=+s.value/100, g=5.0*x, sh=1.7, top=5.0;
+  document.getElementById("gr-xv").textContent=s.value;
+  document.getElementById("gr-v1").textContent=g.toFixed(2);
+  document.getElementById("gr-v2").textContent=sh.toFixed(2);
+  document.getElementById("gr-b1").style.width=(100*g/top)+"%";
+  document.getElementById("gr-b2").style.width=(100*sh/top)+"%";
+}
+s.addEventListener("input",update);
+s.addEventListener("keydown",function(e){e.stopPropagation();});
+update();
+})();
+</script>
+</body>
+</html>

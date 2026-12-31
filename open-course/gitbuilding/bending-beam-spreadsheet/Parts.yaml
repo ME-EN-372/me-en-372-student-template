@@ -1,0 +1,181 @@
+ChannelBase:
+  Name: Aluminum channel base, ~36 in
+  Description: 'Rigid aluminum U-channel that forms the spine of the kit. The support fixtures
+    clamp anywhere along it, and a stick-on tape measure (or engraved marks) along the lip
+    gives every fixture and gauge a repeatable position coordinate. One per kit; assembled
+    once by the teaching team and reused every semester.
+
+    '
+  Specs:
+    Quantity basis: 1 per kit, and 1 kit per team of 3-4. A section of 90 in teams of 4 needs
+      23 kits; see the kit-count note on the landing page before ordering.
+    Length: ~36 in
+    Section: Aluminum U-channel, >= 1/16 in wall, wide enough for the support fixtures
+    Sourcing: McMaster-Carr architectural 6063 aluminum U-channels, https://www.mcmaster.com/products/u-channels/material~6063-aluminum/
+      (catalogue read from the course account 2026-08-15). Two facts change the order. These
+      are stocked in 4, 8 and 12 ft lengths rather than 36 in, so buy 4 ft and cut. And the
+      cheapest sections have a 3/64 in wall, under the 1/16 in minimum this part specifies,
+      so order from the 1/16 in wall group. The exact section depends on the support-fixture
+      width in the course design files, so pick it against those rather than on price. Position
+      scale from a stick-on adhesive tape measure
+ConfigSupports:
+  Name: Configurable support set (clamped, pinned, roller)
+  Description: "The heart of the kit - a set of fixtures that bolt to the channel base and\
+    \ impose each classic boundary condition on the beam end. \"Clamped\" sandwiches ~1 in\
+    \ of the beam between flat jaws (zero deflection AND zero slope); \"pinned\" holds the\
+    \ beam on a knife-edge with a light keeper so it cannot lift but can rotate; \"roller\"\
+    \ is a bare knife-edge or dowel the beam simply rests on. Laser-cut/\n 3D-printed with\
+    \ engraved position markers per the course design\nfiles.\n"
+  Specs:
+    Quantity basis: 1 per kit, and 1 kit per team of 3-4. A section of 90 in teams of 4 needs
+      23 kits; see the kit-count note on the landing page before ordering.
+    Conditions provided: Clamped, pinned, roller
+    Mounting: Bolts/clamps to the channel base at marked positions
+    Sourcing: BYU Prototyping Lab, fabricated from course design files (~$0 in lab material);
+      ask the teaching team
+PolymerBeams:
+  Name: Polymer beam set (3 stiffnesses)
+  Description: 'Three beams of identical nominal cross-section (~1/4 x 1 x 30 in) cut from
+    polymers with well-separated moduli, e.g. acrylic (*E* ~ 450 ksi, the "stiff" beam), polycarbonate
+    (*E* ~ 345 ksi, "medium"), and HDPE (*E* ~ 115 ksi, "flexible"). Same geometry + different
+    *E* means every deflection difference between beams is a pure material effect. Label the
+    beams STIFF / MEDIUM / FLEX on tape.
+
+    '
+  Specs:
+    Quantity basis: 1 set per kit, and 1 kit per team of 3-4. Only the STIFF (acrylic) and
+      FLEX (HDPE) beams are used by the six prescribed runs; the MEDIUM polycarbonate beam
+      is a spare and an optional third series.
+    Cross-section: ~1/4 in x 1 in (identical for all three)
+    Length: ~30 in
+    Materials: Acrylic (~450 ksi), polycarbonate (~345 ksi), HDPE (~115 ksi)
+  Suppliers:
+    Amazon:
+      PartNo: B06XH12GLT (clear polycarbonate Lexan sheet, 1/4 in, 12 x 48 in, $40.00)
+      Link: https://www.amazon.com/dp/B06XH12GLT
+DialIndicator:
+  Name: Dial indicator, 0.001 in × 0-1 in (×2)
+  Description: 'Two per kit, on stands or printed mounts that clamp to the channel base: Gauge
+    1 at the load point, Gauge 2 at a second marked station. Reading deflection at TWO points
+    per configuration is what lets the spreadsheet check the deflection *shape*, not just
+    its peak. Plunger vertical, pre-compressed about half its travel, bezel zeroed before
+    every run. Half travel, not the ~0.1 in an earlier version said: a top-mounted plunger
+    follows the beam down only as far as it was pushed in, and the flexible-beam runs go past
+    0.6 in.
+
+
+    **Instrument limit:** Travel is the specification that matters here. The 0.200 in / 0.0001
+    in model (Shars 303-3113) reads finer but runs out of travel part way through a beam-deflection
+    test.
+
+    '
+  Specs:
+    Resolution: 0.001 in
+    Travel: 0-1 in
+    Quantity basis: 2 per kit, and 1 kit per team of 3-4, so 46 gauges for a section of 90
+      in teams of 4. This is the most expensive line in the kit and the one to check against
+      lab stock before ordering.
+    Working limit: Use 0.8 in, not the full 1.0 in. Past full travel the plunger stops following
+      the beam while the dial still shows a number. Every run has students compute the expected
+      deflection first for this reason.
+  Suppliers:
+    Amazon:
+      PartNo: B08SR9XJDT (Shars 303-3111B, 1 in travel, 0.001 in graduation, $33.95)
+      Link: https://www.amazon.com/dp/B08SR9XJDT
+    Shars direct:
+      PartNo: 303-3111B, $15.95 direct, cheaper than Amazon for quantity
+      Link: https://www.shars.com/products/measuring/dial-indicators
+    Harbor Freight (in store):
+      PartNo: 1 in. Travel Machinists Dial Indicator, SKU 63521, $19.99, in-store item
+      Link: https://www.harborfreight.com/1-in-travel-machinists-dial-indicator-623.html
+WeightsHangers:
+  Name: Steel weights and hanger set
+  Description: 'Slotted/hooked steel masses (50-500 g) with a hanger that loops over the beam
+    at a marked station. Steel masses (not water bottles) keep the load repeatable to better
+    than the gauges'' resolution.
+
+
+    **Instrument limit:** The set tops out at 500 g. Compute the deflection your longest,
+    most flexible beam reaches at 500 g before ordering: if you need more load you need a
+    second set, not a heavier single mass.
+
+    '
+  Specs:
+    Range: 50-500 g in 50 g steps
+    Includes: Hanger
+    Quantity basis: 1 set per kit, and 1 kit per team of 3-4. One set covers every prescribed
+      run, since 500 g is the largest load called for.
+  Suppliers:
+    Amazon:
+      PartNo: B01EI61QYK (EISCO slotted mass set with hanger, stainless, 500 g, $31.49)
+      Link: https://www.amazon.com/dp/B01EI61QYK
+CClamp:
+  Name: C-clamp, 2 in (×2)
+  Description: 'Clamps the channel base to the table so the kit cannot walk while loading,
+    and provides the clamping force for the "clamped" support jaws if the printed fixture
+    uses a clamp-screw design.
+
+    '
+  Specs:
+    Jaw capacity: 2 in
+    Quantity basis: 2 per kit, and 1 kit per team of 3-4
+  Suppliers:
+    Amazon:
+      PartNo: B0CPHSBKVG (2 in C-clamp set, 4 pc, $12.99)
+      Link: https://www.amazon.com/dp/B0CPHSBKVG
+Caliper:
+  Name: Digital caliper, 6 in
+  Description: 'Measures each beam''s actual *b* and *h* for the spreadsheet inputs. *h* enters
+    as *h*³, measure at three stations and average.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-6 in
+    Resolution: 0.0005 in
+    Quantity basis: 1 per two kits, shared. Each beam is measured once at setup, not during
+      the runs.
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+Spreadsheet:
+  Name: Matched verification spreadsheet (Excel / Google Sheets)
+  Description: 'Instructor-provided workbook that mirrors the kit exactly: you enter beam
+    dimensions, material *E*, support configuration, span, load, and the two gauge positions;
+    it returns the theoretical deflection at both gauge stations from the Table A-9 beam formulas,
+    plus a %-error column against your measurements. One copy per team (laptop or tablet at
+    the station).
+
+    '
+  Specs:
+    Platform: Excel or Google Sheets
+    Quantity basis: 1 copy per team of 3-4, on a team laptop or tablet at the station. Nothing
+      is purchased.
+    Sourcing: Course Canvas page, instructor-provided; download before class (no purchase)
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student, worn from the
+    first load to the last unload. The acrylic beam is the reason: it is brittle, and an over-loaded
+    or scratched acrylic beam cracks rather than bends.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+    Quantity basis: 1 per student, not 1 per kit. A section of 90 needs 90 pairs. The landing
+      page says everyone at the station wears them, and Qty 1 on a line like that orders one
+      pair for the section.
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

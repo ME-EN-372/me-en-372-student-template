@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L12 pre-class: worked deflection and design decisions</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Worked deflection: from table cases to a design decision</h1>
+  <p class="sub">ME EN 372, Lecture 12, pre-class for Wednesday, September 30</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M25 60 H365" stroke="#14203f" stroke-width="8"/>
+    <path d="M25 60 C120 118 270 118 365 60" fill="none" stroke="#166487" stroke-width="7"/>
+    <path d="M25 66 L10 92 H40 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M365 66 L350 92 H380 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <g stroke="#b84f32" stroke-width="3"><path d="M60 20 V50"/><path d="M110 20 V50"/><path d="M160 20 V50"/><path d="M210 20 V50"/><path d="M260 20 V50"/><path d="M310 20 V50"/></g>
+    <path d="M55 20 H315" stroke="#b84f32" stroke-width="3"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Closet rod: the question">
+  <h2>Q: How far does the middle of a loaded closet rod sag?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A closet rod packed with clothes on hangers</div></div>
+      <p class="credit">Photo: Mycaccount, <a href="https://commons.wikimedia.org/wiki/File:Clothes_hanged_inside_a_closet.jpg">Clothes hanged inside a closet</a>, CC BY-SA 4.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>A typical rod</b></p>
+        <p>Aluminum tube, 25 mm outside diameter, 1.5 mm wall, spanning 1.2 m between two brackets, with 15 kg of clothes along it.</p></div>
+      <div class="q"><p><b>Q:</b> Under 1 mm, a few millimeters, or enough to see from across the room? Pick one before advancing.</p></div>
+      <div class="frag a"><p>About 6 mm, roughly span/200: easy to see from across the room. The next two slides show where that number comes from.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Model the rod">
+  <h2>The rod is a simply supported beam carrying a uniform load</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l12-deck-rod-model-step1.png" alt="The rod as a beam on a pin support and a roller support, 1.2 meters apart">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l12-deck-rod-model-step2.png" alt="A uniform load w along the whole span">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l12-deck-rod-model-step3.png" alt="The tube cross section: 25 millimeters outside diameter, 22 millimeters inside">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Why model the brackets as simple supports rather than fixed ends?</p></div>
+      <div class="frag a" data-step="1"><p>A bracket holds the rod up but barely stops its ends from rotating.</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(w = \dfrac{mg}{l} = \dfrac{15(9.81)}{1.2} = 123\ \text{N/m}\)</div>
+        <p class="gloss">\(w\): load per unit length. \(m\): mass of the clothes. \(l\): the span between the brackets.</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq">\(I = \dfrac{\pi(D^4 - d^4)}{64} = 7.68 \times 10^{3}\ \text{mm}^4\)</div>
+        <p class="gloss">\(I\): second-area moment of the tube. \(D\), \(d\): outside and inside diameters. With \(E = 71.7\ \text{GPa}\) for aluminum, \(EI = 550\ \text{N}\cdot\text{m}^2\).</p>
+        <p class="src">\(I\) of a tube: Shigley Table A-18; \(E\): Shigley Table A-5, both in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4">Appendix A</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="The clothes alone">
+  <h2>The clothes alone sag the rod 6.0 mm at midspan</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l12-deck-rod-sag-step1.png" alt="The loaded rod above empty axes; x runs from the left bracket">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l12-deck-rod-sag-step2.png" alt="The vertical axis is the deflection y, positive upward">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l12-deck-rod-sag-step3.png" alt="The sag curve, deepest at midspan">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l12-deck-rod-sag-step4.png" alt="The sag curve, minus 6.0 millimeters at midspan">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Where along the rod is the sag largest?</p></div>
+      <p class="frag gloss" data-step="1">\(x\): distance from the left bracket. \(y\): deflection, positive upward, as in Shigley, so a sag is negative.</p>
+      <div class="frag a" data-step="2"><p>At midspan, halfway between the brackets.</p></div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq">\(y_{\max} = -\dfrac{5wl^4}{384EI}\)</div>
+        <div class="eq small">\(= -\dfrac{5(123)(1.2)^4}{384(550)}\ \text{m} = -6.0\ \text{mm}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a>, simple supports, uniform load</p>
+      </div>
+      <div class="frag callout" data-step="3"><p>That is \(l/200\): the tube is far from breaking, but you can see the sag.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Add a garment bag">
+  <h2>A 12 kg garment bag at midspan adds 7.7 mm, for 13.7 mm in all</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l12-deck-rod-superposition-step1.png" alt="The sag from the clothes alone">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l12-deck-rod-superposition-step2.png" alt="The rod with only the garment bag at midspan, and its sag alone">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l12-deck-rod-superposition-step3.png" alt="Both loads on the rod: the two sags add at midspan">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l12-deck-rod-superposition-step4.png" alt="Clothes alone minus 6.0, bag alone minus 7.7, both minus 13.7 millimeters">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The clothes alone give \(-6.0\) mm and the bag alone \(-7.7\) mm. With both on?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(y_F = -\dfrac{Fl^3}{48EI}\)</div>
+        <div class="eq small">\(= -\dfrac{118(1.2)^3}{48(550)}\ \text{m} = -7.7\ \text{mm}\)</div>
+        <p class="gloss">\(F = mg = 12(9.81) = 118\ \text{N}\): the bag, at midspan.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a>, simple supports, center load</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(y = y_w + y_F\)</div>
+        <div class="eq small">\(= -6.0 + (-7.7) = -13.7\ \text{mm}\)</div>
+        <p class="gloss">\(y_w\), \(y_F\): the sag from the clothes alone and from the bag alone.</p>
+      </div>
+      <div class="frag card amber" data-step="3"><p>Adding holds while the tube is linear elastic and the sag is small. If the clothes slide toward the middle, the load itself has changed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="A stiffer tube">
+  <h2>A 32 mm tube with the same wall cuts the sag from 13.7 mm to 6.3 mm</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l12-deck-tube-compare-step0.png" alt="Empty bar chart of downward midspan sag">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l12-deck-tube-compare-step1.png" alt="25 millimeter tube: 13.7 millimeters of sag">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l12-deck-tube-compare-step2.png" alt="32 millimeter tube: 6.3 millimeters; I grows 2.2 times">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l12-deck-tube-compare-step3.png" alt="Both bars">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Keep the 1.5 mm wall and grow the outside diameter from 25 to 32 mm. How much less sag?</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(I_{32} = \dfrac{\pi(32^4 - 29^4)}{64} = 1.68 \times 10^{4}\ \text{mm}^4\)</div>
+        <div class="eq small">\(I_{32} = 2.2\,I_{25}\)</div>
+        <div class="eq small">\(y = -13.7/2.2 = -6.3\ \text{mm}\)</div>
+        <p class="gloss">Every term in \(y\) has \(EI\) in the denominator, so the sag falls by the factor \(I\) grows by.</p>
+      </div>
+      <div class="frag a" data-step="3"><p>The cost: 30 percent more aluminum per meter for 2.2 times the stiffness.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="A load that is not at the tip">
+  <h2>When the load is not at the tip, the arm beyond it stays straight</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l12-deck-tangent-step1.png" alt="The bracket arm with its load F at x equals a, short of the tip">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l12-deck-tangent-step2.png" alt="From the wall to the load, the arm curves">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l12-deck-tangent-step3.png" alt="Beyond the load, the arm is a straight line">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l12-deck-tangent-step4.png" alt="Deflection minus 0.39 millimeters at the load and minus 0.67 millimeters at the tip">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Move the steel bracket arm's 400 N load in to 0.4 m from the wall. What shape is the arm beyond the load?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(y(a) = -\dfrac{Fa^3}{3EI}, \qquad \theta(a) = -\dfrac{Fa^2}{2EI}\)</div>
+        <p class="gloss">\(a\): distance from the wall to the load. \(\theta = dy/dx\): the slope. The part from the wall to the load is a cantilever of length \(a\) with \(F\) at its end.</p>
+      </div>
+      <div class="frag a" data-step="2"><p>Straight: beyond the load \(M = 0\), so \(d^2y/dx^2 = 0\).</p></div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq">\(y(l) = y(a) + \theta(a)(l - a) = \dfrac{Fa^2(a - 3l)}{6EI}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a>, cantilever with intermediate load</p>
+      </div>
+      <div class="frag callout" data-step="4"><div class="eq small">\(y(l) = -0.39 + (-1.45 \times 10^{-3})(200)\)</div>
+        <div class="eq small">\(= -0.67\ \text{mm}\)</div>
+        <p class="mini">\(F = 400\ \text{N}\), \(a = 0.4\ \text{m}\), \(l = 0.6\ \text{m}\), \(EI = 22.1\ \text{kN}\cdot\text{m}^2\). Setting \(a = l\) gives back \(-Fl^3/(3EI)\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Predict the acrylic beam">
+  <h2>Predict how far a small acrylic beam drops before anyone measures it</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l12-deck-gauge-setup.png"
+        alt="An acrylic beam, 25 by 6 millimeters, simply supported over 400 millimeters, with a 10 newton load at midspan and a dial gauge above it"></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>\(E \approx 3.2\ \text{GPa}\) for acrylic; \(F = 10\ \text{N}\), about 1 kg.</p></div>
+      <div class="q"><p><b>Q:</b> How far will the middle of the beam drop? Work it out before advancing.</p></div>
+      <div class="frag eqblock">
+        <div class="eq">\(I = \dfrac{bh^3}{12} = \dfrac{25(6)^3}{12} = 450\ \text{mm}^4\)</div>
+        <p class="gloss">\(b\): width. \(h\): thickness, in the direction of the load.</p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq">\(y_{\max} = -\dfrac{Fl^3}{48EI}\)</div>
+        <div class="eq small">\(= -\dfrac{10(0.4)^3}{48(3.2 \times 10^9)(4.5 \times 10^{-10})}\ \text{m}\)</div>
+        <div class="eq small">\(= -9.3\ \text{mm}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9</a>, simple supports, center load</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="When the reading differs">
+  <h2>The modulus of acrylic alone can move the prediction by more than a millimeter</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l12-deck-modulus-step1.png" alt="Empty axes: predicted midspan deflection against the modulus E">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l12-deck-modulus-step2.png" alt="The prediction against E, minus 9.3 millimeters at 3.2 gigapascals">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l12-deck-modulus-step3.png" alt="The published range of E for acrylic, 2.8 to 3.3 gigapascals, shaded">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l12-deck-modulus-step4.png" alt="Across that range the prediction runs from minus 9.0 to minus 10.6 millimeters">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Suppose a dial gauge reads 10.2 mm. Is the model wrong?</p></div>
+      <div class="frag a" data-step="3"><p>Not necessarily. \(E = 2.9\ \text{GPa}\), inside the published range, predicts 10.2 mm. Check the span and the mass first, then the modulus.</p></div>
+      <div class="frag card" data-step="3"><p>Smaller effects: the supports are not knife edges, and the gauge presses on the beam with a small force of its own.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Choosing the method">
+  <h2>Default to superposition; integrate when the table cannot build the beam</h2>
+  <div class="body">
+    <div class="col">
+      <table>
+        <thead><tr><th>Method</th><th>Best when</th><th>Watch out</th></tr></thead>
+        <tbody>
+          <tr class="frag"><td>Integration</td><td>You need the whole curve \(y(x)\)</td><td>Constants and segments multiply</td></tr>
+          <tr class="frag"><td>Superposition with Table A-9</td><td>You need \(y\) at one point</td><td>Linear and small deflections only</td></tr>
+        </tbody>
+      </table>
+      <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4">Shigley Section 4-5, p. 187</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a></p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> A cantilever bracket carries two loads, at 0.2 m and 0.5 m from the wall. You need the tip deflection. Which method?</p></div>
+      <div class="frag a"><p>Superposition: two Table A-9 cantilever cases, each carried to the tip along its straight tangent, then added.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 4-5 carries superposition through to a design decision</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Superposition</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4">Section 4-5, pp. 187 to 189</a>, with worked Examples <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4/4[data-uuid-63c579043f7c4a43a2e93d0088c7385b]/10[data-uuid-6165310aae5a4f539cbc8ee8fe8959a2]/2[data-uuid-c176317c087b448298a89787ed74fe99]/1:9[e%204%2C%E2%80%932]">4-2</a>, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4/4[data-uuid-63c579043f7c4a43a2e93d0088c7385b]/18[data-uuid-30a43377afbd483fbbc4e96f50b0703b]/2[data-uuid-3ea347b13dc14927b6fe25026d291dfb]/1:9[e%204%2C%E2%80%933]">4-3</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4/4[data-uuid-63c579043f7c4a43a2e93d0088c7385b]/22[data-uuid-4ea4b0e8ef3542eb989ddf89c96beef3]/2[data-uuid-1334b421f8d54d9b9fc0a79b664339db]/1:9[e%204%2C%E2%80%934]">4-4</a>.</div>
+      <div class="card violet reading"><b>A uniform load plus a second load</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4/4[data-uuid-63c579043f7c4a43a2e93d0088c7385b]/18[data-uuid-30a43377afbd483fbbc4e96f50b0703b]/6[data-uuid-d55d2f7144ce4dbeb34d671770926bc0]/4/2[data-uuid-3bd3837b4533405ea02fdff69e545c20]/4/3:22[ly%20%2Cdis]">Figure 4-4, p. 188</a>: the uniform load solved on its own, then the rest added.</div>
+      <div class="card amber reading"><b>Standard beam cases</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a>.</div>
+      <div class="card reading"><b>Stiffness as a spring rate</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/166[data-uuid-721353a9321c4ceca3abd01d2955cc20]!/4">Section 4-1, p. 180</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Add table cases, extend them with geometry, then decide</h1>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1100px">
+    <div class="card blue" style="flex:1">
+      <div class="eq">\(y = y_1 + y_2 + \cdots\)</div>
+      <p class="mini">Add signed deflections at the same point. \(y_1\), \(y_2\): each load case alone.</p>
+    </div>
+    <div class="card violet" style="flex:1">
+      <div class="eq">\(y(l) = y(a) + \theta(a)(l - a)\)</div>
+      <p class="mini">Beyond the last load the beam is straight.</p>
+    </div>
+    <div class="card green" style="flex:1">
+      <div class="eq">\(y \propto \dfrac{1}{EI}\)</div>
+      <p class="mini">Stiffness is a design choice: change \(I\) to change the sag.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">For the Week 5 check-in, read this before Monday, September 28 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>

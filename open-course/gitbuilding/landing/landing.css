@@ -1,0 +1,300 @@
+/* Landing page for the ME EN 372 tutorial hub. BYU brand colors
+   (https://brand.byu.edu/colors): Navy #002E5D, Royal #0047BA.
+
+   Layout is a thumbnail gallery with two orderings of the same cards —
+   "by sequence" (exam window -> week, the student reading order) and
+   "by learning outcome". Both are rendered server-side; the toggle only flips
+   which one is displayed, so the page needs no framework and works with
+   JavaScript disabled (the default view is simply the one that stays). */
+
+:root {
+    --byu-navy: #002E5D;
+    --byu-royal: #0047BA;
+    --byu-tint: #D8E4F0;
+    --ink: #141414;
+    --muted: #5c5c5c;
+    --rule: #e2e2e2;
+
+    /* One hue per learning outcome, used for the chip on every card. Chosen
+       for adequate contrast on white at 0.78rem and distinguishable for the
+       most common color-vision deficiencies; the chip always carries its text
+       label too, so color is never the only signal. */
+    --lo1: #0047BA;
+    --lo2: #B3242B;
+    --lo3: #0B6E4F;
+    --lo4: #8A4B00;
+    --lo5: #6A2C91;
+    --lo6: #005E7C;
+    --lo7: #7A5C00;
+    --lo8: #333F48;
+    --lo9: #A03E7A;
+
+    /* Two kinds of card, and a student has to tell them apart at a glance: a
+       Thursday lab is a scheduled computer-lab session you attend, while a
+       hands-on activity is a demo you meet in class or can run on your own.
+       The card border carries it. Navy against amber is the blue/orange axis,
+       which is the pair that survives every common color-vision deficiency,
+       and the first chip on every card says which it is in words, so the
+       color is a shortcut rather than the only signal. */
+    --kind-lab: #002E5D;
+    --kind-activity: #8A4B00;
+    --lome: #4A5A2B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "HCo Ringside Narrow SSm", "Gotham", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fafafa;
+}
+
+header {
+    background: var(--byu-navy);
+    color: #fff;
+    padding: 2rem 1.5rem;
+}
+
+.header-inner {
+    max-width: 72rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.monogram { height: 3.5rem; }
+
+header h1 { margin: 0; font-size: 1.6rem; }
+
+.tagline { margin: 0.3rem 0 0; color: var(--byu-tint); }
+
+main {
+    max-width: 72rem;
+    margin: 1.5rem auto 0;
+    padding: 0 1.5rem;
+}
+
+/* ---- start-here nudge -------------------------------------------------- */
+
+.intro {
+    margin: 0 0 1.25rem;
+    max-width: 46rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+/* ---- sort toggle ------------------------------------------------------ */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.controls .label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-right: 0.25rem;
+}
+
+.controls button {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--byu-royal);
+    background: #fff;
+    border: 1px solid var(--byu-royal);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    cursor: pointer;
+}
+
+.controls button[aria-pressed="true"] {
+    background: var(--byu-royal);
+    color: #fff;
+}
+
+.controls button:focus-visible { outline: 3px solid #f0ad00; outline-offset: 2px; }
+
+/* Only one view is shown at a time; JS flips the body class. */
+body.view-outcome .view-sequence,
+body.view-sequence .view-outcome { display: none; }
+
+/* ---- section headings ------------------------------------------------- */
+
+.block { margin: 0 0 2.25rem; }
+
+.block > h2 {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+    color: var(--byu-navy);
+}
+
+.block > .block-sub {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.block > h2::after {
+    content: "";
+    display: block;
+    height: 3px;
+    background: var(--byu-tint);
+    margin-top: 0.4rem;
+}
+
+/* One heading per week inside an exam window, so week 1 reads as separate from
+   week 2 the way the Canvas modules do. It also carries the #wk<N> anchor the
+   Canvas module items link to, so scroll-margin keeps it clear of the top. */
+.week-head {
+    margin: 1.1rem 0 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--byu-royal);
+    letter-spacing: 0.01em;
+    border-left: 4px solid var(--byu-tint);
+    padding-left: 0.55rem;
+    scroll-margin-top: 1rem;
+}
+
+.block > h3.week-head:first-of-type { margin-top: 0.35rem; }
+
+/* ---- gallery ---------------------------------------------------------- */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+    gap: 1.1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.legend {
+    margin: 0 0 1.1rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.legend strong { color: var(--ink); }
+
+.key {
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 3px;
+    vertical-align: -1px;
+    margin-right: 0.15rem;
+}
+
+.key-lab { border: 2px solid var(--kind-lab); }
+
+.key-activity { border: 2px solid var(--kind-activity); }
+
+.card-lab { border: 2px solid var(--kind-lab); }
+
+.card-activity { border: 2px solid var(--kind-activity); }
+
+.card:hover { border-color: var(--byu-royal); }
+
+.card .thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    object-fit: cover;
+    background: var(--byu-tint);
+    border-bottom: 1px solid var(--rule);
+}
+
+.card-body { padding: 0.75rem 0.9rem 0.9rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+
+.card h3 { margin: 0; font-size: 0.98rem; line-height: 1.3; }
+
+.card h3 a { color: var(--byu-navy); text-decoration: none; }
+
+.card h3 a:hover { color: var(--byu-royal); text-decoration: underline; }
+
+/* Make the whole card clickable without nesting interactive elements. */
+.card h3 a::after { content: ""; position: absolute; inset: 0; }
+.card { position: relative; }
+
+.meta { font-size: 0.76rem; color: var(--muted); margin: 0.35rem 0 0; }
+
+.blurb {
+    margin: 0.35rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: auto; padding-top: 0.4rem; }
+
+.chip {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    white-space: nowrap;
+}
+
+.chip.lo1 { background: var(--lo1); }
+.chip.lo2 { background: var(--lo2); }
+.chip.lo3 { background: var(--lo3); }
+.chip.lo4 { background: var(--lo4); }
+.chip.lo5 { background: var(--lo5); }
+.chip.lo6 { background: var(--lo6); }
+.chip.lo7 { background: var(--lo7); }
+.chip.lo8 { background: var(--lo8); }
+.chip.lo9 { background: var(--lo9); }
+.chip.lome { background: var(--lome); }
+
+.chip.kind-lab { background: var(--kind-lab); }
+
+.chip.kind-activity { background: var(--kind-activity); }
+
+.chip.week {
+    background: #fff;
+    color: var(--muted);
+    border: 1px solid var(--rule);
+    font-weight: 600;
+}
+
+.chip.draft { background: #f0ad00; color: var(--ink); }
+
+.chip.reference { background: #fff; color: #8a6d1a; border: 1px solid #e3cf9a; }
+
+footer {
+    max-width: 72rem;
+    margin: 2rem auto 3rem;
+    padding: 1.25rem 1.5rem 0;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+footer a { color: var(--byu-royal); }
+
+@media (max-width: 32rem) {
+    .header-inner { gap: 0.8rem; }
+    header h1 { font-size: 1.25rem; }
+    .gallery { grid-template-columns: 1fr; }
+}

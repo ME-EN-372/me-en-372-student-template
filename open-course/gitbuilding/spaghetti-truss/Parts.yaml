@@ -1,0 +1,189 @@
+Spaghetti:
+  Name: Spaghetti (standard supermarket spaghetti, e.g., Barilla No. 5)
+  Description: 'The structural stock: every member of the truss is one or more strands of
+    dry spaghetti. A standard strand is ~10 in long and ~0.07 in (1.8 mm) in diameter. One
+    1 lb box supplies roughly 6-8 teams with generous scrap allowance; buy 4 boxes per 30-student
+    section (~$7/semester, per the course BOM). Any standard round spaghetti works, avoid
+    thin spaghettini (buckles too easily) and flat linguine (asymmetric *I*).
+
+    '
+  Specs:
+    Strand diameter: ~0.07 in (1.7-1.9 mm)
+    Strand length: ~10 in
+    I (single strand): ~1.2 × 10⁻⁶ in⁴
+    E (dry pasta): ~0.5 × 10⁶ psi
+  Suppliers:
+    Walmart:
+      PartNo: Barilla Spaghetti No. 5, 1 lb box (~$1.78; course BOM Tier-1 item 7)
+      Link: https://www.walmart.com/ip/Barilla-Spaghetti-No-5-1-lb/10317618
+HotGlueGun:
+  Name: Mini hot glue gun (low-temperature)
+  Description: 'One per team for joining members. Use a **low-temperature** mini gun, it is
+    cooler-running (fewer burns) and still far stronger than the pasta it joins. Often already
+    available in the department; the course BOM budgets ~$10 each (e.g., an Elmer''s CraftBond
+    mini gun).
+
+    '
+  Specs:
+    Type: Mini, low-temperature (or dual-temp set to low)
+    Stick size: mini (0.27 in)
+  Suppliers:
+    Amazon:
+      PartNo: search "Elmer's CraftBond mini hot glue gun" or any low-temp mini glue gun (~$10)
+GlueSticks:
+  Name: Mini hot glue sticks (all-temperature)
+  Description: 'Consumable glue for the guns. One 100-pack covers a full semester of truss
+    builds (~2-4 sticks per team).
+
+    '
+  Specs:
+    Size: mini (0.27 in dia × 4 in)
+    Type: all-temperature
+  Suppliers:
+    Amazon:
+      PartNo: B003JZII34 (Surebonder mini hot glue sticks, $5.97)
+      Link: https://www.amazon.com/dp/B003JZII34
+TackyGlue:
+  Name: Aleene's Original Tacky Glue (alternative adhesive)
+  Description: 'Cheaper, burn-free alternative to hot glue with one big catch: it needs hours
+    to cure. If you use tacky glue, teams build their trusses **one class period ahead** and
+    test in the next session. Hot glue is the default for the single-45-minute format.
+
+    '
+  Specs:
+    Size: 4 oz bottle
+    Cure: several hours to overnight (pre-build required)
+  Suppliers:
+    Amazon:
+      PartNo: B00178QQJI (Aleene's Original Tacky Glue, 4 oz, ~$3.97; course BOM Tier-1 item
+        8)
+      Link: https://www.amazon.com/Aleenes-Original-Tacky-Glue-Ounce/dp/B00178QQJI
+KitchenScale:
+  Name: Digital kitchen scale (gram resolution)
+  Description: 'Used twice: to weigh each finished truss (for the load-to-weight score) and
+    to weigh the loading platform + weights after failure (to get the peak load). Any flat-platform
+    digital kitchen scale with 1 g resolution works; one scale per 2-3 teams, passed around.
+    Same scale as the ruler-buckling lab.
+
+
+    **Instrument limit:** This is the instrument for loading a solid column in compression.
+    It is not interchangeable with the luggage scale, which cannot be pressed on.
+
+    '
+  Specs:
+    Range: ≥ 5 kg
+    Resolution: 1 g
+    Tare: required
+  Suppliers:
+    Amazon:
+      PartNo: B0BTSJK226 (Mik-Nana 10 kg / 22 lb digital kitchen scale, $9.98)
+      Link: https://www.amazon.com/dp/B0BTSJK226
+Ruler12in:
+  Name: 12-inch metal ruler
+  Description: 'For measuring member lengths during design and build, and for measuring the
+    truss span and height. One per team; the course already stocks a 10-pack for the ruler-buckling
+    activity.
+
+    '
+  Specs:
+    Length: 12 in
+    Material: stainless steel
+  Suppliers:
+    Amazon:
+      PartNo: B0CWGWW2W9 (LEXININ 12 in stainless ruler, 10-pack, $13.49)
+      Link: https://www.amazon.com/dp/B0CWGWW2W9
+LoadingPlatform:
+  Name: Loading platform (small board or hardcover book)
+  Description: 'A rigid flat plate that sits on the truss''s top joint(s) and carries the
+    stacked weights, so the load enters the truss at a defined central point. A paperback-sized
+    scrap of plywood or hardboard, a small hardcover book, or a sturdy plastic plate all work.
+    Mark its center; weigh it before testing (its weight counts as applied load).
+
+    '
+  Specs:
+    Size: roughly 6 × 6 in to 8 × 10 in
+    Requirement: rigid and flat; known weight
+  Suppliers:
+    Scrap / household:
+      PartNo: scrap plywood or hardboard from the BYU Prototyping Lab off-cut bin, or any
+        hardcover book, no purchase needed
+Weights:
+  Name: Loading weights (sand bottles, coins, or calibrated masses)
+  Description: 'Anything stackable with known or measurable weight: sealed water/sand bottles
+    (weigh them on the kitchen scale first), rolls of coins, or lab calibration masses. Increments
+    of 50-200 g give a good failure resolution; have ~3-5 kg total per loading station. A
+    labeled 1 kg calibration mass doubles as a scale check.
+
+    '
+  Specs:
+    Increment: 50-200 g pieces preferred
+    Total per station: 3-5 kg
+  Suppliers:
+    Household:
+      PartNo: filled water bottles, sand in zip bags, or rolls of coins, weigh each piece
+        on the kitchen scale and label it
+    Uline:
+      PartNo: S-15292 (Stainless Steel Weight, 1 kg, ASTM Class 5, $88, optional traceable
+        option shared with the ruler-buckling lab)
+      Link: https://www.uline.com/Product/Detail/S-15292/Scale-Accessories/Stainless-Steel-Weight-Class-5-1-kg
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1, clear lens)
+  Description: 'Dry spaghetti fails by snapping, and fragments fly, everyone at the loading
+    station wears eye protection during testing.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1
+    Lens: polycarbonate, clear
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+CatchBox:
+  Name: Catch box
+  Description: 'Sits in the gap under the loading platform so the weights that come down
+    when the truss collapses land in it rather than on the floor. The load-test step
+    installs it before any load goes on; it was previously named in the prose and absent
+    from the bill of materials. A cardboard box with a folded towel in it is enough.
+
+
+    **Quantity basis: 1 per loading station**, reusable.
+
+    '
+  Specs:
+    Type: Rigid open box, padded
+    Quantity basis: 1 per loading station, reusable
+SupportBlocks:
+  Name: Support blocks
+  Description: 'Two blocks of known, equal height that carry the truss ends over a measured
+    clear span. Spanning "two desks" sets neither the span nor the height and does not
+    survive a room whose desks are joined. Blocks make the span a number the team can
+    record with its result.
+
+
+    **Quantity basis: 2 per loading station.** Any equal pair of wood blocks or textbooks
+    of matched height, measured once and labeled.
+
+    '
+  Specs:
+    Requirement: Equal height, stable, span measured and recorded
+    Quantity basis: 2 per loading station
+LoadingTray:
+  Name: Loading tray with a lip
+  Description: 'Holds the stacked weights on top of the loading platform. It needs a
+    **lip**: loose weights stacked on a flat plate slide off when the truss buckles out of
+    plane, which is the direction it usually goes, and a sliding stack changes the load
+    while it falls. A shallow tray, a small bucket, or a tray with a raised edge all work.
+
+
+    **Quantity basis: 1 per loading station.**
+
+    '
+  Specs:
+    Feature: Raised lip so the load cannot slide off during out-of-plane buckling
+    Quantity basis: 1 per loading station

@@ -1,0 +1,163 @@
+PVCPipe:
+  Name: 3/4-inch schedule 40 PVC pipe
+  Description: 'The column specimen. Standard 3/4-inch schedule 40 PVC has OD = 1.050 in and
+    an average ID of 0.804 in (the manufacturer charts'' average; walls vary between runs, so
+    measure the pipe you cut), giving *I* = 0.0392 in⁴, the geometry every prediction in this
+    demo is based on. Buy two 10 ft sticks: the 48 in, 42 in, 36 in, and 24 in test lengths
+    total 150 in, more than one stick, and the second stick''s remainder makes spare 48 in
+    and 36 in pipes. Replace kinked pipes each semester (~$5/semester).
+
+    '
+  Specs:
+    Nominal size: 3/4 in schedule 40
+    OD: 1.050 in
+    ID: 0.804 in (average; measure your pipe)
+    I: 0.0392 in⁴
+    E: ~400 × 10³ psi (rigid PVC)
+    Test lengths: 24, 36, 42, 48 in
+  Suppliers:
+    Home Depot:
+      PartNo: In-store plumbing aisle, search "3/4 in x 10 ft PVC schedule 40 pipe" (~$7,
+        $9 per 10 ft stick; same-day pickup at the Orem store)
+    Course BOM alternate:
+      PartNo: The course bill of materials stocks 1/2 in schedule 40 (Charlotte Pipe, ~$5.46
+        per 10 ft) for other activities. It works for this demo too, but recompute with OD
+        = 0.840 in, ID = 0.622 in, I = 0.0171 in⁴, the buckling loads drop by more than half.
+      Link: https://www.homedepot.com/p/Charlotte-Pipe-1-2-in-x-10-ft-PVC-Schedule-40-Plain-End-Pipe-PVC-04005-0600/100348471
+Calipers:
+  Name: Calipers (6 in, dial or digital)
+  Description: 'Used once, in the one-time preparation, to measure the outside diameter and
+    wall thickness of the pipes actually cut, at three places on each pipe. The prediction
+    table''s ID is a manufacturer average and *I* goes as the fourth power of diameter, so
+    the measured geometry is what the predictions should use. Any 6 in dial or digital
+    caliper already in the lab works; the BYU Prototyping Lab has several.
+
+    '
+  Specs:
+    Range: 0-6 in
+    Resolution: 0.001 in (0.02 mm)
+PVCCutter:
+  Name: PVC pipe cutter or hacksaw
+  Description: 'Used once, before class, to cut the two 10 ft sticks into the four test lengths.
+    A ratcheting PVC cutter gives clean square ends; a hacksaw plus a quick file to deburr
+    works equally well. The BYU Prototyping Lab has both.
+
+    '
+  Specs:
+    Capacity: up to 1-1/4 in pipe
+  Suppliers:
+    Home Depot:
+      PartNo: search "ratcheting PVC pipe cutter" (~$10, $15), or use any hacksaw already
+        in the lab
+PVCCap:
+  Name: 3/4-inch PVC cap (load fitting)
+  Description: 'A slip cap for the top of the pipe. Drill a 1/4 in hole through the center
+    of the cap''s flat top and bolt the eye bolt through it, this puts the luggage-scale pull
+    exactly on the pipe centerline. One cap serves all four pipe lengths (press it on by
+    hand; do not glue it).
+
+    '
+  Specs:
+    Size: 3/4 in slip (socket) cap
+    Center hole: 1/4 in drilled
+  Suppliers:
+    Home Depot:
+      PartNo: In-store plumbing aisle, search "3/4 in PVC cap slip" (~$1 each)
+EyeBolt:
+  Name: 1/4-inch eye bolt with nut and washers
+  Description: 'Bolted through the center of the PVC cap; the luggage-scale hook or strap
+    clips into the eye so the pull is axial. Any 1/4 in eye bolt about 1-2 in long works.
+
+    '
+  Specs:
+    Thread: 1/4-20
+    Length: 1-2 in
+    Hardware: nut + 2 washers
+  Suppliers:
+    Home Depot:
+      PartNo: In-store hardware aisle, search "1/4 in eye bolt with nut" (~$1.50 each)
+LuggageScale:
+  Name: Digital luggage scale (110 lb / 50 kg)
+  Description: 'Measures the applied axial load. A hanging luggage scale reads the tension
+    in its strap, and the strap tension pulling the pipe top down equals the compression in
+    the pipe. Use one with a peak-hold / data-lock feature so the maximum reading at the buckling
+    instant is captured automatically. The Etekcity unit is the course-BOM validated option.
+
+
+    **Instrument limit:** Reads tension only, and its display lock waits for the reading to
+    settle, so it is NOT a transient peak-capture instrument. Any test that needs the force
+    at a sudden failure must be filmed and read back frame by frame.
+
+    '
+  Specs:
+    Capacity: 110 lb / 50 kg
+    Resolution: 0.1 lb
+    Feature: peak-hold (data lock) strongly recommended
+  Suppliers:
+    Amazon:
+      PartNo: B00NW62PCA (Etekcity 110 lb hanging luggage scale, $11.98)
+      Link: https://www.amazon.com/dp/B00NW62PCA
+CClamp:
+  Name: 2-inch C-clamp (pair)
+  Description: 'Two small C-clamps grip the pipe against the desk edge for the fixed-end (cantilever)
+    comparison in Step 4. The Pony 4-pack is the course-BOM item shared with the beam-bending
+    and ruler-buckling activities.
+
+    '
+  Specs:
+    Jaw capacity: 2 in
+  Suppliers:
+    Amazon:
+      PartNo: B0CPHSBKVG (2 in C-clamp set, 4 pc, $12.99)
+      Link: https://www.amazon.com/dp/B0CPHSBKVG
+DuctTape:
+  Name: Duct tape (roll)
+  Description: 'A tab of tape, sticky side up, keeps the pipe''s bottom end from skating on
+    smooth floors. It is not the Step 4 mid-span brace: tape only pulls, so a tape tether
+    cannot restrain a pipe in both transverse directions (see the brace fixture entry). One
+    roll is shared across the class for many semesters.
+
+    '
+  Specs:
+    Width: ~1.9 in
+    Type: standard cloth duct tape
+  Suppliers:
+    Home Depot:
+      PartNo: In-store paint aisle, search "duct tape" (~$5, $7 per roll; any brand)
+BraceFixture:
+  Name: Mid-span brace fixture
+  Description: 'A rigid, secured lateral guide at mid-span for the second-mode extension in
+    Step 4: a ring or a pair of low-friction posts that stops the pipe translating **in both
+    transverse directions** while leaving it free to rotate and to move along its axis. Bolted
+    or clamped to a fixed bench, not taped to whatever is nearby.
+
+
+    **A one-sided tape tether is not this.** Tape only pulls, so it restrains one direction
+    only, and a round pipe is free to buckle into the direction the tape does not cover, at
+    its ordinary first-mode load. If the brace does not constrain both directions, the
+    demonstration shows nothing.
+
+    '
+  Specs:
+    Constraint: Blocks lateral translation in both transverse directions; permits rotation
+      and axial motion
+    Mounting: Bolted or clamped to a fixed bench
+    Sourcing: Shop-made, reusable; one per section
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1, clear lens)
+  Description: 'For the demonstrator and every student in the first two rows. A buckling pipe
+    stores elastic energy and can whip sideways or skate off its base when it lets go.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1
+    Lens: Polycarbonate, clear
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

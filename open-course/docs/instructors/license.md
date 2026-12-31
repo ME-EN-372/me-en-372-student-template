@@ -1,0 +1,33 @@
+# License and credits
+
+This page states the proposed licensing. It takes effect when the instructor
+confirms that BYU allows the course to be licensed this way.
+
+| What | License |
+|---|---|
+| Course content in `open-course/`: pages, homework, keys, lab handouts and keys, exams and exam keys, presentations, original figures | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) |
+| Code in `open-course/`: figure scripts, number checks, the site hook and checker, the tutorial builder | [MIT](https://opensource.org/license/mit) |
+| The student template on the repository's `main` branch | Its own terms, in `TEMPLATE-LICENSE.md` (MIT for the scaffolding; students own their work) |
+| Third-party images and figures | Each keeps its own license, named next to it on the page where it appears. Photographs under a ShareAlike license (CC BY-SA), and the course's labeled or cropped versions of them, stay under that license |
+| The BYU name, monogram and colors | Trademarks of Brigham Young University; not licensed by anything here |
+
+The license files sit in `open-course/` rather than at the top of the
+repository because a top-level `LICENSE` would be copied into every student
+repository made from the template, where it would claim a license over the
+students' own work.
+
+## How to credit
+
+> ME EN 372 Machine Design, Brigham Young University, Fall 2026, used under
+> CC BY 4.0. Changes were made.
+
+Drop "Changes were made." if you copied the material unchanged.
+
+## Textbook
+
+The course follows Shigley's *Mechanical Engineering Design* (Budynas and
+Nisbett, McGraw Hill). Pages cite it by section and printed page; the links
+open BYU's licensed online copy and need that access, while the section and
+page work in any copy. The publication filter withholds pages that reproduce
+the book's text, figures, tables or problem statements; if you find one that
+slipped through, open an issue and it will be taken down.

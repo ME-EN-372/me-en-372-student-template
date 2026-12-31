@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L25 pre-class: cumulative damage and Miner's rule</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+
+<style>
+.gloss a{color:inherit}
+.card a,.a a,.q a,.callout a{color:inherit}
+.nw{white-space:nowrap}
+.eqblock .eq+.eq{margin-top:5px}
+table.num td,table.num th{text-align:center}
+table.num td:first-child{text-align:left}
+table.num{font-size:17px}
+table.num td,table.num th{padding:7px 9px}
+.slider-row{display:grid;grid-template-columns:200px 1fr 64px;align-items:center;gap:10px}
+.slider-row label{font-size:17px}
+.slider-row .val{font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+.slider-row input[type=range]{width:100%;accent-color:#7252a6}
+.stack{position:relative;height:46px;background:#f0f3f8;border-radius:6px;margin:8px 0 4px}
+.stack .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;overflow:hidden}
+.stack .one{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed #14203f}
+.readout{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.readout .metric strong{font-size:24px}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Cumulative damage: Miner's rule adds up the fraction of life each load level uses</h1>
+  <p class="sub">ME EN 372, Lecture 25, pre-class for Friday, October 30</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <rect x="20" y="70" width="95" height="40" fill="#b84f32"/>
+    <rect x="115" y="70" width="120" height="40" fill="#7252a6"/>
+    <rect x="20" y="70" width="340" height="40" fill="none" stroke="#14203f" stroke-width="3"/>
+    <path d="M360 50 V130" stroke="#14203f" stroke-width="3" stroke-dasharray="7 5"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Aloha Flight 243">
+  <h2>Q: This airliner had flown 89,680 flights. Why could counting them not have predicted this?</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.5">
+      <div class="media-card dark"><img class="media" src="../../../../assets/figures/l25-deck-aloha.png"
+        alt="Aloha Airlines Flight 243 on the ground at Kahului with a long section of its upper fuselage skin missing ahead of the wing"></div>
+      <p class="credit">Photo: National Transportation Safety Board, <a href="https://commons.wikimedia.org/wiki/File:Aloha_Airlines_Flight_243_fuselage.png">Aloha Airlines Flight 243 fuselage</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow" style="flex:0 0 440px">
+      <div class="card"><p>April 28, 1988: a Boeing 737 lost about 18 ft of its upper fuselage skin at 24,000 ft. One flight attendant was killed; the crew landed at Kahului 13 minutes later. The airframe had made 89,680 flights, one pressurization cycle each, against a design objective of 75,000, in 35,496 flight hours.</p>
+        <p class="src">National Transportation Safety Board (NTSB), report <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8903.pdf">AAR-89/03</a></p></div>
+      <div class="q"><p><b>Q:</b> How many pressurization cycles did it average per flight hour?</p></div>
+      <div class="frag a"><p>\(89{,}680/35{,}496 = 2.5\). Short island hops pile up cycles, not hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Clip: the lap joint">
+  <h2>Once the bond in the lap joint let go, the rivets carried every pressurization cycle</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.5">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Mayday: Air Disaster, <a href="https://youtu.be/aH-FYsxea7U?t=429">What Caused The Fuselage On Flight 243 To Give Way?</a>, 7:09 to 7:33.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The joint was designed to carry the load through the bond. Where did the load go once the bond failed?</p></div>
+      <div class="frag a"><p>Into the rivets, and through the countersunk holes in the thin outer skin: a stress raiser at every hole, loaded once per flight.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Multiple-site damage">
+  <h2>Cracks at many rivet holes at once linked into one long tear</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.45">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l25-deck-lapjoint-step1.png" alt="A lap joint in section, two skins joined by a cold bond and three rows of countersunk rivets; below it, one row of rivet holes seen from outside with tear straps under the skin">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l25-deck-lapjoint-step2.png" alt="Small cracks at many rivet holes at once">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l25-deck-lapjoint-step3.png" alt="The cracks link hole to hole, past the tear straps">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Tear straps are meant to stop a long crack. Why did they not stop this one?</p></div>
+      <div class="frag a" data-step="2"><p>They were designed for one crack running through sound skin. Here the skin between the straps was already cracked at many holes, <b>multiple-site damage</b>, so the small cracks linked faster than any strap could turn them.</p></div>
+      <div class="frag card" data-step="3"><p>Each crack alone was small and hidden under a rivet head. Together they were critical.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="A load history in segments">
+  <h2>A real load history is a set of segments, each at its own amplitude</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l25-deck-block.png"
+        alt="One duty block: 5,000 cycles of startup surges at the largest amplitude, 50,000 heavy-run cycles, then 100,000 cycles of normal operation at the smallest amplitude"></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>Cycle:</b> one full load excursion and back. <b>Segment:</b> a run of cycles at one amplitude. <b>Duty block:</b> the repeating sequence of segments.</p></div>
+      <div class="q"><p><b>Q:</b> An S-N curve gives the life at one amplitude. How do you price a mix of three?</p></div>
+      <div class="frag a"><p>Treat life as a budget. Each segment spends the fraction \(n/N\): the cycles it runs over the cycles the S-N curve allows at its amplitude. The fractions add (Palmgren, 1924; Miner, 1945).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Clip: testing bicycle parts">
+  <h2>Bicycle parts are fatigue tested under irregular loads, because riders load them that way</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.5">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: MaterialsScience2000, <a href="https://youtu.be/LhUclxBUV_E?t=613">Fatigue Test</a>, 10:13 to 10:43.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Why not test a handlebar at one constant amplitude?</p></div>
+      <div class="frag a"><p>A rider hits bumps, sprints and brakes: mixed amplitudes. A constant-amplitude test would certify a load history the part never sees.</p></div>
+      <div class="frag card"><p>Turning an irregular record into counted cycles is done by rainflow counting; the counted cycles feed the same sum.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="The finite-life S-N line">
+  <h2>Two endpoints fix the S-N line that gives the life at each amplitude</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l25-deck-sn-step1.png" alt="Log axes of stress amplitude against cycles to failure: points at 521 megapascals and a thousand cycles, and at 200 megapascals and a million cycles">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l25-deck-sn-step2.png" alt="The straight line between them, flat below the endurance limit">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l25-deck-sn-step3.png" alt="The lives at 350 and 260 megapascals read off the line; 180 megapascals lies below the endurance limit">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l25-deck-sn-step4.png" alt="The S-N line with the three amplitudes">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Illustrative steel: \(S_{ut} = 600\ \text{MPa}\), corrected \(S_e = 200\ \text{MPa}\), \(f = 0.868\) (Eq. (6-11) at this \(S_{ut}\)).</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(S_f = aN^b\)</div>
+        <div class="eq small">\(a = \dfrac{(fS_{ut})^2}{S_e} = 1356\ \text{MPa}\)</div>
+        <div class="eq small">\(b = -\dfrac{1}{3}\log\dfrac{fS_{ut}}{S_e} = -0.139\)</div>
+        <p class="gloss">\(S_f\): fatigue strength at \(N\) cycles. \(f\): fraction of \(S_{ut}\) reached at \(10^3\) cycles, 0.9 below 500 MPa. Valid from \(10^3\) to \(10^6\) cycles.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8</a>, Eqs. (6-11) to (6-15), pp. 318 to 319</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(N = \left(\dfrac{\sigma_a}{a}\right)^{1/b}, \quad 1/b = -7.22\)</div>
+        <p class="gloss">\(N\): cycles to failure at a fully reversed amplitude \(\sigma_a\) (Shigley's Eq. (6-15) and Lecture 20 write \(\sigma_{ar}\)).</p>
+      </div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> What life does 300 MPa give?</p></div>
+      <div class="frag a" data-step="3"><p>\(N = (300/1356)^{-7.22} = 5.4 \times 10^4\) cycles. A life under 1 means the minus sign went missing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Miner's rule">
+  <h2>Miner's rule: each segment spends \(n/N\) of the life, and failure is predicted when the sum reaches one</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l25-deck-budget-step0.png"
+        alt="An empty damage scale from 0 to 1, with failure predicted at 1"></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq big">\(D = \sum \dfrac{n_i}{N_i}\)</div>
+        <p class="gloss">\(D\): accumulated damage; failure is predicted at \(D = 1\), when the damage fractions \(n/N\) sum to one. \(n_i\): cycles run in segment \(i\). \(N_i\): life at that segment's amplitude.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Shigley Section 6-17</a>, Eqs. (6-68) and (6-69), p. 364</p>
+      </div>
+      <div class="q"><p><b>Q:</b> A segment runs at 180 MPa, below \(S_e = 200\ \text{MPa}\). What does it cost?</p></div>
+      <div class="frag a"><p>Nothing in this model: \(N_i\) is infinite, so \(n_i/N_i = 0\). That holds for uncracked steel only; once a crack exists, small cycles can grow it.</p></div>
+      <div class="frag card amber"><p>Each \(\sigma_a\) is the fully corrected amplitude: notch factors, the two von Mises stresses and any mean-stress correction come first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Worked example: one duty block">
+  <h2>Q: A part repeats this duty block. How many blocks does it last?</h2>
+  <div class="body">
+    <div class="col">
+      <table class="num">
+        <thead><tr><th>Segment</th><th>\(\sigma_a\) (MPa)</th><th>\(n\) per block</th><th>\(N\)</th><th>\(n/N\)</th></tr></thead>
+        <tbody>
+          <tr><td>1: startup surges</td><td>350</td><td>5,000</td><td class="frag" data-step="1">17,600</td><td class="frag" data-step="2">0.284</td></tr>
+          <tr><td>2: heavy runs</td><td>260</td><td>50,000</td><td class="frag" data-step="1">151,000</td><td class="frag" data-step="2">0.332</td></tr>
+          <tr><td>3: normal operation</td><td>180</td><td>100,000</td><td class="frag" data-step="1">infinite</td><td class="frag" data-step="2">0</td></tr>
+        </tbody>
+      </table>
+      <p class="mini" style="margin-top:10px">Same illustrative steel: \(a = 1356\ \text{MPa}\), \(b = -0.139\), \(S_e = 200\ \text{MPa}\). Amplitudes fully corrected.</p>
+      <div class="frag eqblock" data-step="1" style="margin-top:12px">
+        <div class="eq small">\(N_1 = \left(\dfrac{350}{1356}\right)^{-7.22} = 17{,}600, \quad N_2 = \left(\dfrac{260}{1356}\right)^{-7.22} = 151{,}000\)</div>
+      </div>
+    </div>
+    <div class="col narrow" style="flex:0 0 380px">
+      <div class="q"><p><b>Q:</b> Work it before advancing: \(N\) for each segment, then \(n/N\), then \(D\) per block, then \(1/D\).</p></div>
+      <div class="frag a" data-step="2"><p>The largest cycle count, 100,000 at 180 MPa, costs nothing. The 260 MPa segment costs the most.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Worked example: the answer">
+  <h2>One duty block uses 61.6 percent of the life, so the part lasts 1.62 blocks</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l25-deck-budget-step0.png" alt="An empty damage scale from 0 to 1, with failure predicted at 1">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l25-deck-budget-step1.png" alt="The startup surges spend 0.284">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l25-deck-budget-step2.png" alt="The heavy runs add 0.332">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l25-deck-budget-step3.png" alt="Normal operation, below the endurance limit, adds nothing">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l25-deck-budget-step4.png" alt="D equals 0.616 per block">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="4">
+        <div class="eq small">\(D = 0.284 + 0.332 + 0 = 0.616\)</div>
+        <div class="eq small">\(\dfrac{1}{D} = \dfrac{1}{0.616} = 1.62\ \text{blocks}\)</div>
+        <p class="gloss">1.62 counts whole-block equivalents: failure is predicted partway through the second block.</p>
+      </div>
+      <div class="frag card" data-step="5"><p>In the stated order: after block 1, \(D = 0.616\); block 2's surges bring it to 0.900; the heavy runs reach 1 after 30 percent of their cycles, about 175,000 cycles in all.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Try it: which change buys life">
+  <h2>Q: Halve the surges, or lower the heavy runs from 260 to 230 MPa: which buys more life?</h2>
+  <div class="body">
+    <div class="col">
+      <div class="q"><p><b>Q:</b> Pick one, then try both with the sliders.</p></div>
+      <div class="slider-row"><label for="mb-n1">surge cycles per block</label><input id="mb-n1" type="range" min="0" max="10000" step="500" value="5000"><span class="val" id="mb-n1v">5000</span></div>
+      <div class="slider-row"><label for="mb-s2">heavy-run amplitude, MPa</label><input id="mb-s2" type="range" min="200" max="300" step="5" value="260"><span class="val" id="mb-s2v">260</span></div>
+      <div class="stack" id="mb-stack">
+        <div class="seg" id="mb-seg1" style="background:#b84f32;left:0"></div>
+        <div class="seg" id="mb-seg2" style="background:#7252a6"></div>
+        <div class="one" id="mb-one"></div>
+      </div>
+      <p class="mini">Damage per block on a scale from 0 to 1.2; the dashed line is \(D = 1\).</p>
+      <div class="readout">
+        <div class="metric"><strong id="mb-D">0.616</strong><span>\(D\) per block</span></div>
+        <div class="metric"><strong id="mb-B">1.62</strong><span>blocks, \(1/D\)</span></div>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="frag a"><p>Half the surges: \(D = 0.474\), 2.11 blocks. Heavy runs at 230 MPa: \(N = 365{,}000\), \(D = 0.421\), 2.38 blocks.</p></div>
+      <div class="frag card"><p>With \(1/b = -7.22\), life goes roughly as \(\sigma_a^{-7}\): a 12 percent lower stress more than doubles the life of that segment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Everyday: a mountain bike ride">
+  <h2>On a mountain bike ride, the 20 drops cost the frame life and the 10,000 small bumps cost nothing</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l25-deck-bike.png"
+        alt="Damage per ride: small bumps, zero; drops, 1.14 thousandths"></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Same illustrative steel. Each ride: 10,000 small bumps at an assumed 150 MPa and 20 drops at 350 MPa.</p></div>
+      <div class="q"><p><b>Q:</b> Which uses up more of the frame's life, and how many rides does it last?</p></div>
+      <div class="frag a"><p>The drops: \(20/17{,}600 = 0.114\) percent per ride, about 880 rides. The bumps sit below \(S_e\) and cost nothing here.</p></div>
+      <div class="frag card amber"><p>An aluminum frame has no endurance limit, so its small bumps would cost a little. The size of a cycle matters far more than the count.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="What Miner's rule ignores">
+  <h2>Miner's rule has no memory of load order, and measured damage sums scatter around one</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l25-deck-order.png"
+        alt="Two load histories with the same cycles: high amplitude first then low, and low first then high"></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Same cycles, two orders. Miner predicts the same life for both. Which usually fails sooner?</p></div>
+      <div class="frag a"><p>High first. The big cycles start a crack early, and the small cycles that follow, even some below \(S_e\), grow it: the sum at failure often falls below 1. Low first often exceeds 1.</p></div>
+      <div class="frag card"><p>Shigley reports measured sums at failure usually between 0.7 and 2.2, with an average near one. Leave margin, and back the number with inspection.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Shigley Section 6-17, pp. 363 to 368</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Back to Aloha">
+  <h2>A damage sum could not protect a joint that had changed its load path and cracked at many holes</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.3">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: Investigators on the ground beside Aloha Flight 243, looking up at the open fuselage</div></div>
+      <p class="credit">Photo: Federal Aviation Administration, <a href="https://commons.wikimedia.org/wiki/File:Aloha_Airlines_Flight_243_after_accident.jpg">Aloha Airlines Flight 243 after accident</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow" style="flex:0 0 480px">
+      <div class="frag card"><p><b>Unknown spectrum:</b> 89,680 flights were not 89,680 equal cycles, and the local stress rose as the bond failed.</p></div>
+      <div class="frag card"><p><b>Existing cracks:</b> Miner's rule models uncracked material; pressurization cycles kept growing cracks that were already there.</p></div>
+      <div class="frag card"><p><b>Many sites:</b> the cracks linked, a case the crack-arrest design did not assume.</p></div>
+      <div class="frag callout"><p>The NTSB's probable cause: "the failure of the Aloha Airlines maintenance program to detect the presence of significant disbonding and fatigue damage."</p>
+        <p class="src">NTSB report <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8903.pdf">AAR-89/03</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 6-17 states Miner's rule; Section 6-8 gives the S-N line it runs on</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Cumulative fatigue damage</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Section 6-17, pp. 363 to 368</a>, Eqs. (6-68) and (6-69), with the measured spread of damage sums.</div>
+      <div class="card violet reading"><b>The finite-life S-N line</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Section 6-8, pp. 316 to 320</a>, Eqs. (6-10) to (6-15).</div>
+      <div class="card amber reading"><b>Crack growth and fracture surfaces</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/240[data-uuid-ee3e814d163440f78716949d2b2b3eac]!/4">Section 6-3, pp. 300 to 306</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Price each segment on the S-N line, add the fractions, and judge the sum</h1>
+  <div style="display:flex;gap:14px;margin-top:22px;max-width:1180px">
+    <div class="card violet" style="flex:1.2">
+      <div class="eq small">\(a = \dfrac{(fS_{ut})^2}{S_e}, \ \ b = -\dfrac{1}{3}\log\dfrac{fS_{ut}}{S_e}\)</div>
+      <div class="eq small">\(N = \left(\dfrac{\sigma_a}{a}\right)^{1/b}\)</div>
+      <p class="mini">\(N\): life at amplitude \(\sigma_a\), for \(10^3\) to \(10^6\) cycles; \(f\): fraction of \(S_{ut}\) at \(10^3\).</p>
+    </div>
+    <div class="card blue" style="flex:1">
+      <div class="eq small">\(D = \sum \dfrac{n_i}{N_i}, \quad \text{blocks} = \dfrac{1}{D}\)</div>
+      <p class="mini">\(n_i\): cycles run in segment \(i\); failure predicted at \(D = 1\).</p>
+    </div>
+    <div class="card amber" style="flex:0.9">
+      <p class="mini" style="color:#14203f">Below \(S_e\): free in the model, not in a cracked part. Measured sums: 0.7 to 2.2. Order matters.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">In class on Friday, October 30, Miner's rule is worked on another duty cycle.</p>
+  <p class="sub" style="font-size:18px;margin-top:6px">For the Week 9 check-in, read this before Monday, October 26 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var F=0.868, A=Math.pow(F*600,2)/200, B=Math.log10(F*600/200)/-3, SE=200, N3=100000, S1=350, N2C=50000, SCALE=1.2;
+var n1=document.getElementById("mb-n1"), s2=document.getElementById("mb-s2");
+if(!n1||!s2)return;
+function life(s){return s<SE?Infinity:Math.pow(s/A,1/B);}
+function update(){
+  var d1=(+n1.value)/life(S1), d2=N2C/life(+s2.value), D=d1+d2;
+  document.getElementById("mb-n1v").textContent=n1.value;
+  document.getElementById("mb-s2v").textContent=s2.value;
+  var w1=Math.min(d1/SCALE,1)*100, w2=Math.min(d2/SCALE,1-w1/100)*100;
+  var a=document.getElementById("mb-seg1"), b=document.getElementById("mb-seg2");
+  a.style.width=w1+"%"; a.textContent=d1>0.06?d1.toFixed(3):"";
+  b.style.left=w1+"%"; b.style.width=w2+"%"; b.textContent=d2>0.06?d2.toFixed(3):"";
+  document.getElementById("mb-one").style.left=(100/SCALE)+"%";
+  document.getElementById("mb-D").textContent=D.toFixed(3);
+  document.getElementById("mb-B").textContent=D>0?(1/D).toFixed(2):"no damage";
+}
+[n1,s2].forEach(function(el){el.addEventListener("input",update);el.addEventListener("keydown",function(e){e.stopPropagation();});});
+update();
+})();
+</script>
+</body>
+</html>

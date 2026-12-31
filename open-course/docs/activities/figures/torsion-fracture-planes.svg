@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="sans-serif" font-size="13">
+  <title>Torsion fracture planes: brittle 45-degree helical fracture vs. ductile transverse shear</title>
+  <desc>Left: a cylindrical brittle specimen (chalk) under torsion fails on a 45-degree helical surface, perpendicular to the maximum principal tensile stress. Center: the pure-shear stress element on the surface of a shaft in torsion, with principal stresses at 45 degrees. Right: a ductile surrogate (Tootsie Roll) under torsion fails on a flat transverse plane, the plane of maximum shear stress.</desc>
+
+  <text x="20" y="22" font-weight="bold" font-size="15" fill="#222">Torsion: Fracture-Plane Orientation in Brittle vs. Ductile Specimens</text>
+
+  <defs>
+    <marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#222"/>
+    </marker>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#2c8a4b"/>
+    </marker>
+  </defs>
+
+  <!-- Left: brittle chalk -->
+  <g transform="translate(30,70)">
+    <text x="90" y="0" text-anchor="middle" font-weight="bold" fill="#222">Brittle (chalk)</text>
+    <!-- cylinder -->
+    <rect x="20" y="30" width="140" height="60" rx="6" fill="#f4f0e6" stroke="#666" stroke-width="1.5"/>
+    <ellipse cx="20" cy="60" rx="10" ry="30" fill="#e8e2d2" stroke="#666" stroke-width="1.5"/>
+    <ellipse cx="160" cy="60" rx="10" ry="30" fill="#e8e2d2" stroke="#666" stroke-width="1.5"/>
+    <!-- 45 deg helical crack -->
+    <path d="M 55 90 L 115 30" stroke="#c0392b" stroke-width="2.5"/>
+    <path d="M 55 90 Q 68 96 82 92" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/>
+    <text x="120" y="24" font-size="11" fill="#c0392b">45° helical fracture</text>
+    <!-- torque arrows -->
+    <path d="M 8 40 A 22 22 0 0 0 8 80" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
+    <path d="M 172 80 A 22 22 0 0 0 172 40" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
+    <text x="90" y="115" text-anchor="middle" font-size="11" fill="#222">twist T</text>
+    <text x="90" y="140" text-anchor="middle" font-size="11.5" fill="#c0392b">fails ⊥ to max principal</text>
+    <text x="90" y="156" text-anchor="middle" font-size="11.5" fill="#c0392b">tensile stress σ₁</text>
+  </g>
+
+  <!-- Center: stress element -->
+  <g transform="translate(280,70)">
+    <text x="80" y="0" text-anchor="middle" font-weight="bold" fill="#222">Surface stress element</text>
+    <!-- element square -->
+    <rect x="40" y="30" width="80" height="80" fill="#eef4fa" stroke="#1d76b3" stroke-width="2"/>
+    <!-- shear arrows -->
+    <line x1="48" y1="22" x2="112" y2="22" stroke="#1d76b3" stroke-width="2" marker-end="url(#arrB)"/>
+    <line x1="112" y1="118" x2="48" y2="118" stroke="#1d76b3" stroke-width="2" marker-end="url(#arrB)"/>
+    <line x1="32" y1="102" x2="32" y2="38" stroke="#1d76b3" stroke-width="2" marker-end="url(#arrB)"/>
+    <line x1="128" y1="38" x2="128" y2="102" stroke="#1d76b3" stroke-width="2" marker-end="url(#arrB)"/>
+    <text x="80" y="14" text-anchor="middle" font-size="11" fill="#1d76b3">τ = Tc/J (pure shear)</text>
+    <!-- principal directions at 45 -->
+    <line x1="50" y1="100" x2="110" y2="40" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrR)"/>
+    <line x1="50" y1="40" x2="110" y2="100" stroke="#2c8a4b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrG)"/>
+    <text x="118" y="38" font-size="11" fill="#c0392b">σ₁ = +τ</text>
+    <text x="118" y="108" font-size="11" fill="#2c8a4b">σ₃ = −τ</text>
+    <text x="80" y="140" text-anchor="middle" font-size="11.5" fill="#222">principal axes sit at 45°</text>
+    <text x="80" y="156" text-anchor="middle" font-size="11.5" fill="#222">to the shaft axis</text>
+  </g>
+
+  <!-- Right: ductile tootsie roll -->
+  <g transform="translate(510,70)">
+    <text x="90" y="0" text-anchor="middle" font-weight="bold" fill="#222">Ductile surrogate (Tootsie Roll)</text>
+    <rect x="20" y="30" width="140" height="60" rx="12" fill="#8b5a2b" stroke="#5e3c1c" stroke-width="1.5" opacity="0.85"/>
+    <!-- transverse flat shear plane -->
+    <line x1="90" y1="26" x2="90" y2="94" stroke="#2c8a4b" stroke-width="3"/>
+    <text x="96" y="24" font-size="11" fill="#2c8a4b">flat transverse plane</text>
+    <!-- torque arrows -->
+    <path d="M 8 40 A 22 22 0 0 0 8 80" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
+    <path d="M 172 80 A 22 22 0 0 0 172 40" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
+    <text x="90" y="115" text-anchor="middle" font-size="11" fill="#222">twist T</text>
+    <text x="90" y="140" text-anchor="middle" font-size="11.5" fill="#2c8a4b">yields and tears on the plane</text>
+    <text x="90" y="156" text-anchor="middle" font-size="11.5" fill="#2c8a4b">of max shear stress τ_max</text>
+  </g>
+
+  <!-- bottom caution strip -->
+  <g transform="translate(30,290)">
+    <rect x="0" y="0" width="660" height="52" fill="#fdf3e7" stroke="#d99a3d"/>
+    <text x="12" y="20" font-size="12" fill="#7a5417" font-weight="bold">What this shows, and what it does not:</text>
+    <text x="12" y="38" font-size="12" fill="#7a5417">fracture-plane orientation separates normal-stress-driven from shear-driven failure. It cannot distinguish von Mises from Tresca: both are yield criteria, not fracture-plane criteria.</text>
+  </g>
+</svg>

@@ -1,0 +1,351 @@
+DialIndicator:
+  Name: Dial indicator (0.001 in graduation, 1 in travel) with lug back
+  Description: 'A plunger dial indicator that reads beam deflection at a chosen station. Two
+    per kit lets a team read two stations at once, under the load and at midspan. It mounts
+    on a magnetic base (the indicator stand below); zero the bezel with the empty hanger already
+    on the bar.
+
+
+    **Where to get them.** The Harbor Freight 1 in travel indicator is an in-store item at
+    \$19.99 (read from the product page on 2026-09-12). Shars 303-3111B is \$15.95 by mail.
+    The Project Support Center (Engineering Building 107, open Monday to Friday 8 am to 5
+    pm, closed Tuesday 11 am to 1 pm and after 4 pm Thursday) may be able to lend a set for
+    a class period; ask there before buying a dozen.
+
+
+    **Reading it is coarse.** At 100 g steps the aluminum bar moves 0.003 to 0.010 in per
+    step depending on the station, so one step is only 3 to 10 graduations. Read the 500 g
+    total as the trustworthy number and treat the steps as a linearity check.
+
+
+    **Instrument limit:** Travel is the specification that matters here. The 0.200 in / 0.0001
+    in model (Shars 303-3113) reads finer but runs out of travel part way through a beam-deflection
+    test.
+
+    '
+  Specs:
+    Resolution: 0.001 in
+    Range: 1 in travel
+    Contact: Flat or ball contact point
+    Quantity basis: 2 per kit, so 2 per team of 3-4. A section of 90 in teams of 4 needs 23
+      kits and 46 indicators; check what the lab and the Project Support Center already hold
+      before ordering.
+  Suppliers:
+    Amazon:
+      PartNo: B08SR9XJDT (Shars 303-3111B, 1 in travel, 0.001 in graduation, $33.95)
+      Link: https://www.amazon.com/dp/B08SR9XJDT
+    Shars direct:
+      PartNo: 303-3111B, $15.95 direct, cheaper than Amazon for quantity
+      Link: https://www.shars.com/products/measuring/dial-indicators
+    Harbor Freight (in store):
+      PartNo: 1 in. Travel Machinists Dial Indicator, SKU 63521, $19.99, in-store item
+      Link: https://www.harborfreight.com/1-in-travel-machinists-dial-indicator-623.html
+IndicatorStand:
+  Name: Magnetic-base indicator stand, with a steel plate for non-steel benches
+  Description: 'What holds the dial indicator over the bar: an on-off magnetic base, a post,
+    an articulated arm and a lug clamp. The magnet needs something ferromagnetic to hold to,
+    and a wooden or laminate bench top is not, so on those benches the base sits on a steel
+    plate. Stand stiffness is the measurement: the setup step has you tap the bench and confirm
+    the needle returns to zero, and a stand that will not hold zero adds its own flex to every
+    reading.
+
+
+    **Where to get them.** Harbor Freight stocks a magnetic base as an in-store item (search
+    "magnetic base" on its site; the price could not be read by machine when this page was
+    checked). Look in the lab drawers and ask the Project Support Center first; these are
+    common shop items.
+
+    '
+  Specs:
+    Base: On/off magnetic base, fine-adjust arm, 3/8 in indicator lug clamp
+    Steel plate: 6 × 6 × 1/4 in mild steel, needed only on non-ferrous benches
+    Quantity basis: 2 per kit, one per dial indicator, so 2 per team of 3-4
+  Suppliers:
+    Harbor Freight (in store):
+      PartNo: Search "magnetic base" on harborfreight.com; any on/off magnetic base with a
+        3/8 in lug clamp
+    Any:
+      PartNo: Any on/off magnetic indicator base with a 3/8 in lug clamp; check what the lab
+        already owns before ordering
+CClamp:
+  Name: C-clamp, 6 in opening
+  Description: 'Two per kit, used only for the cantilever. Each one squeezes the cap block,
+    the bar, the support block and the bench top together at the bench edge, a stack of about
+    4 in, which is why the opening is 6 in rather than 2 in. Grip at least 2 in of bar: a
+    shorter grip lets the bar rotate inside the clamp, the measured tip deflection comes out
+    high, and part of the wall moment is carried by the bar sliding instead of by the fixture.
+
+
+    **Where to get them.** Harbor Freight and Home Depot both stock 6 in C-clamps in store
+    for a few dollars each. Any 6 in C-clamp works if its throat reaches from the bench
+    edge to the pad position; dry-fit one on the actual bench before class.
+
+    '
+  Specs:
+    Jaw opening: 6 in
+    Minimum beam engagement: 2 in for the cantilever end condition
+    Quantity basis: 2 per kit, so 2 per team of 3-4
+  Suppliers:
+    Harbor Freight (in store):
+      PartNo: Search "6 in C-clamp" on harborfreight.com
+    Home Depot (in store):
+      PartNo: Search "6 in C-clamp" on homedepot.com; the Orem store is the nearest with same-day
+        pickup
+AluminumBeam:
+  Name: Aluminum beam specimen (1/4 × 1 × 36 in bar)
+  Description: 'Rectangular 6061 aluminum bar used as the stiff, durable beam specimen. Bent
+    about its **thin** axis (the 1/4 in dimension vertical) it deflects visibly but stays
+    fully elastic under the hooked-mass loads used here. Mark stations every 2 in along one
+    edge with a fine permanent marker before the first use.
+
+
+    **Where to get it.** Home Depot stocks it in the metal-stock rack as Everbilt aluminum
+    flat bar, 1/4 in by 1 in by 36 in (search "aluminum flat bar 1/4 x 1" on homedepot.com;
+    the Orem store is the nearest with same-day pickup). By mail it is McMaster-Carr 8975K596.
+
+    '
+  Specs:
+    Cross-section: 1/4 in × 1 in
+    Length: 36 in
+    Material: Aluminum 6061-T6
+    E: 10 × 10^6 psi
+    I about the bending axis: 1 × 0.25³/12 = 0.00130 in⁴
+    Quantity basis: 1 per kit, so 1 per team of 3-4. It is reusable indefinitely at these
+      loads, so this is a one-time purchase.
+    Prepare before first use: File both cut ends and tape the long edges, then mark stations
+      every 2 in along one edge with a fine permanent marker.
+  Suppliers:
+    McMaster-Carr:
+      PartNo: 8975K596 (1/4 in thick x 1 in wide, 3 ft, $13.20)
+      Link: https://www.mcmaster.com/8975K596/
+BasswoodBeam:
+  Name: Basswood beam specimen (1/4 × 1/2 × 36 in)
+  Description: 'Low-modulus wood beam that deflects about 13 times more than the aluminum
+    bar under the same load, so the deflected shape is visible to the naked eye. Use it for
+    the shape checks; use the aluminum bar when you want repeatable dial-indicator numbers.
+
+
+    **Two properties differ, not one.** This stick is 1/2 in wide against the aluminum bar''s
+    1 in, so it has half the second moment of area *and* about a seventh of the modulus. The
+    deflection ratio is (E I) for aluminum over (E I) for basswood, roughly (10e6 × 0.00130)
+    / (1.5e6 × 0.000651), about 13, not the modulus ratio of about 6.7 on its own. Treat 13
+    as an estimate: published basswood moduli scatter widely with grain and moisture, so measure
+    the ratio rather than expecting to hit a number.
+
+
+    **Where to get it.** Balsa USA sells the 36 in stick by mail. Hobby Lobby stocks [24 in
+    basswood strips, 1/4 in square](https://www.hobbylobby.com/crafts-hobbies/hobbies-collecting/balsa-hobby-wood/basswood-strips---24---1-4-x-1-4-x-24/p/81261084)
+    in its model-building aisle (found on its site 2026-09-12; call the Orem store before
+    driving). A 24 in strip works for the shape checks at a 20 in span, and its I is 0.000326
+    in⁴ rather than the 0.000651 in⁴ of the 1/2 in stick.
+
+    '
+  Specs:
+    Cross-section: 1/4 in × 1/2 in
+    Length: 36 in
+    Material: Basswood
+    E: ~1.5 × 10^6 psi (varies with grain and humidity; treat as an order-of-magnitude value,
+      not a datum)
+    I about the bending axis: 0.5 × 0.25³/12 = 0.000651 in⁴
+    Quantity basis: 1 per kit, so 1 per team of 3-4. Order 2 per kit as spares. This is the
+      specimen that can split, and a split stick is finished.
+  Suppliers:
+    Balsa USA:
+      PartNo: 1/4 x 1/2 x 36 basswood stick
+      Link: https://balsausa.com/products/1-4-x-1-2-x-36-basswood-stick
+SupportBlocks:
+  Name: Support blocks, wood (two rounded supports and one fixed block with a cap)
+  Description: 'The supports, built from scrap lumber. A **rounded support** is a 4 in offcut
+    of 2 by 4 lying on its wide face with a 3/4 in hardwood dowel taped along the top: the
+    bar rests on the crest of the dowel, a line contact that can push up but cannot grip or
+    twist, which is the simple support of the free-body diagram. Two per kit. The **fixed
+    block** is a third offcut with no dowel, and the **cap block** is a fourth (or any flat
+    scrap): the bar is sandwiched between them and the two C-clamps squeeze cap, bar, block
+    and bench top together at the bench edge.
+
+
+    **Printed blocks.** A printed set (rounded-top block, slotted block, hanger) is on the
+    wish list for the BYU Prototyping Lab, but there is no design file for it yet, so the
+    wood version above is the one this guide draws and the one to build first. If a printed
+    set is designed later, the rounded block wants a 0.125 in crest radius and the slotted
+    block a 0.26 in slot 2.5 in deep, so the clamps can grip 2 in of bar.
+
+    '
+  Specs:
+    Rounded support: 2 by 4 offcut, 4 in long, on its wide face (1.5 in tall), with a 3/4
+      in dowel taped across the top; crest 2.25 in above the bench
+    Fixed block and cap: 2 by 4 offcut, 4 in long, plus a flat scrap for the cap
+    Materials: one 2 by 4 offcut about 16 in long and a 3/4 in by 36 in hardwood dowel make
+      four kits' worth of blocks
+    Quantity basis: 1 set per kit, so 1 per team of 3-4. A set is 2 rounded supports, 1 fixed
+      block and 1 cap.
+  Suppliers:
+    Home Depot (in store):
+      PartNo: 2 in x 4 in stud offcut and a 3/4 in x 36 in hardwood dowel; the Orem store
+        is the nearest with same-day pickup
+    BYU Prototyping Lab:
+      PartNo: Printed set, once a design file exists (none yet); FDM, PLA or ABS, at least
+        40 % infill
+Hanger:
+  Name: Load hanger (2 in S-hook or wire loop), weighed
+  Description: 'What the masses hang from. A 2 in zinc S-hook hooks over the bar at any station
+    and carries the hooked masses on its lower end; a loop of stiff wire does the same job.
+    Weigh it on the pocket scale and write the mass on it with a permanent marker: the procedure
+    zeroes the indicators with the empty hanger already on the bar, so its mass is out of
+    every reading, and the number is what lets you convert to the other convention (hanger
+    included in P) if you ever need to.
+
+    '
+  Specs:
+    Type: 2 in S-hook, zinc, or a wire loop
+    Mass: About 20 g; measure it
+    Quantity basis: 1 per kit, so 1 per team of 3-4, plus one spare per section
+  Suppliers:
+    Home Depot (in store):
+      PartNo: Search "2 in S-hook" on homedepot.com; sold in packs in the hardware aisle
+HookedWeights:
+  Name: Hooked (slotted) weight set, 50-500 g
+  Description: 'Calibrated hooked or slotted masses in 50 g or 100 g steps, used as the point
+    loads. Bundles of steel washers work the same way if a set is not available: weigh each
+    bundle on the pocket scale, which reads to 200 g, label it, and add the bundles up.
+
+
+    **Where to get them.** Not a hardware-store item. Home Science Tools and Amazon sell sets
+    by mail; the physics stockroom may lend a set for a class period.
+
+    '
+  Specs:
+    Range: 50-500 g in 50 g steps
+    Type: Slotted / hooked, stackable
+    Quantity basis: 1 set per kit, so 1 per team of 3-4. One set is the whole 500 g the procedure
+      ever calls for, so no kit needs a second set.
+  Suppliers:
+    Home Science Tools:
+      PartNo: Hooked weight set, 10 to 1000 g, 9 pieces (~$65)
+      Link: https://www.homesciencetools.com/product/weight-set-hooked-10-to-1000g/
+    Amazon:
+      PartNo: Search "hooked weight set 500g lab" on amazon.com (~$40 per set)
+MeasuringTape:
+  Name: Steel tape measure or 36 in steel rule
+  Description: 'Used to set the span, which the procedure specifies to 0.1 in, measured crest
+    to crest, and to place the load station and the two indicator stations. The span enters
+    the deflection prediction as L³, so a 1 % span error is a 3 % deflection error, which
+    is larger than the discrepancy the analysis questions ask students to explain.
+
+    '
+  Specs:
+    Length: 12 ft tape, or a 36 in steel rule
+    Graduations: 1/16 in or finer
+    Quantity basis: 1 per kit, so 1 per team of 3-4
+  Suppliers:
+    Any:
+      PartNo: Any hardware tape measure or steel rule; most benches already have one
+Calipers:
+  Name: Digital caliper (6 in, 0.001 in resolution)
+  Description: 'Used to measure the bar''s actual width b and thickness h for the setup record.
+    Nominal 1/4 × 1 in stock is not exactly 1/4 × 1 in, and h enters I as the cube, so a 2
+    % thickness error is a 6 % error in every theoretical deflection the spreadsheet returns.
+
+
+    **Where to get one.** Harbor Freight stocks 6 in digital calipers in store; the course
+    caliper is shared with the other tutorials that use one.
+
+    '
+  Specs:
+    Range: 0-6 in
+    Resolution: 0.001 in (0.01 mm)
+    Quantity basis: 1 per kit, so 1 per team of 3-4
+  Suppliers:
+    Any:
+      PartNo: The course caliper, shared with the other tutorials that use one
+    Harbor Freight (in store):
+      PartNo: Search "6 in digital caliper" on harborfreight.com
+PocketScale:
+  Name: Pocket scale (200 g × 0.01 g)
+  Description: 'Used once per kit at setup to weigh the hanger, and again if a team substitutes
+    a washer stack for the hooked masses. The hanger mass is a real part of the applied load,
+    roughly 20 g against a 500 g stack, so about 4 %, and the procedure requires it to be
+    either taken out by zeroing or written into every free-body diagram.
+
+    '
+  Specs:
+    Capacity: 200 g
+    Resolution: 0.01 g
+    Quantity basis: 1 per bench or 1 shared per section. It is used twice at setup, not during
+      the runs, so kits do not each need one.
+  Suppliers:
+    Any:
+      PartNo: The course pocket scale, shared with the pen-spring teardown
+DeburrKit:
+  Name: Flat file and cloth tape
+  Description: 'Instructor preparation, not a student step. The aluminum bar is cut stock
+    with machined edges. File both cut ends and run cloth tape along the two long edges before
+    the bars go out to the benches.
+
+    '
+  Specs:
+    File: Any flat mill file
+    Tape: Cloth or gaffer tape, 1 in wide
+    Quantity basis: 1 file and 1 roll per section, held by the instructor. One roll covers
+      well over 23 bars.
+  Suppliers:
+    Any:
+      PartNo: Any hardware flat file; any cloth tape
+Worksheet:
+  Name: Prediction and record file (optional, committed)
+  Description: 'Optional and not graded. One file per team, `scratch/beam-bending-kit.md`
+    in one member''s repository, with the predicted free-body diagram, the predicted shear
+    and moment diagrams, the setup record, the two deflection tables, the theory-versus-measurement
+    table and A-1 to A-5. Copy the tables from these pages; nothing is printed or handed in.
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3-4, if the team keeps one.
+  Suppliers:
+    Repository:
+      PartNo: Committed file (one per team; no purchase)
+Laptop:
+  Name: Student laptop with spreadsheet software
+  Description: 'One laptop per team for the spreadsheet check. Any spreadsheet tool works
+    (Excel, Google Sheets); the course spreadsheet template computes reactions and theoretical
+    deflections from your span, support and load inputs.
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3-4, brought from home. Nothing is purchased.
+  Suppliers:
+    Student-owned:
+      PartNo: Students bring their own (no purchase)
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. A basswood specimen
+    loaded past its elastic range splits along the grain and throws fragments toward bench
+    height.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+    Quantity basis: 1 per student
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+PaperClip:
+  Name: Paper clip, opened into an S (ruler-version hanger)
+  Description: 'The hanger for the ruler version run in class on Wed Sep 16, 2026: one office
+    paper clip opened into an S, hooked over the ruler at the load station, with the steel nuts
+    hung from its lower bend. Same rule as the S-hook hanger: it is fixture, not load, and the
+    zero line on the cardstock is drawn with the empty clip already on the ruler.
+
+    '
+  Specs:
+    Type: Jumbo or standard office paper clip
+    Mass: About 1.5 g (jumbo) or 0.5 g (standard)
+    Quantity basis: 1 per team of 3-4 for the ruler version, plus a few spares per section
+  Suppliers: {}

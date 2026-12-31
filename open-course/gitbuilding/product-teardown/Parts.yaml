@@ -1,0 +1,106 @@
+ConsumerProduct:
+  Name: Consumer product for teardown
+  Description: 'One small mechanical consumer product per team of 4-5: hand drill, bicycle
+    brake caliper, office stapler, Quick-Grip / C-clamp, blender, hair dryer, hand mixer,
+    or RC car. Choose products with visible fasteners, at least one obvious load path, and
+    no sealed battery pack. Sourced cheaply from the thrift store or donated,  6-10 products
+    cover a section and are reusable across semesters (teardown is mostly non-destructive).
+    **Supplier:** DI Thrift (Deseret Industries, Provo), visit in person and pick from the
+    small-appliance and hand-tool shelves (no online catalog), or collect donations.
+
+    '
+  Specs:
+    Type: Mechanical consumer product with removable fasteners
+    Condition: Used / thrift-store; does not need to work
+    Cost: ~$5, $15 each
+    Source: DI Thrift (Provo) or donations, no online link
+TeardownToolKit:
+  Name: Hand-tool teardown kit
+  Description: 'One kit per 2-3 teams. Screwdriver with interchangeable bits (Phillips, flat,
+    hex/torx, torx matters for power-tool housings), slip-joint pliers, and cut-resistant
+    gloves. Electronics "teardown tool kits" bundle all of this for ~$30.
+
+    '
+  Specs:
+    Bits: Phillips, flat, hex, Torx (T10-T25)
+    Extras: Pliers, spudger, cut-resistant gloves
+  Suppliers:
+    Amazon:
+      PartNo: B0968D5PSC (STREBITO 124-piece precision electronics tool kit, $19.99)
+      Link: https://www.amazon.com/dp/B0968D5PSC
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1, clear lens)
+  Description: 'One pair per student, worn whenever anyone at the table is driving a fastener
+    or prying a housing. Springs under preload (staplers, brake calipers, drill chucks) can
+    eject parts at face level when a housing opens.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1
+    Lens: Polycarbonate, clear
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+NitrileGloves:
+  Name: Nitrile disposable gloves
+  Description: 'For handling greasy gearboxes, brake pads, and dusty thrift-store internals.
+    One box of 100 is enough for several semesters.
+
+    '
+  Specs:
+    Material: Nitrile, powder-free
+    Size: Large (order a size mix if possible)
+  Suppliers:
+    Amazon:
+      PartNo: B0G8TRBJX7 (SUP powder-free nitrile exam gloves, 100 ct, $6.98)
+      Link: https://www.amazon.com/dp/B0G8TRBJX7
+PartsTray:
+  Name: Parts tray (muffin tin or zipper bags)
+  Description: 'One per team, to keep fasteners sorted by disassembly stage so the product
+    can be reassembled. A 12-cup muffin tin, an ice-cube tray, or a strip of labeled sandwich-size
+    zipper bags all work. **Supplier:** any grocery or dollar store, search "12 cup muffin
+    tin" or "sandwich zipper bags"; ~$1, $8.
+
+    '
+  Specs:
+    Compartments: ≥ 8
+    Source: Any grocery / dollar store, no specific link
+PosterPaper:
+  Name: Poster paper or large whiteboard
+  Description: 'One poster sheet (or one large whiteboard) per team for the presentation:
+    the team''s best FBD, the structured worksheet summary, and the annotated load path. Easel-pad
+    sheets tape to the wall for the gallery-walk debrief. **Supplier:** any office supplier,
+    search "easel pad 25 x 30" or "dry erase board 24 x 36".
+
+    '
+  Specs:
+    Size: ~25 × 30 in easel pad sheet, or 24 × 36 in whiteboard
+    Source: Any office supplier, no specific link
+Smartphone:
+  Name: Smartphone camera (students' own)
+  Description: 'Each team uses one member''s phone to photograph every disassembly stage.
+    Photos are the raw data of a teardown, the parts catalog and the presentation both build
+    on them. No purchase required,  students'' own device.
+
+    '
+  Specs:
+    Requirement: Any camera phone
+    Source: Students' own device, no purchase required
+FirstAidKit:
+  Name: First-aid kit (small, classroom)
+  Description: 'Kept at the tool station. Teardown injuries are minor but real,  mostly nicked
+    knuckles from slipped screwdrivers and sharp stamped-metal edges inside housings.
+
+    '
+  Specs:
+    Size: Small classroom kit
+  Suppliers:
+    Amazon:
+      PartNo: B08127GKPR (Care Science first aid kit, 110 pieces, $9.99)
+      Link: https://www.amazon.com/dp/B08127GKPR

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you reuse these course materials, please cite them as below."
+title: "ME EN 372 Machine Design: open course materials"
+type: dataset
+authors:
+  - family-names: Baird
+    given-names: Sterling G.
+    affiliation: Brigham Young University
+license: CC-BY-4.0
+repository-code: "https://github.com/ME-EN-372/me-en-372-student-template/tree/open-course/open-course"
+url: "https://me-en-372.github.io/me-en-372-student-template/"
+keywords:
+  - machine design
+  - mechanical engineering education
+  - open educational resources
+  - finite element analysis

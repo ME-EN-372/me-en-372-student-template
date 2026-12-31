@@ -1,0 +1,76 @@
+CaseStudyPacket:
+  Name: Printed case-study packet
+  Description: 'One 2-3-page packet per team containing the failure scenario, photos of the
+    failed component, the maintenance-log excerpts, and the data table (with its intentional
+    traps). The full packet text is in Step 1 of this guide, print it in-house. **Supplier:**
+    department printer / campus print services; ~$5 per semester covers all printing for this
+    activity.
+
+    '
+  Specs:
+    Length: 2-3 pages per team
+    Quantity: One per team of 3-4
+    Source: Printed case packet, in-house, no purchase link
+StructuredWorksheet:
+  Name: Structured problem-solving worksheet
+  Description: 'One worksheet file per team, `scratch/problem-solving-case-study.md` in one
+    member''s repository, with the five labeled stages, Given / Find / Assumptions / Solution
+    / Verify, and the unit-tracking calculation table from Step 3, copied from the tables in
+    this guide. Nothing is printed.
+
+    '
+  Specs:
+    Format: markdown, committed before the end of class
+    Quantity: One per team
+    Source: The team repository, no purchase link
+TeamWhiteboard:
+  Name: Team whiteboard + dry-erase markers
+  Description: 'One small whiteboard (or a shared wall-mounted section) per team for the FBD,
+    the solution plan, and the final boxed answer. Two marker colors per team, one for values,
+    one for units, makes the unit-tracking discipline in Step 3 visible at a glance. **Supplier:**
+    any office supplier, search "dry erase board 24 x 36" and "dry erase markers assorted";
+    whiteboards are reusable indefinitely.
+
+    '
+  Specs:
+    Size: ~24 × 36 in (or wall-mounted equivalent)
+    Markers: 2 colors per team
+    Source: Any office supplier, no specific link
+FailedSpecimen:
+  Name: Failed component specimen (optional, 3D-printed)
+  Description: 'Optional. A **display model of the shaft geometry** that teams pass around
+    while they work, so "nearly sharp fillet" is a thing they have held rather than a phrase.
+    The BYU Prototyping Lab prints it from standard PLA; deburr it before it circulates.
+
+
+    **It is not a fracture specimen and nobody breaks it.** The earlier version of this line
+    said to snap it in a vise under a bending overload; that takes a large moment, throws
+    fragments, and a fractured print would teach the wrong thing anyway: fused-deposition
+    PLA fails along its layers under a one-time overload and produces nothing resembling the
+    beach-marked fatigue region plus final-overload zone the case describes on steel. Use a
+    photograph of a real steel fatigue fracture for the fractography.
+
+
+    A **real** failed shaft from a machine-shop scrap bin is better than either, on one
+    condition: every cut and fracture edge is deburred or taped over before it leaves the
+    bench.
+
+    '
+  Specs:
+    Geometry: Stepped shaft, 55 mm to 35 mm shoulder, sharp fillet
+    Material: PLA (FDM), 100% infill near the shoulder
+    Handling: Display only. Deburred before circulation, never loaded or broken.
+    Source: BYU Prototyping Lab (print in-house)
+  Suppliers:
+    Amazon:
+      PartNo: B07PDW8QWJ (Overture PLA 1.75 mm, 1 kg, $18.98)
+      Link: https://www.amazon.com/dp/B07PDW8QWJ
+Calculator:
+  Name: Scientific calculator (students' own)
+  Description: 'Any scientific calculator. Phones are fine, but a dedicated calculator keeps
+    the unit-conversion steps visible in your working instead of buried in an app. No purchase required.
+
+    '
+  Specs:
+    Requirement: Scientific functions (powers, roots)
+    Source: Students' own device, no purchase required

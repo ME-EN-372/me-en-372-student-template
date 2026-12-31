@@ -1,0 +1,16 @@
+Title: 'Lab 2: Chalk in Torsion: Why It Breaks on a 45 Degree Spiral'
+
+Authors:
+    - ME EN 372 Teaching Team
+
+Affiliation: Brigham Young University, Department of Mechanical Engineering
+
+License: CC-BY-4.0
+
+# Don't fail the build on minor link/asset warnings.
+Fussy: False
+
+# BYU brand theme colors (https://brand.byu.edu/colors).
+PrimaryColor: '#002E5D'   # BYU Navy, nav home link, search highlight
+SecondaryColor: '#D8E4F0' # light navy tint, active nav item (black text)
+HoverColor: '#0047BA'     # BYU Royal, nav hover (white text)

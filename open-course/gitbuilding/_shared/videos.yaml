@@ -1,0 +1,990 @@
+# Curated video map for the ME EN 372 tutorial hub.
+#
+# Replaces the "search YouTube for <channel>: <title>" placeholder prose that
+# the first authoring pass left in 34 tutorials. Every id here comes from the
+# down-selected inventory in outputs/video-candidates/videos.json (metadata
+# pulled with yt-dlp on 2026-07-23) and is re-verified live against the YouTube
+# oembed endpoint by scripts/gitbuilding/sync_tutorial_videos.py before it is
+# written into a page: a 404 fails the build rather than shipping a dead embed.
+#
+# Curation rules, inherited from the ruler-buckling exemplar (issues #23/#24: 
+# see gitbuilding/ruler-buckling/ruler-buckling-lab-context.md §10):
+#   - ONE hero video, embedded as a responsive 16:9 youtube-nocookie iframe.
+#     sgbaird rejected thumbnail-image links; embeds only.
+#   - Everything else goes in a "More on this" list of plain links, so the page
+#     is not a wall of players.
+#   - Prefer the clip that shows THIS activity over the highest-view explainer.
+#   - `start`/`end` (seconds) trim an embed to the segment that is actually
+#     assigned, so students are not told to watch 20 minutes for 3 useful ones.
+#   - `why` is student-facing: it renders as the caption under the hero.
+#
+# ruler-buckling is deliberately absent: it was hand-curated in #23/#24 and is
+# the pattern this file generalizes. Editing it here would clobber that work.
+
+defaults:
+  # Rendered above the "More on this" list.
+  more_heading: "More on this"
+
+tutorials:
+
+  # ------------- ME EN 372 originals: the Thursday FEA lab walkthroughs -------
+  # Unlike every other entry in this file, these are ours -- recorded on a
+  # CAEDM lab machine against the exact start files the sheets ship, with the
+  # numbers on screen matching the numbers in the key. They are unlisted, so
+  # they are reachable from these pages and not from YouTube search.
+  lab-01-fea-onboarding:
+    hero:
+      id: gONKzxTlIh8
+      title: "ME EN 372 Lab 1 - FEA Onboarding: Cantilever Bracket in Ansys Mechanical [Human-narrated]"
+      channel: BYU Machine Design
+      why: >-
+        A teaching assistant doing the whole session live, in the order you will do it: log in
+        at a lab station, pull the start file out of your own course
+        repository, build and solve the bracket, probe the stress at 75 mm and
+        the tip deflection, then halve the element size and watch the number
+        move.
+  lab-02-chalk-torsion:
+    hero:
+      id: HzHSXQVIxHg
+      title: "ME EN 372 Lab 2 (Chalk in Torsion): Ansys Walkthrough, Report, and Submission"
+      channel: BYU Machine Design
+      why: >-
+        Holden, one of the teaching assistants, does the whole lab in the
+        order you will: the bar in SpaceClaim, the material, the mesh, the
+        support and the moment, maximum shear against 16T/(pi d^3), the vector
+        principal plot zoomed until the 45 degree arrows show (your report
+        screenshot), the twist, Save As and Archive, the archive uploaded to
+        the lab folder on GitHub (the video calls it lab_2; yours is
+        labs/lab-02), the report, and the Canvas submission. Recorded
+        2026-09-08. Watch it before the session.
+  lab-05-mesh-convergence:
+    hero:
+      id: tsPnQYCChC4
+      title: "Lab 5 (Craig Test)"
+      channel: BYU Machine Design
+      why: >-
+        The whole lab, done live by Holden, one of the teaching assistants:
+        the notched rod with a Normal Stress scoped to the groove and Ansys's
+        Convergence object at 2 %, landing on Kt = 2.32 against a chart read
+        of about 2.2; then the perpendicular beams, where the same loop never
+        settles at the sharp corner. The three screenshots you hand in are the
+        ones he asks for. Everything after the beams' convergence history is
+        optional viewing.
+
+    # Instructor decision of 2026-09-26: Holden's walkthrough is the lab's one
+    # video, and the sheet follows it (docs/fea/lab05-ta-test-run-transcript.md).
+    # Retired from this page, still on the channel:
+    #   fYIyv4c2A4M  Lab 5: Plotting peak stress against mesh refinement
+    #                (Ansys Convergence object), a narrated cut of step 8
+    #   issnZgThQRY  Lab 5 (Stage A), the dial-gauge beam; stage A was dropped
+    # and four version 1.0 recordings that walk the retired plate ladder:
+    #   X0STMP2owio, xy7GD5DyzeY, Xq01bo8Eo40, wK9U5gHvlS8.
+
+  # ---------------- LO1: free body & shear/moment diagrams ---------------
+  beam-bending-kit:
+    hero:
+      id: C-FEVzI8oe8
+      title: "Understanding Shear Force and Bending Moment Diagrams"
+      channel: The Efficient Engineer
+      why: >-
+        Watch to 6:40 before lab. It builds the shear and moment diagrams from
+        the same cut-and-equilibrium logic you will use on the kit, and the
+        sign convention it draws is the one the worksheet expects.
+      end: 400
+    more:
+      - id: nkynrDINPic
+        title: "How to Draw Shear Force and Moment Diagrams"
+        channel: Question Solutions
+        why: slower, fully worked examples if the hero video moves too fast
+      - id: rBOn10FIHEE
+        title: "Bending Moments Explained Intuitively (Zero Mathematics)"
+        channel: The Engineering Hub
+        why: intuition first, no equations
+      - id: BthnS6LJt8s
+        title: "Beam Bending Model"
+        channel: Engineering Models
+        why: a foam beam showing the tension/compression split you will load here
+
+  foam-beam-grid:
+    hero:
+      id: BthnS6LJt8s
+      title: "Beam Bending Model"
+      channel: Engineering Models
+      why: >-
+        This is the demo you are about to do: a gridded foam beam bent by hand,
+        with the grid squares stretching on the tension face and closing on the
+        compression face. Watch it once, then predict what your own grid does
+        before you bend it.
+    more:
+      - id: C-FEVzI8oe8
+        title: "Understanding Shear Force and Bending Moment Diagrams"
+        channel: The Efficient Engineer
+        why: where the M(x) you are visualizing comes from
+      - id: rBOn10FIHEE
+        title: "Bending Moments Explained Intuitively (Zero Mathematics)"
+        channel: The Engineering Hub
+        why: pure intuition, useful right before the grid demo
+
+  statics-modeling-kit:
+    hero:
+      id: C-FEVzI8oe8
+      title: "Understanding Shear Force and Bending Moment Diagrams"
+      channel: The Efficient Engineer
+      why: >-
+        The reaction-then-cut sequence in the first six minutes is exactly the
+        workflow the printed kit is meant to make physical.
+      end: 400
+    more:
+      - id: nkynrDINPic
+        title: "How to Draw Shear Force and Moment Diagrams"
+        channel: Question Solutions
+        why: worked examples with every step written out
+
+  # ---------------- LO2: static & fatigue combined loading ---------------
+  paper-clip-fatigue:
+    hero:
+      id: CvHX7l5nPj4
+      title: "Metal Fatigue failure demo using paper clip"
+      channel: Anand Vyas
+      why: >-
+        The identical demo, start to finish: a wire that easily carries a large
+        static load fails after a handful of reversed bends. That gap, strong
+        under one load, broken under many smaller ones, is the whole point of
+        Shigley Ch. 6.
+    more:
+      - id: o-6V_JoRX1g
+        title: "Understanding Fatigue Failure and S-N Curves"
+        channel: The Efficient Engineer
+        why: the S-N curve and endurance limit you will plot from class data
+      - id: 8riQ9Zt5UWg
+        title: "Rotating Beam Fatigue Test Demonstration"
+        channel: ADMET Testing Systems
+        why: the lab machine that produces a real S-N curve
+      - id: v0Cg2ZeYa5E
+        title: "Why You Wouldn't Want to Fly The First Jet Airliner"
+        channel: Mustard
+        why: the de Havilland Comet, fatigue cracking from a window corner (L21)
+
+  chalk-tootsie-failure:
+    hero:
+      id: 6IcgO29wcUk
+      title: "Breaking chalk under tension and torsion"
+      channel: BYU Machine Design
+      why: >-
+        The exact demo this page walks through, in 21 seconds of our own
+        footage: pulled apart, chalk breaks flat across; twisted, it breaks
+        on a 45° spiral. Both surfaces sit perpendicular to the maximum
+        normal stress.
+    more:
+      - id: JV3UbXFfEoI
+        title: "A Mamba Taffy breaks flat whether in tension or in torsion"
+        channel: BYU Machine Design
+        why: >-
+          the ductile companion, also our own footage: pulled or twisted,
+          taffy tears flat across, because ductile failure follows maximum
+          shear rather than maximum tension
+      - id: 1YTKedLQOa0
+        title: "Understanding Torsion"
+        channel: The Efficient Engineer
+        why: >-
+          why a twisted bar carries its maximum tension on a 45° helix,
+          ending at the Mohr's circle argument
+      - id: _DH3546mSCM
+        title: "Understanding Stress Transformation and Mohr's Circle"
+        channel: The Efficient Engineer
+        why: the transformation that puts the principal stress on the 45° plane
+      - id: NwLUCwd7I04
+        title: "Brittle Failure Demo"
+        channel: Mark McGuire
+        why: 72-second chalk-style helical fracture, close up
+      - id: E1RY7uMI_jE
+        title: "Cast iron torsion, video lab"
+        channel: iSopromat
+        why: the same helical break in a real engineering alloy
+      - id: s4LfFwCidBc
+        title: "Principal stresses explained using an experiment (No Math)"
+        channel: Solid Mechanics Classroom
+        why: principal directions shown physically, no algebra
+
+  foam-rod-combined-loading:
+    hero:
+      id: _DH3546mSCM
+      title: "Understanding Stress Transformation and Mohr's Circle"
+      channel: The Efficient Engineer
+      why: >-
+        The foam rod carries bending, torsion, and axial load at once; this is
+        how you collapse those three into one stress element and rotate it to
+        the principal directions you will mark on the rod.
+    more:
+      - id: 1YTKedLQOa0
+        title: "Understanding Torsion"
+        channel: The Efficient Engineer
+        why: the torsional half of the combined state
+      - id: s4LfFwCidBc
+        title: "Principal stresses explained using an experiment (No Math)"
+        channel: Solid Mechanics Classroom
+        why: a physical version of the rotation you are drawing
+
+  # ---------------- LO3: deflection --------------------------------------
+  pool-noodle-deflection:
+    hero:
+      id: MvBqCeZllpQ
+      title: "Understanding the Deflection of Beams"
+      channel: The Efficient Engineer
+      why: >-
+        Watch the first eight minutes: it walks the same
+        support-condition-changes-the-shape story you are about to produce by
+        hand, including why the boundary conditions set the curve, not just the
+        magnitude.
+      end: 480
+    more:
+      - id: "-vyxolj-pCU"
+        title: "Deflection of Beams and Cantilevers Kit (ES4)"
+        channel: TecQuipment
+        why: the instrumented version of the same experiment
+
+  beam-deflection-lab:
+    hero:
+      id: MvBqCeZllpQ
+      title: "Understanding the Deflection of Beams"
+      channel: The Efficient Engineer
+      why: >-
+        The superposition and boundary-condition reasoning here is the
+        analytical half of this lab. Watch it before you take the first dial
+        indicator reading so your prediction is genuinely a prediction.
+    more:
+      - id: "-vyxolj-pCU"
+        title: "Deflection of Beams and Cantilevers Kit (ES4)"
+        channel: TecQuipment
+        why: commercial rig running the four cases you will test
+
+  bending-beam-spreadsheet:
+    hero:
+      id: MvBqCeZllpQ
+      title: "Understanding the Deflection of Beams"
+      channel: The Efficient Engineer
+      why: >-
+        Every closed-form case your spreadsheet hard-codes is derived here.
+        Watch it once so you know where the formulas in column D come from.
+    more:
+      - id: C-FEVzI8oe8
+        title: "Understanding Shear Force and Bending Moment Diagrams"
+        channel: The Efficient Engineer
+        why: the M(x) your integration starts from
+
+  # ---------------- LO4/LO5: buckling, stress concentration --------------
+  pvc-pipe-buckling:
+    hero:
+      id: 21G7LA2DcGQ
+      title: "Understanding Buckling"
+      channel: The Efficient Engineer
+      why: >-
+        Stops at 12:39, everything after that is outside this course. Covers
+        Euler's critical load, the effective-length factor K, and why a column
+        can fail far below its yield strength.
+      end: 759
+    more:
+      - id: wrdO8hPJGyg
+        title: "Buckling of a Thin Column"
+        channel: purdueMET
+        why: a lab column buckling in real time
+      - id: 3FNEV6yNUFY
+        title: "BUCKLING, Column Stability in UNDER 10 Minutes"
+        channel: Less Boring Lectures
+        why: compact review the night before the quiz
+      - id: ai4nS1t7LeY
+        title: "Mechanics of Materials Lesson 66, Intro to Column Buckling"
+        channel: Jeff Hanson
+        why: full worked derivation if you want the algebra
+
+  spaghetti-truss:
+    hero:
+      id: wRYKWWHoW0U
+      title: "Making and Testing a Spaghetti Bridge!"
+      channel: StructurePlanet
+      why: >-
+        Watch where the failures happen: almost every spaghetti structure dies
+        by a compression member buckling, not by a tension member breaking.
+        Design yours knowing that.
+    more:
+      - id: EYGm4vKOvRE
+        title: "CIVL 260 Bridge Failures 2009"
+        channel: Spiragon
+        why: a compilation of failure modes in one minute of watching
+      - id: 21G7LA2DcGQ
+        title: "Understanding Buckling"
+        channel: The Efficient Engineer
+        why: the theory behind why your compression members go first
+        end: 759
+
+  photoelasticity:
+    hero:
+      id: jFwm3TIC750
+      title: "This Light Lets You See The Strength Of An Object"
+      channel: The Action Lab
+      why: >-
+        The clearest short explanation of why crossed polarizers turn stress
+        into colored fringes, and it is the same plastic-and-filters setup you
+        will assemble.
+    more:
+      - id: vDZ5yISiADM
+        title: "Photoelastic demonstration of stress concentration"
+        channel: Elliott Slamovich
+        why: fringes crowding a hole, the K_t story in two minutes
+      - id: zgd4RkmVLDk
+        title: "How to find Stress Patterns with Polarizing Filters"
+        channel: The Science Asylum
+        why: the optics, one level deeper
+      - id: 5mvATvu5WIM
+        title: "ME 124 Lab-1A Photoelasticity"
+        channel: Dr Burns
+        why: a full university lab run of this activity
+
+  chocolate-fracture:
+    hero:
+      id: jJMSvgcZaGA
+      title: "Basic fracture mechanics"
+      channel: Scott Ramsay
+      why: >-
+        Crack tips, stress intensity, and why a flaw, not the bulk strength, 
+        sets the breaking load. Your scored chocolate bars are a controlled
+        flaw-size experiment.
+    more:
+      - id: JH5aoNrCKrA
+        title: "Science of tempering chocolate"
+        channel: Kitchen Matters
+        why: why crystal structure decides whether a bar snaps or bends
+      - id: SD6qITe3-Xo
+        title: "Fracture Mechanics Concepts"
+        channel: TheBom_PE
+        why: toughness vs ductility vs yield strength, disentangled
+
+  brittle-ductile-failure:
+    hero:
+      id: tpGhqQvftAo
+      title: "Charpy Impact Test"
+      channel: MaterialsScience2000
+      why: >-
+        The standard test that puts a number on "brittle." Watch the fracture
+        surfaces at the end, shiny and flat is brittle, dull and fibrous is
+        ductile. You will classify your own specimens the same way.
+    more:
+      - id: D8U4G5kcpcM
+        title: "Tensile Test"
+        channel: MaterialsScience2000
+        why: the same two behaviors seen on a stress-strain curve
+      - id: kAuwFJiROqU
+        title: "Impact Testing: Charpy Test and the ductile-brittle transition"
+        channel: Mechanical Engineering
+        why: the temperature transition that sank the Liberty ships
+      - id: "-Nt17NRanG0"
+        title: "How the Liberty Ship Actually Worked"
+        channel: Deconstructed
+        why: what the transition temperature cost in 1943
+
+  weld-coupon-inspection:
+    hero:
+      id: p_0duihxmW4
+      title: "The Problem with Welding"
+      channel: The Efficient Engineer
+      why: >-
+        Heat-affected zones, residual stress, and the defect types you are
+        about to look for on your coupons, in the order an inspector checks
+        them.
+    more:
+      - id: PtgFKDVXmuE
+        title: "Why WWII Liberty Ships Cracked: Welding vs. Brittle Steel"
+        channel: The Weld Nugget
+        why: welded vs riveted crack arrest, the case that changed the code
+      - id: ZQqBeuMAi_s
+        title: "The Fatal Flaw of the Liberty Ships"
+        channel: The Engineering Hub
+        why: short version of the same story
+
+  # ---------------- LO6/LO7: joints, shafts ------------------------------
+  bolted-joint-clamping:
+    hero:
+      id: XLzTB4KLCxU
+      title: "The Incredible Strength of Bolted Joints"
+      channel: The Efficient Engineer
+      why: >-
+        Preload, the joint-stiffness split between bolt and members, and why a
+        properly preloaded bolt barely feels the external load. This is the
+        model your clamped stack is about to demonstrate.
+    more:
+      - id: lsCyAvTqcNE
+        title: "Torque vs Clamp Force"
+        channel: Ed Smith
+        why: why a torque wrench is a poor proxy for preload
+      - id: bJ42_06DDrg
+        title: "What happens when you over torque a bolt?"
+        channel: Donut
+        why: the failure end of the preload curve
+      - id: aD54subok-I
+        title: "Pre Load in a Fastener explained in the simplest way possible"
+        channel: WEDGE WASHER
+        why: two-minute mental model of preload
+      - id: "-ZS0PULp4bg"
+        title: "Stress Analysis: Stiffness of Bolts & Members"
+        channel: CPPMechEngTutorials
+        why: the full k_b / k_m derivation for the homework
+
+  shaft-analysis:
+    hero:
+      id: rHcrcP1rI3g
+      title: "Shaft with Keyway Analysis"
+      channel: ME 372 BYU
+      why: >-
+        A previous run of this course working the exact analysis you are doing:
+        a stepped shaft with a keyway, combined bending and torsion, stress
+        concentration at the step. Same notation, same expectations.
+    more:
+      - id: 2ra-CapAQeg
+        title: "Key coupling failure between shaft and hub"
+        channel: jacques maurel
+        why: what a failed key actually looks like
+      - id: G1Zbzvn7eyg
+        title: "Mechanics of Materials Lesson 22, Stress Concentration"
+        channel: Jeff Hanson
+        why: reading K_t off the charts for steps and grooves
+
+  gear-teardown:
+    hero:
+      id: 4ROtKKuSaBI
+      title: "Gears Explained"
+      channel: The Engineering Mindset
+      why: >-
+        Names every feature you are about to measure, module, pitch diameter,
+        pressure angle, tooth count, and shows how a ratio follows from tooth
+        counts alone.
+    more:
+      - id: TzJkD87eQNI
+        title: "What makes planetary gearboxes so amazing?"
+        channel: 3D Printer Academy
+        why: the planetary set inside your drill
+      - id: oSFZvBm4HFA
+        title: "How does a planetary gear work?"
+        channel: tec-science
+        why: the ratio algebra for planetary stages
+      - id: txQs3x-UN34
+        title: "NEVER be confused by GEAR RATIOS again"
+        channel: driving 4 answers
+        why: ratios and torque multiplication, slowly
+
+  bearing-inspection:
+    hero:
+      id: RihQOUNsN9c
+      title: "How do ball bearings work?"
+      channel: Design Squad
+      why: >-
+        Thirty seconds, and it names the four parts you will be pulling apart:
+        inner race, outer race, balls, cage.
+    more:
+      - id: vJYDGWEwhEk
+        title: "How to 100% diagnose a bad wheel bearing"
+        channel: Way of the Wrench
+        why: what a failed bearing sounds and feels like before teardown
+
+  pen-spring-teardown:
+    hero:
+      id: 4xbWNPsaE2g
+      title: "How its Made, Springs"
+      channel: How It's Made Show
+      why: >-
+        Shows how wire diameter, coil diameter, and free length get set during
+        manufacture, the three numbers you are about to measure and feed into
+        the spring-rate equation.
+    more:
+      - id: pt1TsiFFzQw
+        title: "How Springs Are Made, Coil Spring Manufacturing"
+        channel: Coiling Technologies
+        why: one-minute version, closer on the coiling head
+      - id: ybj2w3ZbyKs
+        title: "Critical Frequency in Springs | Preventing Spring Surge"
+        channel: TheBom_PE
+        why: the failure mode Shigley Ch. 10 warns about
+
+  power-screw-jack:
+    hero:
+      id: hsbNusf2N8Y
+      title: "Derivation of the Capstan Equation"
+      channel: Dot Physics
+      why: >-
+        Not a screw jack, but the same governing idea worked cleanly: friction
+        on a wrapped/inclined surface is what decides whether a mechanism holds
+        its load or runs backward. Map the friction angle here onto the lead
+        angle in your jack and self-locking stops being a memorized rule.
+    more:
+      - id: 2429BVMrZ4A
+        title: "Fits and Tolerances: How to Design Stuff that Fits Together"
+        channel: tarkka
+        why: thread fit classes and why a jack screw is not a press fit
+
+  # ---------------- Pressure vessels, press fits --------------------------
+  soda-can-pressure-vessel:
+    hero:
+      id: FctNJMVfRKo
+      title: "Hoop stress in a thin walled cylinder"
+      channel: Alex Glover
+      why: >-
+        Seventy-six seconds for the result you will verify with a can and a
+        rule: hoop stress is twice longitudinal stress, which is why cylinders
+        split along their length and not around their circumference.
+    more:
+      - id: U0c9vzkW1to
+        title: "Stress Analysis of Thin Walled Pressure Vessel"
+        channel: Micro-Measurements
+        why: strain-gauged version of the same measurement
+      - id: Yn_aCIvjChE
+        title: "What is the pressure inside of a soda can?"
+        channel: Curious Scientist
+        why: an actual measurement of the internal pressure you assume
+      - id: PiHdpIdFpuA
+        title: "Popping a Thin-Walled Cylindrical Pressure Vessel"
+        channel: Julia Hsu
+        why: the failure, in one minute
+
+  press-fit-demo:
+    hero:
+      id: 2429BVMrZ4A
+      title: "Fits and Tolerances: How to Design Stuff that Fits Together"
+      channel: tarkka
+      why: >-
+        Where interference actually comes from: nominal size, tolerance class,
+        and the few thousandths that separate a slip fit from the press fit you
+        are about to push together.
+    more:
+      - id: V9NP5_TiU8U
+        title: "Shaft Tolerances & Fits"
+        channel: MISUMI USA
+        why: reading a fit table the way industry writes it
+      - id: 0xvqM4bzIEg
+        title: "Heat shrink fitting"
+        channel: MarineShaft
+        why: thermal assembly of a large interference fit
+      - id: TL7GPJrplhU
+        title: "Shrink-Fitting"
+        channel: Topeka Foundry and Iron Works
+        why: the same trick in a smaller shop
+
+  # ---------------- Teardown, design, FEA ---------------------------------
+  product-teardown:
+    hero:
+      id: jiejNAUwcQ8
+      title: "LCD Monitor Teardown"
+      channel: engineerguy
+      why: >-
+        The standard to aim at: Bill Hammack takes a product apart and explains
+        why each part is shaped the way it is. Your teardown report should read
+        like this, function first, then geometry, then material.
+    more:
+      - id: Wiy_eHdj8kg
+        title: "Hard drive teardown"
+        channel: engineerguy
+        why: precision mechanisms, same narration discipline
+      - id: siHvFd1LlAo
+        title: "Most Mechanical Engineers Use the Wrong Fasteners"
+        channel: Engineering Gone Wild
+        why: naming the fasteners you will find inside
+
+  di-field-trip:
+    hero:
+      id: 4Z6GRse9EXk
+      title: "A Look through Deseret Industries"
+      channel: BYU Machine Design
+      why: >-
+        Filmed at the store you are about to shop in. Watch it before you go so
+        you know what the shelves actually hold, then apply the
+        product-selection criteria sheet to what you see here before you spend
+        the department card on anything.
+    more:
+      - id: Wiy_eHdj8kg
+        title: "Hard drive teardown"
+        channel: engineerguy
+        why: what a product worth picking looks like inside, identifiable gears, shafts, bearings, fasteners
+      - id: jiejNAUwcQ8
+        title: "LCD Monitor Teardown"
+        channel: engineerguy
+        why: how to narrate a teardown
+      - id: siHvFd1LlAo
+        title: "Most Mechanical Engineers Use the Wrong Fasteners"
+        channel: Engineering Gone Wild
+        why: know what you are looking at before you buy it
+
+  design-build-test:
+    hero:
+      id: wRYKWWHoW0U
+      title: "Making and Testing a Spaghetti Bridge!"
+      channel: StructurePlanet
+      why: >-
+        A complete predict, build, test, explain cycle in seven minutes, including
+        the part most teams skip: saying out loud what you expect to fail
+        before you load it.
+    more:
+      - id: EYGm4vKOvRE
+        title: "CIVL 260 Bridge Failures 2009"
+        channel: Spiragon
+        why: failure modes to design against
+      - id: GHjopp47vvQ
+        title: "Understanding the Finite Element Method"
+        channel: The Efficient Engineer
+        why: if you model before you build
+
+  fea-validation-project:
+    hero:
+      id: GHjopp47vvQ
+      title: "Understanding the Finite Element Method"
+      channel: The Efficient Engineer
+      why: >-
+        What the solver is actually doing between "Solve" and a colored plot, 
+        and therefore which of its answers you are entitled to trust without a
+        hand check.
+    more:
+      - id: CQ9Dff4TOfs
+        title: "Introduction to Simulations (FEA)"
+        channel: SolidWorks With Aryan
+        why: driving the software, click by click
+      - id: 67-2ts70srE
+        title: "Validate Your 3D Printed Parts with Simulation"
+        channel: Hawk Ridge Systems
+        why: a worked model-vs-measurement validation
+
+  solidworks-model-exploration:
+    hero:
+      id: CQ9Dff4TOfs
+      title: "Introduction to Simulations (FEA)"
+      channel: SolidWorks With Aryan
+      why: >-
+        A guided run through the SolidWorks Simulation workflow, geometry,
+        material, fixtures, loads, mesh, results, in the order this tutorial
+        walks you through it.
+    more:
+      - id: GHjopp47vvQ
+        title: "Understanding the Finite Element Method"
+        channel: The Efficient Engineer
+        why: the theory under the buttons
+
+  # ---------------- Cross-cutting -----------------------------------------
+  problem-solving-case-study:
+    hero:
+      id: VnvGwFegbC8
+      title: "The Disaster That Changed Engineering: The Hyatt Regency Collapse"
+      channel: Tom Scott
+      why: >-
+        A single sketched change doubled a connection load and killed 114
+        people. Every step of the problem-solving format you are learning, 
+        state the load path, draw the free body, check the number, is a step
+        that would have caught it.
+    more:
+      - id: e4DTMe0huXM
+        title: "Ego in Engineering: The Quebec Bridge Collapse"
+        channel: Brick Immortar
+        why: what happens when an unchecked assumption is defended
+      - id: Lw4uhb8dFs4
+        title: "The Engine Explosion That Changed Aviation Forever (UA 232)"
+        channel: Mayday
+        why: fatigue crack from an inclusion, the L20 flagship case
+      - id: 8qAi_9quzUY
+        title: "Richard Feynman talks about the O ring"
+        channel: Amalek61
+        why: thirty seconds on showing rather than telling
+
+  learning-portfolio:
+    hero:
+      id: VnvGwFegbC8
+      title: "The Disaster That Changed Engineering: The Hyatt Regency Collapse"
+      channel: Tom Scott
+      why: >-
+        Your portfolio is the record that you checked your own work. This is
+        the canonical example of what an unchecked change costs, worth
+        rewatching whenever an entry feels like busywork.
+    more:
+      - id: QbtY_Wl-hYI
+        title: "Space Shuttle Challenger Disaster: Ethics Case Study No. 1"
+        channel: American Society of Civil Engineers
+        why: documenting a concern that was overruled
+
+  lab-07-combined-loading:
+    hero:
+      id: t-UaPZ2ZrUk
+      title: "ME EN 372 Lab 7 (Stage A) - The Chocolate Bar: Where a Brittle Break Wants to Go"
+      channel: BYU Machine Design
+      why: >-
+        Stage A, every click, built live from the shipped start file: the
+        snapped chocolate bar rebuilt as a bar in three-point bending. At the
+        bottom-face center the surface is traction free, so the element is
+        uniaxial and sigma_1 and sigma_x agree to five figures - which is the
+        whole argument about which plane a brittle bar opens on. It also shows
+        the mistake that quietly wrecks the table: supporting on the 4 mm strip
+        FACE instead of the end edge, which drops the stress to 1.52 MPa and
+        the deflection to 28 % of hand. And it measures what actually happens
+        if you hold u_z at one vertex instead of one at each end, which is not
+        what anyone expected: the solve returns Done, every branch keeps its
+        green tick, and every stress and reaction is still right to five
+        decimals - only Total Deformation catches the 160 mm swing. Watch it
+        before the session.
+    stage_b:
+      heading: "Before you choose a route"
+      intro: >-
+        Orientation for Stage B. It opens with what the combined-loading model
+        has to give you, the thirty-second check on whether the load went in
+        right at all, and the four things that cost people the lab period,
+        then turns to the route: a shaft you own, or the railway axle whose
+        failure in 1842 started the study of metal fatigue. They are the map,
+        not the walkthrough.
+      videos:
+        - id: TKvOys0Fymc
+          label: "Your own everyday example"
+          title: "ME EN 372 Lab 7 (Stage B) - Combined Loading, and the Number That Never Converges"
+          channel: BYU Machine Design
+          why: >-
+            Probe the reaction before you look at a stress: 8000.0 N, 4000.0 N,
+            800.0 N.m and 400.0 N.m, exact at both mesh levels, and if yours are
+            not, the offset load is in the wrong place. Then the row that is not
+            supposed to converge - 150 MPa at the wall on a 5 mm mesh, 183 MPa
+            at 2 mm, still climbing - against a check point one diameter out
+            where the same two meshes agree to under half a percent.
+        - id: bsFIJnd2ioc
+          label: "Case study: the Versailles railway axle"
+          title: "ME EN 372 Lab 7 (Stage B) - The Versailles Railway Axle, and What a Fracture Is Evidence For"
+          channel: BYU Machine Design
+          why: >-
+            The same pipeline on the axle that started fatigue science. Bending
+            beats torsion four to one, so the principal plane sits 13.3 degrees
+            off square across the axle - a testable prediction about the
+            fracture surface. Then a 3 mm fillet takes von Mises from 219 to
+            352 MPa and the safety factor from 1.69 to 1.05, and the question
+            of what else that fracture is consistent with.
+
+  lab-08-shaft-keyway-kt:
+    hero:
+      id: Gvxx0r0jnSA
+      title: "ME EN 372 Lab 8 (Stage A) - Two Paper Clips, and What a Notch Multiplies"
+      channel: BYU Machine Design
+      why: >-
+        Stage A, every click, both bars built and solved on camera: a plain bar
+        and a notched one, both plane stress, so the stress concentration is
+        measured rather than looked up. The plain bar is the gate - it has to
+        return 50.0000 MPa across a far-field grid before the notched number
+        means anything. The part worth the ten minutes is scoping. Read the
+        peak off a whole-model legend and you get a number set by the loaded
+        edge; scope it to the notch arcs and the number changes, and only the
+        scoped one means anything. Then the mesh ladder: without local sizing
+        the notch reads 16 % below the converged value, and the ladder only
+        settles once the elements are small against the radius. One number to
+        be careful with: Total Deformation reads 0.025016 mm where the hand
+        FL/AE is 0.025000, because it carries Poisson contraction off a corner
+        datum; Directional Deformation in X is the elongation. Watch it before
+        the session.
+    stage_b:
+      heading: "Before you choose a route"
+      intro: >-
+        Two orientation videos, one per route. Each opens with what the keyseat
+        model has to give you, the four checks that say it is right, and the
+        traps, then turns to the route: a stress raiser you own, or the Comet
+        window corner. They are the map, not the walkthrough.
+      videos:
+        - id: 2GMW66gFWfc
+          label: "Your own everyday example"
+          title: "ME EN 372 Lab 8 (Stage B) - A Keyseat Kt, and the Rung That Says You Are Converged"
+          channel: BYU Machine Design
+          why: >-
+            The measured ladder: Kts = 2.3078 on a 3 mm global mesh, 2.4789 at
+            0.30 mm, 2.4913 at 0.20 mm, against Shigley's chart 3.0. Plus the
+            four checks the reference run prints, including a far field that
+            reproduces the hand formula to 0.05 %.
+        - id: VpZZsnWnDv4
+          label: "Case study: the Comet window corner"
+          title: "ME EN 372 Lab 8 (Stage B) - The Comet Window Corner, and What a Static Test Missed"
+          channel: BYU Machine Design
+          why: >-
+            The same problem at a smaller radius, where the ladder keeps
+            climbing long after a keyseat has settled - and the question the
+            case turns on: the airframe passed its static test, so what did
+            that test not measure?
+
+  lab-11-pressure-vessel-press-fit:
+    hero:
+      id: PeBIKPP1KCs
+      title: "ME EN 372 Lab 11 (Stage A) - The Arbor Press: 0.015 mm, and 16 kN"
+      channel: BYU Machine Design
+      why: >-
+        Stage A, every click, and the one lab with no start file: you sketch
+        both bodies, and they OVERLAP by 0.015 mm on the radius. That overlap
+        is not a mistake to clean up, it is the interference, and the contact
+        solver resolving it is what makes the pressure. Read step 1 twice: both
+        parts are 15 mm long and SHARE an axial extent, not a short hub
+        part-way along a long shaft. That detail changes no pressure and every
+        force, and it is why this model has no end spike - the peak is the
+        mid-length value and the profile dips at the supported end. Three
+        settings decide whether the answer means anything - Analysis Type set
+        to 2D on the Geometry cell BEFORE you draw, because it locks
+        afterwards; 2D Behavior set to Axisymmetric rather than the default
+        Plane Stress, which solves happily and hands back something wrong; and
+        Nodal Forces switched on, or the contact force reaction comes back
+        empty. Watch it before the session.
+    stage_b:
+      heading: "Before you choose a route"
+      intro: >-
+        Two orientation videos, one per route. Each opens with what the two
+        axisymmetric models have to give you and the checks that catch a model
+        still sitting in plane stress, then turns to the route. They are the
+        map, not the walkthrough.
+      videos:
+        - id: 4hFaWZGefxU
+          label: "Your own everyday example"
+          title: "ME EN 372 Lab 11 (Stage B) - Lame to Three Figures, and a Contact Force 8 % Over Hand"
+          channel: BYU Machine Design
+          why: >-
+            Hoop 91.279 MPa at the bore against Lame's 91.28, and a press fit
+            whose total normal force is 1020 kN against a hand 942 kN - the
+            8 % being the two end peaks a uniform-pressure model cannot
+            represent.
+        - id: vfyFTgZRqEw
+          label: "Case study: the fuselage as a pressure vessel"
+          title: "ME EN 372 Lab 11 (Stage B) - A Fuselage as a Pressure Vessel"
+          channel: BYU Machine Design
+          why: >-
+            The same two models, then a fuselage treated as a thin-walled
+            vessel: which of the two loads its joints were really carrying, and
+            what a single peak stress does not tell you about a structure that
+            has to survive tens of thousands of cycles.
+
+  lab-12-bolted-joint-fea:
+    hero:
+      id: SuXqtN2h3zs
+      title: "ME EN 372 Lab 12 (Stage A) - The Instrumented Joint: 22.5 kN, Held By Nothing"
+      channel: BYU Machine Design
+      why: >-
+        Stage A, every click: the joint with a bolt pretension as its only load
+        and Weak Springs as its only hold - no displacement support anywhere,
+        which is what the sheet asks for. The tree with nothing in it but
+        Analysis Settings, Bolt Pretension and Solution, and then an interface
+        Force Reaction reading 22 500 N against a 22 500 N preload, is what
+        self-equilibrating looks like as two pictures: the joint pulls against
+        itself and nothing outside it has to hold anything. The springs carry
+        3e-6 N at worst. Two things that look like faults and are not: the
+        Working Load field reads 0 N on the step that defines the load, and
+        contact status runs from 3 down to 1, because the rim of the interface
+        is genuinely open. Watch it before the session.
+    stage_b:
+      heading: "Before you choose a route"
+      intro: >-
+        Two orientation videos, one per route. Each opens with the load-sharing
+        model, the check that shows the preload landed, and the ladder showing
+        how much the answer depends on where the external load is introduced,
+        then turns to the route. They are the map, not the walkthrough.
+      videos:
+        - id: t7M_i3TQqFA
+          label: "Your own everyday example"
+          title: "ME EN 372 Lab 12 (Stage B) - Where the Load Enters Decides the Answer"
+          channel: BYU Machine Design
+          why: >-
+            The joint constant comes out 0.2051 against the hand 0.208 - but
+            only when the load enters at the bearing annulus. Spread it over
+            the whole plate face and the same model gives 0.011. That
+            difference is the lab.
+        - id: M2J6Qkp2yIk
+          label: "Case study: the Hyatt Regency connection"
+          title: "ME EN 372 Lab 12 (Stage B) - The Hyatt Regency Connection, and a Doubled Load Path"
+          channel: BYU Machine Design
+          why: >-
+            The load-sharing model, then the 1981 walkway connection where a
+            detail change doubled what one connection carried: where a doubled
+            load path shows up in the numbers, and what the analysis does not
+            entitle you to claim.
+
+  lab-13-buckling-fea:
+    hero:
+      id: 2alR3RK6IZw
+      title: "ME EN 372 Lab 13 (Stage A) - Buckling a Ruler, and a Step That Cannot Solve"
+      channel: BYU Machine Design
+      why: >-
+        Stage A, every click: the 250 mm ruler buckled as an eigenvalue problem
+        off a 1 N reference load. Pinned-pinned comes back at 1.70536 N against
+        Euler's 1.7055, fixed-fixed at 6.82021 against 6.8219, a ratio of
+        3.99927 against the textbook 4 - and the ratio is the number to trust,
+        because it contains no E at all. Worth watching for one step in
+        particular: "change both ends to Fixed Support" cannot solve, and does
+        not fail loudly. Two Fixed Supports hold the axial translation at both
+        ends, the column never loads, and the buckling branch returns no modes
+        at all. The sheet has been corrected; the video shows what to do
+        instead, and all six mode shapes for the step 5 spectrum check.
+    stage_b:
+      heading: "Before you choose a route"
+      intro: >-
+        Two orientation videos, one per route. Each opens with the two
+        eigenvalue cases against Euler, the ratio that checks them, and the
+        bowed column, then turns to the route. They are the map, not the
+        walkthrough.
+      videos:
+        - id: qpRuRhrfnFc
+          label: "Your own everyday example"
+          title: "ME EN 372 Lab 13 (Stage B) - Buckling to Four Figures, and the Ratio That Checks It"
+          channel: BYU Machine Design
+          why: >-
+            Pinned-pinned 2007.607 N and fixed-free 502.244 N against Euler's
+            2009.21 and 502.30, a ratio of 3.997 against an exact 4 - and that
+            ratio, not either value alone, is what tells you the two models are
+            right.
+        - id: XpFoeIDM-jY
+          label: "Case study: three sections, one weight of steel"
+          title: "ME EN 372 Lab 13 (Stage B) - Three Sections, One Weight of Steel"
+          channel: BYU Machine Design
+          why: >-
+            The same two cases, then the comparison a designer actually faces:
+            solid square, tube and I-section at one weight of steel (the
+            I-section is flanges 112.5 x 10 and a 130 x 5 web, stated so you
+            can check the 4.23x and 0.84x ratios yourself). Unbraced, a column
+            picks its weak axis - which is what three critical loads do not
+            prove about a member that still has to be braced.
+
+  lab-06-beam-elements:
+    hero:
+      id: yyJGDKXh3Qw
+      title: "ME EN 372 Lab 6 (Stage A) - The Propped Ruler, and Which Number the Prop Changes"
+      channel: BYU Machine Design
+      why: >-
+        Stage A, every click: Wednesday's ruler propped at its free end, as a
+        1.0 m line body with 40 beam elements. Measured, and landing on every
+        P-6 hand value: reactions 68.7442 N and 31.2558 N, root moment
+        18.7442 N.m, midspan -0.3429 mm propped against -1.5644 mm free. The
+        prop cuts the moment by 2.67 times and the midspan deflection by 4.56,
+        so it buys more stiffness than strength - but only if both deflections
+        are read at the SAME POINT, which is where earlier printings of this
+        sheet went wrong. Also shows the two things that stop a beam solve
+        while telling you nothing: a u_z restraint scoped to the body instead
+        of its edges, and a probe asked for more than one component. Watch it
+        before the session.
+    stage_b:
+      heading: "Before you choose a route"
+      intro: >-
+        Two orientation videos, one per route. Each opens with the same part
+        one: one beam in three idealisations, the reaction check, and the
+        single deflection number that points at which mistake you have made.
+        Then they split by route. They are the map, not the walkthrough.
+      videos:
+        - id: v_vKjE0F5tg
+          label: "Your own everyday example"
+          title: "ME EN 372 Lab 6 (Stage B) - One Beam, Three Answers, and the Check That Points At Which Mistake"
+          channel: BYU Machine Design
+          why: >-
+            Hand 3.6621 mm against the solid model's 3.6791 mm, and the 0.46 %
+            gap is shear deformation rather than error. Then the diagnosis:
+            about 1.96 mm means you supported a face instead of a line, about
+            14.65 mm means the depth is on the wrong axis, and both look
+            perfectly healthy on screen. It ends on the beam-element run the
+            task actually asks you to build, now measured - including the one
+            row that does not agree as well as the rest, because a prop buys
+            slightly less than the textbook table promises.
+        - id: HuqHQ8Vozqg
+          label: "Case study: a support that was not there"
+          title: "ME EN 372 Lab 6 (Stage B) - One Beam, Three Answers, and a Support That Was Not There"
+          channel: BYU Machine Design
+          why: >-
+            The same part one, then a structure that lost the support its
+            analysis assumed it had. Includes the trap that stops the solve
+            outright: restrain sideways motion at one point and the status
+            stays Solve Required with a green tree, while Messages names the
+            degree of freedom that is missing.
+

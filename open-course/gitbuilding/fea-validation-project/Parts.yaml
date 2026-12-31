@@ -1,0 +1,228 @@
+FEAWorkstation:
+  Name: Computer with SolidWorks (Simulation) and/or ANSYS (BYU site license)
+  Description: 'Any CAEDM lab machine, or a personal laptop with the student licenses, running
+    SolidWorks with the Simulation add-in and/or ANSYS Workbench. Both are covered by BYU''s
+    engineering site license at no cost to the course. One per team of 3-4. Teams may use
+    either package; the deliverable is the prediction, not the logo.
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3-4, so 23 per section of 90 in teams of 4 (30 in teams
+      of 3). Booked, not purchased.
+    Software: SolidWorks + Simulation add-in, and/or ANSYS Workbench (Static Structural)
+    License: BYU engineering site license ($0 to the course)
+    Account: CAEDM login
+  Suppliers:
+    BYU CAEDM:
+      PartNo: CAEDM lab workstation (search "BYU CAEDM lab software" for current lab locations
+        and installed versions)
+PLAFilament:
+  Name: PLA filament, 1.75 mm, 1 kg spool
+  Description: 'Standard PLA for the FDM-printed brackets. Two spools cover a ~90-student
+    section for a semester (each bracket uses ~10-20 g, i.e., ~$1-5 of filament per part including
+    failures and reprints). Hand the spool (or just your sliced file) to the BYU Prototyping
+    Lab with the print settings from the print step,  consistent settings across teams is
+    what makes the class-pooled comparison plot meaningful. ABS also works if the lab prefers
+    it; note the different modulus in your FEA material entry.
+
+    '
+  Specs:
+    Quantity basis: Under 20 g per bracket by design rule 2, plus support and purge, so allow
+      about 30 g per team. Thirty teams need under 1 kg, a single spool. Order 2 spools per
+      section so a failed print does not stop a team.
+    Diameter: 1.75 mm
+    Mass: 1 kg per spool (2 spools per semester)
+    Material: PLA (E ≈ 2.5-3.5 GPa bulk; as-printed stiffness/strength depend on orientation
+      and infill)
+  Suppliers:
+    Amazon:
+      PartNo: B07PDW8QWJ (Overture PLA 1.75 mm, 1 kg, $18.98)
+      Link: https://www.amazon.com/dp/B07PDW8QWJ
+PrinterAccess:
+  Name: FDM 3D-printer access (BYU Prototyping Lab)
+  Description: 'Each team submits one bracket between Sessions 1 and 2 through the BYU Prototyping
+    Lab''s normal job queue. Cost to the course is $0 beyond filament. Submit at least 3 working
+    days before Session 2; a failed print needs queue time to re-run. The lab''s SLA printers
+    are an optional enhancement for teams whose features are too fine for FDM.
+
+    '
+  Specs:
+    Quantity basis: 1 print per team plus a reprint allowance. Thirty brackets at 100% infill
+      is a real queue, so book printer time against 30 parts and a few reprints rather than
+      against 30 exactly.
+    Process: FDM (SLA optional)
+    Turnaround: Allow ≥ 3 working days
+  Suppliers:
+    BYU Prototyping Lab:
+      PartNo: Submit through the lab's job queue (search "BYU ME Prototyping Lab" for current
+        submission instructions and hours)
+DigitalCaliper:
+  Name: Digital caliper, 6 in
+  Description: 'For measuring the as-printed bracket dimensions (width, thickness, hole positions)
+    before testing, FDM parts routinely come out 0.1-0.3 mm off nominal, and the *measured*
+    dimensions feed the corrected hand calculation. Shared: one caliper per two teams (Tier
+    2 station-sharing convention).
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Quantity basis: 1 per 2 teams (Tier 2 station-sharing convention). Every bracket is measured
+      after printing, because the printed dimensions are not the modeled ones.
+    Range: 0-6 in / 0-150 mm
+    Resolution: 0.0005 in / 0.01 mm
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+DialIndicator:
+  Name: Dial indicator, 0.001 in (optional but recommended)
+  Description: 'Reads bracket tip deflection at the service load far more precisely than a
+    ruler. Mount on a stack of books or a magnetic base with the plunger on the load point.
+    Optional: a caliper depth rod or a millimeter grid card behind the tip works to ~±0.2
+    mm if indicators are scarce. Shared across teams.
+
+
+    **Instrument limit:** Travel is the specification that matters here. The 0.200 in / 0.0001
+    in model (Shars 303-3113) reads finer but runs out of travel part way through a beam-deflection
+    test.
+
+    '
+  Specs:
+    Quantity basis: 1 per test station, shared across teams if testing is staged
+    Sets the lower end of the design gate: 0.001 in is 0.025 mm, so design rule 7 requires
+      a predicted deflection of at least 0.25 mm, which is ten graduations. A bracket that
+      deflects 50 µm cannot be measured on this instrument.
+    Resolution: 0.001 in
+    Travel: ≥ 0.5 in
+  Suppliers:
+    Amazon:
+      PartNo: B08SR9XJDT (Shars 303-3111B, 1 in travel, 0.001 in graduation, $33.95)
+      Link: https://www.amazon.com/dp/B08SR9XJDT
+    Shars direct:
+      PartNo: 303-3111B, $15.95 direct, cheaper than Amazon for quantity
+      Link: https://www.shars.com/products/measuring/dial-indicators
+    Harbor Freight (in store):
+      PartNo: 1 in. Travel Machinists Dial Indicator, SKU 63521, $19.99, in-store item
+      Link: https://www.harborfreight.com/1-in-travel-machinists-dial-indicator-623.html
+LuggageScale:
+  Name: Digital luggage scale, 110 lb / 50 kg
+  Description: 'Measures the pull force during the load-to-failure test: hook the scale into
+    the bracket''s loading hole through the S-hook, pull straight down slowly, and have the
+    observer call the peak reading at fracture (most models have a peak-hold feature,  enable
+    it). Shared: one per two teams.
+
+
+    **Instrument limit:** Reads tension only, and its display lock waits for the reading to
+    settle, so it is NOT a transient peak-capture instrument. Any test that needs the force
+    at a sudden failure must be filmed and read back frame by frame.
+
+    '
+  Specs:
+    Quantity basis: 1 per 2 teams (shared), or 1 per test station if testing is staged
+    Sets the upper end of the design gate: Rated 110 lb, which is 490 N, so design rule 7
+      caps the predicted failure load at 400 N to leave margin. It reads in kg or lb rather
+      than newtons, and converting that reading is the most common arithmetic error in the
+      final comparison table.
+    Capacity: 110 lb / 50 kg
+    Resolution: 0.1 lb / 50 g
+    Feature: Peak-hold (max) reading
+  Suppliers:
+    Amazon:
+      PartNo: B00NW62PCA (Etekcity 110 lb hanging luggage scale, $11.98)
+      Link: https://www.amazon.com/dp/B00NW62PCA
+CClamp:
+  Name: Small clamp (C-clamp or Quick-Grip)
+  Description: 'Two clamps grip the bracket''s clamping tab flat against the bench edge, sandwiched
+    between two flat scraps to spread the clamping pressure. This realizes the "fixed support"
+    from the FEA, imperfectly, which is part of the lesson.
+
+    '
+  Specs:
+    Jaw capacity: ≥ 2 in
+    Quantity basis: 2 per test station, gripping the clamping tab against the bench edge
+  Suppliers:
+    Amazon:
+      PartNo: B0CPHSBKVG (2 in C-clamp set, 4 pc, $12.99)
+      Link: https://www.amazon.com/dp/B0CPHSBKVG
+HangingMass:
+  Name: Known service-load mass (2 × 1 kg)
+  Description: 'Two labeled 1 kg masses hung from the loading hole apply the 2 kg (about 19.6
+    N) service load for the deflection measurement. Hang via string and S-hook so the load
+    is a clean vertical point force.
+
+
+    **Two sealed 1 L water bottles are the intended default**, at no cost: water is 1.00 kg
+    per litre to well inside what this test can detect, and the bottle is already labeled
+    with its volume. A traceable calibration weight is listed below for completeness, but
+    at $88 each it buys accuracy this measurement cannot use, the deflection reading is the
+    limiting uncertainty here by a wide margin. Buy it only if the lab wants a traceable reference
+    for other work.
+
+    '
+  Specs:
+    Quantity basis: 1 set per test station, reusable
+    Mass: 1 kg each (2 per station)
+    Substitutes: Sealed 1 L water bottle ≈ 1.00 kg; labeled gym plate
+  Suppliers:
+    Any grocery store:
+      PartNo: Two sealed 1 L water bottles, about 1.00 kg each, roughly $2 total
+    Uline (traceable, optional):
+      PartNo: S-15292 stainless steel weight, 1 kg, ASTM Class 5, $88 each. Not required for
+        this lab
+      Link: https://www.uline.com/Product/Detail/S-15292/Scale-Accessories/Stainless-Steel-Weight-Class-5-1-kg
+SHookString:
+  Name: S-hook and loading string
+  Description: 'A small steel S-hook through the bracket''s 5 mm loading hole, plus ~0.5 m
+    of braided string (or paracord) to hang the masses and to couple the luggage scale for
+    the failure pull. Any hardware-store S-hook in the 1-2 in range works.
+
+    '
+  Specs:
+    Quantity basis: 1 per test station, consumed if the string is cut to length
+    Hook: Steel S-hook, 1-2 in
+    String: ≥ 20 lb working strength
+  Suppliers:
+    Hardware store:
+      PartNo: Any local hardware store or Amazon (search "steel S-hook 1.5 inch" and "braided
+        nylon twine")
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Required for everyone within ~2 m during the load-to-failure test. PLA fails
+    fast and brittle-ish at the end, fragments and the released S-hook/scale can fly when
+    the bracket lets go.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+ProjectWorksheet:
+  Name: Prediction & test worksheet
+  Description: 'One packet per team: design-rule checklist, the **signed committed-prediction
+    box** (sealed before printing), as-printed dimension table, deflection and failure-load
+    data tables, the percent-error diagnosis, and the one-change revision plan. Printing is
+    a negligible recurring cost.
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3-4, plus spares
+    Must record the design gate: Design rule 7 has teams compute the predicted deflection
+      at the service load and the predicted failure load and check both against the instrument
+      windows before the file goes to the printer. Both numbers belong on this sheet with
+      a TA initial.
+    Format: One printed packet per team of 3-4
+  Suppliers:
+    Print:
+      PartNo: Reproduce the tables from the step pages at any campus printer

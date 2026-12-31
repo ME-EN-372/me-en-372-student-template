@@ -1,0 +1,234 @@
+Bearing608New:
+  Name: 608 skateboard bearing (new)
+  Description: 'The standard 8 × 22 × 7 mm deep-groove ball bearing found in skateboards,
+    fidget spinners, and 3D printers. Used at the new-vs-worn station and as the subject of
+    the L₁₀ life calculation. A 10-pack covers every station with spares.
+
+    '
+  Specs:
+    Bore: 8 mm
+    OD: 22 mm
+    Width: 7 mm
+    Type: Deep-groove ball, single row, sealed (2RS)
+    Catalog rating used in the calculation: >-
+      C about 3.45 kN dynamic and C0 about 1.37 kN static, which are SKF's
+      figures for SKF's 608. They are NOT established for this generic
+      ten-pack. "608" fixes the three dimensions and nothing else: not the
+      maker, the steel, the finish or the internal clearance, all of which
+      change the real rating. Station 3 computes the life of an SKF 608 and
+      uses this part as a dimensional stand-in, which the step page says
+      out loud.
+    Quantity basis: >-
+      1 per station kit, so 8 kits for a section of 90 in groups of 4 on the
+      three-station rotation. The 10-pack covers that with spares.
+  Suppliers:
+    Amazon:
+      PartNo: B0CX8CDL7D (608-2RS, 10 pc, double rubber sealed, $4.99)
+      Link: https://www.amazon.com/dp/B0CX8CDL7D
+Bearing608Worn:
+  Name: 608 bearing (worn / brinelled comparator)
+  Description: 'A deliberately worn or contaminated 608 for side-by-side spinning against
+    the new one. Free sources: local bike shops (discarded hub/bottom-bracket bearings), old
+    skateboards, and the course teardown supply chain, a real worn bearing also tells a better
+    story than a manufactured one. Do NOT fabricate a worn specimen by pressing a dent into
+    a race with a vise: that can eject the ball or fracture hardened components, and it is
+    not a task to hand to students. If no worn bearing turns up, run the station with the
+    new bearing plus photographs of brinelling and spalling. Label any worn specimen clearly
+    so it never migrates back into the new stock.
+
+    '
+  Specs:
+    Condition: Rough-running, notchy or gritty rotation, ideally with visible
+      race damage
+    Record whether it is sealed or open: >-
+      Note it on the tray card and match it to the new specimen where you can.
+      Station 2 compares the two, and a sealed-against-open pair confounds
+      free-spin time with damage. If they cannot be matched, the step page
+      tells students to record the mismatch rather than ignore it.
+    Quantity basis: 1 per station kit, so 8 for a section of 90 in groups of 4
+  Suppliers:
+    Bike shop / teardown salvage:
+      PartNo: Ask a local bike shop for discarded bearings, or pull from course teardown products,
+        free
+BearingSampler:
+  Name: Assorted bearing sampler (tapered, needle, sleeve, deep-groove)
+  Description: 'A mixed lot of bearing types for the identification station: at minimum one
+    deep-groove ball, one tapered-roller (car wheel bearing, separable cone and cup is ideal),
+    one needle-roller, and one plain sleeve (bronze bushing). Surplus lots and teardown salvage
+    are the cheap sources; exact sizes don''t matter, variety does.
+
+    '
+  Specs:
+    Contents: >-
+      1 each of deep-groove ball, tapered roller, needle roller and plain
+      sleeve or bushing, per kit.
+    Two of them must be catalog-matchable: >-
+      Station 1 has students measure two specimens and find them in the
+      printed tables, so two of the four must be DEEP-GROOVE BALL bearings
+      whose designations appear on the printout, which covers 15 to 40 mm
+      bores plus the 608. Pick them when you build the kits, write their
+      expected designations on the tray card, and mark on the card which two
+      to measure. A needle bearing is not in a deep-groove table and a
+      bushing is not in a rolling-bearing catalog at all, so leaving the
+      choice to chance gives students a task with no answer.
+    Condition: Used/surplus is fine, these are handled, not run
+    Quantity basis: 1 sampler set per station kit, so 8 for a section of 90
+      in groups of 4
+  Suppliers:
+    eBay surplus / teardown salvage:
+      PartNo: Search eBay for "bearing lot assorted" (~$30 a lot), or pull from course teardown
+        products
+CatalogPrintout:
+  Name: Bearing catalog printouts (SKF / NSK pages)
+  Description: 'Printed pages from a manufacturer''s deep-groove ball bearing catalog: the
+    page listing the 608 (with its dynamic rating C and static rating C₀) plus two to three
+    pages spanning bores of 15-40 mm for the selection station. Download the PDFs free from
+    the manufacturer''s site and print one set per station. Laminate if you want them to survive
+    more than one semester.
+
+    '
+  Specs:
+    Content: >-
+      The 608 listing, deep-groove tables covering 15 to 40 mm bores with C
+      and C0 in kN, and specifically the 6004, 6204 and 6304 rows, which are
+      the 20 mm-bore candidates Station 4 selects between.
+    Record the edition: >-
+      Print the manufacturer and catalog edition on every set. Ratings differ
+      between makers and between editions, so a class comparing answers needs
+      to know whether two groups read different numbers or made different
+      mistakes.
+    Quantity basis: >-
+      1 set per station kit for Station 1 (8 for a section of 90 in groups of
+      4), plus 1 per group for the Station 4 selection work done at seats, so
+      23 more for the same section. It is a printout, so print the larger
+      number.
+  Suppliers:
+    SKF / NSK websites:
+      PartNo: Free PDF downloads, search "SKF rolling bearings catalog PDF" or "NSK ball
+        bearing catalog PDF" and print the deep-groove tables
+Stethoscope:
+  Name: Electronic / mechanic's stethoscope (optional)
+  Description: 'Held against the outer race while the bearing spins, it makes the worn bearing''s
+    grinding audible room-wide through the classroom projector or a Bluetooth speaker. A phone''s
+    voice-memo microphone pressed to the race is the zero-cost fallback and works surprisingly
+    well.
+
+    '
+  Specs:
+    Type: Electronic pickup or mechanic's stethoscope
+    Quantity basis: >-
+      1 per section, optional. A phone microphone in a voice-memo app is the
+      zero-cost fallback and every group already has one, so this line buys a
+      demonstration for the projector rather than equipment for the stations.
+  Suppliers:
+    Amazon:
+      PartNo: B000CMHKQ8 (OEMTOOLS 25210 mechanic's stethoscope, $12.59)
+      Link: https://www.amazon.com/dp/B000CMHKQ8
+Calipers:
+  Name: Digital calipers (0-150 mm)
+  Description: 'For measuring bore, OD, and width at the identification station so students
+    can find their mystery bearings in the catalog tables. Department stock is fine.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-150 mm
+    Resolution: 0.01 mm
+    Quantity basis: 1 per station kit, so 8 for a section of 90 in groups of 4
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+Worksheet:
+  Name: Station worksheet
+  Description: 'One file per group, `scratch/bearing-inspection.md` in one member''s repository: the initialled life-in-years prediction, the
+    type-ID table, new-vs-worn observations, the L₁₀ calculation with unit-tracking rows,
+    and the catalog-selection justification blank.
+
+    '
+  Specs:
+    Quantity basis: >-
+      1 per group of 3-4, so 23 for a section of 90. It follows the group
+      through all four stations, so it is not per station.
+    Must contain: >-
+      The life-in-years prediction, the Station 1 type-ID
+      and trade-off table, the Station 2 observation table including the
+      sealed-or-open row, the Station 3 calculation rows including the
+      one-year load and its multiple of nominal, and the Station 4 selection
+      table with all three 20 mm-bore candidates and the three-sentence
+      defense.
+  Suppliers:
+    Repository:
+      PartNo: Committed file, no purchase required
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. Hardened bearing
+    races chip rather than yield when dented in a vise, and the fragment leaves at the height
+    of the person turning the handle.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+
+TrayCard:
+  Name: Station tray card
+  Description: 'One printed card per station kit, kept in the tray. It is what makes the
+    station auditable and it carries three things the steps depend on.
+
+
+    **A parts list for the tray**, so a group can count everything back in before rotating.
+    A loose ball or a tapered-roller cone that leaves with a group is gone.
+
+
+    **Which two sampler bearings to measure**, marked A to D, with the designations they should
+    resolve to. Station 1 asks students to find their specimens in the printed tables, which
+    only works if the two chosen specimens are deep-groove ball bearings that appear there.
+
+
+    **Whether the new and worn 608s are sealed or open.** Station 2 compares them, and that
+    comparison is confounded if one is sealed and the other is not.
+
+    '
+  Specs:
+    Quantity basis: 1 per station kit, so 8 for a section of 90 in groups of 4
+    Format: Card stock or laminated, so it survives a semester in a tray
+  Suppliers:
+    Print in-house:
+      PartNo: Course-printed card, no purchase required
+
+BushingDataSheet:
+  Name: Plain-bushing data sheet (one page)
+  Description: 'A single manufacturer page for a sleeve bearing of the size in the sampler,
+    carried on the Station 1 tray. The bushing cannot be looked up in the rolling-bearing
+    catalog, so without this page the fourth specimen is the only one students cannot check
+    against anything.
+
+
+    It also earns its place pedagogically. A bushing page lists a **PV limit** (pressure times
+    surface velocity) where a ball-bearing row lists a dynamic load rating C, because the two
+    families fail by different mechanisms. Comparing the two pages side by side is a cheaper
+    way to make that point than any amount of explanation.
+
+    '
+  Specs:
+    Content: One page for an oil-impregnated bronze or polymer sleeve of the
+      sampler's size, showing the PV limit and the temperature and speed limits
+    Quantity basis: 1 per station kit, so 8 for a section of 90 in groups of 4
+  Suppliers:
+    Manufacturer site:
+      PartNo: Free PDF, search "oil-impregnated bronze sleeve bearing PV limit datasheet"
+        and print the page matching your sampler's bushing

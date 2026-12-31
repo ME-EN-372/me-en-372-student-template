@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="sans-serif" font-size="13">
+  <title>One paper-clip bending cycle and the pooled class life-vs-amplitude plot</title>
+  <desc>Left: definition of one full reversed bending cycle for a paper-clip fatigue specimen (neutral to +90 degrees, back through neutral to -90 degrees, and back to neutral equals one cycle). Right: sketch of the pooled class data - cycles to failure versus nominal bend amplitude - showing wide scatter at each amplitude; labeled as a bend-angle life plot, not a stress-life (S-N) curve.</desc>
+
+  <text x="20" y="22" font-weight="bold" font-size="15" fill="#222">Paper-Clip Fatigue: What Counts as One Cycle, and What the Class Plot Is (and Is Not)</text>
+
+  <!-- Left panel: one cycle definition -->
+  <g transform="translate(40,60)">
+    <text x="100" y="0" font-weight="bold" fill="#222">One full cycle</text>
+
+    <!-- grip block -->
+    <rect x="0" y="90" width="60" height="60" fill="#ddd" stroke="#666"/>
+    <text x="30" y="168" text-anchor="middle" font-size="11" fill="#666">grip (fingers</text>
+    <text x="30" y="182" text-anchor="middle" font-size="11" fill="#666">or pliers)</text>
+
+    <!-- neutral wire -->
+    <line x1="60" y1="120" x2="200" y2="120" stroke="#1d76b3" stroke-width="4"/>
+    <text x="205" y="124" font-size="11" fill="#1d76b3">0° (neutral)</text>
+
+    <!-- +90 wire -->
+    <path d="M 60 120 Q 110 118 118 60" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>
+    <text x="122" y="55" font-size="11" fill="#c0392b">+90°</text>
+
+    <!-- -90 wire -->
+    <path d="M 60 120 Q 110 122 118 180" stroke="#2c8a4b" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>
+    <text x="122" y="196" font-size="11" fill="#2c8a4b">−90°</text>
+
+    <!-- cycle arrows -->
+    <path d="M 165 85 A 60 60 0 0 1 165 155" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+    <text x="150" y="230" font-size="12" fill="#222">0° → +90° → 0° → −90° → 0°</text>
+    <text x="150" y="248" font-size="12" font-weight="bold" fill="#222">= 1 cycle (count these)</text>
+  </g>
+
+  <!-- Right panel: pooled class plot sketch -->
+  <g transform="translate(420,60)">
+    <text x="10" y="0" font-weight="bold" fill="#222">Pooled class data</text>
+
+    <!-- axes -->
+    <line x1="20" y1="200" x2="260" y2="200" stroke="#222" stroke-width="1.5" marker-end="url(#arrowDark)"/>
+    <line x1="20" y1="200" x2="20" y2="20" stroke="#222" stroke-width="1.5" marker-end="url(#arrowDark)"/>
+    <text x="140" y="225" text-anchor="middle" font-size="12">nominal bend amplitude (°)</text>
+    <text x="8" y="110" transform="rotate(-90 8 110)" text-anchor="middle" font-size="12">cycles to failure N</text>
+
+    <!-- scatter clouds at three amplitudes: 45, 90, 180 -->
+    <!-- 45 deg: long lives, wide scatter -->
+    <g fill="#1d76b3">
+      <circle cx="70" cy="45" r="3"/><circle cx="74" cy="70" r="3"/><circle cx="66" cy="95" r="3"/>
+      <circle cx="72" cy="58" r="3"/><circle cx="68" cy="120" r="3"/><circle cx="76" cy="82" r="3"/>
+    </g>
+    <text x="71" y="215" text-anchor="middle" font-size="11">45°</text>
+
+    <!-- 90 deg -->
+    <g fill="#1d76b3">
+      <circle cx="150" cy="110" r="3"/><circle cx="146" cy="135" r="3"/><circle cx="154" cy="150" r="3"/>
+      <circle cx="148" cy="125" r="3"/><circle cx="156" cy="165" r="3"/>
+    </g>
+    <text x="151" y="215" text-anchor="middle" font-size="11">90°</text>
+
+    <!-- 180 deg: short lives -->
+    <g fill="#1d76b3">
+      <circle cx="225" cy="160" r="3"/><circle cx="230" cy="175" r="3"/><circle cx="222" cy="185" r="3"/>
+      <circle cx="228" cy="168" r="3"/>
+    </g>
+    <text x="226" y="215" text-anchor="middle" font-size="11">180°</text>
+
+    <!-- trend -->
+    <path d="M 60 70 C 130 110, 190 150, 235 175" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+    <text x="30" y="250" font-size="11.5" fill="#c0392b" font-weight="bold">This is a "cycles-to-failure vs. bend amplitude" plot.</text>
+    <text x="30" y="266" font-size="11.5" fill="#c0392b" font-weight="bold">NOT an S-N curve (no measured stress amplitude).</text>
+  </g>
+
+  <defs>
+    <marker id="arrowGray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#888"/>
+    </marker>
+    <marker id="arrowDark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#222"/>
+    </marker>
+  </defs>
+</svg>

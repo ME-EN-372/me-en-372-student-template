@@ -1,0 +1,179 @@
+BalsaSticks:
+  Name: Balsa sticks, 1/8 in × 1/8 in × 12 in (single purchase batch)
+  Description: 'The only structural material permitted. Every team receives 8 sticks from
+    the **same purchase batch** so that differences in measured strength trace to design choices,
+    not to who bought stiffer balsa. Cardstock sheets may be substituted at the instructor''s
+    option (same rule: one batch for the whole class). No outside material is permitted.
+
+    '
+  Specs:
+    Cross-section: 1/8 in × 1/8 in
+    Length: 12 in
+    Qty per team: 8 sticks
+    Batch rule: single purchase batch for the entire class
+  Suppliers:
+    Hobby supplier (no validated link):
+      PartNo: Search "balsa wood sticks 1/8 x 1/8 x 12" at Amazon, Hobby Lobby, or Midwest
+        Products; buy the full class quantity (~220 sticks for 24 teams) in one order so the
+        batch is uniform.
+TackyGlue:
+  Name: Tacky glue (shared bottles)
+  Description: 'The single permitted adhesive, same adhesive for all teams. Joints must cure
+    **at least 12 hours** before test day, so fabrication cannot be left to the morning of
+    Session 2. Shared bottles live at a supervised side table.
+
+    '
+  Specs:
+    Size: 4 oz bottle
+    Cure before testing: ≥ 12 h
+    Qty: ~6 bottles per 90-student section (shared)
+  Suppliers:
+    Amazon:
+      PartNo: B00178QQJI (Aleene's Original Tacky Glue, 4 oz, ~$3.97)
+      Link: https://www.amazon.com/Aleenes-Original-Tacky-Glue-Ounce/dp/B00178QQJI
+AttachmentTemplate:
+  Name: Attachment plate template (printed)
+  Description: 'A printed template defining the **mandatory clamp interface** and the load-point
+    hook location. Every bracket attaches to the loading frame the same way; a structure that
+    does not match the template cannot be mounted and is weighed but not scored.
+
+    '
+  Specs:
+    Format: Printed paper template, one per team
+  Suppliers:
+    Instructor-provided:
+      PartNo: Printed from the course materials before Session 1, no purchase required.
+EnvelopeCard:
+  Name: Design envelope card
+  Description: 'A card stating the maximum dimensions, maximum mass, and the mandatory load
+    point. Structures outside the envelope are weighed but **not scored**, enforce this visibly
+    the first year.
+
+    '
+  Specs:
+    Format: Printed card, one per team
+  Suppliers:
+    Instructor-provided:
+      PartNo: Printed from the course materials before Session 1, no purchase required.
+LoadingFrame:
+  Name: Screw-clamp loading frame with hanging bucket or force gauge
+  Description: 'Class-level equipment: three parallel loading stations, each a screw-clamp
+    frame that grips the bracket''s attachment plate and loads the mandatory load point with
+    a hanging bucket (sand or water ballast) or a ≤ 50 lb hanging force gauge. Reusable year
+    to year (~$50, $100 each, one-time). Only the station TA adds ballast or advances the
+    screw.
+
+
+    **Instrument limit:** The frame''s 50 lb rating, not the 110 lb luggage scale, is the
+    weakest number in the load path, and it is what sets the 40 lb stop on the landing page.
+
+    '
+  Specs:
+    Qty: 3 stations per section
+    Capacity: ≤ 50 lb (cap bucket ballast at the frame rating)
+  Suppliers:
+    Shop-built or hardware supplier (no validated link):
+      PartNo: Shop-build from lumber and a screw clamp, or search "hanging scale 50 lb" /
+        "crane scale 50kg" at Amazon for the force-gauge variant.
+LuggageScale:
+  Name: Digital luggage scale (110 lb / 50 kg)
+  Description: 'A hanging digital scale used as the force gauge at a loading station (alternative
+    to the calibrated bucket-and-ballast method). Reused from the course''s Tier 2 instrument
+    cart.
+
+
+    **Instrument limit:** Reads tension only, and its display lock waits for the reading to
+    settle, so it is NOT a transient peak-capture instrument. Any test that needs the force
+    at a sudden failure must be filmed and read back frame by frame. Its 110 lb range is
+    also not the load ceiling: the loading frame is rated 50 lb and loading stops at 40 lb,
+    so the scale will display a number long after the frame should have stopped.
+
+    '
+  Specs:
+    Range: 110 lb / 50 kg
+    Resolution: 0.1 lb
+  Suppliers:
+    Amazon:
+      PartNo: B00NW62PCA (Etekcity 110 lb hanging luggage scale, $11.98)
+      Link: https://www.amazon.com/dp/B00NW62PCA
+KitchenScale:
+  Name: Digital kitchen scale (specimen mass)
+  Description: 'Flat-platform digital scale used at check-in to weigh each specimen for the
+    strength-to-weight score *P*<sub>fail</sub> / *m*. One or two per section.
+
+
+    **Instrument limit:** This is the instrument for loading a solid column in compression.
+    It is not interchangeable with the luggage scale, which cannot be pressed on.
+
+    '
+  Specs:
+    Range: ≥ 10 kg / 22 lb
+    Resolution: 1 g
+    Tare: Required
+  Suppliers:
+    Amazon:
+      PartNo: B0BTSJK226 (Mik-Nana 10 kg / 22 lb digital kitchen scale, $9.98)
+      Link: https://www.amazon.com/dp/B0BTSJK226
+SafetyShield:
+  Name: Safety shield (polycarbonate sheet)
+  Description: 'A clear polycarbonate sheet standing between the specimen and spectators at
+    each loading station. Balsa failure launches fragments; the shield stays up for every
+    test. One set per station.
+
+    '
+  Specs:
+    Material: Polycarbonate, clear
+    Qty: 3 (one per station)
+  Suppliers:
+    Hardware supplier (no validated link):
+      PartNo: Search "polycarbonate sheet 24 x 24" at Home Depot, Lowe's, or McMaster-Carr;
+        any rigid clear sheet ≥ 1/8 in thick on a simple stand works.
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Required within 2 m of an active loading station, balsa fragments fly at failure.
+    Keep a bin at each station.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+Leaderboard:
+  Name: Projected leaderboard (spreadsheet) + phone on tripod
+  Description: 'A shared spreadsheet projected at the front of the room showing every team''s
+    sealed predicted failure load next to the measured value as tests complete, plus a phone
+    on a small tripod capturing each failure for immediate slow-motion replay. This is the
+    reveal mechanism for the whole room, never test in silence while the class waits.
+
+    '
+  Specs:
+    Software: Any shared spreadsheet (Google Sheets, Excel)
+    Camera: Any smartphone with slow-motion video, on a small tripod
+  Suppliers:
+    Already-owned equipment:
+      PartNo: Classroom projector, a laptop, and a phone the TA already carries, no purchase
+        required.
+CuttingKit:
+  Name: Balsa cutting kit (craft knife, spare blades, cutting mat, steel rule)
+  Description: 'The build step cuts balsa sticks to length, and this kit is what it cuts them
+    with: a craft knife with a snap-off or replaceable blade, a pack of spare blades, a
+    self-healing cutting mat, and a steel rule to cut against. A dull blade tears balsa
+    instead of cutting it, so spare blades live in the kit rather than across the room.
+
+    '
+  Specs:
+    Contents: 1 craft knife (snap-off or replaceable blade), spare blades, self-healing cutting
+      mat at least 12 × 18 in, steel rule
+    Qty: 1 kit per build table (about 4 per section), not per team, so cutting happens at the
+      build table and the blades stay in one place
+  Suppliers:
+    Any:
+      PartNo: Any craft knife and self-healing mat; check the department's existing stock first.

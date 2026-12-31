@@ -1,0 +1,161 @@
+CriteriaSheet:
+  Name: Product-selection criteria sheet
+  Description: 'The worksheet each team completes **before purchase**: at least 3 distinct
+    Shigley machine elements, each marked seen (photographed) or predicted (stated with a
+    reason and a disconfirming observation), hand-tool disassemblability, and budget
+    compliance. The completed sheet, `project/p1-selection.md` in the team repository, with a
+    photograph of the DI receipt committed beside it, is the first deliverable.
+
+    '
+  Specs:
+    Format: A file in the team repository, one per team; a one-page PDF checklist exists for the store visit
+  Suppliers:
+    Course LMS:
+      PartNo: In the team repository from day one, no purchase required.
+DepartmentCard:
+  Name: Department purchasing card (checked out from the ME office)
+  Description: 'One member per team checks out the department card from the ME office secretaries
+    on their own time and returns it the **same day**, stapling the receipt to the product-selection
+    criteria sheet for provenance. No student reimbursements and no gift cards (July 2026
+    instructor decision), reimbursing 20 sub-$15 purchases is an accounting nightmare.
+
+    '
+  Specs:
+    Checkout: ME office secretaries; same-day return
+    Budget cap per team: $10, $15
+  Suppliers:
+    ME Department office:
+      PartNo: Checked out in person, no purchase required.
+TeardownProduct:
+  Name: Used consumer product (team-selected at DI)
+  Description: 'The team''s semester teardown/reverse-engineering artifact, hunted and selected
+    at the Deseret Industries (DI) thrift store in Provo against the criteria sheet: ≥ 3 distinct
+    Shigley machine elements (shaft, gears, bearings, springs, threaded fasteners, power screw,
+    clutch/brake, belt/chain), hand-tool disassemblable (no welded/riveted-shut housings,
+    no sealed compressors), under the team budget cap. Products with motors or other electrical
+    parts are allowed, but may **never be plugged in again once teardown begins**. Whether
+    it still works does not matter and earns nothing; the product is never reassembled.
+
+    '
+  Specs:
+    Machine elements: ≥ 3 distinct Shigley elements, each seen (photographed) or predicted
+      with a reason, at least one seen
+    Disassembly: hand tools only
+    Cost: $10, $15 max
+    Electrical rule: never plugged in again after teardown begins
+  Suppliers:
+    Deseret Industries, Provo (in-person; no online catalog):
+      PartNo: Store stock varies weekly, hunt in small appliances, exercise equipment, kitchen
+        mixers, hand tools, and toys with gearboxes. One instructor-stocked fallback product
+        per section covers a bad-stock week.
+HandToolSet:
+  Name: Basic hand tool set (screwdrivers, hex keys, pliers, adjustable wrench)
+  Description: 'Everything a qualifying product needs for disassembly, that is the point of
+    the hand-tool criterion. Teams may use their own tools or the tools at the BYU Project
+    Support Center (PSC), 107 EB, where TAs also help with stuck fasteners. No shop equipment
+    is required.
+
+    '
+  Specs:
+    Contents: Phillips + flat screwdrivers, hex keys, pliers, adjustable wrench
+  Suppliers:
+    Own tools or BYU Project Support Center (107 EB):
+      PartNo: Borrow at the PSC (book via https://projectsupportcenter.simplybook.me/v2/),
+        or search "household tool set" at any hardware supplier (~$20) if the team wants its
+        own.
+PhoneCamera:
+  Name: Phone camera (photos + teardown video)
+  Description: 'Used twice: (1) in-store, to photograph the evidence for each claimed machine
+    element before purchase; (2) during teardown,  teams are **required to video the teardown
+    process** as part of the documentation deliverable. Any smartphone works; prop it on a
+    shelf or small tripod for the teardown recording.
+
+    '
+  Specs:
+    Camera: Any modern smartphone; video at 1080p is plenty
+  Suppliers:
+    Already-owned equipment:
+      PartNo: Your own phone, no purchase required.
+ZipBags:
+  Name: Reclosable poly bags (fastener and small-part organization)
+  Description: 'Bag and label fasteners and small parts subassembly-by- subassembly as they
+    come out. The product is never reassembled, so the bags, the layer photos, and the video
+    are the only record of what came from where; without them the disassembly record falls
+    apart.
+
+    '
+  Specs:
+    Size: ~4 in × 6 in, 2 mil
+    Qty: ~10 per team
+  Suppliers:
+    Uline (no validated link):
+      PartNo: Search "reclosable poly bags 4 x 6" at Uline or any office supplier; a box shares
+        across the whole section.
+MarkerAndTape:
+  Name: Masking tape + permanent marker (labeling)
+  Description: 'Label each bag and each removed subassembly with its teardown order ("3, gearbox
+    cover, 4 screws"). The teardown video plus labeled bags together form the disassembly
+    record used for the bazaar and the written analysis.
+
+    '
+  Specs:
+    Tape: 1 in masking tape
+    Marker: Fine-point permanent
+  Suppliers:
+    Uline:
+      PartNo: S-11736 (General Purpose Masking Tape, 1 in × 60 yd, ~$2.15/roll in 12-roll
+        min); any fine-point permanent marker
+      Link: https://www.uline.com/Product/Detail/S-11736/Masking-Tape/Uline-General-Purpose-Masking-Tape-1-x-60-yds
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Worn during teardown. Springs under preload (door-closer, stapler, clutch
+    springs) can release suddenly, and stamped housings leave sharp edges. One pair per student
+    working the teardown; available at the PSC.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+Calipers:
+  Name: Digital calipers (0-150 mm)
+  Description: 'Required by the teardown analysis: under the where-your-numbers-come-from
+    hierarchy, every dimension in the combined-loading calculation is a measured input (shaft
+    diameter, gear pitch diameter, fillet radius at the critical section, bearing span, joint
+    grip length), and without calipers none of those are measurable. Tooth counts are counted
+    rather than measured, and a gear''s module or diametral pitch follows from the tooth count
+    and the measured pitch diameter. Department stock is fine.
+
+    '
+  Specs:
+    Range: 0-150 mm
+    Resolution: 0.01 mm
+    Quantity: 1 per team, borrowed from the department for teardown week and returned.
+      Teardown happens on the team's own time, so these need a checkout process rather
+      than sitting on a bench.
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+WorkTray:
+  Name: Shallow work tray or bin
+  Description: 'Catches the fastener that escapes and the spring that lets go during teardown,
+    and at the end of teardown it is where the parts live until the bazaar, the "stored in
+    the work tray" line on the teardown-week checklist. Shallow and rigid, big enough for
+    the largest subassembly, with sides high enough that a dropped screw stays in it.
+
+    '
+  Specs:
+    Size: At least 18 × 12 in, sides at least 2 in
+    Quantity: 1 per team; doubles as the storage bin the bazaar step asks for
+  Suppliers:
+    Any:
+      PartNo: Any shallow parts tray or plastic storage bin; check department stock first.

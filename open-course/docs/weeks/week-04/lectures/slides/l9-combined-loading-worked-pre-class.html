@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L9 pre-class: combined loading, the full pipeline twice</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+.widget{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#fff}
+.plotbox{position:relative;width:640px;height:370px;margin:0 auto;flex:0 0 auto}
+.plotbox svg{display:block}
+.axlab{position:absolute;font-size:20px;color:var(--ink)}
+.sliderrow{display:flex;align-items:center;gap:14px;font-size:19px}
+.sliderrow label{min-width:10.5em}
+.sliderrow input[type=range]{flex:1;accent-color:#7252a6;height:26px}
+.sliderrow output{font-size:20px;font-weight:700;min-width:2em;font-variant-numeric:tabular-nums}
+.readout{font-size:18px;line-height:1.35;min-height:2.7em}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:0 0 auto}
+.trio .card p{font-size:17px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Combined loading, worked twice: from a gear force to the largest shear stress</h1>
+  <p class="sub">ME EN 372, Lecture 9, pre-class for Wednesday, September 23</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <rect x="20" y="80" width="300" height="20" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M90 101 L78 124 H102 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M230 101 L218 124 H242 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <rect x="306" y="30" width="18" height="120" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M315 152 V172" stroke="#b84f32" stroke-width="5"/><path d="M306 162 L315 178 L324 162" fill="#b84f32"/>
+    <path d="M345 60 C368 70 368 110 345 120" fill="none" stroke="#7252a6" stroke-width="4"/>
+    <path d="M338 114 L346 124 L352 111" fill="none" stroke="#7252a6" stroke-width="4"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A mixer gearbox: the question">
+  <h2>Q: If a gear tooth pushes this mixer's output shaft with 300 N, can that make 100 MPa in the steel?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A hand mixer with its case off: the electric motor, and at the front a plastic gear on a short steel output shaft that runs in a bearing</div></div>
+      <p class="credit">Photo: Raimond Spekking, <a href="https://commons.wikimedia.org/wiki/File:Krups_Type_378_C_-_motor_with_gears-0221.jpg">Krups Type 378 C - motor with gears-0221</a>, CC BY-SA 4.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A hand mixer with its case off. The motor turns a plastic gear, and the gear turns a short steel output shaft that runs in a bearing and drives a beater.</p></div>
+      <div class="q"><p><b>Q:</b> 300 N is about the weight of a 30 kg bag. In a 10 mm steel shaft, is the largest stress well under 100 MPa, about 100 MPa, or well over? Pick one before advancing.</p></div>
+      <div class="frag a"><p>About 100 MPa: 100.9 MPa, with the gear 30 mm past the last bearing. That is over a quarter of the 370 MPa yield strength of cold-drawn 1018 steel (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>). Example 1 works it out step by step.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="The five steps">
+  <h2>Every combined-loading problem runs the same five steps, and each step needs the one before it</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-steps-step1.png" alt="Steps 1 and 2: the loaded shaft, then the cut with its internal loads">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-steps-step2.png" alt="Step 3: the critical point in the section, and the stress element there">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-steps-step3.png" alt="Steps 4 and 5: Mohr's circle, then all three circles with the principal stresses ranked">
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="step"><span class="n">1</span><div><p><b>Loads.</b> The free body and its reactions.</p></div></div>
+      <div class="step"><span class="n">2</span><div><p><b>Section.</b> Cut where the internal loads are largest and find them there: axial force \(P\), shear force \(V\), bending moment \(M\) and torque \(T\).</p></div></div>
+      <div class="frag step" data-step="1"><span class="n">3</span><div><p><b>Element.</b> First the critical point in that section, where the stress terms stack rather than cancel. Then the normal stresses \(\sigma_x\), \(\sigma_y\) and the shear stress \(\tau_{xy}\) at that point. From here on you work only with the element; the loads are done.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">4</span><div><p><b>Circle.</b> Mohr's circle gives the in-plane principal stresses \(\sigma_A\) and \(\sigma_B\).</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">5</span><div><p><b>Rank.</b> Add the free-surface zero, rank all three principal stresses, then take the largest shear.</p></div></div>
+      <p class="frag src" data-step="2"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Shigley Section 3-5, p. 101</a>, the stress element; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, the circle; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, three principal stresses</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Example 1: the mixer shaft">
+  <h2>Example 1: a 300 N gear force on a 10 mm shaft, with the gear 30 mm past bearing B</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-ex1-step1.png" alt="Side view: a 10 millimeter shaft on bearings A and B, with a gear 30 millimeters past B; end view: the gear, pitch radius 20 millimeters">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-ex1-step2.png" alt="The tangential force W t acts down on the gear teeth, at the pitch radius in the end view">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A solid steel shaft, \(d = 10\ \text{mm}\), on bearings A and B. The gear, of pitch radius \(r = 20\ \text{mm}\), overhangs B by \(L = 30\ \text{mm}\).</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(W_t = 300\ \text{N}\)</div>
+        <p class="gloss">\(W_t\): the tangential force the mating gear puts on the teeth, at the pitch radius. It is the only load on the shaft here.</p>
+      </div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> Before advancing, find the torque and the bending moment that \(W_t\) puts into the shaft at bearing B.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Cut at bearing B">
+  <h2>One 300 N force makes both a bending moment of 9.0 N·m and a torque of 6.0 N·m at bearing B</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-cut-step1.png" alt="The overhang cut free just beside bearing B, with W t on the gear">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-cut-step2.png" alt="At the cut: the shear force V, 300 newtons, and the bending moment M, 9.0 newton meters">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-cut-step3.png" alt="At the cut: the torque T, 6.0 newton meters, as well">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(V = W_t = 300\ \text{N}\)</div>
+        <div class="eq small">\(M_B = -W_t L = -300(0.030) = -9.0\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(V\): shear force at the cut. \(M_B\): bending moment at B, negative because the overhang bends the shaft down past B, so the top of the shaft at B is in tension.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Shigley Section 3-2, p. 94</a></p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(T = W_t r = 300(0.020) = 6.0\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(T\): the torque. The same force acts at the pitch radius, so it twists the shaft as well as bending it.</p>
+      </div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> Why cut at B and not partway along the overhang?</p></div>
+      <div class="frag a" data-step="4"><p>\(M\) grows from zero at the gear to its largest at B; \(T\) and \(V\) are the same all along the overhang. So B is the critical section.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Critical point: the top at B">
+  <h2>In the section at B, bending and torsion stack at the top, where the transverse shear is zero</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-section-step1.png" alt="The round cross section at bearing B">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-section-step2.png" alt="The bending stress grows linearly from zero at the axis: tension on top, compression below">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-section-step3.png" alt="The torsional shear grows linearly from zero at the axis to its largest at the surface">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l9-deck-section-step4.png" alt="The transverse shear from V is parabolic: largest at the neutral axis, zero at the top and bottom">
+        <img class="frag" data-step="4" src="../../../../assets/figures/l9-deck-section-step5.png" alt="The critical point: the top of the section">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Which point is critical: the top, where the bending stress peaks, or the side, where the transverse shear peaks?</p></div>
+      <div class="frag a" data-step="4"><p>The top. The bending stress peaks there, the torsional shear is as large there as anywhere on the surface, and the transverse shear is exactly zero, not just small, so \(V\) drops out. The bottom is the same in compression; the top is taken for its tension.</p></div>
+      <div class="frag eqblock" data-step="4">
+        <p class="lead">At the side, on the neutral axis, the transverse shear is largest:</p>
+        <div class="eq small">\(\tau = \dfrac{4V}{3A} = \dfrac{4(300)}{3(78.5)} = 5.1\ \text{MPa}\)</div>
+        <p class="gloss">\(A = \pi d^2/4 = 78.5\ \text{mm}^2\). It adds to the torsional shear on one side, but the bending stress at the side is zero.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Shigley Table 3-1, p. 121</a>, round section</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="The stress element">
+  <h2>At the critical point: 91.7 MPa of bending stress and 30.6 MPa of torsional shear</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 520px">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-element-step1.png" alt="A stress element at the critical point, x along the shaft">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-element-step2.png" alt="The bending stress sigma x, 91.7 megapascals, pulls on the x faces">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-element-step3.png" alt="The torsional shear tau x y, 30.6 megapascals, on all four faces; sigma y is zero">
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(\sigma_x = \dfrac{Mc}{I} = \dfrac{32M}{\pi d^3} = \dfrac{32(9.0)}{\pi(0.010)^3} = 91.7\ \text{MPa}\)</div>
+        <p class="gloss">\(M\): the size of the bending moment at B. \(c = d/2\): distance from the neutral axis to the surface. \(I = \pi d^4/64\): second-area moment of the round section.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(\tau_{xy} = \dfrac{Tr}{J} = \dfrac{16T}{\pi d^3} = \dfrac{16(6.0)}{\pi(0.010)^3} = 30.6\ \text{MPa}\)</div>
+        <p class="gloss">Here \(r = d/2\), the shaft's radius. \(J = \pi d^4/32\): polar second-area moment.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Shigley Section 3-12, p. 126</a></p>
+      </div>
+      <div class="frag card" data-step="2"><p>\(\sigma_y = 0\): nothing presses on the shaft across its axis. From here on the element is all you need; the gear, the bearing and the 300 N are done with.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Mohr's circle">
+  <h2>Mohr's circle gives in-plane principal stresses of 100.9 MPa in tension and 9.3 MPa in compression</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-mohr-step1.png" alt="Mohr's circle axes, clockwise shear plotted up, with point x at 91.7 and 30.6 counterclockwise">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-mohr-step2.png" alt="Point y at 0 and 30.6 clockwise; the center C halfway between">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-mohr-step3.png" alt="The circle through x and y">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l9-deck-mohr-step4.png" alt="Principal stresses 100.9 and minus 9.3 megapascals; radius 55.1">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(C = \dfrac{\sigma_x + \sigma_y}{2} = \dfrac{91.7 + 0}{2} = 45.8\ \text{MPa}\)</div>
+        <p class="gloss">\(C\): the center of the circle, on the \(\sigma\) axis.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
+        <div class="eq small">\(= \sqrt{45.8^2 + 30.6^2} = 55.1\ \text{MPa}\)</div>
+        <p class="gloss">\(R\): the radius, which is also the largest in-plane shear stress.</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq">\(\sigma_A, \sigma_B = C \pm R = 100.9,\ -9.3\ \text{MPa}\)</div>
+        <p class="gloss">\(\sigma_A \ge \sigma_B\): the in-plane principal stresses, on faces that carry no shear. Shigley's Eq. (3-14) calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Shigley Section 3-6</a>, Eq. (3-14), p. 104</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Rank all three">
+  <h2>The free surface adds a third principal stress, zero, and here it falls between the other two</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-rank-step1.png" alt="The in-plane circle from minus 9.3 to 100.9">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-rank-step2.png" alt="The zero of the free surface added, with the two circles it makes">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-rank-step3.png" alt="Ranked: sigma 1 is 100.9, sigma 2 is 0, sigma 3 is minus 9.3; the biggest circle gives tau max, 55.1">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Does the free-surface zero change the largest shear stress here?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma_1 = 100.9,\quad \sigma_2 = 0,\quad \sigma_3 = -9.3\ \text{MPa}\)</div>
+        <p class="gloss">With three principal stresses, Shigley numbers them so that \(\sigma_1 \ge \sigma_2 \ge \sigma_3\). The zero acts on the free surface.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2} = \dfrac{100.9 + 9.3}{2} = 55.1\ \text{MPa}\)</div>
+        <p class="gloss">\(\tau_{\max}\): the largest shear stress at the point, the radius of the biggest of the three circles.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a></p>
+      </div>
+      <div class="frag a" data-step="2"><p>No. The in-plane principal stresses straddle zero, so the zero falls in the middle and the in-plane circle is already the biggest: \(\tau_{\max} = R\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="When the zero governs">
+  <h2>When both in-plane principal stresses are tensile, the third circle sets the largest shear</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-third-step1.png" alt="The in-plane circle from 30 to 120 megapascals">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-third-step2.png" alt="The free-surface zero added, with the circles from 0 to 30 and from 0 to 120">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-third-step3.png" alt="The biggest circle runs from 0 to 120: tau max is 60">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> A point on a free surface has in-plane principal stresses of 120 and 30 MPa. What is the largest shear stress?</p></div>
+      <div class="frag a" data-step="2"><p>60 MPa, not 45. Ranked, the principal stresses are 120, 30 and 0, so \(\tau_{\max} = (120 - 0)/2 = 60\) MPa. The in-plane radius, \((120 - 30)/2 = 45\) MPa, understates the maximum shear by a quarter.</p></div>
+      <div class="frag card" data-step="2"><p>Both tensile or both compressive: whenever the in-plane principal stresses have the same sign, the circle through the zero is the biggest.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/10/6[data-uuid-d2a446c3cb834e8dba0047b0fe1dc00f]">Shigley Figure 3-16, p. 111</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Move the gear yourself">
+  <h2>Move the gear away from the bearing and bending takes over from torsion</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="card widget">
+        <div class="plotbox">
+          <svg id="mohrsvg" width="640" height="370" viewBox="0 0 640 370" aria-label="Mohr's circle for the top of the section at B, for the chosen overhang and shaft diameter; the Example 1 circle in gray">
+            <line x1="30" y1="185" x2="622" y2="185" stroke="#14203f" stroke-width="1.5"/>
+            <path d="M622 185 L612 180 L612 190 Z" fill="#14203f"/>
+            <line x1="100" y1="6" x2="100" y2="364" stroke="#14203f" stroke-width="1.5"/>
+            <circle id="refcircle" fill="none" stroke="#b9bfcc" stroke-width="2" stroke-dasharray="6 5"/>
+            <line id="xyline" stroke="#8a8a8a" stroke-width="1.2"/>
+            <circle id="livecircle" fill="none" stroke="#7252a6" stroke-width="3"/>
+            <circle id="xdot" r="6" fill="#b84f32"/>
+            <circle id="ydot" r="6" fill="#166487"/>
+            <circle id="s1dot" r="6" fill="#7252a6"/>
+            <circle id="s3dot" r="6" fill="#7252a6"/>
+          </svg>
+          <span class="axlab" style="left:540px;top:192px">\(\sigma\) (MPa)</span>
+          <span class="axlab" style="left:108px;top:2px">\(\tau^{\,\text{cw}}\)</span>
+        </div>
+        <div class="sliderrow">
+          <label for="overhang">Overhang \(L\), mm</label>
+          <input id="overhang" type="range" min="0" max="60" step="5" value="30">
+          <output id="overhangval">30</output>
+        </div>
+        <div class="sliderrow">
+          <label for="diam">Diameter \(d\), mm</label>
+          <input id="diam" type="range" min="10" max="16" step="1" value="10">
+          <output id="diamval">10</output>
+        </div>
+        <p class="readout" id="mohrread"></p>
+        <p class="mini" style="margin:0">Dashed gray circle: Example 1, \(L = 30\) mm and \(d = 10\) mm.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Slide the overhang to zero. What is left, and where is the circle?</p></div>
+      <div class="frag a"><p>Torsion alone: \(M_B = 0\), so the circle is centered on the origin, with \(\sigma_1 = -\sigma_3 = \tau_{xy} = 30.6\) MPa.</p></div>
+      <div class="q"><p><b>Q:</b> Which lowers \(\sigma_1\) more: halving the overhang to 15 mm, or a 12 mm shaft in place of the 10 mm one?</p></div>
+      <div class="frag a"><p>About the same, the 12 mm shaft slightly more: 58.4 MPa against 61.1 for the halved overhang. Both stresses fall as \(1/d^3\), so 20 percent more diameter cuts both by 42 percent; the shorter overhang cuts only the bending.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="A shoulder at the bearing">
+  <h2>A shoulder fillet at bearing B nearly doubles the largest principal stress</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-shoulder-step1.png" alt="The shaft steps from 12 to 10 millimeters beside bearing B, with a 0.5 millimeter fillet; below, the Example 1 circle from the nominal stresses">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-shoulder-step2.png" alt="A second, larger circle from the concentrated stresses at the fillet">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l9-deck-shoulder-step3.png" alt="The largest principal stress at the fillet, 192.8 megapascals, against 100.9 nominal">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A bearing usually sits against a shoulder. Here the shaft steps from \(D = 12\) mm to \(d = 10\) mm at B, with a fillet of radius \(r = 0.5\) mm, so \(D/d = 1.2\) and \(r/d = 0.05\).</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma_{\max} = K_t\sigma_0, \qquad \tau_{\max} = K_{ts}\tau_0\)</div>
+        <p class="gloss">\(\sigma_{\max}\), \(\tau_{\max}\): the peak stresses at the fillet. \(K_t\), \(K_{ts}\): stress-concentration factors. \(\sigma_0\), \(\tau_0\): the nominal stresses on \(d\), 91.7 and 30.6 MPa.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">Shigley Section 3-13</a>, Eq. (3-48), p. 136</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sigma_x = 1.97(91.7) = 180.6\ \text{MPa}\)</div>
+        <div class="eq small">\(\tau_{xy} = 1.59(30.6) = 48.6\ \text{MPa}\)</div>
+        <p class="gloss">\(K_t = 1.97\): Figure A-15-9, bending, at \(r/d = 0.05\), between the \(D/d = 1.10\) curve (1.89) and the 1.5 curve (2.07). \(K_{ts} = 1.59\): Figure A-15-8, torsion, the \(D/d = 1.20\) curve.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Shigley Table A-15</a>, p. 1060 onward</p>
+      </div>
+      <div class="frag a" data-step="3"><p>\(\sigma_1 = C + R = 90.3 + 102.5 = 192.8\) MPa at the fillet, 1.9 times the 100.9 MPa nominal. A turning shaft sees this peak reverse every revolution, which is why shafts crack at fillets and keyseats.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Where a key fails">
+  <h2>A key passes the whole torque through a small area, so it can shear across or crush its seat</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: jacques maurel, <a href="https://www.youtube.com/watch?v=2ra-CapAQeg&amp;t=43">key coupling failure between shaft and hub</a>, 0:43 to 1:14.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A test rig turns a hub against a keyed shaft until the joint gives. The mixer's gear drives its shaft the same way, through a key or a flat.</p></div>
+      <div class="q"><p><b>Q:</b> The clip shows the joint failing in two ways. What are they?</p></div>
+      <div class="frag a"><p>First the key shears across, between the hub and the shaft. In the second test the key crushes the wall of the shaft's keyseat instead.</p></div>
+      <div class="frag card"><p>Example 1 checked the shaft body. A key gets its own checks, for shear and for crushing, in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Shigley Section 7-7, p. 412</a>, later in the course.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Example 2: three loads on a rod">
+  <h2>Example 2: a 20 mm rod carries tension, bending and torsion at once, so its normal stress has two terms</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-ex2-step1.png" alt="A 20 millimeter rod with the axial load P, the bending moment M and the torque T at both ends">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-ex2-step2.png" alt="The axial stress P over A, the same across the depth">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-ex2-step3.png" alt="The bending stress, tension on top and compression below">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l9-deck-ex2-step4.png" alt="The sum: 95.5 megapascals on top, minus 31.8 at the bottom">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>An axial load \(P = 10\) kN, a bending moment \(M = 50\) N·m and a torque \(T = 40\) N·m act at every section of the rod.</p></div>
+      <div class="q"><p><b>Q:</b> On which side of the rod do the axial and bending stresses add?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\dfrac{P}{A} = \dfrac{10\,000}{\pi(0.020)^2/4} = 31.8\ \text{MPa}\)</div>
+        <p class="gloss">\(A = \pi d^2/4\): the area, with \(d\) squared, not cubed.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Shigley Section 3-9, p. 112</a></p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\dfrac{32M}{\pi d^3} = \dfrac{32(50)}{\pi(0.020)^3} = 63.7\ \text{MPa}\)</div>
+      </div>
+      <div class="frag a" data-step="3"><p>On the tension side of the bending, where both terms pull: \(\sigma_x = 31.8 + 63.7 = 95.5\) MPa. On the other side they fight: \(31.8 - 63.7 = -31.8\) MPa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Example 2: which side governs">
+  <h2>The tension side governs, with 54.1 MPa of shear against 30.0 MPa on the other side</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l9-deck-ex2-mohr-step1.png" alt="Mohr's circle for the tension side, through 95.5 and 25.5 counterclockwise">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-ex2-mohr-step2.png" alt="A second circle for the other side, through minus 31.8 and 25.5 counterclockwise">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-ex2-mohr-step3.png" alt="Tension side: principal stress 101.9, radius 54.1. Other side: minus 45.9, radius 30.0">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(\tau_{xy} = \dfrac{16T}{\pi d^3} = \dfrac{16(40)}{\pi(0.020)^3} = 25.5\ \text{MPa}\)</div>
+        <p class="gloss">The same on both sides of the rod.</p>
+      </div>
+      <div class="eqblock">
+        <p class="lead">Tension side, \(\sigma_x = 95.5\) MPa:</p>
+        <div class="eq small">\(C = 47.7,\ R = 54.1\ \Rightarrow\ 101.9,\ 0,\ -6.4\ \text{MPa}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">Other side, \(\sigma_x = -31.8\) MPa:</p>
+        <div class="eq small">\(C = -15.9,\ R = 30.0\ \Rightarrow\ 14.1,\ 0,\ -45.9\ \text{MPa}\)</div>
+      </div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> The other side has the larger compressive principal stress, 45.9 MPa against 6.4. Why does it not govern?</p></div>
+      <div class="frag a" data-step="2"><p>Its circle is smaller. Both circles straddle zero, so on each side \(\tau_{\max} = R\): 54.1 MPa against 30.0. The tension side also has the larger \(\sigma_1\), 101.9 MPa against 14.1.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Three slips">
+  <h2>Three slips cost the most: adding stresses from different points, dropping \(P/A\), and leaving out the third circle</h2>
+  <div class="body" style="flex-direction:column;gap:12px">
+    <div class="media-card plain" style="flex:1"><div class="build">
+      <img src="../../../../assets/figures/l9-deck-mistakes-step1.png" alt="The largest bending stress at the top and the largest transverse shear at the side: two different points">
+      <img class="frag" data-step="1" src="../../../../assets/figures/l9-deck-mistakes-step2.png" alt="Example 2's largest principal stress with P over A, 101.9 megapascals, and without it, 72.6">
+      <img class="frag" data-step="2" src="../../../../assets/figures/l9-deck-mistakes-step3.png" alt="Three Mohr's circles for 120, 30 and 0 megapascals; the biggest runs from 0 to 120, so tau max is 60">
+    </div></div>
+    <div class="trio">
+      <div class="card"><p>Stresses add only at the same point. The largest bending stress and the largest transverse shear sit at different points, so their sum describes no point in the part.</p></div>
+      <div class="frag card" data-step="1"><p>Leaving out \(P/A\) in Example 2 drops \(\sigma_1\) from 101.9 to 72.6 MPa, 29 percent low.</p></div>
+      <div class="frag card" data-step="2"><p>When the in-plane principal stresses have the same sign, the circle through the zero is the biggest: 60 MPa, not 45, for 120 and 30 MPa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Chapter 3 holds every step of both examples</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>The stress at a point</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Section 3-9, p. 112</a>, axial stress; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a>, bending; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>, transverse shear, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Table 3-1, p. 121</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, torsion.</div>
+      <div class="card violet reading"><b>From the element to the largest shear</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Section 3-5, p. 101</a>, the stress element; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, Mohr's circle, with worked Examples <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/32[data-uuid-fe39aedd869749f2bd84000a848c1a7e]/2[data-uuid-76624eabb9334c899f48777524fe3dde]/1:9[e%203%2C%E2%80%934]">3-4, p. 104</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/30[data-uuid-4a53cb76dae2418d88309efdccd950ff]/2[data-uuid-31dd7072566e4e5da81f2793e807fe38]/1:9[e%203%2C%E2%80%935]">3-5, p. 107</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, three principal stresses, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/2[data-uuid-2393032c2ff64c139817de2a458c2071]/1:9[e%203%2C%E2%80%936]">Example 3-6, p. 111</a>.</div>
+      <div class="card amber reading"><b>Where the stress concentrates</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">Section 3-13, p. 136</a>, stress concentration, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4/2[data-uuid-d79de405ff5c40a9ada9511c4a95eb21]/34[data-uuid-f06a15aa872c49218b4957c7a9be20cf]/2[data-uuid-f989d49c6fb14f17ba43aacea15e822e]/1:10[%203%E2%80%93%2C16]">Example 3-16, p. 137</a>; the charts in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Table A-15, p. 1060</a> onward.</div>
+      <div class="card reading"><b>In class on Wednesday, September 23</b><br>
+        Both examples at the whiteboard, and the load path traced through a torn-down kitchen appliance.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Loads, section, element, circle, rank: the same five steps for any mix of loads</h1>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
+    <div class="card blue" style="flex:0.8">
+      <div class="eq">\(T = W_t r,\quad M = W_t L\)</div>
+      <p class="mini">One gear force \(W_t\) at pitch radius \(r\), overhanging a bearing by \(L\), makes both a torque \(T\) and a bending moment \(M\) at the bearing.</p>
+    </div>
+    <div class="card amber" style="flex:1.1">
+      <div class="eq">\(\sigma_x = \dfrac{P}{A} \pm \dfrac{32M}{\pi d^3},\quad \tau_{xy} = \dfrac{16T}{\pi d^3}\)</div>
+      <p class="mini">At the surface of a solid round shaft of diameter \(d\). \(P\): axial force; \(A = \pi d^2/4\). The terms add on one side and fight on the other.</p>
+    </div>
+    <div class="card violet" style="flex:1.1">
+      <div class="eq">\(\sigma_A, \sigma_B = C \pm R\)</div>
+      <div class="eq">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>
+      <p class="mini">\(C = (\sigma_x + \sigma_y)/2\); \(R\) is the circle's radius. Rank \(\sigma_A\), \(\sigma_B\) and the free-surface zero as \(\sigma_1 \ge \sigma_2 \ge \sigma_3\) before taking \(\tau_{\max}\).</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">For the Week 4 check-in, read this before Monday, September 21 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+// Slide 11: move the gear along the shaft or change the shaft diameter. Example 1 with
+// W_t = 300 N at r = 20 mm: M_B = W_t L, T = W_t r, and at the top of the section at B
+// sigma_x = 32 M/(pi d^3), tau_xy = 16 T/(pi d^3), sigma_y = 0 (Shigley Sections 3-6 and 3-7).
+(function(){
+"use strict";
+var Lin=document.getElementById("overhang"), din=document.getElementById("diam");
+if(!Lin||!din)return;
+var WT=300, RG=0.020, X0=100, Y0=185, S=1.85;  // px per MPa
+function px(s){return X0+S*s;}
+function setc(id,cx,cy,r){var c=document.getElementById(id);c.setAttribute("cx",cx.toFixed(1));
+  c.setAttribute("cy",cy.toFixed(1));if(r!==undefined)c.setAttribute("r",Math.max(r,0.5).toFixed(1));}
+function stresses(Lmm,dmm){var d=dmm/1000, M=WT*Lmm/1000, T=WT*RG;
+  var sx=32*M/(Math.PI*d*d*d)/1e6, t=16*T/(Math.PI*d*d*d)/1e6;
+  var C=sx/2, R=Math.sqrt(C*C+t*t);return {sx:sx,t:t,C:C,R:R,s1:C+R,s2:C-R};}
+function f1(v){return (v<0?"−":"")+Math.abs(v).toFixed(1);}
+var ref=stresses(30,10);
+setc("refcircle",px(ref.C),Y0,S*ref.R);
+function draw(){
+  var L=parseInt(Lin.value,10), dd=parseInt(din.value,10), s=stresses(L,dd);
+  setc("livecircle",px(s.C),Y0,S*s.R);
+  setc("xdot",px(s.sx),Y0+S*s.t);   // face x: counterclockwise shear, plotted below
+  setc("ydot",px(0),Y0-S*s.t);      // face y: clockwise shear, plotted above
+  var ln=document.getElementById("xyline");
+  ln.setAttribute("x1",px(s.sx).toFixed(1));ln.setAttribute("y1",(Y0+S*s.t).toFixed(1));
+  ln.setAttribute("x2",px(0).toFixed(1));ln.setAttribute("y2",(Y0-S*s.t).toFixed(1));
+  setc("s1dot",px(s.s1),Y0);setc("s3dot",px(s.s2),Y0);
+  document.getElementById("overhangval").textContent=L;
+  document.getElementById("diamval").textContent=dd;
+  document.getElementById("mohrread").textContent=
+    "Bending stress "+f1(s.sx)+" MPa and torsional shear "+f1(s.t)+" MPa at the top of the section at B. "+
+    "Principal stresses "+f1(s.s1)+", 0 and "+f1(s.s2)+" MPa; largest shear "+f1(s.R)+" MPa.";
+}
+[Lin,din].forEach(function(el){
+  el.addEventListener("input",draw);
+  // The deck turns the page on arrow keys; keep them for the slider while it has focus.
+  el.addEventListener("keydown",function(e){e.stopPropagation();});
+});
+draw();
+})();
+</script>
+</body>
+</html>

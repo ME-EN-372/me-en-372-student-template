@@ -1,0 +1,163 @@
+ChocolateBar:
+  Name: Milk chocolate bars (36-count case)
+  Description: 'Standard 1.55 oz molded chocolate bars, the impact specimens. The molded segment
+    grooves act as ready-made notches and give every team identical bar geometry, which is
+    what makes cross-team comparison meaningful. Budget ≥ 3 bars per team of 3, one per
+    temperature condition; a section of 90 needs 3 cases, plus a fourth for retries. Teams
+    may also bring 1-2 *additional* chocolate types (dark, white, nut/wafer-filled) to compare,
+    but every team must test the standard bar so the class data pools.
+
+    '
+  Specs:
+    Quantity basis: >-
+      3 bars per team of 3, consumed: each bar yields the specimens for one
+      temperature condition, and every specimen is destroyed. A section of 90
+      is 30 teams, so 90 bars, which is 3 cases of 36. Order a fourth case for
+      retries and for the optional extra-type condition.
+    Bar size: 1.55 oz (43 g), ~5 segments per bar
+    Quantity per case: 36 bars
+    Storage: Cool, dry; keep test bars at their assigned condition ≥ 30 min
+  Suppliers:
+    Walmart:
+      PartNo: Hershey's milk chocolate bars, 1.55 oz, 36 ct
+      Link: https://www.walmart.com/ip/Hershey-s-Milk-Chocolate-Candy-Bars-1-55-oz-36-Count/10295585
+ImpactJig:
+  Name: Pendulum impact jig (Izod-style, 3D-printable)
+  Description: 'A simple Izod-style pendulum: a rigid arm with a striker mass, swinging on
+    a low-friction pivot above a specimen clamp that holds the chocolate bar as a vertical
+    cantilever, plus a protractor-style angle scale at the pivot. Fabricate at the BYU Prototyping
+    Lab (3D-printed pivot blocks and striker + laser-cut frame; ~$25, $40 in materials per
+    rig, ~$0 if printed on lab machines). No validated off-the-shelf link exists, search Printables/Thingiverse
+    for "Izod impact tester" or "Charpy pendulum" for printable starting designs, or build
+    from scrap: a hinged wooden arm with a bolted-on striker mass works. Ten rigs serve 30
+    teams in rotation (3 teams per station); a single rig at the front of the room works for
+    the short 25-min version.
+
+    '
+  Specs:
+    Pendulum arm length (pivot to striker c.g.): 200-300 mm, rigid
+    Striker mass: 100-300 g (weigh it -- used in the energy calculation)
+    Pivot: Low-friction (bearing, bushing, or smooth bolt)
+    Angle scale: Degree markings at the pivot, readable to ~2 deg
+    Specimen clamp: Grips the bar's lower half, notch at clamp line
+CatchShield:
+  Name: Catch shield (clear plastic sheet or open-front cardboard box)
+  Description: 'A shield placed behind/around the specimen to catch flying chocolate fragments.
+    A cardboard box with one open face toward the pendulum, or a bent sheet of clear PET/acrylic,
+    both work. Required at every station, fragments leave the specimen fast enough to reach
+    eyes. Scrap material; no purchase needed.
+
+    '
+  Specs:
+    Coverage: Behind and both sides of the specimen
+    Material: Cardboard or clear plastic scrap
+Protractor:
+  Name: Clear plastic protractor, 6 in
+  Description: 'Used to build/read the pendulum angle scale at the pivot: read the release
+    angle θ<sub>i</sub> and the follow-through angle θ<sub>f</sub> to the nearest ~2°. One
+    per rig (tape it centered on the pivot if the jig does not have an engraved scale).
+
+    '
+  Specs:
+    Size: 6 in, 180°
+    Material: Clear plastic
+  Suppliers:
+    Amazon:
+      PartNo: B0FPL8T1WY (10 pack, 6 in clear polystyrene protractor, 180 degree, $6.99)
+      Link: https://www.amazon.com/dp/B0FPL8T1WY
+Ruler12in:
+  Name: 12-inch metal ruler
+  Description: 'Used to measure the pendulum arm length *L* (pivot axis to striker center
+    of mass) and the height of the notch above the clamp. One per rig.
+
+    '
+  Specs:
+    Length: 12 in / 30 cm
+    Material: Stainless steel
+  Suppliers:
+    Amazon:
+      PartNo: B0CWGWW2W9 (LEXININ 12 in stainless ruler, 10-pack, $13.49)
+      Link: https://www.amazon.com/dp/B0CWGWW2W9
+Caliper:
+  Name: Digital caliper, 6 in
+  Description: 'Measures the fractured ligament cross-section (width *b* and thickness *t*
+    at the break plane) to ±0.1 mm for the energy-per-area normalization. One per rig; pass
+    between teams.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-6 in / 0-150 mm
+    Resolution: 0.01 mm / 0.0005 in
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+KitchenScale:
+  Name: Digital kitchen scale (gram resolution)
+  Description: 'Weighs the pendulum striker/arm to get the mass *m* used in E<sub>abs</sub>
+    = *m g L* (cos θ<sub>f</sub> − cos θ<sub>i</sub>). Any gram-resolution food scale works;
+    one shared per 2-3 rigs.
+
+
+    **Instrument limit:** This is the instrument for loading a solid column in compression.
+    It is not interchangeable with the luggage scale, which cannot be pressed on.
+
+    '
+  Specs:
+    Range: '>= 2 kg'
+    Resolution: 1 g
+    Tare: Required
+  Suppliers:
+    Amazon:
+      PartNo: B0BTSJK226 (Mik-Nana 10 kg / 22 lb digital kitchen scale, $9.98)
+      Link: https://www.amazon.com/dp/B0BTSJK226
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. The pendulum ejects
+    chocolate fragments at speed and the swinging arm itself is a pinch/strike hazard, eye
+    protection required at every station whenever a pendulum is raised.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+MaskingTape:
+  Name: Masking tape (1 in × 60 yd)
+  Description: 'Tapes the protractor angle scale to the jig, secures the catch shield, and
+    labels specimens by temperature condition. One roll shared across the class.
+
+    '
+  Specs:
+    Width: 1 in
+    Length: 60 yd
+  Suppliers:
+    Uline:
+      PartNo: S-11736 (General Purpose Masking Tape, 1 in × 60 yd, ~$2.15/roll in 12-roll
+        min)
+      Link: https://www.uline.com/Product/Detail/S-11736/Masking-Tape/Uline-General-Purpose-Masking-Tape-1-x-60-yds
+ScoreSheet:
+  Name: Team score sheet
+  Description: 'One sheet per team with spaces for the rig constants (*m*, *L*, friction check),
+    predictions, the trial table (specimen, condition, θ<sub>i</sub>, θ<sub>f</sub>, ligament
+    *b* × *t*), computed E<sub>abs</sub> and impact strength, and the individual exit question.
+    Recreate it from the tables on the step pages of this guide; ~$1 of printing per section.
+    No purchase required.
+
+    '
+  Specs:
+    Quantity basis: 1 per team of 3, so 30 for a section of 90, plus spares
+    Format: 1 page per team + 1 exit-question slip per student

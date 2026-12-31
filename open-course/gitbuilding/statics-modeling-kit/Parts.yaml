@@ -1,0 +1,185 @@
+PegboardPanel:
+  Name: Polypropylene pegboard panel (48 × 32 × 1/4 in)
+  Description: 'The kit''s working surface: a polypropylene pegboard panel with 1/4 in holes
+    on a 1/2 in grid. Each kit uses **three** panels arranged as orthogonal planes (one flat
+    "floor" plus two upright "walls" zip-tied or bracketed at right angles) so both 2D and
+    3D problems can be pegged up. The smooth polypropylene face takes dry-erase marker and
+    wipes clean, so students draw FBDs directly next to the physical model. Cut panels to
+    size in the shop if stocked sheets differ.
+
+    '
+  Specs:
+    Panel: 48 × 32 × 1/4 in
+    Holes: 1/4 in diameter on 1/2 in grid
+    Material: Polypropylene (dry-erase compatible)
+  Suppliers:
+    Home Depot:
+      PartNo: Search "polypropylene pegboard white 1/4 in" at homedepot.com (~$15 per panel)
+ShockCord:
+  Name: Elastic shock cord, 1/8 in, with cord locks and arrow beads
+  Description: '1/8 in elastic shock (bungee) cord segments represent **force vectors**: hook
+    one end to a 3D-printed member, stretch it to a pegboard anchor, and cinch it with a cord
+    lock. Because tension grows with stretch, students *feel* magnitude, and the cord''s line
+    of action *is* the vector''s direction. Slide an arrow bead onto each cord to mark which
+    way it pulls. Cut into ~2-4 ft segments; a 50 ft spool plus a bag of cord locks and beads
+    outfits 8 kits.
+
+    '
+  Specs:
+    Diameter: 1/8 in
+    Type: Elastic shock/bungee cord
+    Accessories: Spring cord locks; arrow-shaped pony beads
+  Suppliers:
+    Amazon:
+      PartNo: Search "1/8 inch shock cord 50 ft" plus "cord lock toggle" and "arrow beads"
+        on amazon.com (~$8 per kit's worth)
+PrintedSupports:
+  Name: 3D-printed support and member set (ABS)
+  Description: 'The FDM-printed manipulatives, color-coded by support type: **pin supports**
+    (clevis + removable pin, spins freely, cannot translate), **rollers** (wheel or rocker
+    base, resists only the direction into its surface), **ball-and-socket joints** (rotates
+    about all three axes), and straight **structural members** (bars with cord-hook holes
+    at each end and mid-span). Pegs on each base drop into the pegboard grid. Print one set
+    per kit (2 pins, 2 rollers, 1 ball-and-socket, 4 members) on BYU''s FDM printers,  use
+    a different filament color per support type so a glance at a model reveals its constraint
+    set.
+
+    '
+  Specs:
+    Material: ABS (or PLA), at least 40 % infill
+    Coding: One color per support type
+    Set: 2 pin, 2 roller, 1 ball-and-socket, 4 members
+  Suppliers:
+    BYU Prototyping Lab:
+      PartNo: Print in-house from the course STL set (no purchase; ~$0 marginal cost, replacements
+        ~$10/semester)
+DryEraseMarkers:
+  Name: Dry-erase markers (fine tip, assorted colors)
+  Description: 'For drawing FBDs, axes, and dimension callouts directly on the polypropylene
+    pegboard beside the physical model. Fine tip draws legible arrows; assorted colors let
+    teams color-match drawn reaction arrows to the printed support colors. Two or three markers
+    plus a rag per kit.
+
+    '
+  Specs:
+    Tip: Fine
+    Colors: 3 or more (match support color coding)
+  Suppliers:
+    Amazon:
+      PartNo: Search "Expo fine tip dry erase markers assorted" on amazon.com (~$5-8 per pack)
+Protractor:
+  Name: Protractor, 6 in
+  Description: 'For measuring cord angles against the pegboard grid when resolving force vectors
+    into components. One per team (many students already own one. Check before buying).
+
+    '
+  Specs:
+    Size: 6 in
+    Material: Clear plastic
+  Suppliers:
+    Amazon:
+      PartNo: B0FPL8T1WY (10 pack, 6 in clear polystyrene protractor, 180 degree, $6.99)
+      Link: https://www.amazon.com/dp/B0FPL8T1WY
+SpringScale:
+  Name: Spring scale (0-5 lbf / 0-20 N), optional
+  Description: 'Optional but recommended: a small hook-type spring scale lets a team put a
+    *number* on a shock-cord tension instead of only feeling it (hook the scale in series
+    with the cord). One per kit turns Problem 1''s reaction check quantitative.
+
+    '
+  Specs:
+    Range: 0-5 lbf (0-20 N)
+    Type: Hook/tube spring scale
+  Suppliers:
+    Amazon:
+      PartNo: Search "spring scale 20N 5lb school" on amazon.com (~$5-10 each)
+Worksheet:
+  Name: Problem worksheet (printed)
+  Description: 'One packet per team with the three problem statements (2D beam, 3D ball-and-socket,
+    two/three-force members), the reaction tables from these pages, and space for the photographed-FBD
+    checkoffs. Print from the course LMS.
+
+    '
+  Suppliers:
+    Print in-house:
+      PartNo: Print from the course LMS (one per team; no purchase)
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. A stretched shock
+    cord that comes off its hook returns along its own axis at face height. This is the classic
+    eye injury in a statics kit.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+PanelHardware:
+  Name: Panel-joining hardware (zip tie set or printed corner brackets)
+  Description: 'Holds the three pegboard panels upright and square to each other. The
+    orientation step joins the panels with "zip ties or printed corner brackets", and
+    neither was in this bill of materials, so the kit could not be assembled from the
+    listed items.
+
+
+    Either route works. Zip ties through the pegboard holes at each corner, with a
+    diagonal brace tie so the assembly cannot rack, is the cheap version; printed corner
+    brackets with small screws and nuts is the durable one. Trim zip-tie tails flush,
+    and push the assembly with a hand before use: if it racks or leans, add the diagonal
+    brace.
+
+
+    **Quantity basis per kit:** 12 zip ties (4 corners plus 2 diagonal braces, doubled)
+    or 4 printed brackets with 8 screws and nuts. At 25 kits per section, 300 ties or
+    100 brackets.
+
+    '
+  Specs:
+    Option A: 8 in nylon zip ties, tails trimmed flush
+    Option B: Printed corner brackets with M3 screws and nuts
+    Quantity basis: 12 ties or 4 brackets per kit
+CordHardware:
+  Name: Cord end hooks and pegboard anchors
+  Description: 'The fittings on each end of every shock cord and the anchors they pull
+    against. The step pages hook cords to member holes and to "pegboard anchors"
+    throughout, and the bill of materials listed only cord, cord locks and beads: there
+    was nothing to hook to and nothing to hook with.
+
+
+    Small S-hooks or light snap hooks at the cord ends, and pegboard pegs or eye anchors
+    that seat in the panel holes. Prefer a hook that closes over an open S: the likeliest
+    failure in this activity is a hook slipping off its anchor under tension, not the
+    cord breaking, so inspect hooks and anchors before each pull.
+
+
+    **Quantity basis per kit:** 3 cord assemblies live at once in Problem 2, each needing
+    2 ends, so 6 hooks plus 2 spares, and 8 pegboard anchors. At 25 kits per section, 200
+    of each.
+
+    '
+  Specs:
+    Hooks: Closing snap hooks preferred over open S-hooks
+    Anchors: Pegboard pegs or eye anchors matched to the panel hole size
+    Quantity basis: 8 hooks and 8 anchors per kit
+PanelWipe:
+  Name: Rag or whiteboard eraser
+  Description: 'The panels are drawn on with dry-erase marker and wiped between problems,
+    and the wrap-up step has teams wipe the panels before the kit goes back in the box.
+    Listed because a marker without an eraser leaves the next team drawing over the last
+    team''s free-body diagram.
+
+
+    **Quantity basis: 1 per kit** (~25 per section), plus a bottle of dry-erase cleaner
+    per section for marks that set.
+
+    '
+  Specs:
+    Quantity basis: 1 per kit, plus 1 bottle of cleaner per section

@@ -1,0 +1,159 @@
+GearIdSet:
+  Name: Loose gear identification set (spur, helical, bevel, worm)
+  Description: 'An assorted lot of loose gears for the type-ID station: at minimum one spur,
+    one helical, one bevel pair, and one worm + worm wheel. Surplus lots are the cheap source;
+    the BYU Prototyping Lab can 3D-print the set for ~$0 (print oversized, a 3× module gear
+    makes the involute and pressure angle visible from the back row).
+
+    '
+  Specs:
+    Quantity basis: >-
+      1 per station copy. With four stations leveled onto a 10 min rotation,
+      a section of 90 in groups of 4 is 23 groups, so run 6 parallel copies
+      of each station and rotate in six columns. That means 6 of this item
+      per section, not 1.
+    Contents: ≥ 1 each of spur, helical, bevel pair, worm + wheel
+    Condition: Surplus/used or 3D-printed, these are handled, not run under load
+  Suppliers:
+    eBay surplus / BYU Prototyping Lab:
+      PartNo: Search eBay for "gear lot assorted steel" (~$40, $80 a lot), or 3D-print at
+        the Prototyping Lab
+DrillGearbox:
+  Name: Salvaged cordless-drill planetary gearbox
+  Description: 'The gear-train specimen for the tooth-count station: a cordless drill''s two-
+    or three-stage planetary set, pre-opened by the instructor so the stages lift out. Keep
+    the drill''s nameplate (or photograph it), the no-load motor RPM and chuck RPM printed
+    there are the inputs for the ratio prediction. A salvaged servo gearmotor or a hand egg-beater
+    works as an alternate specimen.
+
+    '
+  Specs:
+    Type: 2- or 3-stage planetary (typical overall ratio 20:1 to 60:1)
+    Source: Course teardown / DI (Deseret Industries) supply chain
+    Quantity basis: >-
+      1 per station copy. With four stations leveled onto a 10 min rotation,
+      a section of 90 in groups of 4 is 23 groups, so run 6 parallel copies
+      of each station and rotate in six columns. That means 6 of this item
+      per section, not 1.
+    Station card must record the selector state: >-
+      Many cordless drills are two-speed, and the selector changes which
+      member of one stage is locked or bypassed, so that stage's ratio
+      differs between settings. The gearbox reaches students pre-opened and
+      they cannot work the selector, so the card states which setting it was
+      opened in, which stage the selector acts on, and the nameplate speed
+      for that setting. Without it, a counted low-gear ratio gets compared
+      against a high-gear nameplate number and cannot agree.
+  Suppliers:
+    DI / teardown salvage:
+      PartNo: Free from the course teardown supply chain or a thrift-store cordless drill;
+        no purchase link, any dead cordless drill donates its gearbox
+WormGearbox:
+  Name: Small worm gearbox (NMRV-030 or surplus equivalent)
+  Description: 'A small worm-gear speed reducer (e.g., NMRV-030, ratio 20:1 to 60:1) fitted
+    by the instructor with a lever arm on each shaft so spring scales can measure input and
+    output torque. Surplus units are common and cheap; the exact ratio doesn''t matter as
+    long as it''s printed on the nameplate or measured by counting.
+
+
+    **Instrument limit:** Budget $90, not the $45 the activity used to quote. The listing
+    is a variation set covering 5:1 to 80:1, so the ratio must be chosen at checkout: a 5:1
+    unit is back-drivable and destroys the self-locking point the station is built around.
+
+    '
+  Specs:
+    Type: Worm speed reducer, ratio 20:1-60:1
+    Fitted with: One lever arm per shaft (drilled bar or clamped rod), lengths measured and
+      labeled
+    Quantity basis: >-
+      1 per station copy. With four stations leveled onto a 10 min rotation,
+      a section of 90 in groups of 4 is 23 groups, so run 6 parallel copies
+      of each station and rotate in six columns. That means 6 of this item
+      per section, not 1. An earlier version listed 1 for the whole section,
+      which is one gearbox for 23 groups.
+  Suppliers:
+    Amazon:
+      PartNo: B0CCHQ6LKG (NMRV030 worm gear speed reducer, 5:1-80:1, 9/11 mm input, $89.58)
+      Link: https://www.amazon.com/dp/B0CCHQ6LKG
+SpringScale:
+  Name: Spring scale, 5 kg / 50 N
+  Description: 'Hooked to the lever arms on the worm gearbox to measure input and output force;
+    torque = force × measured arm length. Two needed (input + output side).
+
+
+    **Instrument limit:** 50 N is 11.2 lbf. Predict the lever-arm force before the demo: a
+    longer arm than planned puts the reading off the top of the scale, and a spring scale
+    that bottoms out gives no warning, it just stops moving.
+
+    '
+  Specs:
+    Capacity: 50 N (5 kg), 0.5 N graduations
+    Quantity basis: >-
+      2 per worm-gearbox station copy (input and output side), so 12 per
+      section at 6 copies.
+  Suppliers:
+    Amazon:
+      PartNo: B016QVMHYS (Eisco Labs newton force meter, 50 N / 5 kg, $12.89)
+      Link: https://www.amazon.com/dp/B016QVMHYS
+Calipers:
+  Name: Digital calipers (0-150 mm)
+  Description: 'For measuring gear outside diameter, face width, and tooth thickness at the
+    tooth-count and AGMA stations. Department stock is fine.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-150 mm
+    Resolution: 0.01 mm
+    Quantity basis: >-
+      1 per station copy that needs one (Stations 2 and 4), so 12 per section
+      at 6 copies.
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+Worksheet:
+  Name: Station worksheet (committed file) / catalog printout
+  Description: 'One file per group, `scratch/gear-teardown.md` in one member''s repository:
+    initialled ratio prediction, gear trade-off table, tooth-count train table, worm-efficiency
+    data rows, and the Lewis/AGMA bending calculation. The Lewis form factor table (Shigley
+    Table 14-2) is on the Station 4 page.
+
+    '
+  Specs:
+    Quantity basis: >-
+      1 per group of 3-4, so 23 for a section of 90 in groups of 4. It follows
+      the group through all four stations, so it is not per station.
+    Includes: >-
+      The Lewis form-factor Y table from Shigley Table 14-2, for 20 degree
+      full-depth teeth, covering at least N = 12 to 50. Check the printed
+      values against the table on the Station 4 page before the first run:
+      Y = 0.322 at N = 20, 0.337 at N = 24, 0.346 at N = 26 and 0.353 at
+      N = 28. An earlier version of the step page carried values about 5
+      percent high, which under-predicts the bending stress.
+  Suppliers:
+    Print in-house:
+      PartNo: Course-printed handout, no purchase required
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. Retaining rings
+    and detent springs leave along the shaft axis the moment a gearbox cover comes off.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Quantity basis: >-
+      1 per student, not 1 per station. A section of 90 needs 90 pairs.
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear

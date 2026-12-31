@@ -1,0 +1,73 @@
+SolidWorksWorkstation:
+    Name: Classroom computer with SolidWorks Simulation (BYU site license)
+    Description: >
+        Any CAEDM lab machine running **SolidWorks** with the
+        **Simulation** add-in enabled (Tools → Add-Ins → SolidWorks
+        Simulation). BYU's site license covers classroom use at no cost
+        to the course. One computer per team of 2-3; students only need
+        a CAEDM login.
+    Specs:
+        Software: SolidWorks + SolidWorks Simulation add-in, 2022 or later
+        License: BYU engineering site license ($0 to the course)
+        Account: CAEDM login
+    Suppliers:
+        BYU CAEDM:
+            PartNo: CAEDM lab workstation (search "BYU CAEDM lab software" for current lab locations and installed versions)
+
+PrebuiltModel:
+    Name: Pre-built SolidWorks part + Simulation study (instructor-created)
+    Description: >
+        `filleted-bracket.SLDPRT`, a stepped flat-bar cantilever with a
+        shoulder fillet, distributed on the LMS before class. It ships
+        with the Static study **fully defined** (material, fixture,
+        load, mesh) so the first Run works with zero setup, plus three
+        named configurations (`r005`, `r010`, `r020`) that change only
+        the fillet radius, and a split face at mid-span for the
+        boundary-condition variation. Students explore; they do not
+        build from scratch, that is the point of this activity.
+    Specs:
+        Geometry: 6.0 in stepped flat bar, D = 1.50 in, d = 1.00 in, t = 0.25 in
+        Fillet configurations: r = 0.05 / 0.10 / 0.20 in. Not 0.30 in, because the step from D = 1.50 to d = 1.00 leaves only 0.25 in of shoulder height per side, so a 0.30 in tangent fillet has nowhere to land and Fig. A-15-6 stops describing the shape.
+        Material: AISI 1020 steel (SolidWorks library)
+        Baseline study: Fixed wall face, 100 lbf in-plane tip load
+    Suppliers:
+        LMS download:
+            PartNo: Posted on Canvas before class by the instructor (no purchase, instructor-created file)
+
+GuidedWorksheet:
+    Name: Guided exploration worksheet
+    Description: >
+        One file per team, `scratch/solidworks-model-exploration.md` in
+        one member's repository, with a predict-then-run table for each
+        variation (load, fillet radius, boundary conditions, mesh) and the
+        discussion questions. The predict column must be filled in and
+        committed **before** clicking Run; the worksheet is the guard
+        against passive knob-turning. There is no recurring cost.
+    Specs:
+        Format: One committed file per team of 2-3
+    Suppliers:
+        Repository:
+            PartNo: Reproduce the tables from the step pages in the file
+
+HandCalcReference:
+    Name: Hand-calculation reference sheet
+    Description: >
+        A half-page crib sheet with σ = M c / I, δ formulas for
+        cantilever and propped-cantilever beams, and the Shigley
+        Fig. A-15-6 stress-concentration chart (rectangular filleted
+        bar in bending) so teams can compute predicted values without
+        leafing through the textbook mid-activity.
+    Specs:
+        Contents: Mc/I, cantilever & propped-cantilever deflection, Fig. A-15-6 chart copy
+    Suppliers:
+        Print:
+            PartNo: Reproduce from Shigley §3-13 / Fig. A-15-6 and Table A-9 at any campus printer
+
+Calculator:
+    Name: Scientific calculator
+    Description: >
+        Any scientific calculator (or phone app) for the
+        predict-column computations. One per team is enough.
+    Suppliers:
+        Any:
+            PartNo: Students bring their own (search "TI-30X IIS" for the classic ~$12 option)

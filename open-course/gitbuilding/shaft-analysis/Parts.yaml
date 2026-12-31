@@ -1,0 +1,99 @@
+SalvagedShaft:
+  Name: Salvaged shaft specimen (with shoulders / keyway / grooves)
+  Description: 'A real shaft salvaged from a teardown product, a drill armature, bicycle axle,
+    or printer roller, with at least two visible geometric features (shoulder, keyway, snap-ring
+    groove, or cross-hole). Cross-Cutting Activities 1/4 (product teardowns) are the supply
+    chain; the BYU Prototyping Lab can machine Delrin rod stand-ins with three different shoulder-fillet
+    radii if salvage stock runs short. 8-10 shafts equip a full section; each team needs one.
+
+
+    **Instrument limit:** Take the plain easy-to-machine grade. McMaster''s 3/4 in Delrin
+    rods also come glass-filled (8719K13) and PTFE-filled "AF" (8579K26), both of which cost
+    more and neither of which behaves like the unfilled acetal the shaft-analysis blanks assume.
+
+    '
+  Specs:
+    Diameter: ~0.25-1.0 in typical
+    Features: ≥ 2 stress concentrations (shoulder, keyway, groove, or hole)
+    Material: 'Steel (salvaged) or Delrin (machined backup). **Delrin specimens are for the
+      geometry and diagram steps only.** The fatigue calculation in Step 4 uses a steel
+      endurance-limit model and cold-drawn 1040 properties, and neither applies to an acetal:
+      it is viscoelastic and its behavior moves with temperature and loading rate. Give
+      Delrin teams a steel specimen for Step 4, or have them stop at the load diagrams.'
+  Suppliers:
+    McMaster-Carr:
+      PartNo: 8576K188 (black Delrin acetal, 3/4 in dia x 5 ft, $19.41)
+      Link: https://www.mcmaster.com/8576K188/
+Caliper:
+  Name: Digital caliper, 6 in
+  Description: 'Digital caliper used to measure journal diameters, shoulder diameters, keyway
+    width/depth, and (with the depth rod or a visual estimate) shoulder fillet radii. Shared
+    from the Tier-2 instrument set, one caliper per ~2 teams, rotated between stations.
+
+
+    **Instrument limit:** 0.0005 in is display resolution, not accuracy. Typical permissible
+    error on this class of caliper is around plus or minus 0.001 in, so do not quote a tolerance
+    tighter than the instrument can hold.
+
+    '
+  Specs:
+    Range: 0-6 in / 0-150 mm
+    Resolution: 0.0005 in / 0.01 mm
+  Suppliers:
+    Amazon:
+      PartNo: B017KUC6XQ (VINCA DCLA-0605 IP54 digital caliper, 6 in, $20.99)
+      Link: https://www.amazon.com/dp/B017KUC6XQ
+Worksheet:
+  Name: Case-study worksheet (committed file) + loading scenario card
+  Description: 'One worksheet file per team, `scratch/shaft-analysis.md` in one member''s
+    repository, with the blank data and calculation tables matching the steps in this guide;
+    plus (a) the loading scenario card for your shaft (bearing positions, gear/pulley load,
+    torque path) and (b) an excerpt of the stress-concentration charts (Shigley Table 7-1 /
+    Fig. A-15-8 and A-15-9), both linked from the step pages. Nothing is printed and there is
+    no purchase link.
+
+    '
+SafetyGlasses:
+  Name: Safety glasses (ANSI Z87.1+, clear lens)
+  Description: 'Clear-lens wraparound safety glasses, one pair per student. A lever arm that
+    releases under torque continues through its sweep, and the fixture is at bench height.
+
+
+    **Instrument limit:** Order one product for the whole course, not two. Twenty-one tutorials
+    cited S-13390C and three cited S-17944C, which does the same job for 2.3 times the price.
+    S-13390C is the one whose page states "Meets ANSI Z87.1+", so it is the entry of record.
+
+    '
+  Specs:
+    Standard: ANSI Z87.1+
+    Lens: Polycarbonate, clear, anti-scratch
+  Suppliers:
+    Uline:
+      PartNo: S-13390C (Ice Wraparounds, clear, $2.50 each, $2.25 at 12, $2.00 at 72)
+      Link: https://www.uline.com/Product/Detail/S-13390C/Safety-Glasses/Ice-Wraparounds-Clear
+SteelRule:
+  Name: Steel rule, 12 in
+  Description: 'The calipers reach 6 in and most salvaged shafts do not stop there, so overall
+    length and the positions of bearings and features come off a rule, every position measured
+    from bearing A.
+
+    '
+  Specs:
+    Length: 12 in, graduated to 1/32 in
+  Suppliers:
+    McMaster-Carr:
+      PartNo: Search "12 inch steel rule" (rigid stainless, 1/32 in graduations, ~$10)
+      Link: https://www.mcmaster.com/products/rulers/
+RadiusGauges:
+  Name: Radius gauge set
+  Description: 'Fillet and groove-root radii are what the K<sub>t</sub> lookup needs, and a
+    caliper cannot measure them: a leaf-type radius gauge set can. Find the leaf that sits in
+    the fillet with no light either side and record its size.
+
+    '
+  Specs:
+    Coverage: About 1/32 in to 1/4 in, leaf type
+  Suppliers:
+    Amazon:
+      PartNo: Search "radius gauge set inch" (leaf-type fillet gauge set, ~$15)
+      Link: https://www.amazon.com/s?k=radius+gauge+set+inch

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L38 pre-class: buckling design</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Buckling design: size the column, then ask whether the column is what buckles</h1>
+  <p class="sub">ME EN 372, Lecture 38, pre-class for Friday, December 4</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M70 25 C95 70 95 110 70 155" fill="none" stroke="#166487" stroke-width="7"/>
+    <rect x="160" y="25" width="70" height="130" fill="#f5f1fb" stroke="#14203f" stroke-width="3"/>
+    <path d="M230 25 C245 50 215 75 230 90 C245 110 215 130 230 155" fill="none" stroke="#7252a6" stroke-width="5"/>
+    <ellipse cx="320" cy="30" rx="38" ry="9" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M282 30 V150 M358 30 V150" stroke="#14203f" stroke-width="3"/>
+    <path d="M305 80 L318 68 L331 80 L318 92 Z M305 115 L318 103 L331 115 L318 127 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="3"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A hood prop rod">
+  <h2>Q: A 1 m steel rod holds a car hood open with 100 N. How thick for a buckling factor of safety of 3?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l38-deck-hood.png"
+        alt="A car hood hinged at the windshield end and propped open at the front by a steel rod 1 meter long carrying 100 newtons"></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Steel, \(E = 207\ \text{GPa}\), pinned at both ends. It carries only axial compression.</p></div>
+      <div class="q"><p><b>Q:</b> About 1 mm, 3 mm, 8 mm or 20 mm? Pick one before advancing.</p></div>
+      <div class="frag a"><p>8 mm. The Euler load sets 7.4 mm, and the next stock size, 8 mm, gives \(n = 4.1\) (6 mm gives only 1.3). A strength check alone, with \(S_y = 370\ \text{MPa}\) (cold-drawn 1018) and the same factor of 3, would allow a rod 1.0 mm thick: in the 8 mm rod the stress is 2.0 MPa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="The design loop">
+  <h2>Designing a round column: solve Euler for the diameter, then check the branch</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 520px">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l38-deck-loop.png"
+        alt="The loop: required load n_d P; assume Euler and solve for d; check l over k against the transition; above it keep d, below it use Johnson; round up to a stock size and recompute n"></div>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <div class="eq small">\(P_{cr} = n_d P\)</div>
+        <p class="gloss">\(n_d\): the design factor. \(P\): the load the column carries.</p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq small">\(d = \left(\dfrac{64P_{cr}l^2}{\pi^3CE}\right)^{1/4}\)</div>
+        <p class="gloss">Euler with \(I = \pi d^4/64\). Shigley Eq. (4-46), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Section 4-12, p. 221</a>.</p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq small">\(d = 2\left(\dfrac{P_{cr}}{\pi S_y} + \dfrac{S_yl^2}{\pi^2CE}\right)^{1/2}\)</div>
+        <p class="gloss">Johnson with \(A = \pi d^2/4\) and \(k = d/4\). Shigley Eq. (4-49), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4">Section 4-13, p. 222</a>.</p>
+      </div>
+      <div class="frag q"><p><b>Q:</b> Why can the branch change during a design?</p></div>
+      <div class="frag a"><p>\(l/k = 4l/d\) depends on the diameter you are solving for, so you learn which formula applies only after you have a \(d\). Check it every time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="A push rod: the diameter">
+  <h2>A push rod carrying 5,000 lbf over 24 in needs a diameter of at least 0.839 in</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l38-deck-pushrod-drawing.png"
+        alt="A round steel push rod, pinned at both ends, 24 inches long, carrying 5,000 pounds in compression"></div>
+      <div class="card"><p style="font-size:16px">1018 cold drawn: \(S_y = 54\ \text{kpsi}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20</a>), \(E = 30.0\ \text{Mpsi}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4">Table A-5</a>, Appendix A). Pinned ends, \(C = 1\). Design factor \(n_d = 2.5\).</p></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(P_{cr} = 2.5(5000) = 12\,500\ \text{lbf}\)</div>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq small">\(d = \left(\dfrac{64(12\,500)(24)^2}{\pi^3(1)(30 \times 10^6)}\right)^{1/4} = 0.839\ \text{in}\)</div>
+      </div>
+      <div class="frag q"><p><b>Q:</b> Is Euler the right branch for \(d = 0.839\ \text{in}\)?</p></div>
+      <div class="frag a"><p>Yes. \(l/k = 24/(0.839/4) = 114\), above \((l/k)_1 = (2\pi^2(30 \times 10^6)/54\,000)^{1/2} = 105\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="A push rod: the stock size">
+  <h2>Round up to 7/8 in: the smallest stock bar that clears the design factor, at \(n = 2.96\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l38-deck-pushrod-step1.png" alt="Axes of factor of safety against bar diameter, with the design factor 2.5 marked">
+        <img class="frag" data-step="2" src="../../../../assets/figures/l38-deck-pushrod-step2.png" alt="Factors of safety for bars from 5/8 to 1 inch: 0.77, 1.13, 1.60, 2.20, 2.96, 3.89 and 4.92; the two largest are Johnson columns">
+        <img class="frag" data-step="3" src="../../../../assets/figures/l38-deck-pushrod-step3.png" alt="The 7/8 inch bar highlighted at 2.96">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Stock bars come in sixteenths. Which one do you buy?</p></div>
+      <div class="frag a" data-step="3"><p>7/8 in: \(n = 14\,790/5000 = 2.96\). The 13/16 in bar gives only 2.20.</p></div>
+      <div class="frag card" data-step="4"><p class="mini">From 15/16 in up the bar is a Johnson column (\(l/k = 102\) and 96, below 105): growing \(d\) moved it across the branch. State the answer with its assumption: a 7/8 in 1018 bar, \(n = 2.96\) against buckling, if the end fittings really act as pins.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Fixed ends: which C?">
+  <h2>If the ends were clamped, design on the recommended \(C = 1.2\), not the theoretical 4</h2>
+  <div class="body">
+    <div class="col">
+      <table style="font-size:17px">
+        <thead><tr><th>End constant</th><th>\((l/k)_1\)</th><th>Diameter from the loop</th><th>Stock</th><th>\(n\) if the real ends act like \(C = 1.2\)</th></tr></thead>
+        <tbody>
+          <tr class="frag" data-step="1"><td>Theoretical, \(C = 4\)</td><td>209</td><td>Euler gives 0.593 in, but \(l/k = 162 &lt; 209\): Johnson gives 0.632 in</td><td>11/16 in</td><td>1.35</td></tr>
+          <tr class="frag" data-step="2"><td>Recommended, \(C = 1.2\)</td><td>115</td><td>Euler, 0.802 in; \(l/k = 120 &gt; 115\)</td><td>13/16 in</td><td>2.64</td></tr>
+        </tbody>
+      </table>
+      <p class="src">End-condition constants: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Shigley Table 4-3, Section 4-12, p. 219</a></p>
+      <div style="display:flex;gap:18px;margin-top:6px;flex:1;min-height:0">
+        <div class="media-card plain" style="flex:1.15"><div class="build">
+          <img src="../../../../assets/figures/l38-deck-fixed-ends-step1.png" alt="The 11/16 inch bar rated on C equal to 4: n equals 3.12, above the design factor of 2.5">
+          <img class="frag" data-step="2" src="../../../../assets/figures/l38-deck-fixed-ends-step2.png" alt="The 13/16 inch bar rated on the recommended C of 1.2: n equals 2.64">
+          <img class="frag" data-step="3" src="../../../../assets/figures/l38-deck-fixed-ends-step3.png" alt="The 11/16 inch bar if its ends act like C equals 1.2: n equals 1.35, well under 2.5">
+        </div></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+        <div class="q"><p><b>Q:</b> Designed on \(C = 4\), the 11/16 in bar shows \(n = 3.12\). What is wrong with buying it?</p></div>
+        <div class="frag a" data-step="3"><p>No clamp is perfectly rigid. If the ends behave like Shigley's recommended \(C = 1.2\), that bar has \(n = 1.35\), well under 2.5. The recommended constant still saves one stock size over pinned ends.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Try it: spaghetti">
+  <h2>At your desk, one strand of dry spaghetti buckles under about 33 g</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 420px">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../../assets/figures/l38-deck-spaghetti-step1.png" alt="A 10 inch strand of dry spaghetti, 1.9 millimeters thick, standing on a kitchen scale under a fingertip">
+        <img class="frag" data-step="1" src="../../../../assets/figures/l38-deck-spaghetti-step2.png" alt="The strand bowed; the scale reads 33 grams">
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="q"><p><b>Q:</b> Predict the scale reading when a 10 in strand bows, then try it. Take \(E \approx 3.3\ \text{GPa}\) for dry pasta, pinned ends.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(P_{cr} = \dfrac{\pi^2(3300)\,\pi(1.9)^4/64}{254^2} = 0.323\ \text{N} \approx 33\ \text{g}\)</div>
+        <p class="gloss">\(E\) in MPa and lengths in mm give newtons. Snap the strand in half and it takes about 132 g: four times.</p>
+      </div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> Seven strands side by side, loose, then taped into one bundle. How do the two compare?</p></div>
+      <div class="frag a" data-step="3"><p>Loose, each strand buckles on its own: 7 times 33 g, about 230 g. Taped so they bend as one piece, the bundle's \(I\) is 7.9 times larger: about 1.8 kg. Joining members helps only if the joints carry the shear between them, which is what the Quebec chord's lattice bars had to do (Lecture 36).</p></div>
+      <p class="frag mini" data-step="4">In class on Friday, December 4: a spaghetti column crushed on a scale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="A soda can and a rocket tank">
+  <h2>A thin shell buckles long before the column formulas say it should</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: NASA Marshall Space Flight Center, <a href="https://youtu.be/-W5EXElmqC4?t=18">Space Launch System Liquid Hydrogen Tank Test</a>, 0:18 to 0:44, public domain.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p style="font-size:16px">An empty aluminum can: \(R = 33\ \text{mm}\), wall \(t = 0.10\ \text{mm}\), 122 mm tall, \(E = 71.7\ \text{GPa}\). As an Euler column it would take 537 kN. A perfect thin cylinder's wall buckles at \(0.6Et/R = 130\ \text{MPa}\), or 2.7 kN.</p>
+        <p class="src">\(0.6Et/R\): the classical thin-cylinder result (Timoshenko and Gere, <i>Theory of Elastic Stability</i>), not in Shigley.</p></div>
+      <div class="q"><p><b>Q:</b> Press down on an empty can with both hands (do not stand on it). It holds, then a dent in the wall ends it. Which number described the can?</p></div>
+      <div class="frag a"><p>Neither the 537 kN nor the 2.7 kN: when the wall is thin enough, the shell buckles before the column mode does, and Euler's formula never sees it. Real shells fail well below the perfect-shell value, and a dent lowers it again.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Member, plate, shell">
+  <h2>Check every scale: the whole member, each flat plate, and any curved shell</h2>
+  <div class="body" style="flex-direction:column;gap:12px">
+    <div class="media-card plain" style="flex:1"><img class="media" src="../../../../assets/figures/l38-deck-scales.png"
+      alt="Three sketches: a member bowing, governed by l over k; a plate whose free edge wrinkles, governed by b over t; a shell with diamond dents, governed by R over t"></div>
+    <div style="display:flex;gap:14px">
+      <div class="card" style="flex:1.2"><p style="font-size:16px">A flat plate's buckling stress falls with the square of its width over thickness, \(b/t\); a shell's with its radius over thickness, \(R/t\). Neither depends on the column length. The mode with the lowest critical load governs (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/196[data-uuid-415e3b7bdfe14968b14bdc00dfff92bb]!/4">Shigley Section 4-16, p. 228</a>).</p></div>
+      <div class="q" style="flex:0.9"><p><b>Q:</b> A gusset plate is the flat steel plate that joins truss members at a node. Which ratio governs its buckling?</p></div>
+      <div class="frag a" style="flex:1"><p>Its \(b/t\): unsupported width over thickness. An eigenvalue finite element analysis (FEA), as in Lab 13, finds the load for shapes like this.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="I-35W, 2007">
+  <h2>I-35W, Minneapolis, August 1, 2007: the bridge fell because a gusset plate, not a member, gave way</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The collapsed deck of the I-35W bridge four days after the collapse, with cars resting on the broken spans</div></div>
+      <p class="credit">Photo: Kevin Rofidal, United States Coast Guard, <a href="https://commons.wikimedia.org/wiki/File:Image-I35W_Collapse_-_Day_4_-_Operations_%26_Scene_(95)_edit.jpg">I-35W collapse, day 4</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p style="font-size:16px">13 people died and 145 were injured. The National Transportation Safety Board (NTSB) found a design error in the gusset plates at node U10: half an inch thick, too thin for their loads. They gave way under the bridge's added weight (a 1977 deck overlay alone added more than 3 million lb, 13.4 percent) plus traffic and construction loads staged on the deck.</p></div>
+      <div class="q"><p><b>Q:</b> Why did decades of inspections and load ratings not catch U10?</p></div>
+      <div class="frag a"><p>Gusset plates were left out of load ratings, on the assumption that they were stronger than the members they joined, and bowing of a gusset plate was not treated as a warning. Photos from 2003 already show the U10 plates bowed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="What a gusset plate is">
+  <h2>Truss members meet at gusset plates; U10's were 1/2 in thick, almost 9 ft by 6 ft</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: NTSB, <a href="https://youtu.be/5L6fsel9hwg?t=120">I-35W Bridge Collapse Structure and Components and Initial Failure</a>, 2:00 to 2:43.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The U10 plates were about half as thick as they should have been. For the same width, what does half the thickness do to a plate's buckling stress?</p></div>
+      <div class="frag a"><p>It divides it by four: a plate's buckling stress falls with \((b/t)^2\). The truss members' own checks never looked at the plates.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Sections 4-12 and 4-13 give design equations for round and rectangular columns</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 380px">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="An open textbook">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3"><path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M58 190 H176"/><path d="M58 223 H176"/><path d="M58 256 H150"/></g>
+        <path d="M250 330 C262 250 262 190 250 120" fill="none" stroke="#166487" stroke-width="5"/>
+        <path d="M330 330 C355 250 355 190 330 120" fill="none" stroke="#7252a6" stroke-width="5"/>
+        <path d="M232 120 H268 M232 330 H268 M312 120 H348 M312 330 H348" stroke="#14203f" stroke-width="4"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card blue reading"><b>Long columns: round and rectangular sections</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Section 4-12, pp. 218 to 221</a>: Eqs. (4-46) and (4-47), a diameter or a thickness straight from the Euler load.</div>
+      <div class="card amber reading"><b>Intermediate columns: round and rectangular sections</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4">Section 4-13, pp. 221 to 222</a>: Eqs. (4-49) and (4-50), the same from Johnson's parabola.</div>
+      <div class="card violet reading"><b>Elastic stability</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/196[data-uuid-415e3b7bdfe14968b14bdc00dfff92bb]!/4">Section 4-16, p. 228</a>: thin walls, flanges and plates that buckle locally.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Size from Euler, check the branch, round up, then check the plates and shells</h1>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;max-width:1150px">
+    <div class="card blue">
+      <div class="eq">\(d = \left(\dfrac{64P_{cr}l^2}{\pi^3CE}\right)^{1/4}, \quad P_{cr} = n_dP\)</div>
+      <p class="mini">Euler, round section, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Eq. (4-46), Section 4-12, p. 221</a>. Keep it if \(l/k = 4l/d\) is above \((l/k)_1\).</p>
+    </div>
+    <div class="card amber">
+      <div class="eq">\(d = 2\left(\dfrac{P_{cr}}{\pi S_y} + \dfrac{S_yl^2}{\pi^2CE}\right)^{1/2}\)</div>
+      <p class="mini">Johnson, round section, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4">Eq. (4-49), Section 4-13, p. 222</a>, when \(l/k\) comes out below \((l/k)_1\).</p>
+    </div>
+    <div class="card green">
+      <div class="eq">\(n = \dfrac{P_{cr}}{P}\)</div>
+      <p class="mini">Recompute for the stock size you buy. Use the recommended \(C\) of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Table 4-3</a>.</p>
+    </div>
+    <div class="card violet">
+      <p style="font-size:18px"><b>Then:</b> is any flat plate (\(b/t\)) or curved shell (\(R/t\)) thin enough to buckle first? The lowest critical load governs.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">For the Week 14 check-in, read this before Monday, November 30 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>
