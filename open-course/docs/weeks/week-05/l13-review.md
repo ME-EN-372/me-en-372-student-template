@@ -44,26 +44,35 @@ something known.
 
 ## The equations
 
+Shigley gives them in [§3-10, p. 114][S3-10] (bending),
+[§3-11, p. 118][S3-11] (transverse shear), [§3-12, p. 126][S3-12] (torsion)
+and [Eq. (3-35)][E3-35] (angle of twist):
+
 $$
-\sigma = \frac{M c}{I} \qquad \text{(bending, [§3-10, p. 114][S3-10])}
+\sigma = \frac{M c}{I} \qquad \text{(bending)}
 $$
 
 $$
-\tau = \frac{V Q}{I b} \qquad \text{(transverse shear, [§3-11, p. 118][S3-11])}
+\tau = \frac{V Q}{I b} \qquad \text{(transverse shear)}
 $$
 
 $$
-\tau = \frac{T r}{J}, \qquad J = \frac{\pi\left(d_o^4 - d_i^4\right)}{32} \qquad \text{(torsion, [§3-12, p. 126][S3-12])}
+\tau = \frac{T r}{J} \qquad \text{(torsion)}
 $$
 
 $$
-\theta = \frac{T l}{G J} \qquad \text{(angle of twist, [Eq. (3-35)][E3-35])}
+J = \frac{\pi\left(d_o^4 - d_i^4\right)}{32} \qquad \text{(round section)}
+$$
+
+$$
+\theta = \frac{T l}{G J} \qquad \text{(angle of twist)}
 $$
 
 Here $c$ is the distance from the neutral axis to the point (mm), $Q$ the
 first moment about the neutral axis of the area beyond the point (mm³), $b$
 the width of the section at the point (mm), $r$ the radius to the point (mm),
-$d_o$ and $d_i$ the outside and inside diameters of a tube (mm), $G$ the shear
+$d_o$ and $d_i$ the outside and inside diameters of a tube (mm), with
+$d_i = 0$ for a solid shaft, $G$ the shear
 modulus (MPa) and $\theta$ the angle of twist (rad). For a solid round section
 the largest transverse shear, at the neutral axis, is $4V/(3A)$; for a
 rectangle it is $3V/(2A)$. Each formula holds for linear elastic material;

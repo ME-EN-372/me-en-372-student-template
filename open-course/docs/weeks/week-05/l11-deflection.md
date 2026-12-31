@@ -33,48 +33,57 @@ is why deflection grows faster with length than stress does: for a point
 force, stress grows with $l$ and deflection with $l^3$. Long, slender parts
 are usually sized by stiffness.
 
-## The moment-curvature relation and its two integrals
+## The integration, recapped
 
-For a beam that stays elastic and bends through small slopes, the curvature at
-each section is set by the moment there ([§4-3, p. 182][S4-3]):
+Mechanics of materials found a beam's deflection by integrating its bending
+moment twice, and Shigley does the same in [§4-3, p. 182][S4-3] and worked
+[Example 4-1, p. 184][X4-1]. The moment sets the curvature at each section,
+one integral gives the slope, a second gives the deflection, and the supports
+fix the two constants of integration. The box keeps the relations for
+reference. Example 1 uses them, because a roller's crown needs its whole
+deflected shape.
 
-$$
-\frac{d^2 y}{dx^2} = \frac{M}{EI} \qquad \text{(Shigley [Eq. (4-12)][E4-12])}
-$$
+!!! note "Reference: moment, slope and deflection"
 
-Integrating once gives the slope, and again the deflection:
+    For a beam that stays elastic and bends through small slopes, the moment
+    at each section sets the curvature there, Shigley [Eq. (4-12)][E4-12]
+    ([§4-3, p. 182][S4-3]):
 
-$$
-EI\,\theta = EI\,\frac{dy}{dx} = \int M\,dx + C_1
-$$
+    $$
+    \frac{d^2 y}{dx^2} = \frac{M}{EI} \qquad \text{(Shigley Eq. (4-12))}
+    $$
 
-$$
-EI\,y = \iint M\,dx\,dx + C_1 x + C_2
-$$
+    $$
+    EI\,\theta = EI\,\frac{dy}{dx} = \int M\,dx + C_1
+    $$
 
-Here $y$ is the deflection (mm, positive upward, so a sag is negative),
-$\theta = dy/dx$ the slope of the beam (rad), $M$ the bending moment (N mm,
-Shigley's sign convention on the [notation page](../../course/notation.md)),
-$E$ the modulus of elasticity (MPa), $I$ the second moment of area of the
-section about its neutral axis (mm⁴), $EI$ the flexural rigidity (N mm²), and
-$C_1$ and $C_2$ constants of integration. This $\theta$ is a beam's slope, not
-the angle of twist of a shaft; the subscript names the point, as in
-$\theta_A$.
+    $$
+    EI\,y = \iint M\,dx\,dx + C_1 x + C_2
+    $$
 
-**Boundary conditions fix the constants.** Each support stops a motion:
+    Here $y$ is the deflection (mm, positive upward, so a sag is negative),
+    $\theta = dy/dx$ the slope of the beam (rad), $M$ the bending moment (N mm,
+    Shigley's sign convention on the [notation page](../../course/notation.md)),
+    $E$ the modulus of elasticity (MPa), $I$ the second moment of area of the
+    section about its neutral axis (mm⁴), $EI$ the flexural rigidity (N mm²), and
+    $C_1$ and $C_2$ constants of integration. This $\theta$ is a beam's slope, not
+    the angle of twist of a shaft; the subscript names the point, as in
+    $\theta_A$.
 
-- a fixed end has $y = 0$ and $\theta = 0$;
-- a pin or a roller has $y = 0$;
-- where the formula for $M(x)$ changes (at a point force), $y$ and $\theta$
-  are the same on both sides.
+    **Boundary conditions.** Each support stops a motion:
 
-**When it applies.** The material is linear elastic, the slopes are small
-($\theta^2 \ll 1$), and the beam is slender (length more than about ten times
-its depth), so the deflection caused by transverse shear is negligible.
+    - a fixed end has $y = 0$ and $\theta = 0$;
+    - a pin or a roller has $y = 0$;
+    - where the formula for $M(x)$ changes (at a point force), $y$ and $\theta$
+      are the same on both sides.
+
+    **When it applies.** The material is linear elastic, the slopes are small
+    ($\theta^2 \ll 1$), and the beam is slender (length more than about ten times
+    its depth), so the deflection caused by transverse shear is negligible.
 
 ## Superposition: add standard cases
 
-Under the same conditions, deflection is linear in the loads. The deflection
+Under the conditions in the box, deflection is linear in the loads. The deflection
 under several loads is the sum of the deflections each causes alone
 ([§4-5, p. 187][S4-5]):
 
