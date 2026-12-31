@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Count what the open course holds, and check every number paper.md states.
+
+    python open-course/paper/count_course.py            # counts, then checks paper.md; exit 1 on a mismatch
+    python open-course/paper/count_course.py --counts   # counts only
+
+Run it from any directory, after committing: the file count is taken from git.
+Each count is made two ways where a second way is cheap, and the two must
+agree. The paper states each number inside a fixed phrase (PHRASES below), so
+the script can find the phrase in paper.md and compare the number in it.
+
+The counts change whenever a pull request adds or deletes pages. When this
+script fails after a merge, recount, update the numbers and the count date in
+paper.md, and run it again.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent  # open-course/
+DOCS = SITE / "docs"
+WEEKS = DOCS / "weeks"
+GITBUILDING = SITE / "gitbuilding"
+PAPER = Path(__file__).resolve().parent / "paper.md"
+
+PROJECT_SLUG = re.compile(r"studio|bazaar|showcase")
+LAB_HANDOUT = re.compile(r"^lab-(\d+)\.md$")
+DECK = re.compile(r"^l(\d+)-.*\.html$")
+LECTURE_REF = re.compile(r"\bL(\d+)\b")
+
+
+def week_dirs() -> list[Path]:
+    return sorted(p for p in WEEKS.glob("week-[0-9][0-9]") if p.is_dir())
+
+
+def presentations() -> list[Path]:
+    """Lecture presentations: HTML files under docs/weeks, not the vendored math library."""
+    return sorted(p for p in WEEKS.rglob("*.html") if "vendor" not in p.parts)
+
+
+def lab_handouts() -> dict[int, Path]:
+    """Lab number -> handout (docs/weeks/week-NN/lab-N.md; keys, write-ups and variants excluded)."""
+    out = {}
+    for p in sorted(WEEKS.glob("week-*/lab-*.md")):
+        m = LAB_HANDOUT.match(p.name)
+        if m:
+            out[int(m.group(1))] = p
+    return out
+
+
+def tutorials() -> list[Path]:
+    """GitBuilding projects: folders with a buildconf.yaml."""
+    return sorted(p.parent for p in GITBUILDING.glob("*/buildconf.yaml"))
+
+
+def h1(path: Path) -> str:
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            return line[2:]
+    return ""
+
+
+def ledger_rows() -> list[dict]:
+    rows = []
+    for part in sorted((SITE / "ledger").glob("*.csv")):
+        with part.open(encoding="utf-8", newline="") as fh:
+            rows += list(csv.DictReader(fh))
+    return rows
+
+
+def checker_pages() -> int:
+    """The pages the checker counts, so the ledger count has a second source."""
+    sys.path.insert(0, str(SITE / "tools"))
+    import check_open_course  # noqa: E402  (read-only use of the checker's page list)
+    return len(check_open_course.pages())
+
+
+def git_files(cmd: list[str]) -> int:
+    out = subprocess.run(cmd, cwd=SITE, capture_output=True, text=True, check=True).stdout
+    return len([line for line in out.splitlines() if line.strip()])
+
+
+def count() -> tuple[dict, list[str]]:
+    """Every count the paper uses, and a list of disagreements between the two ways."""
+    c, bad = {}, []
+
+    def agree(name: str, first: int, second: int, how: str) -> None:
+        c[name] = first
+        if first != second:
+            bad.append(f"{name}: {first} one way, {second} by {how}")
+
+    # Weeks: the week folders, and the week ledger files.
+    weeks = week_dirs()
+    agree("weeks", len(weeks), len(list((SITE / "ledger").glob("week-[0-9][0-9].csv"))),
+          "the week ledger files")
+
+    # Lectures: the highest lecture number named in a week folder (L1 to L40 means 40),
+    # and the count of distinct numbers from 1 up to it that some page names.
+    named = set()
+    for p in WEEKS.rglob("*"):
+        if p.suffix == ".md":
+            named |= {int(n) for n in LECTURE_REF.findall(p.read_text(encoding="utf-8"))}
+        m = DECK.match(p.name)
+        if m:
+            named.add(int(m.group(1)))
+    schedule = DOCS / "course" / "course-schedule.md"
+    if schedule.exists():  # the Fall 2026 schedule lists every meeting, L1 included
+        named |= {int(n) for n in re.findall(r"\*\*L(\d+)\*\*", schedule.read_text(encoding="utf-8"))}
+    highest = max(named)
+    agree("lectures", highest, len({n for n in named if 1 <= n <= highest}),
+          "distinct lecture numbers named in the week folders and the Fall 2026 schedule")
+
+    # Presentations: one HTML deck per lecture; check that no lecture has two.
+    decks = presentations()
+    agree("presentations", len(decks), len({DECK.match(p.name).group(1) for p in decks if DECK.match(p.name)}),
+          "distinct lecture numbers in the deck file names")
+
+    # Labs: the handouts, and the lab tutorials (gitbuilding/lab-NN-*).
+    handouts = lab_handouts()
+    lab_tutorials = [p for p in tutorials() if re.match(r"lab-\d\d-", p.name)]
+    agree("labs", len(handouts), len(lab_tutorials), "the lab tutorials")
+
+    # Project labs: a handout whose title names the project; second way, the tutorial slug.
+    project = [n for n, p in handouts.items() if "Project" in h1(p)]
+    agree("project labs", len(project), len([p for p in lab_tutorials if PROJECT_SLUG.search(p.name)]),
+          "tutorial slugs with studio, bazaar or showcase")
+    c["finite element labs"] = c["labs"] - c["project labs"]
+
+    # Tutorials: GitBuilding projects, and the slugs in the tutorial manifest.
+    manifest = (GITBUILDING / "tutorials.yaml").read_text(encoding="utf-8")
+    agree("tutorials", len(tutorials()), len(set(re.findall(r"^\s+- slug: (\S+)", manifest, re.M))),
+          "the slugs in gitbuilding/tutorials.yaml")
+
+    # Homework keys: key files, and the distinct homework numbers in their names.
+    keys = sorted(p for p in WEEKS.rglob("homework-*.md") if re.search(r"-(key|solutions)\.md$", p.name))
+    agree("homework keys", len(keys), len({re.match(r"homework-(\d+)", p.name).group(1) for p in keys}),
+          "distinct homework numbers in the key file names")
+
+    # Exam papers: none are in the open copy until a person releases them.
+    c["exam papers"] = len([p for p in (DOCS / "assessments").rglob("*.md") if re.search(r"exam", p.name, re.I)])
+
+    # Learning outcomes: LO labels in the tutorial manifest, and the highest LO named anywhere.
+    los = {int(n) for n in re.findall(r'title: "LO(\d+),', manifest)}
+    anywhere = set()
+    for p in list(DOCS.rglob("*.md")) + [GITBUILDING / "tutorials.yaml"]:
+        anywhere |= {int(n) for n in re.findall(r"\bLO ?(\d+)\b", p.read_text(encoding="utf-8", errors="replace"))}
+    agree("learning outcomes", len(los), max(anywhere), "the highest LO number named in the pages")
+
+    # Revision goals: the numbered items under "## Change", and the highest item number.
+    goals_text = (SITE / "REVISION-GOALS.md").read_text(encoding="utf-8").split("## Change", 1)[-1]
+    goals = re.findall(r"^(\d+)\. \*\*", goals_text, re.M)
+    agree("revision goals", len(goals), max((int(g) for g in goals), default=0), "the highest goal number")
+
+    # Pages a reader can open: ledger rows, and the checker's own page list.
+    rows = ledger_rows()
+    agree("pages", len(rows), checker_pages(), "the checker's page list")
+    c["revised pages"] = sum(r["edition"] == "revised" for r in rows)
+    c["pages checked by a person"] = sum(r["checked_by"] != "AI only" for r in rows)
+
+    # Files: tracked in the index, and in the last commit (they differ only before a commit).
+    agree("files", git_files(["git", "ls-files", "."]), git_files(["git", "ls-tree", "-r", "--name-only", "HEAD", "."]),
+          "the files in the last commit (commit first)")
+    return c, bad
+
+
+# How paper.md states each number. {n} is the number; the phrase must appear verbatim.
+PHRASES = {
+    "weeks": "{n} weeks",
+    "lectures": "{n} lectures",
+    "presentations": "{n} interactive presentations",
+    "labs": "{n} Thursday labs",
+    "finite element labs": "{n} finite element labs",
+    "project labs": "{n} project labs",
+    "tutorials": "{n} step-by-step tutorials",
+    "homework keys": "keys for {n} homework sets",
+    "learning outcomes": "{n} learning outcomes",
+    "revision goals": "{n} revision goals",
+    "pages": "{n} pages",
+    "revised pages": "{n} of them revised",
+    "files": "{n} files",
+}
+
+# Facts about the course that are not counts: the phrase in paper.md, and the
+# page in the course that states it (a regular expression that must match there).
+FACTS = [
+    ("three 50-minute lectures", "docs/course/course-schedule.md", r"Lectures meet Mon, Wed, Fri 12:00 to 12:50 pm"),
+    ("a Thursday lab", "docs/course/course-schedule.md", r"labs meet Thursdays"),
+    ("at least three machine elements", "docs/project/p1-product-selection.md", r"≥ 3 machine elements"),
+    ("15 dollars or less", "docs/project/product-selection-criteria-sheet.md", r"\\\$15 or less, excluding tax"),
+    ("recorded by a teaching assistant", "docs/weeks/week-02/lab-2.md", r"recorded by a teaching assistant"),
+    ("Ansys Workbench", "docs/weeks/week-02/lab-2.md", r"Ansys\s+Workbench"),
+]
+
+
+def check_paper(c: dict) -> list[str]:
+    text = re.sub(r"\s+", " ", PAPER.read_text(encoding="utf-8"))
+    bad = []
+    for name, phrase in PHRASES.items():
+        want = phrase.format(n=f"{c[name]:,}")
+        if want not in text:
+            stated = re.findall(re.escape(phrase).replace(r"\{n\}", r"([\d,]+)"), text)
+            bad.append(f"{name}: counted {c[name]:,}, paper.md says {stated or 'nothing'} (phrase '{phrase}')")
+    exams = "no exam papers" if c["exam papers"] == 0 else f"{c['exam papers']} exam papers"
+    if exams not in text:
+        bad.append(f"exam papers: counted {c['exam papers']}, paper.md does not say '{exams}'")
+    n = c["pages checked by a person"]
+    checked = "no page has a recorded check by a person" if n == 0 else f"{n} pages have a recorded check by a person"
+    if checked not in text:
+        bad.append(f"pages checked by a person: counted {n}, paper.md does not say '{checked}'")
+    for phrase, source, pattern in FACTS:
+        page = SITE / source
+        if phrase not in text:
+            bad.append(f"fact: paper.md no longer says '{phrase}'; remove it from FACTS or restore it")
+        elif not page.exists() or not re.search(pattern, page.read_text(encoding="utf-8")):
+            bad.append(f"fact: '{phrase}' is no longer stated in {source}; find its new home or change the paper")
+    if not re.search(r"[Cc]ounted on \d{1,2} \w+ \d{4}", text):
+        bad.append("paper.md does not say what date the numbers were counted ('counted on D Month YYYY')")
+    return bad
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--counts", action="store_true", help="print the counts and stop")
+    args = ap.parse_args()
+    c, bad = count()
+    for name, value in c.items():
+        print(f"{name:>26}: {value:,}")
+    if not args.counts:
+        bad += check_paper(c)
+    for b in bad:
+        print("MISMATCH", b)
+    print(f"{len(bad)} mismatch(es)")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
