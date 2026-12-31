@@ -95,6 +95,9 @@ for R, k in TABLE_6_4.items():
     second(f"Table 6-4 k_e at {R} from 1 - 0.08 z_a", ke(R), k, 0.0005)
 check("L26 Table 6-4 list", L26, "0.897, 0.868, 0.814, 0.753 and 0.702", 0.702,
       TABLE_6_4[0.9999], 3)
+check("L26 z_a at 99.9 percent", L26, "a positive number: 3.09 for 99.9 percent", 3.09, norm.ppf(0.999), 2)
+check("L26 z at 99.9 percent", L26, "$z = -3.09$. Table 6-4 lists", -3.09, norm.ppf(1 - 0.999), 2)
+second("L26 z_a = -z, both ways", -norm.ppf(1 - 0.999), norm.ppf(0.999), 1e-9)
 
 # ---------------------------------------------- L26 Example 1, ladder rung
 mS, sS, ms, ss = 200.0, 12.0, 120.0, 18.0
@@ -144,6 +147,17 @@ check("Ex2 n_f at 99.9 percent", L26, "$n_f = 2.24$.", 2.24, nf999_2, 2)
 check("Ex2 n_y", L26, "390/102.4 = 3.81", 3.81, ny2, 2)
 check("Ex2 S_e cut (percent)", L26, "cut $S_e$ by 25 percent but $n_f$ by", 25, (1 - ke999) * 100, 0)
 check("Ex2 n_f cut (percent)", L26, "only 17 percent", 17, (1 - nf999_2 / nf50_2) * 100, 0)
+# Torsion from the hinged hangers (CAD: hangers centered at x = 1015 and 1935 mm,
+# the clamp's outer face at x = 175 mm; the push acts at the tube's underside).
+lever2 = ((1015 + 1935) / 2 - 175) / 1000                # m
+tw2 = (Do / 2 / 1000) / lever2                           # torque over bending moment
+check("Ex2 hangers from the clamp (m)", L26, "on average 1.3 m out from the", 1.3, lever2, 1)
+check("Ex2 push offset = tube radius (mm)", L26, "38 mm below the tube's axis", 38, Do / 2, 0)
+check("Ex2 twist to bending (percent)", L26, "twists the arm with about 3 percent", 3, tw2 * 100, 0)
+second("Ex2 twist raises von Mises by under 1 percent (tau/sigma = T/2M, J = 2I)",
+       float(math.sqrt(1 + 3 * (tw2 / 2)**2) - 1 < 0.01), 1.0)
+second("Ex2 twist, tau/sigma from the section properties",
+       (tw2 * Mmax * (Do / 2) / (2 * I2)) / (Mmax * (Do / 2) / I2), tw2 / 2, 1e-12)
 ka2 = 3.04 * Sut2**-0.217                    # machined or cold-drawn, Table 6-2
 kb2 = (0.370 * Do / 7.62)**-0.107            # non-rotating round, d_e = 0.370 d
 second("Ex2 S_e = 164 MPa from the Marin factors (within 1 MPa)",
@@ -172,6 +186,13 @@ check("L27 average formula error at r_i/t = 10 (percent)", L27,
       "formula is within 5 percent of the exact peak", 5, (1 - pr * ri_ / t_ / exact) * 100, 0)
 err_md = (1 - pr * (2 * ri_ + t_) / (2 * t_) / exact) * 100
 second("L27 mean-diameter error at r_i/t = 10 is under 0.3 percent", float(err_md < 0.3), 1.0)
+st_10, sr_10 = lame(pr, 0, ri_, ri_ + t_, ri_)
+vm_lame10 = vm3(st_10, sr_10, sigma_l(pr, 0, ri_, ri_ + t_))
+vm_thin10 = vm2(pr * (2 * ri_ + t_) / (2 * t_), pr * 2 * ri_ / (4 * t_))   # mean-diameter hoop, sigma_l, sigma_r = 0
+check("L27 thin-wall von Mises low at r_i/t = 10 (percent)", L27, "is 8.8 percent below the exact",
+      8.8, (1 - vm_thin10 / vm_lame10) * 100, 1)
+second("L27 Lamé von Mises at the bore, closed form sqrt(3) p r_o^2/(r_o^2 - r_i^2)",
+       math.sqrt(3) * pr * (ri_ + t_)**2 / ((ri_ + t_)**2 - ri_**2), vm_lame10, 1e-9)
 
 # ---------------------------------------------- L27 Example 1, propane cylinder
 p1, di1, t1, Sy1, E1, nu1 = 1.65, 300.0, 2.5, 345.0, 207000.0, 0.29

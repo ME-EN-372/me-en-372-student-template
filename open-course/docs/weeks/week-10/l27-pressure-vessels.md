@@ -92,7 +92,12 @@ L28 derives these equations and adds external pressure.
 **When they apply.** All of these assume an elastic material, a uniform
 pressure, and a section away from the end caps, nozzles and supports, where
 bending adds stresses of its own. A positive $p$ is a gauge pressure above
-the surroundings.
+the surroundings. The thin-wall limit $r_i/t \ge 10$ is the course's choice;
+Shigley's guideline is stricter, a wall of about one-twentieth of the radius
+or less ([§3-14, p. 138][S3-14]). Even at $r_i/t = 10$ the thin-wall formulas
+leave out $\sigma_r = -p$ at the bore, so the von Mises stress they give
+there, with the mean-diameter hoop stress, is 8.8 percent below the exact
+value, on the unsafe side.
 
 ## Example 1: a barbecue propane cylinder
 
