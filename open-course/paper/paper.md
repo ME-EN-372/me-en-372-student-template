@@ -49,12 +49,12 @@ OpenCourseWare's Elements of Mechanical Design, under a license that excludes
 commercial use [@culpepper2009]. This course is for an instructor who would
 rather adapt a complete course: every page is plain text in a public
 repository, proposed for CC BY 4.0 with code under MIT, and built into a
-website with MkDocs [@mkdocs; @mkdocsmaterial]. Each finite element lab comes
-with its hand calculation, a software tutorial and a key with reference
-results. Figures are drawn by scripts, from CadQuery models [@cadquery] or
-with matplotlib [@hunter2007]; each revised week has a script that recomputes
-every number it states; and a review ledger records whether a person has
-checked each page.
+website with MkDocs [@mkdocs; @mkdocsmaterial]. Each lab has a software
+tutorial, and from the second lab on, a hand calculation to check the model
+against. In revised weeks, parts are drawn from CadQuery models [@cadquery]
+and diagrams with matplotlib [@hunter2007], each beside its script, and a
+script recomputes every number the week states. A review ledger records
+whether a person has checked each page.
 
 # Learning objectives and content
 
@@ -65,10 +65,10 @@ structured problem solving; and real-world applications and lifelong learning.
 Topics follow Shigley chapters 1, 3 to 8 and 19.
 
 Counted on 31 December 2026 by `paper/count_course.py`, the open copy covers
-15 weeks: 40 lectures with 39 interactive presentations, 13 Thursday labs
-(8 finite element labs and 5 project labs), 44 step-by-step tutorials, and
-keys for 9 homework sets. It holds no exam papers yet, and the course's third
-exam is not part of the open course. The folder has 2,347 files and 444 pages
+15 weeks: 40 lectures with 39 interactive presentations; 13 Thursday labs
+(8 finite element labs and 5 project labs), with keys for 11 of them; 44
+step-by-step tutorials; and keys for 9 homework sets. It holds no exam papers yet, and the course's third
+exam is not part of the open course. The folder has 2,350 files and 444 pages
 a reader can open, 22 of them revised.
 
 # Instructional design
@@ -78,10 +78,10 @@ a browser presentation before each lecture, in which each question hides its
 answer until a click. Homework uses one format: given, find, sketch,
 assumptions, equations, solution and sanity check.
 
-In a finite element lab, students work a hand calculation, build the model in
-Ansys Workbench, compare the two, and defend one modeling decision, such as
-where to read a stress; many labs also collect a prediction before the model
-is solved. A walkthrough video recorded by a teaching assistant and a
+Lab 1 introduces the software. From Lab 2 on, students in a finite element
+lab work a hand calculation, build the model in Ansys Workbench, compare the
+two, and defend one modeling decision, such as where to read a stress; many
+labs also collect a prediction before the model is solved. A walkthrough video recorded by a teaching assistant and a
 GitBuilding tutorial [@gitbuilding] carry the clicks, so the handout can give
 the reason for each step. Finite element software has been paired with hand
 analysis in machine design courses before [@ryan2004]; here the pairing runs

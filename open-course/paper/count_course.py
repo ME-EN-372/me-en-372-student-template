@@ -131,6 +131,11 @@ def count() -> tuple[dict, list[str]]:
           "tutorial slugs with studio, bazaar or showcase")
     c["finite element labs"] = c["labs"] - c["project labs"]
 
+    # Lab keys: key files for a lab handout; second way, distinct lab numbers among them.
+    lab_keys = sorted(WEEKS.glob("week-*/lab-*-key.md"))
+    agree("lab keys", len(lab_keys), len({re.match(r"lab-(\d+)-key", p.name).group(1) for p in lab_keys}),
+          "distinct lab numbers in the key file names")
+
     # Tutorials: GitBuilding projects, and the slugs in the tutorial manifest.
     manifest = (GITBUILDING / "tutorials.yaml").read_text(encoding="utf-8")
     agree("tutorials", len(tutorials()), len(set(re.findall(r"^\s+- slug: (\S+)", manifest, re.M))),
@@ -176,6 +181,7 @@ PHRASES = {
     "labs": "{n} Thursday labs",
     "finite element labs": "{n} finite element labs",
     "project labs": "{n} project labs",
+    "lab keys": "with keys for {n} of them",
     "tutorials": "{n} step-by-step tutorials",
     "homework keys": "keys for {n} homework sets",
     "learning outcomes": "{n} learning outcomes",

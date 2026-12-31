@@ -1,12 +1,13 @@
 # ME EN 372: Machine Design, an open course
 
-Materials from ME EN 372, Mechanical System Design Fundamentals, a junior
-course at Brigham Young University for students who have passed statics and
-mechanics of materials. It follows Shigley's *Mechanical Engineering Design*
-and covers stress analysis, deflection, static failure, fatigue, shafts,
-pressure vessels and press fits, bolted joints and buckling, with a finite
-element analysis (FEA) lab every Thursday and a semester-long product teardown
-project.
+Welcome. These are the materials of ME EN 372, Mechanical System Design
+Fundamentals, a junior course at Brigham Young University (BYU) for students
+who have passed statics and mechanics of materials. It follows Shigley's
+*Mechanical Engineering Design* and covers stress analysis, deflection, static
+failure, fatigue, shafts, pressure vessels and press fits, bolted joints and
+buckling. Most weeks have a Thursday finite element analysis (FEA) lab, and a
+semester-long project takes a used product apart and analyzes one of its
+components.
 
 ## Two editions
 
@@ -14,8 +15,8 @@ project.
   links and logistics refer to that semester at BYU.
 - **Revised:** the same course, revised page by page after Fall 2026. Each
   page says at the top which edition it is in and whether a person has checked
-  it. [Week 2](weeks/week-02/index.md) is the first revised week and the model
-  for the rest.
+  it. [Week 2](weeks/week-02/index.md) was the first revised week and is the
+  model for the rest.
 
 ## How the site is organized
 
@@ -23,7 +24,9 @@ project.
   lectures, homework with the key, its lab with the tutorial and the key, and
   any extra resources.
 - **[By topic](topics/index.md):** the same material grouped by subject, with
-  the Shigley chapter each topic follows.
+  the Shigley sections each topic follows.
+- **[Design project](project/index.md):** the product teardown project and its
+  assignments.
 - **[Course](course/index.md):** policies, notation and the schedule.
 - **[For instructors](instructors/adapt.md):** how to reuse and adapt the
   course, how pages are checked, and how the course was made.
@@ -33,10 +36,28 @@ project.
 | Item | What you will find |
 |---|---|
 | Lecture | An interactive presentation that runs in the browser (arrow keys step through it, and each question hides its answer until you click); revised weeks add a page per lecture that explains the idea before the worked examples |
-| Homework | The problem set, then the full key with figures |
+| Homework | The problem set and the key, with figures |
 | Lab | The handout, the step-by-step tutorial, and the key with the reference results |
 | Project | The product teardown project and its rubrics |
-| Exams | Exam papers and a practice exam, each with a key |
+| Rubrics | How homework, pre-class check-ins and lab write-ups were graded |
+
+Exam papers are not in the open copy yet.
+
+## Build it or adapt it
+
+The site is built from markdown files in a public repository. To build it on
+your own computer:
+
+```bash
+git clone --branch open-course https://github.com/ME-EN-372/me-en-372-student-template.git
+cd me-en-372-student-template/open-course
+pip install -r requirements.txt
+mkdocs serve
+```
+
+To teach from it, fork the repository with all its branches.
+[Reusing and adapting the course](instructors/adapt.md) says what to change
+first and how to publish your copy.
 
 ## License (proposed)
 
