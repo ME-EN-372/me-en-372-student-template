@@ -153,7 +153,9 @@ give $n_f = 1.16 < 1.5$, and 25 mm gives $n_f = 1.68$.
   Fillet factors as given: "For the fillet take $K_f = 1.55$ and
   $K_{fs} = 1.30$."
 - Marin factors: machined surface, from "The shaft is machined from AISI 1050
-  cold-drawn steel"; $k_b$ from the diameter; $k_c = 1$ (bending, with
+  cold-drawn steel"; $k_b$ in the form for a rotating round,
+  $(d/7.62)^{-0.107}$, from "Its crankshaft turns at constant speed in two
+  main bearings"; $k_c = 1$ (bending, with
   torsion carried by von Mises); $k_d = 1$, $k_e$ for 99 percent and no
   others, from "at 99 percent reliability and room temperature, with no other
   Marin effects."
@@ -271,8 +273,8 @@ axle about every two seasons.
 | Given, Find and Sketch | 4 |
 | Assumptions, each with its reason | 4 |
 | Equations in symbols before numbers | 4 |
-| $a = 1341$ MPa and $b = -0.1308$ | 3 |
+| $a = 1341$ MPa and $b = -0.1308$ (or $-0.131$) | 3 |
 | $\sigma_{ar}$ for the three events, pedaling below $S_e$ | 6 |
 | $N$ and damage for landings and rhythm section | 5 |
-| 53 weekends | 2 |
+| 53 weekends (52 with $b = -0.131$) | 2 |
 | Sanity check | 2 |

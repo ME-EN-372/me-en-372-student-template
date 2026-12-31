@@ -216,15 +216,17 @@ a{color:inherit}
 
 <!-- 5 -->
 <section class="slide" data-menu="Everyday: a gear tooth">
-  <h2>A gear tooth is a short cantilever whose root fillet sees a repeated stress</h2>
+  <h2>A gear tooth is a short cantilever, loaded once each time it meshes</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l23-deck-gear-tooth-step1.png" alt="One gear tooth loaded near its tip by the mating tooth, above empty axes of root stress against time">
-        <img class="frag" data-step="2" src="../../../assets/figures/l23-deck-gear-tooth-step2.png" alt="The root stress rises and falls once per turn and is zero between meshes">
-        <img class="frag" data-step="3" src="../../../assets/figures/l23-deck-gear-tooth-step3.png" alt="The midrange stress is half the peak, and so is the alternating stress">
-        <img class="frag" data-step="4" src="../../../assets/figures/l23-deck-gear-tooth-step4.png" alt="The root stress history with its midrange and alternating parts">
+        <img src="../../../assets/figures/l23-deck-tooth-step0.png" alt="One gear tooth loaded near its tip by the mating tooth, above empty axes of bending stress against time">
+        <img class="frag" data-step="1" src="../../../assets/figures/l23-deck-tooth-step1.png" alt="The root fillet on the tension side is marked, and the axes are for the stress there">
+        <img class="frag" data-step="2" src="../../../assets/figures/l23-deck-tooth-step2.png" alt="The root stress rises and falls once per turn and is zero between meshes">
+        <img class="frag" data-step="3" src="../../../assets/figures/l23-deck-tooth-step3.png" alt="The midrange stress is half the peak, and so is the alternating stress">
+        <img class="frag" data-step="4" src="../../../assets/figures/l23-deck-tooth-step4.png" alt="The root stress history with its midrange and alternating parts">
       </div></div>
+      <p class="credit">Drawn by <a href="../figures/make_deck_figures.py">make_deck_figures.py</a>.</p>
     </div>
     <div class="col narrow">
       <div class="card"><p>Each tooth of a blender drive gear, or of the star ratchet in a bicycle hub, bends once every time it meshes.</p></div>
@@ -298,8 +300,9 @@ a{color:inherit}
   <h2>Q: Does a notch factor lower the endurance limit, or raise the stress it concentrates?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-shaft-setup.png"
-        alt="A stepped shaft on two bearings with a shoulder fillet, a pulley at the right end pulled down by F, and a torque T"></div>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-mixer-setup.png"
+        alt="The concrete mixer's pinion shaft in outline: the pinion overhung at the left end and pushed down by the gear force F, the 25 millimeter seat and the shoulder fillet up to the larger body, two bearings, and the drive pulley at the right end, which brings in the torque T"></div>
+      <p class="credit">Drawn by <a href="../figures/make_deck_figures.py">make_deck_figures.py</a>, laid out as the CAD model on the next slide.</p>
     </div>
     <div class="col narrow" style="flex:0 0 480px">
       <div class="q"><p><b>Q:</b> At the shoulder fillet, does \(K_f\) reduce \(S_e\), or multiply a stress? And \(K_{fs}\)?</p></div>
@@ -323,7 +326,7 @@ a{color:inherit}
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-mixer-pinion-shaft.png"
         alt="CAD model of a mixer pinion shaft on two pillow-block bearings, with the drive pulley at the right end and the overhung pinion at the left end pushed down by the gear force F; a leader marks the fillet on the 25 millimeter side of the shoulder"></div>
       <p class="credit">CAD model and render: <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
-      <div class="card"><p>At the fillet beside the inner bearing: \(M = 120\ \text{N}\cdot\text{m}\), fixed in space; \(T = 180\ \text{N}\cdot\text{m}\), steady; \(K_f = 1.65\), \(K_{fs} = 1.35\).</p>
+      <div class="card"><p>At the fillet between the pinion and the left bearing: \(M = 120\ \text{N}\cdot\text{m}\), fixed in space; \(T = 180\ \text{N}\cdot\text{m}\), steady; \(K_f = 1.65\), \(K_{fs} = 1.35\).</p>
         <p>Machined AISI 1050 cold drawn: \(S_{ut} = 690\), \(S_y = 580\ \text{MPa}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>).</p></div>
     </div>
     <div class="col narrow">
@@ -429,7 +432,7 @@ a{color:inherit}
 
 <!-- 13 -->
 <section class="slide" data-menu="Back to the fracture">
-  <h2>Read a fatigue fracture with the method: the notch, the alternating stress, the last overload</h2>
+  <h2>Read a fatigue fracture with the method: its origin, its beach marks and its final overload</h2>
   <div class="body">
     <div class="col wide" style="flex:1.5">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-pedal-step4.png"
@@ -437,11 +440,11 @@ a{color:inherit}
       <p class="credit">Photo: Lokilech, <a href="https://commons.wikimedia.org/wiki/File:Pedalarm_Bruch.jpg">Pedalarm Bruch</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
     </div>
     <div class="col narrow" style="flex:0 0 440px">
+      <div class="q"><p><b>Q:</b> On a rotating shaft with steady torque, which load writes the beach marks?</p></div>
+      <div class="frag a"><p>The rotating bending. The steady torque never cycles, so it only raises the midrange stress.</p></div>
       <div class="frag card violet"><p><b>Origin:</b> a notch or flaw, where \(K_f\) and \(K_{fs}\) multiply the stress.</p></div>
       <div class="frag card blue"><p><b>Beach marks:</b> growth driven by the alternating stress \(\sigma_a'\); a midrange stress \(\sigma_m'\) lowers the amplitude the part can carry.</p></div>
       <div class="frag card amber"><p><b>Final overload:</b> the static failure of the last ligament, at the end of the fatigue life.</p></div>
-      <div class="frag q"><p><b>Q:</b> On a rotating shaft with steady torque, which load writes the beach marks?</p></div>
-      <div class="frag a"><p>The rotating bending. The steady torque never cycles, so it only raises the midrange stress.</p></div>
     </div>
   </div>
 </section>

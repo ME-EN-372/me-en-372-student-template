@@ -1,7 +1,8 @@
-"""Figures for the L24 and L25 presentations: the mixer spindle's stress
-raisers (L24); the crane axle's year of service and its
-damage sum, built up one duty at a time, and the damage of one mountain-bike
-ride on the same S-N line (matplotlib only).
+"""Figures for the L23, L24 and L25 presentations: the gear tooth and the
+mixer pinion shaft (L23); the worked reducer shaft and the mixer spindle's
+stress raisers (L24); the crane axle's year of service and its damage sum,
+built up one duty at a time, the damage of one mountain-bike ride on the same
+S-N line, and the two load orders (L25) (matplotlib only).
 
 The numbers are the L25 Example 1 numbers, recomputed here from the stated
 inputs, the same inputs that checks/check_week09.py uses. No sentences are
@@ -184,9 +185,218 @@ def spindle():
     fig.subplots_adjust(0, 0, 1, 1)
     save(fig, "l24-deck-spindle")
 
+
+def reducer_shaft():
+    """L24: the intermediate shaft of the worked example, in outline, laid out
+    as in the CAD model of L24 Example 1 (make_cad_figures.py, reducer_shaft):
+    bearings at x = 0 and 300 mm, the gear keyed on the 30 mm seat near the
+    left bearing, the keyseat ending at x = 100, the shoulder fillet at
+    x = 110 up to 36 mm, and the pinion on the 36 mm section near the right
+    bearing. The pinion's force is the larger one, so the moment rises from
+    the keyseat end toward the pinion and the shoulder carries more of it."""
+    from matplotlib.patches import Polygon, Rectangle
+    EDGE, SHAFT, GEAR, AXIS = "#0e2841", "#dae3eb", "#f1e3dd", "#8a8a8a"
+    fig, ax = plt.subplots(figsize=(8.2, 4.5))
+    lw = 2.4
+    th = np.linspace(0, np.pi / 2, 20)
+    fillet = [(107 + 3 * np.sin(t), 18 - 3 * np.cos(t)) for t in th]
+    top = [(-20, 15), (107, 15)] + fillet + [(110, 18), (215, 18), (215, 15), (320, 15)]
+    outline = top + [(x, -y) for x, y in top[::-1]]
+    for x0, x1, r in ((30, 85, 30), (40, 80, 80)):          # gear hub, then gear
+        for sgn in (1, -1):
+            ax.add_patch(Rectangle((x0, 0 if sgn > 0 else -r), x1 - x0, r,
+                                   fc=GEAR, ec="none", zorder=1))
+    ax.add_patch(Polygon(outline, closed=True, fc=SHAFT, ec=EDGE, lw=lw,
+                         joinstyle="miter", zorder=2))
+    gear = [(30, 30), (40, 30), (40, 80), (80, 80), (80, 30), (85, 30)]
+    for sgn in (1, -1):
+        ax.plot([x for x, _ in gear], [sgn * y for _, y in gear], color=EDGE, lw=lw, zorder=3)
+        ax.plot([30, 30], [sgn * 15, sgn * 30], color=EDGE, lw=lw, zorder=3)
+        ax.plot([85, 85], [sgn * 15, sgn * 30], color=EDGE, lw=lw, zorder=3)
+        ax.add_patch(Rectangle((160, 18 if sgn > 0 else -30), 45, 12, fc=GEAR,
+                               ec=EDGE, lw=lw, zorder=3))
+        for xb in (0, 300):                                  # the two bearings
+            ax.add_patch(Rectangle((xb - 13, 15 if sgn > 0 else -29), 26, 14,
+                                   fc="white", ec=EDGE, lw=lw, zorder=3))
+    ax.add_patch(Rectangle((28, 11), 72, 4, fc="white", ec=FULL, lw=2.2, zorder=4))
+    ax.plot([-32, 332], [0, 0], color=AXIS, lw=1.3, ls=(0, (8, 3, 1.5, 3)), zorder=5)
+    for x, r, label, dx in ((96, 15, "$d = 30$ mm", -3), (140, 18, "$D = 36$ mm", 3)):
+        ax.annotate("", xy=(x, r), xytext=(x, -r), zorder=6,
+                    arrowprops=dict(arrowstyle="<->", color=EDGE, lw=1.6, shrinkA=0, shrinkB=0))
+        ax.text(x + dx, -2, label, ha="right" if dx < 0 else "left", va="top",
+                color=EDGE, fontsize=14, zorder=6)
+
+    def lead(xy, xytext, text, color=EDGE, ha="center", va="bottom"):
+        ax.annotate(text, xy=xy, xytext=xytext, ha=ha, va=va, color=color,
+                    fontsize=18, zorder=7,
+                    arrowprops=dict(arrowstyle="-", color=color, lw=1.8, shrinkA=4, shrinkB=0))
+
+    lead((60, 80), (20, 100), "gear")
+    lead((190, 30), (225, 62), "pinion")
+    lead((99, 14), (128, 92), "end of the end-milled keyseat,\n$M = 120$ N$\\cdot$m",
+         color=FULL, ha="left")
+    lead((108.6, -16.5), (122, -72), "shoulder fillet, $r = 3$ mm,\n$M = 150$ N$\\cdot$m",
+         color=EMPTY, ha="left", va="top")
+    lead((0, -29), (0, -44), "bearing", va="top")
+    lead((300, -29), (300, -44), "bearing", va="top")
+    ax.set_xlim(-30, 340)
+    ax.set_ylim(-116, 134)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.subplots_adjust(0, 0, 1, 1)
+    save(fig, "l24-deck-reducer-shaft")
+
+
+def load_order():
+    """L25: the same cycles in two orders, high amplitude first and low first.
+    Step 1 shows only the two histories; step 2 adds what tests usually find
+    for the damage sum at failure, so the answer waits for a click."""
+    t = np.linspace(0, 6, 600)
+    hi, lo = 1.0, 0.55
+    for step in (1, 2):
+        fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.9))
+        for ax, (title, first, second_, label, color) in zip(axes, (
+                ("high, then low", hi, lo, r"often $\sum n/N < 1$", FULL),
+                ("low, then high", lo, hi, r"often $\sum n/N > 1$", HALF))):
+            ax.plot(t, first * np.sin(2 * np.pi * t), color=EMPTY, lw=2)
+            ax.plot(6 + t, second_ * np.sin(2 * np.pi * t), color=EMPTY, lw=2)
+            ax.set_title(title, color=INK, fontsize=17, pad=10)
+            if step == 2:
+                ax.text(6, -1.42, label, color=color, ha="center", va="top", fontsize=17)
+            ax.set_xlim(-0.2, 12.2)
+            ax.set_ylim(-1.95, 1.25)
+            ax.axis("off")
+        fig.subplots_adjust(left=0.03, right=0.97, top=0.86, bottom=0.03, wspace=0.18)
+        save(fig, f"l25-deck-order-step{step}")
+
+
+def mixer_setup():
+    """L23: the concrete mixer's pinion shaft in outline, laid out as its CAD
+    model (make_cad_figures.py, mixer_pinion): the pinion overhung at the
+    left end (x from -40 to 10 mm) and pushed down by the gear force F, the
+    25 mm seat stepping up to 32 mm at x = 60 through the shoulder fillet,
+    bearings at x = 85 and 235, and the drive pulley at the right end, which
+    brings in the torque T."""
+    from matplotlib.patches import FancyArrowPatch, Polygon, Rectangle
+    EDGE, SHAFT, PART, AXIS = "#0e2841", "#dae3eb", "#f1e3dd", "#8a8a8a"
+    fig, ax = plt.subplots(figsize=(8.4, 4.4))
+    lw = 2.4
+    th = np.linspace(0, np.pi / 2, 20)
+    up = [(57.5 + 2.5 * np.sin(t), 16 - 3.5 * np.cos(t)) for t in th]
+    top = ([(-50, 12.5), (57.5, 12.5)] + up + [(60, 16), (250, 16), (250, 12.5), (320, 12.5)])
+    outline = top + [(x, -y) for x, y in top[::-1]]
+    for x0, x1, r in ((-40, 10, 38), (268, 300, 70)):       # pinion, pulley
+        ax.add_patch(Rectangle((x0, -r), x1 - x0, 2 * r, fc=PART, ec=EDGE, lw=lw, zorder=1))
+    ax.add_patch(Polygon(outline, closed=True, fc=SHAFT, ec=EDGE, lw=lw,
+                         joinstyle="miter", zorder=2))
+    for xb in (85, 235):                                      # the two bearings
+        for sgn in (1, -1):
+            ax.add_patch(Rectangle((xb - 13, 16 if sgn > 0 else -30), 26, 14,
+                                   fc="white", ec=EDGE, lw=lw, zorder=3))
+    ax.plot([-62, 335], [0, 0], color=AXIS, lw=1.3, ls=(0, (8, 3, 1.5, 3)), zorder=4)
+    ax.annotate("", xy=(35, 12.5), xytext=(35, -12.5), zorder=5,
+                arrowprops=dict(arrowstyle="<->", color=EDGE, lw=1.6, shrinkA=0, shrinkB=0))
+    ax.text(38, -2, "$d = 25$ mm", ha="left", va="top", color=EDGE, fontsize=14, zorder=5)
+    ax.annotate("", xy=(-15, 39), xytext=(-15, 92), zorder=6,
+                arrowprops=dict(arrowstyle="-|>", color=FULL, lw=3, mutation_scale=22,
+                                shrinkA=0, shrinkB=0))
+    ax.text(-8, 80, "$F$", color=FULL, fontsize=22, ha="left", va="center")
+    ax.add_patch(FancyArrowPatch((314, 34), (314, -34), connectionstyle="arc3,rad=-0.9",
+                                 arrowstyle="-|>", mutation_scale=22, color=FULL, lw=3, zorder=6))
+    ax.text(338, 34, "$T$", color=FULL, fontsize=22, ha="left", va="center")
+
+    def lead(xy, xytext, text, ha="center", va="bottom"):
+        ax.annotate(text, xy=xy, xytext=xytext, ha=ha, va=va, color=EDGE,
+                    fontsize=18, zorder=7,
+                    arrowprops=dict(arrowstyle="-", color=EDGE, lw=1.8, shrinkA=4, shrinkB=0))
+
+    lead((-28, -38), (-45, -72), "pinion", va="top")
+    lead((58.8, -15.2), (75, -72), "shoulder fillet", va="top", ha="left")
+    lead((85, 30), (160, 72), "bearings")
+    lead((235, 30), (160, 72), "bearings")
+    lead((290, -70), (300, -92), "drive pulley", va="top")
+    ax.set_xlim(-75, 365)
+    ax.set_ylim(-122, 108)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.subplots_adjust(0, 0, 1, 1)
+    save(fig, "l23-deck-mixer-setup")
+
+
+def gear_tooth():
+    """L23: one gear tooth loaded near its tip, above the stress history at
+    its root fillet. Step 0 is the tooth and empty axes, with nothing that
+    names the crack site; step 1 names the root fillet on the tension side
+    (the answer to the slide's question); step 2 draws the repeated stress,
+    zero between meshes; step 3 adds the midrange and alternating parts with
+    a note; step 4 keeps the parts without the note."""
+    from matplotlib.patches import Polygon
+    EDGE, FILL, NOTE_FC, NOTE_EC = "#0e2841", "#dae3eb", "#fff4cc", "#c98f00"
+    ang = np.linspace(-np.pi / 2, 0, 16)
+    left = [(0.85 + 0.15 * np.cos(a), 0.6 + 0.15 * np.sin(a)) for a in ang]
+    ang = np.linspace(np.pi, 1.5 * np.pi, 16)
+    right = [(2.2 + 0.15 * np.cos(a), 0.6 + 0.15 * np.sin(a)) for a in ang]
+    tooth = ([(0, 0), (0, 0.45)] + left + [(1.25, 1.75), (1.8, 1.75)] + right +
+             [(3.05, 0.45), (3.05, 0)])
+    t = np.linspace(0, 3, 1200)
+    w = 0.3
+    sig = np.where((t % 1) < w, np.sin(np.pi * (t % 1) / w) ** 2, 0.0)
+    for step in range(5):
+        fig = plt.figure(figsize=(7.25, 6.6))
+        ax = fig.add_axes([0.08, 0.575, 0.84, 0.415])
+        ax.add_patch(Polygon(tooth, closed=True, fc=FILL, ec=EDGE, lw=2.6, joinstyle="miter"))
+        ax.annotate("", xy=(1.86, 1.62), xytext=(2.85, 2.0),
+                    arrowprops=dict(arrowstyle="-|>", color=FULL, lw=3, mutation_scale=22,
+                                    shrinkA=0, shrinkB=0))
+        ax.text(2.92, 2.03, "$F$", color=FULL, fontsize=22, ha="left", va="center")
+        if step >= 1:
+            ax.annotate("root fillet,\ntension side", xy=(2.11, 0.5), xytext=(2.6, 0.95),
+                        ha="left", va="bottom", color=EDGE, fontsize=17,
+                        arrowprops=dict(arrowstyle="-", color=EDGE, lw=1.8, shrinkA=2, shrinkB=0))
+        ax.set_xlim(-0.6, 4.6)
+        ax.set_ylim(-0.1, 2.25)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        bx = fig.add_axes([0.22, 0.165, 0.68, 0.29])
+        if step >= 2:
+            bx.plot(t, sig, color=EMPTY, lw=3.2)
+        if step >= 3:
+            bx.axhline(0.5, color=HALF, lw=2.4, ls=(0, (5, 3)))
+            bx.annotate("", xy=(2.55, 1.0), xytext=(2.55, 0.5),
+                        arrowprops=dict(arrowstyle="<->", color=HALF, lw=2.2, shrinkA=0, shrinkB=0))
+            bx.text(2.6, 0.75, r"$\sigma_a$", color=HALF, fontsize=19, ha="left", va="center")
+            bx.text(3.02, 0.5, r"$\sigma_m$", color=HALF, fontsize=19, ha="left", va="center")
+        if step == 3:
+            bx.annotate(r"$\sigma_{\min} = 0$, so $\sigma_m = \sigma_a = \sigma_{\max}/2$",
+                        xy=(1.45, 0.52), xytext=(1.2, 1.2), ha="center", va="center",
+                        color=INK, fontsize=16,
+                        bbox=dict(boxstyle="round,pad=0.35", fc=NOTE_FC, ec=NOTE_EC, lw=1.6),
+                        arrowprops=dict(arrowstyle="-|>", color=NOTE_EC, lw=2, mutation_scale=16))
+        if step == 1:
+            bx.annotate("stress at the root fillet\nof one tooth", xy=(0.03, 0.6), xytext=(0.45, 0.6),
+                        ha="left", va="center", color=INK, fontsize=16,
+                        bbox=dict(boxstyle="round,pad=0.35", fc=NOTE_FC, ec=NOTE_EC, lw=1.6),
+                        arrowprops=dict(arrowstyle="-|>", color=NOTE_EC, lw=2, mutation_scale=16))
+        bx.axhline(1.0, color="#b9bfcc", lw=1, ls=":")
+        bx.set_xlim(0, 3)
+        bx.set_ylim(0, 1.3)
+        bx.set_xticks([0, 1])
+        bx.set_xticklabels(["0", "one\nturn"], fontsize=15, color=INK)
+        bx.set_yticks([0, 1])
+        bx.set_yticklabels(["0", r"$\sigma_{\max}$"], fontsize=15, color=INK)
+        bx.set_xlabel("time, $t$", fontsize=19, color=INK)
+        bx.text(-0.06, 1.36, "root\nstress, $\\sigma$" if step >= 1 else "bending\nstress, $\\sigma$",
+                transform=bx.transData, ha="right", va="bottom", fontsize=17, color=INK)
+        bx.spines[["top", "right"]].set_visible(False)
+        save(fig, f"l23-deck-tooth-step{step}")
+
 if __name__ == "__main__":
     spindle()
+    reducer_shaft()
+    load_order()
+    mixer_setup()
+    gear_tooth()
     duty_block()
     damage_steps()
     bike_steps()
-    print("wrote the L24 and L25 presentation figures")
+    print("wrote the L23, L24 and L25 presentation figures")

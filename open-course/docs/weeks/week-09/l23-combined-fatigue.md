@@ -29,8 +29,9 @@ Two details make this work with one endurance limit. Each component is
 multiplied by its own fatigue stress-concentration factor first: $K_f$ for
 bending and axial stress, $K_{fs}$ for torsion. And $S_e$ is the endurance
 limit for bending, with load factor $k_c = 1$: the $\sqrt{3}$ in von Mises
-already scales the torsion, and an axial component is divided by 0.85, the
-axial load factor, before it is added to the bending stress.
+already scales the torsion, and an alternating axial component is divided by
+0.85, the axial load factor, before it is added to the alternating bending
+stress.
 
 ## The equations
 
@@ -53,12 +54,18 @@ $$
 Yield on the first cycle, from the largest von Mises stress:
 
 $$
-\sigma_{max}' = \sqrt{\left[K_f(\sigma_a + \sigma_m)\right]^2 + 3\left[K_{fs}(\tau_a + \tau_m)\right]^2}
+\sigma_{max}' = \sqrt{\left[(K_f)_b(\sigma_{a,b} + \sigma_{m,b}) + (K_f)_{ax}(\sigma_{a,ax} + \sigma_{m,ax})\right]^2 + 3\left[K_{fs}(\tau_a + \tau_m)\right]^2}
 $$
 
 $$
 n_y = \frac{S_y}{\sigma_{max}'}
 $$
+
+The 0.85 belongs to the endurance limit, not to the stress: it is the axial
+load factor, moved onto the alternating axial stress so that one bending
+$S_e$ serves both. It appears only where a stress is compared with $S_e$, in
+$\sigma_a'$. The midrange stress is compared with $S_{ut}$ and the largest
+stress with $S_y$, so neither is divided by 0.85.
 
 A quick check that never overestimates the margin is $n_y \ge S_y/(\sigma_a' + \sigma_m')$
 ([§7-4, p. 392][S7-4]). For a solid round shaft of diameter $d$, the bending
@@ -91,7 +98,8 @@ overhung pinion turns the drum's ring gear. CAD model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l23-ex1-mixer-pinion-shaft.step)).*
 
-**Given.** At the shoulder fillet beside the inner bearing the shaft is 25 mm
+**Given.** At the shoulder fillet between the pinion and the left bearing
+the shaft is 25 mm
 in diameter and carries a bending moment $M = 120$ N m and a torque
 $T = 180$ N m. The gear force keeps its direction while the shaft turns, and
 the torque is steady while the drum turns at constant speed. At the fillet
