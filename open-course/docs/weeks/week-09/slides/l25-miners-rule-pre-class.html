@@ -369,13 +369,16 @@ a{color:inherit}
   <h2>Miner's rule has no memory of load order, and measured damage sums scatter around one</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l25-deck-order.png"
-        alt="Two load histories with the same cycles: high amplitude first then low, and low first then high"></div>
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l25-deck-order-step1.png" alt="Two load histories with the same cycles: high amplitude first then low, and low first then high">
+        <img class="frag" data-step="1" src="../../../assets/figures/l25-deck-order-step2.png" alt="Under each history, what tests usually find: the damage sum at failure often below 1 for high first, often above 1 for low first">
+      </div></div>
+      <p class="credit">Drawn by <a href="../figures/make_deck_figures.py">make_deck_figures.py</a>.</p>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Same cycles, two orders. Miner predicts the same life for both. Which usually fails sooner?</p></div>
-      <div class="frag a"><p>High first. The big cycles start a crack early, and the small cycles that follow, even some below \(S_e\), grow it: the sum at failure often falls below 1. Low first often exceeds 1.</p></div>
-      <div class="frag card"><p>Shigley reports measured sums at failure usually between 0.7 and 2.2, with an average near one. Leave margin, and back the number with inspection.</p>
+      <div class="frag a" data-step="1"><p>High first. The big cycles start a crack early, and the small cycles that follow, even some below \(S_e\), grow it: the sum at failure often falls below 1. Low first often exceeds 1.</p></div>
+      <div class="frag card" data-step="2"><p>Shigley reports measured sums at failure usually between 0.7 and 2.2, with an average near one. Leave margin, and back the number with inspection.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Shigley Section 6-17, p. 363</a></p></div>
     </div>
   </div>

@@ -220,11 +220,13 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l23-deck-gear-tooth-step1.png" alt="One gear tooth loaded near its tip by the mating tooth, above empty axes of root stress against time">
-        <img class="frag" data-step="2" src="../../../assets/figures/l23-deck-gear-tooth-step2.png" alt="The root stress rises and falls once per turn and is zero between meshes">
-        <img class="frag" data-step="3" src="../../../assets/figures/l23-deck-gear-tooth-step3.png" alt="The midrange stress is half the peak, and so is the alternating stress">
-        <img class="frag" data-step="4" src="../../../assets/figures/l23-deck-gear-tooth-step4.png" alt="The root stress history with its midrange and alternating parts">
+        <img src="../../../assets/figures/l23-deck-tooth-step0.png" alt="One gear tooth loaded near its tip by the mating tooth, above empty axes of bending stress against time">
+        <img class="frag" data-step="1" src="../../../assets/figures/l23-deck-tooth-step1.png" alt="The root fillet on the tension side is marked, and the axes are for the stress there">
+        <img class="frag" data-step="2" src="../../../assets/figures/l23-deck-tooth-step2.png" alt="The root stress rises and falls once per turn and is zero between meshes">
+        <img class="frag" data-step="3" src="../../../assets/figures/l23-deck-tooth-step3.png" alt="The midrange stress is half the peak, and so is the alternating stress">
+        <img class="frag" data-step="4" src="../../../assets/figures/l23-deck-tooth-step4.png" alt="The root stress history with its midrange and alternating parts">
       </div></div>
+      <p class="credit">Drawn by <a href="../figures/make_deck_figures.py">make_deck_figures.py</a>.</p>
     </div>
     <div class="col narrow">
       <div class="card"><p>Each tooth of a blender drive gear, or of the star ratchet in a bicycle hub, bends once every time it meshes.</p></div>
@@ -298,8 +300,9 @@ a{color:inherit}
   <h2>Q: Does a notch factor lower the endurance limit, or raise the stress it concentrates?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-shaft-setup.png"
-        alt="A stepped shaft on two bearings with a shoulder fillet, a pulley at the right end pulled down by F, and a torque T"></div>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-mixer-setup.png"
+        alt="The concrete mixer's pinion shaft in outline: the pinion overhung at the left end and pushed down by the gear force F, the 25 millimeter seat and the shoulder fillet up to the larger body, two bearings, and the drive pulley at the right end, which brings in the torque T"></div>
+      <p class="credit">Drawn by <a href="../figures/make_deck_figures.py">make_deck_figures.py</a>, laid out as the CAD model on the next slide.</p>
     </div>
     <div class="col narrow" style="flex:0 0 480px">
       <div class="q"><p><b>Q:</b> At the shoulder fillet, does \(K_f\) reduce \(S_e\), or multiply a stress? And \(K_{fs}\)?</p></div>
