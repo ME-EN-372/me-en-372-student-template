@@ -496,36 +496,53 @@ def pump_shaft():
 
 
 # ---------------------------------------------------------- Homework 8, P3
-def hoist_drum():
-    """Small hoist: the rope drum is keyed to the end of the gearbox output
-    shaft and overhangs the gearbox. The keyseat starts at the inboard face
-    of the drum hub; the rope leaves the drum straight down at the outer
-    flange, 70 mm outboard of that face."""
-    housing = box(-170, 0, -75, 75, -95, 85)
-    shaft = cyl_x(23, -20, 140)
-    drum = (cyl_x(60, 40, 125).union(cyl_x(90, 40, 48))
-            .union(cyl_x(90, 117, 125))).cut(cyl_x(23, 30, 140))
-    washer = cyl_x(30, 140, 146)
-    rope = box(104, 116, -3, 3, -330, -58)
-    parts = [(housing, HOUSING, 1.0), (shaft, STEEL, 1.0), (drum, BLUE, 1.0),
-             (washer, DARK, 1.0), (rope, "#2b2b2b", 1.0)]
-    save_cad(parts, "hw8-p3-hoist-drum")
+def compressor_shaft():
+    """Crankshaft of a single-cylinder air compressor at its drive end. The
+    flywheel pulley is centered at x = 0 on the pulley seat of diameter d
+    (drawn at 25 mm); the shoulder fillet at x = 40 steps up to the 30 mm
+    bearing seat; the drive-side main bearing is centered at x = 75; the
+    crank webs and pin lie inboard of it, and the second main bearing is at
+    x = 215."""
+    prof = ([(-34, 12.5), (37, 12.5)] + fillet_up(40, 12.5, 3)
+            + [(40, 15), (104, 15)])
+    shaft = revolved(prof)
+    web1 = box(104, 118, -24, 24, -32, 62)
+    pin = cyl_x(15, 118, 148, z=40)
+    web2 = box(148, 162, -24, 24, -32, 62)
+    stub = cyl_x(15, 162, 240)
+    crank = web1.union(pin).union(web2).union(stub)
+    rod = (box(124, 142, -12, 12, 40, 150)
+           .union(cyl_x(24, 124, 142, z=40)).cut(cyl_x(15, 110, 160, z=40)))
+    rim = cyl_x(85, -20, 20).cut(cyl_x(70, -30, 30))
+    disc = cyl_x(70, -5, 5)
+    hub = cyl_x(24, -25, 25)
+    pulley = rim.union(disc).union(hub).cut(cyl_x(12.5, -40, 40))
+    for xc in (-9, 9):
+        vg = (cq.Workplane("XY").polyline([(xc - 6, 86), (xc + 6, 86),
+                                           (xc + 2.5, 72), (xc - 2.5, 72)])
+              .close().revolve(360, (0, 0, 0), (1, 0, 0)))
+        pulley = pulley.cut(vg)
+    nut = cyl_x(17, -38, -27)
+    parts = [(pillow(75, 15, h=100), HOUSING, 1.0), (pillow(215, 15, h=100), HOUSING, 1.0),
+             (shaft, STEEL, 1.0), (crank, STEEL, 1.0), (rod, DARK, 1.0),
+             (pulley, BLUE, 1.0), (nut, DARK, 1.0)]
+    save_cad(parts, "hw8-p3-compressor-shaft")
 
     def ann(ax):
-        force(ax, (110, -20, -250), (0, 0, -90), "rope pull")
-        leader(ax, (-90, -75, 40), (-190, -160, 190), "gearbox", ha="right")
-        leader(ax, (90, -60, 30), (220, -140, 200), "drum, keyed to the shaft")
-        leader(ax, (40, -40, -40), (-20, -120, -230), "inboard end of the keyseat",
-               ha="right", va="top")
-        y, z = -20, 125
-        ax.plot([40, 110], [y, y], [z, z], color=INK, lw=0.9, zorder=10)
-        for xx in (40, 110):
-            ax.plot([xx, xx], [y, y], [z - 12, z + 12], color=INK, lw=0.9, zorder=10)
-        ax.text(75, y, z + 14, "70 mm", color=INK, ha="center", va="bottom", zorder=11)
-        return np.array([-330, -160, -360]), np.array([360, 100, 220])
+        force(ax, (0, 0, -95), (0, 0, -100), "radial force", side="left")
+        z = 112
+        ax.plot([0, 40], [0, 0], [z, z], color=INK, lw=0.9, zorder=10)
+        for xx in (0, 40):
+            ax.plot([xx, xx], [0, 0], [z - 8, z + 8], color=INK, lw=0.9, zorder=10)
+        ax.text(20, 0, z + 10, "40 mm", color=INK, ha="center", va="bottom", zorder=11)
+        leader(ax, (40, -10, 13), (135, -40, 170), "shoulder fillet", va="bottom")
+        leader(ax, (75, -33, -60), (150, -110, -175), "drive-side bearing", va="top")
+        leader(ax, (-10, -60, 50), (-70, -110, 120), "flywheel pulley", ha="right")
+        leader(ax, (165, -24, 10), (270, -80, 80), "crank and rod")
+        return np.array([-200, -130, -215]), np.array([330, 110, 215])
 
-    render(parts, "hw8-p3-hoist-drum", elev=14, azim=-62, annotate=ann,
-           size=(8.5, 5.2), zoom=0.85)
+    render(parts, "hw8-p3-compressor-shaft", elev=16, azim=-64, annotate=ann,
+           size=(9.5, 5.2), zoom=0.85)
 
 
 if __name__ == "__main__":
@@ -533,6 +550,6 @@ if __name__ == "__main__":
     names = sys.argv[1:] or ["mixer_pinion", "stabilizer_bar", "reducer_shaft",
                              "elevator_head_shaft", "crane_trolley_axle",
                              "tractor_lower_link", "breaker_bar", "pump_shaft",
-                             "hoist_drum"]
+                             "compressor_shaft"]
     for nm in names:
         globals()[nm]()

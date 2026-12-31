@@ -147,12 +147,12 @@ def main():
         levels.append((label, s_a / (1 - s_m / Sut)))
     sn_line("l25-ex2-sn", Sut, Se, f, levels)
 
-    # Homework 8 key, P1: breaker bar, d = 16 mm, 0 to 300 N at 300 mm and
-    # 150 mm, Kf = 1.7, Kfs = 1.5, Se = 218 given, 1045 CD.
-    M, T = 300 * 0.150, 300 * 0.300
+    # Homework 8 key, P1: breaker bar, d = 16 mm, 0 to 350 N at 300 mm and
+    # 150 mm, Kf = 1.7, Kfs = 1.5, Se = 243 given (non-rotating k_b), 1045 CD.
+    M, T = 350 * 0.150, 350 * 0.300
     sa, sm = vm_shaft(16, None, None, 1.7, 1.5, Ma=M / 2, Mm=M / 2,
                       Ta=T / 2, Tm=T / 2)
-    goodman("key-p1-goodman", 218, 630, 530, [("shoulder", sm, sa, (8, 14, "left"))],
+    goodman("key-p1-goodman", 243, 630, 530, [("shoulder", sm, sa, (8, 14, "left"))],
             xmax=660, ymax=600)
 
     # P2: pump shaft. Shoulder on 20 mm, M = 1.8 kN x 25 mm, Se = 213 given;
@@ -165,35 +165,43 @@ def main():
             xmax=660, ymax=600,
             se_labels={213: " (shoulder)", 209: " (groove)"})
 
-    # P3: winch drum shaft, M = 350, T = 300, Kf = 2.14, Kfs = 3.0, 1050 CD.
-    ka = 3.04 * 690 ** -0.217
-    d = np.linspace(36, 52, 200)
-    kb = (d / 7.62) ** -0.107
-    Se = ka * kb * 345
-    sa = np.array([vm_shaft(x, 350, 300, 2.14, 3.0)[0] for x in d])
-    sm = np.array([vm_shaft(x, 350, 300, 2.14, 3.0)[1] for x in d])
-    n = 1 / (sa / Se + sm / 690)
+    # P3: compressor crankshaft at the pulley-end shoulder fillet. M_a = 2.2 kN
+    # x 40 mm, M_m = 0, T between 25 and 115 N*m (T_m = 70, T_a = 45),
+    # Kf = 1.55, Kfs = 1.30, 1050 CD machined, k_e = 0.814 (99 percent), n = 1.5.
+    ka, ke = 3.04 * 690 ** -0.217, 1 - 0.08 * 2.326
+    Ma3, Tm3, Ta3 = 2.2 * 40, 70, 45
+
+    def n_at(x):
+        a_, m_ = vm_shaft(x, None, None, 1.55, 1.30, Ma=Ma3, Mm=0, Ta=Ta3, Tm=Tm3)
+        return 1 / (a_ / (ka * (x / 7.62) ** -0.107 * ke * 345) + m_ / 690)
+
+    d = np.linspace(20, 32, 200)
+    n = np.array([n_at(x) for x in d])
     fig, ax = plt.subplots(figsize=(6.4, 4.0))
     ax.plot(d, n, color=LINE, lw=2.2)
-    ax.axhline(2.0, color=YIELD, lw=1.2, ls="--")
-    for ds in (40, 42, 45, 48, 50):
-        kbs = (ds / 7.62) ** -0.107
-        a_, m_ = vm_shaft(ds, 350, 300, 2.14, 3.0)
-        ns = 1 / (a_ / (ka * kbs * 345) + m_ / 690)
+    ax.axhline(1.5, color=YIELD, lw=1.2, ls="--")
+    for ds in (22, 25, 28, 30, 32):
+        ns = n_at(ds)
         ax.plot([ds], [ns], "o", color=POINT, ms=6)
         ax.annotate(f"{ns:.2f}", (ds, ns), xytext=(-6, 8),
                     textcoords="offset points", color=POINT, ha="right")
-    ax.text(36.3, 2.03, "$n$ = 2.0", color=YIELD, va="bottom")
-    ax.set_xlabel("shaft diameter at the keyseat $d$ (mm)")
+    ax.text(20.2, 1.53, "$n$ = 1.5", color=YIELD, va="bottom")
+    ax.set_xlabel("shaft diameter at the fillet $d$ (mm)")
     ax.set_ylabel("fatigue factor of safety $n_f$")
-    ax.set_xticks([36, 40, 42, 45, 48, 50, 52])
+    ax.set_xticks([20, 22, 25, 28, 30, 32])
+    ax.set_xlim(19.5, 32.5)
     ax.spines[["top", "right"]].set_visible(False)
     fig.savefig(HERE / "key-p3-sizing.png")
     plt.close(fig)
 
-    # P4: BMX race axle, Sut = 630, Se = 220, f = 0.862.
-    sn_line("key-p4-sn", 630, 220, 0.862,
-            [("landings", 380), ("rhythm section", 290), ("pedaling", 190)])
+    # P4: BMX race axle, Sut = 630, Se = 220, f = 0.862. Each event's
+    # equivalent fully reversed stress from its sigma_min and sigma_max.
+    levels = []
+    for label, smin, smax in (("landings", 60, 470), ("rhythm section", 40, 380),
+                              ("pedaling", 50, 170)):
+        s_a, s_m = (smax - smin) / 2, (smax + smin) / 2
+        levels.append((label, s_a / (1 - s_m / 630)))
+    sn_line("key-p4-sn", 630, 220, 0.862, levels)
 
 
 if __name__ == "__main__":
