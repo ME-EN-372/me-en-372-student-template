@@ -134,7 +134,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Axial and torsional stress, and Mohr's circle for the stress at a point</h1>
-  <p class="sub">ME EN 372, Lecture 2, pre-class for Friday, September 4</p>
+  <p class="sub">ME EN 372, Lecture 2, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <rect x="60" y="62" width="250" height="56" fill="#fff" stroke="#14203f" stroke-width="3"/>
@@ -163,35 +163,8 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 3 -->
-<section class="slide" data-menu="Free-body warm-up">
-  <h2>Every analysis starts with a free body: replace each support by the force it exerts</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-beam-step1.png" alt="A beam 2.0 meters long on a pin at A and a roller at B, with a 900 newton load 0.6 meters from A">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-beam-step2.png" alt="The free body: the pin and the roller replaced by upward reactions A y and B y">
-        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-beam-step3.png" alt="A y is 630 newtons and B y is 270 newtons">
-      </div></div>
-      <div class="card green"><p><b>At your desk:</b> hold a backpack by its strap at arm's length, then slide it in toward your shoulder. Same weight, shorter arm: the moment your shoulder carries shrinks with the distance.</p></div>
-    </div>
-    <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Find both reactions before advancing.</p></div>
-      <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\sum M_A = 0:\quad B_y\,l - Fa = 0\)</div>
-        <p class="gloss">\(M_A\): the moment of each force about \(A\). \(A_y\), \(B_y\): the reactions at the pin \(A\) and the roller \(B\). \(a\): distance from \(A\) to the load \(F\). \(l\): the span.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4">Shigley Section 3-1, p. 92</a></p>
-      </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(B_y = \dfrac{Fa}{l} = \dfrac{900(0.6)}{2.0} = 270\ \text{N}\)</div>
-        <div class="eq small">\(\sum F_y = 0:\quad A_y = F - B_y = 630\ \text{N}\)</div>
-      </div>
-      <div class="frag card" data-step="2"><p>Moments about \(A\) remove \(A_y\), so \(B_y\) comes out alone. A pin supplies forces and no moment; a welded joint can also supply a moment, and missing it is the classic free-body mistake.</p></div>
-    </div>
-  </div>
-</section>
 
-<!-- 4 -->
+<!-- 3 -->
 <section class="slide" data-menu="Axial stress">
   <h2>Axial stress is \(F/A\), the same everywhere on the cut, only when the load passes through the centroid</h2>
   <div class="body">
@@ -214,7 +187,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 5 -->
+<!-- 4 -->
 <section class="slide" data-menu="Torsional stress">
   <h2>Torsional shear in a round shaft is zero on the axis and largest at the surface</h2>
   <div class="body">
@@ -227,13 +200,13 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="frag eqblock" data-step="1">
-        <div class="eq">\(\tau = \dfrac{T\rho}{J}\)</div>
-        <p class="gloss">\(\tau\): shear stress on the cross section. \(T\): torque. \(\rho\): distance from the axis. \(J\): polar second-area moment of the section.</p>
+        <div class="eq">\(\tau = \dfrac{Tr}{J}\)</div>
+        <p class="gloss">\(\tau\): shear stress on the cross section. \(T\): torque. \(r\): distance from the axis. \(J\): polar second moment of area of the section.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Shigley Section 3-12, p. 126</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
-        <div class="eq">\(\tau_{\max} = \dfrac{Tr}{J} = \dfrac{16T}{\pi d^3}\)</div>
-        <p class="gloss">\(r = d/2\): the surface radius. \(J = \pi d^4/32\) for a solid round section of diameter \(d\).</p>
+        <div class="eq">\(\tau_{\max} = \dfrac{T(d/2)}{J} = \dfrac{16T}{\pi d^3}\)</div>
+        <p class="gloss">At the surface \(r = d/2\). \(J = \pi d^4/32\) for a solid round section of diameter \(d\), Shigley Eq. (3-38).</p>
       </div>
       <div class="frag card" data-step="2"><p>Round sections only: any other section warps when twisted and needs its own formula.</p></div>
       <div class="frag q" data-step="3"><p><b>Q:</b> Halve the diameter and keep the torque. What happens to \(\tau_{\max}\)?</p></div>
@@ -242,7 +215,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 6 -->
+<!-- 5 -->
 <section class="slide" data-menu="Clip: the shear across a shaft">
   <h2>The Efficient Engineer draws the same distribution, then hollows out the shaft</h2>
   <div class="body">
@@ -259,7 +232,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 7 -->
+<!-- 6 -->
 <section class="slide" data-menu="The half shaft: the answer">
   <h2>At the traction limit, the 25 mm half shaft carries 401 MPa of shear at its surface</h2>
   <div class="body">
@@ -284,63 +257,43 @@ a{color:inherit}
         <p class="gloss">Moments about the axle. \(r_w\): the tire's rolling radius.</p>
       </div>
       <div class="frag eqblock" data-step="3">
-        <div class="eq small">\(\tau_{\max} = \dfrac{16T}{\pi d^3} = \dfrac{16(1232)}{\pi(0.025)^3} = 401\ \text{MPa}\)</div>
+        <div class="eq small">\(\tau_{\max} = \dfrac{16T}{\pi d^3} = \dfrac{16(1230)}{\pi(0.025)^3} = 401\ \text{MPa}\)</div>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Shigley Section 3-12, p. 126</a></p>
       </div>
-      <div class="frag a" data-step="3"><p>Cold-drawn 1018 steel yields at \(S_y = 370\) MPa in tension, so real half shafts are made of hardened alloy steel. At 30 mm the shear falls to 232 MPa: \(d^3\) again.</p>
+      <div class="frag a" data-step="3"><p>The critical point is on the surface of the thinnest part of the shaft. Cold-drawn 1018 steel yields at \(S_y = 370\) MPa in tension, so real half shafts are made of hardened alloy steel. At 30 mm the shear falls to 232 MPa: \(d^3\) again.</p>
         <p class="src">\(S_y\): <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- 8 -->
-<section class="slide" data-menu="A bike spindle: your turn">
-  <h2>Q: An 800 N rider stands on a level 170 mm crank. What shear stress is in the 20 mm spindle?</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A city bicycle's drivetrain: the rider's shoe on the pedal, the crank arm running to the chainring, and the spindle at the chainring's center</div></div>
-      <p class="credit">Photo: Alfredo Borba, <a href="https://commons.wikimedia.org/wiki/File:Cycling_Amsterdam_03.jpg">Cycling Amsterdam 03</a>, CC BY-SA 4.0, Wikimedia Commons; labels added.</p>
-    </div>
-    <div class="col narrow">
-      <div class="card"><p>Stand on the left pedal with the crank level. That torque crosses the spindle to reach the chainring on the right. Model the spindle as a solid round shaft in pure torsion.</p></div>
-      <div class="q"><p><b>Q:</b> Work out \(T\) and \(\tau_{\max}\) before advancing. Keep \(d\) in meters when you cube it.</p></div>
-      <div class="frag eqblock">
-        <div class="eq small">\(T = Fl = 800(0.170) = 136\ \text{N}\cdot\text{m}\)</div>
-        <p class="gloss">\(F\): the rider's weight on the pedal. \(l\): the crank length.</p>
-      </div>
-      <div class="frag eqblock">
-        <div class="eq small">\(\tau_{\max} = \dfrac{16(136)}{\pi(0.020)^3} = 87\ \text{MPa}\)</div>
-      </div>
-      <div class="frag a"><p>A real square-taper spindle is thinner in places, often nearer 17 mm. As a 17 mm round shaft: \((20/17)^3 = 1.63\) times the shear, 141 MPa.</p></div>
-    </div>
-  </div>
-</section>
 
-<!-- 9 -->
-<section class="slide" data-menu="The stress element">
-  <h2>On the spindle's surface the stress state is plane stress, and here it is pure shear</h2>
+<!-- 7 -->
+<section class="slide" data-menu="A bolt shank: the stress element">
+  <h2>Q: As the wrench stops, a bolt's shank carries 30 kN of tension and 35 N m of torque. What acts on an element at its surface?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-element-step1.png" alt="The spindle twisted by T at both ends, with a small square element marked on the surface facing the viewer">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-element-step2.png" alt="The element enlarged: shear arrows on all four edges, none normal to them">
-        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-element-step3.png" alt="The element in pure shear, tau x y equal to 87 megapascals">
+        <img src="../../../assets/figures/l2-ex1-bolt.png" alt="CAD model of a hex bolt with a plain 12 millimeter shank clamping two flanges, cut away to show the shank, with the nut on the far side">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-ex1-bolt-element.png" alt="A square element from the shank's surface, x along the bolt: sigma x of 265 megapascals pulling on the x faces and tau x y of 103 megapascals on all four edges">
       </div></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>Cut a small square from the surface, \(x\) along the axis and \(y\) around the shaft. Its outer face is a free surface, so nothing acts on it: that is plane stress.</p>
+      <div class="card"><p>An M12 bolt with a plain shank 12.0 mm across. Take \(x\) along the axis and \(y\) around the circumference. Nothing acts on the outer face, so the element is in plane stress.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Shigley Section 3-5, p. 101</a></p></div>
+      <div class="q"><p><b>Q:</b> Work out \(\sigma_x\) and \(\tau_{xy}\) before advancing. Where on the shank are they largest?</p></div>
       <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\sigma_x = \sigma_y = 0, \quad \tau_{xy} = 87\ \text{MPa}\)</div>
-        <p class="gloss">\(\sigma_x\), \(\sigma_y\): normal stresses on the \(x\) and \(y\) faces. \(\tau_{xy}\): the shear on the \(x\) face, pointing along \(y\); the \(y\) face carries the same shear. No normal stress: pure shear.</p>
+        <div class="eq small">\(\sigma_x = \dfrac{F}{A} = \dfrac{30\,000}{113.1} = 265\ \text{MPa}\)</div>
+        <div class="eq small">\(\tau_{xy} = \dfrac{16T}{\pi d^3} = \dfrac{16(35\,000)}{\pi (12)^3} = 103\ \text{MPa}\)</div>
+        <p class="gloss">\(F\): the preload, N. \(T\): the torque in the shank, N mm. \(d\) and \(A\) in mm and mm², so the stresses come out in MPa. \(\sigma_y = 0\).</p>
       </div>
-      <div class="frag q" data-step="2"><p><b>Q:</b> That is 87 MPa on the faces we happened to cut. Could a face turned some other way carry a normal stress?</p></div>
-      <div class="frag a" data-step="3"><p>Yes. Turned 45 degrees, the faces carry 87 MPa of tension and 87 MPa of compression, and no shear. Rotating the element shows why.</p></div>
+      <div class="frag a" data-step="1"><p>At every point on the surface: \(\sigma_x\) is the same all over the cut, and the shear is largest at the surface. That makes the whole surface critical.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 10 -->
+
+<!-- 8 -->
 <section class="slide" data-menu="Clip: rotating the element">
   <h2>Rotating the element changes the stresses on its faces, not the stress at the point</h2>
   <div class="body">
@@ -359,7 +312,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 11 -->
+<!-- 9 -->
 <section class="slide" data-menu="Turn the element yourself">
   <h2>Turn the element yourself and watch its face travel around Mohr's circle</h2>
   <div class="body">
@@ -388,7 +341,7 @@ a{color:inherit}
           <output id="phival">0°</output>
         </div>
         <div class="staterow">
-          <button type="button" class="on" data-state="spindle">The spindle: pure shear</button>
+          <button type="button" class="on" data-state="spindle">Pure shear, \(\tau_{xy} = 87\) MPa</button>
           <button type="button" data-state="mixed">\(\sigma_x = 80\), \(\sigma_y = -20\), \(\tau_{xy} = 40\) MPa</button>
         </div>
         <p class="readout">On the turned face: \(\sigma =\) <span id="sval">0</span> MPa, \(\tau =\) <span id="tval">87</span> MPa, <span id="tdir">counterclockwise</span>. Violet: that face on the circle.</p>
@@ -401,13 +354,13 @@ a{color:inherit}
         <p class="gloss">\(\phi\): the angle from \(x\) to the normal of the turned face, counterclockwise. \(\sigma\), \(\tau\): the normal and shear stress on that face.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Shigley Section 3-6, p. 102</a></p>
       </div>
-      <div class="q"><p><b>Q:</b> With the spindle chosen, at what \(\phi\) is the shear on the turned face zero, and what normal stress acts there?</p></div>
+      <div class="q"><p><b>Q:</b> With pure shear chosen, at what \(\phi\) is the shear on the turned face zero, and what normal stress acts there?</p></div>
       <div class="frag a"><p>At \(\phi = 45^\circ\): \(\sigma = +87\) MPa and \(\tau = 0\). At <span style="white-space:nowrap">\(\phi = 135^\circ\):</span> \(\sigma = -87\) MPa. On the circle the point has gone 90 degrees.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 12 -->
+<!-- 10 -->
 <section class="slide" data-menu="Mohr's circle, step by step">
   <h2>Mohr's circle for plane stress: plot the \(x\) and \(y\) faces, and the circle through them holds every other face</h2>
   <div class="body">
@@ -425,6 +378,7 @@ a{color:inherit}
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(C = \dfrac{\sigma_x + \sigma_y}{2} = 30\ \text{MPa}\)</div>
         <p class="gloss">\(C\): the center, on the \(\sigma\) axis.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2} = 64\ \text{MPa}\)</div>
@@ -432,14 +386,14 @@ a{color:inherit}
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq small">\(\sigma_1, \sigma_2 = C \pm R = 94,\ -34\ \text{MPa}\)</div>
-        <div class="eq small">\(\tau_1 = R = 64\ \text{MPa}\)</div>
-        <p class="gloss">\(\sigma_1\), \(\sigma_2\): the principal stresses, where the circle crosses the axis. \(\tau_1\): the largest in-plane shear, at the top of the circle.</p>
+        <div class="eq small">\(\tau_{\max,\,\text{in-plane}} = R = 64\ \text{MPa}\)</div>
+        <p class="gloss">\(\sigma_1\), \(\sigma_2\): the principal stresses, where the circle crosses the axis. \(R\) is also the largest in-plane shear, at the top of the circle.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 13 -->
+<!-- 11 -->
 <section class="slide" data-menu="The angle, doubled">
   <h2>Angles double on the circle, so the principal directions sit 19.3 degrees from \(x\) on the part</h2>
   <div class="body">
@@ -455,7 +409,7 @@ a{color:inherit}
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y} = \dfrac{80}{100}, \quad 2\phi_p = 38.7^\circ\)</div>
         <p class="gloss">\(\phi_p\): the angle from \(x\) to a principal direction. Counterclockwise on this circle is counterclockwise on the part.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Shigley Section 3-6, p. 102</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/6[data-uuid-7e376cf8afc944c68a9fcaf1819e46cc]/2[data-uuid-ef55bb9b65824fd08c8860843d6ab380]/2[data-uuid-7553d3b8377f4b30b2a0b1174fbc0145]/2/2/4[data-uuid-5293d669ca144cf5886a8a594c64aafe]">Shigley Eq. (3-13), p. 104</a></p>
       </div>
       <div class="frag a" data-step="2"><p>Half as far: \(\phi_p = 19.3^\circ\) counterclockwise from \(x\). Those faces carry 94 and \(-34\) MPa and no shear.</p></div>
       <div class="frag q" data-step="3"><p><b>Q:</b> So 90 degrees on the circle is how many degrees on the part?</p></div>
@@ -463,10 +417,65 @@ a{color:inherit}
     </div>
   </div>
 </section>
+<!-- 12 -->
+<section class="slide" data-menu="The bolt shank on Mohr's circle">
+  <h2>While the wrench is on, the shank carries 301 MPa on planes 18.9 degrees from its axis, 13 percent above \(F/A\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l2-ex1-bolt-mohr-step1.png" alt="The shank element: sigma x of 265 and tau x y of 103 megapascals">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-ex1-bolt-mohr-step2.png" alt="Mohr's circle for the shank: the x face at 265 and 103 counterclockwise, the y face at 0 and 103 clockwise, center 133 and radius 168">
+        <img class="frag" data-step="2" src="../../../assets/figures/l2-ex1-bolt-mohr-step3.png" alt="The circle crosses the axis at sigma 1 of 301 and sigma 2 of minus 35; the principal element is turned 18.9 degrees counterclockwise">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Draw the circle for \(\sigma_x = 265\), \(\sigma_y = 0\), \(\tau_{xy} = 103\) MPa. Find \(\sigma_1\), \(\sigma_2\) and \(\phi_p\) before advancing.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(C = 265/2 = 133\ \text{MPa}\)</div>
+        <div class="eq small">\(R = \sqrt{133^2 + 103^2} = 168\ \text{MPa}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sigma_1, \sigma_2 = C \pm R = 301,\ -35\ \text{MPa}\)</div>
+        <div class="eq small">\(\tan 2\phi_p = \dfrac{2(103)}{265}, \quad \phi_p = 18.9^\circ\)</div>
+      </div>
+      <div class="frag a" data-step="2"><p>A preload calculation alone sees 265 MPa. The torque from the wrench adds 13 percent while the wrench is on. The threads are worse again, with less area and a notch at each root.</p></div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> Check: what is \(\sigma_1 + \sigma_2\), and why must it be that?</p></div>
+      <div class="frag a" data-step="4"><p>266, which is \(\sigma_x + \sigma_y = 265\) to rounding: the sum of the normal stresses on any two perpendicular faces is the same.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Case: the layers of a 3D print">
+  <h2>A 3D print is weakest across its layers, and Mohr's circle gives the stress on them</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l2-ex2-printed-link.png" alt="CAD model of a flat printed link with a pin eye at each end; stripes across the strap show the printed layers, tilted to the link's axis">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-ex2-layer-mohr.png" alt="A strip of the strap with the layer normal n at 30 degrees to the axis, and Mohr's circle for 5 megapascals of tension with the layer face at 2 phi of 60 degrees: 3.75 megapascals normal and 2.17 megapascals clockwise shear">
+      </div></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A PLA link, strap 12 by 8 mm, carries 480 N. Printed tilted, its layer normal is at \(\phi = 30^\circ\) from the axis.</p></div>
+      <div class="q"><p><b>Q:</b> What normal and shear stress act across the layers?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma_x = 480/96 = 5.0\ \text{MPa}, \quad C = R = 2.5\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma = 2.5 + 2.5\cos 60^\circ = 3.75\ \text{MPa}\)</div>
+        <div class="eq small">\(\tau = -2.5\sin 60^\circ = -2.17\ \text{MPa}\)</div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/14[data-uuid-fc4a7f3ba99d4b7c88c4fe12d03facfd]/2[data-uuid-bb96403b10f74cee9a60d36b566b3200]/2[data-uuid-4e70643c0ad741c696e309f332960a6a]/2/2/4[data-uuid-807fc713f4e64c40b8fd8c7dd67ad883]">Shigley Eq. (3-8), p. 103</a></p>
+      </div>
+      <div class="frag a" data-step="1"><p>3.75 MPa pulls the layers apart and 2.17 MPa slides them, clockwise on the element. Printed lying flat, \(\phi = 90^\circ\), the layers carry neither.</p></div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> Which layer angle puts the most shear along the layers?</p></div>
+      <div class="frag a" data-step="3"><p>\(\phi = 45^\circ\), the top of the circle: \(\tau = R = 2.5\) MPa.</p></div>
+    </div>
+  </div>
+</section>
+
 
 <!-- 14 -->
-<section class="slide" data-menu="The spindle on Mohr's circle">
-  <h2>The spindle carries \(\sigma_1 = +87\) MPa on the same 45 degree plane the chalk broke on</h2>
+<section class="slide" data-menu="Pure torsion on Mohr's circle">
+  <h2>A shaft in pure torsion carries \(\sigma_1 = \tau\) on the same 45 degree plane the chalk broke on</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -477,7 +486,7 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="card"><p>The spindle: \(\sigma_x = \sigma_y = 0\) and \(\tau_{xy} = 87\) MPa, so \(C = 0\) and \(R = 87\) MPa.</p></div>
+      <div class="card"><p>The surface of a shaft in pure torsion, here with 87 MPa: \(\sigma_x = \sigma_y = 0\) and \(\tau_{xy} = 87\) MPa, so \(C = 0\) and \(R = 87\) MPa.</p></div>
       <div class="q"><p><b>Q:</b> Where on the part does the largest tension act: along the axis, around it, or at 45 degrees?</p></div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\sigma_1, \sigma_2 = \pm\,\tau_{xy} = \pm 87\ \text{MPa}\)</div>
@@ -501,10 +510,10 @@ a{color:inherit}
       <p class="credit">Clip: BYU Machine Design, <a href="https://youtu.be/6IcgO29wcUk">Breaking chalk under tension and torsion</a>, 0:00 to 0:21.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>The course's own chalk, the demonstration from the first class on Wednesday, September 2.</p></div>
+      <div class="card"><p>The course's own chalk, the demonstration from L1.</p></div>
       <div class="q"><p><b>Q:</b> Both breaks follow one rule. Which stress is perpendicular to each fracture surface?</p></div>
       <div class="frag a"><p>\(\sigma_1\), both times. Pulled, \(\sigma_1\) runs along the stick and the break is flat across it. Twisted, \(\sigma_1\) runs at 45 degrees and the break winds around as a helix.</p></div>
-      <div class="frag card"><p>Chalk is brittle: it separates where the tension is largest. A ductile metal yields in shear first, the subject of Lecture 17 on Monday, October 12.</p></div>
+      <div class="frag card"><p>Chalk is brittle: it separates where the tension is largest. A ductile metal yields in shear first; the static failure theories of Week 7 take that up.</p></div>
     </div>
   </div>
 </section>
@@ -522,7 +531,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p>A gray cast-iron specimen in a torsion machine. Like chalk, gray iron is weaker in tension than in shear, so it breaks across \(\sigma_1\).</p></div>
       <div class="q"><p><b>Q:</b> The half shaft this deck opened with is hardened steel: strong, but less ductile than mild steel. If one broke in torsion, what surface would you look for?</p></div>
-      <div class="frag a"><p>Often the same 45 degree spiral. Hardened shafts broken in torsion, by one overload or by fatigue, commonly show it. Fatigue starts on Monday, October 19.</p></div>
+      <div class="frag a"><p>Often the same 45 degree spiral. Hardened shafts broken in torsion, by one overload or by fatigue, commonly show it. Fatigue starts in Week 8.</p></div>
     </div>
   </div>
 </section>
@@ -548,40 +557,41 @@ a{color:inherit}
 
 <!-- 18 -->
 <section class="slide" data-menu="Shigley reading">
-  <h2>Shigley Chapter 3 covers this review, with worked examples for each part</h2>
+  <h2>Shigley Sections 3-5, 3-6, 3-9 and 3-12 hold every step of this lecture</h2>
   <div class="body">
     <div class="col">
-      <div class="card green reading"><b>Free bodies</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4">Section 3-1, p. 92</a>, equilibrium and free-body diagrams.</div>
-      <div class="card blue reading"><b>Axial and torsional stress</b><br>
+      <div class="card blue reading"><b>Required: axial and torsional stress</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Section 3-9, p. 112</a>, uniformly distributed stresses; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, torsion, with worked Examples <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/44[data-uuid-31a656d430d0b4f66a7df5d03173cd67]/22[data-uuid-a8b5de3b60844c1eb02d0097191e2ab3]/2[data-uuid-eddb1e956aae4111afee7404cf1acf2f]/1:10[%203%E2%80%93%2C11]">3-11</a> to <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/48[data-uuid-a1a7d99543424e8f898af26ba5c5d25d]/14[data-uuid-ec9053062e5f456f9205ce918a4642e2]/2[data-uuid-90258e82300e45f8b31a96d6d81cc9f1]/1:10[%203%E2%80%93%2C15]">3-15</a>, pp. 129 to 135.</div>
-      <div class="card violet reading"><b>Plane stress and Mohr's circle</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Section 3-5, p. 101</a>, Cartesian stress components; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, Mohr's circle for plane stress, with worked Examples <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/32[data-uuid-fe39aedd869749f2bd84000a848c1a7e]/2[data-uuid-76624eabb9334c899f48777524fe3dde]/1:9[e%203%2C%E2%80%934]">3-4</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/30[data-uuid-4a53cb76dae2418d88309efdccd950ff]/2[data-uuid-31dd7072566e4e5da81f2793e807fe38]/1:9[e%203%2C%E2%80%935]">3-5</a>, pp. 104 to 107, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/18[data-uuid-f28628dbc4004e53999e5711364693ef]/4/2[data-uuid-a32f37b29fa844fca38917ffb31c41e5]/4">Figure 3-12, p. 106</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, general three-dimensional stress.</div>
-      <div class="card reading"><b>Lab 2 on Thursday, September 10</b><br>
-        A chalk stick in torsion, modeled in Ansys: the twist from Wednesday, September 2.</div>
+      <div class="card violet reading"><b>Required: plane stress and Mohr's circle</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Section 3-5, p. 101</a>, Cartesian stress components; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, Mohr's circle for plane stress, with worked Examples <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/32[data-uuid-fe39aedd869749f2bd84000a848c1a7e]/2[data-uuid-76624eabb9334c899f48777524fe3dde]/1:9[e%203%2C%E2%80%934]">3-4</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/30[data-uuid-4a53cb76dae2418d88309efdccd950ff]/2[data-uuid-31dd7072566e4e5da81f2793e807fe38]/1:9[e%203%2C%E2%80%935]">3-5</a>, pp. 104 to 107, and the sign convention in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/18[data-uuid-f28628dbc4004e53999e5711364693ef]/4/2[data-uuid-a32f37b29fa844fca38917ffb31c41e5]/4">Figure 3-12, p. 106</a>.</div>
+      <div class="card amber reading"><b>Optional: general three-dimensional stress</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, the third principal stress, which L10 uses.</div>
+      <div class="card reading"><b>Lab 2</b><br>
+        A chalk stick in torsion, modeled in Ansys and checked against \(16T/(\pi d^3)\): the twist from L1.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
 </section>
 
+
 <!-- 19 -->
 <section class="slide title-slide" data-menu="Summary">
-  <h1>Find the stresses on the \(x\) and \(y\) faces, then read the principal stresses off Mohr's circle</h1>
+  <h1>Find the critical point, then read its principal stresses off Mohr's circle</h1>
   <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
     <div class="card blue" style="flex:1">
-      <div class="eq">\(\sigma = \dfrac{F}{A},\quad \tau_{\max} = \dfrac{16T}{\pi d^3}\)</div>
-      <p class="mini">Axial: the load through the centroid. Torsion: a solid round shaft, at the surface. \(A\): area. \(T\): torque. \(d\): diameter.</p>
+      <div class="eq">\(\sigma = \dfrac{F}{A},\quad \tau = \dfrac{Tr}{J}\)</div>
+      <p class="mini">Axial stress, Shigley Section 3-9: the load through the centroid, away from holes and shoulders. Torsion, Eq. (3-37): round sections only, largest at the surface; \(16T/(\pi d^3)\) for a solid shaft, Eq. (3-40).</p>
     </div>
     <div class="card violet" style="flex:1.45">
-      <div class="eq" style="font-size:21px;white-space:nowrap">\(\sigma_1, \sigma_2 = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
-      <p class="mini">\(\sigma_x\), \(\sigma_y\), \(\tau_{xy}\): the stresses on the \(x\) and \(y\) faces. Center \(C\) plus or minus radius \(R\); the largest in-plane shear is \(\tau_1 = R\).</p>
+      <div class="eq" style="font-size:21px;white-space:nowrap">\(\sigma_1, \sigma_2 = C \pm R,\quad C = \dfrac{\sigma_x + \sigma_y}{2},\quad R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
+      <p class="mini">Principal stresses, Eq. (3-14), for any plane stress state. \(R\) is the largest in-plane shear. Eq. (3-8) gives the stress on a face at any angle \(\phi\): a weld, a glue line, a print layer.</p>
     </div>
     <div class="card green" style="flex:0.9">
       <div class="eq">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}\)</div>
-      <p class="mini">\(\phi_p\): from \(x\) to a principal direction. Angles double on the circle.</p>
+      <p class="mini">Principal direction, Eq. (3-13), counterclockwise from \(x\). Angles double on the circle; check which principal stress it gives with Eq. (3-8).</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 1 check-in, read this before Friday, September 4 at noon.</p>
+  <p class="sub" style="font-size:18px">Tension positive; \(\tau_{xy}\) positive in \(+y\) on the \(+x\) face; on Mohr's circle, clockwise shear is plotted up.</p>
 </section>
 
 <div id="prog"></div>

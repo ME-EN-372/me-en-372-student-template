@@ -90,11 +90,12 @@ winch strap hooked to the bow eye. CAD model and render:
 
 **Given.** A 900 kg boat is winched up a trailer whose bunks slope 10 degrees
 on the launch ramp. A load cell in the strap reads a steady pull of
-$F = 1.6$ kN while the boat moves. The strap's tag gives a minimum breaking
-strength of 9.0 kN. If the strap goes slack for a moment and the boat's
-weight comes back onto it suddenly, the peak force is about twice the steady
-pull: an elastic strap loaded suddenly from rest stretches twice as far as
-under the same load applied slowly ([§4-17, p. 229][S4-17], shock and impact).
+$F = 2.4$ kN while the boat slides on the wet bunks. The strap's tag gives a
+minimum breaking strength of 16 kN. If the strap goes slack for a moment and
+the boat's weight comes back onto it suddenly, the peak force is at least
+twice the steady pull: an elastic strap loaded suddenly from rest stretches
+twice as far as under the same load applied slowly, and further still if the
+boat has started to roll back ([§4-17, p. 229][S4-17], shock and impact).
 The owner wants $n_d = 4$ on the largest load the strap will see.
 
 **Find.** The factor of safety of the strap for the steady pull and for the
@@ -102,24 +103,26 @@ peak, and whether the strap meets the design factor.
 
 **Solution.**
 
-1. The strap stops working when it breaks, at $F_{\text{loss}} = 9.0$ kN, so
+1. The strap stops working when it breaks, at $F_{\text{loss}} = 16$ kN, so
    use the load form.
-2. Steady pull: $n = \dfrac{F_{\text{loss}}}{F} = \dfrac{9.0\ \text{kN}}{1.6\ \text{kN}} = 5.6$.
-3. Peak force after a slack moment: $F_{\text{peak}} = 2(1.6\ \text{kN}) = 3.2\ \text{kN}$, and
-   $n = \dfrac{9.0\ \text{kN}}{3.2\ \text{kN}} = 2.8$.
+2. Steady pull: $n = \dfrac{F_{\text{loss}}}{F} = \dfrac{16\ \text{kN}}{2.4\ \text{kN}} = 6.7$.
+3. Peak force after a slack moment: $F_{\text{peak}} = 2(2.4\ \text{kN}) = 4.8\ \text{kN}$, and
+   $n = \dfrac{16\ \text{kN}}{4.8\ \text{kN}} = 3.3$, or less if the boat rolls
+   back before the strap catches it.
 4. The design factor applies to the largest load, so the strap fails the
-   requirement: $2.8 < 4$. It needs a breaking strength of at least
-   $n_d F_{\text{peak}} = 4(3.2\ \text{kN}) = 12.8$ kN, or a winch that keeps
+   requirement: $3.3 < 4$. It needs a breaking strength of at least
+   $n_d F_{\text{peak}} = 4(4.8\ \text{kN}) = 19.2$ kN, or a winch that keeps
    the strap from going slack.
 5. **Sanity check.** The weight's component along the bunks is
-   $mg\sin 10^\circ = (900\ \text{kg})(9.81\ \text{m/s}^2)(0.174) = 1.53\ \text{kN}$.
-   Here $m$ is the boat's mass and $g$ the acceleration of gravity. The
-   measured 1.6 kN is that plus a little friction, so the measurement is
-   believable.
+   $mg\sin 10^\circ = (900\ \text{kg})(9.81\ \text{m/s}^2)(0.174) = 1.53\ \text{kN}$,
+   where $m$ is the boat's mass and $g$ the acceleration of gravity.
+   Friction on wet bunks, with a friction coefficient $f$ near 0.1, adds
+   $f\,mg\cos 10^\circ = (0.1)(900\ \text{kg})(9.81\ \text{m/s}^2)(0.985) = 0.87\ \text{kN}$.
+   Together that is 2.40 kN, which matches the load cell.
 
-**The critical result:** the same strap has a factor of safety of 5.6 or 2.8
-depending on which load you believe. Most of the work in choosing $n_d$ is
-deciding what the largest load really is.
+**The critical result:** the same strap has a factor of safety of 6.7 on the
+steady pull and at most 3.3 after a slack moment. Most of the work in
+choosing $n_d$ is deciding what the largest load really is.
 
 ## Example 2: sizing the post of a jack stand
 
@@ -152,6 +155,9 @@ factor of safety of the post with that wall.
 - The critical section is A-A, through an empty hole above the pin: the post
   carries the whole load there, on the least material. Below the pin the
   post carries nothing.
+- Each hole removes a rectangle $d_h$ by $t$ from each wall it cuts, $2\,d_h\,t$
+  in all. The curved wall makes the true cut about 2 percent larger, which
+  changes $n$ only in the second decimal.
 - The stress is uniform over the net section. The peak at the edge of the
   hole is higher; [L7](../week-03/l7-stress-concentrations.md) explains why
   the average is the check for a ductile part under a steady load.

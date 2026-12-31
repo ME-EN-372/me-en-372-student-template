@@ -65,20 +65,25 @@ L1, L2 = "l1-course-introduction.md", "l2-axial-torsion-mohr.md"
 g = 9.81
 
 # ---------------------------------------------- L1 Example 1, winch strap
-m_boat, slope, F, F_loss, nd = 900.0, 10.0, 1.6, 9.0, 4.0      # kg, deg, kN, kN
+m_boat, slope, F, F_loss, nd, f = 900.0, 10.0, 2.4, 16.0, 4.0, 0.1   # kg, deg, kN, kN, -, -
 n_steady = F_loss / F
 F_peak = 2 * F
 n_peak = F_loss / F_peak
 along = m_boat * g * math.sin(math.radians(slope)) / 1000       # kN
-check("Ex1 steady n", L1, r"{1.6\ \text{kN}} = 5.6$", 5.6, n_steady, 1)
-check("Ex1 peak force (kN)", L1, r"= 2(1.6\ \text{kN}) = 3.2\ \text{kN}$", 3.2, F_peak, 1)
-check("Ex1 peak n", L1, r"{3.2\ \text{kN}} = 2.8$", 2.8, n_peak, 1)
-check("Ex1 required breaking strength (kN)", L1, r"= 4(3.2\ \text{kN}) = 12.8$ kN", 12.8, nd * F_peak, 1)
+fric = f * m_boat * g * math.cos(math.radians(slope)) / 1000     # kN
+check("Ex1 steady n", L1, r"{2.4\ \text{kN}} = 6.7$", 6.7, n_steady, 1)
+check("Ex1 peak force (kN)", L1, r"= 2(2.4\ \text{kN}) = 4.8\ \text{kN}$", 4.8, F_peak, 1)
+check("Ex1 peak n", L1, r"{4.8\ \text{kN}} = 3.3$", 3.3, n_peak, 1)
+check("Ex1 required breaking strength (kN)", L1, r"= 4(4.8\ \text{kN}) = 19.2$ kN", 19.2, nd * F_peak, 1)
 check("Ex1 sin 10 deg", L1, r"(9.81\ \text{m/s}^2)(0.174)", 0.174, math.sin(math.radians(slope)), 3)
+check("Ex1 cos 10 deg", L1, r"(9.81\ \text{m/s}^2)(0.985)", 0.985, math.cos(math.radians(slope)), 3)
 check("Ex1 weight along the bunks (kN)", L1, r"(0.174) = 1.53\ \text{kN}$", 1.53, along, 2)
-check("Ex1 critical result, steady n", L1, "factor of safety of 5.6 or 2.8", 5.6, n_steady, 1)
-check("Ex1 critical result, peak n", L1, "factor of safety of 5.6 or 2.8", 2.8, n_peak, 1)
+check("Ex1 friction on the bunks (kN)", L1, r"(0.985) = 0.87\ \text{kN}$", 0.87, fric, 2)
+check("Ex1 weight plus friction (kN)", L1, "Together that is 2.40 kN", 2.40, along + fric, 2)
+check("Ex1 critical result, steady n", L1, "factor of safety of 6.7 on the", 6.7, n_steady, 1)
+check("Ex1 critical result, peak n", L1, "steady pull and at most 3.3 after", 3.3, n_peak, 1)
 second("Ex1 peak n is half the steady n", n_peak, n_steady / 2)
+second("Ex1 the load cell agrees with weight plus friction (kN)", along + fric, F, 0.05)
 
 # ---------------------------------------------- L1 Example 2, jack stand post
 P = 1500 * g                                                  # N
@@ -118,6 +123,16 @@ check("Q2 net area, 3.0 mm wall (mm^2)", L1, r"(38.0^2 - 32.0^2) - 2(13.0)(3.0) 
 second("Ex2 ring area by pi (D - t) t, t=2.0", math.pi * (D - 2.0) * 2.0, g20, 1e-9)
 second("Ex2 n as S_y over the net stress", Sy / (P / n20), n_post, 1e-12)
 second("Ex2 1.6 mm wall fails, 2.0 mm passes", float(n16 < A_req <= n20), 1.0)
+# the true area a hole removes from a curved wall, by integration across the strip
+Ro, Ri = D / 2, D / 2 - 2.0
+N_int = 20000
+dy = dh / N_int
+cut = 2 * sum((math.sqrt(Ro ** 2 - y ** 2) - math.sqrt(Ri ** 2 - y ** 2)) * dy
+              for y in (-dh / 2 + (k + 0.5) * dy for k in range(N_int)))
+check("Ex2 curved wall cuts about 2 percent more", L1, "makes the true cut about 2 percent larger", 2, (cut / h20 - 1) * 100, 0)
+check("Ex2 n with the exact cut, within 0.05 of 4.38", L1, "changes $n$ only in the second decimal", 4.38, Sy * (g20 - cut) / P, 1)
+second("Ex2 n with the exact cut keeps the first decimal", float(math.floor(10 * Sy * (g20 - cut) / P) == math.floor(10 * n_post)), 1.0)
+second("Ex2 n with the exact cut still meets n_d", float(Sy * (g20 - cut) / P >= nd), 1.0)
 second("Q2 no wall works: 3.0 mm net area below the need", float(n30 < nd * 2 * P / Sy), 1.0)
 
 # ---------------------------------------------- L2 Example 1, bolt shank
@@ -189,6 +204,57 @@ check("Q3 shear on the y face (MPa)", L2, "carries $\\sigma = 0$ and the 103.2 M
 sy_face, ty_face = rotate(sx, 0.0, txy, 90.0)
 second("Q3 the face at 90 deg has sigma = sigma_y = 0 (MPa)", sy_face, 0.0, 1e-9)
 second("Q3 and shear of the opposite sign, clockwise (MPa)", ty_face, -txy, 1e-9)
+
+# ---------------------------------------------- L2 presentation
+DECK = "slides/l2-stress-review-pre-class.html"
+# the half shaft: 1500 kg car, 60 percent on the front axle, f = 0.9, r_w = 0.31 m
+Nn = 0.6 * 1500 * g / 2                                        # N
+fN = 0.9 * Nn
+Th = fN * 0.31                                                 # N m
+tau25 = 16 * Th / (math.pi * 0.025 ** 3) / 1e6                 # MPa
+tau30 = 16 * Th / (math.pi * 0.030 ** 3) / 1e6
+check("Deck half shaft N (kN)", DECK, r"{2} = 4.41\ \text{kN}\)", 4.41, Nn / 1000, 2)
+check("Deck half shaft fN (kN)", DECK, r"\(fN = 0.9(4.41) = 3.97\ \text{kN}\)", 3.97, fN / 1000, 2)
+check("Deck half shaft T (kN m)", DECK, r"= 3.97(0.31) = 1.23\ \text{kN}", 1.23, Th / 1000, 2)
+check("Deck half shaft T as substituted (N m)", DECK, r"\dfrac{16(1230)}{\pi(0.025)^3} = 401", 1230, Th, -1)
+check("Deck half shaft shear (MPa)", DECK, r"\dfrac{16(1230)}{\pi(0.025)^3} = 401", 401, tau25, 0)
+check("Deck half shaft shear, title (MPa)", DECK, "half shaft carries 401 MPa of shear", 401, tau25, 0)
+check("Deck half shaft shear, first answer (MPa)", DECK, "About 400 MPa: more than", 400, tau25, -1)
+check("Deck shear at 30 mm (MPa)", DECK, "At 30 mm the shear falls to 232 MPa", 232, tau30, 0)
+second("Deck 16(1230)/(pi 0.025^3) also rounds to 401 (MPa)", round(16 * 1230 / (math.pi * 0.025 ** 3) / 1e6), 401.0)
+check("Deck halve d: shear grows (times)", DECK, r"It grows 8 times, because", 8, (1 / 0.5) ** 3, 0)
+# the bolt shank (same numbers as L2 Example 1)
+check("Deck bolt sigma_x (MPa)", DECK, r"{113.1} = 265\ \text{MPa}\)", 265, sx, 0)
+check("Deck bolt area (mm^2)", DECK, r"{113.1} = 265\ \text{MPa}\)", 113.1, A, 1)
+check("Deck bolt tau_xy (MPa)", DECK, r"{\pi (12)^3} = 103\ \text{MPa}\)", 103, txy, 0)
+check("Deck bolt C (MPa)", DECK, r"\(C = 265/2 = 133\ \text{MPa}\)", 133, C, 0)
+check("Deck bolt R (MPa)", DECK, r"\(R = \sqrt{133^2 + 103^2} = 168\ \text{MPa}\)", 168, R, 0)
+check("Deck bolt sigma_1 (MPa)", DECK, r"C \pm R = 301,\ -35\ \text{MPa}\)", 301, s1, 0)
+check("Deck bolt sigma_2 (MPa)", DECK, r"C \pm R = 301,\ -35\ \text{MPa}\)", -35, s2, 0)
+check("Deck bolt phi_p (deg)", DECK, r"{265}, \quad \phi_p = 18.9^\circ\)", 18.9, two_p / 2, 1)
+check("Deck bolt title sigma_1 (MPa)", DECK, "the shank carries 301 MPa on planes 18.9 degrees", 301, s1, 0)
+check("Deck bolt title percent", DECK, r"from its axis, 13 percent above", 13, (s1 / sx - 1) * 100, 0)
+check("Deck bolt sum of rounded principal stresses", DECK, r"266, which is \(\sigma_x + \sigma_y = 265\)", 266, round(s1) + round(s2), 0)
+# the printed link (same numbers as L2 Example 2)
+check("Deck link sigma_x (MPa)", DECK, r"\(\sigma_x = 480/96 = 5.0\ \text{MPa}", 5.0, sxl, 1)
+check("Deck link C = R (MPa)", DECK, r"\quad C = R = 2.5\ \text{MPa}\)", 2.5, Rl, 1)
+check("Deck link sigma on layers (MPa)", DECK, r"2.5\cos 60^\circ = 3.75\ \text{MPa}\)", 3.75, s30, 2)
+check("Deck link tau on layers (MPa)", DECK, r"-2.5\sin 60^\circ = -2.17\ \text{MPa}\)", -2.17, t30, 2)
+check("Deck link most shear at 45 deg (MPa)", DECK, r"\(\tau = R = 2.5\) MPa.", 2.5, abs(t45), 1)
+# the mixed state, 80 / -20 / 40 MPa
+Cm, Rm, s1m, s2m = mohr(80.0, -20.0, 40.0)
+two_pm = math.degrees(math.atan(2 * 40.0 / (80.0 + 20.0)))
+check("Deck mixed C (MPa)", DECK, r"{2} = 30\ \text{MPa}\)", 30, Cm, 0)
+check("Deck mixed R (MPa)", DECK, r"\tau_{xy}^2} = 64\ \text{MPa}\)", 64, Rm, 0)
+check("Deck mixed sigma_1 (MPa)", DECK, r"C \pm R = 94,\ -34\ \text{MPa}\)", 94, s1m, 0)
+check("Deck mixed sigma_2 (MPa)", DECK, r"C \pm R = 94,\ -34\ \text{MPa}\)", -34, s2m, 0)
+check("Deck mixed 2phi_p (deg)", DECK, r"\dfrac{80}{100}, \quad 2\phi_p = 38.7^\circ\)", 38.7, two_pm, 1)
+check("Deck mixed phi_p (deg)", DECK, r"Half as far: \(\phi_p = 19.3^\circ\)", 19.3, two_pm / 2, 1)
+second("Deck mixed R from sqrt(50^2 + 40^2) (MPa)", math.hypot(50, 40), Rm, 1e-12)
+second("Deck mixed Eq. (3-8) at phi_p gives sigma_1 (MPa)", rotate(80.0, -20.0, 40.0, two_pm / 2)[0], s1m, 1e-9)
+# pure shear, 87 MPa
+check("Deck pure shear principal stresses (MPa)", DECK, r"\pm\,\tau_{xy} = \pm 87\ \text{MPa}\)", 87, rotate(0, 0, 87.0, 45)[0], 0)
+second("Deck pure shear at 135 deg (MPa)", rotate(0, 0, 87.0, 135)[0], -87.0, 1e-9)
 
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)

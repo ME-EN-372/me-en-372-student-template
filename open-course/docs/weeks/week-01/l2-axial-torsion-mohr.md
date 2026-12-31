@@ -6,7 +6,7 @@ read Shigley [§3-9, p. 112][S3-9], uniformly distributed stresses;
 [§3-12, p. 126][S3-12], torsion; [§3-5, p. 101][S3-5], Cartesian stress
 components; and [§3-6, p. 102][S3-6], Mohr's circle for plane stress,
 including [Figure 3-12, p. 106][F3-12]. Optional: [§3-7, p. 109][S3-7],
-general three-dimensional stress, which L8 uses.
+general three-dimensional stress, which L10 uses.
 
 ## What you already know
 
@@ -41,7 +41,7 @@ $\sigma_2$. The largest in-plane shear acts on faces 45 degrees from them.
 
 A designer needs the turned element for two reasons. Many parts have a weak
 plane at an angle to the load: a weld, a glue line, the grain of wood, the
-layers of a 3D print. And the failure theories of Week 5 compare the
+layers of a 3D print. And the failure theories of Week 7 compare the
 principal stresses, not $\sigma_x$ and $\tau_{xy}$, with the material's
 strength. A brittle material cracks across $\sigma_1$, which is why chalk
 twisted to failure breaks on a 45 degree helix (Lab 2).
@@ -116,7 +116,7 @@ section warps and needs its own formula. The transformation equations and
 Mohr's circle hold for any plane stress state, elastic or not. At a free
 surface the third principal stress is zero, and the largest shear overall
 can exceed $R$ when $\sigma_1$ and $\sigma_2$ have the same sign
-([§3-7, p. 109][S3-7]); L8 covers that case.
+([§3-7, p. 109][S3-7]); L10 covers that case.
 
 ## Example 1: a bolt shank during tightening
 
@@ -184,7 +184,7 @@ thicker than real 0.2 mm layers. CAD model and render:
 **Given.** A link printed in PLA carries $F = 480$ N of tension between two
 pins. Its strap is 12 mm wide and 8 mm thick. It was printed standing on the
 bed, tilted 30 degrees from vertical, so the normal to every layer interface
-is at $\phi = 30°$ from the link's axis. The bond between layers is weaker
+is at $\phi = 30°$ counterclockwise from the link's axis. The bond between layers is weaker
 than the plastic within a layer.
 
 **Find.** The normal and shear stress across the layer interfaces, and the
@@ -261,7 +261,7 @@ first face land on Mohr's circle, and what stresses act on it?
 | Stress on a turned face, Eq. (3-8) and p. 103 | $\sigma = C + \dfrac{\sigma_x - \sigma_y}{2}\cos 2\phi + \tau_{xy}\sin 2\phi$; $\tau = -\dfrac{\sigma_x - \sigma_y}{2}\sin 2\phi + \tau_{xy}\cos 2\phi$ | the stresses on a weld, glue line or layer at angle $\phi$ | plane stress |
 | Principal directions, Eq. (3-13) | $\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}$ | the angle from $x$ to a principal direction; check which one with Eq. (3-8) | plane stress |
 | Principal stresses, Eq. (3-14) | $\sigma_1, \sigma_2 = C \pm R$ | largest and smallest normal stress in the plane | plane stress |
-| Mohr's circle center and radius | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ | drawing the circle; $R$ is the largest in-plane shear | plane stress; the absolute largest shear needs the third principal stress (L8) |
+| Mohr's circle center and radius | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ | drawing the circle; $R$ is the largest in-plane shear | plane stress; the absolute largest shear needs the third principal stress (L10) |
 
 Symbols: $F$ axial force, $A$ area, $T$ torque, $r$ radius from the axis,
 $J$ polar second moment of area, $d$ diameter, $\sigma$ and $\tau$ normal

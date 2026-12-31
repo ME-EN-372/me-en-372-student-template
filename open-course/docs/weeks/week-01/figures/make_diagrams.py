@@ -140,6 +140,20 @@ def bolt_mohr():
     C, R = sx / 2, math.hypot(sx / 2, txy)
     phi = 0.5 * math.degrees(math.atan2(2 * txy, sx))
     s1, s2 = C + R, C - R
+    # the element alone, for the presentation's stress-element slide
+    fig = plt.figure(figsize=(4.4, 4.4))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-2.6, 2.6); ax.set_ylim(-2.6, 2.6); ax.set_aspect("equal"); ax.axis("off")
+    element(ax, sx, 0, txy, [
+        (rf"$\sigma_x = {sx:.0f}$ MPa", (1.05, 0.55), dict(color=RED, fontsize=14)),
+        (rf"$\tau_{{xy}} = {txy:.0f}$ MPa", (-0.2, 1.95), dict(color=BLUE, fontsize=14, ha="center")),
+    ])
+    arrow(ax, (-2.4, -2.3), (-1.6, -2.3), INK, lw=1.4, ms=10)
+    arrow(ax, (-2.4, -2.3), (-2.4, -1.5), INK, lw=1.4, ms=10)
+    ax.text(-1.5, -2.35, r"$x$ (axis)", va="center"); ax.text(-2.45, -1.35, r"$y$", ha="center")
+    fig.savefig(ASSETS / "l2-ex1-bolt-element.png", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print("wrote l2-ex1-bolt-element.png")
     for step in (1, 2, 3):
         fig = plt.figure(figsize=(12, 4.4))
         ax1 = fig.add_axes([0.0, 0.05, 0.27, 0.9])
