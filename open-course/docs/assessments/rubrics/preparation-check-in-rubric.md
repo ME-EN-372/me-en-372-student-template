@@ -1,10 +1,10 @@
 # How the pre-class check-ins work
 
-Each week, before its first lecture, you work through the week's pre-class
-presentations and answer a short check-in quiz on them. The check-in tells
-the instructor what to spend class time on. The day and time it is due are
-in each week page's schedule, and the weight of the check-ins in the grade is
-in the [syllabus](../../course/syllabus.md).
+Each week you work through the week's pre-class presentations and answer a
+short check-in quiz on them, a graded part of the course (on Canvas, in Fall
+2026). The check-in tells the instructor what to spend class time on. The
+day and time it is due are in each week page's schedule, and the weight of
+the check-ins in the grade is in the [syllabus](../../course/syllabus.md).
 
 ## What a check-in asks
 
@@ -14,9 +14,9 @@ in the [syllabus](../../course/syllabus.md).
   score is what working through the presentations earns, not a test of
   getting everything right the first time.
 - **One box for your question:** what you want covered in class, or a
-  sentence saying nothing was unclear. It carries no points of its own, but
-  it is the part a person reads, and in Fall 2026 a check-in with this box
-  left blank could not earn full marks.
+  sentence saying nothing was unclear. It is the part a person reads, and it
+  is required: the quiz gives the box no points, but a check-in with the box
+  left blank is held below full marks (at 4 of 5 in Fall 2026).
 
 A short answer counts when it tells the instructor something about where you
 are:
@@ -24,7 +24,7 @@ are:
 | Answer in the box | Counts? |
 |---|---|
 | "I don't follow why we use yield strength for ductile parts and ultimate for brittle ones." | yes: a named confusion |
-| "bearing fatigue" | yes: a topic to spend time on |
+| "Goodman line" | yes: a topic to spend time on |
 | "Nothing this week; the reading made sense." | yes: useful to know |
 | "Can we do another example like the one in L7?" | yes: a request tied to the material |
 | blank, the prompt pasted back, or random letters | no |
@@ -33,4 +33,6 @@ are:
 
 A check-in cannot be turned in after it closes: it exists to shape a lecture
 that has by then been given. How many low scores are dropped, and what
-happens in a long absence, are set by the instructor who teaches the course.
+happens in a long absence, are
+[set by the instructor](../../course/syllabus.md#policies-each-instructor-sets)
+who teaches the course.

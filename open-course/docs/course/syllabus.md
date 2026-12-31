@@ -28,7 +28,7 @@ lectures, the homework and the lab: [By week](../weeks/index.md). The
 | Homework | a problem set most weeks, with a key | 8% |
 | Lab writeups | writeups of the Thursday finite element [labs](../labs/index.md) | 5% |
 | Participation | in Fall 2026, a short question answered on Canvas at the end of each class meeting | 5% |
-| Preparation (pre-class check-ins) | a short quiz on each week's presentations, due before its first lecture | 2% |
+| Preparation (pre-class check-ins) | a short quiz on each week's presentations, due as its week page says: [how the check-ins work](../assessments/rubrics/preparation-check-in-rubric.md) | 2% |
 
 The points for one assignment are on that assignment's page.
 
