@@ -27,9 +27,9 @@ Tightening a bolt stretches it. That stretch, the **preload** $F_i$, clamps the 
 
 But preload is almost never measured in the field; **torque** is used as a proxy:
 
-$$T = KF_id \qquad \text{(bolt torque, Shigley [§8-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4), p. 461)}$$
+$$T = KF_id \qquad \text{(bolt torque)}$$
 
-where $T$ is the wrench torque, $K$ the torque coefficient, $F_i$ the preload and $d$ the bolt's nominal diameter.
+where $T$ is the wrench torque, $K$ the torque coefficient, $F_i$ the preload and $d$ the bolt's nominal diameter (Shigley [§8-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4), p. 461).
 
 ![Bolted joint torque-tension relation](figures/bolted-joint-torque-tension.svg)
 

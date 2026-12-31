@@ -44,7 +44,7 @@ that it is not in uniform torsion at all. If your specimen misbehaved, that is
 the reason, and you saw the temperature part yourself if you tried a cold
 one.
 
-## Exit question (individual, typed under today's heading in [`scratch/predictions.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/scratch/predictions.md) and committed before you leave)
+## Exit question (individual, typed under the session's date heading in [`scratch/predictions.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/scratch/predictions.md) and committed before you leave)
 
 > In one sentence each: state what the 45° chalk fracture **tells** you, and
 > what it does **NOT** tell you about von Mises vs. Tresca.

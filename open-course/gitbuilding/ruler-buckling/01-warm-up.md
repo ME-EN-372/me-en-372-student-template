@@ -35,7 +35,7 @@ Once you have seen your first buckling failure, you start spotting the geometry
 everywhere. Each example below is a slender compression member that fails by
 *instability*, bowing sideways, well below the load that would crush the
 material. Watch for the **slenderness ratio** $l / k$ (longer + thinner =
-buckles sooner) and the **mode shape** (which of today's four end conditions it
+buckles sooner) and the **mode shape** (which of this lab's four end conditions it
 most resembles).
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.6em;margin:1em 0;">
@@ -56,7 +56,7 @@ the growing structure. They buckled laterally, exactly as Euler's formula
 predicts: $P_{\mathrm{cr}} = C\pi^2 E I / l^2$. The design span had been
 extended without re-checking $P_{\mathrm{cr}}$ for the heavier load, and the
 Royal Commission identified inadequate cross-sectional area and insufficient
-lateral stiffness as proximate causes. Today's lab is a hands-on, room-scale
+lateral stiffness as proximate causes. This lab is a hands-on, room-scale
 version of the same calculation those engineers got wrong.
 
 *Reference:* Report of the Royal Commission on the Quebec Bridge Inquiry,
