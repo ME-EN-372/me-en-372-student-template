@@ -618,6 +618,26 @@ at c7369d7 and needs a PR.
     per week counted on all 15 weeks (341 to 814 non-blank lines, median
     449; engine 514 JS + 128 CSS; Python generator copies 50 to 202).
     Checker 0 errors; full_check.sh running on cfe809e.
+  - 21:39: **#38 merged** (squash d37ae38, app token) after full_check.sh
+    on cfe809e passed everything. Pages run 53042572125 succeeded; the live
+    home page shows the Ansys Student sentence.
+  - Leg 3's "for the instructor" items, settled against REVISION-GOALS
+    goal 2 ("a different part and different loads or supports, not new
+    numbers on the same problem"):
+    - L13 Example 1 IS HW2 Problem 1 (barbell on J-hooks, plates outside
+      the hooks) with new numbers: a violation. Helper (21:41) replaces
+      HW2 P1 with a different part and supports on `campaign-17/part-11`
+      (from d37ae38; page, key, CAD figure, check_week03.py, ledger). L13
+      and its deck stay as they are.
+    - Meet goal 2, no change: HW6 P3 (a fillet link, K_t 1.9, three
+      materials) against L19 Ex 1 (a tie bar with a hole, K_t 2.2, two);
+      HW9 P3 (a tie-rod cylinder whose barrel carries no axial force, rated
+      for a pressure, plus the tie-rod tension) against L27 Ex 2 and L28
+      Ex 1; HW11 P2 (a connecting rod's M8 bolts) against L34 Ex 1 (a
+      cylinder cap's M12 bolts): sigma_i and S_a agree only because both
+      are class 10.9 at 0.75 F_p; HW7 P2 and HW8 P2 to P4 use new parts.
+    - Lab 12's S_p = 600 MPa: the handout says why (one preload for every
+      pair) and the key accepts ISO 898-1's 580 MPa with its source. Settled.
 
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
