@@ -48,6 +48,12 @@ elasticity the stress near a sharp 90 degree inside corner grows without
 bound as the distance to the corner shrinks, roughly as that distance to the
 power $-0.46$, so every refinement finds a higher peak.
 
+![Two plots of peak stress against element size, the size halving from left to right. Left, the groove: 73.98, 73.87, 73.83, 73.81 and 73.81 MPa as h goes from 0.4 to 0.025 mm, a flat line just above the dashed chart value of 70.0 MPa. Right, the sharp inside corner: 9.6, 11.0, 13.3, 14.0 and 17.1 MPa as h goes from 2 to 0.125 mm, higher at every step.](../../labs/figures/lab05-convergence-histories.png)
+
+*Peak stress against element size in the two CalculiX checks. The groove's
+peak (left) settles; the corner's (right) rises at every halving. Drawn by
+[make_lab05_figures.py](../../labs/figures/make_lab05_figures.py).*
+
 ## The screenshots and sentence 1
 
 Screenshot 1 shows a history whose last change is under the criterion, and

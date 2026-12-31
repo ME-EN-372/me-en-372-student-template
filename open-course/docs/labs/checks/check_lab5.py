@@ -7,15 +7,22 @@ here from the stated inputs. Values that come from a finite element run (the
 Fall 2026 Ansys run, and the two CalculiX scripts beside this one) are entered
 below as data, and the script checks that the pages quote them and every
 ratio and percent built on them correctly. Where it is cheap, a result is also
-checked a second way. Exits non-zero on any mismatch or any text not found.
+checked a second way. The key's figure script and the two CalculiX scripts
+are read as text, never run, to check that the figure plots these same values
+on the scripts' own mesh ladders. Exits non-zero on any mismatch or any text
+not found.
 
 Run from anywhere:  python check_lab5.py
 """
+import ast
 import math
 import sys
 from pathlib import Path
 
-WEEK = Path(__file__).resolve().parents[2] / "weeks" / "week-05"
+HERE = Path(__file__).resolve().parent
+WEEK = HERE.parents[1] / "weeks" / "week-05"
+FIGURE = HERE.parent / "figures" / "make_lab05_figures.py"
+ROD, CORNER = HERE / "ccx_lab5_notched_rod.py", HERE / "ccx_lab5_sharp_corner.py"
 rows, failures = [], 0
 
 
@@ -55,6 +62,22 @@ def second(label, value, expected, tol=1e-9):
     failures += not ok
     rows.append((label, "(second way)", round(value, 6), round(expected, 6),
                  "ok" if ok else "MISMATCH"))
+
+
+def literal(path, name):
+    """A top-level constant in a script (NAME = value, or one name of a
+    tuple assignment), read from its text without running the script."""
+    for node in ast.parse(path.read_text()).body:
+        if not isinstance(node, ast.Assign):
+            continue
+        for target in node.targets:
+            if isinstance(target, ast.Name) and target.id == name:
+                return ast.literal_eval(node.value)
+            if isinstance(target, ast.Tuple) and isinstance(node.value, ast.Tuple):
+                for t, v in zip(target.elts, node.value.elts):
+                    if isinstance(t, ast.Name) and t.id == name:
+                        return ast.literal_eval(v)
+    raise KeyError(f"{name} is not a constant in {path.name}")
 
 
 LAB, KEY = "lab-5.md", "lab-5-key.md"
@@ -119,6 +142,18 @@ pct = [round(100 * (b - a) / a) for a, b in zip(corner, corner[1:])]
 present(f"Corner changes {pct} quoted", KEY,
         f"{pct[0]}, {pct[1]}, {pct[2]} and {pct[3]} percent")
 second("No corner change under 2 percent", float(min(pct) >= 2), 1.0)
+
+# ------------------------------------------------------------ mesh ladders and the key's figure
+rod_h, corner_h = literal(ROD, "LADDER"), literal(CORNER, "LADDER")
+present("Rod ladder ends quoted", KEY, f"{rod_h[0]:g} mm to {rod_h[-1]:g} mm at the groove")
+present("Corner ladder ends quoted", KEY, f"halves from {corner_h[0]:g} to {corner_h[-1]:g} mm")
+second("Rod ladder halves at every step", float(all(b == a / 2 for a, b in zip(rod_h, rod_h[1:]))), 1.0)
+second("Corner ladder halves at every step", float(all(b == a / 2 for a, b in zip(corner_h, corner_h[1:]))), 1.0)
+present("Key shows the figure", KEY, "(../../labs/figures/lab05-convergence-histories.png)")
+for name, expected in [("GROOVE_H", rod_h), ("GROOVE_PEAK", rod),
+                       ("CORNER_H", corner_h), ("CORNER_PEAK", corner),
+                       ("F", F), ("d", d), ("KT_CHART", Kt_chart)]:
+    second(f"Figure script {name} agrees", float(literal(FIGURE, name) == expected), 1.0)
 
 # ------------------------------------------------------------ report
 w = max(len(r[0]) for r in rows)
