@@ -89,10 +89,9 @@ row when the report calls it the lower, conservative choice.
 **For yielding and fretting at the hub face.** A pressure read a stated
 distance in from the end face, where the two meshes agree within a few
 percent: 1 to 3 mm in is usual, and 2 mm in reads about 1.11 times the
-mid-length pressure. The peak at the end face answers neither use. The corner
-where the end face meets the bore is sharp, the exact elastic solution has no
-finite peak there, and the peak grows every time the mesh is refined. A report
-that gives the peak as "the pressure at the hub end" does not earn the row.
+mid-length pressure. The peak at the end face answers neither use, because it
+has no converged value (see the mesh check), and a report that gives it as "the
+pressure at the hub end" does not earn the row.
 
 **The mesh check.** Halving the contact element size moves the mid-length
 pressure from 150.2 to 150.3 MPa in CalculiX and leaves the 2 mm station
@@ -140,7 +139,6 @@ which the CalculiX script writes.*
   the last few millimeters comes from the free hub ends, and both meshes agree
   on it; only the value at the corner depends on the mesh.
 - **Concluding that the model proves the fit carries 4.7 kN m:** the model
-  and the hand formula share one idealization, perfect parts with the stated
-  interference and friction coefficient. A real fit's interference varies with
-  the parts' tolerances and finish, and its friction coefficient is uncertain;
-  only tests of assembled parts show what it carries.
+  and the hand formula share one idealization (perfect parts, the stated
+  interference and friction coefficient), and only tests of assembled parts
+  show what a real fit carries.
