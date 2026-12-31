@@ -229,9 +229,33 @@ function shaftLines(P) {
   ];
 }
 
+/* The critical-section piece's shear diagram, in the drawing's units (520
+   wide; the shaft runs from x = 40 to 480, the axis is at y = 205). Each
+   span's step stands at least 12 above or below the axis, so a small V
+   still sits clearly on its own side, and carries its value: above a step
+   that is up, below one that is down. A label wider than its span (a first
+   or last span of a tenth of the shaft) ends at the span's inner end. */
+var SHEAR = { X0: 40, X1: 480, axis: 205, tall: 50, least: 12, font: 16 };
+function shearSteps(c) {
+  var V = c.V_L.map(function (v) { return v / c.L; });                    // N, whole numbers
+  var big = Math.max.apply(null, V.map(Math.abs));
+  var xs = [0].concat(c.loads.map(function (l) { return l.x; }), [c.L]);
+  var px = function (x) { return SHEAR.X0 + (SHEAR.X1 - SHEAR.X0) * x / c.L; };
+  return V.map(function (v, k) {
+    var h = SHEAR.tall * v / big;
+    if (Math.abs(h) < SHEAR.least) h = v < 0 ? -SHEAR.least : SHEAR.least;
+    var x0 = px(xs[k]), x1 = px(xs[k + 1]), y = SHEAR.axis - h, narrow = x1 - x0 < 80;
+    var first = k === 0, last = k === V.length - 1;
+    return { x0: x0, x1: x1, y: y, V: v, label: kN(v),
+             lx: narrow && first ? x1 - 3 : narrow && last ? x0 + 3 : (x0 + x1) / 2,
+             anchor: narrow && first ? "end" : narrow && last ? "start" : "middle",
+             ly: h > 0 ? y - 6 : y + 18 };
+  });
+}
+
 var W2 = { mulberry32: mulberry32, stream: stream, solveBeam: solveBeam, shaft: shaft, critical: critical,
            sections: sections, criticalVerdict: criticalVerdict, arm: arm, belt: belt, books: books,
-           fixed: fixed, kN: kN, armLines: armLines, shaftLines: shaftLines };
+           fixed: fixed, kN: kN, armLines: armLines, shaftLines: shaftLines, shearSteps: shearSteps, SHEAR: SHEAR };
 if (typeof module !== "undefined" && module.exports) module.exports = W2;
 global.W2 = W2;
 if (typeof document === "undefined" || !global.Deck) return;
@@ -256,13 +280,16 @@ var INK = "#14203f", GRID = "#b9bfcc", RED = "#b84f32", BLUE = "#166487", VIOLET
 
 /* Draws a beam's loading, shear and moment diagrams into an SVG of width 520.
    spec: {L (mm), loads [{x, P}], V (kN per span), M (N m at each load),
-          showM, labels, marker (x in mm) } */
+          showM, labels, marker (x in mm), steps (shearSteps(c): the shear
+          drawn with a value on each span, in place of V) } */
 function drawBeam(svg, spec) {
   clear(svg);
   var X0 = 40, X1 = 480, W = X1 - X0;
   var px = function (x) { return X0 + W * x / spec.L; };
-  var showM = spec.showM !== false, sketch = spec.only === "loads";
-  var H = sketch ? 170 : showM ? 400 : 270;
+  var showM = spec.showM !== false, sketch = spec.only === "loads", steps = spec.steps;
+  // Labeled shear steps need room above and below, so the diagrams sit lower.
+  var VY = steps ? SHEAR.axis : 200, MY = steps ? 352 : 330;
+  var H = sketch ? 170 : showM ? (steps ? 436 : 400) : (steps ? 286 : 270);
   svg.setAttribute("viewBox", "0 0 520 " + H);
   // Loading: the shaft, a pin at A, a roller at B, arrows for the loads.
   svgEl("rect", { x: X0, y: 64, width: W, height: 8, fill: "#e3e7ef", stroke: INK, "stroke-width": 1.5 }, svg);
@@ -295,21 +322,29 @@ function drawBeam(svg, spec) {
     });
     return { px: px, H: H };
   }
-  // Shear: a step plot on its own axis.
-  var vmax = Math.max.apply(null, spec.V.map(Math.abs).concat([0.001]));
-  var VY = 200, VS = 52 / vmax;
-  t = svgEl("text", { x: 6, y: VY - 52, "font-size": 16, fill: BLUE }, svg); t.textContent = "V";
+  // Shear: a step plot on its own axis, to scale unless labeled steps are given.
+  if (!steps) {
+    var vmax = Math.max.apply(null, spec.V.map(Math.abs).concat([0.001])), VS = 52 / vmax;
+    var xs = [0].concat(spec.loads.map(function (l) { return l.x; }), [spec.L]);
+    steps = spec.V.map(function (v, k) { return { x0: px(xs[k]), x1: px(xs[k + 1]), y: VY - VS * v }; });
+  }
+  // With labeled steps the axis names sit beside their axes, clear of the labels.
+  t = svgEl("text", { x: 6, y: spec.steps ? VY + 6 : VY - 52, "font-size": 16, fill: BLUE }, svg); t.textContent = "V";
   svgEl("line", { x1: X0, y1: VY, x2: X1, y2: VY, stroke: GRID, "stroke-width": 1.5 }, svg);
-  var xs = [0].concat(spec.loads.map(function (l) { return l.x; }), [spec.L]);
-  var d = "M" + px(0) + " " + VY;
-  spec.V.forEach(function (v, k) { d += " L" + px(xs[k]) + " " + (VY - VS * v) + " L" + px(xs[k + 1]) + " " + (VY - VS * v); });
-  d += " L" + px(spec.L) + " " + VY;
+  var d = "M" + X0 + " " + VY;
+  steps.forEach(function (s) { d += " L" + s.x0 + " " + s.y + " L" + s.x1 + " " + s.y; });
+  d += " L" + X1 + " " + VY;
   svgEl("path", { d: d + " Z", fill: BLUE, "fill-opacity": 0.12, stroke: "none" }, svg);
   svgEl("path", { d: d, fill: "none", stroke: BLUE, "stroke-width": 3 }, svg);
+  steps.forEach(function (s) {
+    if (!s.label) return;
+    var lab = svgEl("text", { x: s.lx, y: s.ly, "font-size": SHEAR.font, "text-anchor": s.anchor, fill: BLUE }, svg);
+    lab.textContent = s.label;
+  });
   if (showM) {
     var mmax = Math.max.apply(null, spec.M.map(Math.abs).concat([0.001]));
-    var MY = 330, MS = 52 / mmax;
-    t = svgEl("text", { x: 6, y: MY - 52, "font-size": 16, fill: RED }, svg); t.textContent = "M";
+    var MS = 52 / mmax;
+    t = svgEl("text", { x: 6, y: spec.steps ? MY + 6 : MY - 52, "font-size": 16, fill: RED }, svg); t.textContent = "M";
     svgEl("line", { x1: X0, y1: MY, x2: X1, y2: MY, stroke: GRID, "stroke-width": 1.5 }, svg);
     var pts = [[0, 0]].concat(spec.loads.map(function (l, j) { return [l.x, spec.M[j]]; }), [[spec.L, 0]]);
     var md = pts.map(function (q, i) { return (i ? "L" : "M") + px(q[0]) + " " + (MY - MS * q[1]); }).join(" ");
@@ -442,15 +477,19 @@ Deck.piece("week02-l3-critical", function (api) {
     draw();
   }
   function draw() {
-    var V = c.V_L.map(function (v) { return v / (c.L * 1000); });
+    var steps = shearSteps(c);
     var M = c.M_L.map(function (v) { return v / (c.L * 1000); });
     var done = committed !== null && committed !== undefined;
-    var g = drawBeam(svg, { L: c.L, loads: c.loads, V: V, M: M, showM: done, marker: sel === null ? null : secs[sel].x });
-    // The tap target covers the loading and shear diagrams.
-    var hit = svgEl("rect", { x: 0, y: 0, width: 520, height: 270, fill: "transparent" }, svg);
+    var g = drawBeam(svg, { L: c.L, loads: c.loads, steps: steps, M: M, showM: done, marker: sel === null ? null : secs[sel].x });
+    svg.setAttribute("aria-label", "A shaft on two bearings with its loads and its shear diagram. V on each span from A to B: " +
+      steps.map(function (s) { return s.label; }).join(", ") + ".");
+    // The tap target covers the loading and shear diagrams, labels included.
+    var hit = svgEl("rect", { x: 0, y: 0, width: 520, height: SHEAR.axis + SHEAR.tall + 25, fill: "transparent" }, svg);
     hit.addEventListener("click", function (e) {
-      var box = svg.getBoundingClientRect();
-      var x = (e.clientX - box.left) * 520 / box.width;
+      // Window to drawing units. The drawing keeps its proportions and is
+      // centered in its box, which can be wider than it once M is shown.
+      var box = svg.getBoundingClientRect(), sc = Math.min(box.width / 520, box.height / g.H);
+      var x = (e.clientX - box.left - (box.width - 520 * sc) / 2) / sc;
       var bestK = 0, bestD = 1e9;
       secs.forEach(function (s, k) { var d0 = Math.abs(g.px(s.x) - x); if (d0 < bestD) { bestD = d0; bestK = k; } });
       sel = bestK; draw(); picker.focus();

@@ -1,10 +1,10 @@
 """Python versions of the Week 2 interactive pieces' arithmetic.
 
 They mirror slides/week02-pieces.js line for line (same random stream, same
-draw order, same integer scaling, the same printed worked lines), so
-check_week02.py can recompute every problem a student can be given and
-compare it with the JavaScript run under Node. Units: forces in N and
-lengths in mm inside the generators.
+draw order, same integer scaling, the same printed worked lines and shear
+labels), so check_week02.py can recompute every problem a student can be
+given and compare it with the JavaScript run under Node. Units: forces in N
+and lengths in mm inside the generators.
 """
 from __future__ import annotations
 
@@ -217,3 +217,31 @@ def shaft_lines(s: dict) -> list[str]:
         f"3. M under pulley 2 = R_B (L \u2212 b) = ({RB} kN)({mm(L - b)}) = {M2} N·m.",
         f"4. The larger, {M1 if p1 else M2} N·m, is under pulley {1 if p1 else 2}: the critical section.",
     ]
+
+
+SHEAR = {"X0": 40, "X1": 480, "axis": 205, "tall": 50, "least": 12, "font": 16}
+
+
+def shear_steps(c: dict) -> list[dict]:
+    """shearSteps() in week02-pieces.js: each span's step and label as drawn."""
+    L = c["L"]
+    V = [v / L for v in c["V_L"]]
+    big = max(abs(v) for v in V)
+    xs = [0] + [x for x, _ in c["loads"]] + [L]
+
+    def px(x):
+        return SHEAR["X0"] + (SHEAR["X1"] - SHEAR["X0"]) * x / L
+
+    out = []
+    for k, v in enumerate(V):
+        h = SHEAR["tall"] * v / big
+        if abs(h) < SHEAR["least"]:
+            h = -SHEAR["least"] if v < 0 else SHEAR["least"]
+        x0, x1 = px(xs[k]), px(xs[k + 1])
+        y = SHEAR["axis"] - h
+        narrow, first, last = x1 - x0 < 80, k == 0, k == len(V) - 1
+        out.append({"x0": x0, "x1": x1, "y": y, "V": v, "label": kN(v),
+                    "lx": x1 - 3 if narrow and first else x0 + 3 if narrow and last else (x0 + x1) / 2,
+                    "anchor": "end" if narrow and first else "start" if narrow and last else "middle",
+                    "ly": y - 6 if h > 0 else y + 18})
+    return out

@@ -146,6 +146,16 @@ def desktop(browser, base: str, shots: Path):
     expect(piece.locator(".fb")).to_contain_text("Right.")
     best_m = c["M_L"][c["best"]] / (c["L"] * 1000)
     expect(piece.locator("svg")).to_contain_text(f"{best_m:.0f}".replace("-", "−") + " N·m")
+    # Each span's V is labeled with its value, in the drawing and for screen readers.
+    labels = [st["label"] for st in ref.shear_steps(c)]
+    drawn = piece.locator("svg text").all_text_contents()
+    assert all(lab in drawn for lab in labels), (labels, drawn)
+    assert ", ".join(labels) in piece.locator("svg").get_attribute("aria-label")
+    # With M shown the drawing no longer fills its box's width; a click still lands where aimed.
+    box, H = piece.locator("svg").bounding_box(), float(piece.locator("svg").get_attribute("viewBox").split()[3])
+    s = min(box["width"] / 520, box["height"] / H)
+    page.mouse.click(box["x"] + (box["width"] - 520 * s) / 2 + 40 * s, box["y"] + (box["height"] - H * s) / 2 + 68 * s)
+    expect(piece.locator(".tap")).to_contain_text("Chosen: at bearing A.")
     page.screenshot(path=str(shots / "desktop-l3-critical.png"))
 
     # Your own shaft: a swapped reaction gets its own hint, then the right answers.
@@ -279,7 +289,8 @@ def phone(browser, base: str, shots: Path):
         secs = ref.sections(c)
         right = [s for s in secs if ref.verdict(c, s) == "right"][0]
         crit = page.locator('[data-piece="week02-l3-critical"]')
-        crit.scroll_into_view_if_needed()
+        # The drawing can be taller than a landscape phone's screen: bring its top into view.
+        crit.locator("svg").evaluate("e => e.scrollIntoView({block: 'start'})")
         box = crit.locator("svg").bounding_box()
         x = box["x"] + (40 + 440 * right["x"] / c["L"]) * box["width"] / 520
         y = box["y"] + 68 * box["width"] / 520
