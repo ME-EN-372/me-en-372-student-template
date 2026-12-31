@@ -48,6 +48,8 @@ pip install -r requirements.txt                                   # once
 python docs/weeks/week-NN/checks/check_weekNN.py                  # every number, exit 0
 python tools/check_open_course.py                                 # no errors
 mkdocs build                                                      # read every warning your pages cause
+mkdocs build -d ../_site && (cd gitbuilding && python build_site.py --skip-pdf --skip-bom-check)
+                                                                  # ends with tools/check_links.py: no broken links
 ```
 
 Also: every Shigley mention is a deep link with the section and printed page
