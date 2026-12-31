@@ -1,4 +1,4 @@
-"""Fetch the Wikimedia Commons photos that the Week 15 presentations show.
+"""Fetch the Wikimedia Commons images that the Week 15 presentations show.
 
 Each photo keeps its own license, named in the credit line under it on the
 slide. The script downloads a 1280-pixel copy through Special:FilePath,
@@ -23,6 +23,7 @@ AMBER = (184, 79, 50)  # the presentations' --amber
 # (file saved, Commons file name, license, circle (cx, cy, rx, ry) or None)
 PHOTOS = [
     ("l39-deck-crank-fracture-photo.jpg", "Pedalarm_Bruch.jpg", "CC BY-SA 3.0", None),
+    ("l40-deck-sarj-diagram.jpg", "SARJ_with_callouts.jpg", "public domain", None),
 ]
 
 
