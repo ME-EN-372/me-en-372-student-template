@@ -582,6 +582,22 @@ at c7369d7 and needs a PR.
     - test_resume 0 failures;
     - piece tests 4 ok in all 15 weeks.
 
+- Leg 4 (2026-12-31, from 21:26 UTC, ends 02:40 UTC Jan 1; the action
+  counts it as leg 2 of 28). Branch `claude/issue-17-20261231-2125`.
+  - Thread read at 21:27: nothing new since 18:29; leg 3's questions open.
+  - part-9 reread: every added Shigley section, page and link matches
+    `course/shigley-links.md`; the credit lines are plain `credit` lines.
+  - **#37 opened** (part-9), ledger rows pointed at it (490a45d);
+    full_check.sh on 490a45d passed everything (0 errors, fail=0, 44/44,
+    20,409 links 0 broken, resume 0 failures, pieces 4 ok in all 15 weeks).
+  - **#37 merged** (squash fc81d58, 21:30:47, app token): Pages run
+    53041479740 started at 21:30:49.
+  - Gap found: the goal asks for Playwright screenshots of each piece to be
+    posted. Only Week 2's were (on #18's body). The piece tests write
+    screenshots to /tmp/weekNN-shots and /home/runner/shots/... (see each
+    test's `--shots` default); next: one contact sheet per week, committed
+    under campaign/17/screenshots/, posted on #18.
+
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
 Credentials: the app token (`gh` default, and the token in the remote URL)
