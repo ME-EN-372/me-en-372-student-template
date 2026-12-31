@@ -49,6 +49,49 @@ The charts in Shigley [Table A-15, p. 1060][TA-15], cover one shape and one
 type of load each: compute the ratios on the chart's axes, read $K_t$ from the
 curve, and multiply the nominal stress the chart names.
 
+## Seeing the peak: photoelasticity
+
+A clear plastic part seen between two polarizing filters shows its stress as
+bands of light and color. Each band is a line of constant $\sigma_1 -
+\sigma_2$, the difference of the principal stresses in the plane of the part,
+so the bands pack close together where the stress changes quickly, and the
+number of bands counts how high it is.
+
+**A notch.** A clear plastic strip with a semicircular notch cut into each
+edge is loaded at its ends. As the load grows, where do the bands crowd
+together first?
+
+<details class="demo-video" markdown>
+<summary>Play the video: stress concentration at a notch (BYU Machine Design, on YouTube)</summary>
+<iframe src="https://www.youtube-nocookie.com/embed/JPdHLSSYpQc" title="Photoelasticity: stress concentration at a notch" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;max-width:640px;aspect-ratio:16/9;border:0"></iframe>
+
+The clip is slowed down and plays in a loop. [Open it on YouTube](https://youtu.be/JPdHLSSYpQc).
+</details>
+
+??? note "Answer"
+    At the root of each notch, on the edge, where the section is narrowest.
+    The stress has to flow around the notch, so it peaks at the edge of the
+    feature and falls off a short distance in from it. That peak divided by
+    the nominal stress on the net section is $K_t$.
+
+**A fillet.** A strip steps down from a wide part to a narrow part, with a
+rounded fillet at the step. Where do the bands crowd: on the wide part, in the
+fillet, or on the narrow part away from the step?
+
+<details class="demo-video" markdown>
+<summary>Play the video: stress at a fillet (BYU Machine Design, on YouTube)</summary>
+<iframe src="https://www.youtube-nocookie.com/embed/vhfmSxrq-pg" title="Photoelasticity: stress at a fillet" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;max-width:640px;aspect-ratio:16/9;border:0"></iframe>
+
+Parts of the clip are silent on purpose. [Open it on YouTube](https://youtu.be/vhfmSxrq-pg).
+</details>
+
+??? note "Answer"
+    In the fillet. Away from the step, each part carries its nominal stress,
+    higher in the narrow part than in the wide one. At the step the stress
+    has to turn the corner, so it peaks in the fillet. A larger fillet radius
+    spreads the bands out and lowers the peak: on the fillet charts in
+    [Table A-15, p. 1060][TA-15], $K_t$ falls as $r/d$ grows.
+
 ## The equations
 
 **Stress-concentration factor, normal stress:**
