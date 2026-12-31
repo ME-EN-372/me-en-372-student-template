@@ -73,7 +73,8 @@ $$
 $$
 
 Here $\sigma_z$ is the normal stress on the $z$ face, $\tau_{yz}$ and
-$\tau_{zx}$ the shear stresses on the planes that involve $z$, $\lambda$ a
+$\tau_{zx}$ the two shear stresses on the $z$ face, along $y$ and along $x$
+(they pair with the shears along $z$ on the $y$ and $x$ faces), $\lambda$ a
 principal stress, and $I_1$, $I_2$ and $I_3$ the **stress invariants**: the
 same numbers whichever directions $x$, $y$ and $z$ are chosen. Units are MPa,
 MPa² and MPa³.
