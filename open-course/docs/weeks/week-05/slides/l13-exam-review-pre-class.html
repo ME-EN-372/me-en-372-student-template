@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L13 pre-class: reactions, stress and deflection review</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+table.formulas td{vertical-align:middle}table.formulas td:nth-child(2){font-size:22px;white-space:nowrap}
+table.formulas a{color:var(--blue)}
+table.formulas th,table.formulas td{padding:5px 9px;font-size:16px}
+.eqblock .eq{margin:5px 0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>One chain carries a loaded part from its supports to its largest stress and its deflection</h1>
+  <p class="sub">ME EN 372, Lecture 13, pre-class presentation. The <a href="../../../assessments/index.html">exams page</a> has the format of Exam 1, what it covers and a practice exam.</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M20 70 H370" fill="none" stroke="#14203f" stroke-width="7"/>
+    <path d="M20 112 Q60 96 105 82 Q195 58 285 82 Q330 96 370 112" fill="none" stroke="#166487" stroke-width="7"/>
+    <path d="M105 74 L91 98 H119 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M285 74 L271 98 H299 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M30 14 V52" stroke="#b84f32" stroke-width="6"/><path d="M19 42 L30 58 L41 42" fill="#b84f32"/>
+    <path d="M360 14 V52" stroke="#b84f32" stroke-width="6"/><path d="M349 42 L360 58 L371 42" fill="#b84f32"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A shelf on one wall">
+  <h2>Q: This shelf hangs from the back panel alone. What must the panel supply to hold it up?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 680px">
+      <div class="media-card plain" style="flex:0 0 auto;padding-top:20px"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A store shelf loaded with small kitchen appliances, attached only to the pegboard panel behind it</div></div>
+      <p class="credit">Filmed for this course at Deseret Industries, Provo: <a href="https://youtu.be/4Z6GRse9EXk?t=505">A Look through Deseret Industries</a>, 8:25.</p>
+      <div class="frag media-card plain" data-step="3" style="flex:1"><img class="media" src="../../../assets/figures/l3-deck-supports-step3.png"
+        alt="A roller supplies one force, a pin two forces, and a fixed support two forces and a moment"></div>
+    </div>
+    <div class="col">
+      <div class="frag a" data-step="1"><p>A vertical force, equal to everything on the shelf.</p></div>
+      <div class="frag a" data-step="2"><p>And a moment. Without it, the shelf would rotate down off the panel.</p></div>
+      <div class="frag callout" data-step="3"><p>A support supplies one reaction for each motion it prevents, so a support that blocks rotation supplies a moment. It is the reaction most often left off a free-body diagram.</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4">Section 3-1, p. 92</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="The idea: one chain">
+  <h2>Most questions about a loaded part follow one chain, and each step uses the one before it</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 440px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l13-deck-barbell-cad.png"
+        alt="CAD model of a barbell resting in two J-hooks A and B, 1220 mm apart, with a stack of plates on each sleeve centered 250 mm outside its hook"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py. Example 1 later in this deck carries this barbell through the chain.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="step"><span class="n">1</span><div><p style="font-size:17px"><b>Free body and reactions.</b> One reaction for each motion a support prevents; equilibrium gives them. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4">Section 3-1, p. 92</a></span></p></div></div>
+      <div class="step"><span class="n">2</span><div><p style="font-size:17px"><b>Internal loads.</b> \(V(x)\), \(M(x)\), and any torque or axial force along the part; the largest \(|M|\) (or \(T\)) locates the critical section. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Section 3-2, p. 94</a></span></p></div></div>
+      <div class="step"><span class="n">3</span><div><p style="font-size:17px"><b>Critical point.</b> In that section, bending stress is largest at the fiber farthest from the neutral axis, transverse shear at the neutral axis, and torsional shear at the outer surface.</p></div></div>
+      <div class="step"><span class="n">4</span><div><p style="font-size:17px"><b>Stress state.</b> The stresses at that point, and the principal stresses from Mohr's circle. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a></span></p></div></div>
+      <div class="step"><span class="n">5</span><div><p style="font-size:17px"><b>Deflection.</b> Integration or superposition for bending, \(\theta = Tl/(GJ)\) for twist. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4">Section 4-5, p. 187</a></span></p></div></div>
+      <div class="q"><p><b>Q:</b> A moment diagram does not return to zero at the free end of the part. Which step do you redo, and how do you check it?</p></div>
+      <div class="frag a"><p>Step 1, the reactions: a diagram that does not close means a reaction is wrong. Check the reactions by taking moments about a second point.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Where each stress peaks">
+  <h2>Each internal load has one elementary stress formula, and each formula peaks at a known point</h2>
+  <div class="body">
+    <div class="col wide" style="gap:8px">
+      <table class="formulas">
+        <thead><tr><th>Internal load</th><th>Stress</th><th>Largest where</th></tr></thead>
+        <tbody>
+          <tr><td>Bending moment \(M\)</td><td>\(\sigma = \dfrac{M c}{I}\)</td><td>Outer fiber. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a></td></tr>
+          <tr><td>Shear force \(V\)</td><td>\(\tau = \dfrac{V Q}{I b}\)</td><td>Neutral axis: \(4V/(3A)\) for a solid round section, \(3V/(2A)\) for a rectangle. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a></td></tr>
+          <tr><td>Torque \(T\)</td><td>\(\tau = \dfrac{T r}{J}\)</td><td>Outer surface of a round shaft or tube. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a></td></tr>
+        </tbody>
+      </table>
+      <div class="media-card plain"><svg viewBox="0 0 660 250" style="width:100%;height:100%" role="img" aria-label="Left: bending stress varies linearly across the depth, zero at the neutral axis and largest at the outer fibers. Middle: transverse shear stress is parabolic, largest at the neutral axis and zero at the outer fibers. Right: torsional shear in a round section grows with radius, largest at the outer surface"><path d="M125 40 V200" stroke="#14203f" stroke-width="4"/><path d="M95 120.0 H245" stroke="#687187" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M125 40 L215 40 L125 120.0 Z" fill="#fff4ee" stroke="none"/><path d="M215 40 L35 200" stroke="#b84f32" stroke-width="3"/><path d="M125 120.0 L35 200 L125 200 Z" fill="#fff4ee" stroke="none"/><path d="M125 60.0 H184.5" stroke="#b84f32" stroke-width="2"/><path d="M183.5 56.0 L192.5 60.0 L183.5 64.0 Z" fill="#b84f32"/><path d="M125 80.0 H162.0" stroke="#b84f32" stroke-width="2"/><path d="M161.0 76.0 L170.0 80.0 L161.0 84.0 Z" fill="#b84f32"/><path d="M125 100.0 H139.5" stroke="#b84f32" stroke-width="2"/><path d="M138.5 96.0 L147.5 100.0 L138.5 104.0 Z" fill="#b84f32"/><path d="M125 140.0 H110.5" stroke="#b84f32" stroke-width="2"/><path d="M111.5 136.0 L102.5 140.0 L111.5 144.0 Z" fill="#b84f32"/><path d="M125 160.0 H88.0" stroke="#b84f32" stroke-width="2"/><path d="M89.0 156.0 L80.0 160.0 L89.0 164.0 Z" fill="#b84f32"/><path d="M125 180.0 H65.5" stroke="#b84f32" stroke-width="2"/><path d="M66.5 176.0 L57.5 180.0 L66.5 184.0 Z" fill="#b84f32"/><text x="223" y="48" font-family="KaTeX_Math, Times New Roman, serif" font-style="italic" font-size="26" fill="#b84f32" text-anchor="start">σ</text><path d="M330 40 V200" stroke="#14203f" stroke-width="4"/><path d="M300 120.0 H460" stroke="#687187" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M330.0 40.0 L336.6 42.7 L342.9 45.3 L349.0 48.0 L354.9 50.7 L360.6 53.3 L366.0 56.0 L371.2 58.7 L376.2 61.3 L381.0 64.0 L385.6 66.7 L389.9 69.3 L394.0 72.0 L397.9 74.7 L401.6 77.3 L405.0 80.0 L408.2 82.7 L411.2 85.3 L414.0 88.0 L416.6 90.7 L418.9 93.3 L421.0 96.0 L422.9 98.7 L424.6 101.3 L426.0 104.0 L427.2 106.7 L428.2 109.3 L429.0 112.0 L429.6 114.7 L429.9 117.3 L430.0 120.0 L429.9 122.7 L429.6 125.3 L429.0 128.0 L428.2 130.7 L427.2 133.3 L426.0 136.0 L424.6 138.7 L422.9 141.3 L421.0 144.0 L418.9 146.7 L416.6 149.3 L414.0 152.0 L411.2 154.7 L408.2 157.3 L405.0 160.0 L401.6 162.7 L397.9 165.3 L394.0 168.0 L389.9 170.7 L385.6 173.3 L381.0 176.0 L376.2 178.7 L371.2 181.3 L366.0 184.0 L360.6 186.7 L354.9 189.3 L349.0 192.0 L342.9 194.7 L336.6 197.3 L330.0 200.0 L330 200 L330 40 Z" fill="#edf7fb" stroke="none"/><path d="M330.0 40.0 L336.6 42.7 L342.9 45.3 L349.0 48.0 L354.9 50.7 L360.6 53.3 L366.0 56.0 L371.2 58.7 L376.2 61.3 L381.0 64.0 L385.6 66.7 L389.9 69.3 L394.0 72.0 L397.9 74.7 L401.6 77.3 L405.0 80.0 L408.2 82.7 L411.2 85.3 L414.0 88.0 L416.6 90.7 L418.9 93.3 L421.0 96.0 L422.9 98.7 L424.6 101.3 L426.0 104.0 L427.2 106.7 L428.2 109.3 L429.0 112.0 L429.6 114.7 L429.9 117.3 L430.0 120.0 L429.9 122.7 L429.6 125.3 L429.0 128.0 L428.2 130.7 L427.2 133.3 L426.0 136.0 L424.6 138.7 L422.9 141.3 L421.0 144.0 L418.9 146.7 L416.6 149.3 L414.0 152.0 L411.2 154.7 L408.2 157.3 L405.0 160.0 L401.6 162.7 L397.9 165.3 L394.0 168.0 L389.9 170.7 L385.6 173.3 L381.0 176.0 L376.2 178.7 L371.2 181.3 L366.0 184.0 L360.6 186.7 L354.9 189.3 L349.0 192.0 L342.9 194.7 L336.6 197.3 L330.0 200.0" fill="none" stroke="#166487" stroke-width="3"/><text x="438" y="110.0" font-family="KaTeX_Math, Times New Roman, serif" font-style="italic" font-size="26" fill="#166487" text-anchor="start">τ</text><circle cx="555" cy="120.0" r="78" fill="#f5f1fb" stroke="#14203f" stroke-width="3"/><circle cx="555" cy="120.0" r="3" fill="#14203f"/><path d="M626.8 105.0 L626.8 127.0" stroke="#7252a6" stroke-width="2"/><path d="M622.8 127.0 L626.8 135.0 L630.8 127.0 Z" fill="#7252a6"/><path d="M594.0 112.0 L594.0 120.0" stroke="#7252a6" stroke-width="2"/><path d="M590.0 120.0 L594.0 128.0 L598.0 120.0 Z" fill="#7252a6"/><path d="M616.3 160.1 L600.8 175.7" stroke="#7252a6" stroke-width="2"/><path d="M598.0 172.9 L595.1 181.3 L603.6 178.5 Z" fill="#7252a6"/><path d="M588.2 141.9 L582.6 147.6" stroke="#7252a6" stroke-width="2"/><path d="M579.7 144.7 L576.9 153.2 L585.4 150.4 Z" fill="#7252a6"/><path d="M570.0 191.8 L548.0 191.8" stroke="#7252a6" stroke-width="2"/><path d="M548.0 187.8 L540.0 191.8 L548.0 195.8 Z" fill="#7252a6"/><path d="M563.0 159.0 L555.0 159.0" stroke="#7252a6" stroke-width="2"/><path d="M555.0 155.0 L547.0 159.0 L555.0 163.0 Z" fill="#7252a6"/><path d="M514.9 181.3 L499.3 165.8" stroke="#7252a6" stroke-width="2"/><path d="M502.1 163.0 L493.7 160.1 L496.5 168.6 Z" fill="#7252a6"/><path d="M533.1 153.2 L527.4 147.6" stroke="#7252a6" stroke-width="2"/><path d="M530.3 144.7 L521.8 141.9 L524.6 150.4 Z" fill="#7252a6"/><path d="M483.2 135.0 L483.2 113.0" stroke="#7252a6" stroke-width="2"/><path d="M487.2 113.0 L483.2 105.0 L479.2 113.0 Z" fill="#7252a6"/><path d="M516.0 128.0 L516.0 120.0" stroke="#7252a6" stroke-width="2"/><path d="M520.0 120.0 L516.0 112.0 L512.0 120.0 Z" fill="#7252a6"/><path d="M493.7 79.9 L509.2 64.3" stroke="#7252a6" stroke-width="2"/><path d="M512.0 67.1 L514.9 58.7 L506.4 61.5 Z" fill="#7252a6"/><path d="M521.8 98.1 L527.4 92.4" stroke="#7252a6" stroke-width="2"/><path d="M530.3 95.3 L533.1 86.8 L524.6 89.6 Z" fill="#7252a6"/><path d="M540.0 48.2 L562.0 48.2" stroke="#7252a6" stroke-width="2"/><path d="M562.0 52.2 L570.0 48.2 L562.0 44.2 Z" fill="#7252a6"/><path d="M547.0 81.0 L555.0 81.0" stroke="#7252a6" stroke-width="2"/><path d="M555.0 85.0 L563.0 81.0 L555.0 77.0 Z" fill="#7252a6"/><path d="M595.1 58.7 L610.7 74.2" stroke="#7252a6" stroke-width="2"/><path d="M607.9 77.0 L616.3 79.9 L613.5 71.4 Z" fill="#7252a6"/><path d="M576.9 86.8 L582.6 92.4" stroke="#7252a6" stroke-width="2"/><path d="M579.7 95.3 L588.2 98.1 L585.4 89.6 Z" fill="#7252a6"/><text x="643" y="52.0" font-family="KaTeX_Math, Times New Roman, serif" font-style="italic" font-size="26" fill="#7252a6" text-anchor="start">τ</text><text x="125" y="240" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#14203f" text-anchor="middle">bending</text><text x="370" y="240" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#14203f" text-anchor="middle">transverse shear</text><text x="555" y="240" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#14203f" text-anchor="middle">torsion</text></svg></div>
+    </div>
+    <div class="col narrow" style="gap:9px">
+      <div class="eqblock">
+        <div class="eq small">\(J = \dfrac{\pi\left(d_o^4 - d_i^4\right)}{32}, \qquad \theta = \dfrac{T l}{G J}\)</div>
+        <p class="src">Angle of twist: Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/14[data-uuid-c32ff8312b61439790c131d310f9a93c]/2[data-uuid-2f0da1185ee7449dac48bd95c84715bf]/2[data-uuid-0ada269c47bd47c0bd7707423ddf213e]/2/2/4[data-uuid-7cb609f8fdad489495a2c9235bdc2e02]">Eq. (3-35)</a></p>
+      </div>
+      <p class="gloss">\(c\): distance from the neutral axis to the point (mm). \(Q\): first moment about the neutral axis of the area beyond the point (mm³). \(b\): width of the section at the point (mm). \(A\): section area (mm²). \(r\): radius to the point (mm). \(J\): polar second moment of area (mm⁴). \(d_o\), \(d_i\): outside and inside diameters of a tube (mm). \(G\): shear modulus (MPa). \(\theta\): angle of twist (rad). Each holds for linear elastic material; \(Mc/I\) and \(VQ/(Ib)\) for slender beams.</p>
+      <div class="q"><p><b>Q:</b> A round shaft carries torque only. Where in the section is the shear stress largest?</p></div>
+      <div class="frag a"><p>At the outer surface, where \(r\) is largest. It is zero at the axis.</p></div>
+      <div class="frag q"><p><b>Q:</b> Can you use \(\tau = Tr/J\) on a square bar?</p></div>
+      <div class="frag a"><p>No. It holds only for round shafts and tubes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="The support case and deflection">
+  <h2>Q: With the same \(F\), \(l\), \(E\) and \(I\), how many times farther does a cantilever deflect than a simple span?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><svg viewBox="0 0 620 330" style="width:100%;height:100%" role="img" aria-label="A cantilever of length l with a force F at its tip, and a simply supported beam of span l with the same force at midspan; their deflected shapes are drawn to the same scale, the simply supported beam's sixteen times smaller"><path d="M70 30 V96" stroke="#14203f" stroke-width="5"/><path d="M70 36 L54 47" stroke="#8a8a8a" stroke-width="2"/><path d="M70 48 L54 59" stroke="#8a8a8a" stroke-width="2"/><path d="M70 60 L54 71" stroke="#8a8a8a" stroke-width="2"/><path d="M70 72 L54 83" stroke="#8a8a8a" stroke-width="2"/><path d="M70 84 L54 95" stroke="#8a8a8a" stroke-width="2"/><path d="M70 60 H550" stroke="#14203f" stroke-width="6"/><path d="M550 6 V44" stroke="#b84f32" stroke-width="4"/><path d="M542 42 L550 56 L558 42 Z" fill="#b84f32"/><text x="562" y="28" font-family="KaTeX_Math, Times New Roman, serif" font-style="italic" font-size="24" fill="#b84f32" text-anchor="start">F</text><path class="frag" data-step="1" d="M70.0 60.0 L74.8 60.0 L79.6 60.1 L84.4 60.2 L89.2 60.3 L94.0 60.5 L98.8 60.7 L103.6 60.9 L108.4 61.2 L113.2 61.5 L118.0 61.9 L122.8 62.2 L127.6 62.7 L132.4 63.1 L137.2 63.6 L142.0 64.1 L146.8 64.7 L151.6 65.2 L156.4 65.8 L161.2 66.5 L166.0 67.2 L170.8 67.9 L175.6 68.6 L180.4 69.4 L185.2 70.2 L190.0 71.0 L194.8 71.9 L199.6 72.7 L204.4 73.6 L209.2 74.6 L214.0 75.6 L218.8 76.5 L223.6 77.6 L228.4 78.6 L233.2 79.7 L238.0 80.8 L242.8 81.9 L247.6 83.0 L252.4 84.2 L257.2 85.4 L262.0 86.6 L266.8 87.9 L271.6 89.1 L276.4 90.4 L281.2 91.7 L286.0 93.0 L290.8 94.4 L295.6 95.8 L300.4 97.2 L305.2 98.6 L310.0 100.0 L314.8 101.4 L319.6 102.9 L324.4 104.4 L329.2 105.9 L334.0 107.4 L338.8 109.0 L343.6 110.5 L348.4 112.1 L353.2 113.7 L358.0 115.3 L362.8 116.9 L367.6 118.6 L372.4 120.2 L377.2 121.9 L382.0 123.5 L386.8 125.2 L391.6 126.9 L396.4 128.7 L401.2 130.4 L406.0 132.1 L410.8 133.9 L415.6 135.6 L420.4 137.4 L425.2 139.2 L430.0 141.0 L434.8 142.8 L439.6 144.6 L444.4 146.4 L449.2 148.3 L454.0 150.1 L458.8 152.0 L463.6 153.8 L468.4 155.7 L473.2 157.5 L478.0 159.4 L482.8 161.3 L487.6 163.2 L492.4 165.1 L497.2 167.0 L502.0 168.9 L506.8 170.8 L511.6 172.7 L516.4 174.6 L521.2 176.5 L526.0 178.4 L530.8 180.3 L535.6 182.2 L540.4 184.2 L545.2 186.1 L550.0 188.0" fill="none" stroke="#b84f32" stroke-width="4.5"/><path d="M70 270 H550" stroke="#14203f" stroke-width="6"/><path d="M70 273 L58 293 H82 Z" fill="#fff" stroke="#14203f" stroke-width="2.5"/><path d="M52 293 H88" stroke="#14203f" stroke-width="2.5"/><path d="M550 273 L538 289 H562 Z" fill="#fff" stroke="#14203f" stroke-width="2.5"/><circle cx="544" cy="294" r="4.5" fill="#fff" stroke="#14203f" stroke-width="2"/><circle cx="556" cy="294" r="4.5" fill="#fff" stroke="#14203f" stroke-width="2"/><path d="M532 299 H568" stroke="#14203f" stroke-width="2.5"/><path d="M310.0 208 V254" stroke="#b84f32" stroke-width="4"/><path d="M302.0 252 L310.0 266 L318.0 252 Z" fill="#b84f32"/><text x="322.0" y="230" font-family="KaTeX_Math, Times New Roman, serif" font-style="italic" font-size="24" fill="#b84f32" text-anchor="start">F</text><path class="frag" data-step="2" d="M70.0 270.0 L74.8 270.2 L79.6 270.5 L84.4 270.7 L89.2 271.0 L94.0 271.2 L98.8 271.4 L103.6 271.7 L108.4 271.9 L113.2 272.1 L118.0 272.4 L122.8 272.6 L127.6 272.8 L132.4 273.0 L137.2 273.3 L142.0 273.5 L146.8 273.7 L151.6 273.9 L156.4 274.1 L161.2 274.3 L166.0 274.5 L170.8 274.7 L175.6 274.9 L180.4 275.1 L185.2 275.3 L190.0 275.5 L194.8 275.7 L199.6 275.9 L204.4 276.0 L209.2 276.2 L214.0 276.3 L218.8 276.5 L223.6 276.6 L228.4 276.8 L233.2 276.9 L238.0 277.0 L242.8 277.1 L247.6 277.3 L252.4 277.4 L257.2 277.5 L262.0 277.6 L266.8 277.6 L271.6 277.7 L276.4 277.8 L281.2 277.8 L286.0 277.9 L290.8 277.9 L295.6 278.0 L300.4 278.0 L305.2 278.0 L310.0 278.0 L314.8 278.0 L319.6 278.0 L324.4 278.0 L329.2 277.9 L334.0 277.9 L338.8 277.8 L343.6 277.8 L348.4 277.7 L353.2 277.6 L358.0 277.6 L362.8 277.5 L367.6 277.4 L372.4 277.3 L377.2 277.1 L382.0 277.0 L386.8 276.9 L391.6 276.8 L396.4 276.6 L401.2 276.5 L406.0 276.3 L410.8 276.2 L415.6 276.0 L420.4 275.9 L425.2 275.7 L430.0 275.5 L434.8 275.3 L439.6 275.1 L444.4 274.9 L449.2 274.7 L454.0 274.5 L458.8 274.3 L463.6 274.1 L468.4 273.9 L473.2 273.7 L478.0 273.5 L482.8 273.3 L487.6 273.0 L492.4 272.8 L497.2 272.6 L502.0 272.4 L506.8 272.1 L511.6 271.9 L516.4 271.7 L521.2 271.4 L526.0 271.2 L530.8 271.0 L535.6 270.7 L540.4 270.5 L545.2 270.2 L550.0 270.0" fill="none" stroke="#166487" stroke-width="4.5"/><text x="310.0" y="36" font-family="KaTeX_Math, Times New Roman, serif" font-style="italic" font-size="22" fill="#14203f" text-anchor="middle">l</text><text x="160.0" y="252" font-family="KaTeX_Math, Times New Roman, serif" font-style="italic" font-size="22" fill="#14203f" text-anchor="middle">l</text></svg></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The cantilever carries \(F\) at its tip; the simple span carries the same \(F\) at midspan. Compare the cantilever's tip with the simple span's midspan.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">Cantilever, end force:</p>
+        <div class="eq">\(y_{\text{tip}} = -\dfrac{F l^3}{3EI}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">Simple supports, force at midspan:</p>
+        <div class="eq">\(y_{\text{mid}} = -\dfrac{F l^3}{48EI}\)</div>
+        <p class="src">Both from Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a></p>
+      </div>
+      <div class="frag a" data-step="3"><p>16 times, \(48/3\). Choosing the right support case matters more than the arithmetic.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="A check at each step">
+  <h2>A check at each step catches most errors before they reach the answer</h2>
+  <div class="body">
+    <div class="col wide" style="gap:14px">
+      <div class="media-card plain" style="flex:0 0 auto"><img class="media" src="../../../assets/figures/l13-deck-template.png"
+        alt="The solution format: Given, Find, Sketch, Assumptions, Equations, Solve, Sanity check"></div>
+      <table>
+        <thead><tr><th>Step</th><th>Check</th></tr></thead>
+        <tbody>
+          <tr><td>Reactions</td><td>They also balance moments about a second point.</td></tr>
+          <tr><td>Diagrams</td><td>\(V\) and \(M\) close: they return to zero at the free ends.</td></tr>
+          <tr><td>Every substitution</td><td>Units carried through, from the symbolic line to the result.</td></tr>
+          <tr><td>The result</td><td>Compared with something known.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> \(I\) was computed in mm⁴, but \(E\) is in Pa and \(l\) in m. How far off is \(y\)?</p></div>
+      <div class="frag a"><p>By a factor of \(10^{12}\), since \(1\ \text{mm}^4 = 10^{-12}\ \text{m}^4\): \(y\) comes out \(10^{12}\) times too small. Units carried through the substitution show the mismatch. The examples here keep one consistent set: N, mm and MPa (N/mm²).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="A racked barbell: the question">
+  <h2>Q: How hard is a loaded barbell stressed as it rests on the rack, and how far do its plates drop?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l13-deck-barbell-cad.png"
+        alt="CAD model of the barbell in hooks A and B, 1220 mm apart, with plates centered 250 mm outside each hook"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The bar is a solid steel shaft, \(d = 28\) mm, resting on hooks A and B, \(l = 1220\) mm apart, which act as simple supports. Each sleeve carries 100 kg of plates, centered \(a = 250\) mm outside its hook. \(E = 207\) GPa. The bar's own weight is neglected.</p></div>
+      <div class="card"><p>Find the reactions, the shear and moment diagrams, the largest bending and transverse shear stresses and where they act, how far the plates drop, and how far the middle of the bar rises.</p></div>
+      <div class="q"><p><b>Q:</b> Sketch \(V\) and \(M\). Where along the bar is \(|M|\) largest?</p></div>
+      <div class="frag a"><p>Everywhere between the hooks. \(V = 0\) there, so \(M\) is constant, and the whole span between the hooks is critical.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Reactions, shear and moment">
+  <h2>The moment is \(-245\) N m all the way between the hooks, so the whole span is critical and hogs</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l13-deck-barbell-vm.png"
+        alt="Loading, shear, moment and deflection diagrams of the bar: 981 N at each end, 981 N reactions at the hooks, shear of -981, 0 and +981 N, a constant moment of -245 N m between the hooks, and a deflected shape with the ends 6.81 mm down and the middle 7.31 mm up"></div>
+      <p class="credit">Course figure, make_diagrams.py; deflection exaggerated.</p>
+    </div>
+    <div class="col" style="flex:0.95">
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <div class="eq small">\(F = m g = (100)(9.81) = 981\ \text{N}\)</div>
+        <p class="mini">Each stack. By symmetry \(R_A = R_B = 981\) N up.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <p class="mini" style="color:#14203f;font-size:18px">Shear: \(V = -981\) N on the left overhang, \(0\) between the hooks, and \(+981\) N on the right overhang.</p></div></div>
+      <div class="frag step" data-step="3"><span class="n">3</span><div>
+        <div class="eq small">\(M = -F a = -(981)(0.250) = -245\ \text{N m}\)</div>
+        <p class="mini">From zero at the left end to \(-245\) N m at hook A, constant between the hooks, and back to zero at the right end. The whole span between the hooks is critical, hogging, with the top fiber in tension.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Bending and shear stress">
+  <h2>The bending stress is 113.8 MPa along the top of the bar, and transverse shear only 2 percent of that</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l13-deck-barbell-vm.png"
+        alt="The bar's loading, shear, moment and deflection diagrams"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="flex:0.95">
+      <div class="frag step" data-step="1"><span class="n">4</span><div>
+        <div class="eq small">\(I = \dfrac{\pi d^4}{64} = \dfrac{\pi (28)^4}{64} = 30\,172\ \text{mm}^4, \quad c = 14\ \text{mm}\)</div>
+        <div class="eq small" style="margin-top:6px">\(\sigma = \dfrac{M c}{I} = \dfrac{(245\,250)(14)}{30\,172} = 113.8\ \text{MPa}\)</div>
+        <p class="mini">Tension on top and compression underneath.</p></div></div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> Where along the bar is the transverse shear stress largest, and where is it zero?</p></div>
+      <div class="frag a" data-step="2"><p>Largest on the overhangs, where \(|V| = 981\) N; zero between the hooks, where \(V = 0\).</p></div>
+      <div class="frag step" data-step="3"><span class="n">5</span><div>
+        <div class="eq small">\(\tau = \dfrac{4V}{3A} = \dfrac{4(981)}{3(615.8)} = 2.12\ \text{MPa}\)</div>
+        <p class="mini">At the neutral axis on the overhangs: 2 percent of the bending stress.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="How far the plates drop">
+  <h2>The plates sit 6.81 mm low and the middle of the bar bows 7.31 mm up</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l13-deck-barbell-vm.png"
+        alt="The bar's deflected shape, with the ends 6.81 mm down and the middle 7.31 mm up"></div>
+      <p class="credit">Course figure, make_diagrams.py; deflection exaggerated.</p>
+    </div>
+    <div class="col" style="flex:1.05">
+      <div class="frag step" data-step="1"><span class="n">6</span><div>
+        <div class="eq small">\(|\theta_A| = \dfrac{|M|\, l}{2EI} = \dfrac{(245\,250)(1220)}{2(207\,000)(30\,172)} = 0.0240\ \text{rad}\)</div>
+        <div class="eq small" style="margin-top:6px">\(y_{\text{mid}} = \dfrac{|M|\, l^2}{8EI} = 7.31\ \text{mm}\) up</div>
+        <p class="mini">Superposition: the equal end moments tilt the bar at each hook and lift its middle, the simple-supports, moment-load case of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a>, used at both ends.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">7</span><div>
+        <div class="eq small">\(|\theta_A|\, a + \dfrac{F a^3}{3EI} = 5.99 + 0.82 = 6.81\ \text{mm}\)</div>
+        <p class="mini">Each overhang turns with that tilt and also bends as a cantilever.</p></div></div>
+      <div class="frag a" data-step="3"><p><b>Critical result:</b> 113.8 MPa along the top of the bar between the hooks. The plates sit 6.81 mm low and the middle of the bar bows 7.31 mm up, the bend lifters see in a loaded bar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="A steering shaft: the question">
+  <h2>Q: How hard is a hollow steering shaft stressed when the driver parks, and how far does it twist?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l13-deck-steering-cad.png"
+        alt="CAD model of a steering wheel on a hollow steering shaft 600 mm long, 22 mm outside and 16 mm inside, ending at a universal joint"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The steering shaft is a steel tube, \(d_o = 22\) mm and \(d_i = 16\) mm, \(l = 600\) mm from the wheel to the universal joint. Parking, the driver turns the wheel with \(T = 40\) N m against the steering gear. \(G = 79.3\) GPa.</p></div>
+      <div class="card"><p>Find the largest shear stress, the principal stresses at the surface and their directions, and the twist between the wheel and the joint. Compare with a solid shaft of the same outside diameter.</p></div>
+      <div class="q"><p><b>Q:</b> Where in the tube is the shear stress largest, and what stress state does a surface element see?</p></div>
+      <div class="frag a"><p>At the outer surface, \(r = d_o/2 = 11\) mm. A surface element with \(x\) along the axis is in pure shear.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Shear stress and Mohr's circle">
+  <h2>The outer surface carries 26.6 MPa of shear, and Mohr's circle puts the principal stresses at 45 degrees</h2>
+  <div class="body" style="flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:flex-end;gap:18px;flex:0 0 auto">
+      <img src="../../../assets/figures/l13-deck-steering-mohr.png" style="width:900px;height:auto;display:block"
+        alt="Surface element of the shaft in pure shear of 26.6 MPa, its Mohr's circle centered at the origin with radius 26.6 MPa, and the principal element turned 45 degrees with 26.6 MPa tension and compression">
+      <p class="credit" style="padding-bottom:8px">Course figure, make_diagrams.py; Mohr's circle with clockwise shear plotted up.</p>
+    </div>
+    <div style="display:flex;gap:25px;flex:0 0 auto">
+      <div class="col" style="gap:8px">
+        <div class="frag step" data-step="1"><span class="n">1</span><div>
+          <div class="eq small">\(J = \dfrac{\pi (d_o^4 - d_i^4)}{32} = \dfrac{\pi (22^4 - 16^4)}{32} = 16\,564\ \text{mm}^4\)</div></div></div>
+        <div class="frag step" data-step="2"><span class="n">2</span><div>
+          <div class="eq small">\(\tau_{\max} = \dfrac{T r}{J} = \dfrac{(40\,000)(11)}{16\,564} = 26.6\ \text{MPa}\)</div>
+          <p class="mini">At the outer surface, \(r = 11\) mm; at the bore it is 19.3 MPa.</p></div></div>
+      </div>
+      <div class="col" style="gap:8px">
+        <div class="frag step" data-step="3"><span class="n">3</span><div>
+          <div class="eq small">\(\begin{aligned} C &amp;= \dfrac{\sigma_x + \sigma_y}{2} = 0 \\[4pt] R &amp;= \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2} = 26.6\ \text{MPa} \end{aligned}\)</div>
+          <p class="mini">Pure shear: the circle is centered at the origin with radius 26.6 MPa, so \(\sigma_1 = 26.6\) MPa, \(\sigma_2 = 0\) (normal to the free surface) and \(\sigma_3 = -26.6\) MPa, on planes at 45 degrees to the axis. \(C\), \(R\): center and radius of Mohr's circle (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>).</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Twist and the solid shaft">
+  <h2>The shaft twists 1.05 degrees, and the tube has 72 percent of a solid shaft's stiffness</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l13-deck-steering-cad.png"
+        alt="The steering wheel, the hollow shaft and the universal joint"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col" style="flex:1.05">
+      <div class="frag step" data-step="1"><span class="n">4</span><div>
+        <div class="eq small">\(\theta = \dfrac{T l}{G J} = \dfrac{(40\,000)(600)}{(79\,300)(16\,564)} = 0.0183\ \text{rad} = 1.05°\)</div></div></div>
+      <div class="frag step" data-step="2"><span class="n">5</span><div>
+        <div class="eq small">\(J_{\text{solid}} = \dfrac{\pi (22)^4}{32} = 22\,998\ \text{mm}^4, \qquad \tau_{\max} = 19.1\ \text{MPa}\)</div>
+        <p class="mini">A solid 22 mm shaft. The tube has 47 percent of its material and 72 percent of its \(J\), so 72 percent of its torsional stiffness.</p></div></div>
+      <div class="frag a" data-step="3"><p><b>Critical result:</b> \(\tau_{\max} = 26.6\) MPa at the outer surface, and a twist of 1.05 degrees that the driver feels as play in the wheel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Shigley reading and Exam 1">
+  <h2>Each step of the chain has a Shigley section, listed here with its printed page</h2>
+  <div class="body">
+    <div class="col narrow" style="flex:0 0 330px">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a beam table on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3">
+          <path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M58 190 H176"/><path d="M58 223 H176"/>
+        </g>
+        <path d="M238 137 H366 M238 137 V319 M366 137 V319 M238 197 H366 M238 258 H366 M238 319 H366" fill="none" stroke="#9aa3b5" stroke-width="3"/>
+        <path d="M253 178 Q302 143 351 178" fill="none" stroke="#166487" stroke-width="4"/>
+        <path d="M253 239 Q302 255 351 223" fill="none" stroke="#b84f32" stroke-width="4"/>
+        <path d="M253 300 Q302 270 351 300" fill="none" stroke="#7252a6" stroke-width="4"/>
+      </svg>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="card blue reading"><b>Reactions and internal loads</b><br>
+        Equilibrium and free bodies, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4">Section 3-1, p. 92</a>; shear force and bending moment, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Section 3-2, p. 94</a>.</div>
+      <div class="card violet reading"><b>Stress</b><br>
+        Mohr's circle, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>; bending, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a>; transverse shear, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>; torsion, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, with the angle of twist, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/14[data-uuid-c32ff8312b61439790c131d310f9a93c]/2[data-uuid-2f0da1185ee7449dac48bd95c84715bf]/2[data-uuid-0ada269c47bd47c0bd7707423ddf213e]/2/2/4[data-uuid-7cb609f8fdad489495a2c9235bdc2e02]">Eq. (3-35)</a>.</div>
+      <div class="card amber reading"><b>Deflection</b><br>
+        Superposition, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4">Section 4-5, p. 187</a>, with the beam cases of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a>.</div>
+      <div class="card reading"><b>Exam 1</b><br>
+        The <a href="../../../assessments/index.html">exams page</a> has the format, what the exam covers and a practice exam.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1 style="font-size:36px">Find the reactions, then the critical section and point, then the stress state and the deflection</h1>
+  <table class="formulas" style="margin-top:14px;max-width:1184px">
+    <thead><tr><th>Name</th><th>Equation</th><th>Used for</th><th>Applies when</th></tr></thead>
+    <tbody>
+      <tr><td>Equilibrium, Eqs. (3-1) and (3-2)</td><td style="font-size:19px">\(\sum F = 0,\ \sum M = 0\)</td><td>reactions</td><td>the part is at rest</td></tr>
+      <tr><td>Bending stress, §3-10</td><td style="font-size:19px">\(\sigma = \dfrac{Mc}{I}\)</td><td>largest at the outer fiber of the critical section</td><td>linear elastic, slender beam</td></tr>
+      <tr><td>Transverse shear, §3-11</td><td style="font-size:19px">\(\tau = \dfrac{VQ}{Ib}\); \(\dfrac{4V}{3A}\) solid round, \(\dfrac{3V}{2A}\) rectangle</td><td>largest at the neutral axis</td><td>same</td></tr>
+      <tr><td>Torsion, §3-12</td><td style="font-size:19px">\(\tau = \dfrac{Tr}{J}\), \(J = \dfrac{\pi (d_o^4 - d_i^4)}{32}\)</td><td>shear at radius \(r\) in a round shaft or tube</td><td>round section, linear elastic</td></tr>
+      <tr><td>Angle of twist, Eq. (3-35)</td><td style="font-size:19px">\(\theta = \dfrac{Tl}{GJ}\)</td><td>twist over a length</td><td>same</td></tr>
+      <tr><td>Mohr's circle, §3-6</td><td style="font-size:19px">\(C = \dfrac{\sigma_x + \sigma_y}{2}\), \(R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</td><td>principal stresses \(C \pm R\)</td><td>plane stress</td></tr>
+      <tr><td>Equal end moments on a simple span</td><td style="font-size:19px">\(\theta_{\text{end}} = \dfrac{M l}{2EI}\), \(y_{\text{mid}} = \dfrac{M l^2}{8EI}\)</td><td>tilt at the supports and rise at midspan</td><td>Table A-9 moment-load case, twice</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:10px;max-width:1184px">Deflection by integration and the other Table A-9 cases are in the <a href="../l11-deflection.html">L11</a> and <a href="../l12-deflection-design.html">L12</a> summaries.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>

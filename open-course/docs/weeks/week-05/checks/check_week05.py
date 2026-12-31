@@ -340,6 +340,15 @@ check("P4 books share (percent)", KEY, "The\nbooks cause 70 percent".split("\n")
 check("P4 sag share of span (percent)", KEY, "the sag found below is 0.3 percent", 0.3, 100 * ysh[18] / ls4, 1)
 second("P4 19 mm passes and 18 mm fails", float(ysh[19] <= yall < ysh[18]), 1.0)
 
+# ---------------------------------------------------------------- decks
+# Numbers a presentation states that its lecture page does not.
+D11, D12 = "slides/l11-deflection-pre-class.html", "slides/l12-worked-deflection-pre-class.html"
+check("L11 deck gear limit (mm)", D11, "<b>0.127 mm</b> (0.005 in)", 0.127, 0.005 * 25.4, 3)
+check("L11 deck tip deflection ratio, l doubled", D11, "The deflection grows 8 times", 8, 2 ** 3, 0)
+second("L11 deck tip deflection ratio by the formula", (1 * 2.0 ** 3 / 3) / (1 * 1.0 ** 3 / 3), 8.0)
+check("L12 deck gauge reading at 2.9 GPa (mm)", D12, "Suppose the gauge reads 10.2 mm", 10.2, yac * 3.2 / 2.9, 1)
+second("L12 deck 10.2 mm lies in the modulus range", float(yac * 3.2 / 3.3 < 10.2 < yac * 3.2 / 2.8), 1.0)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<30} {'written':>10} {'computed':>12}  result")

@@ -59,30 +59,56 @@ def box(x0, x1, y0, y1, z0, z1):
         ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
 
 
-def ring_sector_yz(r0, r1, a0, a1, n=24):
-    """Closed (y, z) outline of an annular sector, angles in degrees from +y."""
-    t = np.radians(np.linspace(a0, a1, n))
-    outer = [(r1 * np.cos(a), r1 * np.sin(a)) for a in t]
-    inner = [(r0 * np.cos(a), r0 * np.sin(a)) for a in t[::-1]]
-    return outer + inner
+def ring_sector_x(r0, r1, a0, a1, x0, x1):
+    """Annular sector (true arcs) extruded along x from x0 to x1; the angles
+    are in degrees in the y-z plane, measured from +y toward +z."""
+    def pt(r, a):
+        return (r * np.cos(np.radians(a)), r * np.sin(np.radians(a)))
+    am = (a0 + a1) / 2
+    return (cq.Workplane("YZ").moveTo(*pt(r1, a0)).threePointArc(pt(r1, am), pt(r1, a1))
+            .lineTo(*pt(r0, a1)).threePointArc(pt(r0, am), pt(r0, a0)).close()
+            .extrude(x1 - x0).translate((x0, 0, 0)))
+
+
+def arc_band_x(p0, pm, p1, h, x0, x1):
+    """Curved blade: the band of half-thickness h about the circular arc
+    through the (y, z) points p0, pm, p1, extruded along x from x0 to x1."""
+    (ax_, ay), (bx, by), (cx, cy) = p0, pm, p1
+    d = 2 * (ax_ * (by - cy) + bx * (cy - ay) + cx * (ay - by))
+    ux = ((ax_**2 + ay**2) * (by - cy) + (bx**2 + by**2) * (cy - ay)
+          + (cx**2 + cy**2) * (ay - by)) / d
+    uy = ((ax_**2 + ay**2) * (cx - bx) + (bx**2 + by**2) * (ax_ - cx)
+          + (cx**2 + cy**2) * (bx - ax_)) / d
+    c = np.array([ux, uy])
+
+    def off(q, dr):
+        v = np.asarray(q) - c
+        return tuple(np.asarray(q) + dr * v / np.linalg.norm(v))
+    return (cq.Workplane("YZ").moveTo(*off(p0, h)).threePointArc(off(pm, h), off(p1, h))
+            .lineTo(*off(p1, -h)).threePointArc(off(pm, -h), off(p0, -h)).close()
+            .extrude(x1 - x0).translate((x0, 0, 0)))
 
 
 # --------------------------------------------------------------- rendering
 def tri_mesh(wp, tol=0.6, max_edge=30.0):
-    """Tessellate, then split long triangles so the painter's sort works."""
+    """Tessellate, then split long triangles so the painter's sort works.
+    Each pass halves the longest edge of every triangle still too long, so a
+    long thin face becomes near-equilateral triangles, not slivers."""
     verts, tris = wp.val().tessellate(tol, 0.25)
     v = np.array([[p.x, p.y, p.z] for p in verts])
     t = v[np.array(tris)]
-    for _ in range(8):
-        e = np.max(np.linalg.norm(t - np.roll(t, 1, axis=1), axis=2), axis=1)
-        big = e > max_edge
+    for _ in range(60):
+        e = np.linalg.norm(t - np.roll(t, -1, axis=1), axis=2)  # 01, 12, 20
+        big = e.max(axis=1) > max_edge
         if not big.any():
             break
-        a, b, c = t[big, 0], t[big, 1], t[big, 2]
-        ab, bc, ca = (a + b) / 2, (b + c) / 2, (c + a) / 2
-        new = np.concatenate([np.stack(q, axis=1) for q in
-                              ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca))])
-        t = np.concatenate([t[~big], new])
+        tb, k = t[big], e[big].argmax(axis=1)
+        idx = (np.arange(3)[None, :] + k[:, None]) % 3           # longest first
+        tb = np.take_along_axis(tb, idx[:, :, None], axis=1)
+        a, b, c = tb[:, 0], tb[:, 1], tb[:, 2]
+        m = (a + b) / 2
+        t = np.concatenate([t[~big], np.stack([a, m, c], axis=1),
+                            np.stack([m, b, c], axis=1)])
     return t
 
 
@@ -133,7 +159,7 @@ def render(parts, stem, elev, azim, light=(0.35, -0.55, 0.85), size=(9, 4.2),
     ax.computed_zorder = False
     ax.set_proj_type("ortho")
     pc = Poly3DCollection(tris, facecolors=colors, edgecolors=colors,
-                          linewidths=0.15, zorder=1)
+                          linewidths=0.35, zorder=1)
     ax.add_collection3d(pc)
     lo, hi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0)
     if annotate:
@@ -219,11 +245,11 @@ def roller():
     def ann(ax):
         leader(ax, (0, -16, -45), (-25, -60, -165), "bearing A", ha="center",
                va="top")
-        leader(ax, (500, -16, -45), (525, -60, -165), "bearing B", ha="center",
+        leader(ax, (500, -16, -45), (525, -60, -116), "bearing B", ha="center",
                va="top")
         leader(ax, (150, -10, zu + 18), (200, -40, 150), "upper roller",
                va="bottom")
-        leader(ax, (320, -18, -6), (300, -60, -150), "lower roller, 40 mm",
+        leader(ax, (260, -18, -6), (230, -60, -142), "lower roller, 40 mm",
                ha="center", va="top")
         return np.array([-80, -80, -200]), np.array([580, 80, 170])
 
@@ -250,7 +276,7 @@ def jib():
     for k in range(4):
         g = (cq.Workplane("XZ").polyline([(Rp - 2, 0), (Rp + 230, 0), (Rp - 2, 320)])
              .close().extrude(8, both=True)
-             .rotate((0, 0, 0), (0, 0, 1), 45 + 90 * k))
+             .rotate((0, 0, 0), (0, 0, 1), 90 * k))
         gussets = g if gussets is None else gussets.union(g)
     boom = box(Rp - 15, tip, -40, 40, zb0, zb1).cut(
         box(Rp - 20, tip + 5, -35, 35, zb0 + 5, zb1 - 5))
@@ -277,12 +303,12 @@ def jib():
             .translate((xc - Rh, 0, z_blk - 50 - Rh)))
     hook = block.union(shank).union(bowl)
     parts = [
-        (base, GRAY, 1.0),
-        (pillar.union(gussets), PAINT, 1.0),
+        (base, GRAY, 1.0, 25.0),
+        (pillar.union(gussets), PAINT, 1.0, 30.0),
         (cap, PAINT, 1.0),
-        (boom, PAINT, 1.0),
-        (trolley, SLATE, 1.0),
-        (hoist, DARK, 1.0),
+        (boom, PAINT, 1.0, 18.0),
+        (trolley, SLATE, 1.0, 12.0),
+        (hoist, DARK, 1.0, 40.0),
         (chain, "#9ca3af", 1.0),
         (hook, SLATE, 1.0),
     ]
@@ -296,12 +322,12 @@ def jib():
         dim(ax, (Rp, 0, zd), (tip, 0, zd), (0, 0, 35), "3000 mm",
             ((Rp + tip) / 2, 0, zd + 45))
         leader(ax, (60, -92, 1300), (-420, -300, 1050), "pillar", ha="right")
-        leader(ax, (1500, -40, zb0), (1600, -240, zb0 - 420),
+        leader(ax, (900, -40, zb0), (960, -240, zb0 - 400),
                "boom, 160 × 80 × 5 tube", va="top")
-        leader(ax, (xc - 125, -100, zh0 + 220), (xc - 600, -300, zh0 + 20),
-               "hoist", ha="right")
-        force(ax, (xc, 0, z_hook - 15), (0, 0, -520), "1.5 kN")
-        return np.array([-700, -500, -60]), np.array([3350, 500, H + 380])
+        leader(ax, (xc + 125, -100, zh0 + 150), (xc + 330, -100, zh0 + 150),
+               "hoist")
+        force(ax, (xc, 0, z_hook - 5), (0, 0, -520), "1.5 kN")
+        return np.array([-700, -500, -60]), np.array([3600, 500, H + 380])
 
     render(parts, "l11-ex2-jib", elev=14, azim=-62, annotate=ann,
            size=(9, 6.6), tol=1.5, max_edge=110.0)
@@ -313,7 +339,7 @@ def pump():
     at x = 0 and bearing B at x = 200 mm sit on one pedestal; the impeller's
     center plane is at x = 320 mm, 120 mm outboard of B; a jaw-coupling hub
     sits on the shaft end left of A."""
-    shaft = cyl_x(15, -160, 346)
+    shaft = cyl_x(15, -160, 340)
 
     def pillow(x0):
         housing = cyl_x(32, x0 - 18, x0 + 18)
@@ -325,25 +351,15 @@ def pump():
     # semi-open impeller: back shroud, hub, six backward-curved vanes, nut
     xs0, xs1, xv1 = 307.5, 317.5, 332.5            # shroud faces, vane tips
     imp = cyl_x(80, xs0, xs1).union(cyl_x(26, 292, 336))
-    t = np.linspace(0, 1, 16)
-    for k in range(6):
-        r = 30 + 47 * t
-        ph = np.radians(60 * k) + 0.95 * t
-        P = np.stack([r * np.cos(ph), r * np.sin(ph)], axis=1)
-        T = np.gradient(P, axis=0)
-        T /= np.linalg.norm(T, axis=1, keepdims=True)
-        N = np.stack([-T[:, 1], T[:, 0]], axis=1)
-        pts = [tuple(p) for p in (P + 2.2 * N)] + [tuple(p) for p in (P - 2.2 * N)[::-1]]
-        vane = (cq.Workplane("YZ").polyline(pts).close().extrude(xv1 - xs1 + 0.5)
-                .translate((xs1 - 0.5, 0, 0)))
-        imp = imp.union(vane)
-    nut = cyl_x(13, 336, 348)
+    for k in range(6):                             # vanes 4.4 mm thick
+        pts = [((30 + 47 * t) * np.cos(np.radians(60 * k) + 0.95 * t),
+                (30 + 47 * t) * np.sin(np.radians(60 * k) + 0.95 * t))
+               for t in (0.0, 0.5, 1.0)]
+        imp = imp.union(arc_band_x(*pts, 2.2, xs1 - 0.5, xv1))
+    nut = cq.Workplane("YZ").polygon(6, 40).extrude(14).translate((336, 0, 0))
     hub = cyl_x(34, -150, -100)
     for k in range(3):
-        jaw = (cq.Workplane("YZ").polyline(ring_sector_yz(16, 34, 120 * k - 25,
-                                                          120 * k + 25, 10))
-               .close().extrude(16).translate((-166, 0, 0)))
-        hub = hub.union(jaw)
+        hub = hub.union(ring_sector_x(16, 34, 120 * k - 25, 120 * k + 25, -166, -150))
     parts = [
         (pedestal, DARK, 1.0),
         (pillow(0), SLATE, 1.0),
@@ -357,11 +373,11 @@ def pump():
 
     def ann(ax):
         zd = 125
-        line(ax, (0, 0, 40), (0, 0, zd + 12))
-        line(ax, (200, 0, 40), (200, 0, zd + 12))
-        line(ax, (320, 0, 88), (320, 0, zd + 12))
-        dim(ax, (0, 0, zd), (200, 0, zd), (0, 0, 7), "200 mm", (100, 0, zd + 10))
-        dim(ax, (200, 0, zd), (320, 0, zd), (0, 0, 7), "120 mm", (260, 0, zd + 10))
+        line(ax, (0, 0, 40), (0, 0, zd + 7))
+        line(ax, (200, 0, 40), (200, 0, zd + 7))
+        line(ax, (320, 0, 88), (320, 0, zd + 7))
+        dim(ax, (0, 0, zd), (200, 0, zd), (0, 0, 7), "200 mm", (100, 0, zd + 12))
+        dim(ax, (200, 0, zd), (320, 0, zd), (0, 0, 7), "120 mm", (272, 0, zd + 15))
         leader(ax, (0, -22, -40), (-40, -60, -150), "bearing A", ha="center",
                va="top")
         leader(ax, (200, -22, -40), (170, -60, -150), "bearing B", ha="center",
@@ -386,7 +402,7 @@ def gantry():
         box(-35, 1235, -54, 54, zb0 + 6, zb1 - 6))
     parts = []
     for x0 in (0.0, 1200.0):
-        rail = box(x0 - 40, x0 + 40, -450, 450, 0, 40)
+        rail = box(x0 - 40, x0 + 40, -380, 380, 0, 40)
         plate = (cq.Workplane("YZ").polyline([(-185, 75), (185, 75), (95, 580),
                                               (-95, 580)])
                  .close().extrude(20).translate((x0 - 10, 0, 0))
@@ -403,7 +419,7 @@ def gantry():
                .union(cyl_z(15, 238, 260, x=600, y=ys)))
     tool = cyl_z(3, 205, 238, x=600, y=ys)
     parts += [
-        (beam, "#c3cad2", 1.0),
+        (beam, "#c3cad2", 1.0, 15.0),
         (lin_rail, STEEL, 1.0),
         (cars, SLATE, 1.0),
         (carriage, BLUE, 1.0),
@@ -419,13 +435,14 @@ def gantry():
         line(ax, (1200, 0, 595), (1200, 0, zd + 25))
         dim(ax, (0, 0, zd), (1200, 0, zd), (0, 0, 16), "1200 mm",
             (600, 0, zd + 22))
-        leader(ax, (300, -60, zb0 + 5), (240, -230, 230), "gantry beam",
+        leader(ax, (300, -60, zb0), (300, -60, 300), "gantry beam",
                ha="center", va="top")
-        leader(ax, (700, -115, 400), (840, -300, 300), "spindle carriage")
-        leader(ax, (1210, 60, 300), (1340, -120, 160), "upright")
-        return np.array([-160, -470, 0]), np.array([1500, 470, 720])
+        leader(ax, (695, -115, 375), (790, -115, 175), "spindle carriage",
+               ha="center", va="top")
+        leader(ax, (1210, 40, 330), (1330, 40, 330), "upright")
+        return np.array([-160, -400, 0]), np.array([1560, 400, 720])
 
-    render(parts, "l12-ex2-gantry", elev=20, azim=-68, annotate=ann,
+    render(parts, "l12-ex2-gantry", elev=18, azim=-76, annotate=ann,
            size=(9, 5.4), tol=0.8, max_edge=45.0)
 
 
@@ -460,8 +477,7 @@ def barbell():
 
     def j_hook(x0):
         w = 30
-        cradle = (cq.Workplane("YZ").polyline(ring_sector_yz(14, 26, 180, 360, 20))
-                  .close().extrude(2 * w).translate((x0 - w, 0, 0)))
+        cradle = ring_sector_x(14, 26, 180, 360, x0 - w, x0 + w)
         lip = box(x0 - w, x0 + w, -26, -14, -1, 22)
         arm = box(x0 - w, x0 + w, 12, 34, -26, -4)
         back = box(x0 - w - 8, x0 + w + 8, 32, 45, -95, 45)
@@ -477,7 +493,7 @@ def barbell():
             p = p.cut(cyl_y(8, 40, 50, x=x0, z=zc))
         return p
 
-    parts = [(post(xa), BLUE, 1.0), (post(xb), BLUE, 1.0),
+    parts = [(post(xa), BLUE, 1.0, 20.0), (post(xb), BLUE, 1.0, 20.0),
              (j_hook(xa), DARK, 1.0), (j_hook(xb), DARK, 1.0),
              (bar, STEEL, 1.0), (clips, SLATE, 1.0)] + plates
     save_cad(parts, "l13-ex1-barbell")
@@ -491,9 +507,9 @@ def barbell():
             ((xa + xb) / 2, 0, zd + 20))
         dim(ax, (xb, 0, zd), (xr, 0, zd), (0, 0, 14), "250 mm",
             ((xb + xr) / 2, 0, zd + 20))
-        leader(ax, (xa - 20, -26, -20), (130, -120, -330), "hook A", ha="right",
+        leader(ax, (xa + 20, -26, -20), (390, -26, -230), "hook A", va="top")
+        leader(ax, (xb - 20, -26, -20), (1330, -26, -230), "hook B", ha="right",
                va="top")
-        leader(ax, (xb + 20, -26, -20), (1580, -120, -330), "hook B", va="top")
         leader(ax, (-40, -100, 170), (-200, -200, 330), "plates", ha="right",
                va="bottom")
         return np.array([-320, -260, -460]), np.array([1980, 260, 400])
@@ -547,8 +563,8 @@ def steering():
     cross = (cyl_y(5, -27, 27).union(cyl_z(5, -27, 27))
              .union(box(-7, 7, -7, 7, -7, 7)))
     yoke_b = yoke(-1).rotate((0, 0, 0), (1, 0, 0), 90)
-    out = cyl_x(10, -170, -40)
-    bend = 20
+    out = cyl_x(10, -125, -40)
+    bend = -20
     cross = cross.rotate((0, 0, 0), (0, 1, 0), bend)
     yoke_b = yoke_b.rotate((0, 0, 0), (0, 1, 0), bend)
     out = out.rotate((0, 0, 0), (0, 1, 0), bend)
@@ -572,11 +588,11 @@ def steering():
             "600 mm", T((lw / 2, 0, zo + 18)), ha="left", va="bottom")
         leader(ax, T((lw - 5, 120, 140)), T((lw - 5, 260, 330)) + (0, 0, 0),
                "steering wheel", ha="right", va="bottom")
-        leader(ax, T((300, 0, -11)), T((300, 0, -11)) + (60, -40, -160),
+        leader(ax, T((260, 0, -11)), T((260, 0, -11)) + (40, -40, -215),
                "hollow shaft, 22 mm outside, 16 mm inside", ha="center",
                va="top")
-        leader(ax, T((0, 0, -26)), T((0, 0, -26)) + (110, -60, -130),
-               "universal joint", ha="left", va="top")
+        leader(ax, T((0, 0, 0)) + (30, -30, 10), T((0, 0, 0)) + (170, -60, 40),
+               "universal joint", ha="left", va="center")
         return np.array([-800, -280, -260]), np.array([260, 280, 520])
 
     render(parts, "l13-ex2-steering", elev=20, azim=-120, annotate=ann,
