@@ -14,7 +14,21 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.stats import norm
+from statistics import NormalDist
+
+
+class norm:
+    """Normal density and distribution without scipy, which requirements.txt
+    does not list."""
+
+    @staticmethod
+    def pdf(x, mu=0.0, sd=1.0):
+        x = np.asarray(x, dtype=float)
+        return np.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * math.sqrt(2 * math.pi))
+
+    @staticmethod
+    def cdf(z):
+        return NormalDist().cdf(z)
 
 HERE = Path(__file__).resolve().parent
 INK, BLUE, AMBER, VIOLET, GREEN, GRAY = ("#1f2933", "#166487", "#b84f32",

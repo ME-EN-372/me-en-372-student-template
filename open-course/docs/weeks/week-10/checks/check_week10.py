@@ -15,8 +15,32 @@ import math
 import sys
 from pathlib import Path
 
-from scipy.optimize import brentq
-from scipy.stats import norm
+from statistics import NormalDist
+
+# The standard normal and a root finder from the standard library, so the
+# checks run on the course's requirements.txt alone (no scipy).
+_N = NormalDist()
+
+
+class norm:
+    cdf = staticmethod(_N.cdf)
+    ppf = staticmethod(_N.inv_cdf)
+
+
+def brentq(f, a, b, tol=1e-12, maxiter=300):
+    """Bisection on [a, b], where f changes sign."""
+    fa = f(a)
+    assert fa * f(b) <= 0, "no sign change on the interval"
+    for _ in range(maxiter):
+        m = 0.5 * (a + b)
+        fm = f(m)
+        if fa * fm <= 0:
+            b = m
+        else:
+            a, fa = m, fm
+        if b - a < tol:
+            break
+    return 0.5 * (a + b)
 
 WEEK = Path(__file__).resolve().parents[1]
 rows, failures = [], 0
