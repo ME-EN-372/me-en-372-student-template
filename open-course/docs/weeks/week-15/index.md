@@ -6,7 +6,7 @@ meetings:
   - {day: "Mon to Thu", item: "Oral defense appointments, by sign-up", page: ../../project/oral-defense-rubric.md}
   - {day: Mon, item: "L39: trusting a finite element result", page: l39-fea-credibility.md}
   - {day: Wed, item: "L40: course review and what comes next", page: l40-course-review.md}
-  - {day: Thu, item: "Lab 14: project showcase, part 2, and the finite element wrap-up", page: ../week-14/lab-14.md}
+  - {day: Thu, item: "Lab 14: showcase, part 2, and the finite element wrap-up", page: ../week-14/lab-14.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L39 and L40 presentations", required: true}
   - {day: Wed, time: "17:00", item: "Lab 13 write-up", page: ../week-13/lab-13.md, required: true}
@@ -57,7 +57,7 @@ No homework this week.
 
 ## Lab
 
-- [Lab 14: Project showcase, part 2, and the finite element wrap-up](../week-14/lab-14.md):
+- [Lab 14: Showcase, part 2, and the finite element wrap-up](../week-14/lab-14.md):
   each team's finite element model set against its hand calculation, and
   the showcase videos. Clicks are in the
   [step-by-step tutorial](../../lab-14-showcase-fea-wrap/index.html).

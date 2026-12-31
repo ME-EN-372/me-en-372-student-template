@@ -5,7 +5,7 @@ as_taught: Mon Sep 28 to Fri Oct 2, 2026
 meetings:
   - {day: Mon, item: "L11: deflection by integration and superposition", page: l11-deflection.md}
   - {day: Wed, item: "L12: deflection carried to a design decision", page: l12-deflection-design.md}
-  - {day: Thu, item: "Lab 5: mesh convergence", page: lab-5.md}
+  - {day: Thu, item: "Lab 5: mesh convergence at a groove and at a sharp corner", page: lab-5.md}
   - {day: Fri, item: "L13: review for Exam 1", page: l13-review.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L11 to L13 presentations", required: true}
@@ -64,7 +64,7 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 5: Mesh convergence](lab-5.md): refine a finite element mesh until a
+- [Lab 5: Mesh convergence at a groove and at a sharp corner](lab-5.md): refine a finite element mesh until a
   stress stops changing, and recognize a stress that never converges. Clicks
   are in the [step-by-step tutorial](../../lab-05-mesh-convergence/index.html).
   [Key](lab-5-key.md).

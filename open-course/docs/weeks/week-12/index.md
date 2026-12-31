@@ -6,7 +6,7 @@ meetings:
   - {day: Mon, item: "L32: review from stress state to fatigue life", page: l32-review-stress-to-fatigue.md}
   - {day: Wed, item: "L33: joint stiffness and load sharing", page: l33-joint-stiffness.md}
   - {day: Wed to Sat, item: "Exam 2, in the Testing Center", page: ../../assessments/index.md}
-  - {day: Thu, item: "Lab 12: bolted-joint model, pretension and contact", page: lab-12.md}
+  - {day: Thu, item: "Lab 12: a bolted joint under preload", page: lab-12.md}
   - {day: Fri, item: "L34: bolt fatigue and bolt patterns", page: l34-bolt-fatigue-and-patterns.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L32 to L34 presentations", required: true}
@@ -65,7 +65,7 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 12: Bolted-joint model, pretension and contact](lab-12.md): a finite
+- [Lab 12: A bolted joint under preload](lab-12.md): a finite
   element model of a preloaded bolted joint checked against the hand values.
   Clicks are in the
   [step-by-step tutorial](../../lab-12-bolted-joint-fea/index.html).

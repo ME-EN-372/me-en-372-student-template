@@ -5,7 +5,7 @@ as_taught: Mon Oct 26 to Fri Oct 30, 2026
 meetings:
   - {day: Mon, item: "L23: fatigue under combined loading", page: l23-combined-fatigue.md}
   - {day: Wed, item: "L24: fatigue design of a shaft", page: l24-shaft-fatigue-design.md}
-  - {day: Thu, item: "Lab 9: analysis studio (project lab 2)", page: lab-9.md}
+  - {day: Thu, item: "Lab 9: analysis studio", page: lab-9.md}
   - {day: Fri, item: "L25: cumulative damage and Miner's rule", page: l25-miners-rule.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L23, L24 and L25 presentations", required: true}
@@ -60,7 +60,7 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 9: Analysis studio (project lab 2)](lab-9.md): the team idealizes its
+- [Lab 9: Analysis studio](lab-9.md): the team idealizes its
   project component for hand analysis. Clicks are in the
   [step-by-step tutorial](../../lab-09-analysis-studio/index.html).
   [Key](lab-9-key.md).
