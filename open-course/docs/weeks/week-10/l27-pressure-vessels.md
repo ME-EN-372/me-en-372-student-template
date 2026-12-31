@@ -21,11 +21,11 @@ Cut a closed cylinder, with inside diameter $d_i$ and wall thickness $t$,
 lengthwise through its axis. The pressure $p$ pushes the two halves apart with
 a force $p\,d_i\,l$ over a length $l$, and the two cut strips of wall, each of
 area $t\,l$, hold them together. The stress in those strips acts around the
-circumference: it is the **tangential** or **hoop stress** $\sigma_t$. Cut the cylinder across instead:
-the pressure on the end cap, $p\,\pi d_i^2/4$, is carried by the ring of wall
-$\pi d_i t$, which gives the **longitudinal stress** $\sigma_l$. The third
-stress, the **radial stress** $\sigma_r$, runs from $-p$ at the inside surface
-to zero at the outside.
+circumference: it is the **tangential** or **hoop stress** $\sigma_t$. Cut the
+cylinder across instead: the pressure on the end cap, $p\,\pi d_i^2/4$, is
+carried by the ring of wall $\pi d_i t$, which gives the **longitudinal
+stress** $\sigma_l$. The third stress, the **radial stress** $\sigma_r$, runs
+from $-p$ at the inside surface to zero at the outside.
 
 For a thin wall the radial stress is small beside the other two, so the wall
 is in biaxial tension with the hoop stress twice the longitudinal stress. That

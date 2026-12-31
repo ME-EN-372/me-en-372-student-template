@@ -547,7 +547,7 @@ check("D28 thin n", D28, "would read 7.5 instead of 5.2", 7.5, Sy3 / vm3_thin, 1
 st10l, sr10l = lame(1.0, 0, 10, 11, 10)
 vm10l = vm3(st10l, sr10l, sigma_l(1.0, 0, 10, 11))
 vm10t = vm2(1.0 * 21 / 2, 1.0 * 20 / 4)
-check("D28 slider r_i/t = 10, hoop (percent)", D28, "The hoop stress is within 0.2 percent", 0.2,
+check("D28 slider r_i/t = 10, hoop (percent)", D28, "The hoop stress is off by only 0.2 percent", 0.2,
       (1 - 10.5 / st10l) * 100, 1)
 check("D28 slider r_i/t = 10, von Mises (percent)", D28, "still 9 percent low", 9, (1 - vm10t / vm10l) * 100, 0)
 st_ext, _ = lame(0, 30.0, ri3, ro3, ri3)

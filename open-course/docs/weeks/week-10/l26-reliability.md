@@ -159,9 +159,10 @@ design factor that would make it one in a million.
    $C_S = 12/200 = 0.06$ and $C_\sigma = 18/120 = 0.15$, the design-factor
    equation gives $\bar n = 1.89$.
 6. **Result: $R = 0.99989$ now; one in a million needs $\bar n = 1.89$**, a
-   mean strength of $1.89(120) = 227$ MPa, or a stiffer rung that lowers the
-   mean stress to $200/1.89 = 106$ MPa (a stiffer section scales the mean and
-   the spread of the stress together, so $C_\sigma$ stays 0.15). The stress
+   mean strength of $1.89(120) = 227$ MPa, or a larger section modulus that
+   lowers the mean stress to $200/1.89 = 106$ MPa (a larger section modulus
+   scales the mean and the spread of the stress together, so $C_\sigma$ stays
+   0.15). The stress
    spread, 18 MPa, does more harm than the strength spread, 12 MPa, because
    the spreads add as squares.
 
