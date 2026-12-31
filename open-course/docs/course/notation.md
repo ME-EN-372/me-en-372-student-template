@@ -72,9 +72,12 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 
 ## Symbols
 
-Subscripts keep one meaning everywhere: $i$ and $o$ mean inside and
-outside, $\max$ and $\min$ the largest and smallest value, and a point's
-letter the value at that point ($V_A$, $M_B$).
+Most subscripts mean the same on every symbol: $i$ and $o$ are inside and
+outside (or inner and outer), $\max$ and $\min$ the largest and smallest
+value, and a point's letter the value at that point ($V_A$, $M_B$). The
+exceptions are in the tables: $\sigma_A$ and $\sigma_B$ are the in-plane
+principal stresses, $F_i$ is a bolt's preload, and in Miner's rule $i$
+counts the load levels.
 
 ### Loads, geometry and sections
 
@@ -94,13 +97,13 @@ letter the value at that point ($V_A$, $M_B$).
 | $M_0$ | a concentrated couple applied to a beam, a load rather than an internal moment | N m | Week 2, L3 | course symbol; L3 describes the couple in words |
 | $A$ | cross-sectional area | mm² | Week 1, L2 | same |
 | $d$, $D$ | diameter; at a shoulder, $d$ is the smaller diameter and $D$ the larger | mm | Week 1, L2; Week 3, L7 | same ([Table A-15, p. 1060][TA-15]) |
-| $d_o$, $d_i$; $b_i$, $h_i$ | outside and inside diameter of a tube or a vessel; inside width and depth of a rectangular tube | mm | Week 3, Homework 2 | same |
+| $d_o$, $d_i$ | outside and inside diameter of a tube or a vessel | mm | Week 1, L2 | same |
 | $r$ | radius: the radial distance in a shaft, a cylinder or a curved beam; the fillet or notch radius in a stress-concentration chart | mm | Week 1, L2 | same |
-| $b$, $h$, $t$ | width and depth of a rectangular section, $h$ in the plane of bending; thickness of a wall or plate | mm | Week 3, L5 | same |
+| $b$, $h$, $t$; $b_i$, $h_i$ | width and depth of a rectangular section, $h$ in the plane of bending; thickness of a wall or plate; inside width and depth of a rectangular tube | mm | Week 3, L5 | same |
 | $c$ | distance from the neutral axis to the outer fiber | mm | Week 3, L5 | same ([§3-10, p. 114][S3-10]) |
 | $I$, $J$; $I_{\min}$ | second moment of area; polar second moment of area; the smallest $I$ that meets a limit | mm⁴ | Week 3, L5; Week 1, L2 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
 | $Q$, $Z$ | first moment of area, for transverse shear; section modulus $I/c$ | mm³ | Week 3, L6; Week 3, L5 | same |
-| $k$ | radius of gyration of a column's section, $k = \sqrt{I/A}$ | mm | Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
+| $k$ | radius of gyration of a column's section, $k = \sqrt{I/A}$ | mm | Week 13, Lab 13; Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
 
 ### Stress, strain and deflection
 
@@ -114,7 +117,7 @@ letter the value at that point ($V_A$, $M_B$).
 | $C$, $R$ | center and radius of Mohr's circle | MPa | Week 1, L2 | course symbols; Shigley writes the center and radius out in full ([§3-6, p. 102][S3-6]) |
 | $\tau_{\max}$; $\tau_i$ | the largest shear stress of the case the page names: $(\sigma_1 - \sigma_3)/2$ at a point, $Tr/J$ at a shaft's surface, or the neutral-axis value in transverse shear; the torsional shear stress at a tube's inside surface | MPa | Week 1, L2 | same |
 | $\sigma'$ | von Mises stress | MPa | Week 6, L16 | same ([§5-5, p. 261][S5-5]) |
-| $\sigma_0$, $\tau_0$ | nominal stress at a notch, as the stress-concentration chart defines it | MPa | Week 3, L7 | same ([§3-13, p. 136][S3-13]) |
+| $\sigma_0$, $\tau_0$ | nominal stress at a notch, as the stress-concentration chart defines it | MPa | Week 1, Lab 1; Week 3, L7 | same ([§3-13, p. 136][S3-13]) |
 | $\sigma_{\max}$, $\sigma_{\min}$ | the largest and smallest normal stress: at a notch, $\sigma_{\max} = K_t\sigma_0$; in fatigue, the extremes of a cycle | MPa | Week 3, L5 | same |
 | $\epsilon$ | normal strain | none | Week 3, L5 | same |
 | $E$, $G$, $\nu$ | modulus of elasticity, shear modulus, Poisson's ratio | GPa, GPa, none | Week 2, Lab 2 | same |
@@ -156,9 +159,9 @@ letter the value at that point ($V_A$, $M_B$).
 
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
-| $p$, $p_i$, $p_o$ | pressure; pressure inside and outside a cylinder; at a fit, the interface pressure | MPa | Week 10, L27 | same ([§3-14, p. 138][S3-14]) |
-| $r_i$, $r_o$ | inside and outside radius of a cylinder, a hub or a curved beam; in a fit, $r_i$ is the shaft's bore (0 if solid) | mm | Week 10, L27 | same |
-| $\sigma_t$, $\sigma_r$, $\sigma_l$ | tangential (hoop), radial and longitudinal stress | MPa | Week 10, L27 | same |
+| $p$, $p_i$, $p_o$ | pressure; pressure inside and outside a cylinder; at a fit, the interface pressure | MPa | Week 6, L16; Week 10, L27 | same ([§3-14, p. 138][S3-14]) |
+| $r_i$, $r_o$ | inside and outside radius of a cylinder, a hub or a curved beam; in a fit, $r_i$ is the shaft's bore (0 if solid) | mm | Week 6, L16; Week 10, L27 | same |
+| $\sigma_t$, $\sigma_r$, $\sigma_l$ | tangential (hoop), radial and longitudinal stress | MPa | Week 6, L16; Week 10, L27 | same |
 | $R$ (fit) | interface radius of a press or shrink fit | mm | Week 11, L29 | same ([§3-16, p. 144][S3-16]) |
 | $\delta_o$, $\delta_i$, $\delta_d$ | growth of the hub's bore; change of the shaft's radius (negative); diametral interference $2\delta$ | mm | Week 11, L29 | same |
 | $E_o$, $\nu_o$; $E_i$, $\nu_i$ | modulus and Poisson's ratio of the outer member (the hub) and of the inner member (the shaft) of a fit | GPa, none | Week 11, L29 | same |
@@ -170,13 +173,13 @@ letter the value at that point ($V_A$, $M_B$).
 
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
-| $F_i$, $A_t$ | preload in a bolt; tensile-stress area of its thread | N; mm² | Week 4, L10 | same |
+| $F_i$, $A_t$ | preload in a bolt; tensile-stress area of its thread | N; mm² | Week 11, L31 | same |
 | $S_p$ | proof strength of a bolt | MPa | Week 11, L31 | same ([§8-6, p. 455][S8-6]) |
 | $K$ | torque coefficient, in $T = K F_i d$ | none | Week 11, L31 | same ([§8-8, p. 461][S8-8]) |
 | $k_b$, $k_m$ | stiffness of the bolt and of the clamped members | N/mm | Week 12, L33 | same ([§8-4, p. 448][S8-4]; [§8-5, p. 451][S8-5]) |
 | $C$ (joint) | joint constant, $C = k_b/(k_b + k_m)$ | none | Week 12, L33 | same ([§8-7, p. 459][S8-7]) |
 | $C$ (column) | end-condition constant of a column | none | Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
-| $l/k$ | slenderness ratio of a column | none | Week 14, L36 | same |
+| $l/k$ | slenderness ratio of a column | none | Week 13, Lab 13; Week 14, L36 | same |
 
 ## Symbols that collide
 
@@ -234,9 +237,10 @@ Shigley's. The rule the course follows for each:
   load on a bolted joint and the axial load on a column.
 - **$A$ and $B$**: $A$ is an area. In a thick-walled cylinder $A$ and $B$ are
   the two constants of the solution ([§3-14, p. 138][S3-14]), only in those
-  equations. As subscripts they name the in-plane principal stresses, so the
-  stress at a point labeled A is described in words ("$\sigma_x$ at point
-  A").
+  equations. On a stress, the subscripts $A$ and $B$ name the in-plane
+  principal stresses, so the stress at a point labeled A is described in
+  words ("$\sigma_x$ at point A"). On a reaction, a shear, a moment or a
+  position, a point's letter names the point ($R_A$, $V_A$, $M_B$, $x_B$).
 - **$e$**: $r_c - r_n$ in a curved beam, and the eccentricity of the load on
   a column.
 - **$\sigma_i$**: the stress at a curved beam's inner fiber. A bolt's preload
