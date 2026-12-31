@@ -12,7 +12,7 @@ the stress flowing around a loaded bolt hole in a polystyrene sheet.
 ## What you already know
 
 From L33 you can split an external load $P$ into $CP$ on the bolt and
-$(1 - C)P$ on the members. From L22 ([Week 8](../week-08/index.md)) you can
+$(1 - C)P$ on the members. From [L22](../week-08/l22-goodman.md), in Week 8, you can
 place a fluctuating stress on a Goodman diagram and read off its fatigue
 factor of safety ([§6-13, p. 345][S6-13]). From statics you can replace a
 force by the same force at another point plus a couple. This lecture uses the
@@ -125,7 +125,8 @@ is much stiffer than the bolts, and the bolts are of one size.
 
 ![CAD model of the blind end of a hydraulic cylinder with one quarter cut away: a round cap bolted to the barrel flange by eight bolts and nuts](figures/l33-ex1-cylinder-cap.png)
 
-*The cylinder cap of L33, Example 1. CAD model and render:
+*The cylinder cap of L33, Example 1. Computer-aided design (CAD) model and
+render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l33-ex1-cylinder-cap.step)).*
 

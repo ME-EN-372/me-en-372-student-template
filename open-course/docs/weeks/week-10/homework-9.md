@@ -43,7 +43,8 @@ and independent of each other:
 
 ![CAD model of a tractor-mounted post-hole digger: a boom from the three-point hitch carrying a right-angle gearbox, a driveshaft from the power take-off to the gearbox, and an auger with a helical flight joined to the gearbox's output shaft by a shear bolt](figures/hw9-p1-post-hole-digger.png)
 
-*The post-hole digger's gearbox and auger. CAD model and render:
+*The post-hole digger's gearbox and auger. Computer-aided design (CAD) model
+and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/hw9-p1-post-hole-digger.step)).*
 

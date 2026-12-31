@@ -8,9 +8,9 @@ and read Shigley [§3-14, p. 138][S3-14] on thick-walled cylinders.
 
 L27 found the stresses in a thin wall from two cuts, and showed that in a
 thick wall the hoop stress is largest at the bore while the radial stress
-there equals $-p_i$. In Week 7 the distortion-energy theory turned three
-principal stresses into one von Mises stress $\sigma'$
-([Shigley §5-5, p. 261][S5-5]). This lecture finds the stresses at every
+there equals $-p_i$. In Week 6, [L16](../week-06/l16-von-mises.md) turned
+three principal stresses into one von Mises stress $\sigma'$ by the
+distortion-energy theory ([Shigley §5-5, p. 261][S5-5]). This lecture finds the stresses at every
 radius of a thick wall, under pressure inside, outside or both, and asks:
 **what does a thicker wall buy?**
 
@@ -46,7 +46,7 @@ below it, while $\sigma_r$ stays $-p_i$. The von Mises stress at the bore
 then falls toward $\sqrt{3}\,p_i$, so no wall, however thick, keeps a
 cylinder elastic once $p_i$ reaches $S_y/\sqrt{3}$. Above that, a designer
 needs a stronger material or a prestressed cylinder: a shrink-fitted
-compound cylinder ([Lecture 29](../week-11/index.md)) or an autofrettaged
+compound cylinder ([L29](../week-11/l29-press-and-shrink-fits.md)) or an autofrettaged
 one, yielded once on purpose so that its bore is left in compression.
 
 ## The equations
@@ -97,7 +97,8 @@ these equations cannot predict.
 
 ![CAD model of a large hydraulic cylinder cut away to show the bore: a barrel 120 mm outside with an 80 mm bore, a piston, a piston rod and the end mounts](figures/l28-ex1-boom-cylinder.png)
 
-*The boom cylinder, cut away to show the wall. CAD model and render:
+*The boom cylinder, cut away to show the wall. Computer-aided design (CAD)
+model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l28-ex1-boom-cylinder.step)).*
 

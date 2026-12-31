@@ -12,7 +12,7 @@ a bolt's clamping force measured as it is torqued, dry and lubricated.
 
 ## What you already know
 
-From L31 ([Week 11](../week-11/index.md)) you can choose a preload,
+From [L31](../week-11/l31-threads-torque-preload.md), in Week 11, you can choose a preload,
 $F_i = 0.75F_p$ for a joint that is taken apart again, and the torque
 $T = KF_id$ that sets it, $K$ being the torque coefficient
 ([§8-8, p. 461][S8-8]). From mechanics of materials
@@ -137,7 +137,7 @@ carries $F_b = P$. A soft gasket in the grip is a further spring in the stack
 ![CAD model of the blind end of a hydraulic cylinder with one quarter cut away: a round cap 20 mm thick bolted to a 20 mm barrel flange by eight bolts and nuts on a circle around the 80 mm bore](figures/l33-ex1-cylinder-cap.png)
 
 *Blind end of a hydraulic cylinder, a quarter cut away to show the cap, the
-barrel flange and the bolts. CAD model and render:
+barrel flange and the bolts. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l33-ex1-cylinder-cap.step)).*
 
