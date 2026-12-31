@@ -2,8 +2,9 @@
 
 One lab meets each Thursday. In a finite element lab a pair builds a model of
 a part in Ansys Workbench, checks it against a hand calculation, and makes one
-decision about the model that the report defends. The project labs are working
-sessions for the [design project](../project/index.md).
+decision about the model that its report, or for Labs 1 and 5 a shorter
+deliverable, defends. The project labs are working sessions for the
+[design project](../project/index.md).
 
 Each finite element lab has a handout (the purpose, the hand calculations, the
 steps and why, the decision, the deliverable and its points), a key (the

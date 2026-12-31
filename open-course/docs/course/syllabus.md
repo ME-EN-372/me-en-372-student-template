@@ -7,7 +7,7 @@ open course.
 
 Stress and deflection of machine parts, static failure, fatigue, and the
 design of shafts, bolted joints, pressure vessels, press fits and columns.
-Every week pairs hand calculations with a finite element model of the same
+Most weeks pair hand calculations with a finite element model of the same
 part, and a semester-long project takes a used product apart and analyzes one
 of its components. The textbook is Shigley's *Mechanical Engineering Design*
 (Budynas and Nisbett, McGraw Hill); pages cite it by section and printed page.
