@@ -40,7 +40,9 @@ the same steel.
   $F_i = 0.75\,F_p$ with $F_p = A_t S_p$, where $A_t = 58.0$ mm² is the
   tensile-stress area of an M10 × 1.5 thread ([§8-1, p. 434][S8-1]) and
   $S_p = 600$ MPa the proof strength this lab takes for class 8.8 (the
-  metric property classes are in [§8-6, p. 455][S8-6]). Then
+  metric property classes are in [§8-6, p. 455][S8-6]; for an M10, ISO 898-1
+  lists 580 MPa, and the lab uses 600 MPa so that every pair's preload is the
+  same). Then
   the stress this preload puts in the model's shank, $\sigma = F_i/A_d$, where
   $A_d = \pi d^2/4$ is the area of the 10 mm rod.
 - **H-2.** The bolt's stiffness two ways. The model's bolt is a plain rod,
@@ -69,10 +71,13 @@ the same steel.
    the external load; weak springs only stop the free rigid-body motion the
    solver cannot handle.
 4. **Mesh at Resolution 5, as the video does.** The bolt's force comes from
-   displacements, which settle on a coarser mesh than stresses do.
+   displacements, which settle on a coarser mesh than stresses do; the contact
+   pressure is a stress, which is why step 8 asks for the threshold you read
+   it to.
 5. **In step 1, apply a Bolt Pretension of $F_i$ (H-1) to the shank. In steps
-   2 to 7, set it to Lock and apply the external load in six equal steps up to
-   12 kN.** Lock keeps the shortening that step 1 produced, so the bolt's force
+   2 to 7, set it to Lock and apply the external load $P$ in six equal steps
+   up to 12 kN: equal and opposite forces of $P$ on the two plates' outer
+   faces, pulling them apart, each spread over the face you load.** Lock keeps the shortening that step 1 produced, so the bolt's force
    can change with the external load; left on Load, the bolt's force stays at
    $F_i$ and the model reports $C = 0$.
 6. **Solve step 1 alone first and check the preload: the contact force
@@ -82,11 +87,16 @@ the same steel.
    sweep will be too.
 7. **Solve all steps, read the bolt's Working Load at each, and fit the slope
    of bolt force against external load over steps 2 to 7.** The slope is $C$
-   for your model. Step 1, with no external load, is left out of the fit.
+   for your model. Step 1 is left out of the fit because the pretension is
+   imposed there, and Ansys reports its Working Load as zero in that step; the
+   contact force of step 6 is the check there.
 8. **Plot the contact pressure on the plate interface at step 1 and at step 7,
-   and mark the outer diameter of the clamped zone.** The clamped zone is the
-   region Shigley's member stiffness stands in for, and $C$ holds only while it
-   stays closed.
+   and mark the outer diameter of the clamped zone: where the pressure falls to
+   a value you state as zero.** The clamped zone is the region Shigley's member
+   stiffness stands in for, and $C$ holds only while it stays closed. Compare
+   its diameter with the 30 degree cone of Shigley's frustum model (§8-5),
+   which spreads from the head's 16 mm through one 12 mm plate:
+   $16 + 2(12)\tan 30° = 29.9$ mm.
 9. **Make the decision below and solve the second case it asks for.**
 10. **Save the project and make a Workbench archive (`.wbpz`).** The archive
     holds the geometry, the mesh and the results, so the grader can open your
@@ -107,8 +117,8 @@ and defend it, using these criteria:
   and report $C$ for both.
 - **You say what it means for a real joint.** A bracket or a flange is pulled
   out on the plate, not right at the bolt head. Say which of your two numbers
-  is nearer such a joint, and whether the hand value of $C$ is then a safe one
-  to design a bolt with.
+  is nearer such a joint, and whether the hand value of $C$ is then safe for
+  the bolt's load and for the joint's separation.
 
 More than one choice can earn full marks; the points are for the evidence and
 the reasons.
@@ -123,15 +133,16 @@ listed on the [Week 13 page](../week-13/index.md). The report contains:
 
 - **Hand calculations:** H-1 to H-4 typed as equations, with units.
 - **Table 1:** the preload check (the contact force at step 1 against $F_i$,
-  and the shank stress against H-1), the bolt's force at each step, and $C$
-  from your model against both hand values of H-4, with the percent
-  differences.
-- **The decision:** the two faces you loaded, $C$ for each, and which one the
-  hand value checks and why.
+  and the shank stress against H-1), the bolt's force at each step (at 12 kN
+  against $F_b$ from H-4), and $C$ from your model against both hand values of
+  H-4, with the percent differences as the lab report format defines them.
+- **The decision:** the two faces you loaded, $C$ for each, which one the hand
+  value checks and why, and what it means for a real joint.
 - **Figure 1:** the contact pressure on the plate interface at step 1 and at
-  step 7, with the clamped zone's outer diameter marked, and under it: where
-  the part of the external load that does not reach the bolt goes, and what
-  changes once the plates separate.
+  step 7, with the load on the face you chose for Table 1, the clamped zone's
+  outer diameter marked and the threshold stated, and under it: where the part
+  of the external load that does not reach the bolt goes, and what changes
+  once the plates separate, at $P_0$ from H-4.
 - **Conclusion:** what the agreement shows, and what it does not.
 - **AI use:** the one line the
   [lab report format](../../labs/lab-writeup-rubric.md#what-a-report-contains)

@@ -135,6 +135,7 @@ second("equilibrium of the upper plate at 12 kN", Fb_thr - (P + Fc), 0.0, 1e-6)
 # ------------------------------------------------------------ the 30 degree cone at the interface
 D_cone = 16 + 2 * 12 * math.tan(math.radians(30))
 check("cone diameter at the interface (mm)", KEY, "| 29.9 mm (a 30 degree cone", 29.9, D_cone, 1)
+check("handout: cone diameter at the interface (mm)", LAB, r"$16 + 2(12)\tan 30° = 29.9$ mm", 29.9, D_cone, 1)
 check("a 10 kN preload in the video: shank stress (MPa)", KEY, r"= 127\ \text{MPa}", 127, 10000 / A_d, 0)
 
 # ------------------------------------------------------------ Fall 2026 Ansys values quoted

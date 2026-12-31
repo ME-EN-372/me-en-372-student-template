@@ -32,7 +32,7 @@ the fillet is refined the two solvers agree within about 1 percent.
 **Hand values.**
 
 1. $\tau_\text{nom} = \dfrac{16T}{\pi d^3} = \dfrac{16(60\,000\ \text{N mm})}{\pi (25\ \text{mm})^3} = 19.56\ \text{MPa}$
-2. Chart: $K_{ts} = 3.0$ for an end-milled keyseat in torsion at
+2. Table of first estimates (§7-4): $K_{ts} = 3.0$ for an end-milled keyseat in torsion at
    $r/d = 0.02$, so $\tau_\max = 3.0(19.56) = 58.7$ MPa.
 3. Notch sensitivity in shear from the chart in §6-10 at $r = 0.5$ mm and
    $S_{ut} = 600$ MPa: $q \approx 0.7$ (accept a legible reading from 0.65 to
