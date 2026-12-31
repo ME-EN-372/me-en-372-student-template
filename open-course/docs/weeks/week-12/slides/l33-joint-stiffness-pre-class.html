@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L33 pre-class: joint stiffness and load sharing</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.slider{display:grid;grid-template-columns:170px 1fr 90px;align-items:center;gap:10px;margin:4px 0}
+.slider label{font-size:18px}
+.slider input{width:100%;accent-color:var(--violet)}
+.slider output{font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:18px}
+.mini a{color:inherit}
+td.num{font-weight:400;text-align:right;white-space:nowrap}
+.gloss a{color:inherit}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Joint stiffness: how a preloaded bolt shares an external load</h1>
+  <p class="sub">ME EN 372, Lecture 33, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M40 150 L140 30" stroke="#166487" stroke-width="7"/>
+    <path d="M150 150 L250 30" stroke="#7252a6" stroke-width="7"/>
+    <path d="M200 20 V160" stroke="#b84f32" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M20 160 H370" stroke="#14203f" stroke-width="3"/>
+    <path d="M300 40 V150 M280 40 L300 60 L320 40" fill="none" stroke="#14203f" stroke-width="3"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Head bolts: the question">
+  <h2>Q: Each firing pulls about 12 kN on a head bolt. Does the bolt's tension rise by 12 kN?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l33-deck-head-gasket-photo.jpg" alt="A cylinder head gasket, burned through between two cylinders, with the head-bolt holes around each bore"></div>
+      <p class="credit">Photo: Lewis Collard, <a href="https://commons.wikimedia.org/wiki/File:Damaged_head_gasket.jpg">Damaged head gasket</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Peak cylinder pressure of about 8 MPa on an 86 mm bore pushes the head up with 46.5 kN, shared by about four bolts: 11.6 kN each (assumed values).</p></div>
+      <div class="q"><p><b>Q:</b> The full 11.6 kN, about half, or much less? Pick one before advancing.</p></div>
+      <div class="frag a"><p>Much less. While the head stays clamped to the block, the bolt picks up only a fraction of the pull, and the clamped parts give up the rest. The next slides compute that fraction.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Two springs">
+  <h2>A preloaded joint is two springs: the bolt in tension, the members in compression</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l33-deck-springs-step1.png" alt="An M12 bolt and nut clamping two steel plates">
+        <img class="frag" data-step="1" src="../../../assets/figures/l33-deck-springs-step2.png" alt="The model: a bolt spring and a stiffer member spring side by side between two rigid bars; tightened, the bolt carries F_i in tension and the members F_i in compression">
+        <img class="frag" data-step="2" src="../../../assets/figures/l33-deck-springs-step4.png" alt="An external load P pulls the two bars apart">
+        <img class="frag" data-step="3" src="../../../assets/figures/l33-deck-springs-step3.png" alt="P moves both ends of both springs by the same amount">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <p class="gloss" style="border-top:none">Members: the clamped parts. \(F_i\): preload, the tension in the bolt and the equal compression in the members after tightening.</p>
+      <div class="frag eqblock" data-step="1">
+        <p class="gloss">\(k_b\): stiffness of the bolt. \(k_m\): stiffness of the members. Each is a force per unit deflection, like a spring rate.</p>
+      </div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> An external load \(P\) per bolt pulls the joint apart. While the faces stay in contact, what is the same for the bolt and the members?</p></div>
+      <div class="frag a" data-step="3"><p>Their change in length, \(\delta\). The bolt stretches further by \(\delta\) and the members spring back by \(\delta\). Sharing one deflection makes them springs in parallel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Bolt stiffness">
+  <h2>The bolt is a shank and a threaded length in series: \(k_b = 518.8\) kN/mm</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l33-deck-bolt-step1.png" alt="The M12 bolt clamping a 40 millimeter grip">
+        <img class="frag" data-step="1" src="../../../assets/figures/l33-deck-bolt-step2.png" alt="25 millimeters of unthreaded shank and 15 millimeters of thread lie inside the grip">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\dfrac{1}{k_b} = \dfrac{l_d}{A_dE} + \dfrac{l_t}{A_tE} \;\Rightarrow\; k_b = \dfrac{A_dA_tE}{A_dl_t + A_tl_d}\)</div>
+        <p class="gloss">\(l\): grip, the thickness clamped. \(l_d\), \(l_t\): unthreaded and threaded lengths inside the grip. \(d\): major diameter, \(A_d = \pi d^2/4 = 113.1\) mm². \(A_t\): tensile-stress area, given as 84.3 mm² for M12 × 1.75 in Table 8-1, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4">Section 8-1, p. 434</a>. \(E = 207\) GPa.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/306[data-uuid-1e41c714a81b48f8b511f205c8c0b2ec]!/4">Shigley Section 8-4, p. 448</a></p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(k_b = \dfrac{113.1(84.3)(207\,000)}{113.1(15) + 84.3(25)}\)</div>
+        <div class="eq small">\(= 518\,800\ \text{N/mm}\)</div>
+        <p class="gloss">Bolt length \(L = 55\) mm, threaded for \(L_T = 2d + 6 = 30\) mm, given in Table 8-7, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/306[data-uuid-1e41c714a81b48f8b511f205c8c0b2ec]!/4">Section 8-4, p. 448</a>. So \(l_d = L - L_T = 25\) mm and \(l_t = l - l_d = 15\) mm.</p>
+      </div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> Which part of this bolt stretches more per kilonewton: the shank or the thread?</p></div>
+      <div class="frag a" data-step="3"><p>The shank: \(l_d/(A_dE) = 1.07\) µm per kN against 0.86 for the thread. Its area is larger, but it is longer. In series, the two flexibilities add.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Member stiffness">
+  <h2>Q: Which part of the clamped plates actually carries the squeeze?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l33-deck-cone-step1.png" alt="The clamped plates around the bolt: which part of the plates actually carries the squeeze?">
+        <img class="frag" data-step="1" src="../../../assets/figures/l33-deck-cone-step2.png" alt="Two pressure cones, one under the head and one above the nut, meeting at the mid-plane">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The head and the nut press on rings about \(1.5d\) across. Does the whole plate share the clamp?</p></div>
+      <div class="frag a" data-step="1"><p>No: two cones of material, spreading at about 30° from under the head and from above the nut and meeting at mid-grip. Their stiffness is \(k_m\).</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(k_m = \dfrac{0.5774\pi Ed}{2\ln\left(5\,\dfrac{0.5774l + 0.5d}{0.5774l + 2.5d}\right)}\)</div>
+        <p class="gloss">Both members of one material, \(E\) its modulus; cones of half-angle 30° (\(\tan 30° = 0.5774\)) from washer faces \(1.5d\) across.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/308[data-uuid-1e98eb2c914445f79c3cdf6b5b4e26bd]!/4">Shigley Section 8-5, p. 451</a></p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(k_m = 2235\ \text{kN/mm} = 4.3\,k_b\)</div>
+        <p class="gloss">Steel plates, \(E = 207\) GPa, \(d = 12\) mm, \(l = 40\) mm.</p>
+      </div>
+      <div class="frag card" data-step="4"><p>Only the material inside the cones carries the clamp, which is why a washer and a wide bearing face under the head matter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="How the load is shared">
+  <h2>While the faces touch, the bolt takes a share \(C\) of the external load</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l33-deck-joint-step1.png" alt="Force against deformation: the bolt's tension rises along a line of slope k_b as it stretches">
+        <img class="frag" data-step="1" src="../../../assets/figures/l33-deck-joint-step2.png" alt="The members' compression falls along a steeper line of slope minus k_m; the two lines cross at the preload, F_i equals 52.5 kilonewtons">
+        <img class="frag" data-step="2" src="../../../assets/figures/l33-deck-joint-step3.png" alt="An external load P of 24 kilonewtons fits between the two lines a little further on: the bolt force rises a little and the member force falls a lot">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\delta = \dfrac{P_b}{k_b} = \dfrac{P_m}{k_m}, \qquad P = P_b + P_m\)</div>
+        <p class="gloss">\(P_b\), \(P_m\): the parts of \(P\) taken by the bolt and by the members.</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(P_b = CP, \qquad P_m = (1 - C)P\)</div>
+        <div class="eq">\(C = \dfrac{k_b}{k_b + k_m}\)</div>
+        <p class="gloss">\(C\): the joint stiffness constant, or joint constant: the bolt's share of \(P\). Here \(C = 518.8/(518.8 + 2235) = 0.188\).</p>
+      </div>
+      <div class="frag eqblock" data-step="4">
+        <div class="eq small">\(F_b = CP + F_i, \qquad F_m = (1 - C)P - F_i\)</div>
+        <p class="gloss">\(F_b\): the bolt's tension. \(F_m\): the members' force, negative while they are still in compression.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/312[data-uuid-8814e3a81c994b3a96da36048072cbeb]!/4">Shigley Section 8-7, p. 459</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Watch the load split">
+  <h2>Q: Once the faces part, how much of any extra load reaches the bolt?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d5dbe5;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: The Efficient Engineer, <a href="https://youtu.be/XLzTB4KLCxU?t=171">The Incredible Strength of Bolted Joints</a>, 2:51 to 3:41.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> In the clip the external load grows until it overcomes the clamping force. What happens to the bolt's share of any extra load after that?</p></div>
+      <div class="frag a"><p>It becomes all of it. With the faces apart there are no members in parallel with the bolt, so \(F_b = P\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Worked example: a 24 kN pull">
+  <h2>Q: A 24 kN pull on the M12 joint: how much of it reaches the bolt?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="card"><p>The bolt is M12 × 1.75, property class 10.9: \(A_t = 84.3\) mm², and its proof strength \(S_p = 830\) MPa is given in Table 8-11, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4">Section 8-6, p. 455</a>. Proof load \(F_p = A_tS_p = 69.97\) kN. The joint is taken apart for service, so the preload is \(F_i = 0.75F_p = 52.48\) kN. \(C = 0.188\); external load per bolt \(P = 24\) kN.</p></div>
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l33-deck-joint-step3.png" alt="The joint diagram with the 24 kilonewton load between the bolt line and the members line">
+        <img class="frag" data-step="3" src="../../../assets/figures/l33-deck-joint-step4.png" alt="The bolt force is 57.0 kilonewtons, and the members still carry 33.0 kilonewtons of compression">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> What are the bolt's tension and the clamp force left in the members? Work them out before advancing.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(F_b = CP + F_i\)</div>
+        <div class="eq small">\(= 0.1884(24) + 52.48 = 57.00\ \text{kN}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(F_m = (1 - C)P - F_i\)</div>
+        <div class="eq small">\(= 19.48 - 52.48 = -33.00\ \text{kN}\)</div>
+        <p class="gloss">Still negative: 33.0 kN of clamp holds the faces together.</p>
+      </div>
+      <div class="frag a" data-step="3"><p>Less than a fifth of it: the bolt gains 4.52 kN of the 24 kN, and the members give up the other 19.48 kN of their squeeze.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Separation or proof load">
+  <h2>Q: As the load grows, which comes first: separation or the proof load?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l33-deck-boltforce-step1.png" alt="Bolt force against external load: a shallow line of slope C equals 0.188, rising from the preload">
+        <img class="frag" data-step="1" src="../../../assets/figures/l33-deck-boltforce-step2.png" alt="57.0 kilonewtons at P equals 24">
+        <img class="frag" data-step="3" src="../../../assets/figures/l33-deck-boltforce-step3.png" alt="The faces part at P_0 equals 64.7 kilonewtons; past that the bolt force equals P">
+        <img class="frag" data-step="4" src="../../../assets/figures/l33-deck-boltforce-step4.png" alt="The proof load, 69.97 kilonewtons, is reached only after separation">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag q" data-step="2"><p><b>Q:</b> At what \(P\) do the faces part, and is the bolt still below its proof load, \(F_p = 69.97\) kN, there?</p></div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(F_m = 0:\quad P_0 = \dfrac{F_i}{1 - C}\)</div>
+        <div class="eq small">\(= \dfrac{52.48}{1 - 0.1884} = 64.7\ \text{kN}\)</div>
+        <p class="gloss">\(P_0\): separation load. Past it, \(F_b = P\).</p>
+      </div>
+      <div class="frag eqblock" data-step="4">
+        <div class="eq small">\(n_0 = \dfrac{F_i}{P(1 - C)} = \dfrac{52.48}{19.48} = 2.69\)</div>
+        <div class="eq small" style="margin-top:6px">\(n_L = \dfrac{S_pA_t - F_i}{CP} = \dfrac{69.97 - 52.48}{4.52} = 3.87\)</div>
+        <p class="gloss">At \(P = 24\) kN. \(n_0\): separation factor, \(P_0\) over the load. \(n_L\): load factor, how many times \(P\) can grow before the bolt reaches its proof load, valid only while the faces touch.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4">Shigley Section 8-9, p. 464</a></p>
+      </div>
+      <div class="frag a" data-step="5"><p>Separation, at 64.7 kN, with the bolt still below proof. Since \(n_0 &lt; n_L\), \(n_L\) never applies: past \(P_0\) the bolt carries all of \(P\), and reaches proof only at \(P = F_p\), 2.92 times the 24 kN.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Try it: aluminum members">
+  <h2>Q: With aluminum plates, does the bolt see more or less of the load?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 420px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l33-deck-springs-model.png"
+        alt="The joint and its model: a bolt spring and a member spring side by side"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col">
+      <div class="q"><p><b>Q:</b> Aluminum is about a third as stiff as steel. With aluminum plates, does the bolt see more or less of the 24 kN? Decide, then move the slider.</p></div>
+      <div class="card">
+        <div class="slider"><label>plate modulus, \(E\)</label><input id="l33-E" type="range" min="40" max="210" step="1" value="207"><output id="l33-E-out">207 GPa</output></div>
+        <div class="slider"><label>preload, \(F_i/F_p\)</label><input id="l33-fi" type="range" min="0.1" max="0.9" step="0.05" value="0.75"><output id="l33-fi-out">0.75</output></div>
+        <div class="readout" style="margin-top:8px">
+          <div id="l33-km"></div><div id="l33-C"></div>
+          <div id="l33-Fb"></div><div id="l33-P0"></div>
+        </div>
+      </div>
+      <div class="frag a"><p>More. \(k_m\) is proportional to \(E\): at \(E = 71\) GPa it falls to 767 kN/mm and \(C\) rises to 0.404, so the bolt picks up 9.69 kN of the 24 kN, more than twice the 4.52 kN with steel plates.</p></div>
+      <p class="mini">Same bolt and grip: \(k_b = 518.8\) kN/mm, \(F_p = 69.97\) kN, \(P = 24\) kN; \(k_m\) from the one-material equation. Aluminum alloy: \(E = 71\) GPa.</p>
+      <p class="mini">In class: the instrumented bolted-joint demonstration measures a bolt's clamping force as it is torqued, dry and lubricated.</p>
+    </div>
+  </div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var E = document.getElementById("l33-E"), fi = document.getElementById("l33-fi");
+    var kb = 518.8, Fp = 69.97, P = 24, d = 12, l = 40;
+    function tex(id, s) { try { katex.render(s, document.getElementById(id)); } catch (e) { document.getElementById(id).textContent = s; } }
+    function update() {
+      var e = parseFloat(E.value), f = parseFloat(fi.value);
+      document.getElementById("l33-E-out").textContent = e + " GPa";
+      document.getElementById("l33-fi-out").textContent = f.toFixed(2);
+      var km = 0.5774 * Math.PI * e * d / (2 * Math.log(5 * (0.5774 * l + 0.5 * d) / (0.5774 * l + 2.5 * d)));
+      var C = kb / (kb + km), Fi = f * Fp, P0 = Fi / (1 - C);
+      var Fb = P < P0 ? Fi + C * P : P;
+      tex("l33-km", "k_m = " + Math.round(km) + "\\ \\text{kN/mm}");
+      tex("l33-C", "C = " + C.toFixed(3));
+      tex("l33-Fb", "F_b = " + Fb.toFixed(1) + "\\ \\text{kN}" + (P < P0 ? "" : "\\ \\text{(apart)}"));
+      tex("l33-P0", "P_0 = " + P0.toFixed(1) + "\\ \\text{kN}");
+    }
+    [E, fi].forEach(function (s) {
+      s.addEventListener("input", update);
+      s.addEventListener("keydown", function (ev) { ev.stopPropagation(); });
+    });
+    update();
+  });
+  </script>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Losing the preload">
+  <h2>Q: What does a joint that has lost most of its preload do to its bolt?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l33-deck-preloadlost-step1.png" alt="Bolt force against external load with the full preload, 52.5 kilonewtons: it rises only to 57.0 kilonewtons at 24">
+        <img class="frag" data-step="1" src="../../../assets/figures/l33-deck-preloadlost-step2.png" alt="With only 5 kilonewtons of preload the faces part at 6.2 kilonewtons, and past that the bolt force equals the load">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Settling and vibration have cut the preload to 5 kN. What share of a load swinging from 0 to 24 kN reaches the bolt?</p></div>
+      <div class="frag a" data-step="1"><p>Past \(P_0 = 5/(1 - 0.1884) = 6.2\) kN, all of it. The bolt force now runs from 5 to 24 kN, 79 percent of the load swing instead of 18.8 percent, and fatigue arrives early (Lecture 34).</p></div>
+      <div class="frag card" data-step="2"><p>A loose cam-lock bookshelf and a leaking head gasket are this plot: the clamp is gone, the faces open and shut with every load, and the joint works itself apart.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Head bolts: the answer">
+  <h2>Back to the head bolt: it gains about 2.2 kN per firing while the gasket loses 9.4 kN of clamp</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l33-deck-head-gasket-photo.jpg" alt="The damaged head gasket again: burned through between two cylinders"></div>
+      <p class="credit">Photo: Lewis Collard, <a href="https://commons.wikimedia.org/wiki/File:Damaged_head_gasket.jpg">Damaged head gasket</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(CP = 0.188(11.6) = 2.2\ \text{kN}\)</div>
+        <div class="eq small">\((1 - C)P = 0.812(11.6) = 9.4\ \text{kN}\)</div>
+        <p class="gloss">With this presentation's steel joint, \(C = 0.188\). A real engine, with an aluminum head and a gasket in the grip, has its own, larger \(C\).</p>
+      </div>
+      <div class="frag a"><p>The bolt barely notices combustion; the gasket takes most of every pulse. That is why head gaskets leak long before head bolts break, and why a head is bolted to a specified preload.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Case study: Hyatt Regency">
+  <h2>Kansas City, July 17, 1981: two walkways fell into the hotel atrium</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d5dbe5;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: ABC News 20/20, July 1981, via postingoldtapes, <a href="https://youtu.be/gKojuChxNt8?t=44">1981 news report on the Hyatt Regency disaster</a>, 0:44 to 1:11.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>You saw this collapse in the Lecture 3 presentation. The fourth-floor walkway hung from the roof on steel rods; the second-floor walkway hung below it. The collapse killed 111 people, and two of the injured died later.</p>
+        <p class="mini">NBS Building Science Series 143 (1982), p. 1, <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf">report</a>.</p></div>
+      <div class="card"><p>The usual summary is that the bolts failed. The next three slides test that summary against the connection.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="One rod or two">
+  <h2>Q: One detail changed between the drawings and the building. What did it do to the fourth-floor connection?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l33-deck-hyatt-step1.png" alt="As designed, one continuous rod through both walkways; as built, two rods, the second one 102 millimeters along the beam">
+        <img class="frag" data-step="2" src="../../../assets/figures/l33-deck-hyatt-step2.png" alt="As designed, the nut presses up on the fourth-floor beam with W">
+        <img class="frag" data-step="3" src="../../../assets/figures/l33-deck-hyatt-step3.png" alt="As built, that nut presses up with 2W">
+        <img class="frag" data-step="4" src="../../../assets/figures/l33-deck-hyatt-step4.png" alt="Both free bodies: W as designed, 2W as built">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> As in Lecture 3, draw the free body of the fourth-floor box beam in each arrangement. What force does the upper nut press on it with? Commit before advancing.</p></div>
+      <p class="frag gloss" data-step="1">\(W\): the load each walkway puts on one hanger connection.</p>
+      <div class="frag a" data-step="4"><p>Designed: \(W\). Built: \(2W\), because the second-floor walkway now hangs from the fourth-floor beam. The rod above carries \(2W\) either way; the connection's load doubled.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="The doubled load, animated">
+  <h2>Q: Which part of the hanger connection had to carry the doubled load?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d5dbe5;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Tom Scott, <a href="https://youtu.be/VnvGwFegbC8?t=125">The Disaster That Changed Engineering: The Hyatt Regency Collapse</a>, 2:05 to 2:37.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The clip calls them bolted connections. The rod, the nut, the washer, or the beam?</p></div>
+      <div class="frag a"><p>The box beam that the nut and washer bore against. The next slide shows what it did.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="The rod pulled through">
+  <h2>The rod and nut held; the rod pulled through the box beam, whose capacity was below its dead load</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 470px">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l33-deck-hyatt-beam.png"
+        alt="A recovered fourth-floor box beam: the flanges torn open where the hanger rod pulled through"></div>
+      <p class="credit">Photo: Lee Lowery, Jr., <a href="https://commons.wikimedia.org/wiki/File:Hyatt_Regency_collapse_support.PNG">Hyatt Regency collapse support</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col">
+      <table>
+        <thead><tr><th>Fourth-floor connection 8UE, the most heavily loaded</th><th>kN</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:400">Dead load alone, as built</td><td class="num">84</td></tr>
+          <tr><td style="font-weight:400">Estimated mean ultimate capacity</td><td class="num">81</td></tr>
+          <tr class="frag"><td style="font-weight:400">Dead load plus the upper-bound live load at the collapse</td><td class="num">95</td></tr>
+          <tr class="frag"><td style="font-weight:400">Design load under the building code: dead plus code live load</td><td class="num">181</td></tr>
+        </tbody>
+      </table>
+      <p class="src">NBS Building Science Series 143 (1982), Section 10.2, pp. 243 to 244, which gives each value in kip and kN; <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf">report</a>.</p>
+      <div class="frag a"><p>The rod did not break and the nut did not strip: the washer bent the channel flanges and the rod pulled through the beam. The failure was in the connected member, and a free body of each interface after the change would have shown it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Sections 8-4, 8-5, 8-7 and 8-9 cover joint stiffness and load sharing</h2>
+  <div class="body">
+    <div class="col narrow">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a joint diagram on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3"><path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M58 190 H176"/><path d="M58 223 H176"/></g>
+        <path d="M235 320 L345 200" stroke="#166487" stroke-width="5"/>
+        <path d="M320 180 L370 320" stroke="#7252a6" stroke-width="5"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card blue reading"><b>Required: the stiffness of the bolt</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/306[data-uuid-1e41c714a81b48f8b511f205c8c0b2ec]!/4">Section 8-4, p. 448</a>, with Table 8-7 for the threaded length.</div>
+      <div class="card violet reading"><b>Required: the stiffness of the members</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/308[data-uuid-1e98eb2c914445f79c3cdf6b5b4e26bd]!/4">Section 8-5, p. 451</a>: the pressure cone, the stiffness of one frustum, and the members of one material.</div>
+      <div class="card amber reading"><b>Required: tension joints and the external load</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/312[data-uuid-8814e3a81c994b3a96da36048072cbeb]!/4">Section 8-7, p. 459</a>: the joint constant and the forces in the bolt and the members.</div>
+      <div class="card reading"><b>Required: the statically loaded tension joint with preload</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4">Section 8-9, p. 464</a>: the load factor, the separation factor and the recommended preload.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>The stiffer members take most of the load, as long as the preload keeps the faces together</h1>
+  <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;margin-top:22px;max-width:1180px">
+    <div class="card blue">
+      <p class="mini"><b>Bolt stiffness</b></p>
+      <div class="eq small">\(k_b = \dfrac{A_dA_tE}{A_dl_t + A_tl_d}\)</div>
+      <p class="mini">Shank and thread in series; \(l_d = L - L_T\) and \(l_t = l - l_d\) are their lengths inside the grip.</p>
+    </div>
+    <div class="card violet">
+      <p class="mini"><b>Members of one material</b></p>
+      <div class="eq small">\(k_m = \dfrac{0.5774\pi Ed}{2\ln\left(5\,\dfrac{0.5774l + 0.5d}{0.5774l + 2.5d}\right)}\)</div>
+      <p class="mini">Two cones of half-angle 30° from washer faces \(1.5d\) across; no gasket in the grip.</p>
+    </div>
+    <div class="card">
+      <p class="mini"><b>Joint constant</b></p>
+      <div class="eq small">\(C = \dfrac{k_b}{k_b + k_m}\)</div>
+      <p class="mini">The bolt's share of the external load \(P\) per bolt, while the joint is closed.</p>
+    </div>
+    <div class="card amber">
+      <p class="mini"><b>Bolt and members</b></p>
+      <div class="eq small">\(F_b = CP + F_i\)</div>
+      <div class="eq small">\(F_m = (1 - C)P - F_i\)</div>
+      <p class="mini">Valid while the faces touch, that is while \(F_m &lt; 0\).</p>
+    </div>
+    <div class="card green">
+      <p class="mini"><b>Separation</b></p>
+      <div class="eq small">\(P_0 = \dfrac{F_i}{1 - C}, \quad n_0 = \dfrac{F_i}{P(1 - C)}\)</div>
+      <p class="mini">The load per bolt that opens the joint, and the margin against it. Past \(P_0\), \(F_b = P\).</p>
+    </div>
+    <div class="card">
+      <p class="mini"><b>Load factor</b></p>
+      <div class="eq small">\(n_L = \dfrac{S_pA_t - F_i}{CP}\)</div>
+      <p class="mini">How many times \(P\) can grow before the bolt reaches its proof load. Valid only if \(n_L &lt; n_0\).</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">Check separation as well as the proof load: once the faces part, the bolt carries all of the load.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>

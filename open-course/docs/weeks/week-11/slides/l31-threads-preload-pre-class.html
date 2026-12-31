@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L31 pre-class: threads, torque and preload</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.slider{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;margin:4px 0}
+.slider label{font-size:18px}
+.slider input{width:100%;accent-color:var(--violet)}
+.slider output{font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:18px}
+.verdict{font-size:20px;font-weight:700;margin-top:4px}
+.verdict.holds{color:var(--green)}.verdict.slides{color:var(--amber)}
+.mini a{color:inherit}
+.gloss a{color:inherit}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Threads, torque and preload: what a wrench setting buys</h1>
+  <p class="sub">ME EN 372, Lecture 31, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <rect x="60" y="70" width="270" height="34" fill="#edf7fb" stroke="#14203f" stroke-width="3"/>
+    <rect x="60" y="104" width="270" height="34" fill="#edf7fb" stroke="#14203f" stroke-width="3"/>
+    <rect x="178" y="48" width="34" height="112" fill="#c9d3e0" stroke="#14203f" stroke-width="3"/>
+    <rect x="160" y="34" width="70" height="20" fill="#c9d3e0" stroke="#14203f" stroke-width="3"/>
+    <rect x="164" y="138" width="62" height="20" fill="#c9d3e0" stroke="#14203f" stroke-width="3"/>
+    <g stroke="#14203f" stroke-width="2"><path d="M178 146 L212 140"/><path d="M178 152 L212 146"/><path d="M178 158 L212 152"/></g>
+    <path d="M282 22 A 44 44 0 0 1 330 64" fill="none" stroke="#b84f32" stroke-width="4"/>
+    <path d="M330 64 L322 50 L338 52 Z" fill="#b84f32"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Lug nuts: the question">
+  <h2>Q: Of the 100 N·m on a lug nut, how much goes into stretching the stud?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l31-deck-lug-nuts-photo.jpg" alt="Lug nuts holding an alloy car wheel onto its hub"></div>
+      <p class="credit">Photo: juanster, <a href="https://commons.wikimedia.org/wiki/File:Lug-nuts.jpg">Lug-nuts</a>, CC BY 2.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A compact car's wheel nuts are tightened to about 100 N·m on M12 × 1.5 studs. What holds the wheel to the hub is the tension in each stud.</p></div>
+      <div class="q"><p><b>Q:</b> More than half, about half, or about a tenth of that torque? Pick one before advancing.</p></div>
+      <div class="frag a"><p>About a tenth. Roughly 90 percent of the torque is spent on friction, under the nut and in the threads. This deck derives that split and the clamp force the other tenth buys.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="What a joint needs from its bolt">
+  <h2>Q: A torque wrench reads torque. What does a bolted joint actually need from the bolt?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d5dbe5;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: TopTool, <a href="https://youtu.be/l9bXWozG_Rw?t=18">Understanding Preload: The Science of Bolted Joints</a>, 0:18 to 0:48.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Torque, tension or twist?</p></div>
+      <div class="frag a"><p>Tension. Torque is only a proxy for it, and a poor one, because friction takes most of the torque. So design the tension first and compute the wrench setting from it last.</p></div>
+      <p class="frag gloss">Preload \(F_i\): the tension in the bolt after tightening, before any external load is applied. The clamped parts carry the same force in compression.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Pitch, lead and mean diameter">
+  <h2>Pitch, lead and mean diameter describe a thread</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l31-deck-thread-step1.png" alt="A square-thread screw seen from the side, with its major diameter d">
+        <img class="frag" data-step="1" src="../../../assets/figures/l31-deck-thread-step2.png" alt="The pitch p, from one crest to the next">
+        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-thread-step3.png" alt="The mean diameter d_m, halfway up the thread">
+        <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-thread-step4.png" alt="The thread with its major diameter, pitch and mean diameter">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <p class="gloss" style="border-top:none">\(d\): major diameter, the size a bolt is named by (12 mm for an M12).</p>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(l = (\text{number of starts})\,p\)</div>
+        <p class="gloss">\(p\): pitch, crest to crest. \(l\): lead, how far the nut advances in one turn; \(l = p\) for a single-start thread.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(d_m = d - p/2\)</div>
+        <p class="gloss">\(d_m\): mean diameter of a square thread, where the thread load is taken to act.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4">Shigley Section 8-1, p. 434</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, p. 438</a></p>
+      </div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> A two-start thread has \(p = 5\) mm. How far does the nut advance per turn?</p></div>
+      <div class="frag a" data-step="4"><p>\(l = 2p = 10\) mm. Power screws often use several starts to move faster.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Unwrap one turn">
+  <h2>Unwrapped, one turn of thread is a block pushed up a slope</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l31-deck-incline-step1.png" alt="One turn of thread unwrapped into a slope: base pi d_m, rise l, angle lambda">
+        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-incline-step2.png" alt="Raising: the load F, the normal force N, friction f N down the slope, and the push P_R">
+        <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-incline-step3.png" alt="Lowering: friction f N now acts up the slope, and P_L pulls the other way">
+        <img class="frag" data-step="4" src="../../../assets/figures/l31-deck-incline-step4.png" alt="The lowering free body">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(\tan\lambda = \dfrac{l}{\pi d_m}\)</div>
+        <p class="gloss">\(\lambda\): lead angle, the slope of the unwrapped thread.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sum F_H = P_R - N\sin\lambda - fN\cos\lambda = 0\)</div>
+        <div class="eq small">\(\sum F_V = -F - fN\sin\lambda + N\cos\lambda = 0\)</div>
+        <p class="gloss">\(F\): the axial load. \(N\): normal force on the thread. \(f\): thread friction coefficient. \(P_R\): the push that raises the load, from the torque on the screw.</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <p class="gloss" style="border-top:none">Lowering reverses the friction, so every \(fN\) term changes sign and \(P_L\) replaces \(P_R\).</p>
+      </div>
+      <p class="frag src" data-step="4"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Raising and lowering torque">
+  <h2>Eliminating N gives the torque to raise the load and the torque to lower it</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 540px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l31-deck-incline-raise.png"
+        alt="The raising free body on the unwrapped thread"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col">
+      <div class="frag eqblock">
+        <div class="eq small">\(P_R = \dfrac{F(\sin\lambda + f\cos\lambda)}{\cos\lambda - f\sin\lambda} = \dfrac{F\left[(l/\pi d_m) + f\right]}{1 - (fl/\pi d_m)}\)</div>
+        <p class="gloss">Solve the vertical balance for \(N\), substitute, then divide through by \(\cos\lambda\) and use \(\tan\lambda = l/(\pi d_m)\).</p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq">\(T_R = P_R\dfrac{d_m}{2} = \dfrac{Fd_m}{2}\left(\dfrac{l + \pi f d_m}{\pi d_m - fl}\right)\)</div>
+        <p class="gloss">\(T_R\): torque to raise the load. \(P_R\) acts at the mean radius \(d_m/2\).</p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq">\(T_L = \dfrac{Fd_m}{2}\left(\dfrac{\pi f d_m - l}{\pi d_m + fl}\right)\)</div>
+        <p class="gloss">\(T_L\): torque to lower the load, from the lowering balance the same way.</p>
+        <p class="gloss">Both are for a square thread. For an Acme or trapezoidal thread, replace \(f\) by \(f\sec\alpha\), with \(\alpha\) half the thread angle.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Self-locking">
+  <h2>Q: When does a screw hold its load with no torque on it at all?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l31-deck-incline-lower.png"
+        alt="The lowering free body on the unwrapped thread"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Look at the numerator of \(T_L\). When must you turn the handle to lower the load, rather than hold it back?</p></div>
+      <div class="frag a" data-step="1"><p>When \(T_L &gt; 0\), which needs \(\pi f d_m &gt; l\):</p>
+        <div class="eq">\(f &gt; \tan\lambda\)</div>
+        <p>The screw is then self-locking: the load cannot turn it. If \(T_L &lt; 0\), the load spins the screw down on its own.</p></div>
+      <p class="frag src" data-step="1"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a></p>
+      <div class="frag card" data-step="2"><p>The friction that holds the load is the same friction that costs torque on the way up. A car jack is meant to be inefficient.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="A screw jack's torque">
+  <h2>A screw jack lifting 5 kN on a 25 mm square thread takes 15.5 N·m to turn</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="card"><p>A screw jack. Square thread, \(d = 25\) mm, \(p = 5\) mm, single start, so \(l = 5\) mm and \(d_m = 22.5\) mm. \(F = 5\) kN, \(f = f_c = 0.08\), collar mean diameter \(d_c = 35\) mm.</p></div>
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l31-deck-jack-budget-step1.png" alt="Of the torque to raise the load, 3.98 newton meters is the useful lift">
+        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-jack-budget-step2.png" alt="Thread friction adds 4.55 newton meters, for T R of 8.53 at the thread">
+        <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-jack-budget-step3.png" alt="Collar friction adds 7.00 newton meters, for T R plus T c of 15.5 in all">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w11.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> How much of the torque on the screw actually lifts the load?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(T_0 = \dfrac{Fl}{2\pi} = \dfrac{5000(0.005)}{2\pi} = 3.98\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(T_0\): the raising torque with no friction at all (\(f = f_c = 0\)).</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="gloss" style="border-top:none">The raising-torque equation gives \(T_R = 8.53\) N·m at the thread, of which 4.55 N·m is friction.</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(T_c = \dfrac{Ff_cd_c}{2} = 7.00\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(T_c\): friction torque of the collar, the thrust face the screw bears on.</p>
+      </div>
+      <div class="frag a" data-step="4"><p>About a quarter. The efficiency is \(e = T_0/(T_R + T_c) = 3.98/15.5 = 0.26\), and the collar alone takes more than the lift.</p></div>
+      <p class="frag src" data-step="4"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Does it hold the load?">
+  <h2>Q: Let go of the handle. Does this screw hold its 5 kN?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l31-deck-incline-lower.png"
+        alt="The lowering free body on the unwrapped thread"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The screw jack on the last slide, with \(f = 0.08\). Does it hold, and with how much to spare?</p></div>
+      <div class="frag eqblock">
+        <div class="eq">\(\tan\lambda = \dfrac{l}{\pi d_m} = \dfrac{5}{\pi(22.5)} = 0.0707\)</div>
+      </div>
+      <div class="frag a"><p>Yes: \(f = 0.08 &gt; 0.0707\), so it is self-locking, with only 13 percent to spare. Lowering takes \(T_L = 0.52\) N·m at the thread plus the collar's 7.00.</p></div>
+      <div class="frag card"><p>A thin margin: oil on the thread or vibration could let the load creep down.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="A 3D printer's lead screw">
+  <h2>Q: Does a 3D printer's gantry slide down its lead screw when the motor lets go?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 360px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l31-deck-lead-screw.png"
+        alt="A vertical lead screw turned by a motor, with a nut carrying the gantry and its weight F"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col">
+      <div class="q"><p><b>Q:</b> Two lead screws of 8 mm diameter, one with a 2 mm lead and one with an 8 mm lead. Which holds the gantry with the power off? Decide, then try both on the sliders.</p></div>
+      <div class="card">
+        <div class="slider"><label>lead, \(l\)</label><input id="l31-lead" type="range" min="1" max="12" step="0.5" value="2"><output id="l31-lead-out">2 mm</output></div>
+        <div class="slider"><label>friction, \(f\)</label><input id="l31-f" type="range" min="0.05" max="0.30" step="0.01" value="0.15"><output id="l31-f-out">0.15</output></div>
+        <div class="readout" style="margin-top:8px">
+          <div id="l31-tanlam"></div><div id="l31-e"></div>
+          <div id="l31-tr"></div><div id="l31-tl"></div>
+        </div>
+        <p class="verdict" id="l31-verdict"></p>
+      </div>
+      <p class="mini">\(d_m = 7\) mm and \(F = 20\) N of gantry, both assumed. The thread is metric trapezoidal, so \(f\) becomes \(f\sec\alpha\) with \(\alpha = 15^\circ\), half its 30° thread angle (an Acme thread has \(\alpha = 14.5^\circ\)). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a>.</p>
+      <div class="frag a"><p>The 2 mm lead holds: \(\tan\lambda = 0.091\) is below \(f\sec\alpha = 0.155\). The 8 mm lead, a four-start thread, slides: \(\tan\lambda = 0.364\), so with the power off the gantry's weight turns the screw.</p></div>
+      <p class="mini">In class: a scissor jack lifts 20 kg, and its measured torque and its grip when released test these equations.</p>
+    </div>
+  </div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var lead = document.getElementById("l31-lead"), fr = document.getElementById("l31-f");
+    var dm = 7, F = 20, sec = 1 / Math.cos(15 * Math.PI / 180);
+    function tex(id, s) { try { katex.render(s, document.getElementById(id)); } catch (e) { document.getElementById(id).textContent = s; } }
+    function update() {
+      var l = parseFloat(lead.value), f = parseFloat(fr.value), fs = f * sec;
+      document.getElementById("l31-lead-out").textContent = l + " mm";
+      document.getElementById("l31-f-out").textContent = f.toFixed(2);
+      var TR = F * dm / 2 * (l + Math.PI * fs * dm) / (Math.PI * dm - fs * l);
+      var TL = F * dm / 2 * (Math.PI * fs * dm - l) / (Math.PI * dm + fs * l);
+      var e = F * l / (2 * Math.PI * TR);
+      tex("l31-tanlam", "\\tan\\lambda = " + (l / (Math.PI * dm)).toFixed(3));
+      tex("l31-e", "e = " + Math.round(100 * e) + "\\%");
+      tex("l31-tr", "T_R = " + TR.toFixed(0) + "\\ \\text{N}\\cdot\\text{mm}");
+      tex("l31-tl", "T_L = " + TL.toFixed(0).replace("-", "-") + "\\ \\text{N}\\cdot\\text{mm}");
+      var v = document.getElementById("l31-verdict");
+      if (TL > 0) { v.textContent = "It holds: lowering takes torque from the motor."; v.className = "verdict holds"; }
+      else { v.textContent = "It slides down: the weight turns the screw by itself."; v.className = "verdict slides"; }
+    }
+    [lead, fr].forEach(function (s) {
+      s.addEventListener("input", update);
+      s.addEventListener("keydown", function (e) { e.stopPropagation(); });
+    });
+    update();
+  });
+  </script>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="From screws to bolts: K">
+  <h2>For a bolt, the same torque balance collapses into \(T = K F_i d\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l31-deck-k-budget-step1.png" alt="Friction under the nut face: 0.094 of K">
+        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-k-budget-step2.png" alt="Thread friction adds 0.079">
+        <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-k-budget-step3.png" alt="Only 0.023 of K stretches the bolt; K is 0.20 in all">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq">\(T = K F_i d\)</div>
+        <p class="gloss">\(T\): wrench torque. \(K\): torque coefficient. \(F_i\): preload. \(d\): nominal diameter.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4">Shigley Section 8-8, p. 461</a></p>
+      </div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(K = \dfrac{d_m}{2d}\left(\dfrac{\tan\lambda + f\sec\alpha}{1 - f\tan\lambda\sec\alpha}\right) + 0.625f_c\)</div>
+        <p class="gloss">The raising torque with a collar, divided by \(F_i d\). \(d_m\): the pitch diameter, 10.86 mm here. \(\alpha = 30^\circ\): half the thread angle. \(f_c\): friction under the nut face, whose mean diameter \(1.25d\) gives the \(0.625\). Here an M12 × 1.75 with \(f = f_c = 0.15\).</p>
+      </div>
+      <div class="frag a" data-step="3"><p>Only \(l/(2\pi d) = 0.023\) of \(K = 0.20\) stretches the bolt. The other 88 percent is friction, under the nut face and in the threads.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="The lug nut, answered">
+  <h2>100 N·m on a dry, zinc-plated M12 stud gives 41.7 kN of preload</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l31-deck-lug-preload-step1.png" alt="Zinc-plated, K equals 0.20: preload 41.7 kilonewtons">
+        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-lug-preload-step2.png" alt="The same 100 newton meters: 27.8, 41.7, 46.3 and 69.4 kilonewtons for K of 0.30, 0.20, 0.18 and 0.12">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(F_i = \dfrac{T}{Kd} = \dfrac{100}{0.20(0.012)} = 41.7\ \text{kN}\)</div>
+        <p class="gloss">Given \(K\) from Table 8-15, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4">Shigley Section 8-8, p. 461</a>: 0.30 with a black finish, 0.20 zinc-plated, 0.18 lubricated, 0.12 with anti-seize.</p>
+      </div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> Same 100 N·m, but with anti-seize on the studs. Same clamp force?</p></div>
+      <div class="frag a" data-step="2"><p>No: \(K = 0.12\) gives 69.4 kN, two-thirds more than dry, from the same wrench setting. A torque spec holds only for the thread and surface condition it was written for.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Torque on a reused bolt">
+  <h2>On a reused dry bolt, the table's torque gave 30 percent of the clamp it promised</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d5dbe5;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Fastenal, <a href="https://youtu.be/WyjluDk1IZQ?t=109">Torque Tension Testing: Cheetos Training</a>, 1:49 to 2:27.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>From the clip: a 3/8 in grade 5 bolt in a tension tester. The torque table says 31 lbf·ft gives 5,000 lbf of clamp. On the reused, dry bolt it gave 1,500 lbf.</p></div>
+      <div class="q"><p><b>Q:</b> What value of \(K\) does each result imply?</p></div>
+      <div class="frag a"><p>\(K = T/(F_id)\): the table assumes \(K = 0.20\). The reused bolt needed 60 lbf·ft to reach 5,000 lbf (\(K = 0.38\)), and at the table's 31 lbf·ft it behaved like \(K = 0.66\). Worn, dry threads raised the friction, and the wrench cannot tell.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Choosing the preload">
+  <h2>Choose the preload from the proof load; the wrench setting comes last</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 480px">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l31-deck-preload-order-step1.png" alt="Choose the bolt: M10 by 1.5, class 10.9">
+        <img class="frag" data-step="1" src="../../../assets/figures/l31-deck-preload-order-step2.png" alt="Proof load 48.1 kilonewtons">
+        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-preload-order-step3.png" alt="Preload 36.1 kilonewtons">
+        <img class="frag" data-step="4" src="../../../assets/figures/l31-deck-preload-order-step4.png" alt="Wrench setting 72 newton meters">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w11.py.</p>
+    </div>
+    <div class="col">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(F_p = A_tS_p\)</div>
+        <p class="gloss">\(F_p\): proof load. \(A_t\): tensile-stress area, given as 58.0 mm² for M10 × 1.5 in Table 8-1, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4">Section 8-1, p. 434</a>. \(S_p\): proof strength, the stress a bolt carries without a permanent set, given as 830 MPa for property class 10.9 in Table 8-11, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4">Section 8-6, p. 455</a>.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(F_i = 0.75F_p\) nonpermanent, \(\ 0.90F_p\) permanent</div>
+        <p class="gloss">Nonpermanent: a joint that will be taken apart again.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4">Shigley Section 8-9, p. 464</a></p>
+      </div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> This M10 holds a cover that is removed for service. What wrench torque should the drawing give, dry and zinc-plated?</p></div>
+      <div class="frag a" data-step="4"><p>\(T = KF_id = 0.20(36.1 \times 10^3)(0.010) = 72\ \text{N}\cdot\text{m}\), and the drawing states the surface condition with it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Sections 8-1, 8-2, 8-8 and 8-9 cover threads, power screws and preload</h2>
+  <div class="body">
+    <div class="col narrow">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a thread profile on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3"><path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M58 190 H176"/><path d="M58 223 H176"/></g>
+        <path d="M240 260 L262 230 L284 260 L306 230 L328 260 L350 230 L372 260" fill="none" stroke="#b84f32" stroke-width="4"/>
+        <path d="M240 290 H372" stroke="#14203f" stroke-width="4"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card blue reading"><b>Required: thread standards and definitions</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4">Section 8-1, pp. 434 to 437</a>, with Table 8-1 for the tensile-stress areas.</div>
+      <div class="card violet reading"><b>Required: the mechanics of power screws</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, pp. 438 to 445</a>: the raising and lowering torques, self-locking, the collar and the efficiency.</div>
+      <div class="card amber reading"><b>Required: relating bolt torque to bolt tension</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4">Section 8-8, pp. 461 to 463</a>, with Table 8-15 for \(K\).</div>
+      <div class="card reading"><b>Required: the preload targets</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4">Section 8-9, p. 464</a>, as far as the recommended preload. Optional: bolt strength, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4">Section 8-6, pp. 455 to 458</a>, with the proof strengths in Table 8-11.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Design the tension; friction decides how much torque it costs</h1>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin-top:22px;max-width:1180px">
+    <div class="card blue">
+      <p class="mini"><b>Raising and lowering torque</b></p>
+      <div class="eq small">\(T_R = \dfrac{Fd_m}{2}\left(\dfrac{l + \pi f d_m}{\pi d_m - fl}\right)\)</div>
+      <div class="eq small">\(T_L = \dfrac{Fd_m}{2}\left(\dfrac{\pi f d_m - l}{\pi d_m + fl}\right)\)</div>
+      <p class="mini">Torque at the thread to move the load \(F\) against itself or with itself. Square thread; for Acme or trapezoidal, \(f\sec\alpha\) in place of \(f\).</p>
+    </div>
+    <div class="card amber">
+      <p class="mini"><b>Collar torque</b></p>
+      <div class="eq small">\(T_c = \dfrac{Ff_cd_c}{2}\)</div>
+      <p class="mini">Friction at a thrust collar of mean diameter \(d_c\). Add it to \(T_R\) or \(T_L\).</p>
+    </div>
+    <div class="card violet">
+      <p class="mini"><b>Self-locking</b></p>
+      <div class="eq small">\(f &gt; \tan\lambda = \dfrac{l}{\pi d_m}\)</div>
+      <p class="mini">The load cannot turn the screw by itself. \(l\): the lead, not the pitch, for a thread with several starts.</p>
+    </div>
+    <div class="card">
+      <p class="mini"><b>Efficiency</b></p>
+      <div class="eq small">\(e = \dfrac{T_0}{T_R + T_c}, \quad T_0 = \dfrac{Fl}{2\pi}\)</div>
+      <p class="mini">The share of the input torque that lifts the load. A self-locking square thread stays below one half.</p>
+    </div>
+    <div class="card green">
+      <p class="mini"><b>Torque and preload</b></p>
+      <div class="eq small">\(T = KF_id\)</div>
+      <p class="mini">The wrench setting for a preload \(F_i\) on a bolt of diameter \(d\). \(K\): torque coefficient, 0.20 zinc-plated, from Table 8-15. About 90 percent of \(T\) is friction.</p>
+    </div>
+    <div class="card">
+      <p class="mini"><b>Proof load and preload target</b></p>
+      <div class="eq small">\(F_p = A_tS_p, \quad F_i = 0.75F_p\)</div>
+      <p class="mini">For a joint taken apart again; \(0.90F_p\) for a permanent one. \(A_t\): tensile-stress area. \(S_p\): proof strength.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">Choose the preload from the proof load first; the wrench setting comes last, with its surface condition.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>
