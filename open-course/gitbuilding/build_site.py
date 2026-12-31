@@ -478,8 +478,8 @@ def outcome_view(manifest: dict, built: set, thumbs: dict) -> str:
 # a stable short anchor (sec-8, field-labs, ...) that the course schedule and
 # the deck specs can deep-link without depending on heading wording.
 # ---------------------------------------------------------------------------
-EVERYDAY_SRC = REPO / "Additional Resources" / "everyday-examples" / "README.md"
-EVERYDAY_IMG_SRC = REPO / "Additional Resources" / "everyday-examples" / "sources"
+EVERYDAY_SRC = REPO / "everyday-examples" / "README.md"
+EVERYDAY_IMG_SRC = REPO / "everyday-examples" / "sources"
 
 EVERYDAY_CSS = """
 body{font:400 1.02rem/1.55 Georgia,'Times New Roman',serif;color:#222;margin:0;}
@@ -1140,7 +1140,8 @@ def main() -> int:
     publish_schedule_thumbs()
     copy_static()
 
-    build_review_decks()
+    if (REPO / "scripts" / "ppt" / "spec_to_html.py").exists():
+        build_review_decks()
     thumbs = copy_thumbnails(manifest, built)
     (SITE / "index.html").write_text(
         landing_page(manifest, built, thumbs), encoding="utf-8"
