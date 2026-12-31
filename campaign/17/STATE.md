@@ -48,15 +48,28 @@ finished and checked.
   docs/index.md, docs/weeks/index.md, docs/topics/index.md, docs/instructors/**,
   ledger site/weeks/topics/instructors. #16 cold read, pushes nothing.
 - The runs were told nobody edits mkdocs.yml, hooks/, tools/, requirements.txt,
-  pages-workflow.yml.
+  pages-workflow.yml. This campaign does edit tools/, mkdocs.yml and
+  gitbuilding/build_site.py (shared infrastructure nobody owns).
 - Unowned, so ours now: docs/weeks/week-02/** (incl. Lab 2), docs/activities/**,
   docs/assets/ (new files only), ledger/week-02.csv, lab-02.csv, activities.csv.
+
+## Steering from sgbaird (read the thread every hour)
+
+- 13:34 UTC Dec 31: Pages is ON at https://me-en-372.github.io/me-en-372-student-template/
+  and rebuilds on every push to `open-course` (`.github/workflows/pages.yml`),
+  so whatever merges is live within minutes: check first. Ignore "do not turn
+  on Pages". The everyday-examples guide and `scripts/math_markdown.py` were
+  added. List anything else a page needs that is missing, in the thread.
+  Fix the two broken links (week-07 lectures -> /lab-07-combined-loading/,
+  Lab 11 tutorial -> 02-stage-b-part-1-...html) and add a link check to the
+  site build. PR #25 edits README.md and adapt.md: keep the new wording about
+  the live site. Photoelasticity links will follow in the thread.
 
 ## Plan
 
 1. [leg 1] STATE.md, draft PR.
 2. [leg 1] Week 2 interactive pieces in the L3 and L4 decks, shared engine in
-   `docs/assets/interactive/`, progress/seed/export/import/reset, no-JS
+   `docs/assets/deck/`, progress/seed/export/import/reset, no-JS
    fallback, Playwright tests + screenshots, seed sweep checked by a script.
 3. [leg 1] JS vs Pyodide/PyScript measurement (throttled load, offline, LOC).
 4. [leg 1] Drafts of hosting-options, assistant-options, demos-to-film in
@@ -69,3 +82,41 @@ finished and checked.
 ## Log
 
 - Leg 1 (2026-12-31, from 13:03 UTC): started.
+- Leg 1 done and checked (branch at or after 0d9b36e):
+  - Shared deck engine `docs/assets/deck/deck.js|css`: slide view, page view
+    (phones; also the layout with scripts off), progress in localStorage key
+    `me-en-372-open-course` with export/import/reset, problem number 0-9999,
+    resume toast, `Deck.piece()` API. The progress button sits on the title
+    slide and after the last slide (a floating one covered text on phones).
+  - Week 2 pieces in `docs/weeks/week-02/slides/week02-pieces.js`: L3 belt
+    (predict), critical section (seeded, decide), own shaft (seeded), books
+    (predict); L4 arm tool check (seeded, decide), sorter (saved).
+  - `check_week02.py`: 80 checks, 0 mismatches, incl. all 10,000 seeds and a
+    Node-vs-Python comparison (`checks/week02_pieces_ref.py`, `dump_pieces.js`).
+  - `checks/test_week02_pieces.py` (Playwright): desktop keyboard, phone touch
+    portrait+landscape, scripts off, offline: all pass.
+  - Runtime comparison in PATTERN.md ("Interactive pieces"), from
+    `tools/interactive/measure_runtimes.py`: JS 0.6 s / 0.04 MB on a phone,
+    Pyodide 38.8 s / 6.25 MB, PyScript+Pyodide 39.7 s, PyScript+MicroPython
+    2.4 s / 0.24 MB; Python runtimes fail offline. Decision: plain JS.
+  - Course pages show "Pick up where you left off" (`docs/javascripts/progress.js`).
+  - Chalk and taffy clips embedded (question first, answer collapsed) on
+    `weeks/week-02/lab-2.md` and `activities/chalk-tootsie-roll-failure-lab.md`.
+  - Drafts in `campaign/17/drafts/`: hosting-options.md (recommends GitHub
+    Pages; Material for MkDocs ends 2027-05-05, Zensical lacks hooks),
+    assistant-options.md + assistant_costs.py (prices checked against the live
+    pricing page 2026-12-31; Claude Sonnet 5.6 exists), demos-to-film.md.
+  - Link check: `tools/check_links.py`, run by `gitbuilding/build_site.py` at
+    the end of a full build (the Pages workflow's tutorial step), so a broken
+    link fails the deploy. Found 77 broken; fixed 31 (site-absolute tutorial
+    links made relative in build_site.py, GitBuilding "missing" links in
+    unowned tutorials, ruler-buckling PDF links). The other 46 are listed in
+    `tools/known-broken-links.txt` with reasons (files owned by #19, #21,
+    #22, #24, #27, plus two files missing from the repo, asked for in the
+    thread). Fresh CI-style build: 0 broken, 46 known.
+- Leg 1 checks to rerun before any merge: `python tools/check_open_course.py`,
+  `python docs/weeks/week-02/checks/check_week02.py`,
+  `python docs/weeks/week-02/checks/test_week02_pieces.py`, and the full
+  build `mkdocs build -d ../_site && (cd gitbuilding && python build_site.py
+  --skip-pdf --skip-bom-check)` in a scratch copy (the build writes `_site/`
+  folders that are not gitignored).
