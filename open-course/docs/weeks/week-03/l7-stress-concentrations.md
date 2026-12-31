@@ -49,6 +49,45 @@ The charts in Shigley [Table A-15, p. 1060][TA-15], cover one shape and one
 type of load each: compute the ratios on the chart's axes, read $K_t$ from the
 curve, and multiply the nominal stress the chart names.
 
+## Photoelasticity: seeing the peak
+
+A photoelastic plastic, seen between two crossed polarizing filters, shows
+colored bands, called fringes, wherever it carries stress. Along each band the
+difference between the two in-plane principal stresses is constant, and each
+further band marks a larger difference, so where the bands crowd together the
+stress rises quickly. At an edge with no load on it, one principal stress is
+zero, so there the bands measure the stress along the edge itself. The bands
+at the clamp's jaws in both clips come from the jaws, which press on a small
+patch; they fade within about one width of the plate.
+
+**A notch.** A clear strip with a semicircular notch in each edge is loaded at
+its ends by a clamp. Before you play the clip, predict where the bands will
+crowd most tightly as the load grows.
+
+<iframe style="width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0;" src="https://www.youtube-nocookie.com/embed/JPdHLSSYpQc" title="Photoelasticity: stress concentration at a notch, BYU Machine Design" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+*[Photoelasticity: stress concentration at a notch](https://youtu.be/JPdHLSSYpQc),
+BYU Machine Design. The clip is slowed down and plays in a loop.*
+
+??? note "Answer"
+    At the root of each notch. The stress flows around the notches and crowds
+    at their edges, as it does at the hole in Example 1.
+
+**A fillet.** A plate that steps from a wide section to a narrow one is loaded
+the same way. Before you play the clip, predict whether the highest stress is
+in the narrow section, away from the step, or at the step itself.
+
+<iframe style="width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0;" src="https://www.youtube-nocookie.com/embed/vhfmSxrq-pg" title="Photoelasticity: stress at a fillet, BYU Machine Design" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+*[Photoelasticity: stress at a fillet](https://youtu.be/vhfmSxrq-pg), BYU
+Machine Design. Parts of the clip are silent on purpose.*
+
+??? note "Answer"
+    At the step, in the fillet where the narrow section meets the shoulder.
+    Away from the step the narrow section carries its nominal stress; at the
+    fillet the peak is $K_t$ times that nominal stress, and a smaller fillet
+    radius makes it larger.
+
 ## The equations
 
 **Stress-concentration factor, normal stress:**
