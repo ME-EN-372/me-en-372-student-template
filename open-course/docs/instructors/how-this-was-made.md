@@ -17,7 +17,7 @@ The open copy was made in two steps:
    `fall-2026-as-taught`.
 2. **Revised.** The same pages are being rewritten against a written list of
    [revision goals](https://github.com/ME-EN-372/me-en-372-student-template/blob/open-course/open-course/REVISION-GOALS.md),
-   again mostly by AI agents, each change in a public pull request. A checker
+   again mostly by AI agents, in public commits and pull requests. A checker
    in the repository rejects a revised page that uses phrasing the
    [style guide](https://github.com/ME-EN-372/me-en-372-student-template/blob/open-course/open-course/STYLE.md)
    bans, links into a private system, or has no row in the review ledger.

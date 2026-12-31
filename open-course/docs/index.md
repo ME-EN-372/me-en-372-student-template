@@ -21,8 +21,8 @@ components.
 ## How the site is organized
 
 - **[By week](weeks/index.md):** the semester in order. Each week has its
-  lectures, homework with the key, its lab with the tutorial and the key, and
-  any extra resources.
+  lectures and, when the week had them, its homework with the key, its lab
+  with the tutorial and the key, and extra resources.
 - **[By topic](topics/index.md):** the same material grouped by subject, with
   the Shigley sections each topic follows.
 - **[Design project](project/index.md):** the product teardown project and its
