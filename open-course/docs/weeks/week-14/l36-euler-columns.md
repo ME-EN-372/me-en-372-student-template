@@ -51,10 +51,10 @@ column buckles (N); $E$ the modulus of elasticity (MPa); $I$ the second moment
 of area about the axis the column bends about (mm⁴); $l$ the length between
 the supports (mm); $A$ the cross-sectional area (mm²); $k$ the **radius of
 gyration** (mm); $l/k$ the **slenderness ratio**; $C$ the **end-condition
-constant**. Shigley uses $k$ and $C$ here; on the
-[notation page](../../course/notation.md) $k$ alone is a stiffness and $C$ the
-center of Mohr's circle, so in this week $k$ and $C$ mean only these two
-column quantities.
+constant**. Shigley uses $k$ and $C$ here, and so does the
+[notation page](../../course/notation.md): a stiffness always carries a
+subscript ($k_b$, $k_m$), and in this week $C$ is never the center of Mohr's
+circle.
 
 Three things follow from the formula:
 
