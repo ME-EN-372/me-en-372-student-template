@@ -106,7 +106,8 @@ $i$ counts the load levels.
 | $b$, $h$, $t$; $b_i$, $h_i$ | width and depth of a rectangular section, $h$ in the plane of bending; thickness of a wall or plate; inside width and depth of a rectangular tube | mm | Week 3, L5 | same |
 | $w$ | width of a plate in a stress-concentration chart, as in $d/w$ | mm | Week 3, L7 | same ([Table A-15, p. 1060][TA-15]) |
 | $c$ | distance from the neutral axis to the outer fiber | mm | Week 3, L5 | same ([§3-10, p. 114][S3-10]) |
-| $I$, $J$; $I_{\min}$ | second moment of area; polar second moment of area; the smallest $I$ of the case the page names (a section's weak-axis value for buckling, or the least value that meets a deflection limit) | mm⁴ | Week 3, L5; Week 1, L2; Week 14, L37 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
+| $I$, $J$ | second moment of area; polar second moment of area | mm⁴ | Week 3, L5; Week 1, L2 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
+| $I_x$, $I_y$; $I_{\text{net}}$; $I_{\min}$ | second moment about the x or the y axis; second moment of the section left at a hole; the smallest second moment of the case the page names (a section's weak-axis value for buckling, or the least value that meets a deflection limit) | mm⁴ | Week 13, Lab 13; Week 1, Lab 1; Week 14, L37 | a subscript names the axis in Shigley too ([§3-10, p. 114][S3-10]); $I_{\text{net}}$ and $I_{\min}$ are course symbols |
 | $Q$, $Z$ | first moment of area, for transverse shear; section modulus $I/c$ | mm³ | Week 3, L6; Week 3, L5 | same |
 | $k$ | radius of gyration of a column's section, $k = \sqrt{I/A}$ | mm | Week 13, Lab 13; Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
 
@@ -176,6 +177,7 @@ $i$ counts the load levels.
 | $r_i$, $r_o$ | inside and outside radius of a cylinder, a hub or a curved beam; in a fit, $r_i$ is the shaft's bore (0 if solid) | mm | Week 4, L10; Week 10, L27 | same |
 | $\sigma_t$, $\sigma_r$, $\sigma_l$ | tangential (hoop), radial and longitudinal stress | MPa | Week 4, L10; Week 10, L27 | same |
 | $R$ (fit) | interface radius of a press or shrink fit | mm | Week 11, L29 | same ([§3-16, p. 144][S3-16]) |
+| $F_n$ | normal force on a fit's interface, $F_n = 2\pi R l p$ | N | Week 11, Lab 11 | course symbol |
 | $\delta_o$, $\delta_i$, $\delta_d$ | growth of the hub's bore; change of the shaft's radius (negative); diametral interference $2\delta$ | mm | Week 11, L29 | same |
 | $E_o$, $\nu_o$; $E_i$, $\nu_i$ | modulus and Poisson's ratio of the outer member (the hub) and of the inner member (the shaft) of a fit | GPa, none | Week 11, L29 | same |
 | $f$ (friction) | coefficient of friction | none | Week 11, L29 | same |
