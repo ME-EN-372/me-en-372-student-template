@@ -132,7 +132,7 @@ read.
    is largest, so this check uses the peak hoop stress, at the bore.
 6. The gauge is on the outside, where the hoop stress is smallest: the
    thick-wall equations above give 98.2 MPa there, so the average, 99.0 MPa,
-   is the closer thin-wall value.
+   is the closer thin-wall value. With it,
    $\epsilon_t = \dfrac{\sigma_t - \nu\,\sigma_l}{E} = \dfrac{99.0 - 0.29(49.5)}{207\,000} = 409 \times 10^{-6}$,
    that is 409 microstrain.
 7. **Result: $n = 3.99$ against yielding; the girth weld carries
