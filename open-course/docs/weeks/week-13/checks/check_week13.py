@@ -162,6 +162,13 @@ check("Deck summary: about half the life", DECK, "so 25 percent more load leaves
 second("Deck bearing ratio from logs: 3 log(1/1.25)", math.exp(3 * math.log(1 / 1.25)),
        (1 / 1.25) ** 3)
 
+# ------------------------------ statement tightened after the independent check
+phi20, mG = math.radians(20), 60 / 15
+Nmin = 2 / ((1 + 2 * mG) * math.sin(phi20) ** 2) * (mG + math.sqrt(mG ** 2 + (1 + 2 * mG) * math.sin(phi20) ** 2))
+second("L35 Ex1 smallest pinion for 4:1 without interference is 16 teeth", math.ceil(Nmin), 16)
+check("L35 Ex1 fifteen teeth are one fewer than needed", L35, "(Fifteen such teeth are one fewer",
+      15, math.ceil(Nmin) - 1, 0)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<44} {'written':>10} {'computed':>12}  result")

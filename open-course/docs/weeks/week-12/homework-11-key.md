@@ -98,6 +98,11 @@ whether the cap stays clamped at the peak pull.
 - Endurance strength used directly on $A_t$: "threads rolled" and "a fully
   corrected endurance strength $S_e = 162$ MPa", so no further $K_f$ or
   Marin factors ([§8-11, p. 468][S8-11]).
+- Load line from the preload: "The bolts keep their preload as the pull
+  comes and goes", so each bolt's stress cycles up from $\sigma_i$ and the
+  load line starts at $\sigma_i$ ([§8-11, p. 468][S8-11]). A load line from
+  the origin, which ignores the preload, gives $n_f = 1.32$ and the wrong
+  verdict.
 - Criteria: "infinite life with a Goodman fatigue factor of safety of at
   least 1.5", and "the cap must stay clamped to the rod at the peak pull",
   that is $P < P_0$.

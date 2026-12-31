@@ -165,7 +165,8 @@ and the fatigue check of Example 2 comes next.
 **Given.** The arbor runs in two ball bearings whose centers are 102 mm
 apart. The V-belt pulley is overhung 25 mm beyond bearing B, and the belt
 pulls on it with $P = 600$ N (both strands together, in one direction). The
-blade's forces are small next to the belt pull and are neglected. At full
+blade is outboard of bearing A, so the torque passes the fillet; the blade's
+forces are small next to the belt pull and are neglected. At full
 load the arbor carries a steady torque $T = 3.0$ N m. The section checked is
 the shoulder fillet 10 mm inboard of bearing B, where the shaft steps from
 $d = 20$ mm to $D = 24$ mm with a fillet radius $r = 1.6$ mm, so $D/d = 1.2$
@@ -217,7 +218,7 @@ its stiffness and its bearings more than by its strength.
 
 **1.** In Example 1, $\tau_{max}$ came out equal to the radius $R$ of Mohr's
 circle. Show that this holds at every point on the surface of a shaft,
-whatever its loads.
+whatever axial, bending and torsional loads it carries.
 
 ??? note "Answer"
     On the surface $\sigma_y = 0$, so

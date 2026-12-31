@@ -171,11 +171,13 @@ stress $\sigma_i$. Drawn by [make_diagrams.py](figures/make_diagrams.py).*
 (a 100 kg rider and bike slowing at 0.8 times the acceleration of gravity, all
 on the front wheel). The wheel's rolling radius is 350 mm. The brake pads
 grip the rotor at an effective radius of 70 mm. Six M5 × 0.8 bolts of
-property class 10.9 on a 44 mm circle hold the rotor to the hub. The bolts
+property class 10.9 on a 44 mm circle hold the rotor to the hub, one of them
+on the radius through the middle of the caliper. The bolts
 are threaded to the head, so the threads cross the shear plane between rotor
 and hub; the minor-diameter area of the thread is
 $A_r = 12.7\ \text{mm}^2$ ([Table 8-1, §8-1, p. 434][S8-1]). Class 10.9 has
-$S_y = 940$ MPa ([Table 8-11, §8-6, p. 455][S8-6]). Friction between the
+$S_y = 940$ MPa ([Table 8-11, §8-6, p. 455][S8-6]); take the shear yield
+strength as $S_{sy} = 0.577S_y$. Friction between the
 rotor and the hub, clamped by the bolts' preload, normally carries this
 torque; check the bolts as if the joint had slipped and they carried it in
 shear.
@@ -210,8 +212,9 @@ resultant (black). Drawn by [make_diagrams.py](figures/make_diagrams.py).*
 ## Check yourself
 
 **1.** A full-face gasket replaces the O-ring in Example 1, and the joint
-constant rises to $C = 0.50$. Do the bolts still meet a fatigue factor of
-safety of 2, and does the cap stay clamped at 16 MPa?
+constant rises to $C = 0.50$, with the same preload. Do the bolts still meet
+a fatigue factor of safety of 2 on the load line of Example 1, and does the
+cap stay clamped at 16 MPa?
 
 ??? note "Answer"
     $\sigma_a = (0.50)(10\,053)/(2 \times 84.3) = 29.8$ MPa. The preload is

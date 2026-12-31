@@ -85,12 +85,15 @@ render: [make_cad_figures.py](figures/make_cad_figures.py)
 **Given.** A 15-tooth steel pinion drives a 60-tooth gear on the cutter shaft.
 Counted and measured on the bench: module $m = 1.25$ mm (from the outside
 diameters) and face width $F = 10$ mm. The teeth are taken to be 20°
-full-depth spur teeth with cut profiles. With the cutters
+full-depth spur teeth with cut profiles. (Fifteen such teeth are one fewer
+than a pinion needs to mesh with 60 teeth without interference, so a real
+pinion this small is undercut or cut with a profile shift; the standard form
+factor is an estimate for it.) With the cutters
 working through a full stack of paper, the pinion carries $T = 4.0$ N m at
 $n = 60$ rev/min (an assumed load, from the motor's rating and the gear
 ratios). Lewis form factors: $Y = 0.290$ for 15 teeth and $Y = 0.422$ for
-60 teeth (Table 14-2 in [§14-1, p. 758][S14-1]). Pinion material: AISI 1045
-cold drawn, $S_y = 530$ MPa ([Table A-20, p. 1074][TA-20]).
+60 teeth (Table 14-2 in [§14-1, p. 758][S14-1]). Both gears are AISI 1045
+cold drawn steel, $S_y = 530$ MPa ([Table A-20, p. 1074][TA-20]).
 
 **Find.** The bending stress at the root of a pinion tooth, the factor of
 safety against yield, and which member of the pair is critical.
@@ -190,8 +193,9 @@ well-rounded shoulder fillet in torsion.
     $\sqrt{34.2^2 + 3(30.6)^2} = 63$ MPa, still far below the groove's
     165 MPa. The groove stays critical.
 
-**3.** Bearings A and B in Example 2 are the same deep-groove ball bearing.
-Which one should a team expect to find worn first, and how do their rating
+**3.** Bearings A and B in Example 2 are the same deep-groove ball bearing,
+and the tooth force is the only radial load on the shaft. Which one should a
+team expect to find worn first, and how do their rating
 lives compare?
 
 ??? note "Answer"

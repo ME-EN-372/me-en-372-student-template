@@ -145,7 +145,8 @@ barrel flange and the bolts. CAD model and render:
 pressure acts over the bore. The cap and the barrel flange are steel, each 20
 mm thick, $E = 207$ GPa. Eight M12 × 1.75 bolts of property class 10.9 hold
 the cap, each with a nut; each bolt is 55 mm long under the head and threaded
-for 30 mm. An M12 × 1.75 thread has $A_t = 84.3\ \text{mm}^2$
+for 30 mm, with washer faces $1.5d = 18$ mm across under the head and the
+nut. An M12 × 1.75 thread has $A_t = 84.3\ \text{mm}^2$
 ([Table 8-1, §8-1, p. 434][S8-1]); class 10.9 has $S_p = 830$ MPa
 ([Table 8-11, §8-6, p. 455][S8-6]). An O-ring in a groove seals the bore, so
 the cap and the flange touch metal to metal. The cap comes off whenever the

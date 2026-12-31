@@ -17,6 +17,7 @@ import importlib.util
 import math
 import re
 import sys
+sys.dont_write_bytecode = True
 from pathlib import Path
 
 import numpy as np
@@ -465,6 +466,16 @@ second("Figures: k_m of the cap (N/mm)", fig.k_members_same(E_ST, d, 40), km1, 1
 second("Figures: k_b of the hanger (N/mm)", fig.k_bolt(d10, At10, E_ST, 28, 40, 26), kbh, 1e-6)
 second("Figures: k_m of the hanger (N/mm)", fig.k_members_same(E_ST, d10, 28), kmh, 1e-6)
 second("Figures: frustum 2 of the pillow block (N/mm)", fig.k_frustum(E_AL, d, 15, 18), k2, 1e-6)
+
+# ----------------------- statements tightened after the independent check
+At8, Sp8, Sut8, Se8, kb8, km8, P8 = 36.6, 830.0, 1040.0, 162.0, 280.0, 1100.0, 8000.0
+C8 = kb8 / (kb8 + km8)
+sa8 = C8 * P8 / (2 * At8)
+sm8 = sa8 + 0.75 * Sp8
+check("Key P2 Goodman from the origin (wrong verdict)", KEY, "gives $n_f = 1.32$ and the wrong",
+      1.32, 1 / (sa8 / Se8 + sm8 / Sut8), 2)
+check("L33 Ex1 washer face 1.5d (mm)", L33, r"with washer faces $1.5d = 18$ mm", 18, 1.5 * 12, 0)
+check("L34 Ex2 S_sy factor", L34, r"strength as $S_{sy} = 0.577S_y$", 0.577, 0.577, 3)
 
 # ----------------------- checks other runs keep for Week 12 (if present)
 for name in ("l32_checks", "deck_checks_week12"):

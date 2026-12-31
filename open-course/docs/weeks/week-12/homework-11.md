@@ -64,6 +64,7 @@ rod with a peak of 16 kN, shared equally by the two bolts; through the rest
 of the cycle the pull on the cap is zero. The engine runs millions of cycles
 in its life, so the bolts need infinite life with a Goodman fatigue factor of
 safety of at least 1.5, and the cap must stay clamped to the rod at the peak pull.
+The bolts keep their preload as the pull comes and goes.
 Do the bolts meet both requirements? Work this problem in the full
 structured format.
 
