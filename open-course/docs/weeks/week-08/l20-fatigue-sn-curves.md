@@ -48,7 +48,7 @@ how many cycles it lasts.
 **Endurance limit of the polished specimen** ([§6-8, p. 316][S6-8]):
 
 $$
-S_e' = 0.5\,S_{ut} \quad (S_{ut} \le 1400\ \text{MPa}), \qquad S_e' = 700\ \text{MPa} \quad (S_{ut} > 1400\ \text{MPa})
+S_e' = \begin{cases} 0.5\,S_{ut} & S_{ut} \le 1400\ \text{MPa} \\ 700\ \text{MPa} & S_{ut} > 1400\ \text{MPa} \end{cases}
 $$
 
 **Endurance limit of the part**, $S_e$: $S_e'$ corrected for the part's
@@ -78,10 +78,16 @@ $$
 N = \left(\frac{\sigma_{ar}}{a}\right)^{1/b}
 $$
 
-**Fatigue factor of safety**, for an infinite life and for a target life $N$:
+**Fatigue factor of safety**, for an infinite life:
 
 $$
-n_f = \frac{S_e}{\sigma_{ar}} \qquad\qquad n_f = \frac{S_f}{\sigma_{ar}}
+n_f = \frac{S_e}{\sigma_{ar}}
+$$
+
+and for a target life $N$:
+
+$$
+n_f = \frac{S_f}{\sigma_{ar}}
 $$
 
 Here $S_{ut}$ is the ultimate tensile strength (MPa); $S_e'$ the endurance

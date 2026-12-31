@@ -56,14 +56,14 @@ $$
 (p. 323):
 
 $$
-k_a = 1.38\,S_{ut}^{-0.067}\ \text{(ground)}, \quad 3.04\,S_{ut}^{-0.217}\ \text{(machined or cold-drawn)}, \quad 38.6\,S_{ut}^{-0.650}\ \text{(hot-rolled)}, \quad 54.9\,S_{ut}^{-0.758}\ \text{(as-forged)}
+k_a = \begin{cases} 1.38\,S_{ut}^{-0.067} & \text{ground} \\ 3.04\,S_{ut}^{-0.217} & \text{machined or cold-drawn} \\ 38.6\,S_{ut}^{-0.650} & \text{hot-rolled} \\ 54.9\,S_{ut}^{-0.758} & \text{as-forged} \end{cases}
 $$
 
 **Size factor**, for a round section in rotating bending or in torsion
 ([§6-9][S6-9], p. 324):
 
 $$
-k_b = \left(\frac{d}{7.62}\right)^{-0.107} \quad (2.79 \le d \le 51\ \text{mm}), \qquad k_b = 1.51\,d^{-0.157} \quad (51 < d \le 254\ \text{mm})
+k_b = \begin{cases} \left(\dfrac{d}{7.62}\right)^{-0.107} & 2.79 \le d \le 51\ \text{mm} \\ 1.51\,d^{-0.157} & 51 < d \le 254\ \text{mm} \end{cases}
 $$
 
 A round section that does not rotate uses the equivalent diameter
