@@ -200,8 +200,8 @@ yield factor is **6.13**.
     $\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}} = \dfrac{96.8}{238} + \dfrac{34.5}{760} = 0.406 + 0.045 = 0.452$,
     so $n_f = 2.21$.
 11. First-cycle yield:
-    $\sigma'_{\max} = \sqrt{(\sigma_a + \sigma_m)^2 + 3(\tau_a + \tau_m)^2} = \sqrt{96.8^2 + 3(19.9)^2} = 102.7$ MPa,
-    so $n_y = S_y/\sigma'_{\max} = 630/102.7 = 6.13$.
+    $\sigma_{\max}' = \sqrt{(\sigma_a + \sigma_m)^2 + 3(\tau_a + \tau_m)^2} = \sqrt{96.8^2 + 3(19.9)^2} = 102.7$ MPa,
+    so $n_y = S_y/\sigma_{\max}' = 630/102.7 = 6.13$.
 
 **Sanity check.** The bending term is 90 percent of the Goodman sum
 ($0.406/0.452$), so a smaller moment or a larger fillet would help most,
@@ -236,8 +236,9 @@ uses up the most life: 83 percent of each week's damage.
    so $1/b = -7.379$.
 4. Normal crushing: $\sigma_a = 200$ MPa is below $S_e = 240$ MPa, so
    $N$ is infinite and $n/N = 0$.
-5. Heavy feed: $N = (\sigma_a/a)^{1/b} = (300/1561)^{-7.379} = 1.93 \times 10^5$
-   cycles, and $n/N = 6.0 \times 10^3/1.93 \times 10^5 = 0.0311$.
+5. Heavy feed: the cycles are fully reversed, so $\sigma_{ar} = \sigma_a$, and
+   $N = (\sigma_{ar}/a)^{1/b} = (300/1561)^{-7.379} = 1.93 \times 10^5$ cycles,
+   and $n/N = 6.0 \times 10^3/1.93 \times 10^5 = 0.0311$.
 6. Jam: $N = (400/1561)^{-7.379} = 2.31 \times 10^4$ cycles, and
    $n/N = 150/2.31 \times 10^4 = 0.0065$.
 7. Damage per week ([§6-17, p. 363][S6-17]):

@@ -26,7 +26,7 @@ in a finite element model: shear matters only in short beams.
 
 **A4: (a).** With clockwise shear plotted up, a rotation of the element by
 $\phi$ moves its point on the circle by $2\phi$ in the same direction
-([§3-6, p. 102][S3-6]). From the $x$ point to the $\sigma_1$ point is
+([§3-6, p. 102][S3-6]). From the $x$ point to the $\sigma_A$ point is
 $60°$ counterclockwise around the circle, so the element turns half that,
 $30°$, counterclockwise.
 
@@ -83,9 +83,9 @@ where the rail's curvature reverses.
 ## B2. Weld line
 
 **Answer:** across the weld, $\sigma = 36.0$ MPa (tension); along it,
-$|\tau| = 49.6$ MPa. The principal stresses are $\sigma_1 = 80$ MPa, at
-$\phi_p = -18.4°$ (18.4° clockwise from $x$), and $\sigma_2 = -20$ MPa, and
-the largest in-plane shear stress is 50 MPa. The weld line lies close to a
+$|\tau| = 49.6$ MPa. The in-plane principal stresses are $\sigma_A = 80$
+MPa, at $\phi_p = -18.4°$ (18.4° clockwise from $x$), and $\sigma_B = -20$
+MPa, and the largest in-plane shear stress is 50 MPa. The weld line lies close to a
 plane of largest shear.
 
 **Assumptions.**
@@ -105,12 +105,14 @@ plane of largest shear.
    $\sigma = 30 + 40\cos 240° + (-30)\sin 240° = 30 - 20 + 25.98 = 36.0\ \text{MPa}$.
 4. Shear stress on the weld ([§3-6, p. 102][S3-6]):
    $\tau = -40\sin 240° + (-30)\cos 240° = 34.64 + 15.0 = 49.6\ \text{MPa}$.
-5. $R = \sqrt{40^2 + (-30)^2} = 50\ \text{MPa}$, so $\sigma_1 = 30 + 50 = 80\ \text{MPa}$
-   and $\sigma_2 = 30 - 50 = -20\ \text{MPa}$ ([Eq. (3-14), p. 104][E3-14]).
+5. $R = \sqrt{40^2 + (-30)^2} = 50\ \text{MPa}$, so $\sigma_A = 30 + 50 = 80\ \text{MPa}$
+   and $\sigma_B = 30 - 50 = -20\ \text{MPa}$ ([Eq. (3-14), p. 104][E3-14]).
+   With the zero stress normal to the plane, the three ordered principal
+   stresses are $\sigma_1 = 80$, $\sigma_2 = 0$ and $\sigma_3 = -20$ MPa.
 6. $\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y} = \dfrac{-60}{80} = -0.75$,
    so $2\phi_p = -36.9°$ and $\phi_p = -18.4°$ ([Eq. (3-13), p. 104][E3-13]).
    At that angle Eq. (3-8) gives $30 + 40(0.8) + (-30)(-0.6) = 80$ MPa, so it
-   is the direction of $\sigma_1$.
+   is the direction of $\sigma_A$.
 7. The largest in-plane shear stress is $R = 50$ MPa.
 
 **Sanity check.** The normal stresses on two perpendicular planes add to

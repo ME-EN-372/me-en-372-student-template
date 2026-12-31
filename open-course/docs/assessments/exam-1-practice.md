@@ -58,8 +58,9 @@ largest bending stress there?
 **A4** (about 2 minutes). On Mohr's circle, drawn with the convention of
 Shigley [§3-6, p. 102][S3-6] (shear that turns an element clockwise is
 plotted above the axis), the point for the $x$ face lies $60°$ clockwise
-around the circle from the point for $\sigma_1$. To line the element up
-with the $\sigma_1$ direction, you turn it from the $x$ axis:
+around the circle from the point for the larger in-plane principal stress,
+$\sigma_A$. To line the element up with the $\sigma_A$ direction, you turn
+it from the $x$ axis:
 
 - (a) $30°$ counterclockwise
 - (b) $30°$ clockwise

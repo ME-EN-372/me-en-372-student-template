@@ -77,6 +77,7 @@ def normalize(tex):
     t = re.sub(r"\\(?:qquad|quad|,|;|!|:| )", "", t)
     t = t.replace(r"\dfrac", r"\frac").replace(r"\tfrac", r"\frac")
     t = t.replace(r"\cdot", "").replace(r"\times", "").replace("~", "")
+    t = re.sub(r"\\[lr]vert|\\[lr]Vert|\|", "", t)
     t = re.sub(r"\s+", "", t)
     for _ in range(3):
         t = re.sub(r"([_^])\{(\\?[A-Za-z0-9]+|\\[A-Za-z]+)\}", r"\1\2", t)
