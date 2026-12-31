@@ -186,6 +186,120 @@ check("Lab von Mises for pure shear (MPa)", LABKEY, r"$\sqrt{3}\,\tau = 8.8$ MPa
       8.8, math.sqrt(3) * tau_l, 1)
 second("Lab shear from Tr/J (MPa)", Tl * (dl / 2) / Jl, tau_l, 1e-9)
 
+# ---------------------------------------------- interactive pieces (slides/week02-pieces.js)
+# The fixed pieces against the numbers their slides state, then every problem
+# number 0 to 9999 of each seeded piece: sensible, checked a second way, and
+# identical in the JavaScript (run under Node) and in week02_pieces_ref.py.
+import json
+import shutil
+import subprocess
+import week02_pieces_ref as ref
+
+PIECES = "slides/week02-pieces.js"
+L4DECK = "slides/l4-ai-in-engineering-pre-class.html"
+up, down = ref.belt("up", 300), ref.belt("down", 300)
+check("Belt piece: M at pulley 1, belt down (N m)", DECK, "It shrinks, from 165 to 105 N·m", 165, down["M"][0], 0)
+check("Belt piece: M at pulley 1, belt up (N m)", DECK, "It shrinks, from 165 to 105 N·m", 105, up["M"][0], 0)
+check("Belt piece: R_A with belt 2 up (kN)", DECK, r"falls from 1.65 to 1.05 kN", 1.05, up["RA"], 2)
+check("Belt piece feedback: belt up (N m)", PIECES, "from 165 to 105 N·m. The upward pull", 105, up["Mmax"], 0)
+second("Belt piece, belt down, equals L3 Example 1 M at pulley 2 (N m)", down["M"][1], M2)
+second("Belt piece, belt up, equals check-yourself Q1 M at pulley 2 (N m)", up["M"][1], M2q)
+check("Books piece: piled (N m)", DECK, "Twice as large when piled: 40 N·m against 20 N·m", 40, ref.books(0), 0)
+check("Books piece: spread (N m)", DECK, "Twice as large when piled: 40 N·m against 20 N·m", 20, ref.books(1), 0)
+check("Books piece feedback: spread (N m)", PIECES, "spread end to end gives 20 N", 20, ref.books(1), 0)
+
+
+def rel(a, b):
+    return abs(a - b) / max(abs(a), abs(b), 1e-12)
+
+
+bad_shaft = bad_crit = bad_arm = 0
+most_tries = 0
+for p in range(10000):
+    s = ref.shaft(p)
+    most_tries = max(most_tries, s["tries"])
+    L_, a_, b_, f1, f2 = s["L"], s["a"], s["b"], s["F1"] / 1000, s["F2"] / 1000     # mm, kN
+    ok = (300 <= L_ <= 600 and 0 < a_ < b_ < L_ and 0.6 <= f1 <= 3.0 and 0.6 <= f2 <= 3.0
+          and s["RA"] > 0 and s["RB"] > 0
+          and abs(s["RA"] + s["RB"] - f1 - f2) < 1e-9                                 # vertical forces
+          and abs(s["RB"] * L_ - f1 * a_ - f2 * b_) < 1e-6                             # moments about A
+          and abs(s["RB"] * (L_ - a_) - f2 * (b_ - a_) - s["M1"]) < 1e-6               # M1 from the right piece
+          and abs(s["RA"] * b_ - f1 * (b_ - a_) - s["M2"]) < 1e-6                      # M2 from the left piece
+          and abs(s["M1"] - s["M2"]) >= 0.1 * s["Mmax"] and 20 < s["Mmax"] < 2000
+          and all(rel(v, s["RA"]) >= 0.03 for v in s["mistakesRA"].values())
+          and all(rel(v, s["Mmax"]) >= 0.03 for v in s["mistakesM"].values()))
+    bad_shaft += not ok
+
+    c = ref.critical(p)
+    most_tries = max(most_tries, c["tries"])
+    Lc, loads = c["L"], c["loads"]
+    xs = [x for x, _ in loads]
+    sp = sum(P for _, P in loads)
+    spans = [b2 - a2 for a2, b2 in zip([0] + xs, xs + [Lc])]
+    area = 0.0
+    m_by_area = []
+    for k, x in enumerate(xs):                       # M at each load = area under V from A
+        area += c["V_L"][k] * spans[k]
+        m_by_area.append(area)
+    closure = area + c["V_L"][-1] * spans[-1]        # area under V over the whole span
+    mags = [abs(m) for m in c["M_L"]]
+    others = [m for j, m in enumerate(mags) if j != c["best"]]
+    verdicts = [ref.verdict(c, sec) for sec in ref.sections(c)]
+    vb, va = c["V_L"][c["best"]], c["V_L"][c["best"] + 1]
+    ok = (len(loads) in (2, 3) and all(0 < x < Lc for x in xs)
+          and all(b2 - a2 >= 0.2 * Lc for a2, b2 in zip(xs, xs[1:]))
+          and all(500 <= abs(P) <= 3000 for _, P in loads)
+          and c["RA_L"] + c["RB_L"] + Lc * sp == 0                                    # vertical forces
+          and c["RB_L"] + sum(P * x for x, P in loads) == 0                            # moments about A
+          and all(abs(m1 - m2) < 1e-6 * max(abs(m1), 1) for m1, m2 in zip(c["M_L"], m_by_area))
+          and abs(closure) < 1e-6 and 10 * mags[c["best"]] >= 12 * max(others)
+          and verdicts.count("right") == 1 and (vb > 0) != (va > 0))
+    bad_crit += not ok
+
+    a = ref.arm(p)
+    vals = [a["M"]] + list(a["mistakes"].values())
+    ok = (3 <= a["m"] <= 9 and 0.25 <= a["l"] <= 0.6 and abs(a["M"] - a["m"] * 9.81 * a["l"]) < 1e-12
+          and (abs(a["says"] - a["M"]) < 1e-12) == (a["tool"] == "right")
+          and all(rel(v1, v2) > 0.015 for i, v1 in enumerate(vals) for v2 in vals[i + 1:]))
+    bad_arm += not ok
+second("Shaft piece: problems 0 to 9999 failing a check", bad_shaft, 0)
+second("Critical-section piece: problems 0 to 9999 failing a check", bad_crit, 0)
+second("Monitor-arm piece: problems 0 to 9999 failing a check", bad_arm, 0)
+second("Seeded pieces: most redraws any problem needed is under 200", float(most_tries < 200), 1.0)
+
+node = shutil.which("node")
+if node is None:
+    rows.append(("JavaScript against Python, every problem", "(node not found)", "-", "-", "skipped"))
+else:
+    js = json.loads(subprocess.run([node, str(WEEK / "checks" / "dump_pieces.js")], capture_output=True,
+                                   text=True, check=True).stdout)
+
+    def same(x, y):
+        if isinstance(x, dict) and isinstance(y, dict):
+            return x.keys() == y.keys() and all(same(x[k], y[k]) for k in x)
+        if isinstance(x, (list, tuple)) and isinstance(y, (list, tuple)):
+            return len(x) == len(y) and all(same(u, v) for u, v in zip(x, y))
+        if isinstance(x, (int, float)) and isinstance(y, (int, float)) and not isinstance(x, bool):
+            return x == y or rel(x, y) < 1e-12
+        return x == y
+
+    diff_shaft = sum(not same(js["shaft"][p], ref.shaft(p)) for p in range(10000))
+    diff_crit = 0
+    for p in range(10000):
+        c, j = ref.critical(p), js["critical"][p]
+        loads_js = [(ld["x"], ld["P"]) for ld in j["loads"]]
+        verdicts = [ref.verdict(c, sec) for sec in ref.sections(c)]
+        diff_crit += not (same(loads_js, c["loads"]) and all(same(j[k], c[k]) for k in
+                          ("L", "RA_L", "RB_L", "V_L", "M_L", "best", "tries")) and j["verdicts"] == verdicts)
+    diff_arm = sum(not same(js["arm"][p], ref.arm(p)) for p in range(10000))
+    diff_fixed = sum(not same({k: v for k, v in js["belt"][d + str(b)].items() if k in ("RA", "RB", "V", "M", "best", "Mmax")},
+                              ref.belt(d, b)) for d in ("down", "up") for b in range(150, 351, 10))
+    diff_fixed += sum(not same(js["books"][str(i)], ref.books(i / 20)) for i in range(21))
+    second("Shaft piece: problems where JavaScript and Python differ", diff_shaft, 0)
+    second("Critical-section piece: problems where they differ", diff_crit, 0)
+    second("Monitor-arm piece: problems where they differ", diff_arm, 0)
+    second("Belt and books pieces: states where they differ", diff_fixed, 0)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<30} {'written':>10} {'computed':>12}  result")

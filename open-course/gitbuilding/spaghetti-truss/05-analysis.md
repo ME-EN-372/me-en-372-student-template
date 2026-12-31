@@ -53,9 +53,9 @@ it from buckling.
   [§4-13](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4) (Johnson), [§4-14](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/192[data-uuid-6ea507763ce94891a705dffc2421d40d]!/4) (eccentric loading), Table 4-3 (end-condition
   constants).
 - Quantitative follow-on: the sibling
-  [Ruler Column Buckling lab](/ruler-buckling/)
+  <a href="/ruler-buckling/">Ruler Column Buckling lab</a>
   measures all four Euler end conditions with a scale; the
-  [PVC Pipe Buckling demo](/pvc-pipe-buckling/)
+  <a href="/pvc-pipe-buckling/">PVC Pipe Buckling demo</a>
   shows the same prediction-vs-measurement loop at whole-class scale.
 
 ## Cross-references

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deck="week02-l3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -125,6 +125,13 @@ a{color:inherit}
 .checks{list-style:none;display:flex;flex-direction:column;gap:6px}
 .checks li{font-size:17px;line-height:1.3}
 </style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
 </head>
 <body>
 <div id="stage">
@@ -324,7 +331,7 @@ a{color:inherit}
   <h2>Q: A shelf bracket carries a load at its tip. Does it bend hardest at the wall, at mid-span or at the tip?</h2>
   <div class="body">
     <div class="col" style="flex:0 0 560px;gap:6px">
-      <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A stainless steel shelf support: a straight arm screwed to the wall through a plate at one end, free at the other, with no brace underneath</div>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l3-deck-shelf-support-photo.jpg" alt="A stainless steel shelf support: a straight arm screwed to the wall through a plate at one end, free at the other, with no brace underneath"></div>
       <p class="credit">Photo: Fructibus, <a href="https://commons.wikimedia.org/wiki/File:Stainless_steel_shelf_support_2017_-_A.jpg">Stainless steel shelf support 2017 - A</a>, CC0, Wikimedia Commons.</p>
     </div>
     <div class="col">
@@ -408,6 +415,26 @@ a{color:inherit}
   </div>
 </section>
 
+<section class="slide" data-menu="Turn pulley 2's belt">
+  <h2>Q: If pulley 2's belt pulled up instead of down, would the largest bending moment grow or shrink?</h2>
+  <div class="body piece" data-piece="week02-l3-belt">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l3-deck-countershaft-vm.png" alt="The countershaft loading, shear and moment diagrams with both belts pulling down">
+        <p>With scripts on, this slide turns belt 2 to pull up, moves pulley 2 along the shaft, and redraws the shear and moment diagrams.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The countershaft above: bearings A and B 400 mm apart, 1.8 kN down at pulley 1, 100 mm from A, and 1.2 kN at pulley 2, 300 mm from A.</p></div>
+      <div class="q"><p><b>Q:</b> Suppose pulley 2's motor sat above the shaft, so its belt pulled up. Choose an answer, then turn the belt.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>It shrinks, from 165 to 105 N·m, and stays under pulley 1. The upward pull takes load off bearing A: \(R_A\) falls from 1.65 to 1.05 kN, and \(M_1 = R_A (0.1\ \text{m})\).</p></div>
+    </div>
+  </div>
+</section>
+
+
 <!-- 14 -->
 <section class="slide" data-menu="Five checks">
   <h2>Five checks catch a wrong diagram before you trust it: closure, steps, slopes, peaks and signs</h2>
@@ -431,12 +458,49 @@ a{color:inherit}
   </div>
 </section>
 
+<section class="slide" data-menu="Find the critical section yourself">
+  <h2>Q: Reading only the shear diagram, where is this shaft's bending moment largest?</h2>
+  <div class="body piece" data-piece="week02-l3-critical">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l3-deck-countershaft-vm.png" alt="The countershaft loading, shear and moment diagrams: the moment peaks under pulley 1, where the shear changes sign">
+        <p>With scripts on, this slide draws a shaft with its own loads and shear diagram, numbered by your problem number, and checks the section you choose.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Choose the section where the size of \(M\) is largest, then check it. The moment diagram appears once you have it.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>\(M\) peaks where \(V\) changes sign, because \(dM/dx = V\). When \(V\) changes sign at two forces, compare the two peaks: each is the area under \(V\) from the nearer bearing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-menu="Work your own shaft">
+  <h2>Q: On your own shaft, what is the reaction at bearing A, and how large is the largest bending moment?</h2>
+  <div class="body piece" data-piece="week02-l3-shaft">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l3-deck-countershaft-cad.png" alt="CAD model of a countershaft on two bearings with two belt pulleys">
+        <p>With scripts on, this slide gives you a shaft with your own numbers, checks your reaction and largest moment, and gives a hint aimed at the step that went wrong.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Work it on paper, then enter \(R_A\) and the largest \(M\) with where it is.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>Moments about B give \(R_A\). The area under \(V\) from each bearing gives \(M\) under each pulley, and the larger is the critical section. The worked solution uses your numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+
 <!-- 15 -->
 <section class="slide" data-menu="Spread the books yourself">
   <h2>Q: Pile the books at midspan or spread them end to end: how much does the largest moment change?</h2>
-  <div class="body">
+  <div class="body piece" data-piece="week02-l3-books">
     <div class="col wide">
-      <div class="card widget">
+      <div class="card widget live-only">
         <div class="plotbox"><svg id="booksvg" viewBox="0 0 640 262" aria-label="A shelf on two supports carrying books spread over a chosen width, above its bending-moment diagram">
           <path d="M60 94 L48 114 H72 Z" fill="#fff" stroke="#14203f" stroke-width="2.5"/>
           <path d="M580 94 L568 110 H592 Z" fill="#fff" stroke="#14203f" stroke-width="2.5"/>
@@ -461,7 +525,9 @@ a{color:inherit}
       </div>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Same books, same shelf. Commit to a ratio, piled against spread, then move the slider.</p></div>
+      <div class="q"><p><b>Q:</b> Same books, same shelf. Choose a ratio, piled against spread, then move the slider.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <p class="piece-static">With scripts on, a slider spreads the books along the shelf and redraws the moment diagram.</p>
       <div class="frag a"><p>Twice as large when piled: 40 N·m against 20 N·m.</p></div>
       <div class="frag eqblock">
         <p class="lead">At midspan, from the left half as a free body:</p>
@@ -546,151 +612,7 @@ a{color:inherit}
 </div>
 <div id="blank"></div>
 
-<script>
-(function(){
-"use strict";
-var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
-
-var slides=[].slice.call(document.querySelectorAll(".slide"));
-var si=0,fi=0;
-// Each click reveals one step. Elements that share a data-step value (a build
-// frame and the card that explains it) reveal together; without data-step,
-// fragments reveal one at a time in page order.
-function steps(n){
-  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
-  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
-  var keys=[],groups={};
-  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
-    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
-  keys.sort(function(a,b){return a-b;});
-  return keys.map(function(k){return groups[k];});
-}
-function manageVideos(){
-  // A video plays from its data-start time once it is on screen: on entering
-  // the slide, or, inside a fragment, on the click that reveals it.
-  document.querySelectorAll("video").forEach(function(v){
-    var frag=v.closest(".frag");
-    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
-    if(!visible){v.pause();v.removeAttribute("data-started");return;}
-    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
-      v.setAttribute("data-end-bound","1");
-      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
-    }
-    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
-      v.setAttribute("data-started","1");
-      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
-      var request=v.play();
-      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
-    }
-  });
-}
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
-  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
-  var done=si+(steps(si).length?fi/steps(si).length:1);
-  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
-  manageVideos();
-}
-function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
-function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
-function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
-function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
-function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
-  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
-  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
-
-addEventListener("keydown",function(e){
-  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
-  var k=e.key;
-  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
-  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
-  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
-  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
-  else if(k==="m"||k==="M"){go(0);}
-  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
-  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
-  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
-});
-document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
-
-var jm=document.getElementById("jumpmenu");
-slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
-  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
-
-slides.forEach(function(slide,i){
-  if(slide.classList.contains("title-slide"))return;
-  var nav=document.createElement("div");nav.className="nav";
-  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
-  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
-  // The slide number sits between the arrows, small and gray, without the
-  // click step (the address bar carries 4.1; the reader only needs 4).
-  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
-  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
-});
-
-// Links open in a new tab, so following one never loses the place in the deck.
-document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
-readHash();render();
-addEventListener("hashchange",function(){if(readHash())render();});
-})();
-</script>
-<script>
-// Slide 15: spread the books. P = 200 N over a width b centered on a simply supported
-// span l = 0.8 m. Reactions P/2; M at midspan = Pl/4 - Pb/8 (Pl/4 piled, Pl/8 spread).
-(function(){
-"use strict";
-var input=document.getElementById("spread");
-if(!input)return;
-var P=200, L=0.8, X0=60, X1=580, Y0=240, SCALE=80/40; // px per N*m, 40 N*m drawn 80 px tall
-var NS="http://www.w3.org/2000/svg";
-function px(x){return X0+(X1-X0)*x/L;}
-function M(x,b){
-  var xs=Math.min(x,L-x), a1=L/2-b/2;
-  if(b<=0||xs<=a1)return P*xs/2;
-  return P*xs/2-(P/b)*(xs-a1)*(xs-a1)/2;
-}
-function path(b){
-  var d="";
-  for(var i=0;i<=160;i++){var x=L*i/160;d+=(i?"L":"M")+px(x).toFixed(1)+" "+(Y0-SCALE*M(x,b)).toFixed(1);}
-  return d;
-}
-document.getElementById("mref").setAttribute("d",path(0));
-function draw(){
-  var f=parseInt(input.value,10)/20, b=f*L;
-  var d=path(b);
-  document.getElementById("mcurve").setAttribute("d",d);
-  document.getElementById("mfill").setAttribute("d",d+"L"+px(L)+" "+Y0+"L"+px(0)+" "+Y0+"Z");
-  var mmax=P*L/4-P*b/8, ymax=Y0-SCALE*mmax;
-  var dot=document.getElementById("mdot");dot.setAttribute("cx",px(L/2));dot.setAttribute("cy",ymax);
-  var lab=document.getElementById("mlabel");lab.setAttribute("x",px(L/2)+12);lab.setAttribute("y",ymax-6);
-  lab.textContent=mmax.toFixed(0)+" N·m";
-  // The books: the same total volume, so a narrow pile is tall and a spread row is low.
-  var g=document.getElementById("books");while(g.firstChild)g.removeChild(g.firstChild);
-  var w=Math.max(26,(X1-X0)*f), h=Math.min(70,Math.max(12,1300/w)), n=Math.max(3,Math.round(w/13));
-  var left=px(L/2)-w/2, bw=w/n;
-  var colors=["#b84f32","#166487","#7252a6","#24784c","#c98f00"];
-  for(var i=0;i<n;i++){
-    var r=document.createElementNS(NS,"rect");
-    var hh=h*(0.86+0.14*((i*7)%5)/4);
-    r.setAttribute("x",(left+i*bw).toFixed(1));r.setAttribute("y",(86-hh).toFixed(1));
-    r.setAttribute("width",(bw-1).toFixed(1));r.setAttribute("height",hh.toFixed(1));
-    r.setAttribute("fill",colors[i%5]);r.setAttribute("fill-opacity","0.55");
-    r.setAttribute("stroke","#14203f");r.setAttribute("stroke-width","1");
-    g.appendChild(r);
-  }
-  document.getElementById("spreadval").textContent=f.toFixed(2);
-  document.getElementById("bookread").textContent=
-    (f===0?"Books piled at midspan.":"Books spread over "+b.toFixed(2)+" m, "+Math.round(100*f)+" percent of the span.")+
-    " Largest moment, at midspan: "+mmax.toFixed(0)+" N·m, "+(mmax/(P*L/4)).toFixed(2)+" of the piled value.";
-}
-input.addEventListener("input",draw);
-// The deck turns the page on arrow keys; keep them for the slider while it has focus.
-input.addEventListener("keydown",function(e){e.stopPropagation();});
-draw();
-})();
-</script>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week02-pieces.js"></script>
 </body>
 </html>

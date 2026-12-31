@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Runtime test: PyScript on Pyodide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.js"></script>
+</head>
+<body>
+<p id="out">Loading.</p>
+<script type="py" config='{"files": {"/docs/weeks/week-02/checks/week02_pieces_ref.py": "./week02_pieces_ref.py"}}'>
+import js
+from pyscript import document
+import week02_pieces_ref as ref
+s = ref.shaft(1234)
+document.getElementById("out").innerText = f"R_A = {s['RA']:.3f} kN, largest M = {s['Mmax']:.1f} N m"
+js.window.__ready = js.performance.now()
+</script>
+</body></html>

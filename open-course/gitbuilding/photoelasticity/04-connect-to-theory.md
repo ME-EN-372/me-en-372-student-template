@@ -108,7 +108,6 @@ case; there is no fixed price to quote for this.
 
 ## Cross-references
 
-- This is Activity 4.3 in the [course tutorial gallery](/).
 - Polarizer film and polycarbonate sheet are on this tutorial's parts list.
   A Vishay PhotoStress kit is worth borrowing, not buying.
 - Related tutorials in this series: *Brittle vs. Ductile Failure* (which
