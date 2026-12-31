@@ -31,12 +31,11 @@ from; the course itself is kept off it.
 5. **Keep the credits.** Third-party photographs and figures carry their own
    licenses, named next to each one. Keep those lines when you copy a page.
 6. **Publish your copy.** In `open-course/mkdocs.yml`, change `site_url`,
-   `repo_url` and `edit_uri` to your fork. Move `open-course/pages-workflow.yml`
-   to `.github/workflows/pages.yml` on the `open-course` branch, then in your
-   fork's settings choose Pages, Source: GitHub Actions, and under
-   Environments, `github-pages`, allow deployments from `open-course`. The
-   workflow runs the checker, builds the site and the tutorials, and publishes
-   them, once the tutorial builder can run (see Tutorials below).
+   `repo_url` and `edit_uri` to your fork. Then turn on GitHub Pages
+   (Settings, Pages, Source: GitHub Actions) and let the `github-pages`
+   environment deploy from `open-course`. `.github/workflows/pages.yml` does
+   the rest: it runs the checker, builds the site and the tutorials, and
+   publishes them on every push to `open-course`.
 
 ## What each part needs
 
@@ -45,7 +44,7 @@ from; the course itself is kept off it.
 | Interactive presentations | A browser. Each is one HTML file with its math library (KaTeX) beside it; its figures are in `docs/assets/figures/` |
 | Homework and keys | Nothing. Figures are PNG files, most with the script that drew them in the same folder |
 | Thursday labs | A finite element package. Handouts are written for Ansys Workbench; keys include reference results |
-| Tutorials | GitBuilding (in `requirements.txt`). `gitbuilding build-html` in a tutorial's folder builds that tutorial. The script that builds them all, `gitbuilding/build_site.py`, needs a helper module that is not in the open copy yet |
+| Tutorials | GitBuilding (in `requirements.txt`). `gitbuilding build-html` in a tutorial's folder builds that tutorial, and `gitbuilding/build_site.py` builds them all into one site |
 | Design project | A used product students can take apart, basic hand tools and eye protection |
 
 The [assessments page](../assessments/index.md) has the exam material the

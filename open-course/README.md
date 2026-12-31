@@ -6,9 +6,9 @@ Engineering Design*. This folder holds the course as an open course: lectures
 with interactive presentations, homework keys, Thursday finite element labs
 with step-by-step tutorials and keys, and a product teardown project.
 
-**Status:** not published. The site will be served with GitHub Pages at
-<https://me-en-372.github.io/me-en-372-student-template/> once the instructor
-turns Pages on. Until then, build it locally.
+**Status:** draft, still being revised. The site is at
+<https://me-en-372.github.io/me-en-372-student-template/>. To build it
+locally, see below.
 
 ## Build it
 
@@ -21,10 +21,10 @@ mkdocs serve                        # the site, at http://127.0.0.1:8000/
 
 The step-by-step tutorials are built separately. Each tutorial,
 `gitbuilding/<slug>/`, is one GitBuilding project: run `gitbuilding build-html`
-inside its folder to build it, or `gitbuilding serve` to preview it. The script that builds
-them all into one site, `gitbuilding/build_site.py` (called by
-[`pages-workflow.yml`](pages-workflow.yml)), imports a helper module,
-`scripts/math_markdown.py`, that is not in the open copy yet.
+inside its folder to build it, or `gitbuilding serve` to preview it. To build
+them all into one site, run `python build_site.py --skip-pdf --skip-bom-check`
+in `gitbuilding/`, as [`pages.yml`](../.github/workflows/pages.yml) does on
+every push to `open-course`.
 
 ## Adapt it
 
@@ -68,9 +68,11 @@ at the top.
 | `gitbuilding/<slug>/` | Step-by-step tutorials, built with GitBuilding and served at `/<slug>/` |
 | `ledger/` | The review ledger, one CSV per area: one row per page with its edition, last change, and who has checked it |
 | `hooks/`, `tools/` | The site hook that shows page status and week plans, and the checker |
+| `scripts/` | The math helper the tutorial build uses |
+| `everyday-examples/` | Everyday examples of each topic, with credited photographs |
 | `paper/` | A draft paper about the course for the Journal of Open Source Education, and the script that counts its numbers |
 | `mkdocs.yml` | Site configuration (MkDocs Material) |
-| `pages-workflow.yml` | The Pages workflow, inactive until it is moved into `.github/workflows/` |
+| `../.github/workflows/pages.yml` | Builds and publishes the site on every push to `open-course` |
 
 ## Contributing
 

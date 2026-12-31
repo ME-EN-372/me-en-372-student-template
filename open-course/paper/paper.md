@@ -42,7 +42,8 @@ homework keys, finite element labs with tutorials and keys, and product
 teardown project as an open course. It follows Shigley's *Mechanical
 Engineering Design* [@nisbett2024shigley], citing it by section and printed
 page. One edition is the Fall 2026 materials, frozen as a git tag; the other
-is being revised page by page.
+is being revised page by page. The revised edition is published at
+<https://me-en-372.github.io/me-en-372-student-template/>.
 
 # Statement of need
 
@@ -118,11 +119,10 @@ students.
 
 An instructor forks the repository with all its branches and works in the
 `open-course/` folder of the `open-course` branch, where `pip install -r
-requirements.txt` and `mkdocs serve` build the site. Publishing it with the
-included GitHub Pages workflow also needs a tutorial helper module that is not
-yet in the open copy. The labs use Ansys Workbench; the Week 2 lab model is
-also solved with the open-source CalculiX [@dhondt2004]. The keys are public
-and can be removed from a fork, and third-party images keep their own
+requirements.txt` and `mkdocs serve` build the site and the included GitHub
+Pages workflow publishes it. The labs use Ansys Workbench; the Week 2 lab
+model is also solved with the open-source CalculiX [@dhondt2004]. The keys are
+public and can be removed from a fork, and third-party images keep their own
 licenses.
 
 # Experience of use
