@@ -67,6 +67,34 @@ def overhang_shape(l: float, a: float, x: float) -> float:
     return (-F * a * l * s / 3 - F * (a * s * s / 2 - s * s * s / 6)) / EI
 
 
+BOOM = {"F": 1500, "E": 207000, "b": 80, "h": 160, "t": 5, "rho": 7850, "g": 9.81, "l": 3000, "limit": 250}
+
+
+def boom_i() -> float:
+    b, h = BOOM["b"], BOOM["h"]
+    bi, hi = b - 2 * BOOM["t"], h - 2 * BOOM["t"]
+    return (b * h * h * h - bi * hi * hi * hi) / 12
+
+
+def boom_q() -> float:
+    b, h = BOOM["b"], BOOM["h"]
+    bi, hi = b - 2 * BOOM["t"], h - 2 * BOOM["t"]
+    return -BOOM["rho"] * BOOM["g"] * (b * h - bi * hi) / 1e9
+
+
+def boom(l: int) -> dict:
+    EI, q, F = BOOM["E"] * boom_i(), boom_q(), BOOM["F"]
+    y1 = -F * l * l * l / (3 * EI)
+    y2 = q * l * l * l * l / (8 * EI)
+    y, limit = y1 + y2, l / BOOM["limit"]
+    return {"l": l, "y1": y1, "y2": y2, "y": y, "limit": limit, "passes": -y <= limit, "share": y2 / y}
+
+
+def boom_shape(l: float, x: float) -> float:
+    EI, q, F = BOOM["E"] * boom_i(), boom_q(), BOOM["F"]
+    return (-F * x * x * (3 * l - x) / 6 + q * x * x * (6 * l * l - 4 * l * x + x * x) / 24) / EI
+
+
 def gauge(p: int) -> dict:
     r = stream(p, "gauge")
     for tries in range(1, 200):

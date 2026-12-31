@@ -60,6 +60,33 @@ function overhangShape(l, a, x) {
   return (-F * a * l * s / 3 - F * (a * s * s / 2 - s * s * s / 6)) / EI;
 }
 
+/* Piece: a longer jib boom. L11 Example 2: a steel rectangular tube, 80 mm
+   wide, 160 mm tall, 5 mm wall, a cantilever from a rigid pillar with the
+   hoist's F = 1.5 kN at its tip and its own weight q = -rho g A along it;
+   the crane maker limits the tip deflection to l/250. Only the reach l
+   changes. L11, slides 9 and 15: y1 = -F l^3/(3EI), y2 = q l^4/(8EI). */
+var BOOM = { F: 1500, E: 207000, b: 80, h: 160, t: 5, rho: 7850, g: 9.81, l: 3000, limit: 250 };
+function boomI() {
+  var b = BOOM.b, h = BOOM.h, bi = b - 2 * BOOM.t, hi = h - 2 * BOOM.t;
+  return (b * h * h * h - bi * hi * hi * hi) / 12;
+}
+function boomQ() {                            // N/mm, negative downward
+  var b = BOOM.b, h = BOOM.h, bi = b - 2 * BOOM.t, hi = h - 2 * BOOM.t;
+  return -BOOM.rho * BOOM.g * (b * h - bi * hi) / 1e9;
+}
+function boom(l) {
+  var EI = BOOM.E * boomI(), q = boomQ(), F = BOOM.F;
+  var y1 = -F * l * l * l / (3 * EI);
+  var y2 = q * l * l * l * l / (8 * EI);
+  var y = y1 + y2, limit = l / BOOM.limit;
+  return { l: l, y1: y1, y2: y2, y: y, limit: limit, passes: -y <= limit, share: y2 / y };
+}
+// The deflected shape at x mm from the pillar: the two cantilever cases added.
+function boomShape(l, x) {
+  var EI = BOOM.E * boomI(), q = boomQ(), F = BOOM.F;
+  return (-F * x * x * (3 * l - x) / 6 + q * x * x * (6 * l * l - 4 * l * x + x * x) / 24) / EI;
+}
+
 /* Piece: your own acrylic beam under a dial gauge. Simple supports l apart, a
    force F at midspan, a b x h section with h in the direction of the load,
    and the deck's E = 3.2 GPa (L12, slide 12). The gauge then reads the
@@ -93,7 +120,7 @@ function gauge(p) {
 }
 
 var W5 = { mulberry32: mulberry32, stream: stream, PUMP: PUMP, pumpEI: pumpEI, overhang: overhang,
-           overhangShape: overhangShape, gauge: gauge };
+           overhangShape: overhangShape, BOOM: BOOM, boom: boom, boomShape: boomShape, gauge: gauge };
 if (typeof module !== "undefined" && module.exports) module.exports = W5;
 global.W5 = W5;
 if (typeof document === "undefined" || !global.Deck) return;
@@ -113,6 +140,10 @@ function svgText(parent, x, y, text, attrs) {
   var t = svgEl("text", a, parent); t.textContent = text; return t;
 }
 // "sym = rest" with the symbol in the deck's math font.
+// A symbol in running HTML text, in the same italic serif as the slide's math,
+// so that an italic l never reads as a capital I.
+function sym(t) { return '<i style="font-family: KaTeX_Math, Times New Roman, serif">' + t + "</i>"; }
+
 function svgSym(parent, x, y, sym, rest, attrs) {
   var t = svgText(parent, x, y, "", attrs);
   var a = svgEl("tspan", { "font-family": "KaTeX_Math, Times New Roman, serif", "font-style": "italic" }, t);
@@ -253,6 +284,86 @@ function drawGauge(svg, P) {
   svgSym(svg, SX + w / 2 + 16, SY + 6, "h", " = " + P.h + " mm", { "font-size": 18 });
 }
 
+/* The boom from the pillar with its deflected shape (exaggerated) and the
+   limit at its tip; below, the tip force's part and the own weight's part as
+   one stacked bar, against the limit. */
+function drawBoom(svg, o) {
+  clear(svg);
+  svg.setAttribute("viewBox", "0 0 600 300");
+  var X0 = 54, S = 0.115, Y0 = 52, K = 2, xt = X0 + S * o.l;
+  svgEl("rect", { x: 26, y: 26, width: 28, height: 150, fill: "#dfe3ea", stroke: INK, "stroke-width": 1.5 }, svg);
+  svgEl("line", { x1: X0, y1: Y0, x2: xt, y2: Y0, stroke: GRID, "stroke-width": 2, "stroke-dasharray": "6 5" }, svg);
+  var d = "";
+  for (var i = 0; i <= 60; i++) {
+    var x = o.l * i / 60;
+    d += (i ? " L" : "M") + (X0 + S * x).toFixed(1) + " " + (Y0 - K * boomShape(o.l, x)).toFixed(1);
+  }
+  svgEl("path", { d: d, fill: "none", stroke: BLUE, "stroke-width": 8 }, svg);
+  var yt = Y0 - K * o.y, yl = Y0 + K * o.limit;
+  svgEl("line", { x1: xt - 18, y1: yl, x2: xt + 18, y2: yl, stroke: o.passes ? "#1d6b40" : RED, "stroke-width": 3 }, svg);
+  svgEl("line", { x1: xt, y1: yt + 6, x2: xt, y2: yt + 30, stroke: RED, "stroke-width": 3.5 }, svg);
+  svgEl("path", { d: "M" + (xt - 6) + " " + (yt + 28) + " l6 11 l6 -11 Z", fill: RED }, svg);
+  svgSym(svg, xt - 10, yt + 36, "F", " = 1.5 kN", { "text-anchor": "end", "font-size": 18, fill: RED });
+  // The stacked bar, 12 px per mm of tip deflection.
+  var B = 12, by = 206;
+  var w1 = -B * o.y1, w2 = -B * o.y2, xl = X0 + B * o.limit;
+  svgEl("rect", { x: X0, y: by, width: w1, height: 30, fill: RED, "fill-opacity": 0.75 }, svg);
+  svgEl("rect", { x: X0 + w1, y: by, width: w2, height: 30, fill: VIOLET, "fill-opacity": 0.75 }, svg);
+  svgEl("line", { x1: xl, y1: by - 16, x2: xl, y2: by + 44, stroke: o.passes ? "#1d6b40" : RED, "stroke-width": 2.5, "stroke-dasharray": "6 4" }, svg);
+  svgText(svg, xl + 6, by - 4, "limit " + fmt(o.limit, 1) + " mm", { "font-size": 17, fill: o.passes ? "#1d6b40" : RED });
+  svgText(svg, X0, by - 10, "Tip deflection", { "font-size": 17, fill: MUTED });
+  svgEl("rect", { x: X0, y: by + 46, width: 14, height: 14, fill: RED, "fill-opacity": 0.75 }, svg);
+  svgText(svg, X0 + 20, by + 58, "tip force", { "font-size": 17 });
+  svgEl("rect", { x: X0 + 120, y: by + 46, width: 14, height: 14, fill: VIOLET, "fill-opacity": 0.75 }, svg);
+  svgText(svg, X0 + 140, by + 58, "own weight", { "font-size": 17 });
+  svgText(svg, 74, 22, "Deflection exaggerated. The short line at the tip marks the limit.", { "font-size": 16, fill: MUTED });
+}
+
+/* ================================================================ L11 pieces */
+
+/* A longer boom: decide whether 20 percent more reach still passes, then
+   slide the reach and watch the two parts add against the limit. */
+Deck.piece("week05-l11-boom", function (api) {
+  var fig = api.slot("figure"), ctl = api.slot("controls"), st = api.state;
+  var svg = svgEl("svg", { role: "img", "aria-label": "The boom as a cantilever from the pillar with its deflected shape and the limit at its tip, above one bar made of the tip force's part and the own weight's part of the tip deflection, against the limit" });
+  var read = el("p", { "class": "read", "aria-live": "polite" });
+  var row = el("div", { "class": "row" });
+  var lab = el("label", { "for": api.id + "-l" }); lab.innerHTML = "Reach, " + sym("l");
+  var slider = el("input", { id: api.id + "-l", type: "range", min: "2000", max: "4500", step: "100", value: String(st.l || BOOM.l) });
+  var out = el("output", { "for": api.id + "-l" });
+  var badge = el("span", { "class": "badge" }, "Done");
+  [lab, slider, out, badge].forEach(function (n) { row.appendChild(n); });
+  var pred = choiceGroup(api.id + "-pred", [["pass", "Yes, it still passes"], ["fail", "No, it fails"]], st.prediction,
+    function (v) { st.prediction = v; api.save(); unlock(); update(); });
+  var fb = fbEl();
+  [svg, read, row].forEach(function (n) { fig.appendChild(n); });
+  [pred, fb].forEach(function (n) { ctl.appendChild(n); });
+  function unlock() { lock(row, !st.prediction); }
+  function update() {
+    var l = parseInt(slider.value, 10), o = boom(l);
+    out.textContent = fmt(l / 1000, 1) + " m";
+    drawBoom(svg, o);
+    read.innerHTML = "Reach " + fmt(l / 1000, 1) + " m: the tip force gives " + fmt(-o.y1, 2) + " mm and the own weight " +
+      fmt(-o.y2, 2) + " mm, " + fmt(-o.y, 2) + " mm in all, against " + sym("l") + "/250 = " + fmt(o.limit, 1) + " mm: " +
+      (o.passes ? "inside, with " + fmt(o.limit + o.y, 2) + " mm to spare." : "past it by " + fmt(-o.y - o.limit, 2) + " mm.") +
+      " The weight is " + fmt(100 * o.share, 0) + " percent of the total.";
+    if (!st.prediction) { setFb(fb, null, "Choose an answer to unlock the slider."); return; }
+    if (st.seen) {
+      var right = st.prediction === "fail";
+      setFb(fb, right, (right ? "As you predicted: " : "You predicted it would still pass. ") +
+        "at 3.6 m the tip moves 17.15 mm, past the 14.4 mm limit. The force's part grows with the cube of the reach " +
+        "and the weight's with its fourth power, but the limit only in proportion, so this boom passes up to about 3.3 m.");
+      api.done();
+    } else {
+      setFb(fb, null, "Now slide the reach to 3.6 m.");
+    }
+  }
+  slider.addEventListener("input", function () {
+    st.l = parseInt(slider.value, 10); if (st.l >= 3600) st.seen = true; api.save(); update();
+  });
+  unlock(); update();
+});
+
 /* ================================================================ L12 pieces */
 
 /* Spread the bearings or shorten the overhang: choose, then try both. */
@@ -268,8 +379,8 @@ Deck.piece("week05-l12-overhang", function (api) {
     row.appendChild(lab); row.appendChild(inp); row.appendChild(out);
     return { row: row, inp: inp, out: out };
   }
-  var span = sliderRow("l", "Bearing span, <i>l</i>", 100, 400, st.l || PUMP.l);
-  var over = sliderRow("a", "Overhang, <i>a</i>", 40, 200, st.a || PUMP.a);
+  var span = sliderRow("l", "Bearing span, " + sym("l"), 100, 400, st.l || PUMP.l);
+  var over = sliderRow("a", "Overhang, " + sym("a"), 40, 200, st.a || PUMP.a);
   var reset = el("button", { type: "button" }, "Back to Example 1: 200 mm and 120 mm");
   var badge = el("span", { "class": "badge" }, "Done");
   var foot = el("div", { "class": "row" });
@@ -336,9 +447,9 @@ Deck.piece("week05-l12-gauge", function (api) {
     row.appendChild(lab); row.appendChild(inp); row.appendChild(u); row.appendChild(b);
     return { row: row, inp: inp, btn: b };
   }
-  var s1 = inputRow("Second moment of area, <i>I</i> =", "mm⁴", "i");
+  var s1 = inputRow("Second moment of area, " + sym("I") + " =", "mm⁴", "i");
   var fb1 = fbEl();
-  var s2 = inputRow("Gauge reading, |<i>y</i>| =", "mm", "y");
+  var s2 = inputRow("Gauge reading, |" + sym("y") + "| =", "mm", "y");
   var fb2 = fbEl();
   var step2 = el("div", { "class": "piece-step" });
   step2.appendChild(s2.row); step2.appendChild(fb2);

@@ -5,11 +5,11 @@
 
 Serves open-course/docs on a local port and checks, in this order:
 
-1. desktop slide view, keyboard only: both L12 pieces answered, with the
-   numbers on screen compared with week05_pieces_ref.py, then a reload that
-   resumes at the last slide with both pieces counted done;
-2. a phone (390 x 844, touch) in portrait and landscape: page view, both
-   pieces answered by tapping;
+1. desktop slide view, keyboard only: the L11 boom piece and both L12 pieces
+   answered, with the numbers on screen compared with week05_pieces_ref.py,
+   then reloads that resume at the last slide with the pieces counted done;
+2. a phone (390 x 844, touch) in portrait and landscape: page view, all three
+   pieces answered by tapping and dragging;
 3. scripts off: every slide reads as one page, answers and fallbacks shown;
 4. offline: no request leaves the local server.
 
@@ -31,9 +31,11 @@ import week05_pieces_ref as ref
 
 DOCS = Path(__file__).resolve().parents[3]
 DECK = "weeks/week-05/slides/l12-worked-deflection-pre-class.html"
+D11 = "weeks/week-05/slides/l11-deflection-pre-class.html"
 SEED = 1234
 KEY = "me-en-372-open-course"
 N_SLIDES = 16
+N11 = 18
 external: list[str] = []
 
 
@@ -108,6 +110,12 @@ def mm(x: float, d: int = 3) -> str:
     return f"{x:.{d}f}"
 
 
+def boom_text(l: int) -> str:
+    o = ref.boom(l)
+    return (f"Reach {l / 1000:.1f} m: the tip force gives {-o['y1']:.2f} mm and the own weight {-o['y2']:.2f} mm, "
+            f"{-o['y']:.2f} mm in all, against l/250 = {o['limit']:.1f} mm")
+
+
 def desktop(browser, base: str, shots: Path):
     ctx = browser.new_context(viewport={"width": 1280, "height": 720})
     offline(ctx, PORT)
@@ -116,6 +124,33 @@ def desktop(browser, base: str, shots: Path):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     seed_store(page, base)
+
+    # L11 boom: the slider waits for an answer; choose "fails", then reach
+    # out to 3.6 m, keyboard only.
+    page.goto(base + D11 + "#16")
+    expect(page.locator("html")).to_have_class(re.compile(r"\bdeck-ready\b"))
+    piece = page.locator('[data-piece="week05-l11-boom"]')
+    expect(piece).to_have_class(re.compile(r"\blive\b"))
+    assert page.locator("#week05-l11-boom-l").is_disabled(), "the slider should wait for an answer"
+    expect(piece.locator(".read")).to_contain_text(boom_text(3000) + ": inside, with 2.30 mm to spare.")
+    expect(piece.locator(".fb")).to_contain_text("Choose an answer to unlock the slider.")
+    tab_to(page, "e.name === 'week05-l11-boom-pred'")
+    page.keyboard.press("ArrowRight")                              # passes -> fails
+    expect(piece.locator(".fb")).to_contain_text("Now slide the reach to 3.6 m.")
+    tab_to(page, "e.id === 'week05-l11-boom-l'")
+    for _ in range(6):
+        page.keyboard.press("ArrowRight")                          # 3.0 -> 3.6 m
+    o = ref.boom(3600)
+    expect(piece.locator(".read")).to_contain_text(boom_text(3600) + f": past it by {-o['y'] - o['limit']:.2f} mm.")
+    expect(piece.locator(".fb")).to_contain_text("As you predicted: at 3.6 m the tip moves 17.15 mm")
+    expect(piece.locator(".fb")).to_have_class(re.compile(r"\bok\b"))
+    assert page.evaluate("location.hash") == "#16", "arrow keys in a piece turned the slide"
+    page.screenshot(path=str(shots / "week05-desktop-l11-boom.png"))
+    page.goto(base + D11)
+    expect(page.locator(".deck-toast")).to_contain_text("Picked up at slide 16")
+    page.keyboard.press("p")
+    expect(page.locator("#progress-panel")).to_contain_text("Interactive pieces done here: 1 of 1")
+    page.keyboard.press("Escape")
     url = base + DECK
 
     # Overhang: the sliders wait for an answer; choose "shorten", then move
@@ -253,6 +288,21 @@ def phone(browser, base: str, shots: Path):
         ga.locator("label", has_text="Inside the range" if g["inside"] else "Outside it").tap()
         expect(ga.locator(".fb").nth(2)).to_have_class(re.compile(r"\bok\b"))
         page.locator(".slide").nth(13).screenshot(path=str(shots / f"week05-phone-{name}-gauge.png"))
+        # L11 boom: the answer by a tap, then a finger drags the reach out.
+        page.goto(base + D11)
+        expect(page.locator("html")).to_have_class(re.compile(r"\bdeck-pages\b"))
+        assert page.locator(".slide").nth(N11 - 1).is_visible(), "page view shows every slide"
+        bm = page.locator('[data-piece="week05-l11-boom"]')
+        bm.scroll_into_view_if_needed()
+        bm.locator("label", has_text="No, it fails").tap()
+        cdp = ctx.new_cdp_session(page)
+        touch_drag(page, cdp, "#week05-l11-boom-l", 0.9)
+        l = int(page.locator("#week05-l11-boom-l").input_value())
+        assert l >= 3600, l
+        expect(bm.locator(".read")).to_contain_text(boom_text(l))
+        expect(bm.locator(".fb")).to_contain_text("As you predicted")
+        page.locator(".slide").nth(15).screenshot(path=str(shots / f"week05-phone-{name}-boom.png"))
+        page.goto(base + DECK)
         # A question slide's answer waits for its button.
         q = page.locator(".slide").nth(1)
         answer = q.locator(".frag.a").first
@@ -278,6 +328,17 @@ def no_scripts(browser, base: str, shots: Path):
         assert not el.locator(".live-only").first.is_visible(), piece
     page.locator('[data-piece="week05-l12-gauge"] .piece-static').scroll_into_view_if_needed()
     page.screenshot(path=str(shots / "week05-noscript-l12.png"))
+    page.goto(base + D11)
+    slides = page.locator(".slide")
+    assert slides.count() == N11, slides.count()
+    for k in range(N11):
+        assert slides.nth(k).is_visible(), f"L11 slide {k + 1} hidden with scripts off"
+    el = page.locator('[data-piece="week05-l11-boom"]')
+    assert el.locator(".piece-static").is_visible()
+    assert el.locator(".frag.a").is_visible()
+    assert not el.locator(".live-only").first.is_visible()
+    el.locator(".piece-static").scroll_into_view_if_needed()
+    page.screenshot(path=str(shots / "week05-noscript-l11.png"))
     ctx.close()
 
 

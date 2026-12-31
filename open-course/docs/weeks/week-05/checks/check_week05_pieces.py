@@ -4,12 +4,15 @@ check_week05.py calls run(check, second, rows) with its own check and second
 functions, so every result lands in its one report. Checked here:
 
 1. Each piece's fixed numbers against the slide that states them: the pump
-   shaft of L12 Example 1 and the acrylic beam's modulus and range.
+   shaft of L12 Example 1, the jib boom of L11 Example 2, and the acrylic
+   beam's modulus and range.
 2. The overhang piece at every slider stop: the closed form for the
    impeller's deflection, the drawn shape against its end conditions, the
    shape found a second way by integrating the moment-curvature relation, and
    the piece's verdict (a longer span moves the impeller more, a shorter
-   overhang less) true at every stop.
+   overhang less) true at every stop. The boom piece likewise: the tip
+   deflection by integrating the moment from the pillar, the verdict at 3.6 m,
+   and the longest passing reach.
 3. The acrylic-beam piece for all 10,000 problem numbers: a sensible beam
    (slender, small slope, stress well below the deck's example's few MPa
    scale), I by the parallel-axis theorem and the reading by the unit-load
@@ -34,6 +37,7 @@ import week05_pieces_ref as ref
 
 WEEK = Path(__file__).resolve().parents[1]
 DECK = "slides/l12-worked-deflection-pre-class.html"
+D11 = "slides/l11-deflection-pre-class.html"
 PIECES = "slides/week05-pieces.js"
 TOL = 0.01          # the relative tolerance Deck.classify accepts by default
 
@@ -115,6 +119,64 @@ def run(check, second, rows):
         shape = np.array([ref.overhang_shape(l, a, float(v)) for v in x[::4000]])
         second(f"Overhang piece at {l}, {a}: drawn shape against integration (mm)", float(np.max(abs(shape - y[::4000]))), 0.0, 2e-6)
 
+    # ------------------------------------------------ 2b. boom piece (L11), fixed numbers and every stop
+    B = ref.BOOM
+    b3 = ref.boom(B["l"])
+    jib = "The boom is a steel rectangular tube, 160 mm tall and 80 mm wide with a 5 mm wall"
+    check("Boom piece: tube height (mm)", D11, jib, 160, B["h"], 0)
+    check("Boom piece: tube width (mm)", D11, jib, 80, B["b"], 0)
+    check("Boom piece: wall (mm)", D11, jib, 5, B["t"], 0)
+    check("Boom piece: reach (m)", D11, r"reaching \(l = 3.0\) m from the pillar", 3.0, B["l"] / 1000, 1)
+    check("Boom piece: tip force (kN)", D11, r"put \(F = 1.5\) kN on the tip", 1.5, B["F"] / 1000, 1)
+    check("Boom piece: modulus (GPa)", D11, r"Steel: \(E = 207\) GPa, density 7850", 207, B["E"] / 1000, 0)
+    check("Boom piece: density (kg/m^3)", D11, r"Steel: \(E = 207\) GPa, density 7850", 7850, B["rho"], 0)
+    check("Boom piece: g (m/s^2)", D11, r"\(g\): 9.81 m/s²", 9.81, B["g"], 2)
+    check("Boom piece: limit (l over)", D11, r"limits the tip deflection to \(l/250\)", 250, B["limit"], 0)
+    check("Boom piece at 3.0 m: tip force part (mm)", D11, r"(7.619 \times 10^6)} = -8.56\ \text{mm}\)", -8.56, b3["y1"], 2)
+    check("Boom piece at 3.0 m: own weight part (mm)", D11, r"(7.619 \times 10^6)} = -1.14\ \text{mm}\)", -1.14, b3["y2"], 2)
+    check("Boom piece at 3.0 m: tip (mm)", D11, r"y_{\text{tip}} = y_1 + y_2 = -9.70\ \text{mm}\)", -9.70, b3["y"], 2)
+    check("Boom piece at 3.0 m: limit (mm)", D11, r"inside the limit of \(l/250 = 12.0\) mm", 12.0, b3["limit"], 1)
+    check("Boom piece at 3.0 m: margin (mm)", D11, "half of the 2.30 mm margin", 2.30, b3["limit"] + b3["y"], 2)
+    check("Boom piece at 3.0 m: weight share (percent)", D11, "adds 1.14 mm, 12 percent of the total", 12, 100 * b3["share"], 0)
+    check("Boom slide: tip at 3.0 m (mm)", D11, "At 3.0 m the tip moves 9.70 mm against a limit of 12.0 mm.", 9.70, -b3["y"], 2)
+    check("Boom slide: limit at 3.0 m (mm)", D11, "At 3.0 m the tip moves 9.70 mm against a limit of 12.0 mm.", 12.0, b3["limit"], 1)
+    b36 = ref.boom(3600)
+    lo_l, hi_l = 3000.0, 4500.0                    # the longest reach that passes, by bisection
+    for _ in range(80):
+        mid = (lo_l + hi_l) / 2
+        lo_l, hi_l = (mid, hi_l) if ref.boom(mid)["passes"] else (lo_l, mid)
+    answer = "At 3.6 m the tip force gives 14.79 mm and the own weight 2.36 mm, 17.15 mm in all, past the 14.4 mm limit."
+    check("Boom slide answer: tip force part at 3.6 m (mm)", D11, answer, 14.79, -b36["y1"], 2)
+    check("Boom slide answer: own weight part at 3.6 m (mm)", D11, answer, 2.36, -b36["y2"], 2)
+    check("Boom slide answer: tip at 3.6 m (mm)", D11, answer, 17.15, -b36["y"], 2)
+    check("Boom slide answer: limit at 3.6 m (mm)", D11, answer, 14.4, b36["limit"], 1)
+    check("Boom slide answer: longest passing reach (m)", D11, "so this boom passes up to about 3.3 m.", 3.3, lo_l / 1000, 1)
+    check("Boom piece verdict: tip at 3.6 m (mm)", PIECES, "at 3.6 m the tip moves 17.15 mm, past the 14.4 mm limit", 17.15, -b36["y"], 2)
+    check("Boom piece verdict: limit at 3.6 m (mm)", PIECES, "at 3.6 m the tip moves 17.15 mm, past the 14.4 mm limit", 14.4, b36["limit"], 1)
+    check("Boom piece verdict: longest passing reach (m)", PIECES, "so this boom passes up to about 3.3 m.", 3.3, lo_l / 1000, 1)
+    check("Boom piece text: the tip force (kN)", PIECES, '"F", " = 1.5 kN"', 1.5, B["F"] / 1000, 1)
+    second("Boom piece: 3.6 m fails, the answer the verdict marks right", float(not b36["passes"]), 1.0)
+    EIb, qb, Fb = B["E"] * ref.boom_i(), ref.boom_q(), B["F"]
+    second("Boom piece: I of the tube (1e6 mm^4, slide 15 states 7.619)", round(ref.boom_i() / 1e6, 3), 7.619)
+    second("Boom piece: own weight (N/mm, slide 15 states -0.177)", round(qb, 3), -0.177)
+    bstops = list(range(2000, 4501, 100))
+    bad = 0
+    ratios = [-ref.boom(l)["y"] / ref.boom(l)["limit"] for l in bstops]
+    for l in bstops:
+        o = ref.boom(l)
+        x = np.linspace(0.0, l, 40001)               # EI y'' = M from the pillar, y and y' zero there
+        M = -Fb * (l - x) + qb * (l - x) ** 2 / 2
+        th = np.concatenate([[0.0], np.cumsum((M[1:] + M[:-1]) / 2 * np.diff(x))]) / EIb
+        y = np.concatenate([[0.0], np.cumsum((th[1:] + th[:-1]) / 2 * np.diff(x))])
+        shape = np.array([ref.boom_shape(l, float(v)) for v in x[::2000]])
+        ok = (rel(float(y[-1]), o["y"]) < 1e-6 and float(np.max(abs(shape - y[::2000]))) < 1e-6 * abs(o["y"])
+              and rel(ref.boom_shape(l, l), o["y"]) < 1e-12 and ref.boom_shape(l, 0) == 0
+              and o["y1"] < 0 and o["y2"] < 0 and o["passes"] == (l <= lo_l))
+        bad += not ok
+    second("Boom piece: stops failing integration, shape or pass checks (of 26)", bad, 0)
+    second("Boom piece: deflection over limit rises with the reach at every stop",
+           float(all(r2 > r1 for r1, r2 in zip(ratios, ratios[1:]))), 1.0)
+
     # ------------------------------------------------ 3. gauge piece, all 10,000 problems
     # The midspan deflection of a simple span under a center force by the
     # unit-load integral, delta = 2 * integral_0^(l/2) (F x/2)(x/2)/(EI) dx,
@@ -185,3 +247,6 @@ def run(check, second, rows):
         diff += not same(js["overhang"][k], ref.overhang(l, a))
         diff += not same(js["shape"][k], [ref.overhang_shape(l, a, L * i / 96) for i in range(97)])
     second("Overhang piece: slider stops where JavaScript and Python differ", diff, 0)
+    diff = sum(not same(js["boom"][str(l)], ref.boom(l)) for l in bstops)
+    diff += sum(not same(js["boomShape"][str(l)], [ref.boom_shape(l, l * i / 60) for i in range(61)]) for l in bstops)
+    second("Boom piece: slider stops where JavaScript and Python differ", diff, 0)
