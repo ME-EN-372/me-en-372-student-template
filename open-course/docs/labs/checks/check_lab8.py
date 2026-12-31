@@ -110,6 +110,9 @@ check("CalculiX K_ts, 0.133 mm", KEY, "| 47.95 MPa (73 353 elements) | 2.45 |", 
 check("K_ts summary, Ansys", KEY, "| 3.0 (chart) | 2.49 | 2.45 to 2.49 |", 2.49, kts_ansys[0.20], 2)
 check("K_ts summary, CalculiX low", KEY, "| 3.0 (chart) | 2.49 | 2.45 to 2.49 |", 2.45, min(kts_ccx[h] for h in conv), 2)
 check("K_ts summary, CalculiX high", KEY, "| 3.0 (chart) | 2.49 | 2.45 to 2.49 |", 2.49, max(kts_ccx[h] for h in conv), 2)
+check("solvers at 3 mm differ (%)", KEY, "The 3 mm rows differ by 7 percent", 7, abs(pct(CCX[3.0], ANSYS[3.0])), 0)
+check("refined solvers agree (%)", KEY, "the fillet is refined the two solvers agree within about 1 percent", 1,
+      max(abs(pct(CCX[h], ANSYS[h])) for h in (0.30, 0.20)), 0)
 check("CalculiX far field (MPa)", KEY, "| 19.57 MPa between the step and the keyseat |", 19.57, CCX_FAR, 2)
 second("CalculiX far field within 0.1 percent of the hand value", abs(pct(CCX_FAR, tau_nom)) < 0.1, True)
 check("reaction moment (N mm)", KEY, "moment at the fixed face is 60 000 N mm", 60000, abs(CCX_MZ), 0)

@@ -18,6 +18,10 @@ to those faces, quadratic tetrahedra, 3 mm elements away from the keyseat:
 | 0.20 mm | 48.72 MPa (45 773 elements) | 2.49 | 48.71 MPa (37 212 elements) | 2.49 |
 | 0.133 mm | not run | | 47.95 MPa (73 353 elements) | 2.45 |
 
+The 3 mm rows differ by 7 percent because a 3 mm element cannot resolve a
+0.5 mm fillet, so each reading depends on where a mesher puts its nodes; once
+the fillet is refined the two solvers agree within about 1 percent.
+
 | Quantity | Hand | Ansys Workbench, Fall 2026 | CalculiX |
 |---|---:|---:|---:|
 | Nominal shear stress on the 25 mm section, $\tau_\text{nom}$ | 19.56 MPa | within 0.05 percent, away from the keyseat | 19.57 MPa between the step and the keyseat |
@@ -43,7 +47,7 @@ to those faces, quadratic tetrahedra, 3 mm elements away from the keyseat:
 The CalculiX run is [ccx_lab8_keyseat.py](../../labs/checks/ccx_lab8_keyseat.py):
 the start file meshed by gmsh in quadratic tetrahedra (C3D10), graded from
 3 mm down to the fillet size on the four floor-fillet faces, the 25 mm end face
-tied to a rigid body carrying the 60 000 N mm moment, one thread. The reaction
+tied to a rigid body carrying the 60 000 N mm moment. The reaction
 moment at the fixed face is 60 000 N mm. The hand values are recomputed by
 [check_lab8.py](../../labs/checks/check_lab8.py).
 
@@ -69,10 +73,8 @@ factor, and does not blame the mesh after a converged ladder.
 
 ## The decision: acceptable answers
 
-**Settled.** Three fillet sizes at a constant ratio, each reading scoped to the
-fillet, and the last two changes each under the stated tolerance with the peak
-in the same place. Both reference runs meet a 3 percent tolerance from 0.30 mm
-on (Ansys $+0.5$ percent from 0.30 to 0.20 mm; CalculiX $+1.6$ then $-1.6$
+**Settled.** Both reference runs meet a 3 percent tolerance from 0.30 mm on
+(Ansys $+0.5$ percent from 0.30 to 0.20 mm; CalculiX $+1.6$ then $-1.6$
 percent). A reading that wanders by a percent or two, rather than climbing, is
 settled: the wander comes from the unstructured mesh. The jump from the 3 mm
 mesh is large ($+7.4$ percent in Ansys), which is why one refinement is not
@@ -117,7 +119,7 @@ the chart (above).
   [Lab 5](../week-05/lab-5.md) did not. The supports are quiet (the 32 mm
   section carries only 9.33 MPa), but they are not the comparison either.
 - **The torque typed as 60 instead of 60 000 N mm:** every stress a thousand
-  times too small, $\tau_\text{nom} = 0.0196$ MPa. The hand value catches it.
+  times too small, $\tau_\text{nom} = 0.0196$ MPa.
 - **Stopping at the 3 mm mesh:** 2.31 in Ansys, low by 7 percent, and the peak
   may not even be on the fillet.
 - **Treating agreement with the chart as the goal.** A converged model is the
