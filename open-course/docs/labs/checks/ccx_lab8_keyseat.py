@@ -396,7 +396,7 @@ def main():
     RUN_DIR.mkdir(parents=True, exist_ok=True)
     step = find_step(args.step)
 
-    print(f"Hand: tau_nom = 16 T / (pi d^3) = {TAU_NOM:.4f} MPa; chart K_ts {KTS_CHART} "
+    print(f"Hand: tau_nom = 16 T / (pi d^3) = {TAU_NOM:.4f} MPa; table K_ts (first estimate, §7-4) {KTS_CHART} "
           f"gives {KTS_CHART * TAU_NOM:.2f} MPa at the fillet\n")
     print(f"{'Fillet size':>11} {'Elements':>9} {'Nodes':>8} {'tau_max fillet':>15} {'K_ts':>7} "
           f"{'change':>8} {'Ansys':>7} {'ccx s':>7}")
