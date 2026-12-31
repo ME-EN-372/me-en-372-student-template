@@ -59,7 +59,8 @@ $W^t$ is the transmitted (tangential) load at the pitch circle, $T$ the torque
 on the gear, $d$ its pitch diameter, $N$ its number of teeth and $m$ the
 module (pitch diameter per tooth, in mm). Here $F$ is the **face width** of
 the tooth, as in Shigley, not a force. $Y$ is the Lewis form factor, a number
-that depends on $N$ and the tooth form (Table 14-2 in §14-1). The velocity
+that depends on $N$ and the tooth form (Table 14-2 in
+[§14-1, p. 758][S14-1]). The velocity
 factor $K_v$ allows for the impact of tooth on tooth; for cut or milled teeth
 
 $$
