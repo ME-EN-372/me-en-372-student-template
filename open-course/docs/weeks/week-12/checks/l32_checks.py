@@ -75,7 +75,7 @@ def run(check, second):
     check("Ex1 sigma_1 (MPa)", L32, r"Ordered with the surface's zero: $\sigma_1 = 25.96$", 25.96, s1, 2)
     check("Ex1 sigma_2 (MPa)", L32, r"$\sigma_2 = 0$,", 0, s2, 0)
     check("Ex1 sigma_3 (MPa)", L32, r"$\sigma_3 = -56.20$ MPa, and", -56.20, s3, 2)
-    check("Ex1 tau_max (MPa)", L32, r"$\tau_{max} = (25.96 + 56.20)/2 = 41.08$ MPa", 41.08, (s1 - s3) / 2, 2)
+    check("Ex1 tau_max (MPa)", L32, r"$\tau_{\max} = (25.96 + 56.20)/2 = 41.08$ MPa", 41.08, (s1 - s3) / 2, 2)
     check("Ex1 von Mises (MPa)", L32, r"$\sigma' = \sqrt{30.24^2 + 3(38.20)^2} = 72.7$ MPa", 72.7, vm, 1)
     check("Ex1 n, distortion energy", L32, r"$n = 490/72.7 = 6.74$", 6.74, Sy / vm, 2)
     check("Ex1 sigma_1 - sigma_3 (MPa)", L32, r"$n = 490/(25.96 + 56.20) = 490/82.16 = 5.96$", 82.16, s1 - s3, 2)

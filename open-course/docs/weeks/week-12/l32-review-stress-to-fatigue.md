@@ -64,7 +64,7 @@ $$
 C = \frac{\sigma_x}{2}, \qquad
 R = \sqrt{\left(\frac{\sigma_x}{2}\right)^2 + \tau_{xy}^2}, \qquad
 \sigma_A, \sigma_B = C \pm R, \qquad
-\tau_{max} = \frac{\sigma_1 - \sigma_3}{2}.
+\tau_{\max} = \frac{\sigma_1 - \sigma_3}{2}.
 $$
 
 Distortion energy and maximum shear stress ([§5-5, p. 261][S5-5],
@@ -142,7 +142,7 @@ and by maximum shear stress.
    $\sigma_A = -15.12 + 41.08 = 25.96$ MPa and
    $\sigma_B = -15.12 - 41.08 = -56.20$ MPa.
 4. Ordered with the surface's zero: $\sigma_1 = 25.96$, $\sigma_2 = 0$,
-   $\sigma_3 = -56.20$ MPa, and $\tau_{max} = (25.96 + 56.20)/2 = 41.08$ MPa.
+   $\sigma_3 = -56.20$ MPa, and $\tau_{\max} = (25.96 + 56.20)/2 = 41.08$ MPa.
 5. Distortion energy:
    $\sigma' = \sqrt{30.24^2 + 3(38.20)^2} = 72.7$ MPa and
    $n = 490/72.7 = 6.74$. Maximum shear stress:
@@ -218,7 +218,7 @@ its stiffness and its bearings more than by its strength.
 
 ## Check yourself
 
-**1.** In Example 1, $\tau_{max}$ came out equal to the radius $R$ of Mohr's
+**1.** In Example 1, $\tau_{\max}$ came out equal to the radius $R$ of Mohr's
 circle. Show that this holds at every point on the surface of a shaft,
 whatever axial, bending and torsional loads it carries.
 
@@ -227,7 +227,7 @@ whatever axial, bending and torsional loads it carries.
     $\sigma_A\sigma_B = (C + R)(C - R) = C^2 - R^2 = -\tau_{xy}^2$, which is
     never positive. The two in-plane principal stresses have opposite signs,
     so the free surface's zero lies between them: $\sigma_1 = \sigma_A$,
-    $\sigma_3 = \sigma_B$ and $\tau_{max} = (\sigma_A - \sigma_B)/2 = R$. In
+    $\sigma_3 = \sigma_B$ and $\tau_{\max} = (\sigma_A - \sigma_B)/2 = R$. In
     Example 1, $(25.96)(-56.20) = -1459$ and $38.20^2 = 1459$.
 
 **2.** A second belt is added to the saw of Example 2, and the belt pull
@@ -262,7 +262,7 @@ blocks will it last?
 |---|---|---|---|
 | Stresses on a shaft's surface, [§3-10, p. 114][S3-10], [§3-12, p. 126][S3-12] | $\sigma = \dfrac{F}{A} \pm \dfrac{32M}{\pi d^3}$, $\tau = \dfrac{16T}{\pi d^3}$ | the stress element at the worst point | solid round section; nominal stresses |
 | Mohr's circle, [§3-6, p. 102][S3-6] | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$, $\sigma_A, \sigma_B = C \pm R$ | in-plane principal stresses | plane stress |
-| Largest shear stress, [§3-7, p. 109][S3-7] | $\tau_{max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | the largest of the three circles | principal stresses ordered, the free surface's zero included |
+| Largest shear stress, [§3-7, p. 109][S3-7] | $\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | the largest of the three circles | principal stresses ordered, the free surface's zero included |
 | Distortion energy, [§5-5, p. 261][S5-5] | $\sigma' = \sqrt{\sigma_x^2 + 3\tau_{xy}^2}$, $n = S_y/\sigma'$ | static factor of safety | ductile material; $\sigma_y = 0$ |
 | Maximum shear stress, [§5-4, p. 259][S5-4] | $n = \dfrac{S_y}{\sigma_1 - \sigma_3}$ | a slightly conservative static factor | ductile material |
 | Notch sensitivity, [§6-10, p. 332][S6-10] | $q = \dfrac{1}{1 + \sqrt{a}/\sqrt{r}}$, $K_f = 1 + q(K_t - 1)$ | the fatigue stress-concentration factor | steels; $\sqrt{a}$ from $S_{ut}$ in kpsi, $r$ in inches |
