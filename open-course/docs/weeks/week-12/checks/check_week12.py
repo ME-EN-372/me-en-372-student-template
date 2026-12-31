@@ -486,6 +486,10 @@ for name in ("l32_checks", "deck_checks_week12"):
         spec.loader.exec_module(mod)
         mod.run(check, second)
 
+# ----------------------- interactive pieces (slides/week12-pieces.js)
+import check_week12_pieces
+check_week12_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<40} {'written':>10} {'computed':>14}  result")
