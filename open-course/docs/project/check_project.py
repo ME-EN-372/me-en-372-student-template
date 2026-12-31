@@ -7,8 +7,10 @@ project labs.
    up to the deliverable's points, and the deliverables add up to the team
    total. The oral defense levels are checked the same way.
 3. Every deliverable page links the brief and the rubric.
-4. Every number stated in a project lab key is recomputed here, checked a second
-   way, and found on the page where it is written.
+4. Every number stated in a project lab key or on the oral defense pages is
+   recomputed here, checked a second way, and found on the page where it is
+   written. The Lab 10 and Lab 14 keys' model values come from
+   ccx_lab10_crank_arm.json, which ccx_lab10_crank_arm.py writes from CalculiX.
 5. The word count of the brief and of each deliverable page is printed.
 
 Exits non-zero on any failure.
@@ -315,12 +317,27 @@ def lab14() -> None:
               meshes[k]["vm_peak_MPa"], 0)
 
 
-LAB_CHECKS = [lab9, lab10, lab14]  # one function per lab key with numbers
+def defense() -> None:
+    """Oral defense: the timing of one appointment and the Fall 2026 slot count."""
+    page, notes = DEFENSE, HERE / "oral-defense-examiners.md"
+    rows = table_rows(section(read(page), "## The questions"))[1:]
+    minutes = [float(r[1].split()[0]) for r in rows]
+    asked = sum(minutes)
+    check("Oral defense, minutes of questions", page, "about nine and a half of them questions", 9.5, asked, 1)
+    second("Oral defense, 2 + 5 x 1.5 minutes", 2 + 5 * 1.5, asked)
+    second("Oral defense, the questions fit in 12 minutes (1 if so)", float(asked < 12), 1.0)
+    slots = 4 * (3 * 60 // 12) * 2
+    check("Oral defense, Fall 2026 slots", notes, "120 slots for a cohort of about 96", 120, slots, 0)
+    second("Oral defense slots, 4 blocks x 3 h x 2 pairs / 0.2 h", 4 * 3 * 2 / (12 / 60), slots)
+    second("Oral defense, slots cover the cohort of 96 (1 if so)", float(slots >= 96), 1.0)
+
+
+LAB_CHECKS = [lab9, lab10, lab14, defense]  # one function per key with numbers
 for fn in LAB_CHECKS:
     fn()
 
 if rows_out:
-    print("\nNumbers in the lab keys")
+    print("\nNumbers in the lab keys and the defense pages")
     w = max(len(r[0]) for r in rows_out)
     for r in rows_out:
         print(f"  {r[0]:<{w}}  {r[1]:<34} {r[2]!s:>10} {r[3]!s:>12}  {r[4]}")

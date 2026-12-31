@@ -2,11 +2,10 @@
 
 **Required, one submission per team.** The safety rules and the number tiers are
 in the [brief](index.md#safety-and-disposal); the points are in the
-[rubric](rubric.md#p2-teardown-package-20-points). Fill in the template folder,
-[`project/p2-teardown/`](https://github.com/ME-EN-372/me-en-372-student-template/tree/main/project/p2-teardown)
-in your team repository, and hand it in as one PDF with these five parts. Add
-anything visitors caught at [Lab 4](../weeks/week-04/lab-4.md), such as a missed
-element or a wrong label, before you hand it in.
+[rubric](rubric.md#p2-teardown-package-20-points). Hand in one PDF with these
+five parts, in this order. Add anything visitors caught at
+[Lab 4](../weeks/week-04/lab-4.md), such as a missed element or a wrong label,
+before you hand it in.
 
 1. **Machine-element inventory.** Every recognizable element, named by type and
    measured: "spur pinion, 11 teeth, module about 0.8" rather than "gear". Each

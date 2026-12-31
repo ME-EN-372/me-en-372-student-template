@@ -2,7 +2,7 @@
 
 The purpose, the decisions you make, the scope worksheet and the deliverable,
 with its points, are in the
-[Lab 9 handout](https://me-en-372.github.io/me-en-372-student-template/weeks/week-09/lab-9.html).
+<a href="/weeks/week-09/lab-9.html">Lab 9 handout</a>.
 This page has the clicks: committing your own estimate, posting the team's
 scope, and the Canvas submission.
 

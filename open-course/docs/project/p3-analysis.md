@@ -6,9 +6,7 @@ points are in the [rubric](rubric.md#p3-analysis-plan-29-points). The scope your
 team posted at [Lab 9](../weeks/week-09/lab-9.md) and the model built at
 [Lab 10](../weeks/week-10/lab-10.md) are the starting points. Hand in two files:
 
-- one PDF of the filled-in template,
-  [`project/p3-analysis.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/project/p3-analysis.md)
-  in your team repository;
+- one PDF with the six parts below, in this order;
 - the preliminary model as one archive (in Ansys Workbench, File, then
   Archive, which writes a `.wbpz` file).
 

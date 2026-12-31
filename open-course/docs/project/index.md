@@ -8,8 +8,9 @@ analysis (FEA), and explain why the two answers differ.
 This page is the whole brief. The points are in the [project rubric](rubric.md),
 the project's share of the grade is in the
 [syllabus](../course/syllabus.md#assessment), and each due day is on its week's
-page. Teams have four or five students from one lab section; one member submits
-each team deliverable for the whole team. The oral defense is individual.
+page. Teams have four or five students from one lab section; one member hands
+in each team deliverable for the whole team, where your instructor says (in
+Fall 2026, on Canvas). The oral defense is individual.
 
 ## The product
 
@@ -74,7 +75,6 @@ Every number in every deliverable carries one of three tiers:
 | Sourced | a Shigley table, a datasheet, a nameplate | the source, and the evidence that identifies the material (a magnet, a stamped code) |
 | Assumed | a hand force, a friction coefficient | a range, and a sensitivity check of what the range does to the result |
 
-An honest assumption with a range is worth more than an unsourced number.
 
 ## The deliverables
 
@@ -89,11 +89,10 @@ An honest assumption with a range is worth more than an unsourced number.
 
 ## How the deliverables connect
 
-Each deliverable starts from the one before. The P3 component sits on a load
-path drawn in P2, so a service load passes through it: a bracket, lever, shaft,
-pin or housing rib, not a cover. P4 converges and compares the quantity of
-interest named in P3, against the tolerance P3 set. Every number keeps its tier
-through to the oral defense.
+The P3 component sits on a load path drawn in P2, so a service load passes
+through it: a bracket, lever, shaft, pin or housing rib, not a cover. P4
+converges and compares the quantity of interest named in P3, against the
+tolerance P3 set. Every number keeps its tier through to the oral defense.
 
 Model nothing the course does not cover: no battery cells, motor windings,
 gear-tooth contact or unidentified filled plastics. P3 uses only methods taught
@@ -109,8 +108,8 @@ Five Thursday labs move the project forward, each graded with the labs:
 - [Lab 9](../weeks/week-09/lab-9.md): idealize the component and work a first
   hand calculation, the scope P3 analyzes.
 - [Lab 10](../weeks/week-10/lab-10.md): build the preliminary model P3 hands in.
-- [Lab 14](../weeks/week-14/lab-14.md): screen the P4a videos and finish the P4
-  comparison.
+- [Lab 14](../weeks/week-14/lab-14.md), in Week 15: screen the P4a videos and
+  finish the P4 comparison.
 
 Showcase part 1 ([Week 13](../weeks/week-13/index.md)) is a live two-minute
 talk per team.
@@ -118,8 +117,9 @@ talk per team.
 ## AI use
 
 AI tools are allowed on P1 to P4 under the course
-[AI-use policy](../course/ai-use-policy.md), and P4 carries the AI Use Statement
-it describes. The oral defense is closed to AI.
+[AI-use policy](../course/ai-use-policy.md). P4's appendix is the project's one
+[AI Use Statement](../course/ai-use-policy.md#the-ai-use-statement-design-project),
+covering P1 to P4. The oral defense is closed to AI.
 
 <!-- shigley-links -->
 [C7]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/234[data-uuid-679da4c52d0b4c5fbdbbf607afe27e8d]!/4

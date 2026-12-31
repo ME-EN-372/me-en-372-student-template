@@ -27,12 +27,11 @@ a private browser window before you submit. One outline that fits (optional):
 
 Hand in three files:
 
-1. **The report**, one PDF of the filled-in template,
-   [`project/p4-report.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/project/p4-report.md)
-   in your team repository: abstract, introduction, methods, FEA model, mesh
-   convergence, FEA against the hand calculation, engineering decision,
-   meeting with a professional, references, and appendices for sources, the AI
-   Use Statement, contribution statements and any corrected hand calculation.
+1. **The report**, one PDF with these sections, in this order: abstract,
+   introduction, methods, FEA model, mesh convergence, FEA against the hand
+   calculation, engineering decision, meeting with a professional, references,
+   and appendices for sources, the AI Use Statement, contribution statements
+   and any corrected hand calculation.
 2. **The model**, as an Ansys Workbench archive (`.wbpz`) or the native file
    from other software, on the finest mesh.
 3. **The meeting recording**, if the meeting was recorded: an audio or video

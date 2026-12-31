@@ -2,9 +2,8 @@
 
 **Required, one submission per team.** What the product must be is in the
 [brief](index.md#the-product); the points are in the
-[rubric](rubric.md#p1-product-selection-10-points). Hand in one PDF of the
-filled-in template, [`project/p1-selection.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/project/p1-selection.md)
-in your team repository, with these four parts.
+[rubric](rubric.md#p1-product-selection-10-points). Hand in one PDF with
+these four parts, in this order.
 
 ## 1. Criteria sheet
 

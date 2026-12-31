@@ -1,7 +1,7 @@
 # Lab 4: Teardown bazaar
 
 The purpose, the decision you make and the deliverable, with its points, are in
-the [Lab 4 handout](https://me-en-372.github.io/me-en-372-student-template/weeks/week-04/lab-4.html). This page has the order of the
+the <a href="/weeks/week-04/lab-4.html">Lab 4 handout</a>. This page has the order of the
 session and the clicks for the submission.
 
 ## Bring

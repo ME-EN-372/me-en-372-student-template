@@ -1,7 +1,7 @@
 # Lab 7: Project studio, choose and model your component
 
 The purpose, the decision you make and the deliverable, with its points, are in
-the [Lab 7 handout](https://me-en-372.github.io/me-en-372-student-template/weeks/week-07/lab-7.html).
+the <a href="/weeks/week-07/lab-7.html">Lab 7 handout</a>.
 This page has the clicks: an Onshape document, the keys that let the AI
 assistant in your team repository build in it, the issue where you ask for the
 part, and the Canvas submission.

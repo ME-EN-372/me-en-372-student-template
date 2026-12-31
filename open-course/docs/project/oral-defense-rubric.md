@@ -14,9 +14,10 @@ window and the sign-up are on the [Week 15 page](../weeks/week-15/index.md).
 - **Twelve minutes per student**, about nine and a half of them questions,
   with two examiners: the instructor and a teaching assistant or a second
   faculty member.
-- **You may bring** printed copies of your team's P1 to P4, one printed page of
-  your own notes, a calculator and a pencil. Looking something up in your
-  report is not scored; what you say about what you find is.
+- **You may bring** printed copies of your team's deliverables, with P4 as it
+  stands, one printed page of your own notes, a calculator and a pencil.
+  Looking something up in your report is not scored; what you say about what
+  you find is.
 - **Not allowed:** a phone, a laptop, a smartwatch, anything connected to the
   internet, any AI tool, and any second person.
 - **Recording:** with your written consent the defense is audio-recorded, so a
@@ -68,18 +69,5 @@ Rules for every row:
 - **No row is scored from nothing.** If a question produced no evidence for its
   row, the examiners ask again before you leave.
 
-## For examiners
-
-- Each examiner scores all six rows alone before discussing them, then the two
-  reconcile row by row before the student leaves. A one-level gap is discussed
-  and, if it is not settled in a minute, scored as the average of the two
-  levels' points. A gap of more than one level goes to the instructor, who
-  scores that row from the recording.
-- The first three defenses are a calibration set: both examiners score them
-  independently and agree in writing on the wording of any row that differed by
-  more than one level before entering scores. Repeat it when a new examiner
-  joins.
-- Pick the change in Q5 from values the student's own component depends on.
-- If the defense and the student's P4 contribution statement describe different
-  work, note it on the score sheet and follow the university's academic
-  integrity procedure afterwards; do not raise it in the room.
+Examiners follow the [notes for examiners](oral-defense-examiners.md), which
+cover scoring alone, reconciling the two scores and calibrating.

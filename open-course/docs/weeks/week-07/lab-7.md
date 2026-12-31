@@ -69,7 +69,9 @@ If the part you choose is not the most heavily loaded one you found, say why.
 ## Deliverable (required)
 
 Each student completes the Lab 7 submission on Canvas; teammates may give the
-same answers. Nothing is committed to your repository; the issue is the record.
+same answers. Nothing is committed to your repository; the issue is the record,
+and P4's [AI Use Statement](../../course/ai-use-policy.md#the-ai-use-statement-design-project)
+links it.
 The day and time it is due are on the [Week 8 page](../week-08/index.md).
 
 | Scoring (7 points) | Points |

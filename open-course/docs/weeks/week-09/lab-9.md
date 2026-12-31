@@ -22,9 +22,11 @@ them, your Lab 7 geometry and your P2 free-body diagrams.
 **Background (optional):** Shigley [§5-11, p. 278][S5-11] on choosing a failure
 criterion, [§3-13, p. 136][S3-13] on stress concentration, and, if your
 hypothesis is fatigue, [§6-9, p. 321][S6-9] on the endurance limit modifying
-factors. In Fall 2026 this session ran a topology optimization of a beam
-instead; its [walkthrough video](https://youtu.be/SVfiJzFaix8), recorded by a
-teaching assistant, shows Ansys deciding where a part's material should go.
+factors. A teaching assistant's
+[topology optimization walkthrough](https://youtu.be/SVfiJzFaix8), recorded in
+Fall 2026 when this session ran that exercise instead, shows Ansys keeping only
+the material that carries a beam's load, a picture of where the load path and
+the critical section run.
 
 ## What you do, and why
 
