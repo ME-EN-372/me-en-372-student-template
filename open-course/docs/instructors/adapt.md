@@ -26,7 +26,8 @@ from; the course itself is kept off it.
 4. **Change the logistics.** Pages still as taught describe Fall 2026 at
    Brigham Young University (BYU): Monday, Wednesday and Friday lectures, a
    Thursday lab, its due dates and its learning management system. Search for
-   "2026" to find them.
+   "2026" to find them; many dates leave out the year ("Th Oct 22"), so
+   search for the month abbreviations too.
 5. **Keep the credits.** Third-party photographs and figures carry their own
    licenses, named next to each one. Keep those lines when you copy a page.
 6. **Publish your copy.** In `open-course/mkdocs.yml`, change `site_url`,
@@ -47,8 +48,8 @@ from; the course itself is kept off it.
 | Tutorials | GitBuilding (in `requirements.txt`). `gitbuilding build-html` in a tutorial's folder builds that tutorial. The script that builds them all, `gitbuilding/build_site.py`, needs a helper module that is not in the open copy yet |
 | Design project | A used product students can take apart, basic hand tools and eye protection |
 
-Exam papers are not in the open copy yet, and the course's third exam is not
-part of the open course.
+The [assessments page](../assessments/index.md) has the exam material the
+open copy holds; the course's third exam is not part of the open course.
 
 ## Two editions
 

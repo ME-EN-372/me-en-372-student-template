@@ -1,12 +1,10 @@
 # ME EN 372 Machine Design: open course
 
 ME EN 372, Mechanical System Design Fundamentals, is a junior machine design
-course at Brigham Young University (BYU) for students who have passed statics
-and mechanics of materials. It follows Shigley's *Mechanical Engineering
-Design*. This folder holds the course as an open course: lectures with
-interactive presentations, homework keys, Thursday finite element labs with
-step-by-step tutorials and keys, and a product teardown project. Exam papers
-are not in the open copy yet.
+course at Brigham Young University (BYU). It follows Shigley's *Mechanical
+Engineering Design*. This folder holds the course as an open course: lectures
+with interactive presentations, homework keys, Thursday finite element labs
+with step-by-step tutorials and keys, and a product teardown project.
 
 **Status:** not published. The site will be served with GitHub Pages at
 <https://me-en-372.github.io/me-en-372-student-template/> once the instructor
@@ -64,7 +62,8 @@ at the top.
 | `docs/weeks/index.md`, `docs/topics/` | The course by week and by topic |
 | `docs/course/` | Course-wide pages: syllabus, AI-use policy, notation, schedule |
 | `docs/project/` | The product teardown project: assignments, selection sheet, rubric |
-| `docs/labs/`, `docs/activities/`, `docs/assessments/` | The lab write-up rubric, hands-on activities, and course rubrics |
+| `docs/labs/`, `docs/activities/` | The lab write-up rubric and hands-on activities |
+| `docs/assessments/` | Course rubrics, and the exam material the open copy holds |
 | `docs/instructors/` | Pages for instructors: adapting the course, how it was made, licenses, review status |
 | `gitbuilding/<slug>/` | Step-by-step tutorials, built with GitBuilding and served at `/<slug>/` |
 | `ledger/` | The review ledger, one CSV per area: one row per page with its edition, last change, and who has checked it |

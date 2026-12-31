@@ -27,6 +27,8 @@ DOCS = SITE / "docs"
 WEEKS = DOCS / "weeks"
 GITBUILDING = SITE / "gitbuilding"
 PAPER = Path(__file__).resolve().parent / "paper.md"
+SYLLABUS = SITE.parent / "course" / "syllabus.md"  # the Fall 2026 syllabus, at the repository root
+MAIN_REFS = ("origin/main", "main")  # the student template, which keeps the lab instructions as they ran
 
 PROJECT_SLUG = re.compile(r"studio|bazaar|showcase")
 LAB_HANDOUT = re.compile(r"^lab-(\d+)\.md$")
@@ -78,6 +80,37 @@ def checker_pages() -> int:
     sys.path.insert(0, str(SITE / "tools"))
     import check_open_course  # noqa: E402  (read-only use of the checker's page list)
     return len(check_open_course.pages())
+
+
+def git_show(path: str) -> str | None:
+    """A file from the student template on the main branch, or None if no main ref is fetched."""
+    for ref in MAIN_REFS:
+        out = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=SITE, capture_output=True, text=True)
+        if out.returncode == 0:
+            return out.stdout
+    return None
+
+
+def syllabus_outcomes() -> list[str]:
+    """The bold learning-outcome labels in the syllabus's "Learning outcomes" section."""
+    if not SYLLABUS.exists():
+        return []
+    section = SYLLABUS.read_text(encoding="utf-8").split("## Learning outcomes", 1)[-1].split("\n## ", 1)[0]
+    return re.findall(r"^\d+\. \*\*(.+?)\.\*\*", section, re.M)
+
+
+def number_list(numbers: set[int]) -> str:
+    """{1, 2, ..., 8, 19} -> '1 to 8 and 19'."""
+    runs, ordered = [], sorted(numbers)
+    for n in ordered:
+        if runs and n == runs[-1][1] + 1:
+            runs[-1][1] = n
+        else:
+            runs.append([n, n])
+    parts = []
+    for a, b in runs:
+        parts += [f"{a} to {b}"] if b > a + 1 else [str(n) for n in range(a, b + 1)]
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
 def git_files(cmd: list[str]) -> int:
@@ -146,8 +179,10 @@ def count() -> tuple[dict, list[str]]:
     agree("homework keys", len(keys), len({re.match(r"homework-(\d+)", p.name).group(1) for p in keys}),
           "distinct homework numbers in the key file names")
 
-    # Exam papers: none are in the open copy until a person releases them.
-    c["exam papers"] = len([p for p in (DOCS / "assessments").rglob("*.md") if re.search(r"exam", p.name, re.I)])
+    # Exam papers and practice exams in docs/assessments (exam-N.md, exam-N-practice.md; keys not counted).
+    assessed = [p.name for p in (DOCS / "assessments").rglob("*.md")]
+    c["exam papers"] = len([n for n in assessed if re.fullmatch(r"exam-\d+\.md", n)])
+    c["practice exams"] = len([n for n in assessed if re.fullmatch(r"exam-\d+-practice\.md", n)])
 
     # Learning outcomes: LO labels in the tutorial manifest, and the highest LO named anywhere.
     los = {int(n) for n in re.findall(r'title: "LO(\d+),', manifest)}
@@ -155,6 +190,8 @@ def count() -> tuple[dict, list[str]]:
     for p in list(DOCS.rglob("*.md")) + [GITBUILDING / "tutorials.yaml"]:
         anywhere |= {int(n) for n in re.findall(r"\bLO ?(\d+)\b", p.read_text(encoding="utf-8", errors="replace"))}
     agree("learning outcomes", len(los), max(anywhere), "the highest LO number named in the pages")
+    if len(syllabus_outcomes()) != len(los):
+        bad.append(f"learning outcomes: {len(los)} in tutorials.yaml, {len(syllabus_outcomes())} in course/syllabus.md")
 
     # Revision goals: the numbered items under "## Change", and the highest item number.
     goals_text = (SITE / "REVISION-GOALS.md").read_text(encoding="utf-8").split("## Change", 1)[-1]
@@ -178,17 +215,16 @@ PHRASES = {
     "weeks": "{n} weeks",
     "lectures": "{n} lectures",
     "presentations": "{n} interactive presentations",
-    "labs": "{n} Thursday labs",
-    "finite element labs": "{n} finite element labs",
-    "project labs": "{n} project labs",
+    "labs": "{n} Thursday lab handouts",
+    "finite element labs": "{n} for finite element labs",
+    "project labs": "{n} for project labs",
     "lab keys": "with keys for {n} of them",
     "tutorials": "{n} step-by-step tutorials",
     "homework keys": "keys for {n} homework sets",
     "learning outcomes": "{n} learning outcomes",
     "revision goals": "{n} revision goals",
-    "pages": "{n} pages",
-    "revised pages": "{n} of them revised",
-    "files": "{n} files",
+    "pages": "Of its {n} pages",
+    "revised pages": "{n} have been revised",
 }
 
 # Facts about the course that are not counts: the phrase in paper.md, and the
@@ -196,11 +232,24 @@ PHRASES = {
 FACTS = [
     ("three 50-minute lectures", "docs/course/course-schedule.md", r"Lectures meet Mon, Wed, Fri 12:00 to 12:50 pm"),
     ("a Thursday lab", "docs/course/course-schedule.md", r"labs meet Thursdays"),
-    ("at least three machine elements", "docs/project/p1-product-selection.md", r"≥ 3 machine elements"),
-    ("15 dollars or less", "docs/project/product-selection-criteria-sheet.md", r"\\\$15 or less, excluding tax"),
+    ("at least three distinct machine elements", "docs/project/product-selection-criteria-sheet.md",
+     r"at least \*\*3 distinct machine elements\*\*"),
+    ("15 dollars or less before tax", "docs/project/product-selection-criteria-sheet.md", r"\\\$15 or less, excluding tax"),
+    ("each student defends orally", "docs/project/oral-defense-rubric.md", r"defends their team's project individually"),
     ("recorded by a teaching assistant", "docs/weeks/week-02/lab-2.md", r"recorded by a teaching assistant"),
     ("Ansys Workbench", "docs/weeks/week-02/lab-2.md", r"Ansys\s+Workbench"),
 ]
+
+# Facts about how the labs ran in Fall 2026, from the student template on main:
+# the phrase in paper.md, the file on main, and a pattern that must match there.
+FACTS_MAIN = [
+    ("an engine piston in fatigue", "labs/README.md", r"Lab 8, fatigue of an engine piston"),
+    ("topology optimization of a beam", "labs/README.md", r"Lab 9 is topology optimization of a beam"),
+    ("a gear pair with a slider-crank", "labs/README.md", r"Lab 11, moving parts: a gear pair and a slider-crank"),
+    ("not reassembled into working order", "project/README.md", r"not reassembled into a working tool"),
+]
+# "From Lab 5 on, the finite element labs ... followed a walkthrough video and handed in screenshots."
+SHORT_FORM_LABS = (5, 8, 9, 11, 12, 13)
 
 
 def check_paper(c: dict) -> list[str]:
@@ -211,9 +260,43 @@ def check_paper(c: dict) -> list[str]:
         if want not in text:
             stated = re.findall(re.escape(phrase).replace(r"\{n\}", r"([\d,]+)"), text)
             bad.append(f"{name}: counted {c[name]:,}, paper.md says {stated or 'nothing'} (phrase '{phrase}')")
-    exams = "no exam papers" if c["exam papers"] == 0 else f"{c['exam papers']} exam papers"
-    if exams not in text:
-        bad.append(f"exam papers: counted {c['exam papers']}, paper.md does not say '{exams}'")
+    if c["exam papers"] == 0 and c["practice exams"] == 0:
+        wants = ["no exam papers"]
+    else:
+        wants = [f"{c[k]} {word}{'' if c[k] == 1 else 's'}"
+                 for k, word in (("exam papers", "exam paper"), ("practice exams", "practice exam")) if c[k]]
+    for want in wants:
+        if want not in text:
+            bad.append(f"exams: counted {c['exam papers']} exam papers and {c['practice exams']} practice exams, "
+                       f"paper.md does not say '{want}'")
+    for label in syllabus_outcomes() or ["(no labels found in course/syllabus.md)"]:
+        plain = label.lower().replace("shear/moment", "shear and moment").replace("loadings", "loading")
+        if plain not in text.lower():
+            bad.append(f"learning outcome '{label}': paper.md does not say '{plain}'")
+    chapters = {int(n) for n in re.findall(r"§(\d+)-", (DOCS / "topics" / "index.md").read_text(encoding="utf-8"))}
+    if f"chapters {number_list(chapters)}" not in text:
+        bad.append(f"the By topic page cites Shigley chapters {number_list(chapters)}; paper.md does not say so")
+    decks = [p.name for p in presentations()]
+    if "Before every lecture after the first" in text and not (
+            c["presentations"] == c["lectures"] - 1 and not any(DECK.match(d).group(1) == "1" for d in decks)
+            and all("pre-class" in d for d in decks)):
+        bad.append("'Before every lecture after the first': the decks are no longer one pre-class deck per lecture from L2 on")
+    log = subprocess.run(["git", "log", "--all", "--format=%B"], cwd=SITE, capture_output=True, text=True).stdout
+    models = sorted(set(re.findall(r"Claude Opus \d+\.\d+", log)), key=lambda m: [int(x) for x in m.split()[-1].split(".")])
+    if " and ".join(models) not in text:
+        bad.append(f"commits name {' and '.join(models)}; paper.md does not say so")
+    for phrase, source, pattern in FACTS_MAIN:
+        page = git_show(source)
+        if phrase not in text:
+            bad.append(f"fact: paper.md no longer says '{phrase}'; remove it from FACTS_MAIN or restore it")
+        elif page is None:
+            bad.append(f"fact: cannot check '{phrase}': fetch the main branch (git fetch origin main)")
+        elif not re.search(pattern, page):
+            bad.append(f"fact: '{phrase}' is no longer stated in {source} on main")
+    for n in SHORT_FORM_LABS:
+        page = git_show(f"labs/lab-{n:02d}/README.md") or ""
+        if not (re.search(r"walkthrough video", page, re.I) and re.search(r"screenshot", page, re.I)):
+            bad.append(f"Lab {n}: labs/lab-{n:02d}/README.md on main no longer has a walkthrough video and screenshots")
     n = c["pages checked by a person"]
     checked = "no page has a recorded check by a person" if n == 0 else f"{n} pages have a recorded check by a person"
     if checked not in text:

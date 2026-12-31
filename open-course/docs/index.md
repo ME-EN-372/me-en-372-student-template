@@ -39,9 +39,7 @@ components.
 | Homework | The problem set and the key, with figures |
 | Lab | The handout, the step-by-step tutorial, and the key with the reference results |
 | Project | The product teardown project and its rubrics |
-| Rubrics | How homework, pre-class check-ins and lab write-ups were graded |
-
-Exam papers are not in the open copy yet.
+| Rubrics and exams | How homework, pre-class check-ins and lab write-ups were graded; the [assessments page](assessments/index.md) also has the exam material the open copy holds |
 
 ## Build it or adapt it
 
