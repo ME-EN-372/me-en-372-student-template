@@ -1,0 +1,578 @@
+"""Recompute every number stated in Week 10 and compare it with the pages.
+
+Each check names the page, the exact text that carries the number (the script
+finds and prints its line), the value as written, and the value recomputed
+here from the stated inputs. Where it is cheap, a result is also checked a
+second way: the Lamé boundary conditions sigma_r(r_i) = -p_i and
+sigma_r(r_o) = -p_o, the constant sum sigma_t + sigma_r, the thin-wall limit
+of the Lamé equations, a design factor substituted back into the
+interference equation, or a Goodman factor found from the load line. Exits
+non-zero on any mismatch or any text not found.
+
+Run from anywhere:  python check_week10.py
+"""
+import math
+import sys
+from pathlib import Path
+
+from scipy.optimize import brentq
+from scipy.stats import norm
+
+WEEK = Path(__file__).resolve().parents[1]
+rows, failures = [], 0
+
+
+def find_line(page, text):
+    for n, line in enumerate((WEEK / page).read_text().splitlines(), 1):
+        if text in line:
+            return n
+    return None
+
+
+def check(label, page, text, written, computed, decimals):
+    """written: the number as printed; computed: recomputed here; decimals:
+    the digits printed after the point, so the tolerance is half the last
+    digit."""
+    global failures
+    line = find_line(page, text)
+    tol = 0.5 * 10 ** (-decimals) + 1e-9
+    ok = line is not None and abs(written - computed) <= tol
+    failures += not ok
+    rows.append((label, f"{page}:{line if line else '??'}", written,
+                 round(computed, decimals + 2), "ok" if ok else "MISMATCH"))
+
+
+def second(label, value, expected, tol=1e-9):
+    """A second-way check that does not depend on any page text."""
+    global failures
+    ok = abs(value - expected) <= tol
+    failures += not ok
+    rows.append((label, "(second way)", round(value, 6), round(expected, 6),
+                 "ok" if ok else "MISMATCH"))
+
+
+def interference(mu_S, sd_S, mu_s, sd_s):
+    """z and p_f for normal, independent strength and stress."""
+    z = -(mu_S - mu_s) / math.hypot(sd_S, sd_s)
+    return z, norm.cdf(z)
+
+
+def design_factor(z, CS, Cs):
+    """Mean design factor for a target z, both normal."""
+    return (1 + math.sqrt(1 - (1 - z**2 * CS**2) * (1 - z**2 * Cs**2))) / (1 - z**2 * CS**2)
+
+
+def lame(pi, po, ri, ro, r):
+    """Lamé hoop and radial stress at radius r."""
+    k = ro**2 - ri**2
+    st = (pi * ri**2 - po * ro**2 - ri**2 * ro**2 * (po - pi) / r**2) / k
+    sr = (pi * ri**2 - po * ro**2 + ri**2 * ro**2 * (po - pi) / r**2) / k
+    return st, sr
+
+
+def sigma_l(pi, po, ri, ro):
+    return (pi * ri**2 - po * ro**2) / (ro**2 - ri**2)
+
+
+def vm3(a, b, c):
+    return math.sqrt(((a - b)**2 + (b - c)**2 + (c - a)**2) / 2)
+
+
+def vm2(a, b):
+    return math.sqrt(a * a - a * b + b * b)
+
+
+def ke(R):
+    return 1 - 0.08 * norm.ppf(R)
+
+
+L26, L27, L28 = "l26-reliability.md", "l27-pressure-vessels.md", "l28-thick-walled-cylinders.md"
+HW, KEY = "homework-9.md", "homework-9-key.md"
+
+# ---------------------------------------------- book values used this week
+TABLE_6_4 = {0.50: 1.000, 0.90: 0.897, 0.95: 0.868, 0.99: 0.814, 0.999: 0.753, 0.9999: 0.702}
+for R, k in TABLE_6_4.items():
+    second(f"Table 6-4 k_e at {R} from 1 - 0.08 z_a", ke(R), k, 0.0005)
+check("L26 Table 6-4 list", L26, "0.897, 0.868, 0.814, 0.753 and 0.702", 0.702,
+      TABLE_6_4[0.9999], 3)
+
+# ---------------------------------------------- L26 Example 1, ladder rung
+mS, sS, ms, ss = 200.0, 12.0, 120.0, 18.0
+z1, pf1 = interference(mS, sS, ms, ss)
+CS1, Cs1 = sS / mS, ss / ms
+z_t = norm.ppf(1e-6)
+n_t = design_factor(z_t, CS1, Cs1)
+check("Ex1 mean design factor", L26, "= 200/120 = 1.67$", 1.67, mS / ms, 2)
+check("Ex1 margin mean (MPa)", L26, r"\mu_m = 200 - 120 = 80", 80, mS - ms, 0)
+check("Ex1 margin sd (MPa)", L26, r"\sqrt{12^2 + 18^2} = 21.6", 21.6, math.hypot(sS, ss), 1)
+check("Ex1 z", L26, "= -80/21.6 = -3.70$", -3.70, z1, 2)
+check("Ex1 p_f (x 1e-4)", L26, r"= 1.09 \times 10^{-4}$", 1.09, pf1 * 1e4, 2)
+check("Ex1 R", L26, "so $R = 0.99989$: about one step", 0.99989, 1 - pf1, 5)
+check("Ex1 one step in (hundreds)", L26, "in 9200 bends a rung", 92, 1 / pf1 / 100, 0)
+check("Ex1 z for one in a million", L26, "and $z = -4.75$", -4.75, z_t, 2)
+check("Ex1 C_S", L26, "$C_S = 12/200 = 0.06$", 0.06, CS1, 2)
+check("Ex1 C_sigma", L26, r"$C_\sigma = 18/120 = 0.15$", 0.15, Cs1, 2)
+check("Ex1 design factor for 1e-6", L26, r"gives $\bar n = 1.89$", 1.89, n_t, 2)
+check("Ex1 mean strength needed (MPa)", L26, "$1.89(120) = 227$ MPa", 227, n_t * ms, 0)
+check("Ex1 mean stress allowed (MPa)", L26, "$200/1.89 = 106$ MPa", 106, mS / n_t, 0)
+second("Ex1 n-bar back in the interference equation gives z",
+       -(n_t - 1) / math.sqrt(n_t**2 * CS1**2 + Cs1**2), z_t, 1e-9)
+second("Ex1 mean strength 227 MPa in the interference equation gives z",
+       interference(n_t * ms, CS1 * n_t * ms, ms, ss)[0], z_t, 1e-9)
+
+# ---------------------------------------------- L26 Example 2, sign arm
+Do, Di, Mmin, Mmax, Kf2 = 76.0, 68.0, 180e3, 720e3, 2.2     # mm, N mm
+Sut2, Sy2, Se2 = 470.0, 390.0, 164.0
+I2 = math.pi * (Do**4 - Di**4) / 64
+Z2 = I2 / (Do / 2)
+smin2, smax2 = Mmin / Z2, Mmax / Z2
+sa2, sm2 = Kf2 * (smax2 - smin2) / 2, Kf2 * (smax2 + smin2) / 2
+nf50_2 = 1 / (sa2 / Se2 + sm2 / Sut2)
+ke999 = TABLE_6_4[0.999]
+nf999_2 = 1 / (sa2 / (ke999 * Se2) + sm2 / Sut2)
+ny2 = Sy2 / (sa2 + sm2)
+check("Ex2 I (hundreds of mm^4)", L26, r"= 588\,100\ \text{mm}^4$", 5881, I2 / 100, 0)
+check("Ex2 I/c (tens of mm^3)", L26, r"$I/c = 15\,480\ \text{mm}^3$", 1548, Z2 / 10, 0)
+check("Ex2 sigma_min (MPa)", L26, r"180\,000/15\,480 = 11.6", 11.6, smin2, 1)
+check("Ex2 sigma_max (MPa)", L26, r"720\,000/15\,480 = 46.5", 46.5, smax2, 1)
+check("Ex2 sigma_a (MPa)", L26, r"\dfrac{46.5 - 11.6}{2} = 38.4", 38.4, sa2, 1)
+check("Ex2 sigma_m (MPa)", L26, r"\dfrac{46.5 + 11.6}{2} = 64.0", 64.0, sm2, 1)
+check("Ex2 n_f at 50 percent", L26, "so $n_f = 2.70$", 2.70, nf50_2, 2)
+check("Ex2 k_e at 99.9 percent", L26, "1 - 0.08(3.09) = 0.753", 0.753, ke(0.999), 3)
+check("Ex2 k_e S_e (MPa)", L26, "$k_e S_e = 0.753(164) = 123.5$", 123.5, ke999 * Se2, 1)
+check("Ex2 n_f at 99.9 percent", L26, "$n_f = 2.24$.", 2.24, nf999_2, 2)
+check("Ex2 n_y", L26, "390/102.4 = 3.81", 3.81, ny2, 2)
+check("Ex2 S_e cut (percent)", L26, "cut $S_e$ by 25 percent but $n_f$ by", 25, (1 - ke999) * 100, 0)
+check("Ex2 n_f cut (percent)", L26, "only 17 percent", 17, (1 - nf999_2 / nf50_2) * 100, 0)
+ka2 = 3.04 * Sut2**-0.217                    # machined or cold-drawn, Table 6-2
+kb2 = (0.370 * Do / 7.62)**-0.107            # non-rotating round, d_e = 0.370 d
+second("Ex2 S_e = 164 MPa from the Marin factors (within 1 MPa)",
+       0.5 * Sut2 * ka2 * kb2, Se2, 1.0)
+r2 = sa2 / sm2
+second("Ex2 n_f at 99.9 percent from the load line",
+       (1 / (r2 / (ke999 * Se2) + 1 / Sut2)) / sm2, nf999_2, 1e-9)
+
+# ---------------------------------------------- L26 check yourself
+check("Q1 each bearing needs", L26, "$R_b = 0.95^{1/40} = 0.9987$", 0.9987, 0.95**(1 / 40), 4)
+check("Q1 line with 0.995 bearings", L26, "$0.995^{40} = 0.82$", 0.82, 0.995**40, 2)
+second("Ex2 midrange term is more than a third of 1/n_f at 50 percent",
+       float((sm2 / Sut2) / (sa2 / Se2 + sm2 / Sut2) > 1 / 3), 1.0)
+zq2, pfq2 = interference(mS, sS / 2, ms, ss / 2)
+check("Q2 margin sd, halved spreads (MPa)", L26, "spread halves to 10.8 MPa", 10.8,
+      math.hypot(sS, ss) / 2, 1)
+check("Q2 z, halved spreads", L26, "$z = -80/10.8 = -7.40$", -7.40, zq2, 2)
+check("Q2 p_f (x 1e-14)", L26, r"about $7 \times 10^{-14}$", 7, pfq2 * 1e14, 0)
+check("Q3 k_e ratio", L26, "$0.753/0.897 = 0.839$", 0.839, 0.753 / 0.897, 3)
+
+# ---------------------------------------------- L27 thin-wall validity
+pr = 1.0
+ri_, t_ = 10.0, 1.0
+exact = lame(pr, 0, ri_, ri_ + t_, ri_)[0]
+check("L27 average formula error at r_i/t = 10 (percent)", L27,
+      "formula is within 5 percent of the exact peak", 5, (1 - pr * ri_ / t_ / exact) * 100, 0)
+err_md = (1 - pr * (2 * ri_ + t_) / (2 * t_) / exact) * 100
+second("L27 mean-diameter error at r_i/t = 10 is under 0.3 percent", float(err_md < 0.3), 1.0)
+
+# ---------------------------------------------- L27 Example 1, propane cylinder
+p1, di1, t1, Sy1, E1, nu1 = 1.65, 300.0, 2.5, 345.0, 207000.0, 0.29
+st1 = p1 * di1 / (2 * t1)
+st1x = p1 * (di1 + t1) / (2 * t1)
+sl1 = p1 * di1 / (4 * t1)
+vm1 = vm2(st1x, sl1)
+et1 = (st1 - nu1 * sl1) / E1 * 1e6
+check("P-Ex1 r_i/t", L27, "$r_i/t = 150/2.5 = 60$", 60, di1 / 2 / t1, 0)
+check("P-Ex1 hoop, average (MPa)", L27, r"\dfrac{(1.65)(300)}{2(2.5)} = 99.0", 99.0, st1, 1)
+check("P-Ex1 hoop, mean diameter (MPa)", L27, r"\dfrac{(1.65)(300 + 2.5)}{2(2.5)} = 99.8", 99.8, st1x, 1)
+check("P-Ex1 longitudinal (MPa)", L27, r"\dfrac{(1.65)(300)}{4(2.5)} = 49.5", 49.5, sl1, 1)
+second("P-Ex1 radial stress under 2 percent of hoop", float(p1 / st1 < 0.02), 1.0)
+check("P-Ex1 von Mises (MPa)", L27, r"(99.8)(49.5) + 49.5^2} = 86.5", 86.5, vm1, 1)
+check("P-Ex1 n", L27, "$n = S_y/\\sigma' = 345/86.5 = 3.99$", 3.99, Sy1 / vm1, 2)
+check("P-Ex1 hoop strain (microstrain)", L27, r"{207\,000} = 409 \times 10^{-6}", 409, et1, 0)
+second("P-Ex1 von Mises for sigma_l = sigma_t/2 is (sqrt 3/2) sigma_t",
+       vm2(st1, sl1), math.sqrt(3) / 2 * st1, 1e-9)
+
+# ---------------------------------------------- L27 Example 2, bucket cylinder
+ri2, ro2, p2 = 25.0, 35.0, 20.0
+t2 = ro2 - ri2
+thin_av = p2 * 2 * ri2 / (2 * t2)
+thin_md = p2 * (2 * ri2 + t2) / (2 * t2)
+st_b, sr_b = lame(p2, 0, ri2, ro2, ri2)
+st_o, sr_o = lame(p2, 0, ri2, ro2, ro2)
+check("B-Ex2 r_i/t", L27, "$r_i/t = 25/10 = 2.5$", 2.5, ri2 / t2, 1)
+check("B-Ex2 thin average (MPa)", L27, r"\dfrac{(20)(50)}{2(10)} = 50.0", 50.0, thin_av, 1)
+check("B-Ex2 thin mean diameter (MPa)", L27, r"\dfrac{(20)(50 + 10)}{2(10)} = 60.0", 60.0, thin_md, 1)
+check("B-Ex2 Lamé hoop at bore (MPa)", L27, r"20\,\dfrac{35^2 + 25^2}{35^2 - 25^2} = 61.7", 61.7, st_b, 1)
+check("B-Ex2 radial at bore (MPa)", L27, r"with $\sigma_r = -20.0$ MPa.", -20.0, sr_b, 1)
+check("B-Ex2 hoop outside (MPa)", L27, r"\dfrac{2(20)(25^2)}{35^2 - 25^2} = 41.7", 41.7, st_o, 1)
+check("B-Ex2 average formula low (percent)", L27, "formula is 18.9 percent low", 18.9,
+      (1 - thin_av / st_b) * 100, 1)
+check("B-Ex2 mean-diameter formula low (percent)", L27, "mean-diameter formula 2.7 percent low", 2.7,
+      (1 - thin_md / st_b) * 100, 1)
+second("B-Ex2 boundary condition at the bore", sr_b, -p2)
+second("B-Ex2 boundary condition outside", sr_o, 0.0)
+second("B-Ex2 sum sigma_t + sigma_r constant", st_b + sr_b, st_o + sr_o)
+
+# ---------------------------------------------- L27 check yourself
+check("Q1 open-ended tube n", L27, "$n = 345/99.8 = 3.46$", 3.46, Sy1 / st1x, 2)
+check("Q1 open-ended tube von Mises (MPa)", L27, r"$\sigma' = \sigma_t = 99.8$ MPa", 99.8, vm2(st1x, 0.0), 1)
+pq = 4 * t1 * E1 * 300e-6 / (di1 * (2 - nu1))
+check("Q2 pressure from 300 microstrain (MPa)", L27, r"{300(2 - 0.29)} = 1.21", 1.21, pq, 2)
+check("Q2 pressure by ratio (MPa)", L27, r"$1.65 \times 300/409 = 1.21$", 1.21, p1 * 300 / et1, 2)
+st_q3 = lame(p2, 0, ri2, 45.0, ri2)[0]
+check("Q3 hoop at bore, 20 mm wall (MPa)", L27, r"20\,\dfrac{45^2 + 25^2}{45^2 - 25^2} = 37.9", 37.9, st_q3, 1)
+check("Q3 fraction of 61.7 (percent)", L27, "= 37.9$ MPa, 61", 61, st_q3 / st_b * 100, 0)
+
+# ---------------------------------------------- L28 Example 1, boom cylinder
+ri3, ro3, p3, Sy3 = 40.0, 60.0, 30.0, 490.0
+A3 = p3 * ri3**2 / (ro3**2 - ri3**2)
+B3 = A3 * ro3**2
+st3, sr3 = lame(p3, 0, ri3, ro3, ri3)
+st3o, sr3o = lame(p3, 0, ri3, ro3, ro3)
+sl3 = sigma_l(p3, 0, ri3, ro3)
+vm3_ = vm3(st3, sr3, sl3)
+t3 = ro3 - ri3
+st3_thin = p3 * (2 * ri3 + t3) / (2 * t3)
+sl3_thin = p3 * 2 * ri3 / (4 * t3)
+vm3_thin = vm2(st3_thin, sl3_thin)
+check("Boom r_i/t", L28, "$r_i/t = 40/20 = 2$", 2, ri3 / t3, 0)
+check("Boom A (MPa)", L28, r"\dfrac{30(40^2)}{60^2 - 40^2} = 24.0", 24.0, A3, 1)
+check("Boom B (MPa mm^2)", L28, r"24.0(60^2) = 86\,400", 86400, B3, 0)
+check("Boom hoop at bore (MPa)", L28, r"86\,400/40^2 = 78.0", 78.0, st3, 1)
+check("Boom radial at bore (MPa)", L28, "24.0 - 54.0 = -30.0", -30.0, sr3, 1)
+check("Boom hoop outside (MPa)", L28, r"86\,400/60^2 = 48.0", 48.0, st3o, 1)
+check("Boom longitudinal (MPa)", L28, r"Closed ends: $\sigma_l = A = 24.0$ MPa.", 24.0, sl3, 1)
+check("Boom von Mises (MPa)", L28, r"(24.0 - 78.0)^2}{2}} = 93.5", 93.5, vm3_, 1)
+check("Boom n", L28, "$n = 490/93.5 = 5.24$", 5.24, Sy3 / vm3_, 2)
+check("Boom thin hoop (MPa)", L28, r"\dfrac{30(80 + 20)}{2(20)} = 75.0", 75.0, st3_thin, 1)
+check("Boom thin longitudinal (MPa)", L28, r"\dfrac{p\,d_i}{4t} = 30.0", 30.0, sl3_thin, 1)
+check("Boom thin von Mises (MPa)", L28, r"(75.0)(30.0) + 30.0^2} = 65.4", 65.4, vm3_thin, 1)
+check("Boom thin n", L28, "and $n = 7.49$", 7.49, Sy3 / vm3_thin, 2)
+check("Boom thin von Mises low (percent)", L28, "30 percent low and $n$ 43 percent high", 30,
+      (1 - vm3_thin / vm3_) * 100, 0)
+check("Boom thin n high (percent)", L28, "30 percent low and $n$ 43 percent high", 43,
+      (vm3_ / vm3_thin - 1) * 100, 0)
+second("Boom thin hoop within 4 percent", float((1 - st3_thin / st3) * 100 < 4), 1.0)
+second("Boom boundary condition at the bore", sr3, -p3)
+second("Boom boundary condition outside", sr3o, 0.0)
+second("Boom sum sigma_t + sigma_r = 2A at the bore", st3 + sr3, 2 * A3)
+second("Boom sum sigma_t + sigma_r = 2A outside", st3o + sr3o, 2 * A3)
+
+# ---------------------------------------------- L28 Example 2, housing
+ri4, ro4, po4, Sy4 = 60.0, 75.0, 20.0, 276.0
+A4 = -po4 * ro4**2 / (ro4**2 - ri4**2)
+B4 = A4 * ri4**2
+st4, sr4 = lame(0, po4, ri4, ro4, ri4)
+st4o, sr4o = lame(0, po4, ri4, ro4, ro4)
+sl4 = sigma_l(0, po4, ri4, ro4)
+vm4 = vm3(st4, sr4, sl4)
+vm4o = vm3(st4o, sr4o, sl4)
+check("Housing r_i/t", L28, "$r_i/t = 60/15 = 4$", 4, ri4 / (ro4 - ri4), 0)
+check("Housing A (MPa)", L28, r"\dfrac{-20(75^2)}{75^2 - 60^2} = -55.6", -55.6, A4, 1)
+check("Housing B (MPa mm^2)", L28, r"-55.6(60^2) = -200\,000", -200000, B4, 0)
+check("Housing hoop at bore (MPa)", L28, r"200\,000/60^2 = -111.1", -111.1, st4, 1)
+check("Housing radial at bore (MPa)", L28, "-55.6 + 55.6 = 0", 0, sr4, 0)
+check("Housing hoop outside (MPa)", L28, r"200\,000/75^2 = -91.1", -91.1, st4o, 1)
+check("Housing radial outside (MPa)", L28, r"$\sigma_r = -20.0$ MPa, which equals $-p_o$", -20.0, sr4o, 1)
+check("Housing longitudinal (MPa)", L28, r"Closed ends: $\sigma_l = A = -55.6$ MPa.", -55.6, sl4, 1)
+check("Housing von Mises at bore (MPa)", L28, r"(-55.6 + 111.1)^2}{2}} = 96.2", 96.2, vm4, 1)
+check("Housing von Mises outside (MPa)", L28, "formula gives 61.6 MPa", 61.6, vm4o, 1)
+check("Housing n", L28, "$n = 276/96.2 = 2.87$", 2.87, Sy4 / vm4, 2)
+check("Housing depth (hundreds of m)", L28, "lander at about 2000 m", 20,
+      po4 * 1e6 / (1025 * 9.81) / 100, 0)
+second("Housing boundary condition at the bore", sr4, 0.0)
+second("Housing boundary condition outside", sr4o, -po4)
+second("Housing bore hoop from the external-only formula",
+       -2 * po4 * ro4**2 / (ro4**2 - ri4**2), st4)
+
+# ---------------------------------------------- L28 check yourself
+st_q1, sr_q1 = lame(p3, 0, ri3, 80.0, ri3)
+sl_q1 = sigma_l(p3, 0, ri3, 80.0)
+vm_q1 = vm3(st_q1, sr_q1, sl_q1)
+check("Q1 hoop, doubled wall (MPa)", L28, r"30\,\dfrac{80^2 + 40^2}{80^2 - 40^2} = 50.0", 50.0, st_q1, 1)
+check("Q1 longitudinal, doubled wall (MPa)", L28, r"$\sigma_l = 10.0$ MPa", 10.0, sl_q1, 1)
+check("Q1 von Mises, doubled wall (MPa)", L28, r"so $\sigma' = 69.3$ MPa", 69.3, vm_q1, 1)
+check("Q1 n, doubled wall", L28, "and $n = 7.07$", 7.07, Sy3 / vm_q1, 2)
+check("Q1 von Mises cut (percent)", L28, "by only 26 percent", 26, (1 - vm_q1 / vm3_) * 100, 0)
+check("Q1 limit sqrt(3) p (MPa)", L28, r"$\sqrt{3}(30) = 52.0$ MPa", 52.0, math.sqrt(3) * p3, 1)
+st50, sr50 = lame(p3, 0, ri3, ro3, 50.0)
+check("Q2 hoop at r = 50 (MPa)", L28, r"86\,400/50^2 = 58.6", 58.6, st50, 1)
+check("Q2 radial at r = 50 (MPa)", L28, "24.0 - 34.6 = -10.6", -10.6, sr50, 1)
+check("Q2 sum (MPa)", L28, "which add to 48.0 MPa", 48.0, st50 + sr50, 1)
+st30, sr30 = lame(0, 30.0, ri4, ro4, ri4)
+vm30 = vm3(st30, sr30, sigma_l(0, 30.0, ri4, ro4))
+check("Q3 housing at 30 MPa, von Mises (MPa)", L28, "$\\sigma' = 96.2(30/20) = 144.3$ MPa", 144.3, vm30, 1)
+check("Q3 housing at 30 MPa, n", L28, "$n = 276/144.3 = 1.91$", 1.91, Sy4 / vm30, 2)
+check("Q3 depth for 30 MPa (hundreds of m)", L28, "sent to about 3000 m", 30, 30e6 / (1025 * 9.81) / 100, 0)
+second("Solid bar under external pressure: sigma_t = -p_o at any radius",
+       lame(0, 1.0, 1e-9, 1.0, 0.5)[0], -1.0, 1e-9)
+
+# ---------------------------------------------- thin-wall limit of Lamé
+for ratio in (10, 100, 1000):
+    st_l = lame(1.0, 0, ratio, ratio + 1, ratio)[0]
+    second(f"Lamé bore hoop over mean-diameter formula, r_i/t = {ratio}",
+           st_l / ((2 * ratio + 1) / 2), 1.0, 0.003)
+st_inf, sr_inf = lame(1.0, 0, 1.0, 1e4, 1.0)
+second("Thick-wall limit: von Mises at the bore tends to sqrt(3) p",
+       vm3(st_inf, sr_inf, sigma_l(1.0, 0, 1.0, 1e4)), math.sqrt(3), 1e-6)
+
+# ---------------------------------------------- Homework 9 givens from Table A-20
+check("HW P4 S_ut of 1045 CD (MPa)", HW, "steel, $S_{ut} = 630$ MPa and $S_y = 530$ MPa", 630, 630, 0)
+check("L28 S_y of 1040 CD (MPa)", L28, "cold-drawn steel, $S_y = 490$ MPa", 490, 490, 0)
+check("L26 S_ut of 1020 CD (MPa)", L26, "$S_{ut} = 470$ MPa and $S_y = 390$ MPa", 470, 470, 0)
+
+# ---------------------------------------------- Key, Problem 1, ramp
+muW, sdW, kW, muS5, sdS5 = 2200.0, 500.0, 0.075, 290.0, 15.0
+mus5, sds5 = kW * muW, kW * sdW
+z5, pf5 = interference(muS5, sdS5, mus5, sds5)
+z5t = norm.ppf(1e-4)
+CS5, Cs5 = sdS5 / muS5, sds5 / mus5
+n5 = design_factor(z5t, CS5, Cs5)
+mus5_new = muS5 / n5
+check("P1 mean stress (MPa)", KEY, r"$\mu_\sigma = 0.075(2200) = 165$ MPa", 165, mus5, 0)
+check("P1 stress sd (MPa)", KEY, r"$\hat\sigma_\sigma = 0.075(500) = 37.5$ MPa", 37.5, sds5, 1)
+check("P1 margin mean (MPa)", KEY, r"$\mu_m = 290 - 165 = 125$ MPa", 125, muS5 - mus5, 0)
+check("P1 margin sd (MPa)", KEY, r"\sqrt{15^2 + 37.5^2} = 40.4", 40.4, math.hypot(sdS5, sds5), 1)
+check("P1 z", KEY, "= -125/40.4 = -3.09$", -3.09, z5, 2)
+check("P1 p_f (x 1e-4)", KEY, r"$p_f = \Phi(-3.09) = 9.8 \times 10^{-4}$", 9.8, pf5 * 1e4, 1)
+check("P1 R", KEY, r"$p_f = \Phi(-3.09) = 9.8 \times 10^{-4}$ and $R = 0.99902$", 0.99902, 1 - pf5, 5)
+check("P1 answer p_f (x 1e-4)", KEY, r"($p_f = 9.8 \times 10^{-4}$, $R = 0.99902$)", 9.8, pf5 * 1e4, 1)
+check("P1 about 1 in (thousands)", KEY, "about 1 loading in 1000 bends a ramp", 1, 1 / pf5 / 1000, 0)
+check("P1 times the limit", KEY, "ten times the maker's limit", 10, pf5 / 1e-4, 0)
+check("P1 z for one in 10,000", KEY, "For $p_f = 10^{-4}$: $z = -3.72$.", -3.72, z5t, 2)
+check("P1 C_S", KEY, "$C_S = 15/290 = 0.0517$", 0.0517, CS5, 4)
+check("P1 C_sigma", KEY, r"$C_\sigma = 37.5/165 = 0.227$", 0.227, Cs5, 3)
+check("P1 design factor", KEY, r"{1 - z^2 C_S^2} = 1.92$", 1.92, n5, 2)
+check("P1 answer design factor", KEY, r"mean design factor $\bar n = 1.92$", 1.92, n5, 2)
+check("P1 mean stress allowed (MPa)", KEY, "$290/1.92 = 150.8$ MPa", 150.8, mus5_new, 1)
+check("P1 section modulus up (percent)", KEY, "$165/150.8 - 1 = 9.4$ percent", 9.4,
+      (mus5 / mus5_new - 1) * 100, 1)
+check("P1 answer section modulus (percent)", KEY, "**9.4 percent**", 9.4, (mus5 / mus5_new - 1) * 100, 1)
+check("P1 new stress sd (MPa)", KEY, "$0.227(150.8) = 34.3$", 34.3, Cs5 * mus5_new, 1)
+check("P1 sanity z", KEY, "= -3.72$, the target", -3.72,
+      interference(muS5, sdS5, mus5_new, Cs5 * mus5_new)[0], 2)
+second("P1 design factor solves the interference equation",
+       interference(muS5, sdS5, mus5_new, Cs5 * mus5_new)[0], z5t, 1e-9)
+
+# ---------------------------------------------- Key, Problem 2, extinguisher
+p6, di6, Sy6, nreq6 = 2.5, 150.0, 240.0, 1.5
+
+
+def shell(t, mean_diameter=True):
+    st = p6 * (di6 + t) / (2 * t) if mean_diameter else p6 * di6 / (2 * t)
+    sl = p6 * di6 / (4 * t)
+    return st, sl, vm2(st, sl), Sy6 / vm2(st, sl)
+
+
+st10, sl10, vm10, n10 = shell(1.0)
+st12, sl12, vm12, n12 = shell(1.2)
+tmin6 = brentq(lambda t: shell(t)[3] - nreq6, 0.5, 3.0)
+check("P2 allowed von Mises (MPa)", KEY, r"$\sigma' \le S_y/1.5 = 240/1.5 = 160$ MPa", 160, Sy6 / nreq6, 0)
+check("P2 hoop at 1.0 mm (MPa)", KEY, r"{2(1.0)} = 188.8$ MPa", 188.8, st10, 1)
+check("P2 longitudinal at 1.0 mm (MPa)", KEY, r"{4(1.0)} = 93.8$ MPa, so", 93.8, sl10, 1)
+check("P2 von Mises at 1.0 mm (MPa)", KEY, r"93.8^2} = 163.5$ MPa and", 163.5, vm10, 1)
+check("P2 n at 1.0 mm", KEY, "$n = 1.47$: **fails**", 1.47, n10, 2)
+check("P2 hoop at 1.2 mm (MPa)", KEY, r"{2(1.2)} = 157.5$ MPa", 157.5, st12, 1)
+check("P2 longitudinal at 1.2 mm (MPa)", KEY, r"{4(1.2)} = 78.1$ MPa, so", 78.1, sl12, 1)
+check("P2 von Mises at 1.2 mm (MPa)", KEY, r"78.1^2} = 136.4$ MPa and", 136.4, vm12, 1)
+check("P2 n at 1.2 mm", KEY, "$n = 240/136.4 = 1.76$", 1.76, n12, 2)
+check("P2 r_i/t at 1.2 mm", KEY, "$r_i/t = 62.5$", 62.5, di6 / 2 / 1.2, 1)
+check("P2 r_i/t at 2.0 mm", KEY, r"$r_i/t \ge 37.5$", 37.5, di6 / 2 / 2.0, 1)
+check("P2 thinnest wall (mm)", KEY, "meets it is 1.02 mm", 1.02, tmin6, 2)
+check("P2 answer n at 1.0 mm", KEY, "gives $n = 1.47$, below 1.5", 1.47, n10, 2)
+check("P2 answer von Mises (MPa)", KEY, r"$\sigma' = 136.4$ MPa", 136.4, vm12, 1)
+check("P2 sanity (sqrt 3/2) sigma_t (MPa)", KEY, "0.866(157.5) = 136.4", 136.4, math.sqrt(3) / 2 * st12, 1)
+check("P2 average formula n at 1.2 mm", KEY, "gives $n = 1.77$ at", 1.77, shell(1.2, False)[3], 2)
+check("P2 average formula n at 1.0 mm", KEY, "1.2 mm and 1.48 at 1.0 mm", 1.48, shell(1.0, False)[3], 2)
+second("P2 1.2 mm is the first stock size at or above the thinnest wall",
+       min(t for t in (1.0, 1.2, 1.5, 2.0) if t >= tmin6), 1.2)
+
+# ---------------------------------------------- Key, Problem 3, common rail
+ri7, ro7, p7, Sy7, nreq7 = 5.0, 13.0, 200.0, 860.0, 2.5
+st7, sr7 = lame(p7, 0, ri7, ro7, ri7)
+st7o, sr7o = lame(p7, 0, ri7, ro7, ro7)
+sl7 = sigma_l(p7, 0, ri7, ro7)
+vm7 = vm3(st7, sr7, sl7)
+n7 = Sy7 / vm7
+t7 = ro7 - ri7
+
+
+def n_rail(ro):
+    st, sr = lame(p7, 0, ri7, ro, ri7)
+    return Sy7 / vm3(st, sr, sigma_l(p7, 0, ri7, ro))
+
+
+st7_md = p7 * (2 * ri7 + t7) / (2 * t7)
+st7_av = p7 * 2 * ri7 / (2 * t7)
+sl7_th = p7 * 2 * ri7 / (4 * t7)
+check("P3 r_i/t", KEY, "$t = 8$ mm and $r_i/t = 0.63$", 0.63, ri7 / t7, 2)
+check("P3 hoop at bore (MPa)", KEY, r"200\,\dfrac{13^2 + 5^2}{13^2 - 5^2} = 269.4", 269.4, st7, 1)
+check("P3 radial at bore (MPa)", KEY, r"$\sigma_r = -200$ MPa at the bore.", -200, sr7, 0)
+check("P3 longitudinal (MPa)", KEY, r"\dfrac{200(5^2)}{13^2 - 5^2} = 34.7", 34.7, sl7, 1)
+check("P3 von Mises (MPa)", KEY, r"(34.7 - 269.4)^2}{2}} = 406.6", 406.6, vm7, 1)
+check("P3 n", KEY, "$n = 860/406.6 = 2.12 < 2.5$", 2.12, n7, 2)
+check("P3 answer n", KEY, "$n = 2.12$ at the bore", 2.12, n7, 2)
+check("P3 limit von Mises (MPa)", KEY, r"$\sigma' \to \sqrt{3}(200) = 346.4$ MPa", 346.4, math.sqrt(3) * p7, 1)
+check("P3 limit n", KEY, r"$n \to 860/346.4 = 2.48$", 2.48, Sy7 / (math.sqrt(3) * p7), 2)
+check("P3 answer limit (MPa)", KEY, r"$\sqrt{3}\,p_i = 346$ MPa", 346, math.sqrt(3) * p7, 0)
+check("P3 answer limit n", KEY, "gives $n = 2.48$", 2.48,
+      Sy7 / (math.sqrt(3) * p7), 2)
+check("P3 n at 52 mm outside", KEY, "to 52 mm gives only $n = 2.39$", 2.39, n_rail(26.0), 2)
+check("P3 yield strength needed (MPa)", KEY, r"$S_y \ge 2.5(406.6) = 1016$ MPa", 1016, nreq7 * vm7, 0)
+check("P3 answer yield strength (MPa)", KEY, r"$S_y \ge 1016$ MPa at the present size", 1016, nreq7 * vm7, 0)
+check("P3 sum at the bore (MPa)", KEY, "$269.4 - 200 = 69.4$ MPa", 69.4, st7 + sr7, 1)
+check("P3 hoop outside (MPa)", KEY, r"= 69.4$ MPa with $\sigma_r = 0$", 69.4, st7o, 1)
+check("P3 thin mean-diameter n", KEY, "$n = 4.28$ (mean diameter) or 7.94", 4.28,
+      Sy7 / vm2(st7_md, sl7_th), 2)
+check("P3 thin average n", KEY, "$n = 4.28$ (mean diameter) or 7.94", 7.94, Sy7 / vm2(st7_av, sl7_th), 2)
+second("P3 boundary condition at the bore", sr7, -p7)
+second("P3 boundary condition outside", sr7o, 0.0)
+second("P3 sum sigma_t + sigma_r constant", st7 + sr7, st7o + sr7o)
+second("P3 n stays below 2.5 for every outside radius up to 1 m",
+       float(max(n_rail(ro) for ro in (6, 8, 13, 26, 52, 100, 1000)) < nreq7), 1.0)
+
+# ---------------------------------------------- Key, Problem 4, hitch ball
+d8, h8, F8min, F8max, Kf8, Sut8, Sy8, Se8 = 25.0, 45.0, 1000.0, 5000.0, 1.7, 630.0, 530.0, 200.0
+Z8 = math.pi * d8**3 / 32
+smax8, smin8 = F8max * h8 / Z8, F8min * h8 / Z8
+sa8, sm8 = Kf8 * (smax8 - smin8) / 2, Kf8 * (smax8 + smin8) / 2
+nf8_50 = 1 / (sa8 / Se8 + sm8 / Sut8)
+nf8_999 = 1 / (sa8 / (ke999 * Se8) + sm8 / Sut8)
+ny8 = Sy8 / (sa8 + sm8)
+check("P4 section modulus (mm^3)", KEY, r"= 1534\ \text{mm}^3$.", 1534, Z8, 0)
+check("P4 sigma_max (MPa)", KEY, r"{1534} = 146.7$ MPa and", 146.7, smax8, 1)
+check("P4 sigma_min (MPa)", KEY, r"{1534} = 29.3$ MPa.", 29.3, smin8, 1)
+check("P4 sigma_a (MPa)", KEY, r"\dfrac{146.7 - 29.3}{2} = 99.7", 99.7, sa8, 1)
+check("P4 sigma_m (MPa)", KEY, r"\dfrac{146.7 + 29.3}{2} = 149.6", 149.6, sm8, 1)
+check("P4 z_a", KEY, "$z_a = 3.09$ and $k_e = 0.753$", 3.09, norm.ppf(0.999), 2)
+check("P4 k_e S_e (MPa)", KEY, "$k_e S_e = 0.753(200) = 150.6$ MPa", 150.6, ke999 * Se8, 1)
+check("P4 n_f at 99.9 percent", KEY, "$n_f = 1.11 < 1.2$", 1.11, nf8_999, 2)
+check("P4 n_f at 50 percent", KEY, "so $n_f = 1.36$.", 1.36, nf8_50, 2)
+check("P4 n_y", KEY, r"\dfrac{530}{249.4} = 2.13", 2.13, ny8, 2)
+check("P4 answer n_f", KEY, "$n_f = 1.11$ at 99.9 percent", 1.11, nf8_999, 2)
+check("P4 answer n_f at 50 percent", KEY, "it would be 1.36 and pass", 1.36, nf8_50, 2)
+check("P4 answer n_y", KEY, "concern, $n_y = 2.13$.", 2.13, ny8, 2)
+check("P4 load-line slope", KEY, r"$\sigma_a/\sigma_m = 0.667$", 0.667, sa8 / sm8, 3)
+sm8_lim = 1 / ((sa8 / sm8) / (ke999 * Se8) + 1 / Sut8)
+check("P4 load line meets Goodman at (MPa)", KEY, "= 166.3$ MPa, and", 166.3, sm8_lim, 1)
+check("P4 factor from the load line", KEY, "$166.3/149.6 = 1.11$", 1.11, sm8_lim / sm8, 2)
+check("P4 peak fillet stress (MPa)", KEY, r"$K_f\sigma_{\max} = 249.4$ MPa", 249.4, Kf8 * smax8, 1)
+second("P4 n_f from the load line equals Goodman", sm8_lim / sm8, nf8_999, 1e-9)
+second("P4 fillet stays elastic", float(Kf8 * smax8 < Sy8), 1.0)
+
+# ---------------------------------------------- L26 presentation
+D26 = "slides/l26-reliability-pre-class.html"
+mu_clip, sd_clip = math.log10(14), 0.12
+z10 = norm.ppf(0.10)
+logN10 = mu_clip + z10 * sd_clip
+check("D26 clips: mean of log N", D26, r"\(\mu = \log_{10} 14 = 1.146\)", 1.146, mu_clip, 3)
+check("D26 z for 10 percent", D26, r"\(\Phi(z) = 0.10 \;\Rightarrow\; z = -1.282\)", -1.282, z10, 3)
+check("D26 log N at 10 percent", D26, r"\(\log_{10} N = 1.146 - 1.282(0.12) = 0.992\)", 0.992, logN10, 3)
+check("D26 N at 10 percent (cycles)", D26, r"\(N = 10^{0.992} = 9.8\)", 9.8, 10**logN10, 1)
+check("D26 carabiner z", D26, r"\(z = \dfrac{30 - 33}{1} = -3\)", -3, (30 - 33) / 1, 0)
+check("D26 carabiner p_f", D26, r"\(p_f = \Phi(-3) = 0.00135\)", 0.00135, norm.cdf(-3), 5)
+check("D26 carabiner 1 in", D26, "About 1 in 741: out of 100", 741, 1 / norm.cdf(-3), 0)
+check("D26 k_e at 99 percent", D26, r"\(= 1 - 0.08(2.326) = 0.814\)", 0.814, ke(0.99), 3)
+check("D26 99 percent cost (percent of S_e)", D26, "99 percent costs 18.6 percent", 18.6,
+      (1 - TABLE_6_4[0.99]) * 100, 1)
+check("D26 S-N limit at 99 percent (MPa)", D26, "and 166 at 99 percent", 166, TABLE_6_4[0.99] * 204, 0)
+check("D26 sign arm n_f at 99.9 percent", D26, r"\(n_f = 2.24\), down from 2.70", 2.24, nf999_2, 2)
+check("D26 sign arm n_f at 50 percent", D26, r"\(n_f = 2.24\), down from 2.70", 2.70, nf50_2, 2)
+zD, pfD = interference(400, 40, 300, 30)
+check("D26 interference margin sd (MPa)", D26, r"\sqrt{40^2 + 30^2} = 50\)", 50, math.hypot(40, 30), 0)
+check("D26 interference z", D26, r"-\dfrac{100}{50} = -2.00\)", -2.00, zD, 2)
+check("D26 interference R", D26, r"\(R = 1 - \Phi(z) = 1 - 0.023 = 0.977\)", 0.977, 1 - pfD, 3)
+check("D26 interference failures (percent)", D26, "2.3 percent of parts fail", 2.3, pfD * 100, 1)
+check("D26 slider start R", D26, r'<b id="rel-r">0.9772</b>', 0.9772, 1 - pfD, 4)
+check("D26 slider start per million", D26, r'<b id="rel-ppm">22,750</b>', 22750, pfD * 1e6, 0)
+zH, pfH = interference(400, 20, 300, 15)
+check("D26 halved spreads z", D26, r"\(z\) goes to \(-4.00\)", -4.00, zH, 2)
+check("D26 halved spreads R", D26, r"and \(R\) to 0.99997", 0.99997, 1 - pfH, 5)
+check("D26 halved spreads per million", D26, "0.99997: 32 failures per million", 32, pfH * 1e6, 0)
+check("D26 design factor at z = -2", D26, r"<p>1.33, the same ratio of means", 1.33,
+      design_factor(-2.0, 0.10, 0.10), 2)
+check("D26 design factor at R = 0.999", D26, r"\(z = -3.09\) and \(\bar n = 1.58\)", 1.58,
+      design_factor(norm.ppf(0.001), 0.10, 0.10), 2)
+check("D26 lug studs", D26, r"= 0.9999^{20} = 0.9980\)", 0.9980, 0.9999**20, 4)
+check("D26 lug studs per million cars", D26, "About 2000 cars in a million", 2000,
+      (1 - 0.9999**20) * 1e6, -1)
+check("D26 each stud needs", D26, r"\(0.9999^{1/20} = 0.999995\)", 0.999995, 0.9999**(1 / 20), 6)
+check("D26 Challenger answer, engineers (percent)", D26, "About 22 percent from the engineers", 22,
+      (1 - 0.99**25) * 100, 0)
+check("D26 Challenger answer, management (percent)", D26, "and 0.025 percent from management", 0.025,
+      (1 - (1 - 1e-5)**25) * 100, 3)
+check("D26 Challenger, engineers", D26, r"\(1 - (1 - 0.01)^{25} = 0.22\)", 0.22, 1 - 0.99**25, 2)
+check("D26 Challenger, management", D26, r"\(1 - (1 - 10^{-5})^{25} = 0.00025\)", 0.00025,
+      1 - (1 - 1e-5)**25, 5)
+check("D26 Challenger, flown", D26, "about 1 in 68 per flight", 68, 135 / 2, 0)
+
+# ---------------------------------------------- L27 presentation
+D27 = "slides/l27-pressure-vessels-pre-class.html"
+pc, dc, tc, Ea, nua = 0.30, 66.0, 0.10, 71700.0, 0.333
+stc, slc = pc * dc / (2 * tc), pc * dc / (4 * tc)
+check("D27 can hoop (MPa)", D27, r"\dfrac{0.30(66)}{2(0.10)} = 99\ \text{MPa}", 99, stc, 0)
+check("D27 can longitudinal (MPa)", D27, r"\(\sigma_l = \dfrac{p\,d_i}{4t} = 49.5\ \text{MPa}\)", 49.5, slc, 1)
+check("D27 can d_i/t", D27, r"because \(d_i/t = 660\)", 660, dc / tc, 0)
+check("D27 can pressure (psi)", D27, "(about 44 psi)", 44, pc * 145.0377, 0)
+check("D27 can hoop strain (microstrain, 3 figures)", D27, r"{71\,700} = 1150 \times 10^{-6}", 1150,
+      (stc - nua * slc) / Ea * 1e6, -1)
+check("D27 can axial strain (microstrain)", D27, r"{71\,700} = 231 \times 10^{-6}", 231,
+      (slc - nua * stc) / Ea * 1e6, 0)
+check("D27 option (c), sigma_t/E (microstrain, 3 figures)", D27, "or (c) 1380 microstrain", 1380,
+      stc / Ea * 1e6, -1)
+check("D27 strain ratio", D27, "The strain ratio is 5 to 1", 5, (stc - nua * slc) / (slc - nua * stc), 0)
+for ratio, txt, val in ((10, r"is 5.0 percent below the exact bore stress", 5.0),
+                        (20, "at 20, 2.5 percent", 2.5)):
+    exact_r = lame(1.0, 0, ratio, ratio + 1, ratio)[0]
+    check(f"D27 thin-wall error at r_i/t = {ratio} (percent)", D27, txt, val, (1 - ratio / exact_r) * 100, 1)
+check("D27 can r_i/t", D27, r"The can, at \(r_i/t = 330\)", 330, dc / 2 / tc, 0)
+check("D27 bucket cylinder bore (MPa)", D27, "Too low: 50 MPa against 61.7 MPa at the bore, 19 percent", 61.7, st_b, 1)
+check("D27 bucket cylinder gap (percent)", D27, "Too low: 50 MPa against 61.7 MPa at the bore, 19 percent", 19,
+      (1 - thin_av / st_b) * 100, 0)
+check("D27 bucket cylinder, finite element value (MPa)", D27, "reports 61.7 MPa at the bore", 61.7, st_b, 1)
+
+# ---------------------------------------------- L28 presentation
+D28 = "slides/l28-thick-walled-cylinders-pre-class.html"
+check("D28 cooker r/t", D28, r"at \(r/t \approx 37\)", 37, 110 / 3, 0)
+check("D28 cooker hoop (MPa)", D28, r"\(\sigma_t = pr/t \approx 3.7\) MPa", 3.7, 0.1 * 110 / 3, 1)
+check("D28 boom constant (MPa)", D28, r"= \dfrac{40^2(30)}{60^2 - 40^2} = 24.0\ \text{MPa}", 24.0, A3, 1)
+check("D28 boom hoop at bore (MPa)", D28, r"\(\sigma_t = 24.0(1 + 2.25) = 78.0\)", 78.0, st3, 1)
+check("D28 boom hoop outside (MPa)", D28, r"At the outside, \(\sigma_t = 48.0\) MPa", 48.0, st3o, 1)
+check("D28 boom longitudinal (MPa)", D28, r"{r_o^2 - r_i^2} = 24.0\ \text{MPa}\)</div>", 24.0, sl3, 1)
+check("D28 boom von Mises (MPa)", D28, r"(\sigma_3 - \sigma_1)^2}{2}} = 93.5\ \text{MPa}", 93.5, vm3_, 1)
+check("D28 boom n", D28, r"\dfrac{490}{93.5} = 5.2\)", 5.2, Sy3 / vm3_, 1)
+check("D28 thin hoop (MPa)", D28, r"\(= \dfrac{30(80 + 20)}{2(20)} = 75.0\ \text{MPa}\)", 75.0, st3_thin, 1)
+check("D28 thin longitudinal (MPa)", D28, r"\(\sigma_l = pd_i/(4t) = 30.0\) MPa", 30.0, sl3_thin, 1)
+check("D28 thin von Mises (MPa)", D28, "stress is 65.4 MPa, 30 percent low", 65.4, vm3_thin, 1)
+check("D28 thin n", D28, "would read 7.5 instead of 5.2", 7.5, Sy3 / vm3_thin, 1)
+st10l, sr10l = lame(1.0, 0, 10, 11, 10)
+vm10l = vm3(st10l, sr10l, sigma_l(1.0, 0, 10, 11))
+vm10t = vm2(1.0 * 21 / 2, 1.0 * 20 / 4)
+check("D28 slider r_i/t = 10, hoop (percent)", D28, "The hoop stress is off by only 0.2 percent", 0.2,
+      (1 - 10.5 / st10l) * 100, 1)
+check("D28 slider r_i/t = 10, von Mises (percent)", D28, "still 9 percent low", 9, (1 - vm10t / vm10l) * 100, 0)
+st_ext, _ = lame(0, 30.0, ri3, ro3, ri3)
+st_exto, _ = lame(0, 30.0, ri3, ro3, ro3)
+check("D28 external, bore (MPa)", D28, r"= -\dfrac{2(30)(60^2)}{60^2 - 40^2} = -108\ \text{MPa}", -108, st_ext, 0)
+check("D28 external, outside (MPa)", D28, r"against \(-78\) MPa", -78, st_exto, 0)
+check("D28 limit pressure for 1040 CD (MPa)", D28, "283 MPa for 1040 cold-drawn steel", 283,
+      Sy3 / math.sqrt(3), 0)
+
+
+def vm_bore_over_p(k):
+    st, sr = lame(1.0, 0, 1.0, k, 1.0)
+    return vm3(st, sr, sigma_l(1.0, 0, 1.0, k))
+
+
+check("D28 von Mises at r_o/r_i = 1.5 (times p_i)", D28, r"from \(3.12\,p_i\)", 3.12, vm_bore_over_p(1.5), 2)
+check("D28 von Mises at r_o/r_i = 3 (times p_i)", D28, r"to \(1.95\,p_i\)", 1.95, vm_bore_over_p(3.0), 2)
+check("D28 vacuum tank hoop (MPa)", D28, r"= -\dfrac{0.101(1506)}{11} = -13.8\ \text{MPa}", -13.8,
+      -0.101 * 1506 / 11, 1)
+check("D28 vacuum tank r/t", D28, r"At \(r/t \approx 137\)", 137, 1506 / 11, 0)
+
+# ---------------------------------------------------------------- report
+w = max(len(r[0]) for r in rows)
+print(f"{'check':<{w}}  {'where':<38} {'written':>10} {'computed':>12}  result")
+for r in rows:
+    print(f"{r[0]:<{w}}  {r[1]:<38} {r[2]!s:>10} {r[3]!s:>12}  {r[4]}")
+print(f"\n{len(rows)} checks, {failures} mismatches")
+sys.exit(1 if failures else 0)
