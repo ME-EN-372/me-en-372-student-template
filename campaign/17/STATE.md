@@ -64,6 +64,17 @@ finished and checked.
   Lab 11 tutorial -> 02-stage-b-part-1-...html) and add a link check to the
   site build. PR #25 edits README.md and adapt.md: keep the new wording about
   the live site. Photoelasticity links will follow in the thread.
+- 17:37 UTC Dec 31: spread out the usage, at most two helper agents at a
+  time; push and update STATE.md after each finished piece. Review #22 as if
+  ready; leave #24 until it is marked ready; check a run has ended before
+  merging its branch. Read the weeks the issue 16 read-through did not
+  reach. Photoelasticity clips: notch https://youtu.be/JPdHLSSYpQc (slowed,
+  looped), fillet https://youtu.be/vhfmSxrq-pg (silent in parts on purpose).
+- 18:29 UTC Dec 31: all ten revision runs have ended; #24 and #27 are ours
+  to review and merge; #24 needs Week 10's line
+  `- {day: Wed, time: "17:00", item: "Lab 9 submission", page: ../week-09/lab-9.md, required: true}`;
+  check the fix on the merged tree before it goes live. (Done.) Someone
+  started the Pages workflow by hand at 18:42 after #24 merged.
 
 ## Plan
 
@@ -85,6 +96,11 @@ finished and checked.
    W10 hoop vs axial; W12 bolt joint constant C; W15 mesh convergence and the
    singularity at a sharp corner; W13 none planned.
 7. [late legs] Whole-course read; dead links; keys linked; remove campaign/17.
+
+Status at the end of leg 3 (20:55 Dec 31): items 1 to 6 done (every week
+has pieces); item 7 done except removing campaign/17 (the last leg's job):
+every week, the labs, activities and course-wide pages have had a cold
+read, and its fixes merged in #36 (0a3e342, 20:40).
 
 ## Log
 
@@ -458,35 +474,41 @@ finished and checked.
   - Slide overflow check (tools17/deck_overflow.py, before against after
     for the 25 decks #36 changes): no slide newly overflows.
 
-## Next (leg 3, in order; rewritten at the end of leg 2)
+## Next (leg 4, in order; rewritten at the end of leg 3)
 
 Credentials: the app token (`gh` default, and the token in the remote URL)
 works for a leg's first 60 minutes only, and only it can open a pull
 request or start the Pages workflow (a push or merge made with it rebuilds
 the site). After that use `GH_TOKEN=$GH_JOB_TOKEN gh ...` and
-`/home/runner/tools17/push.sh`-style pushes
-(`git push https://x-access-token:$GH_JOB_TOKEN@github.com/ME-EN-372/me-en-372-student-template.git <refspec>`).
-Merges made with the job token do not rebuild the site until the next
-app-token push.
+`git push https://x-access-token:$GH_JOB_TOKEN@github.com/ME-EN-372/me-en-372-student-template.git <refspec>`.
+The job token can mark a PR ready and merge it, but its merges do not
+rebuild the site. Tools: set them up from `campaign/17/tools/README.md`.
 
-1. First hour: read #17 and every run PR for news. Check which runs ended
-   (`gh run list --status in_progress`). For each run PR, diff its head
-   against the SHA its merge review read (table below) and settle the open
-   findings; merge the ready ones with a MERGE COMMIT (not squash), oldest
-   first, rerunning the merged-tree checks between merges if a later PR
-   touches the same files. Merging within the first hour rebuilds the site.
-2. After a week's run PR merges, merge its piece branch and clip branch into
-   `campaign-17/part-3` (PR #30, a draft opened in leg 2 as the vehicle):
-   `git merge origin/campaign-17/pieces-weeks-...` (they contain the run's
-   commits, so after a merge-commit merge of the run PR they merge cleanly
-   except for later edits to the same lines: check_weekNN.py's last lines and
-   ledger rows). Rerun check_weekNN.py, test_weekNN_pieces.py, the checker
-   and the full build; then merge #30 (app token if still in the first
-   hour) and open the next vehicle PR while the app token works.
-3. Labs 10 and 14 (#24, restarted run): review and merge when marked ready.
-4. Then delete the known-broken-links.txt lines that match nothing (the
-   build warns), rerun count_course.py and update paper.md (13 mismatches
-   in the combined tree at 15:35, including facts re-homed by #22 and #24),
-   and start the whole-course read as a student (Weeks 1 to 15 in order,
-   then labs, project, exams): contradictions, repeated text, uneven
-   notation, dead links, every homework and lab key linked.
+1. First hour, with the app token:
+   - Read #17 for news and answers.
+   - The live site was last built at 18:42 Dec 31, from a hand-started
+     Pages run after #24, so it lacks #36 (merged 20:40 with the job
+     token).
+   - Check `campaign-17/part-9`: it starts from open-course at 0a3e342
+     and has the notation h bullet, L36 "Week 14", and the deck credit
+     lines if `campaign-17/credits` merged (see the log).
+   - Open part-9 as a PR to open-course with the app token, and set its
+     ledger rows to the new PR with `ledger_touch.py <wt> <PR number>`
+     (they point at the branch for now).
+   - Run check_tree, test_resume and the piece tests for the weeks it
+     touches, then squash-merge it with the app token inside the hour, so
+     the site rebuilds.
+   - Check the deploy run and the live site: home page, a week page, a
+     deck with a piece.
+2. If nothing more is asked in the thread, the goal is met. Write `stop`
+   once the live site shows #36 and part-9. Before that, decide with
+   sgbaird what to do with #18, whose branch only carries `campaign/17/`
+   and is far behind open-course: close it, or remove `campaign/17/` and
+   merge. Don't merge #18 as it is.
+3. Optional, only if asked or time allows:
+   - The paper could count the interactive pieces (25 of 39 decks) with a
+     count_course.py fact.
+   - Check the NASA NTRS links (they time out from the runner) and the two
+     tutorial YouTube links that refuse embedding.
+   - The activity sheets and their tutorials run different designs
+     (paper clip, bolted joint, chalk, bracket): the instructor's call.
