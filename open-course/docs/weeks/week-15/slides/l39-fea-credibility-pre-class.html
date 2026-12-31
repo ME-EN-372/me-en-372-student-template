@@ -234,7 +234,7 @@ a{color:inherit}
         <p class="gloss">\(\sigma\): the elastic stress near the corner. \(r\): distance from the corner. \(\lambda\): set by the corner angle, 0.544 for a square inside corner, so \(\sigma \propto r^{-0.456}\).</p>
         <p class="src">M. L. Williams, 1952, a result outside Shigley</p>
       </div>
-      <div class="frag a" data-step="1"><p>There isn't one. At a sharp inside corner the elastic stress is infinite in theory, so refining never converges to a peak. Halving \(r\) multiplies it by \(2^{0.456} = 1.37\), and from the 2 mm mesh on, every halving of the mesh does the same.</p></div>
+      <div class="frag a" data-step="1"><p>There isn't one. At a sharp inside corner the elastic stress is infinite in theory, so refining never converges to a peak, as at the corner in Lab 5. Halving \(r\) multiplies it by \(2^{0.456} = 1.37\), and from the 2 mm mesh on, every halving of the mesh does the same.</p></div>
       <div class="frag a" data-step="2"><p>The tip deflection, away from the corner, settles: 0.4142, 0.4145 and 0.4146 mm on the last three meshes.</p></div>
     </div>
   </div>
@@ -344,7 +344,7 @@ a{color:inherit}
       <div class="step"><span class="n">1</span><div><p><b>Converged?</b> A trend over at least three meshes, under the tolerance you set.</p><p class="why"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/628[data-uuid-654e61a9c91943fe89c43ff5335b1315]!/4">Section 19-4, p. 982</a></p></div></div>
       <div class="step"><span class="n">2</span><div><p><b>Defined where you read it?</b> Not at a sharp corner, a point load or a point restraint.</p><p class="why"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/634[data-uuid-6c5cc71416a145ef8c52a86aa96ad5ff]!/4">Section 19-7, p. 986</a></p></div></div>
       <div class="step"><span class="n">3</span><div><p><b>Restraints defensible?</b> You can explain each to whoever holds the part, and the reactions balance the loads.</p><p class="why"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/632[data-uuid-22cf9d5c07394cc2bb6604ae9918a5cc]!/4/2[data-uuid-04035d2df3d6491dbd01a039424f016d]/6[data-uuid-94c7ab2c4c2449d2abc912415c8875c6]/1:783[upp%2Cort]">Section 19-6, p. 985</a></p></div></div>
-      <div class="step"><span class="n">4</span><div><p><b>Inside the tolerance you declared?</b> Set the gap you accept with the hand check before you compare, then chase anything outside it.</p></div></div>
+      <div class="step"><span class="n">4</span><div><p><b>Inside the tolerance you declared, and explained?</b> Set the gap you accept with the hand check before you compare, then chase anything outside it, and anything inside it you cannot explain.</p></div></div>
       <div class="step"><span class="n">5</span><div><p><b>Validated for this use?</b> Measured evidence, and more of it when a failure could hurt someone.</p></div></div>
     </div>
     <div class="col narrow">

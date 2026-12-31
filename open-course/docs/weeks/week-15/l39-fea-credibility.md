@@ -8,8 +8,11 @@ Shigley [§19-1, p. 976][S19-1], [§19-4, p. 982][S19-4],
 ## What you already know
 
 In the labs you have built finite element models in Ansys and set their
-results beside a hand calculation: a torsion bar, a plate with a hole, a
-column. You can find a bending stress with $Mc/I$
+results beside a hand calculation: a chalk stick in torsion
+([Lab 2](../week-02/lab-2.md)), a notched rod and a sharp inside corner
+([Lab 5](../week-05/lab-5.md)), a shaft keyseat ([Lab 8](../week-08/lab-8.md))
+and a column ([Lab 13](../week-13/lab-13.md)). You can find a bending stress
+with $Mc/I$
 ([Shigley §3-10, p. 114][S3-10]), a cantilever's deflection from Table A-9
 ([Appendix A, p. 1047][TA-9]), and a peak stress as $K_t\sigma_{\text{nom}}$
 ([§3-13, p. 136][S3-13]). This lecture is about when a finite element number
@@ -59,8 +62,10 @@ converged to the wrong thing.
 
 ## Where a result cannot converge
 
-At a sharp inside corner, under a point load and at a point restraint, the
-elastic stress is infinite in theory. Near a sharp corner with the material
+The sharp corner in Lab 5 never settled, however fine the mesh. That was the
+result, not a failed solve: at a sharp inside corner, under a point load and
+at a point restraint, the elastic stress is infinite in theory. Near a sharp
+corner with the material
 around it through 270 degrees, the stress grows as
 
 $$

@@ -9,7 +9,7 @@ meetings:
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L39 and L40 presentations", required: true}
   - {day: Wed, time: "17:00", item: "Lab 13 write-up", page: ../week-13/lab-13.md, required: true}
-  - {day: Wed, item: "P4a: showcase video", page: ../../project/index.md, required: true}
+  - {day: Wed, time: "17:00", item: "P4a: showcase video", page: ../../project/index.md, required: true}
   - {day: Thu, time: "17:00", item: "Lab 14 submission", page: ../week-14/lab-14.md, required: true}
   - {day: Fri, time: "17:00", item: "P4: final analysis package", page: ../../project/index.md, required: true}
 ---
@@ -33,7 +33,7 @@ due:
   modeling techniques. Optional: §19-3, p. 979, the solution process (no
   link available).
 - For L40 (required): [§1-17, p. 30][S1-17], design topic
-  interdependencies, with Table 1-2. Optional: [§11-1, p. 591][S11-1] to
+  interdependencies. Optional: [§11-1, p. 591][S11-1] to
   [§11-3, p. 594][S11-3], rolling bearings and their life.
 
 Symbols and sign conventions for the whole course are on the
@@ -68,6 +68,9 @@ No homework this week.
 
 - P4a, the showcase video, and P4, the final analysis package, are due this
   week. See the [design project](../../project/index.md).
+- The [oral defense](../../project/oral-defense-rubric.md) is a short
+  appointment for each student, scheduled separately. Its sign-up is
+  announced at least two weeks before the first appointment.
 
 <!-- shigley-links -->
 [S1-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/66[data-uuid-dad5838a8380414784fb2e6609bc94c8]!/4

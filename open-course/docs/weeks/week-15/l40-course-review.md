@@ -2,7 +2,7 @@
 
 **Pre-class (required):** step through the
 [L40 presentation](slides/l40-course-review-pre-class.html){target=_blank} and read
-Shigley [§1-17, p. 30][S1-17], with its Table 1-2. Optional: the start of
+Shigley [§1-17, p. 30][S1-17]. Optional: the start of
 the bearings chapter, [§11-1, p. 591][S11-1] to [§11-3, p. 594][S11-3].
 
 ## What you already know
@@ -30,8 +30,8 @@ What it can take has four forms, and any one of them can run out first:
   repetitions (Chapter 6).
 
 Check each one that applies. The first to run out governs the design, and it
-is often not the one the part was first checked for. Shigley's Table 1-2
-([§1-17, p. 30][S1-17]) maps how these topics depend on each other.
+is often not the one the part was first checked for. Shigley
+[§1-17, p. 30][S1-17] maps how these topics depend on each other.
 
 ## Five relations and the conditions they need
 
@@ -41,10 +41,10 @@ conditions, and most wrong answers break one of them.
 | Relation | Holds when | The usual slip |
 |---|---|---|
 | $\sigma = \dfrac{Mc}{I}$, [§3-10, p. 114][S3-10] | linear elastic bending | the wrong section, or the wrong fiber |
-| $\sigma_{1,2} = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$, [§3-6, p. 102][S3-6] | plane stress | forgetting the third principal stress, zero at a free surface |
+| $\sigma_A, \sigma_B = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$, [§3-6, p. 102][S3-6] | plane stress; the two in-plane principal stresses | forgetting the third principal stress, zero at a free surface |
 | $\sigma' = \left(\sigma_x^2 - \sigma_x\sigma_y + \sigma_y^2 + 3\tau_{xy}^2\right)^{1/2}$, $n = S_y/\sigma'$, [§5-5, p. 261][S5-5] | ductile, isotropic material | using it on a brittle material |
 | $\dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_{ut}} = \dfrac{1}{n_f}$, [§6-12, p. 339][S6-12] | tensile midrange stress, $S_e$ corrected for the part | leaving $K_f$ off the stresses |
-| $P_{cr} = \dfrac{C\pi^2EI}{l^2}$, [§4-12, p. 218][S4-12] | long columns, $l/k$ above the transition | using it on a short column, where Johnson governs |
+| $P_{cr} = \dfrac{C\pi^2EI}{l^2}$, [§4-12, p. 218][S4-12] | long columns, $l/k$ above the transition | using it on an intermediate column, where Johnson governs |
 
 ## What comes next
 
@@ -93,8 +93,8 @@ sag on a 1.2 m rod starts to show.
 **Assumptions.**
 
 - The rod turns freely in its sockets: simply supported.
-- The coats act as a uniform load,
-  $w = (25\ \text{kg/m})(9.81\ \text{m/s}^2) = 245\ \text{N/m} = 0.245\ \text{N/mm}$.
+- The coats act as a uniform load, negative because it acts down:
+  $q = -(25\ \text{kg/m})(9.81\ \text{m/s}^2) = -245\ \text{N/m} = -0.245\ \text{N/mm}$.
   The rod's own weight, under 1 kg, is left out.
 - No compression, so stability does not apply; coats are hung and taken
   down a few times a day, so the stress barely cycles and fatigue does not
@@ -103,14 +103,14 @@ sag on a 1.2 m rod starts to show.
 **Solution.**
 
 1. Section: $I = \dfrac{\pi (D^4 - d_i^4)}{64} = \dfrac{\pi (25.0^4 - 22.6^4)}{64} = 6369\ \text{mm}^4$.
-2. Strength: $M = \dfrac{wl^2}{8} = \dfrac{(0.245)(1200)^2}{8} = 44\,100\ \text{N·mm}$
+2. Strength: $M = -\dfrac{ql^2}{8} = \dfrac{(0.245)(1200)^2}{8} = 44\,100\ \text{N·mm}$
    at midspan, so
    $\sigma = \dfrac{Mc}{I} = \dfrac{(44\,100)(12.5)}{6369} = 86.6\ \text{MPa}$
    and $n = S_y/\sigma = 250/86.6 = 2.89$.
-3. Stiffness: the midspan sag of a simply supported beam under a uniform
-   load (Table A-9, [Appendix A, p. 1047][TA-9]) is
-   $y = \dfrac{5wl^4}{384EI} = \dfrac{5(0.245)(1200)^4}{384(207\,000)(6369)} = 5.02\ \text{mm}$,
-   more than the 3 mm wanted. Stiffness governs.
+3. Stiffness: the midspan deflection of a simply supported beam under a
+   uniform load (Table A-9, [Appendix A, p. 1047][TA-9]) is
+   $y = \dfrac{5ql^4}{384EI} = \dfrac{5(-0.245)(1200)^4}{384(207\,000)(6369)} = -5.02\ \text{mm}$,
+   a sag of 5.02 mm, more than the 3 mm wanted. Stiffness governs.
 4. Sag scales with $1/I$, so the rod needs
    $I \ge 6369(5.02/3) = 10\,660\ \text{mm}^4$. A 32 mm tube with a 1.5 mm
    wall has $I = 16\,750\ \text{mm}^4$: sag 1.91 mm, stress 42 MPa.
@@ -156,12 +156,14 @@ radial. The life equation applies: clean, lubricated, aligned bearings.
 ## Check yourself
 
 **1.** At a point on the free surface of a part, the in-plane principal
-stresses are 120 MPa and 40 MPa. What is the largest shear stress?
+stresses are $\sigma_A = 120$ MPa and $\sigma_B = 40$ MPa. What is the largest
+shear stress?
 
 ??? note "Answer"
     60 MPa, not 40. The third principal stress, normal to the free surface,
-    is zero, so $\tau_{\max} = (\sigma_1 - \sigma_3)/2 = (120 - 0)/2 = 60$ MPa.
-    The in-plane value $(120 - 40)/2 = 40$ MPa is not the largest.
+    is zero, so $\sigma_1 = 120$, $\sigma_2 = 40$ and $\sigma_3 = 0$ MPa, and
+    $\tau_{\max} = (\sigma_1 - \sigma_3)/2 = (120 - 0)/2 = 60$ MPa.
+    The in-plane value $(\sigma_A - \sigma_B)/2 = 40$ MPa is not the largest.
 
 **2.** In Example 1, a designer keeps the 25 mm tube and doubles its wall to
 2.4 mm. Does that meet the 3 mm sag, and is it a good way to get there?
@@ -185,15 +187,15 @@ that stretch?
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
 | Bending stress, [§3-10, p. 114][S3-10] | $\sigma = \dfrac{Mc}{I}$ | strength of a beam | linear elastic bending |
-| Midspan sag, uniform load, Table A-9 | $y = \dfrac{5wl^4}{384EI}$ | stiffness of a simply supported beam | small deflections |
+| Midspan deflection, uniform load, Table A-9 | $y = \dfrac{5ql^4}{384EI}$ | stiffness of a simply supported beam | small deflections; $q$ and $y$ are negative downward |
 | Factor of safety, yield | $n = \dfrac{S_y}{\sigma}$ | static strength, one stress | ductile material |
 | Largest shear stress | $\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | yield by shear, any stress state | principal stresses ordered $\sigma_1 \ge \sigma_2 \ge \sigma_3$ |
 | Bearing life, [§11-3, p. 594][S11-3] | $L_D = \left(\dfrac{C_{10}}{F_D}\right)^{a} L_{10}$ | rolling-contact fatigue life at 90 percent reliability | clean, lubricated, aligned; $a = 3$ ball, $10/3$ roller |
 
 Symbols: $M$ bending moment (N·mm), $c$ distance from the neutral axis (mm),
-$I$ second moment of area (mm⁴), $w$ downward load per unit length (N/mm), $w = -q$ on the [notation page](../../course/notation.md), $l$ span (mm),
-$E$ modulus (MPa), $y$ deflection (mm), $S_y$ yield strength (MPa), $n$
-factor of safety, $\sigma_1, \sigma_3$ largest and smallest principal
+$I$ second moment of area (mm⁴), $q$ load intensity, positive upward (N/mm), $l$ span (mm),
+$E$ modulus (MPa), $y$ deflection, positive upward (mm), $S_y$ yield strength (MPa), $n$
+factor of safety, $\sigma_A, \sigma_B$ the in-plane principal stresses (MPa), $\sigma_1, \sigma_3$ largest and smallest principal
 stresses (MPa), $L_D$ life at the design load (rev), $C_{10}$ catalog load
 rating (N), $F_D$ design load per bearing (N), $L_{10}$ rating life,
 $10^6$ rev.

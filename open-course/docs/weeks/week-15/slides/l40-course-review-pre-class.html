@@ -205,7 +205,7 @@ a{color:inherit}
       <div class="frag card" data-step="1"><p>Deflection branches off stress: a part can be strong enough and still move too far.</p></div>
       <div class="frag q" data-step="3"><p><b>Q:</b> Why does static failure come before fatigue?</p></div>
       <div class="frag a" data-step="4"><p>Static failure asks whether one application of the load breaks the part. Fatigue asks whether many applications do. A part that fails on the first load never gets to cycle.</p></div>
-      <p class="frag src" data-step="4">How the design topics depend on each other: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/66[data-uuid-dad5838a8380414784fb2e6609bc94c8]!/4">Shigley Section 1-17, p. 30</a>, Table 1-2</p>
+      <p class="frag src" data-step="4">How the design topics depend on each other: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/66[data-uuid-dad5838a8380414784fb2e6609bc94c8]!/4">Shigley Section 1-17, p. 30</a></p>
     </div>
   </div>
 </section>
@@ -219,17 +219,17 @@ a{color:inherit}
         <thead><tr><th>Relation</th><th>Holds when</th><th>The usual slip</th></tr></thead>
         <tbody>
           <tr><td>\(\sigma = \dfrac{Mc}{I}\)</td><td>Linear-elastic bending. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a></td><td>The wrong section, or the wrong fiber in it</td></tr>
-          <tr><td>\(\sigma_1, \sigma_2 = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</td><td>Plane stress. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a></td><td>Forgetting the third principal stress, zero at a free surface</td></tr>
+          <tr><td>\(\sigma_A, \sigma_B = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</td><td>Plane stress; the two in-plane principal stresses. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a></td><td>Forgetting the third principal stress, zero at a free surface</td></tr>
           <tr><td>\(\sigma' = \left(\sigma_x^2 - \sigma_x\sigma_y + \sigma_y^2 + 3\tau_{xy}^2\right)^{1/2}\)</td><td>Ductile, isotropic material; \(n = S_y/\sigma'\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Section 5-5, p. 261</a></td><td>Using it on a brittle material</td></tr>
           <tr><td>\(\dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_{ut}} = \dfrac{1}{n_f}\)</td><td>Tensile midrange stress, corrected \(S_e\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Section 6-12, p. 339</a></td><td>Leaving \(K_f\) off the stresses</td></tr>
-          <tr><td>\(P_{cr} = \dfrac{C\pi^2 EI}{l^2}\)</td><td>Long columns, \(l/k\) above the transition. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Section 4-12, p. 218</a></td><td>Using it on a short column, where Johnson governs</td></tr>
+          <tr><td>\(P_{cr} = \dfrac{C\pi^2 EI}{l^2}\)</td><td>Long columns, \(l/k\) above the transition. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Section 4-12, p. 218</a></td><td>Using it on an intermediate column, where Johnson governs</td></tr>
         </tbody>
       </table>
-      <p class="gloss">\(M\): bending moment. \(c\): distance from the neutral axis to the outer fiber. \(I\): second-area moment. \(\sigma_x\), \(\sigma_y\), \(\tau_{xy}\): plane-stress components. \(\sigma'\): von Mises stress. \(S_y\): yield strength. \(n\): factor of safety. \(\sigma_a\), \(\sigma_m\): alternating and midrange (mean) stress. \(S_e\): endurance limit, corrected with the Marin factors. \(S_{ut}\): ultimate tensile strength. \(n_f\): fatigue factor of safety. \(K_f\): fatigue stress-concentration factor. \(P_{cr}\): critical load. \(C\): end-condition constant. \(E\): modulus of elasticity. \(l\): column length. \(k\): radius of gyration.</p>
+      <p class="gloss">\(M\): bending moment. \(c\): distance from the neutral axis to the outer fiber. \(I\): second-area moment. \(\sigma_x\), \(\sigma_y\), \(\tau_{xy}\): plane-stress components. \(\sigma_A\), \(\sigma_B\): in-plane principal stresses. \(\sigma'\): von Mises stress. \(S_y\): yield strength. \(n\): factor of safety. \(\sigma_a\), \(\sigma_m\): alternating and midrange (mean) stress. \(S_e\): endurance limit, corrected with the Marin factors. \(S_{ut}\): ultimate tensile strength. \(n_f\): fatigue factor of safety. \(K_f\): fatigue stress-concentration factor. \(P_{cr}\): critical load. \(C\): end-condition constant. \(E\): modulus of elasticity. \(l\): column length. \(k\): radius of gyration.</p>
     </div>
     <div class="col narrow" style="flex:0 0 330px">
-      <div class="q"><p><b>Q:</b> At a free surface, \(\sigma_1 = 100\) MPa and \(\sigma_2 = 50\) MPa. What is the largest shear stress?</p></div>
-      <div class="frag a"><p>50 MPa, not 25. The third principal stress is zero, so \(\tau_{\max} = (\sigma_1 - \sigma_3)/2 = (100 - 0)/2\).</p></div>
+      <div class="q"><p><b>Q:</b> At a free surface, \(\sigma_A = 100\) MPa and \(\sigma_B = 50\) MPa. What is the largest shear stress?</p></div>
+      <div class="frag a"><p>50 MPa, not 25. The third principal stress is zero, so \(\sigma_1 = 100\), \(\sigma_3 = 0\) and \(\tau_{\max} = (\sigma_1 - \sigma_3)/2 = (100 - 0)/2\).</p></div>
     </div>
   </div>
 </section>
@@ -267,7 +267,7 @@ a{color:inherit}
           <tr><td>Quality and reliability</td><td class="yes">taught</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Section 1-12, p. 18</a></td></tr>
           <tr><td>Joining: fasteners, and welds and adhesives</td><td class="part">fasteners</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/298[data-uuid-ef209e955267483f95e03c3031d470a9]!/4">Chapter 8, p. 433</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/326[data-uuid-79428ae2682d4fafa818bff8a88729e1]!/4">Chapter 9, p. 497</a></td></tr>
           <tr><td>Limits and fits; power screws</td><td class="part">press fits; the scissor jack</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/294[data-uuid-88c9b7e37db740cda7e5699f1bbcafba]!/4">Section 7-8, p. 418</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, p. 438</a></td></tr>
-          <tr><td>Springs; bearings</td><td class="no">not taught</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/348[data-uuid-3700441852604268b3d4b5fa921ea077]!/4">Chapter 10, p. 537</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/382[data-uuid-cd03742325894a9f99a23465808ba031]!/4">Chapter 11, p. 589</a></td></tr>
+          <tr><td>Springs; bearings</td><td class="no">bearing rating life only (L40)</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/348[data-uuid-3700441852604268b3d4b5fa921ea077]!/4">Chapter 10, p. 537</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/382[data-uuid-cd03742325894a9f99a23465808ba031]!/4">Chapter 11, p. 589</a></td></tr>
           <tr><td>Power transmission: shafts, gears, belts, chains, clutches, brakes</td><td class="no">shaft fatigue only</td><td>Chapter 7, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/280[data-uuid-7cd9eadd8171461184ef977121ab02cf]!/4">Section 7-1, p. 386</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/444[data-uuid-d6fe9f4dcbc44b2e83dbbd997235627b]!/4">Chapters 13 to 17, from p. 697</a></td></tr>
           <tr><td>Engineering drawings; geometric dimensioning and tolerancing</td><td class="no">not taught</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/646[data-uuid-ff683460698e4b1c90e6f481d8f2ce68]!/4">Chapter 20, p. 995</a></td></tr>
         </tbody>
@@ -276,7 +276,7 @@ a{color:inherit}
     </div>
     <div class="col narrow" style="flex:0 0 330px">
       <div class="q"><p><b>Q:</b> When is the best time to sit the Fundamentals of Engineering (FE) exam?</p></div>
-      <div class="frag a"><p>Soon, while statics, mechanics of materials and machine design are fresh. Read springs, bearings and gears on your own first: this course did not teach them.</p></div>
+      <div class="frag a"><p>Soon, while statics, mechanics of materials and machine design are fresh. Read springs, bearings and gears on your own first: beyond a bearing's rating life, this course did not teach them.</p></div>
     </div>
   </div>
 </section>
@@ -292,7 +292,7 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="frag card" data-step="1"><p>At BYU they come next in ME EN 471, Mechanical System Design. Capstone then runs the whole pipeline on a real client's project.</p></div>
+      <div class="frag card" data-step="1"><p>At BYU they come next in <a href="https://catalog.byu.edu/courses/11134-000">ME EN 472, Mechanical Systems Design Applications</a>. Capstone then runs the whole pipeline on a real client's project.</p></div>
       <div class="frag q" data-step="2"><p><b>Q:</b> Which chapter holds the space-station joint's failure?</p></div>
       <div class="frag a" data-step="3"><p><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/382[data-uuid-cd03742325894a9f99a23465808ba031]!/4">Chapter 11, p. 589</a>, rolling-contact bearings, with the lubrication of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/410[data-uuid-14c7d53f9903484eb273bedf18dde89a]!/4">Chapter 12, p. 637</a>. Each element chapter stands on the pipeline: a gear tooth needs a bending check at its root and a contact check on its face.</p></div>
     </div>
@@ -389,7 +389,7 @@ a{color:inherit}
   <div class="body">
     <div class="col">
       <div class="card blue reading"><b>How the design topics depend on each other</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/66[data-uuid-dad5838a8380414784fb2e6609bc94c8]!/4">Section 1-17, p. 30</a>, Table 1-2.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/66[data-uuid-dad5838a8380414784fb2e6609bc94c8]!/4">Section 1-17, p. 30</a>.</div>
       <div class="card amber reading"><b>Rolling-contact bearings and their life</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/382[data-uuid-cd03742325894a9f99a23465808ba031]!/4">Chapter 11, p. 589</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/384[data-uuid-fabc2997fd18481390a931d5e250933d]!/4">Section 11-1, p. 591</a>, bearing types; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4">Section 11-2, p. 593</a>, bearing life and the rating life; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4">Section 11-3, p. 594</a>, load and life at rated reliability; Section 11-11, p. 623, lubrication.</div>
       <div class="card violet reading"><b>Lubrication</b><br>

@@ -237,8 +237,8 @@ check("D39 alt restraint bars, hold (%)", D39, "7.3 percent for changing the res
 # ------------------------------------------ L40 Example 1, closet rod
 w = 25 * 9.81 / 1000                                     # N/mm
 wp = 0.245                                               # as printed
-check("Ex1 w (N/m)", P40, r"= 245\ \text{N/m} = 0.245\ \text{N/mm}$", 245, w * 1000, 0)
-check("Ex1 w (N/mm)", P40, r"= 245\ \text{N/m} = 0.245\ \text{N/mm}$", 0.245, w, 3)
+check("Ex1 q (N/m), downward", P40, r"= -245\ \text{N/m} = -0.245\ \text{N/mm}$", -245, -w * 1000, 0)
+check("Ex1 q (N/mm), downward", P40, r"= -245\ \text{N/m} = -0.245\ \text{N/mm}$", -0.245, -w, 3)
 Ar = pi / 4 * (25.0 ** 2 - 22.6 ** 2)
 second("Ex1 rod's own weight under 1 kg (7850 kg/m^3)", Ar * 1200 * 7.85e-6 < 1, True)
 I25 = pi * (25.0 ** 4 - 22.6 ** 4) / 64
@@ -250,7 +250,9 @@ sig = 44100 * 12.5 / 6369
 check("Ex1 sigma (MPa)", P40, r"{6369} = 86.6\ \text{MPa}$", 86.6, sig, 1)
 check("Ex1 n", P40, "$n = S_y/\\sigma = 250/86.6 = 2.89$", 2.89, 250 / 86.6, 2)
 ysag = lambda I: 5 * wp * 1200 ** 4 / (384 * E * I)
-check("Ex1 sag (mm)", P40, r"(6369)} = 5.02\ \text{mm}$", 5.02, ysag(I25), 2)
+check("Ex1 midspan deflection, q < 0 (mm)", P40, r"(6369)} = -5.02\ \text{mm}$", -5.02,
+      5 * -wp * 1200 ** 4 / (384 * E * I25), 2)
+check("Ex1 sag (mm)", P40, "a sag of 5.02 mm, more than the 3 mm wanted", 5.02, ysag(I25), 2)
 check("Ex1 I needed (mm^4)", P40, r"6369(5.02/3) = 10\,660", 10660, 6369 * 5.02 / 3, -1)
 I32 = pi * (32 ** 4 - 29 ** 4) / 64
 check("Ex1 I, 32 x 1.5 (mm^4)", P40, r"wall has $I = 16\,750\ \text{mm}^4$", 16750, I32, -1)
@@ -289,7 +291,9 @@ check("Ex2 more than 2500 years, 52-week year", P40, "that is more than 2500 yea
 
 # ------------------------------------------------- L40 check yourself
 check("CY1 tau_max (MPa)", P40, "60 MPa, not 40.", 60, (120 - 0) / 2, 0)
-check("CY1 in-plane (MPa)", P40, "The in-plane value $(120 - 40)/2 = 40$ MPa", 40, (120 - 40) / 2, 0)
+check("CY1 in-plane (MPa)", P40, r"The in-plane value $(\sigma_A - \sigma_B)/2 = 40$ MPa", 40, (120 - 40) / 2, 0)
+check("CY1 ordered stresses", P40, r"is zero, so $\sigma_1 = 120$, $\sigma_2 = 40$ and $\sigma_3 = 0$ MPa", 120,
+      sorted([120, 40, 0])[-1], 0)
 I24 = pi * (25 ** 4 - (25 - 4.8) ** 4) / 64
 check("CY2 I, 25 x 2.4 (mm^4)", P40, r"Just: $I = 11\,000\ \text{mm}^4$", 11000, I24, -2)
 check("CY2 sag (mm)", P40, "and the sag is 2.9 mm", 2.9, ysag(I24), 1)
@@ -315,7 +319,7 @@ check("D40 million km", D40, "About 7 million kilometers.", 7, 4.35e10 * pi * 0.
 check("D40 C10 (kN)", D40, "3.45 kN for a 608", 3.45, 3450 / 1000, 2)
 check("D40 current ratio as percent", D40, "drew 30 percent more current than its twin", 30, (1.3 - 1) * 100, 0)
 check("D40 alt current ratio", D40, "The starboard joint drew about 1.3 times as much", 1.3, 1 + 30 / 100, 1)
-check("D40 fourth of L39's five questions", D39, '<span class="n">4</span><div><p><b>Inside the tolerance you declared?', 4, 4, 0)
+check("D40 fourth of L39's five questions", D39, '<span class="n">4</span><div><p><b>Inside the tolerance you declared, and explained?', 4, 4, 0)
 
 # ---------------------------------------------------------------- report
 w_ = max(len(r[0]) for r in rows)
