@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L17 pre-class: static failure of ductile parts</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+
+.gapfig{position:relative;height:100%;aspect-ratio:1/1;max-width:100%}
+.gapfig svg{width:100%;height:100%}
+.gapfig .lab{position:absolute;font-size:22px;color:#14203f;transform:translate(-50%,0)}
+.readout{font-size:18px;margin-top:6px}
+.readout b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:12px 0 4px;accent-color:#7252a6}
+
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Ductile parts fail by yielding, and two theories predict when: maximum shear stress and distortion energy</h1>
+  <p class="sub">ME EN 372, Lecture 17, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M195 10 V170 M110 90 H280" stroke="#14203f" stroke-width="2"/>
+    <path d="M250 90 L250 35 L195 35 L140 90 L140 145 L195 145 Z" fill="none" stroke="#b84f32" stroke-width="5"/>
+    <ellipse cx="195" cy="90" rx="92" ry="44" transform="rotate(-45 195 90)" fill="none" stroke="#166487" stroke-width="5"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A shop air receiver: the question">
+  <h2>Q: Two yield theories rate the same shop air receiver. How far apart are their factors of safety?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-receiver-cad.png"
+        alt="CAD model of a horizontal shop air receiver: a cylindrical steel shell 400 mm in inside diameter with domed heads, standing on four legs, with a relief valve and a pressure gauge on top"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>The receiver's shell</b></p>
+        <p>A steel cylinder full of compressed air. On its outside surface the hoop stress is twice the axial stress, and nothing presses on the surface itself.</p></div>
+      <div class="q"><p><b>Q:</b> Two accepted theories predict when this wall starts to yield. How much higher is the larger factor of safety: 0, 5, 15 or 50 percent? Pick one.</p></div>
+      <div class="frag a"><p>15 percent, as large a gap as the two theories ever have. A wall whose hoop stress is twice its axial stress sits where they disagree most. The deck builds both theories, and Example 1 works the receiver.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="A bent coat hanger">
+  <h2>Q: Bend one arm of a wire coat hanger and let go. It stays bent and does not crack. Has it failed?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l17-deck-coat-hanger-step1.png" alt="Sketch of stress against strain for a ductile metal in a tension test: a steep straight line up to the yield strength S_y, a long rise to the peak S_ut, then a fall to fracture">
+  <img class="frag" data-step="1" src="../../../assets/figures/l17-deck-coat-hanger-step2.png" alt="The same curve with a point past first yield marked as a bent coat hanger; unloading runs down parallel to the first straight line and leaves a permanent set">
+</div></div>
+      <p class="credit">Course figure, make_deck_figures.py; a sketch, not to scale.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini"><b>Already known:</b> <a href="../../week-06/l16-von-mises.html">Lecture 16</a> compared the von Mises stress \(\sigma'\) with the yield strength, \(n = S_y/\sigma'\). <a href="../../week-06/l14-combined-loading.html">Lecture 14</a> found the principal stresses of a surface element, the third one zero at the free surface.</p></div>
+      <p class="gloss">\(S_y\): yield strength, the stress at first yield in a tension test. \(S_{ut}\): ultimate tensile strength, the peak stress. \(n\): factor of safety.</p>
+      <div class="frag a" data-step="1"><p>As a part, yes: it yielded and kept a permanent set. For a ductile part under a steady load, failure means yielding, so its stress is compared with \(S_y\), not \(S_{ut}\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Chalk and a Tootsie Roll">
+  <h2>Twisted to failure, a brittle bar and a ductile bar break on different planes, and each plane names the stress that broke it</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l17-deck-twist-step1.png" alt="A stick of chalk and a Tootsie Roll, each twisted by equal and opposite torques at its ends">
+  <img class="frag" data-step="1" src="../../../assets/figures/l17-deck-twist-step2.png" alt="The chalk broken along a 45 degree helix; the Tootsie Roll broken flat, straight across its axis">
+</div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Twist a stick of chalk and a room-temperature Tootsie Roll until each fails. Where does each one break?</p></div>
+      <div class="frag a" data-step="1"><p>The chalk snaps on a 45° helix, with no yielding at all. The Tootsie Roll twists a long way first, then shears flat, straight across its axis, the way a ductile steel bar does.</p></div>
+      <div class="frag card" data-step="2"><p>Lectures 17 to 19 sort parts into these two families: ductile parts that yield first, and brittle parts that fracture with little warning.</p>
+        <p class="src">Optional: the <a href="../../../chalk-tootsie-failure/index.html">chalk and Tootsie Roll tutorial</a> shows the two failing under the same load.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Why the planes differ">
+  <h2>The element of a twisted bar, turned through 45°, explains both breaks</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l17-deck-torsion-element-step1.png" alt="A bar in torsion with an element on its surface carrying shear only">
+  <img class="frag" data-step="1" src="../../../assets/figures/l17-deck-torsion-element-step2.png" alt="The same element turned 45 degrees: tension on one pair of faces, compression on the other">
+</div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> A point on the surface of a twisted bar is in pure shear. Turn its element 45°. What acts on the new faces?</p></div>
+      <div class="frag a" data-step="1"><p>Pure tension and pure compression, \(\sigma_1 = \tau\) and \(\sigma_3 = -\tau\): the ends of a Mohr's circle centered on the origin with radius \(\tau\).</p></div>
+      <div class="frag card" data-step="2"><p>Chalk is brittle: it breaks on the plane of largest tension, the 45° helix. A ductile metal yields by slip, crystal planes sliding over one another, and shear stress drives the sliding, so it fails on the plane of largest shear, straight across.</p></div>
+      <p class="frag gloss" data-step="2">\(\sigma_1 \ge \sigma_2 \ge \sigma_3\): the three principal stresses, ordered. \(\tau\): shear stress.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Maximum shear stress theory">
+  <h2>Maximum shear stress: a part yields when its largest shear stress reaches the value it has in a tension test at yield</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l17-deck-mss-mohr-step1.png" alt="Mohr's circle for the tension test at first yield, from 0 to the yield strength">
+  <img class="frag" data-step="1" src="../../../assets/figures/l17-deck-mss-mohr-step2.png" alt="Its radius, the largest shear stress in the test, is half the yield strength">
+  <img class="frag" data-step="2" src="../../../assets/figures/l17-deck-mss-mohr-step4.png" alt="Another stress state whose largest circle, from sigma 3 to sigma 1, reaches the same shear limit of half the yield strength">
+</div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> In a tension test at first yield, \(\sigma_1 = S_y\) and the other two principal stresses are zero. What is the largest shear stress in the specimen?</p></div>
+      <div class="frag a" data-step="1"><p>\(S_y/2\), the radius of the circle from 0 to \(S_y\), on planes at 45° to the load. The slip bands of a yielded specimen run along those planes.</p></div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">The maximum-shear-stress theory (MSS, or Tresca): a part yields when</p>
+        <div class="eq small">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2} = \dfrac{S_y}{2}\)</div>
+        <p class="gloss">\(\tau_{\max}\): largest shear stress, with all three principal stresses ordered and zeros included.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">Factor of safety against yielding by MSS:</p>
+        <div class="eq small">\(n = \dfrac{S_y}{\sigma_1 - \sigma_3}\)</div>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/212[data-uuid-c997405c33cf4b8b92b26e4966fe604e]!/4">§5-4, p. 259</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Include the zero">
+  <h2>Q: Equal biaxial tension of 100 MPa puts Mohr's circle for the wall at a single point. Is the largest shear stress zero?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l17-deck-zero-step1.png" alt="Mohr's diagram with the in-plane state of equal biaxial tension, sigma A equal to sigma B equal to 100 MPa, plotted as a single point">
+  <img class="frag" data-step="1" src="../../../assets/figures/l17-deck-zero-step2.png" alt="With the third principal stress, zero, the largest circle runs from 0 to 100 MPa, and its radius, the largest shear stress, is 50 MPa">
+</div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A thin wall stretched equally both ways: \(\sigma_A = \sigma_B = 100\) MPa. Its free surface carries no stress.</p></div>
+      <p class="gloss">\(\sigma_A \ge \sigma_B\): the two principal stresses in the plane of the element.</p>
+      <div class="q"><p><b>Q:</b> List all three principal stresses, the zero included. Which circle is the largest, and what is its radius?</p></div>
+      <div class="frag a" data-step="1"><p>No. The principal stresses are 100, 100 and 0 MPa, so \(\tau_{\max} = (100 - 0)/2 = 50\) MPa, on planes tilted 45° out of the wall.</p></div>
+      <div class="frag callout" data-step="1"><p>When the two in-plane stresses are both tensile, the zero is \(\sigma_3\); when both are compressive, it is \(\sigma_1\). A circle drawn for the plane alone misses the largest shear stress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="The hexagon">
+  <h2>In plane stress, maximum shear stress draws a hexagon on the \(\sigma_A\), \(\sigma_B\) axes</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-hexagon-step4.png"
+        alt="The maximum-shear-stress hexagon on the sigma A, sigma B axes, with square sides where the two stresses have the same sign and slanted sides where their signs are opposite"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col" style="flex:0 0 560px">
+      <p class="gloss">The third principal stress is zero. Inside the hexagon the part does not yield.</p>
+      <div class="q"><p><b>Q:</b> Why are the sides slanted only where \(\sigma_A\) and \(\sigma_B\) have opposite signs?</p></div>
+      <div class="frag a" data-step="1"><p>With opposite signs the zero is the middle principal stress, so \(\sigma_1 - \sigma_3 = \sigma_A - \sigma_B\) and both stresses count. With the same sign the zero is an end, and the larger magnitude alone sets the largest shear stress.</p></div>
+      <table class="frag" data-step="2" style="font-size:16px;margin-top:6px">
+        <thead><tr><th>Stress state</th><th>\(\sigma_1\), \(\sigma_3\)</th><th>MSS factor of safety</th></tr></thead>
+        <tbody>
+          <tr><td>\(\sigma_A \ge \sigma_B \ge 0\)</td><td>\(\sigma_A\), 0</td><td>\(n = S_y/\sigma_A\)</td></tr>
+          <tr><td>\(\sigma_A \ge 0 \ge \sigma_B\)</td><td>\(\sigma_A\), \(\sigma_B\)</td><td>\(n = S_y/(\sigma_A - \sigma_B)\)</td></tr>
+          <tr><td>\(0 \ge \sigma_A \ge \sigma_B\)</td><td>0, \(\sigma_B\)</td><td>\(n = -S_y/\sigma_B\)</td></tr>
+        </tbody>
+      </table>
+      <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/212[data-uuid-c997405c33cf4b8b92b26e4966fe604e]!/4">§5-4, p. 259</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Distortion energy theory">
+  <h2>Distortion energy: a part yields when its von Mises stress reaches \(S_y\), which draws an ellipse on the same axes</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-ellipse-step0.png"
+        alt="The maximum-shear-stress hexagon inside the distortion-energy ellipse on the sigma A, sigma B axes; the two touch at six points"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <p class="lead">The distortion-energy theory (DE, or von Mises), from Lecture 16:</p>
+        <div class="eq small">\(\sigma' = \sqrt{\sigma_A^2 - \sigma_A\sigma_B + \sigma_B^2}, \qquad n = \dfrac{S_y}{\sigma'}\)</div>
+        <p class="gloss">\(\sigma'\): von Mises stress, in plane stress. A part yields when the energy of shape change reaches its value in a tension specimen at yield.</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/56[data-uuid-e8fdeee7fb96409b8212fa662a16f22c]/2[data-uuid-0a3281a38ea8458c8a958d2c59a8a5ee]/2[data-uuid-fab14112bd444da1beeff177a10945a9]/2/2/4[data-uuid-c4387cfd1f304e94a2e1f035f26ccbaf]">Eq. (5-13), p. 263</a></p>
+      </div>
+      <div class="q"><p><b>Q:</b> Which stress states are the six marked points, and which theory gives the lower factor of safety elsewhere?</p></div>
+      <div class="frag a"><p>A single tensile or compressive stress, on the axes, and equal stresses of the same sign, at \((S_y, S_y)\) and \((-S_y, -S_y)\). Elsewhere the hexagon is inside, so MSS always gives the lower factor of safety.</p></div>
+      <div class="frag card violet"><p>Tests on ductile metals fall between the two, closer to DE. DE is the theory for analysis, and MSS a quick, conservative check.</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/218[data-uuid-85c248449c274d00aef2eabad05163b5]!/4">§5-7, p. 270</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Where they differ most">
+  <h2>Where do the two theories differ most, and by how much?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l17-deck-ellipse-step0.png" alt="The maximum-shear-stress hexagon inside the distortion-energy ellipse on the sigma A, sigma B axes">
+  <img class="frag" data-step="1" src="../../../assets/figures/l17-deck-ellipse-step4.png" alt="The pure-shear line, sigma B equal to minus sigma A: the hexagon allows tau equal to 0.500 S_y and the ellipse 0.577 S_y">
+  <img class="frag" data-step="2" src="../../../assets/figures/l17-deck-ellipse-step6.png" alt="A second line, where sigma B is half of sigma A: the hexagon allows sigma A equal to S_y and the ellipse 1.155 S_y">
+</div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> In pure shear, at what shear stress does each theory predict yielding?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">Pure shear, \(\sigma_1 = \tau\) and \(\sigma_3 = -\tau\):</p>
+        <div class="eq small">MSS: \(2\tau = S_y\), so \(S_{sy} = 0.500\,S_y\)</div>
+        <div class="eq small">DE: \(\sqrt{3}\,\tau = S_y\), so \(S_{sy} = 0.577\,S_y\)</div>
+        <p class="gloss">\(S_{sy}\): shear yield strength. Their ratio, \(2/\sqrt{3} = 1.155\), is the largest disagreement between the theories.</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/112[data-uuid-8288f8ffd5b0400d9dbf194a8634d8f6]/2[data-uuid-a60b3427a3f040b793f369ced5132e7a]/2[data-uuid-cffa4e6e093a4c78828c94686279f37a]/2/2/4[data-uuid-d0629302f1fb433d908c01472b23f84d]">Eq. (5-21), p. 264</a></p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">One in-plane stress half the other, \(\sigma_B = \sigma_A/2\):</p>
+        <div class="eq small">MSS: \(\sigma_1 - \sigma_3 = \sigma_A\)</div>
+        <div class="eq small">DE: \(\sigma' = \sigma_A\sqrt{1 - \tfrac{1}{2} + \tfrac{1}{4}} = \tfrac{\sqrt{3}}{2}\,\sigma_A\)</div>
+      </div>
+      <div class="frag a" data-step="2"><p>The same ratio, \(2/\sqrt{3}\): DE's factor of safety is 15 percent higher in both states. They are the middles of the hexagon's sides, where the ellipse is farthest outside it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Try it: move the stress state">
+  <h2>Q: For which stress states do the two theories agree, and where are they farthest apart?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="gapfig" id="gapfig">
+        <svg viewBox="0 0 440 440" aria-label="Hexagon and ellipse with a load line that moves with the slider">
+          <line x1="20" y1="220" x2="420" y2="220" stroke="#14203f" stroke-width="1.5"/>
+          <line x1="220" y1="20" x2="220" y2="420" stroke="#14203f" stroke-width="1.5"/>
+          <path id="gp-hex" fill="rgba(184,79,50,.06)" stroke="#b84f32" stroke-width="3"/>
+          <path id="gp-ell" fill="none" stroke="#166487" stroke-width="3"/>
+          <line id="gp-line" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <circle id="gp-t" r="7" fill="#b84f32"/>
+          <circle id="gp-d" r="7" fill="#166487"/>
+        </svg>
+        <span class="lab" style="left:96%;top:44%">\(\sigma_A\)</span>
+        <span class="lab" style="left:45%;top:1%">\(\sigma_B\)</span>
+        <span class="lab" style="left:87%;top:50.5%">\(S_y\)</span>
+        <span class="lab" style="left:45%;top:10%">\(S_y\)</span>
+      </div></div>
+      <p class="credit">Interactive course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Drag to set the ratio \(\sigma_B/\sigma_A\), with \(\sigma_A &gt; 0\) and the third principal stress zero. It starts at the shop air receiver of Example 1, \(1/2\). The dots mark where the load line leaves the hexagon and the ellipse.</p>
+        <input type="range" id="gp-r" min="-1" max="1" step="0.01" value="0.5" aria-label="ratio of sigma B to sigma A">
+        <p class="readout">\(\sigma_B/\sigma_A\) = <b id="gp-rv"></b></p>
+        <p class="readout" style="color:#b84f32">maximum shear stress: \(\sigma_1 - \sigma_3 =\) <b id="gp-tv"></b> \(\sigma_A\)</p>
+        <p class="readout" style="color:#166487">distortion energy: \(\sigma' =\) <b id="gp-dv"></b> \(\sigma_A\)</p>
+        <p class="readout">distortion energy allows <b id="gp-pv"></b> percent more load</p>
+      </div>
+      <div class="frag a"><p>They agree at 0, a single tensile stress, and at 1, equal biaxial tension. They are farthest apart in pure shear, at <span style="white-space:nowrap">\(-1\),</span> and at the receiver, at <span style="white-space:nowrap">\(1/2\),</span> where DE allows \(2/\sqrt{3} = 1.155\) times the load MSS does.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Example 1: the question">
+  <h2>Q: What factor of safety does a shop air receiver's shell have at its relief pressure, by each theory?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-receiver-cad.png"
+        alt="CAD model of a horizontal shop air receiver: a cylindrical steel shell 400 mm in inside diameter with domed heads, standing on four legs, with a relief valve and a pressure gauge on top"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Steel shell: inside diameter \(d_i = 400\) mm, wall \(t = 3\) mm, closed by welded heads. The relief valve opens at \(p = 1.2\) MPa. Plate steel: \(S_y = 260\) MPa (supplied value).</p>
+        <p class="mini">Assumptions: the point checked is on the outside surface, away from the heads, the welds and the fittings. The pressure is steady.</p></div>
+      <div class="q"><p><b>Q:</b> What is the third principal stress on the outside surface, and why does it decide the MSS answer here?</p></div>
+      <div class="frag a"><p>Zero: nothing presses on the outside surface. Both in-plane stresses are tensile, so the zero is \(\sigma_3\), and the largest shear stress acts on planes tilted through the wall, not in the plane of the wall.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Example 1: the wall stresses">
+  <h2>The receiver's wall carries 80 and 40 MPa, and with the zero its largest shear stress is 40 MPa</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 600px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-receiver-mohr.png"
+        alt="Three Mohr's circles for the receiver wall: principal stresses 80, 40 and 0 MPa; the in-plane circle through 40 and 80 has a radius of 20 MPa, and the largest circle, through 0 and 80, has a radius of 40 MPa"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <div class="eq small">\(\sigma_t = \dfrac{p\, d_i}{2t} = \dfrac{(1.2)(400)}{2(3)} = 80\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_l = \dfrac{p\, d_i}{4t} = 40\ \text{MPa}\)</div>
+        <p class="mini">Thin-walled cylinder with closed ends, away from the ends (Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">§3-14, p. 138</a>). \(\sigma_t\): hoop stress. \(\sigma_l\): axial stress. The radial stress, between \(-p\) inside and zero outside, is neglected; the wall is thin, \(t\) is 1.5 percent of the radius.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <p>Ordered: \(\sigma_1 = 80\), \(\sigma_2 = 40\), \(\sigma_3 = 0\) MPa.</p></div></div>
+      <div class="frag step" data-step="3"><span class="n">3</span><div>
+        <p>The circle through \(\sigma_t\) and \(\sigma_l\) has a radius of only 20 MPa, but the largest shear stress is</p>
+        <div class="eq small">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2} = 40\ \text{MPa}\)</div>
+        <p class="mini">on planes tilted 45° through the wall.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Example 1: both theories">
+  <h2>The receiver has \(n = 3.25\) by MSS and 3.75 by DE, the largest gap the theories ever have</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 560px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-envelopes.png"
+        alt="The maximum-shear-stress hexagon inside the distortion-energy ellipse, in the sigma_A, sigma_B plane scaled by S_y, with the receiver's state at (0.31, 0.15) and the torsion bar's at (0.16, -0.16), each with its load line drawn out to both boundaries, which are farthest apart along those two lines"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="frag step" data-step="1"><span class="n">4</span><div>
+        <div class="eq small">\(n = \dfrac{S_y}{\sigma_1 - \sigma_3} = \dfrac{260}{80} = 3.25\)</div>
+        <p class="mini">MSS.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">5</span><div>
+        <div class="eq small">\(\sigma' = \sqrt{80^2 - (80)(40) + 40^2} = 69.3\ \text{MPa}\)</div>
+        <div class="eq small">\(n = \dfrac{260}{69.3} = 3.75\)</div>
+        <p class="mini">DE.</p></div></div>
+      <div class="frag a" data-step="3"><p><b>Critical result:</b> \(n = 3.25\) by MSS and 3.75 by DE. DE's factor is 15 percent higher, as large a gap as the theories ever have: with \(\sigma_2 = \sigma_1/2\), the receiver sits where they disagree most. Using the in-plane circle's 20 MPa as the largest shear stress would have reported \(n = 6.5\), twice the true value.</p></div>
+      <div class="frag card" data-step="4"><p class="mini"><b>Sanity check:</b> on the inside surface the radial stress is \(-p = -1.2\) MPa, which raises \(\sigma_1 - \sigma_3\) to 81.2 MPa and lowers the MSS factor to 3.20, a 1.5 percent change, the size of the thin-wall approximation itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Example 2: the question">
+  <h2>Q: How much does the choice of theory matter for a pickup's tailgate torsion bar?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-torsion-bar-cad.png"
+        alt="CAD model of a pickup tailgate with a 12 mm torsion bar running along the hinge line, anchored to the body at one end and to the tailgate at the other"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A solid spring-steel torsion bar, \(d = 12\) mm, counterbalances the tailgate and is twisted as the tailgate opens. Fully open, it carries \(T = 60\) N m. Heat-treated steel: \(S_y = 1100\) MPa (supplied value).</p>
+        <p class="mini">Assumptions: pure torsion along the bar, away from its bent ends; the steel is ductile. The load is treated as steady here; because the bar is twisted at every opening, its real design check is fatigue, from Week 8.</p></div>
+      <div class="q"><p><b>Q:</b> Where does the bar's stress state sit on the two envelopes, and what does that say about the gap between the theories?</p></div>
+      <div class="frag a"><p>Pure shear, \(\sigma_1 = \tau\) and \(\sigma_3 = -\tau\): the middle of a slanted side of the hexagon, the other state in which the theories disagree most. Expect the full 15 percent.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Example 2: both theories">
+  <h2>The torsion bar has \(n = 3.11\) by MSS and 3.59 by DE, 15 percent apart</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 520px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-envelopes.png"
+        alt="The maximum-shear-stress hexagon inside the distortion-energy ellipse, in the sigma_A, sigma_B plane scaled by S_y, with the receiver's state at (0.31, 0.15) and the torsion bar's at (0.16, -0.16), each with its load line drawn out to both boundaries, which are farthest apart along those two lines"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <div class="eq small">\(\tau = \dfrac{16T}{\pi d^3} = \dfrac{16(60\,000)}{\pi (12)^3} = 176.8\ \text{MPa}\)</div>
+        <p class="mini">Torsion of a solid round bar, \(T\) in N mm and \(d\) in mm.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <p>Pure shear: \(\sigma_1 = 176.8\), \(\sigma_2 = 0\), \(\sigma_3 = -176.8\) MPa.</p></div></div>
+      <div class="frag step" data-step="3"><span class="n">3</span><div>
+        <div class="eq small">\(n = \dfrac{1100}{176.8 - (-176.8)} = \dfrac{1100}{353.7} = 3.11\)</div>
+        <p class="mini">MSS.</p></div></div>
+      <div class="frag step" data-step="4"><span class="n">4</span><div>
+        <div class="eq small">\(\sigma' = \sqrt{3}\,\tau = 306.3\ \text{MPa}, \qquad n = \dfrac{1100}{306.3} = 3.59\)</div>
+        <p class="mini">DE.</p></div></div>
+      <div class="frag a" data-step="5"><p><b>Critical result:</b> \(n = 3.11\) by MSS and 3.59 by DE, 15 percent apart. A part loaded mainly in torsion is one where the choice of theory matters: for a bar sized by DE, MSS reports a factor 13 percent lower.</p></div>
+      <div class="frag card" data-step="6"><p class="mini"><b>Sanity check</b>, from the shear yield strengths: MSS \(0.5(1100) = 550\) MPa and \(550/176.8 = 3.11\); DE \(0.577(1100) = 635\) MPa and \(635/176.8 = 3.59\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="Check yourself 1: the in-plane circle">
+  <h2>Q: A classmate takes the receiver's in-plane circle as its largest shear stress. What does MSS then give, and what went wrong?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-receiver-cad.png"
+        alt="CAD model of a horizontal shop air receiver: a cylindrical steel shell 400 mm in inside diameter with domed heads, standing on four legs, with a relief valve and a pressure gauge on top"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Example 1: on the outside surface, \(\sigma_t = 80\) MPa and \(\sigma_l = 40\) MPa, and \(S_y = 260\) MPa. The classmate draws the circle through \(\sigma_t\) and \(\sigma_l\) only and takes its 20 MPa radius as the largest shear stress.</p></div>
+      <div class="frag a"><p>\(n = 260/(2 \times 20) = 6.5\), twice the true 3.25. The zero third principal stress was left out: with \(\sigma_1 = 80\) and \(\sigma_3 = 0\), the largest shear stress is 40 MPa, on planes tilted through the wall.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-menu="Check yourself 2: two stress states">
+  <h2>Q: With \(S_y = 300\) MPa, what factor of safety does each theory give at \((\sigma_A, \sigma_B) = (100, 100)\) MPa and at \((100, -100)\) MPa?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-ellipse-step0.png"
+        alt="The maximum-shear-stress hexagon inside the distortion-energy ellipse on the sigma A, sigma B axes"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Both states are plane stress, with the third principal stress zero.</p></div>
+      <div class="frag a"><p>Equal biaxial tension: MSS \(300/100 = 3.00\), and DE \(\sigma' = 100\) MPa, so 3.00 as well; the theories agree. Pure shear: MSS \(300/200 = 1.50\), and DE \(\sigma' = 173.2\) MPa, so 1.73.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-menu="Check yourself 3: the diameter for equal margins">
+  <h2>Q: What diameter would the torsion bar of Example 2 need for MSS to give the 3.59 that DE gives at 12 mm?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-torsion-bar-cad.png"
+        alt="CAD model of a pickup tailgate with a 12 mm torsion bar running along the hinge line, anchored to the body at one end and to the tailgate at the other"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Example 2: at \(d = 12\) mm the bar has \(n = 3.11\) by MSS and 3.59 by DE.</p></div>
+      <div class="frag a"><p>\(\tau\) must fall to \(\sqrt{3}/2\) of its value, and \(\tau \propto 1/d^3\), so \(d = 12\,(2/\sqrt{3})^{1/3} = 12.6\) mm. The theory changes a diameter by at most 5 percent, because the diameter goes as the cube root of the stress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-menu="Equation summary">
+  <h2>Find all three principal stresses, zero included, then divide \(S_y\) by one number</h2>
+  <table style="font-size:17px;max-width:1184px;table-layout:fixed;width:100%">
+    <colgroup><col style="width:25%"><col style="width:29%"><col style="width:22%"><col style="width:24%"></colgroup>
+    <thead><tr><th style="padding:6px 10px">Name</th><th style="padding:6px 10px">Equation</th><th style="padding:6px 10px">Used for</th><th style="padding:6px 10px">Applies when</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:6px 10px">Maximum shear stress (MSS), <span style="white-space:nowrap">§5-4</span></td><td style="padding:6px 10px">\(n = \dfrac{S_y}{\sigma_1 - \sigma_3}\)</td><td style="padding:6px 10px">factor of safety against yielding, conservative</td><td style="padding:6px 10px">ductile, principal stresses ordered, zero included</td></tr>
+      <tr><td style="padding:6px 10px">Distortion energy (DE), <span style="white-space:nowrap">Eq. (5-13)</span></td><td style="padding:6px 10px">\(n = \dfrac{S_y}{\sigma'}\)<br>\(\sigma' = \sqrt{\sigma_A^2 - \sigma_A\sigma_B + \sigma_B^2}\)</td><td style="padding:6px 10px">factor of safety against yielding, best estimate</td><td style="padding:6px 10px">ductile, plane stress for this form</td></tr>
+      <tr><td style="padding:6px 10px">Shear yield strength, <span style="white-space:nowrap">Eq. (5-21)</span></td><td style="padding:6px 10px">\(S_{sy} = 0.500\,S_y\) (MSS)<br>\(S_{sy} = 0.577\,S_y\) (DE)</td><td style="padding:6px 10px">yield in pure shear</td><td style="padding:6px 10px">ductile</td></tr>
+      <tr><td style="padding:6px 10px">Thin-walled cylinder, <span style="white-space:nowrap">§3-14</span></td><td style="padding:6px 10px">\(\sigma_t = \dfrac{p\, d_i}{2t}, \quad \sigma_l = \dfrac{p\, d_i}{4t}\)</td><td style="padding:6px 10px">wall stresses from internal pressure</td><td style="padding:6px 10px">wall thin compared with the radius, closed ends for \(\sigma_l\)</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:12px;max-width:1184px">\(n\): factor of safety. \(S_y\): yield strength (MPa). \(\sigma_1 \ge \sigma_2 \ge \sigma_3\): principal stresses (MPa). \(\sigma_A \ge \sigma_B\): the two in-plane principal stresses of plane stress, the third zero. \(\sigma'\): von Mises stress (MPa). \(S_{sy}\): shear yield strength (MPa). \(p\): internal pressure (MPa). \(d_i\): inside diameter (mm). \(t\): wall thickness (mm). \(\sigma_t\), \(\sigma_l\): hoop and axial stress (MPa).</p>
+  <p class="mini" style="margin-top:8px;max-width:1184px">All of these apply to ductile materials, whose tensile and compressive yield strengths are equal, under steady loads.</p>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-menu="Lecture page and reading">
+  <h2>The Lecture 17 page has both examples in full, and Shigley §5-4 and §5-7 build the two theories</h2>
+  <div class="body">
+    <div class="col narrow" style="flex:0 0 330px">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a diagram on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3">
+          <path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M58 190 H176"/><path d="M58 223 H176"/>
+        </g>
+        <path d="M302 150 V330 M232 240 H372" stroke="#14203f" stroke-width="2"/>
+        <path d="M342 240 L342 195 L302 195 L262 240 L262 285 L302 285 Z" fill="none" stroke="#b84f32" stroke-width="4"/>
+        <ellipse cx="302" cy="240" rx="66" ry="32" transform="rotate(-45 302 240)" fill="none" stroke="#166487" stroke-width="4"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card green reading"><b>Lecture page</b><br>
+        <a href="../l17-ductile-failure.html">Lecture 17: static failure of ductile parts</a>, with both examples written out, the check-yourself answers and the equation summary.</div>
+      <div class="card reading"><b>Week page</b><br>
+        <a href="../index.html">Week 7</a>, with the reading for each lecture, the homework and the lab.</div>
+      <div class="card blue reading"><b>Required reading</b><br>
+        Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/212[data-uuid-c997405c33cf4b8b92b26e4966fe604e]!/4">§5-4, p. 259</a>, the maximum-shear-stress theory, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/218[data-uuid-85c248449c274d00aef2eabad05163b5]!/4">§5-7, p. 270</a>, the summary for ductile materials.</div>
+      <div class="card amber reading"><b>Also cited</b><br>
+        Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/56[data-uuid-e8fdeee7fb96409b8212fa662a16f22c]/2[data-uuid-0a3281a38ea8458c8a958d2c59a8a5ee]/2[data-uuid-fab14112bd444da1beeff177a10945a9]/2/2/4[data-uuid-c4387cfd1f304e94a2e1f035f26ccbaf]">Eq. (5-13), p. 263</a>, the von Mises stress in plane stress; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/112[data-uuid-8288f8ffd5b0400d9dbf194a8634d8f6]/2[data-uuid-a60b3427a3f040b793f369ced5132e7a]/2[data-uuid-cffa4e6e093a4c78828c94686279f37a]/2/2/4[data-uuid-d0629302f1fb433d908c01472b23f84d]">Eq. (5-21), p. 264</a>, the shear yield strength; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">§3-14, p. 138</a>, thin-walled cylinders.</div>
+      <p class="mini">The Shigley links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+
+(function(){
+"use strict";
+// The slider sets r = sigma_B/sigma_A with sigma_A > 0 and the third principal
+// stress zero; the figure is in units of S_y (150 px per S_y, origin at 220,220).
+var K=150,O=220;
+function P(a,b){return (O+K*a).toFixed(1)+","+(O-K*b).toFixed(1);}
+var hex=[[1,0],[1,1],[0,1],[-1,0],[-1,-1],[0,-1]];
+document.getElementById("gp-hex").setAttribute("d","M"+hex.map(function(p){return P(p[0],p[1]);}).join(" L")+" Z");
+var d=[];for(var i=0;i<=120;i++){var t=2*Math.PI*i/120,u=Math.SQRT2*Math.cos(t),v=Math.sqrt(2/3)*Math.sin(t);
+  d.push(P((u+v)/Math.SQRT2,(u-v)/Math.SQRT2));}
+document.getElementById("gp-ell").setAttribute("d","M"+d.join(" L")+" Z");
+var inp=document.getElementById("gp-r");
+function tex(el,s){try{katex.render(s,el);}catch(e){el.textContent=s;}}
+function upd(){
+  var r=parseFloat(inp.value);
+  var s=[1,r,0].sort(function(a,b){return a-b;}),tr=s[2]-s[0]; // sigma_1 - sigma_3 for (1, r, 0)
+  var vm=Math.sqrt(1-r+r*r);
+  var nt=1/tr,nd=1/vm;
+  var L=1.45/Math.hypot(1,r);
+  var ln=document.getElementById("gp-line");
+  ln.setAttribute("x1",O);ln.setAttribute("y1",O);
+  ln.setAttribute("x2",O+K*L);ln.setAttribute("y2",O-K*L*r);
+  document.getElementById("gp-t").setAttribute("cx",O+K*nt);document.getElementById("gp-t").setAttribute("cy",O-K*nt*r);
+  document.getElementById("gp-d").setAttribute("cx",O+K*nd);document.getElementById("gp-d").setAttribute("cy",O-K*nd*r);
+  tex(document.getElementById("gp-rv"),r.toFixed(2));
+  tex(document.getElementById("gp-tv"),tr.toFixed(3));
+  tex(document.getElementById("gp-dv"),vm.toFixed(3));
+  document.getElementById("gp-pv").textContent=(100*(tr/vm-1)).toFixed(1);
+}
+inp.addEventListener("input",upd);
+// arrow keys move the slider, not the deck
+inp.addEventListener("keydown",function(e){e.stopPropagation();});
+addEventListener("load",upd);upd();
+})();
+
+</script>
+</body>
+</html>
