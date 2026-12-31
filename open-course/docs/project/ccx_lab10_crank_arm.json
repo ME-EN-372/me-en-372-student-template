@@ -38,6 +38,12 @@
     0.0
    ],
    "peak_on_root_face": false,
+   "vm_root_corner_MPa": 72.67800142327161,
+   "root_corner_at_mm": [
+    0.0,
+    -4.0,
+    -1.5
+   ],
    "reaction_N": [
     8.661516e-12,
     -60.0,
@@ -70,6 +76,12 @@
     -1.5
    ],
    "peak_on_root_face": true,
+   "vm_root_corner_MPa": 91.40014471320461,
+   "root_corner_at_mm": [
+    0.0,
+    -4.0,
+    -1.5
+   ],
    "reaction_N": [
     -7.765211e-11,
     -60.0,
@@ -80,7 +92,8 @@
    "seconds": 1.0,
    "fixed_nodes": 121,
    "change_read_pct": 0.03183572101241205,
-   "change_peak_pct": 15.907403847783508
+   "change_peak_pct": 15.907403847783508,
+   "change_corner_pct": 20.483712962030143
   },
   {
    "elements_xyz": [
@@ -104,6 +117,12 @@
     -1.5
    ],
    "peak_on_root_face": true,
+   "vm_root_corner_MPa": 117.48430423992264,
+   "root_corner_at_mm": [
+    0.0,
+    -4.0,
+    -1.5
+   ],
    "reaction_N": [
     3.223422e-12,
     -60.0,
@@ -111,10 +130,11 @@
    ],
    "reaction_moment_z_Nmm": -2400.0002345000007,
    "tip_uy_mm": 0.0511381,
-   "seconds": 20.8,
+   "seconds": 21.4,
    "fixed_nodes": 433,
    "change_read_pct": 0.00016667944542968238,
-   "change_peak_pct": 22.202250501011438
+   "change_peak_pct": 22.202250501011438,
+   "change_corner_pct": 22.202250501011438
   }
  ]
 }

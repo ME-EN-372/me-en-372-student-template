@@ -14,9 +14,9 @@ preliminary model, and the comparison is a first draft of the one P4 completes
 Every click is in the [step-by-step tutorial](../../lab-10-fea-studio/index.html);
 this page says what to do and why.
 
-**Before the session (required):** your team's Lab 9 scope
-(`labs/lab-09/scope.md` in the team repository), the Lab 7 geometry in the
-team's Onshape document, and the component with calipers, to check the model
+**Before the session (required):** have your team's Lab 9 scope
+(`labs/lab-09/scope.md` in the team repository) and the Lab 7 geometry in
+Onshape ready, and bring the component and calipers, to check the model
 against the real part.
 
 **Background (optional):** the mesh convergence method from
@@ -48,9 +48,11 @@ modeling techniques ([§19-7, p. 986][S19-7]).
    support makes a stress of its own that never settles. A remote force with
    rigid behavior stiffens the face it is attached to; if you use one, say so.
 5. **Solve on the default mesh, then check three things: the part deforms the
-   way the real one would, the reactions balance the applied load, and the
-   displacement is a plausible size.** A unit slip passes every convergence
-   test, and these three checks catch it.
+   way the real one would, the reactions equal the scope's load in newtons,
+   and the displacement is the size a hand estimate gives.** A unit slip
+   passes every convergence test: the reactions catch a load typed in the
+   wrong units or on the wrong face, and the displacement catches a modulus or
+   a geometry in the wrong units.
 6. **Choose the quantity of interest and refine the mesh at least twice (the
    decision below), recording element size, element count and the quantity
    for each mesh.** One mesh gives a number; three tell you whether it is the
@@ -58,15 +60,17 @@ modeling techniques ([§19-7, p. 986][S19-7]).
 7. **Make the trend call: converging, still moving with the next refinement
    planned, or singular at a named feature with its geometric fix.** Each of
    the three earns full marks with its reason; an empty table earns nothing.
-8. **Compare your best value with the Lab 9 hand value as $\Delta_\%$, the
-   signed percent difference defined under the
+8. **Write the agreement tolerance you expect, with its reason, then compare
+   your best value with the Lab 9 hand value as $\Delta_\%$, the signed
+   percent difference defined under the
    [P4 rubric](../../project/rubric.md#p4-final-analysis-package-31-points)
-   (positive when the model reads higher), and if the two differ by more than
-   about 25 percent, name the most likely cause.** This first comparison shows
-   whether the two models answer the same question, before P3 sets the
-   tolerance that P4 tests.
+   (positive when the model reads higher). If the two differ by more than
+   about 25 percent, name the most likely cause.** The tolerance is P3's, and
+   it has to come before any comparison; the comparison shows whether the two
+   models answer the same question.
 9. **Commit the checkpoint file to the team repository, and archive the Ansys
-   project, before you leave.** P3 hands in the archive.
+   project where the team can reach it, before you leave.** P3 hands in the
+   archive.
 
 ## The decision you make: what to converge, and whether it has
 
@@ -81,10 +85,10 @@ from your table. Use these criteria:
   are three different numbers; a modeled fillet
   already contains the concentration, so do not apply $K_t$ to the model's
   value again.
-- **Something a mesh can converge.** A stress over a named region at least one
-  wall thickness from any sharp inside corner, point load or fixed edge, a
-  displacement at a named point, or a reaction at a support. This is the
-  quantity P3 names and P4 converges.
+- **Something a mesh can converge**, one of the kinds the
+  [P3 page](../../project/p3-analysis.md) lists: a stress read away from sharp
+  inside corners, point loads and fixed edges, a displacement at a named
+  point, or a reaction that statics alone does not fix.
 - **Systematic refinement.** Each mesh halves the element size where you read
   the quantity, everywhere or with local sizing there.
 - **The call.** Converging when the last refinement changes the quantity by
@@ -108,15 +112,16 @@ fill in every row.
 | Supports: type and faces; match the scope, or the deviation and why | |
 | Checks: deformed shape, reactions against the applied load, size of the displacement | |
 
-| Mesh | Element size where read | Elements | Quantity of interest (units) | Change from the mesh before |
+| Mesh | Element size where read | Elements | Quantity of interest (units) | Change from the mesh before, $\varepsilon$ ([rubric](../../project/rubric.md#p4-final-analysis-package-31-points)) |
 |---:|---:|---:|---:|---:|
 | 1 | | | | |
 | 2 | | | | |
 | 3 | | | | |
 
 Under the tables: the quantity and where it is read, the trend call with its
-plan or fix, and the comparison row (the hand value, the model's value,
-$\Delta_\%$, and the most likely cause if it exceeds about 25 percent).
+plan or fix, the agreement tolerance with its reason, and the comparison row
+(the hand value, the model's value, $\Delta_\%$, and the most likely cause if
+it exceeds about 25 percent).
 
 ## Deliverable (required)
 
@@ -125,8 +130,8 @@ $\Delta_\%$, and the most likely cause if it exceeds about 25 percent).
   has run, one or two sentences: was the prediction right, and if not, what
   did you underweight?
 - **Each team:** the checkpoint file, committed as `labs/lab-10/checkpoint.md`
-  in the team repository, and the archived Ansys project kept with the team's
-  files.
+  in the team repository, and the archived Ansys project where the whole team
+  can reach it.
 
 Each student submits the link to the team's checkpoint file on the Lab 10
 submission (in Fall 2026, on Canvas). The day and time it is due are on the
@@ -137,7 +142,7 @@ submission (in Fall 2026, on Canvas). The day and time it is due are on the
 | Your prediction, committed before the model ran, with its reason, and your sentences on how it turned out | 2 |
 | The setup table: material with sources, the load and supports matching the scope or each deviation explained, and the three checks | 2 |
 | The convergence table: three meshes with element size, element count and the quantity, each change, and a trend call with its plan or fix | 4 |
-| The comparison: the same quantity and location on both sides, the signed $\Delta_\%$, and a cause named if it exceeds about 25 percent | 2 |
+| The comparison: a tolerance with its reason written first, the same quantity and location on both sides, the signed $\Delta_\%$, and a cause named if it exceeds about 25 percent | 2 |
 
 <!-- shigley-links -->
 [S19-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/628[data-uuid-654e61a9c91943fe89c43ff5335b1315]!/4

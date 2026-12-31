@@ -45,4 +45,4 @@ sanity check):
 The quantity of interest is the one P4 converges and compares, so it must be
 something a mesh can converge: a stress over a named region at least one wall
 thickness from any sharp inside corner, point load or fixed edge; a displacement
-at a named point; or a reaction at a support.
+at a named point; or a reaction at a support that statics alone does not fix.

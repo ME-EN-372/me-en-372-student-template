@@ -6,20 +6,21 @@ can explain and defend the engineering in your team's work, not on presentation
 polish. The defense's share of the course grade is in the
 [syllabus](../course/syllabus.md#assessment), the
 [project brief](index.md) describes the work you defend, and the
-[project rubric](rubric.md) scores the team deliverables. The appointment
-window and the sign-up are on the [Week 15 page](../weeks/week-15/index.md).
+[project rubric](rubric.md) scores the team deliverables. Appointments run in
+[Week 15](../weeks/week-15/index.md), before P4 is due, and the sign-up opens at
+least two weeks before the first one (in Fall 2026, on Canvas).
 
 ## Format
 
 - **Twelve minutes per student**, about nine and a half of them questions,
-  with two examiners: the instructor and a teaching assistant or a second
-  faculty member.
+  with two examiners: a faculty member and a teaching assistant, or two
+  faculty members.
 - **You may bring** printed copies of your team's deliverables, with P4 as it
   stands, one printed page of your own notes, a calculator and a pencil.
   Looking something up in your report is not scored; what you say about what
   you find is.
 - **Not allowed:** a phone, a laptop, a smartwatch, anything connected to the
-  internet, any AI tool, and any second person.
+  internet, any artificial intelligence (AI) tool, and any second person.
 - **Recording:** with your written consent the defense is audio-recorded, so a
   grade appeal has something to appeal to.
 
@@ -55,7 +56,7 @@ printed in the row: a level 3 on the 20-point row is 15 points.
 | **Failure modes your component reaches** (16, 12, 8, 4, 0) | For each mode checked, names the criterion and why it fits this material and loading; names a mode ruled out, with a reason specific to the component | Names and applies the criterion for each mode checked; the ruled-out mode has a generic reason | States and applies a criterion, but cannot say why it fits | Names a criterion that does not fit the material or the loading | No criterion |
 | **Finite element judgment** (16, 12, 8, 4, 0) | States the quantity the mesh study converged and the evidence, the decision the model supports, and one limit of that decision | Discusses convergence and the boundary conditions behind the model | Describes the model but cannot critique it | Reports the model's number as the answer, with no model detail | Cannot describe the model |
 | **Response to a change** (16, 12, 8, 4, 0) | Gives the right direction, names the governing relation, and states the assumption that limits the answer | Gives the right direction and names the relation | Gives the right direction, no relation named | Answers with substance, direction wrong | No substantive answer |
-| **Communication**, from the whole defense (8, 6, 4, 2, 0) | Every answer starts with the answer; numbers have units; a term the examiner questions is defined | Answers complete and audible; some arrive before the point is stated | The content is there, but the examiner has to ask twice | Answers are fragmentary | Cannot convey a result |
+| **Communication**, from the whole defense (8, 6, 4, 2, 0) | Every answer starts with the answer; numbers have units; a term the examiner questions is defined | Answers complete and audible; some give the detail before the point | The content is there, but the examiner has to ask twice | Answers are fragmentary | Cannot convey a result |
 
 Rules for every row:
 

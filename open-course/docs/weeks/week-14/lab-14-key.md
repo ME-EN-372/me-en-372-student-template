@@ -11,7 +11,7 @@ screening arithmetic and the running order. Its numbers are recomputed by
 
 | Row | Full marks | Half | Nothing |
 |---|---|---|---|
-| Stance (3) | Both values with units, $\Delta_\%$, two ranked causes with a line of evidence for the first, and a stake with a reason other than "more detailed", committed before the huddle | A ranking with no evidence, or a stake with no reason | Committed after the huddle |
+| Stance (3) | Both values with units, $\Delta_\%$, two ranked causes with a line of evidence for the first, and a stake with a reason other than "more detailed", committed before the team compares stances | A ranking with no evidence, or a stake with no reason | Committed after the team compared stances |
 | Headline (1) | Any member says the sentence with both numbers and the difference | | The slot passes without it |
 | Findings row (3) | The quantity with location and units, both values, the signed $\Delta_\%$, the first cause with its evidence, and the stake | The sign dropped, or the cause with no evidence | No row |
 | Ballot (1) | Both votes and the line on why a result landed | Votes with no line | Not cast |
@@ -40,17 +40,17 @@ The crank-arm team from the [Lab 10 key](../week-10/lab-10-key.md#an-example-che
 | Hand value | 60.0 MPa |
 | Model value, finest mesh | 60.0 MPa |
 | $\Delta_\%$ | 0.0 percent |
-| The cause ranked first | (a) No cause separates them: both models assume a rigid root, so agreeing checks the arithmetic, not the root |
-| The stake | Neither without a test. Until then, the hand value at the root, 75.0 MPa, because the model's root value climbs with every mesh (77, 91, 117 MPa) and the pressed joint is not rigid. The test: a strain gauge 8 mm from the root under the measured 60 N |
+| The cause ranked first | None separates them: statics fixes the moment 8 mm from the root whatever the root's stiffness, and the bar is straight and of constant section there, where beam theory is exact. Agreeing checks the arithmetic, not the root |
+| The stake | Neither at the root without a test. The stress there depends on how the hub grips the arm, which neither model represents: the model's value climbs with every mesh (73, 91, 117 MPa). Until then, the hand value at the root, 75.0 MPa, as the nominal stress. The test: a strain gauge as close to the hub's edge as it fits, under the measured 60 N, against the beam value at that point |
 
 **The ballot line, full marks.** "Team 3 showed the reactions balancing the
 applied load before any stress, so I believed the stress that followed."
 
-**The exit question, full marks.** "Our two values agree because both assume
-the arm's root is rigid; I would stake the design on the hand value at the
-root, since the model's number there grows with the mesh, until a strain
-gauge tests the joint. The habit: writing a prediction before running a
-model." Two common weak answers: "the model, because it is more accurate", and
+**The exit question, full marks.** "Our two values agree because statics
+fixes the moment 8 mm from the root and the bar is straight there; at the
+root itself, where the hub grips the arm, I would stake nothing on either
+model until a strain gauge at the hub's edge shows whether the joint raises
+the stress. The habit: writing a prediction before running a model." Two common weak answers: "the model, because it is more accurate", and
 a cause that is not in the team's evidence.
 
 ## Reading the section's rows
@@ -69,8 +69,9 @@ Take them in this order, and keep it short.
 
 The size of $\Delta_\%$ decides what to discuss first; it is not an error
 estimate. Under about 5 percent is not worth an argument, 5 to 25 percent is
-the ordinary gap between two careful idealizations, and over about 50 percent
-means the two models answered different questions. A team that blames mesh
+the ordinary gap between two careful idealizations, 25 to 50 percent usually
+has one cause worth finding, and over about 50 percent means the two models
+answered different questions. A team that blames mesh
 error (f) for a gap over 50 percent should be asked for its Lab 10 table,
 which bounds the mesh error. Say what the rows are: a comparison of two models
 for each of a dozen different parts, which tests the class's habits, not a
@@ -91,7 +92,8 @@ teams the highlight's length is $\lfloor 1320/N \rfloor - 20$ seconds:
 | 13 | 81 s | 1313 s |
 | 14 | 74 s | 1316 s |
 
-Compute it for the real roster and post it before the session, so teams pick
+Compute it for the real roster and post it where the class reads
+announcements (in Fall 2026, on Canvas) before P4a is due, so teams pick
 their segment to fit. "About two minutes" does not fit: at 12 teams, 120 s
 plus 20 s is 140 s a team, 1680 s in all, and the last teams and the course
 close are what get cut. Build one playlist of the segments the night before,
@@ -101,9 +103,9 @@ and cut each at its length.
 
 | Time | Phase | If running late |
 |---|---|---|
-| 0 to 3 min | Stances committed; the order of the session | |
-| 3 to 25 min | Screening, with a visible timer | Nothing left to cut but the segments; recompute the length for the teams still to go and say so |
-| 25 to 35 min | Teams finalize; a teaching assistant types the rows as they arrive | Can shrink to six minutes |
+| 0 to 5 min | Stances, alone, committed; the order of the session | Never cut |
+| 5 to 27 min | Screening, with a visible timer | Nothing left to cut but the segments; recompute the length for the teams still to go and say so |
+| 27 to 35 min | Teams finalize; a teaching assistant types the rows as they arrive | Can shrink to five minutes |
 | 35 to 45 min | Rows read aloud, then the sign, the causes and the stake | Drop the stake volunteers |
 | 45 to 47 min | Course close: what carries into capstone; P4 is due on the date on the Week 15 page; the products go to electronic-waste recycling, never back to a store ([disposal rules](../../project/index.md#safety-and-disposal)) | Never cut |
 | 47 to 50 min | Ballot and exit question, alone | Never cut |

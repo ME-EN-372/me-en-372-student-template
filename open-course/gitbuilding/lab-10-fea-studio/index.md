@@ -20,7 +20,8 @@ model in Ansys Workbench, the meshes, the commit and the submission.
 
 1. In the team's Onshape document, right-click the Part Studio's tab at the
    bottom of the window, then **Export**.
-2. Set **Format** to **STEP** and click **Export**. The file downloads.
+2. Set **Format** to **STEP**, a neutral three-dimensional model format that
+   Ansys reads, and click **Export**. The file downloads.
 
 ## Build the model
 
@@ -28,29 +29,34 @@ model in Ansys Workbench, the meshes, the commit and the submission.
    **Project Schematic**. Right-click **Geometry**, then **Import Geometry**,
    then **Browse**, and open the STEP file.
 2. To remove a feature the scope removes, right-click **Geometry**, then
-   **Edit Geometry in SpaceClaim**. Select the feature's faces and press
-   **Delete**; SpaceClaim closes the gap. Close SpaceClaim when done.
+   **Edit Geometry in SpaceClaim** (**Edit Geometry in Discovery** on versions
+   where Discovery is the default). Select the feature's faces and press
+   **Delete**; the gap closes. Close the editor when done.
 3. For a material other than structural steel, double-click **Engineering
    Data**, click the empty row at the bottom of the **Outline** table and type
    a name. From the **Toolbox**, drag **Linear Elastic**, then **Isotropic
    Elasticity**, onto it, and **Strength**, then **Tensile Yield Strength**.
-   Type the values from the scope in the **Properties** table, then **Return
-   to Project**.
-4. Double-click **Model**. Set **Units** to **Metric (mm, kg, N, s, mV, mA)**
-   first. Expand **Geometry**, click the part, and under **Details**, **Material**,
+   In the **Properties** table, pick the unit in each value's **Unit** cell
+   first (it starts in pascals), type the values from the scope, then
+   **Return to Project**.
+4. Double-click **Model**. On the **Home** tab, set **Units** to
+   **Metric (mm, kg, N, s, mV, mA)** first. Expand **Geometry**, click the part, and under **Details**, **Material**,
    set **Assignment** to your material.
 5. Supports: right-click **Static Structural**, then **Insert**, then
-   **Fixed Support** (or **Cylindrical Support** for a shaft in a bushing, with
-   **Radial** fixed and **Axial** and **Tangential** free where the scope
-   allows the part to slide and turn). Switch to face selection (Ctrl+F),
-   click the faces, and **Apply**.
+   **Fixed Support**, or **Cylindrical Support** for a shaft in a bushing.
+   On a cylindrical support set **Radial** to **Fixed**, and leave **Axial**
+   or **Tangential** **Free** only where another support holds the part in
+   that direction; a part free to slide or spin stops the solve. Switch to
+   face selection (Ctrl+F), click the faces, and **Apply**.
 6. Load: right-click **Static Structural**, then **Insert**, then **Force**.
    Select the loaded faces, **Apply**, set **Define By** to **Components**, and
    type the components in newtons. For a load whose line of action is off the
    part, use **Remote Force** instead, type its location, and leave
    **Behavior** on **Deformable**.
 7. Right-click **Mesh**, then **Generate Mesh**. Click **Mesh**: the element
-   and node counts are under **Details**, **Statistics**.
+   and node counts are under **Details**, **Statistics**, and the size the
+   default mesh used is under **Details**, **Element Size**, as **Default**
+   with its value in brackets.
 8. Right-click **Solution**, then **Insert**: **Deformation**, then **Total**;
    **Stress**, then **Equivalent (von-Mises)**; and **Probe**, then **Force
    Reaction**, with **Boundary Condition** set to your support. Add one Force
@@ -62,9 +68,13 @@ model in Ansys Workbench, the meshes, the commit and the submission.
 ## Read the quantity and refine
 
 1. To read a stress over one region, right-click **Solution**, then **Insert**,
-   then **Stress**, then the stress you compare (**Normal Stress** with its
+   then **Stress**, then the stress you compare (**Normal**, with its
    **Orientation**, or **Equivalent (von-Mises)**). In **Geometry**, select the
    region's faces and **Apply**. The value is under **Details**, **Results**.
+   For a normal stress along a direction that is not X, Y or Z, first
+   right-click **Coordinate Systems**, then **Insert**, then **Coordinate
+   System**, line its axis up with the direction, and pick it in the result's
+   **Coordinate System**.
 2. To read along a line, right-click **Model**, then **Insert**, then
    **Construction Geometry**; right-click it, **Insert**, then **Path**, and
    type the start and end points. Set a stress result's **Scoping Method** to
@@ -79,11 +89,13 @@ model in Ansys Workbench, the meshes, the commit and the submission.
 
 1. On the Workbench **Project** tab, **File**, then **Save As** into a folder
    the team can reach, then **File**, then **Archive**, ticking every box. The
-   `.wbpz` file holds the geometry, mesh and results.
+   `.wbpz` file holds the geometry, mesh and results. Upload it to
+   `labs/lab-10/` in the team repository with **Add file**, then **Upload
+   files**, if it is under the 25 MB GitHub accepts that way; otherwise keep it
+   in storage the whole team shares.
 2. In the team repository, **Add file**, then **Create new file**. Name it
    `labs/lab-10/checkpoint.md`, paste the tables from the handout, fill them in,
-   and **Commit changes**. Upload screenshots beside it with **Add file**, then
-   **Upload files**.
+   and **Commit changes**.
 3. Under your prediction in `labs/lab-10/prediction.md` in your own
    repository, click the pencil icon (**Edit this file**), add your sentences
    on how it turned out, and **Commit changes**.

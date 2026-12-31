@@ -253,19 +253,27 @@ def lab10() -> None:
             continue
         check(f"Lab 10 sigma_x at x = 8 mm, {m['elements']} elements (MPa)", key, tag,
               float(cells[3].split()[0]), m["sigma_xx_read_MPa"], 1)
-        check(f"Lab 10 peak von Mises, {m['elements']} elements (MPa)", key, tag,
-              float(cells[5].split()[0]), m["vm_peak_MPa"], 1)
+        check(f"Lab 10 von Mises at the root corner, {m['elements']} elements (MPa)", key, tag,
+              float(cells[5].split()[0]), m["vm_root_corner_MPa"], 1)
+        second(f"Lab 10 the corner node is on the fixed face, x = 0, {m['elements']} elements",
+               m["root_corner_at_mm"][0] + 1.0, 1.0)
         if "change_read_pct" in m:
             check(f"Lab 10 change at x = 8 mm, {m['elements']} elements (%)", key, tag,
                   float(cells[4].split()[0]), m["change_read_pct"], 2)
-            check(f"Lab 10 change of the peak, {m['elements']} elements (%)", key, tag,
-                  float(cells[6].split()[0]), m["change_peak_pct"], 0)
+            check(f"Lab 10 change at the root corner, {m['elements']} elements (%)", key, tag,
+                  float(cells[6].split()[0]), m["change_corner_pct"], 0)
         second(f"Lab 10 CalculiX against beam theory at x = 8 mm, {m['elements']} elements (within 0.1 %)",
                float(abs(m["sigma_xx_read_MPa"] - s_hand) / s_hand < 1e-3), 1.0)
         second(f"Lab 10 reaction balances the 60 N, {m['elements']} elements", -m["reaction_N"][1], F, 1e-6)
         second(f"Lab 10 reaction moment balances F L, {m['elements']} elements", -m["reaction_moment_z_Nmm"], F * L, 1e-5)
-    peaks = [m["vm_peak_MPa"] for m in meshes]
-    second("Lab 10 the root peak climbs at every refinement (1 if so)",
+    coarse = meshes[0]
+    check("Lab 10 largest von Mises on the coarsest mesh (MPa)", key, "the largest (76.9 MPa) sits one element in",
+          76.9, coarse["vm_peak_MPa"], 1)
+    second("Lab 10 that largest value is one element (2 mm) in from the root", coarse["vm_peak_at_mm"][0], coarse["size_mm"])
+    second("Lab 10 on the finer meshes the largest value is the root corner (1 if so)",
+           float(all(m["vm_peak_MPa"] == m["vm_root_corner_MPa"] for m in meshes[1:])), 1.0)
+    peaks = [m["vm_root_corner_MPa"] for m in meshes]
+    second("Lab 10 the root corner climbs at every refinement (1 if so)",
            float(all(b > a for a, b in zip(peaks, peaks[1:]))), 1.0)
     fine = [m for m in meshes if m["elements"] == 10240][0]
     check("Lab 10 reaction force (N)", key, r"The reactions are 60.0 N and 2400 N mm", 60.0, -fine["reaction_N"][1], 1)
@@ -312,9 +320,9 @@ def lab14() -> None:
     check("Lab 14 example, Delta_%", key, "| $\\Delta_\\%$ | 0.0 percent |", 0.0, d, 1)
     check("Lab 14 example, hand value at the root (MPa)", key, "the hand value at the root, 75.0 MPa", 75.0, hand_root, 1)
     second("Lab 14 root value, 60 N x 40 mm / (3 x 8^2 / 6)", 60 * 40 / (3 * 8 ** 2 / 6), hand_root)
-    for k, written in enumerate((77, 91, 117)):
-        check(f"Lab 14 example, root peak on mesh {k + 1} (MPa)", key, "(77, 91, 117 MPa)", written,
-              meshes[k]["vm_peak_MPa"], 0)
+    for k, written in enumerate((73, 91, 117)):
+        check(f"Lab 14 example, root corner on mesh {k + 1} (MPa)", key, "(73, 91, 117 MPa)", written,
+              meshes[k]["vm_root_corner_MPa"], 0)
 
 
 def defense() -> None:

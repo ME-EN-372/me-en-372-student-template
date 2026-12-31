@@ -16,8 +16,10 @@ The lab meets in [Week 15](../week-15/index.md). The clicks for committing and
 submitting are in the [step-by-step tutorial](../../lab-14-showcase-fea-wrap/index.html).
 
 **Before the session (required):** hand in P4a with the start time of the
-segment to screen, and bring your team's near-final P4 comparison and the
-[Lab 10](../week-10/lab-10.md) checkpoint file.
+segment to screen. The segment's length is set from the number of teams
+(90 seconds for 12), and your instructor posts it before P4a is due. Bring your team's
+near-final P4 comparison and the [Lab 10](../week-10/lab-10.md) checkpoint
+file.
 
 **Background (optional):** the checks from outside the model in
 [L39, trusting a finite element result](../week-15/l39-fea-credibility.md#checks-from-outside-the-model):
@@ -35,10 +37,11 @@ a hand check verifies a model, and only the real part validates it.
    view on the record, and a disagreement you can state is a P4 paragraph half
    written.
 2. **Watch each team's highlight. As each one ends, a member of that team
-   says the headline in one sentence: "the hand calculation said X, the model
-   said Y, a difference of Z percent."** A number stated after the video tests
-   whether the video carried it. Note on your ballot one video where the
-   result landed, and why.
+   says the headline in one sentence, in 15 seconds: "the hand calculation
+   said X, the model said Y, a difference of Z percent."** A number stated
+   after the video tests whether the video carried it. Note one video where
+   the result landed, and why, for the ballot on the Lab 14 submission
+   (below).
 3. **As a team, compare your stances and agree on the ranking, the stake and
    the findings row, recording any dissent.** P4 speaks with one voice, and a
    recorded minority view is evidence the team weighed the alternatives.
@@ -50,7 +53,8 @@ a hand check verifies a model, and only the real part validates it.
    calculation across teams, which cause comes up most, and how many teams
    stake their decision on each number?** A dozen components analyzed the same
    way show which habits matter; one project cannot.
-6. **Answer the exit question alone.**
+6. **Answer the exit question alone.** It asks what you take from the
+   project, which is yours rather than the team's.
 
 The causes to rank, the same list for every team so the section's rows can be
 compared:
@@ -77,9 +81,9 @@ criteria:
   your converged mesh, read away from any singular feature.
 - **Whether the hand calculation's $K_t$ fits.** The chart's geometry matches
   the part's, and its radius is measured or stated with a range.
-- **Whether agreement proves anything.** Two models that share an assumption,
-  such as a rigid support or an unmeasured radius, agree and are wrong
-  together. Comparing them checks the arithmetic of both; only a measurement
+- **Whether agreement proves anything.** Two models that share an
+  assumption, such as an unmeasured fillet radius, or a rigid support on a
+  part held in more than one place, agree and are wrong together. Comparing them checks the arithmetic of both; only a measurement
   of the real part tests the assumption. "Neither without a test" names the
   test.
 
@@ -120,7 +124,7 @@ The day and time it is due are on the [Week 15 page](../week-15/index.md).
 
 | Scoring (10 points) | Points |
 |---|---:|
-| Your stance, committed before the team huddle: both values with units, $\Delta_\%$, two ranked causes with evidence for the first, and a stake with its reason | 3 |
+| Your stance, committed before the team compares stances: both values with units, $\Delta_\%$, two ranked causes with evidence for the first, and a stake with its reason | 3 |
 | Your team's headline sentence at the screening | 1 |
 | The findings row complete: the quantity with units, both values, the signed $\Delta_\%$, the first cause with its evidence, and the stake | 3 |
 | The ballot: both votes and the line on why a result landed | 1 |

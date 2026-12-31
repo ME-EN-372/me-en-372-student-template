@@ -18,7 +18,9 @@ the element size of the one before in every direction.
 Read from each mesh:
 - the quantity of interest: the bending stress sigma_xx on the tension face
   (y = -4 mm) at x = 8 mm, one section depth from the fixed face, mid-thickness;
-- the largest von Mises stress anywhere, which sits on the fixed root edge;
+- the von Mises stress at the root's tension corner (x = 0, y = -4, z = -1.5),
+  on the edge of the fixed face, and the largest von Mises stress anywhere
+  with its location;
 - the reactions at the root, and the displacement at the centre of the end face.
 
 Hand values: sigma = M c / I with M = F (40 - x), c = 4 mm and I = t w^3 / 12;
@@ -164,6 +166,7 @@ def run(nx, ny, nz):
     n_tip = int(num[2 * nx, ny, nz])                                 # centre of the end face
     vm = {n: von_mises(s[:6]) for n, s in stress.items()}
     n_peak = max(vm, key=vm.get)
+    n_corner = int(num[0, 0, 0])                                     # root edge: x = 0, y = -4, z = -1.5
     rf = read_totals(RUN_DIR / f"{job}.dat")
     fixed = np.nonzero(np.abs(xyz[:, 0]) < 1e-9)[0] + 1
     rfn = res["FORC"]
@@ -178,6 +181,8 @@ def run(nx, ny, nz):
         "vm_peak_MPa": float(vm[n_peak]),
         "vm_peak_at_mm": [float(v) for v in xyz[n_peak - 1]],
         "peak_on_root_face": bool(abs(xyz[n_peak - 1][0]) < 1e-9),
+        "vm_root_corner_MPa": float(vm[n_corner]),
+        "root_corner_at_mm": [float(v) for v in xyz[n_corner - 1]],
         "reaction_N": rf,
         "reaction_moment_z_Nmm": float(mz),
         "tip_uy_mm": disp[n_tip][1],
@@ -205,18 +210,20 @@ def main():
         r = run(*m)
         rows.append(r)
         print(f"{r['elements']:>7} elements, size {r['size_mm']:.3g} mm: sigma_xx at x = 8 mm "
-              f"{r['sigma_xx_read_MPa']:.3f} MPa, peak von Mises {r['vm_peak_MPa']:.1f} MPa at "
+              f"{r['sigma_xx_read_MPa']:.3f} MPa, root corner {r['vm_root_corner_MPa']:.1f} MPa, peak von Mises {r['vm_peak_MPa']:.1f} MPa at "
               f"{r['vm_peak_at_mm']}, reaction {r['reaction_N']}, tip {r['tip_uy_mm']:.5f} mm, "
               f"{r['seconds']} s", flush=True)
     for a, b in zip(rows, rows[1:]):
         b["change_read_pct"] = abs(b["sigma_xx_read_MPa"] - a["sigma_xx_read_MPa"]) / abs(b["sigma_xx_read_MPa"]) * 100
         b["change_peak_pct"] = abs(b["vm_peak_MPa"] - a["vm_peak_MPa"]) / abs(b["vm_peak_MPa"]) * 100
+        b["change_corner_pct"] = abs(b["vm_root_corner_MPa"] - a["vm_root_corner_MPa"]) / abs(b["vm_root_corner_MPa"]) * 100
     out = {"model": {"L_mm": LB, "w_mm": W, "t_mm": TH, "F_N": F, "E_MPa": E, "nu": NU,
                      "x_read_mm": X_READ}, "hand": h, "meshes": rows}
     (HERE / "ccx_lab10_crank_arm.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(h, indent=1))
     for r in rows[1:]:
-        print(f"change at x = 8 mm {r['change_read_pct']:.2f} %, change of the peak {r['change_peak_pct']:.2f} %")
+        print(f"change at x = 8 mm {r['change_read_pct']:.2f} %, change at the root corner "
+              f"{r['change_corner_pct']:.2f} %, change of the peak {r['change_peak_pct']:.2f} %")
 
 
 if __name__ == "__main__":

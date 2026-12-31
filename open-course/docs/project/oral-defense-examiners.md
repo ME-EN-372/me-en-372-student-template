@@ -10,15 +10,17 @@ students see are on that page.
   reconcile row by row before the student leaves. A one-level gap is discussed
   and, if it is not settled in a minute, scored as the average of the two
   levels' points. A gap of more than one level goes to the instructor, who
-  scores that row from the recording.
+  scores that row from the recording, or from both examiners' notes if the
+  student did not consent to recording.
 - The first three defenses are a calibration set: both examiners score them
   independently and agree in writing on the wording of any row that differed
   by more than one level before entering scores. Repeat it when a new examiner
   joins.
 - Pick the change in Q5 from values the student's own component depends on.
-- If the work a student describes differs from the work their P4 contribution
-  statement names, note it on the score sheet, finish the appointment as
-  usual, and follow the university's academic integrity procedure afterwards.
+- If the work a student describes differs from the work the team's records
+  give them (the repository's history, and the P4 contribution statement once
+  it is in), note it on the score sheet, finish the appointment as usual, and
+  follow the university's academic integrity procedure afterwards.
 
 ## Scheduling
 
