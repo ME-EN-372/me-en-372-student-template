@@ -153,6 +153,12 @@ def count() -> tuple[dict, list[str]]:
     agree("presentations", len(decks), len({DECK.match(p.name).group(1) for p in decks if DECK.match(p.name)}),
           "distinct lecture numbers in the deck file names")
 
+    # Presentations with interactive pieces: the decks that load a week's pieces
+    # script, and the decks that hold at least one data-piece element.
+    loads = [p for p in decks if re.search(r'<script src="week\d\d-pieces\.js">', p.read_text(encoding="utf-8"))]
+    holds = [p for p in decks if 'data-piece="' in p.read_text(encoding="utf-8")]
+    agree("decks with pieces", len(loads), len(holds), "the decks that hold a data-piece element")
+
     # Labs: the handouts, and the lab tutorials (gitbuilding/lab-NN-*).
     handouts = lab_handouts()
     lab_tutorials = [p for p in tutorials() if re.match(r"lab-\d\d-", p.name)]
@@ -218,6 +224,7 @@ PHRASES = {
     "weeks": "{n} weeks",
     "lectures": "{n} lectures",
     "presentations": "{n} interactive presentations",
+    "decks with pieces": "{n} of them with practice pieces",
     "labs": "{n} Thursday lab handouts",
     "finite element labs": "{n} for finite element labs",
     "project labs": "{n} for project labs",
