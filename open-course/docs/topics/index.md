@@ -2,9 +2,8 @@
 
 The course grouped by subject. Lectures are numbered in Fall 2026 order, and
 each lecture number links its week; L1 has no presentation in the open copy.
-The Thursday labs column follows the lab handouts; the
-[By week](../weeks/index.md) page shows the week of each lab and the labs
-that ran differently in Fall 2026. Sections
+The Thursday labs column follows the lab handouts, and the
+[By week](../weeks/index.md) page shows the week of each lab. Sections
 are in Shigley's *Mechanical Engineering Design*, with the printed page: the
 links open Brigham Young University's licensed online copy, and the section
 and page work in any copy.
@@ -19,7 +18,7 @@ and page work in any copy.
 | Combined loading and three-dimensional stress | [L8, L9, L10](../weeks/week-04/index.md) | none | [§3-7][S3-7], p. 109; [§3-9][S3-9] to [§3-13][S3-13], p. 112 to 136 |
 | Deflection and statically indeterminate members | [L11, L12](../weeks/week-05/index.md), [L14, L15](../weeks/week-06/index.md) | none | [§4-1][S4-1] to [§4-5][S4-5], p. 180 to 187; [§4-10][S4-10], p. 212 |
 | Static failure | [L16](../weeks/week-06/index.md), [L17, L18, L19](../weeks/week-07/index.md) | none | [§5-1][S5-1] to [§5-11][S5-11], p. 256 to 278 |
-| Fatigue | [L20, L21, L22](../weeks/week-08/index.md), [L23, L25](../weeks/week-09/index.md) | Lab 8 | [§6-1][S6-1], p. 298; [§6-7][S6-7] to [§6-13][S6-13], p. 314 to 345; [§6-16][S6-16], p. 359; [§6-17][S6-17], p. 363 |
+| Fatigue | [L20, L21, L22](../weeks/week-08/index.md), [L23, L25](../weeks/week-09/index.md) | none | [§6-1][S6-1], p. 298; [§6-7][S6-7] to [§6-13][S6-13], p. 314 to 345; [§6-16][S6-16], p. 359; [§6-17][S6-17], p. 363 |
 | Shaft design | [L24](../weeks/week-09/index.md) | Lab 8 | [§7-4][S7-4], p. 392 |
 | Reliability and statistics in design | [L26](../weeks/week-10/index.md) | none | [§1-12][S1-12], p. 18; [§1-13][S1-13], p. 22; [§2-2][S2-2], p. 46 |
 | Pressure vessels, thick-walled cylinders and press fits | [L27, L28](../weeks/week-10/index.md), [L29](../weeks/week-11/index.md) | Lab 11 | [§3-14][S3-14], p. 138; [§3-16][S3-16], p. 144 |

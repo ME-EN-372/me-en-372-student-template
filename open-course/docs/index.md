@@ -12,13 +12,20 @@ components.
 ## Two editions
 
 - **Fall 2026, as taught:** the course's pages as they stood in Fall 2026,
-  frozen. Dates, links and logistics refer to that semester at BYU. Some lab
-  handouts show the lab as planned; [By week](weeks/index.md) says which labs
-  ran differently.
+  frozen. Dates, links and logistics refer to that semester at BYU.
 - **Revised:** the same course, revised page by page after Fall 2026. Each
   page says at the top which edition it is in and whether a person has checked
   it. [Week 2](weeks/week-02/index.md) was the first revised week and is the
   model for the rest.
+
+Several labs ran differently from their handouts in Fall 2026. From Lab 5 on,
+the finite element labs ran in a shorter form: students followed a walkthrough
+video and handed in screenshots. Labs 8, 9 and 11 also changed exercise.
+Lab 8 modeled an engine piston in fatigue in place of the keyed shaft, Lab 9
+was topology optimization of a beam in place of the analysis studio, and
+Lab 11 modeled a gear pair and a slider-crank in place of the pressure vessel
+and press fit. The student template keeps the
+[lab instructions students used](https://github.com/ME-EN-372/me-en-372-student-template/tree/main/labs).
 
 ## How the site is organized
 

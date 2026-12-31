@@ -44,7 +44,7 @@ requests into `open-course`.
 
 | Edition | Where it is | Changes? |
 |---|---|---|
-| Fall 2026, as taught | The tag [`fall-2026-as-taught`](https://github.com/ME-EN-372/me-en-372-student-template/tree/fall-2026-as-taught/open-course) | Never. It is the course's pages as they stood in Fall 2026, filtered for publication. Some lab handouts show the lab as planned; [By week](docs/weeks/index.md) says which labs ran differently. |
+| Fall 2026, as taught | The tag [`fall-2026-as-taught`](https://github.com/ME-EN-372/me-en-372-student-template/tree/fall-2026-as-taught/open-course) | Never. It is the course's pages as they stood in Fall 2026, filtered for publication. Several labs ran differently from their handouts; [the home page](docs/index.md) says how. |
 | Revised | The `open-course` branch | Yes, page by page, through pull requests |
 
 The revised edition started as an exact copy of the as-taught one. A page
