@@ -383,6 +383,10 @@ check("Deck L18 compression face at most (MPa)", D18, "either way, at most 475 M
 second("Deck L18 T-section I by the parallel-axis theorem about the flange face",
        bf * tf**3 / 3 + ts * hs**3 / 12 + As_ * (tf + hs / 2)**2 - (Af + As_) * ybar**2, I_T, 1e-6)
 
+# ------------------------------------------------ interactive pieces, slides/week07-pieces.js
+from check_week07_pieces import check_pieces  # noqa: E402
+check_pieces(check, second, rows)
+
 w_ = max(len(r[0]) for r in rows)
 print(f"{'check':<{w_}}  {'where':<30} {'written':>10} {'computed':>12}  result")
 for r in rows:
