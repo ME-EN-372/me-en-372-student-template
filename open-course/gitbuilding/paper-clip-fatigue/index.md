@@ -62,7 +62,7 @@ intrinsic to fatigue, which is why design carries a reliability factor
 > where:
 > - *S*<sub>f</sub> = fully reversed stress amplitude the specimen survives for *N* cycles (stress units, psi or MPa, used consistently)
 > - *N* = number of cycles to failure (dimensionless, so *a* carries the stress units)
-> - *a*, *b* = curve-fit constants (Shigley Eq. 6-13/6-14; *b* is negative, more stress, fewer cycles)
+> - *a*, *b* = curve-fit constants (Shigley [§6-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4), p. 316; *b* is negative: more stress, fewer cycles)
 >
 > **What this activity does and does not establish.** Your paper clip bends far
 > past yield, so this test lives in the **low-cycle** regime, where life is

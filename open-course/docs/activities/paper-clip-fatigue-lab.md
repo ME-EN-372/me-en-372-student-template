@@ -2,13 +2,11 @@
 
 **Course:** ME EN 372, Machine Design &nbsp;|&nbsp; **Lab #:** PCF-01 &nbsp;|&nbsp; **Version:** 1.0 (2026-07)
 **What this lab certifies:** you can compute the stresses in a part and its life under static and fatigue loads.
-**Shigley sections:** [§6-1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/236[data-uuid-193b2aed98154eeea0a8bd7b9498eb22]!/4) to [§6-4](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/242[data-uuid-ccf1bf69f4b24b1a87670ce22826a353]!/4) (fatigue intro, rotating-beam test, S-N curve, endurance limit); [§6-7](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4) (Marin factors, context only)
+**Shigley sections:** [§6-1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/236[data-uuid-193b2aed98154eeea0a8bd7b9498eb22]!/4), p. 298 (fatigue); [§6-7](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4), p. 314 and [§6-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4), p. 316 (the rotating-beam test, the S-N diagram and the endurance limit); [§6-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4), p. 321 (Marin factors, context only)
 **Duration:** 50 min long form (this sheet) or 25 min short form (one amplitude only, skip Section 7 A-4/A-5)
-**Group size:** 2 students (pairs; every student bends and counts) &nbsp;|&nbsp; **Per-pair materials cost:** ≈ \$0.30 (consumables only)
+**Group size:** 2 students (pairs; every student bends and counts) &nbsp;|&nbsp; **Per-pair materials cost:** ≈ \$0.10 (consumables only)
 
-> *Companion handout to Activity 2.1 in `./hands-on-activities.md`. The pooled plot is labeled honestly as a **cycles-to-failure vs. nominal bend amplitude** plot (NOT an S-N curve), bend amplitude is controlled with a printed protractor template, and the heat-treatment/torch variant is omitted from the student procedure (see Instructor Notes).*
-
-A public web version of this activity lives at <../paper-clip-fatigue/>.
+The step-by-step version of this activity is the [paper clip tutorial](../paper-clip-fatigue/index.html). It runs one amplitude per pair, with the class split between amplitudes; this sheet runs all three amplitudes in each pair, which is the version to use on your own.
 
 ---
 
@@ -16,24 +14,24 @@ A public web version of this activity lives at <../paper-clip-fatigue/>.
 
 By the end of this session you should be able to:
 
-1. Explain why a metal wire that survives one bend can still fail after repeated bends at the same amplitude. The defining feature of **fatigue**.
+1. Explain why a metal wire that survives one bend can still fail after repeated bends at the same amplitude: the defining feature of **fatigue**.
 2. Demonstrate, with your own pooled class data, the inverse relationship between cyclic amplitude and cycles to failure.
 3. Describe the **specimen-to-specimen scatter** in fatigue life and explain why fatigue design is inherently statistical.
-4. State precisely why this experiment does **not** produce an S-N curve, and what a real rotating-beam test (Shigley [§6-2](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/238[data-uuid-a65be3358e4a4e61b2dcb6356d32266a]!/4)) adds: a *known, fully reversed stress amplitude*.
+4. State precisely why this experiment does **not** produce an S-N curve, and what a real rotating-beam test (Shigley [§6-7](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4), p. 314) adds: a *known, fully reversed stress amplitude*.
 
 ---
 
 ## 2 · Background (read **before** class)
 
-Fatigue failure occurs by the initiation and growth of a crack under repeated loading at levels that would not cause failure in a single application. Shigley's [Ch. 6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/234[data-uuid-679da4c52d0b4c5fbdbbf607afe27e8d]!/4) builds the design method on the **S-N curve**: stress amplitude σ_a on the vertical axis, cycles to failure N on the horizontal, measured with carefully controlled specimens in fully reversed bending.
+Fatigue failure occurs by the initiation and growth of a crack under repeated loading at levels that would not cause failure in a single application. Shigley's [Ch. 6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/234[data-uuid-679da4c52d0b4c5fbdbbf607afe27e8d]!/4) builds the design method on the **S-N curve** ([§6-7](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4), p. 314): the fatigue strength $S_f$, the fully reversed stress amplitude a specimen survives, on the vertical axis, and the life $N$ in cycles on the horizontal, measured with carefully controlled specimens in fully reversed bending.
 
 In this lab you will bend paper clips to failure and pool the class data. One full cycle is defined in the figure below:
 
 ![One bend cycle and the pooled class plot](figures/paperclip-fatigue-cycle.svg)
 
-**Why this is not an S-N curve.** When you bend a paper clip through ±90°, you are imposing a *displacement* (a bend angle), not a known stress. The surface strain is roughly ε ≈ r/ρ (wire radius over bend radius), for a 0.5-mm-radius wire bent around your fingertip (ρ ≈ 5 mm) that is on the order of **10% strain**, far beyond yield. This is **low-cycle, strain-controlled fatigue**: the clip yields plastically on every cycle, which is why lives are tens of cycles instead of the 10³, 10⁸ range on textbook S-N plots. Your pooled plot is therefore honestly titled *"cycles to failure vs. nominal bend amplitude."* The physics it demonstrates, amplitude dependence and statistical scatter, carry over directly to real S-N behavior.
+**Why this is not an S-N curve.** When you bend a paper clip through ±90°, you are imposing a *displacement* (a bend angle), not a known stress. The surface strain is roughly $\epsilon \approx r/\rho$ (wire radius over bend radius of curvature). For a wire of radius $r = 0.5$ mm bent around your fingertip ($\rho \approx 5$ mm) that is about **10 % strain**, far beyond yield. This is **low-cycle, strain-controlled fatigue**: the clip yields plastically on every cycle, which is why lives are tens of cycles instead of the 10³ to 10⁸ range on textbook S-N plots. Your pooled plot is therefore honestly titled *"cycles to failure vs. nominal bend amplitude."* The physics it demonstrates, amplitude dependence and statistical scatter, carry over directly to real S-N behavior.
 
-**Prerequisite reading:** Shigley [§6-1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/236[data-uuid-193b2aed98154eeea0a8bd7b9498eb22]!/4) to [§6-4](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/242[data-uuid-ccf1bf69f4b24b1a87670ce22826a353]!/4).
+**Prerequisite reading:** Shigley [§6-1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/236[data-uuid-193b2aed98154eeea0a8bd7b9498eb22]!/4), p. 298, [§6-7](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4), p. 314 and [§6-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4), p. 316.
 
 ---
 
@@ -43,7 +41,7 @@ Work these before class, in your notes or in your head. Nothing is handed in and
 
 **P-1.** In one sentence, define fatigue failure and contrast it with static overload failure.
 
-**P-2.** Sketch the qualitative shape of an S-N curve for steel, labeling the endurance limit. (Shigley Fig. 6-10 is the model.)
+**P-2.** Sketch the qualitative shape of an S-N curve for steel, labeling the endurance limit. (The S-N diagram in Shigley [§6-7](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4), p. 314, is the model.)
 
 **P-3. Individual committed prediction (do not revise later):** How many full ±90° cycles do you predict a jumbo paper clip survives before separating? Write one number and sign it: __________ cycles, __________________ (name).
 
@@ -59,8 +57,8 @@ Work these before class, in your notes or in your head. Nothing is handed in and
 
 | Item | Qty | Notes |
 |---|---:|---|
-| Jumbo paper clips (standard wire, same box for whole class) | 8 | ~\$2.40 per 100-count box ([listing](https://www.amazon.com/AmazonBasics-Standard-Paper-Clips-100-Count/dp/B073V5RNV9/)). |
-| Printed bend-angle protractor template (45°/90°/180° rays) | 1 | Last page of this handout; tape flat to the desk. |
+| Jumbo paper clips, uncoated steel wire about 1 mm in diameter, all from one box | 8 | ~\$12 per 1000-count box ([listing](https://www.amazon.com/dp/B074K7NQVQ)), the box the tutorial's parts list names. |
+| Bend-angle template: a sheet with 45°, 90° and 180° rays drawn from one point, or a plain protractor | 1 | Tape flat to the desk. The ±180° series needs no template: fold flat each way. |
 | Class tally spreadsheet (Section 6), on the projector | 1 | |
 | Smooth-jaw pliers (optional) | 1 | For a consistent grip point; fingers are acceptable. |
 | Shared: 1-2 calipers per row | n/a | Measure wire diameter once per pair. |
@@ -79,7 +77,7 @@ Work as a pair: one **bender** works the specimen against the protractor templat
 ### Test series (15-18 min)
 
 3. **±90° series (3 specimens):** bend the free leg from neutral to the +90° ray, back through neutral to the −90° ray, and back to neutral. That is **1 cycle**. Keep a steady rhythm of roughly 1 cycle per second and the same grip point. Count aloud. Record the cycle count at complete separation for each of 3 specimens.
-4. **±45° series (2 specimens):** repeat, bending only to the ±45° rays. These take longer, cap the test at 200 cycles and record "> 200" (a *runout*) if it survives.
+4. **±45° series (2 specimens):** repeat, bending only to the ±45° rays. These take longer: cap the test at 200 cycles and record "> 200" (a *runout*) if it survives.
 5. **±180° series (3 specimens):** repeat, folding fully flat each way. These fail fast.
 6. Immediately after each separation, **touch the fracture site** and note the warmth; look at the fracture surface (a magnifier helps): the fatigue region is comparatively smooth; the final tear is ragged. Drop the broken pieces in the cup provided.
 
@@ -112,15 +110,15 @@ Work as a pair: one **bender** works the specimen against the protractor templat
 
 ## 7 · Analysis
 
-**A-1. Reconciliation (required).** Compare your P-3 predicted ±90° life with your own median ±90° measurement. Compute the percent error and give a one-sentence physical explanation of the discrepancy (not "I guessed wrong", identify what you mis-modeled: amplitude sensitivity? scatter? work hardening?).
+**A-1. Reconciliation (required).** Compare your P-3 predicted ±90° life with your own median ±90° measurement. Compute the percent error and give a one-sentence physical explanation of the discrepancy (not "I guessed wrong": identify what you mis-modeled: amplitude sensitivity? scatter? work hardening?).
 
 **A-2.** Using the class-pooled data, does median life increase or decrease with amplitude, and by roughly what factor from ±180° to ±45°? Compare with your P-4 prediction.
 
-**A-3. Scatter.** From the pooled ±90° histogram: what are the shortest and longest lives in the class at the *same nominal amplitude*? If a design assumed the class *average* life, what fraction of the class's clips would have failed "early"? Connect this to why Shigley's fatigue method applies reliability factors (k_e, [§6-7](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4)) and why S-N data are reported statistically.
+**A-3. Scatter.** From the pooled ±90° histogram: what are the shortest and longest lives in the class at the *same nominal amplitude*? If a design assumed the class *average* life, what fraction of the class's clips would have failed "early"? Connect this to why Shigley's fatigue method applies a reliability factor ($k_e$, [§6-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4), p. 321) and why S-N data are reported statistically.
 
-**A-4.** Your estimated surface strain (Section 6) is far beyond the yield strain of steel (~0.2%). Explain in two sentences why this places the experiment in **low-cycle (strain-controlled) fatigue**, and why cycle counts here are tens rather than the 10⁵, 10⁸ of the high-cycle regime.
+**A-4.** Your estimated surface strain (Section 6) is far beyond the yield strain of steel (~0.2%). Explain in two sentences why this places the experiment in **low-cycle (strain-controlled) fatigue**, and why cycle counts here are tens rather than the 10⁵ to 10⁸ of the high-cycle regime.
 
-**A-5.** List three variables in this experiment that were **not controlled** but would be controlled in an ASTM rotating-beam test (Shigley [§6-2](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/238[data-uuid-a65be3358e4a4e61b2dcb6356d32266a]!/4)). For each, state whether it inflates or contaminates the observed scatter.
+**A-5.** List three variables in this experiment that were **not controlled** but would be controlled in a standard rotating-beam test (Shigley [§6-7](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4), p. 314). For each, state whether it inflates or contaminates the observed scatter.
 
 ---
 
@@ -131,7 +129,7 @@ Each **pair** commits one worksheet file, [`scratch/paper-clip-fatigue.md`](http
 Each **student** individually:
 
 - Your P-3 cycle-count prediction, committed to `scratch/predictions.md` in your repository before the first clip is bent, never revised, only reconciled (A-1).
-- **Exit question (last 5 minutes, alone, no discussion; typed under today's heading in `scratch/predictions.md` and committed before you leave):** *A vendor datasheet quotes a single number for the "fatigue life" of a bracket. Based on today's pooled histogram, write the one question you would ask the vendor, and explain in one sentence why today's class plot could not be used as an S-N curve.*
+- **Exit question (last 5 minutes, alone, no discussion; typed under the session's date heading in `scratch/predictions.md` and committed before you leave):** *A vendor datasheet quotes a single number for the "fatigue life" of a bracket. Based on the pooled histogram, write the one question you would ask the vendor, and explain in one sentence why the class plot could not be used as an S-N curve.*
 
 Due: **end of class**.
 
@@ -142,8 +140,8 @@ Due: **end of class**.
 - **Class-pooled reveal:** live log-life vs. amplitude plot plus the ±90° histogram with the P-3 prediction overlay; announce the prediction-tournament winner.
 - Why did *identical* clips at *identical* amplitude differ by a factor of 2-5×? (Crack initiation at microscopic defects, grip variation, drawing-die surface condition.)
 - Where would these points sit relative to a real steel S-N curve? (Far left, low-cycle regime, strain-controlled.)
-- What did the warmth at the fracture site tell you? (Plastic work dissipates as heat, direct evidence you were yielding every cycle.)
-- Bridge to design: this is why Shigley never designs from a single fatigue test, Marin factors, reliability factors, and design margins exist because of exactly the scatter you produced today.
+- What did the warmth at the fracture site tell you? (Plastic work dissipates as heat: direct evidence you were yielding every cycle.)
+- Bridge to design: this is why Shigley never designs from a single fatigue test. The reliability factor $k_e$ and the design factor exist because of the scatter you produced; the other Marin factors correct for surface, size, loading and temperature, not scatter.
 
 ---
 
