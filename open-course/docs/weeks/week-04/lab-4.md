@@ -1,85 +1,70 @@
-# Lab 4: Teardown Bazaar (Project Lab 1)
+# Lab 4: Teardown bazaar
 
-**Course:** ME EN 372, Machine Design &nbsp;|&nbsp; **Lab #:** 4 of 14 (Th Sep 24) &nbsp;|&nbsp; **Version:** 2.1 (2026-09-23)
-**What this lab certifies:** you have seen the whole section's mechanisms, not just your own.
-**Shigley sections:** none
-**Duration:** 50 min (each lab section separately) &nbsp;|&nbsp; **Format:** teardown teams (formed in Lab 1, within your lab section)
-**Deliverable:** a few sentences on Canvas by Thu Sep 24, 5:00 pm (required)
+## Purpose
 
-> *Not in the computer lab. Meet at the **Weidman Center** (reserved for Thu Sep 24; watch Canvas in case the room changes). Bring your torn-down product in its bin.*
+Every team in the section brings its opened product to one room, and you spend
+the session with products you did not open: picking them up, asking where the
+load goes, and deciding what would fail first. Reading a load path on a
+product you have never seen is the skill the rest of the project leans on.
 
----
+The lab moves [P2, the teardown package](../../project/p2-teardown.md) forward:
+what visitors catch at your table, such as a missed element or a wrong label,
+goes into your inventory, and explaining your load path out loud rehearses
+P2's free-body diagrams. The session is in a room with tables, not the computer
+lab (at BYU in Fall 2026, the Weidman Center). There is no software; the
+[step-by-step tutorial](../../lab-04-teardown-bazaar/index.html) has the timing
+of the 50 minutes and the Canvas submission.
 
-## 1 · Materials & Safety
+**Before the session (required):** finish the teardown, following the safety
+rules in the [project brief](../../project/index.md#safety-and-disposal), and
+bring the product in its bin with the parts grouped by subsystem.
 
-- The product stays de-energized: no batteries back in, no cord near an outlet, not even for a demo.
-- Watch the sharp edges on stamped sheet metal and broken plastic.
-- Every part goes back in your labeled bin before you leave.
+## What you do, and why
 
----
+1. **Lay out the product by subsystem, with each machine element named on a
+   card.** A visitor can only check your inventory if they can see what you saw.
+2. **Agree on a one-minute explanation: what the product is, and where the load
+   enters, travels and leaves.** It is the load path P2's free-body diagrams
+   draw, said out loud.
+3. **Keep half the team at the table and send half walking; swap at the
+   midpoint.** Everyone needs to see other products and to explain their own.
+4. **At each table, ask where the load goes, and make the decision below.**
+   Asking the team that opened it is how you find out whether your reading of
+   the load path was right.
+5. **Note the tables you visited and your decision on your phone.** The Canvas
+   sentences come from these notes.
+6. **Before you leave, write down anything a visitor caught at your table.** It
+   goes into the P2 inventory while you still know which part it was.
+7. **Pack every part back into the labeled bin.** P2 needs every part, and the
+   next section needs the room.
 
-## 2 · Learning Objectives
+The product stays de-energized the whole session: no battery back in and no
+cord near an outlet, even for a demonstration. Stamped sheet metal and broken
+plastic have sharp edges.
 
-1. See a dozen mechanisms you did not open, and hold the elements your own product lacks.
-2. Hear how other teams read their products, and explain yours to someone who has never seen it.
+## The decision you make: which part fails first
 
----
+For at least one product other than your own, decide which part would fail
+first if the product were overloaded, and why. More than one part can be a
+full-marks answer; the points are for the reasons. Use these criteria:
 
-## 3 · What this session is
+- **On the load path.** The part carries the load the product exists to carry.
+  A cover or a label plate does not.
+- **Load for its size.** The smallest section carrying the most load, a stress
+  raiser such as a hole, a sharp inside corner or a thread, or a plastic part
+  carrying what a metal part next to it carries.
+- **Tested against the owners.** Ask the team at the table which part they
+  think fails first, and say whether you agree and why.
 
-Every team in your section tore down a product during the Sep 18 to 23 window. In this session all of them are laid out in one room, and the whole point is to walk around, pick things up, and talk. Some things worth asking at a table:
+## Deliverable (required)
 
-- What is it, and where does the load go when somebody uses it?
-- What is this part? If nobody at the table knows, that is a fine conversation.
-- Which part is doing the most work, and what would fail first?
-- Why do you think it broke, or got donated?
-- What surprised you when you opened it?
-- Where have you already seen this in the course: a beam in bending, a shaft in torsion, a stress concentration at a step or a hole?
+Each student types a few sentences into the Lab 4 submission on Canvas: the
+tables you stopped at, and your decision for one product with its reasons.
+Nothing is committed to your repository. The day and time it is due are on the
+[Week 4 page](index.md).
 
-Half of each team stays at its table and talks to whoever stops by; the other half wanders. Halfway through you trade. You will not get to every table and you are not meant to. A few real conversations are worth more than a lap of the room.
-
----
-
-## 4 · Before you come
-
-Bring the product in its bin, with the parts roughly grouped so a visitor can make sense of it, and be able to say in a minute what it is and where the load goes.
-
----
-
-## 5 · How the 50 minutes go
-
-1. **0 to 5 min:** lay the product out on your table. Decide who stays first.
-2. **5 to 25 min:** first half wanders, the rest stay and talk.
-3. **25 min:** the instructor calls the swap. Trade.
-4. **25 to 45 min:** second half wanders.
-5. **45 to 50 min:** everything back in the bin. The room has to be clear at :50 for the next section.
-
----
-
-## 6 · Notes as you walk
-
-Keep a note on your phone of which tables you stopped at and anything worth remembering. That is what the writeup comes from.
-
----
-
-## 7 · Afterwards
-
-If a visitor spots an element your team missed or mislabeled, add it to your P2 inventory while you remember which part it was.
-
----
-
-## 8 · Deliverables
-
-**Each student:** a few sentences on Canvas saying which teams' tables you stopped at and anything noteworthy from the conversations you had there. Three or four sentences is plenty.
-
-**Canvas:** type the writeup straight into the box on the lab writeup submission. Nothing is committed to your repository for this lab. Due **Thu Sep 24, 5:00 pm** (required).
-
----
-
-## 9 · Wrap-up / Debrief Prompts (instructor-led, if there is time)
-
-- Which element did every product have, and which did only one product have?
-- Did anyone see a product whose load path surprised them?
-
----
-
+| Scoring (10 points) | Points |
+|---|---:|
+| The tables you visited, named by team or product, more than one | 3 |
+| The part you decided fails first in one product, on that product's load path | 3 |
+| The reasons, from the criteria above, and whether the owners agreed | 4 |
