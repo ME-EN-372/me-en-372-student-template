@@ -345,6 +345,9 @@ Shigley's. The rule the course follows for each:
   page uses one of them and says which.
 - **$l$**: a length; on power-screw pages (L31), Shigley's lead of a thread,
   only there.
+- **$h$**: the depth of a rectangular section, in the plane of bending. In
+  Homework 3 Problem 3 it is the height of the sign's wind force above the
+  post's base plate, named there.
 - **$w$**: Shigley draws some downward distributed loads as $w$ (so
   $w = -q$), and $w$ is also a width. The course writes every distributed load
   as $q$ with its sign, and keeps $w$ for widths.

@@ -53,7 +53,7 @@ the supports (mm); $A$ the cross-sectional area (mm²); $k$ the **radius of
 gyration** (mm); $l/k$ the **slenderness ratio**; $C$ the **end-condition
 constant**. Shigley uses $k$ and $C$ here, and so does the
 [notation page](../../course/notation.md): a stiffness always carries a
-subscript ($k_b$, $k_m$), and in this week $C$ is never the center of Mohr's
+subscript ($k_b$, $k_m$), and in Week 14 $C$ is never the center of Mohr's
 circle.
 
 Three things follow from the formula:
