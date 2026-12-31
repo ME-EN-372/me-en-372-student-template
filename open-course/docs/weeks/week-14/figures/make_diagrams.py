@@ -5,6 +5,11 @@ l36-end-conditions.png: the buckled shapes of four columns of equal length,
     constant of each.
 l37-column-curve.png: Euler's curve and Johnson's parabola for
     S_y = 370 MPa, E = 207 GPa, C = 1, with the tie rod of L37 Example 1.
+l37-deck-euler-or-johnson.png and l38-deck-design-loop.png: the two flow
+    diagrams of the L37 and L38 presentations, saved to docs/assets/figures/.
+    They replace the as-taught l37-deck-decision.png and l38-deck-loop.png,
+    whose Shigley equation numbers could not be checked; each branch names
+    its section instead (4-12 for Euler, 4-13 for Johnson).
 
 Labels only; captions live in the pages. Run:  python make_diagrams.py
 """
@@ -15,9 +20,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle, Polygon, Rectangle
+from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
 
 HERE = Path(__file__).resolve().parent
+ASSETS = HERE.parents[2] / "assets" / "figures"
 INK = "#111827"
 DIM = "#6b7280"
 LOAD = "#1d4ed8"
@@ -135,7 +141,59 @@ def column_curve():
     plt.close(fig)
 
 
+# Flow diagrams in the presentations' colors (ink, blue, amber, green).
+NAVY, BLUE, AMBER, GREEN, ARROW = "#0e2841", "#166487", "#b0533a", "#24784c", "#8a8a8a"
+FACE = {NAVY: "#f4f6fa", BLUE: "#edf7fb", AMBER: "#fff4ee", GREEN: "#eff9f3"}
+
+
+def flow(name, size, boxes, arrows, fontsize):
+    """boxes: (x0, y0, x1, y1, color, label) in pixels from the top left;
+    arrows: ((x0, y0), (x1, y1)) in pixels."""
+    w, h = size
+    with plt.rc_context({"mathtext.default": "it", "mathtext.fontset": "cm"}):
+        fig = plt.figure(figsize=(w / 200, h / 200), dpi=200)
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_xlim(0, w)
+        ax.set_ylim(h, 0)
+        ax.axis("off")
+        for x0, y0, x1, y1, color, label in boxes:
+            ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0,
+                                        boxstyle="round,pad=0,rounding_size=14",
+                                        fc=FACE[color], ec=color, lw=2.2))
+            ax.text((x0 + x1) / 2, (y0 + y1) / 2, label, ha="center", va="center",
+                    color=NAVY, fontsize=fontsize, linespacing=1.35)
+        for a, b in arrows:
+            ax.annotate("", b, a, arrowprops=dict(arrowstyle="-|>", color=ARROW, lw=2.0,
+                                                   mutation_scale=18, shrinkA=0, shrinkB=0))
+        fig.savefig(ASSETS / name, dpi=200, facecolor="white")
+        plt.close(fig)
+
+
+def euler_or_johnson():
+    flow("l37-deck-euler-or-johnson.png", (1184, 736), [
+        (222, 39, 962, 162, NAVY, "find $k = \\sqrt{I/A}$ about the weak axis,\nthen $l/k$"),
+        (222, 253, 962, 376, NAVY, "compare with $(l/k)_1 = \\sqrt{2\\pi^2CE/S_y}$"),
+        (33, 490, 535, 672, BLUE, "$l/k > (l/k)_1$\nEuler, Section 4-12"),
+        (649, 490, 1150, 672, AMBER, "$l/k < (l/k)_1$\nJohnson, Section 4-13"),
+    ], [((592, 162), (592, 250)), ((470, 376), (335, 488)), ((712, 376), (848, 488))], 13)
+
+
+def design_loop():
+    flow("l38-deck-design-loop.png", (960, 1024), [
+        (44, 22, 916, 141, NAVY, "1. $P_{cr} = n_dP$"),
+        (44, 191, 916, 339, BLUE, "2. assume Euler:\n$d$ from Section 4-12"),
+        (44, 399, 916, 518, NAVY, "3. check $l/k$ against $(l/k)_1$"),
+        (30, 587, 459, 736, BLUE, "above:\nkeep $d$"),
+        (501, 587, 929, 736, AMBER, "below: Johnson,\nSection 4-13"),
+        (44, 829, 916, 987, GREEN, "4. round up to stock;\nrecompute $n$"),
+    ], [((480, 141), (480, 189)), ((480, 339), (480, 397)), ((385, 518), (290, 585)),
+        ((575, 518), (670, 585)), ((247, 736), (383, 827)), ((713, 736), (577, 827))], 15)
+
+
 if __name__ == "__main__":
     end_conditions()
     column_curve()
-    print("wrote l36-end-conditions.png and l37-column-curve.png")
+    euler_or_johnson()
+    design_loop()
+    print("wrote l36-end-conditions.png and l37-column-curve.png here, and "
+          "l37-deck-euler-or-johnson.png and l38-deck-design-loop.png in docs/assets/figures")
