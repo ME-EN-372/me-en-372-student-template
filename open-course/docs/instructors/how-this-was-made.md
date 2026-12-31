@@ -3,9 +3,9 @@
 The instructor and the teaching assistants built and taught the course in
 Fall 2026 from one shared repository. Most of the text, figures, presentations,
 homework, keys and lab handouts were drafted by AI coding agents (Claude, from
-Anthropic, run through Claude Code) working on the instructor's requests, one
-GitHub issue at a time, with each change in a pull request. People steered the
-work, reviewed some of it, and corrected what they found. There is no record
+Anthropic, run through Claude Code) working on the instructor's requests
+through GitHub issues and pull requests. People steered the work, reviewed
+some of it, and corrected what they found. There is no record
 that a person read every page before students saw it.
 
 The open copy was made in two steps:

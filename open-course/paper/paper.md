@@ -98,8 +98,8 @@ oral defense.
 The instructor and the teaching assistants taught the course in Fall 2026
 from a private repository. AI coding agents, Claude models run through Claude
 Code and its GitHub Action [@claudecode; @claudecodeaction], drafted most of
-the materials at the instructor's request, one GitHub issue at a time, each
-change in a pull request. People steered the work, reviewed some of it and
+the materials at the instructor's request, working through GitHub issues and
+pull requests. People steered the work, reviewed some of it and
 corrected what they found; there is no record that a person read every page
 before students saw it. A publication filter then copied the course into this
 repository without student data and grades, exams and keys waiting for a
