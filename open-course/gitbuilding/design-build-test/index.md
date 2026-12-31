@@ -53,7 +53,7 @@ test-day order for ~15 teams, and grades **prediction quality and diagnosis
 above maximum load**. The individual checkpoints mean it *supplements*
 rather than replaces individual assessment of the course outcomes. The
 semester version has its own
-[competition lab sheet](../activities/design-build-test-competition-lab.html);
+[competition lab sheet](https://me-en-372.github.io/me-en-372-student-template/activities/design-build-test-competition-lab.html);
 this guide's checkpoint structure (C-1 to C-4), test-day flow, and
 discrepancy diagnosis are the same skills at mini scale, so running this
 activity first is a low-cost rehearsal for the semester project.

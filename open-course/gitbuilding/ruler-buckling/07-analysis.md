@@ -50,7 +50,7 @@ Justify in one sentence.
 - Connection to design: a single column might shift from "near-pinned" to
   "near-fixed" depending on the moment connection at its top. How does an
   engineer choose $C$ **conservatively** when the actual condition is
-  uncertain? ([L36](../weeks/week-14/l36-euler-columns.html) gives Shigley's
+  uncertain? ([L36](https://me-en-372.github.io/me-en-372-student-template/weeks/week-14/l36-euler-columns.html) gives Shigley's
   recommended values.)
 - Real failures: introduce the AISC commentary on the effective-length factor
   (AISC's $K = 1/\sqrt{C}$) and the historical

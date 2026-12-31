@@ -69,7 +69,7 @@ Dashed red curves show the first buckling mode shape.
 > - $P_{\mathrm{cr}}$ = critical (Euler) buckling load (lb)
 > - $E$ = Young's modulus of the column material (30 × 10⁶ psi for steel)
 > - $I$ = second moment of area of the cross-section about the buckling axis (in⁴); for a rectangular ruler of width $b$ and thickness $h$, $I = b h^3 / 12$ about the thin axis
-> - $C$ = end-condition constant (4, 2, 1 and 1/4 in theory; see figure above). Shigley uses $C$, as [L36](../weeks/week-14/l36-euler-columns.html) does. Some references write an effective-length factor $K = 1/\sqrt{C}$ instead.
+> - $C$ = end-condition constant (4, 2, 1 and 1/4 in theory; see figure above). Shigley uses $C$, as [L36](https://me-en-372.github.io/me-en-372-student-template/weeks/week-14/l36-euler-columns.html) does. Some references write an effective-length factor $K = 1/\sqrt{C}$ instead.
 > - $l$ = unsupported length of the column (in)
 
 ## FEA: the four mode shapes, simulated
