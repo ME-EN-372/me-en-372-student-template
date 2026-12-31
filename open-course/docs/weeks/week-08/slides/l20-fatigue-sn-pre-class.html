@@ -129,7 +129,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Fatigue: S-N curves and the endurance limit</h1>
-  <p class="sub">ME EN 372, Lecture 20, pre-class for Monday, October 19</p>
+  <p class="sub">ME EN 372, Lecture 20, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <path d="M30 15 V160 H375" fill="none" stroke="#14203f" stroke-width="4"/>
@@ -197,7 +197,7 @@ a{color:inherit}
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(\sigma_a = \left|\dfrac{\sigma_{\max} - \sigma_{\min}}{2}\right|, \qquad \sigma_m = \dfrac{\sigma_{\max} + \sigma_{\min}}{2}\)</div>
         <p class="gloss">\(\sigma_a\): stress amplitude, half the range. \(\sigma_m\): midrange (mean) stress, the middle of the cycle. \(\sigma_{\max}\), \(\sigma_{\min}\): the largest and smallest stress in the cycle.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4">Shigley Section 6-7, Eqs. (6-8) and (6-9), p. 314</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4">Shigley Section 6-7, p. 314</a></p>
       </div>
       <div class="frag a" data-step="3"><p>Zero. The stress alternates between equal tension and compression: a <b>completely reversed</b> cycle, \(\sigma_m = 0\) and \(\sigma_{\max} = -\sigma_{\min} = \sigma_a\).</p></div>
     </div>
@@ -290,10 +290,10 @@ a{color:inherit}
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(S_e' = \begin{cases} 0.5\,S_{ut} & S_{ut} \le 1400\ \text{MPa} \\ 700\ \text{MPa} & S_{ut} > 1400\ \text{MPa} \end{cases}\)</div>
         <p class="gloss">\(S_{ut}\): minimum ultimate tensile strength. \(S_e'\): endurance limit of the polished rotating-beam specimen.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8, Eq. (6-10), p. 317</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8, p. 317</a></p>
       </div>
       <div class="frag a" data-step="3"><p>\(0.5(570) = 285\ \text{MPa}\). The 1050 cold-drawn steel in the rest of this deck has \(S_{ut} = 690\ \text{MPa}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>), so \(S_e' = 345\ \text{MPa}\).</p></div>
-      <div class="frag card amber" data-step="3"><p>The 0.5 is a correlation with wide scatter, for a polished specimen. Lecture 21, on Wednesday, October 21, corrects it for a real part.</p></div>
+      <div class="frag card amber" data-step="3"><p>The 0.5 is a correlation with wide scatter, for a polished specimen. Lecture 21 corrects it for a real part.</p></div>
     </div>
   </div>
 </section>
@@ -312,11 +312,11 @@ a{color:inherit}
     <div class="col">
       <div class="eqblock">
         <div class="eq small">\(S_f = aN^b\)</div>
-        <p class="gloss">A straight line on log-log axes is a power law. \(a\), \(b\): its two constants. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Eq. (6-12), p. 319</a></p>
+        <p class="gloss">A straight line on log-log axes is a power law. \(a\), \(b\): its two constants. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Section 6-8, p. 319</a></p>
       </div>
       <div class="frag eqblock" data-step="1">
         <p class="lead">The two ends: \(S_f = fS_{ut}\) at \(10^3\) cycles, \(S_f = S_e\) at \(10^6\) cycles. The line holds only between them: below \(10^3\) cycles the part yields every cycle, and past \(10^6\) a steel's curve stays level at \(S_e\).</p>
-        <p class="gloss">\(f\): fatigue strength fraction, 0.849 at \(S_{ut} = 690\ \text{MPa}\) (100 kpsi), from the curve fit of Eq. (6-11), plotted as Figure 6-23 (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">p. 318</a>). \(S_e\): endurance limit; for the polished specimen \(S_e = S_e'\).</p>
+        <p class="gloss">\(f\): fatigue strength fraction, 0.849 at \(S_{ut} = 690\ \text{MPa}\) (100 kpsi), from Shigley's curve fit, plotted as Figure 6-23 (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">p. 318</a>). \(S_e\): endurance limit; for the polished specimen \(S_e = S_e'\).</p>
       </div>
       <div class="frag eqblock" data-step="2">
         <p class="lead">Slope, rise over run in logarithms:</p>
@@ -325,7 +325,7 @@ a{color:inherit}
       <div class="frag eqblock" data-step="3">
         <p class="lead">Then \(fS_{ut} = a(10^3)^b\), and \(10^{3b} = S_e/fS_{ut}\):</p>
         <div class="eq small">\(a = \dfrac{fS_{ut}}{10^{3b}} = \dfrac{(fS_{ut})^2}{S_e}\)</div>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Eqs. (6-13) and (6-14), p. 319</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Section 6-8, p. 319</a></p>
       </div>
       <div class="frag callout" data-step="4"><p>For the 1050 specimen: \(fS_{ut} = 0.849(690) = 585.8\ \text{MPa}\), \(a = 585.8^2/345 = 994.7\ \text{MPa}\), \(b = -\tfrac{1}{3}\log(585.8/345) = -0.07665\).</p></div>
     </div>
@@ -348,7 +348,7 @@ a{color:inherit}
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(N = \left(\dfrac{\sigma_{ar}}{a}\right)^{1/b}\)</div>
         <p class="gloss">\(\sigma_{ar}\): the completely reversed stress amplitude. The line \(S_f = aN^b\), solved for \(N\).</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Eq. (6-15), p. 319</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8, p. 319</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(N = \left(\dfrac{400}{994.7}\right)^{-13.046} = 1.45 \times 10^{5}\ \text{cycles}\)</div>
@@ -380,7 +380,7 @@ a{color:inherit}
         <p id="snread" style="font-size:19px;margin-top:4px"></p>
       </div>
       <div class="frag a"><p>No. It grows about 4 times, from \(1.45 \times 10^5\) to \(5.74 \times 10^5\) cycles, because \(N \propto \sigma_{ar}^{1/b}\), and \(0.9^{-13.046} = 3.95\). A small cut in stress buys a large gain in life.</p></div>
-      <p class="frag mini">In class on Monday, October 19, you bend paper clips to failure and pool the counts. Before then, guess how many 90-degree bends and returns a clip survives, and write the number down.</p>
+      <p class="frag mini">In class you bend paper clips to failure and pool the counts. Before then, guess how many 90-degree bends and returns a clip survives, and write the number down.</p>
     </div>
   </div>
 </section>
@@ -443,7 +443,7 @@ a{color:inherit}
       <div class="card violet reading"><b>The rotating-beam test and the S-N diagram</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4">Section 6-7, The Stress-Life Method and the S-N Diagram, pp. 314 to 316</a>: completely reversed stress, Figures 6-18 to 6-20.</div>
       <div class="card amber reading"><b>The idealized steel curve</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Section 6-8, The Idealized S-N Diagram for Steels, pp. 316 to 320</a>: \(S_e'\), the fraction \(f\) (Eq. (6-11) and Figure 6-23), the high-cycle line, and worked Example 6-2.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Section 6-8, The Idealized S-N Diagram for Steels, pp. 316 to 320</a>: \(S_e'\), the fraction \(f\) (Figure 6-23), the high-cycle line, and worked Example 6-2.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
@@ -455,22 +455,21 @@ a{color:inherit}
   <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:22px;max-width:1150px">
     <div class="card blue">
       <div class="eq small">\(\sigma_a = \left|\dfrac{\sigma_{\max} - \sigma_{\min}}{2}\right|\)</div>
-      <p class="mini">\(\sigma_a\): stress amplitude. \(\sigma_{\max}\), \(\sigma_{\min}\): largest and smallest stress. Completely reversed: \(\sigma_m = 0\).</p>
+      <p class="mini">Stress amplitude, half the range of a cycle, the stress an S-N line is rated on. \(\sigma_{\max}\), \(\sigma_{\min}\): largest and smallest stress. Any constant-amplitude cycle; completely reversed means \(\sigma_m = 0\).</p>
     </div>
     <div class="card violet">
       <div class="eq small">\(S_e' = 0.5\,S_{ut}\quad (S_{ut} \le 1400\ \text{MPa})\)</div>
-      <p class="mini">\(S_e'\): endurance limit of the polished specimen; 700 MPa above. \(S_{ut}\): ultimate tensile strength.</p>
+      <p class="mini">\(S_e'\): endurance limit of the polished rotating-beam specimen, for steels; 700 MPa when \(S_{ut} > 1400\) MPa. \(S_{ut}\): ultimate tensile strength. Lecture 21 corrects it for a real part.</p>
     </div>
     <div class="card green">
       <div class="eq small">\(S_f = aN^b,\quad a = \dfrac{(fS_{ut})^2}{S_e},\quad b = -\dfrac{1}{3}\log\dfrac{fS_{ut}}{S_e}\)</div>
-      <p class="mini">\(S_f\): fatigue strength at \(N\) cycles. \(f\): fatigue strength fraction at \(10^3\) cycles.</p>
+      <p class="mini">\(S_f\): fatigue strength at \(N\) cycles, for steels in completely reversed stress between \(10^3\) and \(10^6\) cycles. \(f\): fatigue strength fraction at \(10^3\) cycles. \(S_e\): endurance limit of the part.</p>
     </div>
     <div class="card amber">
       <div class="eq small">\(N = \left(\dfrac{\sigma_{ar}}{a}\right)^{1/b}\)</div>
-      <p class="mini">\(N\): cycles to failure at the completely reversed amplitude \(\sigma_{ar}\), for \(\sigma_{ar}\) above \(S_e\).</p>
+      <p class="mini">\(N\): cycles to failure at the completely reversed amplitude \(\sigma_{ar}\). Use it for \(S_e < \sigma_{ar} < fS_{ut}\); below \(S_e\) a steel part has an infinite life in this model.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 8 check-in, read this before Monday, October 19 at noon.</p>
 </section>
 
 <div id="prog"></div>

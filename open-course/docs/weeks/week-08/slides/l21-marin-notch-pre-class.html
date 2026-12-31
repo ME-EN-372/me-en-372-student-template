@@ -128,7 +128,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Real parts in fatigue: the Marin factors and notch sensitivity</h1>
-  <p class="sub">ME EN 372, Lecture 21, pre-class for Wednesday, October 21</p>
+  <p class="sub">ME EN 372, Lecture 21, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <path d="M20 40 H190 V70 H370 V110 H190 V140 H20 Z" fill="none" stroke="#14203f" stroke-width="5" stroke-linejoin="round"/>
@@ -185,7 +185,7 @@ a{color:inherit}
       <div class="eqblock">
         <div class="eq big">\(S_e = k_a\,k_b\,k_c\,k_d\,k_e\,S_e'\)</div>
         <p class="gloss">\(S_e'\): endurance limit of the polished rotating-beam specimen. \(S_e\): endurance limit of the part, at its critical location. Each \(k\) corrects one difference between them.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Eq. (6-17), p. 321</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 321</a></p>
       </div>
       <table>
         <thead><tr><th>Factor</th><th>Corrects for</th><th>The specimen</th></tr></thead>
@@ -221,7 +221,7 @@ a{color:inherit}
       <div class="eqblock">
         <div class="eq">\(k_a = a\,S_{ut}^{\,b}\)</div>
         <p class="gloss">\(S_{ut}\): ultimate tensile strength. \(a\), \(b\): fitted constants for each finish, from Table 6-2. For a machined or cold-drawn surface, with \(S_{ut}\) in MPa, \(a = 3.04\) and \(b = -0.217\).</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Eq. (6-18) and Table 6-2, p. 323</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Table 6-2, p. 323</a></p>
       </div>
       <div class="frag callout" data-step="1"><p>Machined 1050 steel, \(S_{ut} = 690\ \text{MPa}\): \(k_a = 3.04(690)^{-0.217} = 0.736\).</p></div>
       <div class="frag q" data-step="3"><p><b>Q:</b> A forged 1050 part is left with its forging skin on. What fraction of \(S_e'\) does the surface leave?</p></div>
@@ -246,10 +246,10 @@ a{color:inherit}
       <div class="eqblock">
         <div class="eq small">\(k_b = \begin{cases} (d/7.62)^{-0.107} & 7.62 \le d \le 51\ \text{mm} \\ 1.51\,d^{-0.157} & 51 < d \le 254\ \text{mm} \end{cases}\)</div>
         <p class="gloss">\(d\): diameter in mm, of a round section in rotating bending or torsion. A section that does not rotate, or is not round, uses an equivalent diameter.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Eq. (6-19), p. 324</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 324</a></p>
       </div>
       <div class="frag eqblock" data-step="1">
-        <p class="lead">Axial loading: \(k_b = 1\), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Eq. (6-20), p. 324</a>.</p>
+        <p class="lead">Axial loading: \(k_b = 1\), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, p. 324</a>.</p>
         <p class="gloss">In bending and torsion the stress falls to zero at the axis, more slowly in a bigger section, so more metal sits near the peak. Axial stress is uniform whatever the diameter: no gradient for \(k_b\) to scale. \(k_c\) carries the axial penalty.</p>
       </div>
       <div class="frag callout" data-step="2"><p>The running part: a machined 1050 shaft, \(d = 40\ \text{mm}\), rotating bending. \(k_b = (40/7.62)^{-0.107} = 0.837\).</p></div>
@@ -276,7 +276,7 @@ a{color:inherit}
       <div class="eqblock">
         <div class="eq small">\(k_c = \begin{cases} 1 & \text{bending} \\ 0.85 & \text{axial} \\ 0.59 & \text{torsion} \end{cases}\)</div>
         <p class="gloss">\(k_c\): loading factor, relative to rotating bending.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Eq. (6-25), p. 326</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 326</a></p>
       </div>
       <div class="card"><p>The specimen behind \(S_e'\) turns in bending: the stress is zero at the axis, and only a thin outer ring, about 10 percent of the section, is near the peak.</p></div>
       <div class="frag card" data-step="1"><p>Push-pull puts every point at the peak, so far more metal, and more flaws, sit at the highest stress. With no gradient to scale, \(k_b = 1\).</p></div>
@@ -300,10 +300,10 @@ a{color:inherit}
       <div class="eqblock">
         <div class="eq">\(k_d = \dfrac{S_T}{S_{RT}}\)</div>
         <p class="gloss">\(S_T\): tensile strength at the operating temperature. \(S_{RT}\): tensile strength at room temperature.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Eq. (6-27), p. 328</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 328</a></p>
       </div>
       <div class="card"><p>Every fatigue part in this course's homework runs at room temperature, so \(k_d = 1\).</p></div>
-      <div class="frag card" data-step="1"><p>For a hot part, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Eq. (6-26), p. 327</a>, gives \(S_T/S_{RT}\) for steels from 70 to 1000 °F (20 to 540 °C). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/86[data-uuid-edb5094f59394995ba4177cf07cbdc3e]!/4">Section 2-7, p. 61</a>, plots that ratio in its <span style="white-space:nowrap">Figure 2-17</span>, for 145 tests of 21 carbon and alloy steels.</p></div>
+      <div class="frag card" data-step="1"><p>For a hot part, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley's fit on p. 327</a> gives \(S_T/S_{RT}\) for steels from 70 to 1000 °F (20 to 540 °C). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/86[data-uuid-edb5094f59394995ba4177cf07cbdc3e]!/4">Section 2-7, p. 61</a>, plots that ratio in its <span style="white-space:nowrap">Figure 2-17</span>, for 145 tests of 21 carbon and alloy steels.</p></div>
       <div class="frag q" data-step="2"><p><b>Q:</b> A steel's \(S_{ut}\) was measured at its 800 °F operating temperature, and \(S_e'\) was found from it. What is \(k_d\)?</p></div>
       <div class="frag a" data-step="3"><p>1. The temperature is already in \(S_{ut}\), and so in \(S_e'\); multiplying by \(S_T/S_{RT}\) as well would count it twice.</p></div>
     </div>
@@ -324,7 +324,7 @@ a{color:inherit}
       <div class="eqblock">
         <div class="eq">\(k_e = 1 - 0.08\,z_a\)</div>
         <p class="gloss">0.08: the standard deviation of the endurance limit, 8 percent of its mean. \(z_a\): transformation variate, the number of standard deviations below the mean at which the design sits. Table 6-4 gives 0.897 for 90 percent reliability, 0.814 for 99 percent and 0.753 for 99.9 percent.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Eq. (6-28) and Table 6-4, p. 329</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Table 6-4, p. 329</a></p>
       </div>
       <div class="card"><p>\(S_e'\) and the other factors give the mean endurance limit, so half the parts made to it have a lower one: 50 percent reliability, \(k_e = 1\).</p></div>
       <div class="q"><p><b>Q:</b> The machined 40 mm shaft must survive 99 times out of 100. Which factor changes, and to what?</p></div>
@@ -392,11 +392,11 @@ a{color:inherit}
       <div class="eqblock">
         <p class="lead">\(K_t\), from the charts of Lecture 7, is geometry and elasticity only. Fatigue tests of notched and notch-free specimens give a smaller factor:</p>
         <div class="eq small">\(K_f = \dfrac{\text{fatigue strength, notch-free}}{\text{fatigue strength, notched}}\)</div>
-        <p class="gloss">\(K_f\): fatigue stress-concentration factor, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Eq. (6-29), p. 332</a>. It is applied to the stress as \(\sigma_{\max} = K_f\sigma_0\), Eq. (6-30): \(\sigma_{\max}\), maximum stress at the notch; \(\sigma_0\), nominal stress.</p>
+        <p class="gloss">\(K_f\): fatigue stress-concentration factor, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 332</a>. It is applied to the stress as \(\sigma_{\max} = K_f\sigma_0\): \(\sigma_{\max}\), maximum stress at the notch; \(\sigma_0\), nominal stress.</p>
       </div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(q = \dfrac{K_f - 1}{K_t - 1}\;\Rightarrow\; K_f = 1 + q(K_t - 1)\)</div>
-        <p class="gloss">\(q\): notch sensitivity, between 0 and 1. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Eqs. (6-31) and (6-32), p. 333</a></p>
+        <p class="gloss">\(q\): notch sensitivity, between 0 and 1. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 333</a></p>
       </div>
       <div class="frag q" data-step="2"><p><b>Q:</b> A notch has \(K_t = 3\). What is \(K_f\) at \(q = 0\), at \(q = 0.5\) and at \(q = 1\)?</p></div>
       <div class="frag a" data-step="3"><p>1, 2 and 3. At \(q = 0\) the part ignores the notch; at \(q = 1\) it feels the full \(K_t\). Real parts sit in between, so they feel the notch, but usually less than \(K_t\) says.</p></div>
@@ -419,11 +419,11 @@ a{color:inherit}
     <div class="col narrow">
       <div class="eqblock">
         <div class="eq small">\(q = \dfrac{1}{1 + \sqrt{a}/\sqrt{r}}\)</div>
-        <p class="gloss">\(r\): notch root radius. \(\sqrt{a}\): the Neuber constant, a material property. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Eq. (6-33), p. 334</a></p>
+        <p class="gloss">\(r\): notch root radius. \(\sqrt{a}\): the Neuber constant, a material property. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 334</a></p>
       </div>
       <div class="eqblock">
         <div class="eq small">\(\begin{aligned}\sqrt{a} = {} & 0.246 - 3.08(10^{-3})S_{ut} \\ & + 1.51(10^{-5})S_{ut}^2 - 2.67(10^{-8})S_{ut}^3\end{aligned}\)</div>
-        <p class="gloss">Steel in bending or axial loading, \(S_{ut}\) in kpsi, \(\sqrt{a}\) in \(\sqrt{\text{in}}\), so \(r\) goes in inches. Torsion has its own curve. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Eq. (6-35), p. 334</a></p>
+        <p class="gloss">Steel in bending or axial loading, \(S_{ut}\) in kpsi, \(\sqrt{a}\) in \(\sqrt{\text{in}}\), so \(r\) goes in inches. Torsion has its own curve. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 334</a></p>
       </div>
       <div class="frag card amber" data-step="2"><p>High-strength steels are more notch sensitive: a stronger steel gains strength and loses some of its forgiveness at notches.</p></div>
       <div class="frag card" data-step="3"><p>A sharp notch lowers \(q\), but it raises \(K_t\) much more. A generous fillet still wins.</p></div>
@@ -453,7 +453,7 @@ a{color:inherit}
       <div class="frag eqblock">
         <div class="eq small">\(K_f = 1 + 0.82(2.07 - 1) = 1.88\)</div>
       </div>
-      <div class="frag callout"><p>Multiply the nominal stress by \(K_f\), \(\sigma_{\max} = K_f\sigma_0\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Eq. (6-30)</a>), and leave \(S_e\) alone. Applying the notch to both sides counts it twice.</p></div>
+      <div class="frag callout"><p>Multiply the nominal stress by \(K_f\), \(\sigma_{\max} = K_f\sigma_0\), and leave \(S_e\) alone. Applying the notch to both sides counts it twice.</p></div>
     </div>
   </div>
 </section>
@@ -488,7 +488,7 @@ a{color:inherit}
       <div class="card" id="mread" style="font-size:20px"></div>
       <div class="q"><p><b>Q:</b> Which one choice costs the most: forging skin instead of machining, a 150 mm section instead of 40 mm, or 99.9 percent reliability instead of 50?</p></div>
       <div class="frag a"><p>The forging skin: it alone takes \(S_e\) from 213 to 112 MPa. The 150 mm section gives 175 MPa and the reliability 160 MPa.</p></div>
-      <p class="frag mini">In class on Wednesday, October 21, you bend a nicked paper clip against a plain one. Before then, guess what fraction of the plain clip's life the nicked clip reaches, and write it down.</p>
+      <p class="frag mini">In class you bend a nicked paper clip against a plain one. Before then, guess what fraction of the plain clip's life the nicked clip reaches, and write it down.</p>
     </div>
   </div>
 </section>
@@ -504,7 +504,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p>Look at a lawn mower blade shaft, a drill chuck, or a pulley on a motor: the key sits in a slot milled into the shaft, and the slot's bottom corners have a small radius.</p></div>
       <div class="q"><p><b>Q:</b> A small corner radius gives a low \(q\). Does that make a keyway gentle on the shaft?</p></div>
-      <div class="frag a"><p>No. The small radius also gives a large \(K_t\), and \(q\) removes only part of it. Lab 8, on Thursday, October 22, finds the \(K_t\) of a keyway with finite element analysis (FEA).</p></div>
+      <div class="frag a"><p>No. The small radius also gives a large \(K_t\), and \(q\) removes only part of it. Lab 8 finds the \(K_t\) of a keyway with finite element analysis (FEA).</p></div>
     </div>
   </div>
 </section>
@@ -539,7 +539,7 @@ a{color:inherit}
   <div class="body">
     <div class="col">
       <div class="card blue reading"><b>The Marin factors</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, Endurance Limit Modifying Factors, pp. 321 to 332</a>: Eq. (6-17), the surface factor (Table 6-2), the size factor, loading, temperature, reliability (Table 6-4), and worked Examples 6-3 to 6-6.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, Endurance Limit Modifying Factors, pp. 321 to 332</a>: the Marin equation, the surface factor (Table 6-2), the size factor, loading, temperature, reliability (Table 6-4), and worked Examples 6-3 to 6-6.</div>
       <div class="card violet reading"><b>Notch sensitivity and \(K_f\)</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, Stress Concentration and Notch Sensitivity, pp. 332 to 337</a>: the notch-sensitivity charts, Figures 6-26 and 6-27, the Neuber equation, and worked Examples 6-7 and 6-8.</div>
       <div class="card amber reading"><b>The \(K_t\) charts</b><br>
@@ -555,15 +555,15 @@ a{color:inherit}
   <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px 15px;margin-top:18px;max-width:1150px">
     <div class="card blue">
       <div class="eq small">\(S_e = k_a\,k_b\,k_c\,k_d\,k_e\,S_e'\)</div>
-      <p class="mini">\(S_e\): endurance limit of the part. \(k_a\) to \(k_e\): surface, size, loading, temperature, reliability. \(S_e'\): polished specimen.</p>
+      <p class="mini">The endurance limit of the part, for steels. \(k_a\) to \(k_e\): surface, size, loading, temperature, reliability, each 1 when the part matches the polished specimen of \(S_e'\).</p>
     </div>
     <div class="card violet">
-      <div class="eq small">\(k_a = a\,S_{ut}^{\,b},\quad k_b = (d/7.62)^{-0.107}\)</div>
-      <p class="mini">\(k_a\), surface: \(a\), \(b\) from Table 6-2 for the finish, \(S_{ut}\) in MPa. \(k_b\), size: \(d\) in mm, 7.62 to 51 mm, rotating bending or torsion; \(k_b = 1\) in axial loading.</p>
+      <div class="eq small">\(k_a = 3.04\,S_{ut}^{-0.217},\quad k_b = (d/7.62)^{-0.107}\)</div>
+      <p class="mini">Surface, here machined or cold-drawn; other finishes take their constants from Table 6-2, \(S_{ut}\) in MPa. Size: \(d\) in mm, 7.62 to 51 mm, rotating bending or torsion (\(d_e = 0.370\,d\) if not rotating); \(k_b = 1\) in axial loading.</p>
     </div>
     <div class="card">
       <div class="eq small">\(k_c = 1\ \text{bending},\ 0.85\ \text{axial},\ 0.59\ \text{torsion}\)</div>
-      <p class="mini">\(k_c\), loading: the torsion value for pure torsion only.</p>
+      <p class="mini">\(k_c\), loading. The torsion value is for torsion alone; combined loads take \(k_c = 1\) with von Mises stresses (Lecture 23).</p>
     </div>
     <div class="card">
       <div class="eq small">\(k_d = S_T/S_{RT},\quad k_e = 1 - 0.08\,z_a\)</div>
@@ -571,14 +571,13 @@ a{color:inherit}
     </div>
     <div class="card green">
       <div class="eq small">\(K_f = 1 + q(K_t - 1),\quad \sigma_{\max} = K_f\,\sigma_0\)</div>
-      <p class="mini">\(K_f\): fatigue stress-concentration factor, applied in fatigue even to a ductile part. \(K_t\): chart value. \(\sigma_0\): nominal stress.</p>
+      <p class="mini">\(K_f\): fatigue stress-concentration factor, the stress at a notch in fatigue, even in a ductile part. \(K_t\): chart value. \(\sigma_0\): nominal stress. Apply it once, to the stress.</p>
     </div>
     <div class="card amber">
       <div class="eq small">\(q = \dfrac{1}{1 + \sqrt{a}/\sqrt{r}}\)</div>
-      <p class="mini">\(q\): notch sensitivity, 0 to 1. \(r\): notch radius, in. \(\sqrt{a}\): Neuber constant, from \(S_{ut}\) in kpsi.</p>
+      <p class="mini">\(q\): notch sensitivity, 0 to 1, for steel in bending or axial loading. \(r\): notch radius, in. \(\sqrt{a}\): Neuber constant, from \(S_{ut}\) in kpsi, not the \(a\) of the S-N line.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 8 check-in, read this before Monday, October 19 at noon.</p>
 </section>
 
 <div id="prog"></div>
