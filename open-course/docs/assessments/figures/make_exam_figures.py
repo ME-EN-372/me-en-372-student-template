@@ -287,5 +287,176 @@ def e1_key_b1():
     save(fig, "e1-key-b1-vm.png")
 
 
+# ------------------------------------------------------------ Exam 2 helpers
+WHITE = dict(fc="white", ec="none", pad=1.0)
+
+
+def curl(ax, x, y, h, label, at, color=LOAD):
+    """A bending moment drawn as a curved arrow beside a cut at x, its label centered at `at`."""
+    ax.add_patch(FancyArrowPatch((x, y + h), (x, y - h), connectionstyle="arc3,rad=0.55",
+                                 arrowstyle="-|>", mutation_scale=13, lw=1.8, color=color, zorder=6))
+    ax.text(at[0], at[1], label, ha="center", va="bottom", color=color)
+
+
+def dim_label_v(ax, y0, y1, x, text):
+    """Vertical dimension with its label on a white patch beside the arrow."""
+    arrow(ax, (x, y0), (x, y1), color=DIM, lw=1.0, ms=9, style="<|-|>")
+    ax.text(x + 1.0, (y0 + y1) / 2, text, ha="left", va="center", color=INK, fontsize=10,
+            bbox=WHITE, zorder=7)
+
+
+def stepped_shaft(ax, d, D, r, xl, xr):
+    """Side view of a shaft stepping from diameter d (left) to D (right) at x = 0, fillet radius r."""
+    a, A = d / 2, D / 2
+    phi = np.linspace(0, np.pi / 2, 20)
+    for s in (1, -1):
+        ax.plot([xl, -r], [s * a, s * a], color=INK, lw=1.5)
+        ax.plot(-r + r * np.sin(phi), s * (a + r - r * np.cos(phi)), color=INK, lw=1.5)
+        ax.plot([0, 0], [s * (a + r), s * A], color=INK, lw=1.5)
+        ax.plot([0, xr], [s * A, s * A], color=INK, lw=1.5)
+    ax.add_patch(Polygon([(xl, -a), (-r, -a), (0, -a - r), (0, -A), (xr, -A), (xr, A), (0, A),
+                          (0, a + r), (-r, a), (xl, a)], fc=FILL, ec="none", zorder=1))
+    ax.plot([xl, xl], [-a, a], color=INK, lw=1.0, ls=(0, (4, 3)))
+    ax.plot([xr, xr], [-A, A], color=INK, lw=1.0, ls=(0, (4, 3)))
+    ax.plot([xl - 4, xr + 4], [0, 0], color=DIM, lw=0.8, ls=(0, (8, 3, 2, 3)))
+
+
+# ------------------------------------------------------------ Exam 2, B1
+def e2_b1():
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 4.2), gridspec_kw={"width_ratios": [1.15, 1]})
+    # front view: the viewer faces the sign, and the wind blows away from the viewer
+    a1.add_patch(Rectangle((-0.04, 0), 0.08, 2.2, fc=FILL, ec=INK, lw=1.3, zorder=3))
+    a1.add_patch(Rectangle((0.04, 2.13), 0.30, 0.05, fc=FILL, ec=INK, lw=1.1, zorder=3))
+    a1.add_patch(Rectangle((0.30, 1.78), 0.60, 0.44, fc="white", ec=INK, lw=1.5, zorder=4))
+    hatch(a1, -0.30, 0.30, 0.0, n=6)
+    a1.add_patch(Circle((0.6, 2.0), 0.05, fc="white", ec=LOAD, lw=1.8, zorder=6))
+    a1.plot([0.565, 0.635], [1.965, 2.035], color=LOAD, lw=1.6, zorder=7)
+    a1.plot([0.565, 0.635], [2.035, 1.965], color=LOAD, lw=1.6, zorder=7)
+    a1.text(0.95, 2.0, "1.5 kN,\ninto the page", ha="left", va="center", color=LOAD, fontsize=10)
+    dim_v(a1, 0.0, 2.0, -0.42, "2.0 m", side="left")
+    a1.plot([-0.46, 0.55], [2.0, 2.0], color=DIM, lw=0.7, ls=":")
+    dim_h(a1, 0.0, 0.6, 2.52, "", ext=2.25)
+    a1.text(0.3, 2.56, "0.6 m", ha="center", va="bottom", fontsize=10)
+    a1.text(0.0, -0.22, "base, welded", ha="center", va="top", fontsize=10)
+    a1.set_title("front view", fontsize=11)
+    a1.set_xlim(-0.75, 1.55)
+    a1.set_ylim(-0.4, 2.8)
+    clean(a1)
+    # top view
+    a2.add_patch(Circle((0, 0), 0.06, fc=FILL, ec=INK, lw=1.3, zorder=4))
+    a2.plot([0.06, 0.6], [0, 0], color=INK, lw=2.0, zorder=3)
+    a2.plot([0.3, 0.9], [-0.03, -0.03], color=INK, lw=4.0, zorder=3)
+    arrow(a2, (0.6, 0.55), (0.6, 0.06))
+    a2.text(0.64, 0.33, "1.5 kN", ha="left", va="center", color=LOAD)
+    dim_h(a2, 0.0, 0.6, -0.30, "0.6 m", ext=-0.08)
+    a2.text(-0.09, 0.10, "post, d = 60 mm", ha="right", va="bottom", fontsize=10)
+    a2.text(0.9, -0.10, "sign", ha="right", va="top", fontsize=10)
+    a2.set_title("top view", fontsize=11)
+    a2.set_xlim(-0.75, 1.05)
+    a2.set_ylim(-0.55, 0.75)
+    clean(a2)
+    save(fig, "e2-b1-sign-post.png")
+
+
+# ------------------------------------------------------------ Exam 2, B2
+def e2_b2():
+    fig, ax = plt.subplots(figsize=(7.0, 2.9))
+    stepped_shaft(ax, 25, 35, 2.0, -70, 45)
+    ax.text(-69, 14, "to the crank", ha="left", va="bottom", fontsize=10)
+    ax.text(-1, -20.5, "fillet", ha="right", va="top", fontsize=10)
+    ax.plot([-4, -4], [-17, 17], color=DIM, lw=0.9, ls=":")
+    curl(ax, -10, 0, 9, "M = 120 N m", (-23, 14.0))
+    torque_vec(ax, -40, -62, -21, "T = 80 N m")
+    dim_label_v(ax, -12.5, 12.5, -50, "d = 25 mm")
+    ax.set_xlim(-75, 50)
+    ax.set_ylim(-30, 34)
+    clean(ax)
+    save(fig, "e2-b2-mill-shaft.png")
+
+
+# ------------------------------------------------------------ Exam 2, B3
+def e2_b3():
+    fig, ax = plt.subplots(figsize=(7.0, 3.0))
+    stepped_shaft(ax, 28, 34, 1.4, -75, 45)
+    ax.plot([-4, -4], [-15, 15], color=DIM, lw=0.9, ls=":")
+    curl(ax, -10, 0, 10, "M = 120 N m", (-19, 15.5))
+    torque_vec(ax, -42, -66, -22, "T = 60 N m, steady")
+    dim_label_v(ax, -14, 14, -55, "d = 28 mm")
+    for y in (-17, 17):
+        ax.plot([45, 56], [y, y], color=DIM, lw=0.8)
+    dim_label_v(ax, -17, 17, 54, "D = 34 mm")
+    ax.text(1.5, -19, "r = 1.4 mm", ha="left", va="top", fontsize=10)
+    t = np.linspace(0.15 * np.pi, 1.85 * np.pi, 60)
+    ax.plot(-72 + 4 * np.cos(t), 21 + 2.45 * np.sin(t), color=INK, lw=1.2)
+    ax.add_patch(FancyArrowPatch((-72 + 4 * np.cos(t[-3]), 21 + 2.45 * np.sin(t[-3])),
+                                 (-72 + 4 * np.cos(t[-1]), 21 + 2.45 * np.sin(t[-1])),
+                                 arrowstyle="-|>", mutation_scale=10, color=INK, lw=1.2))
+    ax.text(-66, 21, "rotates", ha="left", va="center", fontsize=10)
+    ax.set_xlim(-80, 75)
+    ax.set_ylim(-32, 34)
+    clean(ax)
+    save(fig, "e2-b3-pinion-shaft.png")
+
+
+# ------------------------------------------------------------ Exam 2, B5
+def e2_b5():
+    fig, ax = plt.subplots(figsize=(6.4, 3.6))
+    ax.add_patch(Rectangle((-80, -20), 160, 40, fc=FILL, ec=INK, lw=1.3, zorder=2))
+    for y0 in (20, -50):
+        ax.add_patch(Rectangle((-22.5, y0), 45, 30, fc="#cbd5e1", ec=INK, lw=1.3,
+                               hatch="///", zorder=3))
+    ax.plot([-88, 88], [0, 0], color=DIM, lw=0.8, ls=(0, (8, 3, 2, 3)))
+    for y in (-50, 50):
+        ax.plot([22.5, 36], [y, y], color=DIM, lw=0.8)
+    dim_label_v(ax, -50, 50, 34, "100 mm")
+    dim_label_v(ax, -20, 20, -66, "40 mm")
+    dim_h(ax, -22.5, 22.5, 60, "", ext=50)
+    ax.text(0, 63, "45 mm", ha="center", va="bottom", fontsize=10)
+    ax.text(-26, 35, "hub", ha="right", va="center", fontsize=10)
+    ax.text(70, 23, "shaft", ha="center", va="bottom", fontsize=10)
+    ax.annotate("interface", xy=(-12, -20), xytext=(-60, -38), fontsize=10, ha="center",
+                va="center", arrowprops=dict(arrowstyle="-", color=DIM, lw=0.8))
+    ax.set_xlim(-95, 95)
+    ax.set_ylim(-58, 74)
+    clean(ax)
+    save(fig, "e2-b5-shrink-fit.png")
+
+
+# ------------------------------------------------------------ Exam 2, B6
+def e2_b6():
+    fig, (ax, a2) = plt.subplots(1, 2, figsize=(7.4, 4.4), gridspec_kw={"width_ratios": [3, 1]})
+    ri, ro, top = 24, 40, 70
+    th = np.linspace(np.pi, 2 * np.pi, 80)
+    outline = ([(-ro, top), (-ro, 0)] + [(ro * np.cos(a), ro * np.sin(a)) for a in th]
+               + [(ro, 14), (ri, 14)] + [(ri * np.cos(a), ri * np.sin(a)) for a in th[::-1]]
+               + [(-ri, top)])
+    ax.add_patch(Polygon(outline, closed=True, fc=FILL, ec=INK, lw=1.4, zorder=3))
+    hatch(ax, -48, -16, top, n=6)
+    ax.plot([0, 0], [16, -62], color=DIM, lw=0.8, ls=(0, (6, 3)))
+    ax.plot([-3, 3], [0, 0], color=INK, lw=1.0)
+    ax.plot([0, 0], [-3, 3], color=INK, lw=1.0)
+    arrow(ax, (0, -3), (0, -24))
+    ax.text(-2, -13, "400 N", ha="right", va="center", color=LOAD, fontsize=10)
+    ax.plot([-52, -12], [0, 0], color=REACT, lw=1.2, ls=(0, (5, 3)))
+    ax.text(-54, 0, "A", ha="right", va="center", color=REACT, fontsize=12)
+    ax.text(-10, 0, "A", ha="left", va="center", color=REACT, fontsize=12)
+    a = np.radians(-35)
+    tip = (ri * np.cos(a), ri * np.sin(a))
+    arrow(ax, (0, 0), tip, color=DIM, lw=1.0, ms=9)
+    ax.plot([tip[0], 36], [tip[1], -31], color=DIM, lw=0.8)
+    ax.text(37, -32, "inner radius 24 mm", ha="left", va="center", fontsize=10)
+    ax.set_xlim(-62, 85)
+    ax.set_ylim(-48, 78)
+    clean(ax)
+    a2.add_patch(Rectangle((0, 0), 6, 16, fc=FILL, ec=INK, lw=1.3))
+    a2.text(3, -1.5, "6 mm", ha="center", va="top", fontsize=10)
+    a2.text(7.5, 8, "16 mm", ha="left", va="center", fontsize=10)
+    a2.set_title("section A-A", fontsize=11)
+    a2.set_xlim(-4, 18)
+    a2.set_ylim(-6, 22)
+    clean(a2)
+    save(fig, "e2-b6-bike-hook.png")
+
 if __name__ == "__main__":
     e1_b1(); e1_b2(); e1_b3(); e1_b4(); e1_b5(); e1_key_b1()
+    e2_b1(); e2_b2(); e2_b3(); e2_b5(); e2_b6()

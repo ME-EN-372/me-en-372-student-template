@@ -13,7 +13,7 @@ grade is in the [syllabus](../course/syllabus.md).
 | Where and how long | in class, 50 minutes, plus a take-home part | a testing center, 3 hours |
 | Format | in class (70 points): six multiple-choice questions and two of five problems, which you choose; take-home (30 points): the other three problems | multiple-choice questions and worked problems |
 | Coverage | the Exam 1 rows of the table below | cumulative: every row below |
-| Practice | [practice exam](exam-1-practice.md) and [key](exam-1-practice-key.md) | being written |
+| Practice | [practice exam](exam-1-practice.md) and [key](exam-1-practice-key.md) | [practice exam](exam-2-practice.md) and [key](exam-2-practice-key.md) |
 
 **What you may use.** On the proctored parts: a calculator without a
 computer algebra system, one page of your own notes (one side of a
@@ -24,9 +24,10 @@ take-home part of Exam 1 allows your textbook, your notes and Claude through
 [AI-use policy](../course/ai-use-policy.md) says.
 
 **How long the practice exams take.** Every question and problem carries a
-time estimate. For Exam 1, the six questions and any two problems take about
-36 minutes of the 50, and the other three, about 36 minutes, are the
-take-home part. [check_exams.py](checks/check_exams.py) sums the estimates and
+time estimate. For Exam 1, the six questions and any two problems take 30 to
+36 minutes of the 50, and the other three, 30 to 36 minutes, are the
+take-home part. The Exam 2 practice exam takes about 114 minutes of the 3
+hours. [check_exams.py](checks/check_exams.py) sums the estimates and
 recomputes every number in the practice exams and keys.
 
 **How the exams are graded.** By the course format, so the process carries

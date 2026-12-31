@@ -59,9 +59,9 @@ direction.
 |---|---|---|---|
 | Bending stress | $\sigma_x = -\dfrac{M y}{I}$ | a straight beam, elastic, bent about a principal axis of its section; $y$ is measured from the neutral axis, which passes through the centroid | [§3-10, p. 114][S3-10] |
 | Largest bending stress | $\sigma_{\max} = \dfrac{M c}{I}$ | at the fiber farthest from the neutral axis, distance $c$ | [§3-10, p. 114][S3-10] |
-| Second moment of area | $I = \dfrac{b h^3}{12}$ (rectangle, $h$ in the plane of bending), $I = \dfrac{\pi d^4}{64}$ (solid round) | about the centroidal axis; subtract the hole for a hollow section | [§3-10, p. 114][S3-10] |
+| Second moment of area | $I = \dfrac{b h^3}{12}$ (solid rectangle, $h$ in the plane of bending), $I = \dfrac{\pi d^4}{64}$ (solid round) | about the centroidal axis; subtract the hole for a hollow section | [§3-10, p. 114][S3-10] |
 | Transverse shear stress | $\tau = \dfrac{V Q}{I b}$ | $Q$ is the first moment, about the neutral axis, of the area on one side of the cut, and $b$ the width of the cut | [§3-11, p. 118][S3-11] |
-| Largest transverse shear stress | $\tau_{\max} = \dfrac{3V}{2A}$ (rectangle), $\tau_{\max} = \dfrac{4V}{3A}$ (solid round) | at the neutral axis | [Table 3-1, p. 121][T3-1] |
+| Largest transverse shear stress | $\tau_{\max} = \dfrac{3V}{2A}$ (solid rectangle), $\tau_{\max} = \dfrac{4V}{3A}$ (solid round) | at the neutral axis | [Table 3-1, p. 121][T3-1] |
 
 ## 6. Deflection
 

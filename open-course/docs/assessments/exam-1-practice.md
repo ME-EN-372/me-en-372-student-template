@@ -6,7 +6,7 @@ multiple-choice questions and Part B five problems. On the exam you answer
 every Part A question and work two Part B problems of your choice in the
 50-minute class period; the other three are the take-home part. Each
 question and problem carries a time estimate: Part A and any two problems
-add up to 36 minutes. The [key](exam-1-practice-key.md) works every answer
+add up to 30 to 36 minutes. The [key](exam-1-practice-key.md) works every answer
 in numbered lines.
 
 You may use what the exam allows: a calculator, one page of your own notes,
@@ -55,16 +55,16 @@ largest bending stress there?
 
 *Taught in L5 and L6 ([Week 3](../weeks/week-03/index.md)) and Lab 3.*
 
-**A4** (about 2 minutes). In the Mohr's circle convention of Shigley
-[§3-6, p. 102][S3-6] (shear that turns an element clockwise is plotted
-above the axis), an element is turned $25°$ clockwise. To go from the point
-for the original $x$ face to the point for the new $x$ face, you move around
-the circle:
+**A4** (about 2 minutes). On Mohr's circle, drawn with the convention of
+Shigley [§3-6, p. 102][S3-6] (shear that turns an element clockwise is
+plotted above the axis), the point for the $x$ face lies $60°$ clockwise
+around the circle from the point for $\sigma_1$. To line the element up
+with the $\sigma_1$ direction, you turn it from the $x$ axis:
 
-- (a) $25°$ clockwise
-- (b) $50°$ clockwise
-- (c) $50°$ counterclockwise
-- (d) $25°$ counterclockwise
+- (a) $30°$ counterclockwise
+- (b) $30°$ clockwise
+- (c) $60°$ counterclockwise
+- (d) $120°$ clockwise
 
 *Taught in L2 ([Week 1](../weeks/week-01/index.md)); practiced in
 Homework 1 and Homework 2.*
@@ -81,19 +81,20 @@ same material and carrying the same force. The tip deflection:
 *Taught in L11 ([Week 5](../weeks/week-05/index.md)); practiced in
 Homework 4.*
 
-**A6** (about 1 minute). You integrate $EI\,d^2y/dx^2 = M(x)$ twice for a
-simply supported beam with supports at $x = 0$ and $x = l$. Which two
-conditions fix the constants of integration?
+**A6** (about 1 minute). A beam rests on a pin at $x = 0$ and a roller at
+$x = a$, and overhangs to a free end at $x = l$, with $l > a$. You
+integrate $EI\,d^2y/dx^2 = M(x)$ twice over the span between the supports,
+$0 \le x \le a$. Which two conditions fix its two constants of integration?
 
-- (a) $y(0) = 0$ and $y(l) = 0$
-- (b) $y(0) = 0$ and $dy/dx = 0$ at $x = 0$
-- (c) $dy/dx = 0$ at both supports
-- (d) $y = 0$ and $dy/dx = 0$ at midspan
+- (a) $y(0) = 0$ and $y(a) = 0$
+- (b) $y(0) = 0$ and $y(l) = 0$
+- (c) $y(0) = 0$ and $dy/dx = 0$ at $x = 0$
+- (d) $y(a) = 0$ and $dy/dx = 0$ at $x = a$
 
 *Taught in L11 ([Week 5](../weeks/week-05/index.md)); practiced in
 Homework 4.*
 
-## Part B: problems (about 12 minutes each)
+## Part B: problems (9 to 12 minutes each)
 
 Work each problem in the course format: a sketch or free-body diagram,
 your assumptions, the equations in symbols before numbers, the result with
@@ -106,15 +107,16 @@ roof hook at its left end A, which acts as a pin, and rests on a second hook
 B, 1.5 m from A, which acts as a roller. The last 0.5 m, from B to the free
 end C, overhangs. Panels and snow load the whole rail uniformly with
 $q = -0.9$ kN/m (downward). Neglect the rail's own weight. The rail has the
-same cross section along its length.
+same cross section along its length, symmetric about the axis it bends
+about.
 
 ![Rail 2.0 m long on a pin at A and a roller at B 1.5 m from A, overhanging 0.5 m to the free end C, with a uniform downward load of 0.9 kN/m along its whole length](figures/e1-b1-roof-rail.png)
 
 *The rail and its loading. Drawn by
 [make_exam_figures.py](figures/make_exam_figures.py).*
 
-Draw the shear and moment diagrams. Where is the critical section, what
-bending moment does it carry, and is the top or the bottom of the rail in
+Draw the shear and moment diagrams. Where is the critical section for bending,
+what bending moment does it carry, and is the top or the bottom of the rail in
 tension at hook B?
 
 *Taught in L3 ([Week 2](../weeks/week-02/l3-internal-loads.md)); practiced
@@ -161,7 +163,7 @@ leave the transverse shear out of a strength check of this arm?
 *Taught in L5 and L6 ([Week 3](../weeks/week-03/index.md)) and Lab 3;
 practiced in Homework 3.*
 
-### B4. Is the camera slider stiff enough? (about 12 minutes)
+### B4. Is the camera slider stiff enough? (about 9 minutes)
 
 A camera slider is an aluminum rail 1.2 m long, resting on a stand at each
 end; treat it as simply supported. The rail weighs 20 N/m, so
@@ -175,12 +177,12 @@ elastic. For a smooth shot, the midspan must sag no more than 1.0 mm.
 [make_exam_figures.py](figures/make_exam_figures.py).*
 
 Is the rail stiff enough? If not, what is the smallest second moment of
-area that meets the limit?
+area that meets the limit, with the same weight and camera?
 
 *Taught in L11 and L12 ([Week 5](../weeks/week-05/index.md)); practiced in
 Homework 4.*
 
-### B5. How hard is the boat's propeller shaft working? (about 12 minutes)
+### B5. How hard is the boat's propeller shaft working? (about 9 minutes)
 
 The propeller shaft of a small boat is a steel tube, outside diameter
 $d_o = 30$ mm and inside diameter $d_i = 24$ mm, 1.5 m long between the

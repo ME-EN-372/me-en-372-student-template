@@ -24,15 +24,19 @@ shear stress in a rectangle is $\tau_{\max} = 3V/(2A) = 3F/(2bh)$
 is $h/(4l)$, which equals 0.10 at $l = 2.5h$. Lab 3 finds the same trend
 in a finite element model: shear matters only in short beams.
 
-**A4: (b).** With clockwise shear plotted up, a rotation of the element by
-$\phi$ moves the point on the circle by $2\phi$ in the same direction
-([§3-6, p. 102][S3-6]), so $2 \times 25° = 50°$, clockwise.
+**A4: (a).** With clockwise shear plotted up, a rotation of the element by
+$\phi$ moves its point on the circle by $2\phi$ in the same direction
+([§3-6, p. 102][S3-6]). From the $x$ point to the $\sigma_1$ point is
+$60°$ counterclockwise around the circle, so the element turns half that,
+$30°$, counterclockwise.
 
 **A5: (a).** $y_{\max} = Fl^3/(3EI)$ with $I = \pi d^4/64$, so the
 deflection scales as $l^3/d^4 = 2^3/2^4 = 1/2$ ([Table A-9, p. 1047][TA-9]).
 
-**A6: (a).** A simple support stops deflection but not rotation, so
-$y(0) = 0$ and $y(l) = 0$ ([§4-3, p. 182][S4-3]).
+**A6: (a).** A pin and a roller each stop deflection but not rotation, so
+$y = 0$ at both supports, $x = 0$ and $x = a$ ([§4-3, p. 182][S4-3]). The
+free end at $x = l$ deflects, and it lies outside the span being
+integrated.
 
 ## B1. Roof rail
 
@@ -47,7 +51,7 @@ $M = 200$ N m (sagging, bottom in tension). At hook B, $M = -112.5$ N m
 - Load: "Panels and snow load the whole rail uniformly with $q = -0.9$
   kN/m (downward). Neglect the rail's own weight."
 - Largest $|M|$ is the critical section: "The rail has the same cross
-  section along its length."
+  section along its length, symmetric about the axis it bends about."
 
 **Solution.**
 
@@ -162,6 +166,8 @@ $3.34 \times 10^4\ \text{mm}^4$.
   is small next to its length.
 - The two loads: "The rail weighs 20 N/m, so $q = -20$ N/m, and the camera
   on its carriage, 50 N, sits at midspan."
+- The stiffer rail carries the same loads: "with the same weight and
+  camera".
 
 **Solution.**
 
