@@ -360,7 +360,7 @@ a{color:inherit}
 
 <!-- 12 -->
 <section class="slide" data-menu="A sharp notch: the ellipse">
-  <h2>The sharper the tip, the higher the peak: an ellipse gives \(K_t = 1 + 2\sqrt{a/\rho}\)</h2>
+  <h2>The sharper the tip, the higher the peak: an ellipse gives \(K_t = 1 + 2\sqrt{a/r}\)</h2>
   <div class="body">
     <div class="col">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l7-deck-ellipse.png"
@@ -373,12 +373,12 @@ a{color:inherit}
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/228[data-uuid-8c6e6ebdde694346b1e098d1b962b004]!/4">Shigley Section 5-12, p. 278</a></p>
       </div>
       <div class="frag eqblock">
-        <p class="lead">The tip radius of an ellipse is \(\rho = b^2/a\), so \(b = \sqrt{a\rho}\) and \(2a/b = 2\sqrt{a/\rho}\):</p>
-        <div class="eq">\(K_t = \dfrac{\sigma_{\max}}{\sigma} = 1 + 2\sqrt{\dfrac{a}{\rho}}\)</div>
+        <p class="lead">The tip radius of an ellipse is \(r = b^2/a\), so \(b = \sqrt{ar}\) and \(2a/b = 2\sqrt{a/r}\):</p>
+        <div class="eq">\(K_t = \dfrac{\sigma_{\max}}{\sigma} = 1 + 2\sqrt{\dfrac{a}{r}}\)</div>
       </div>
-      <div class="frag card"><p>A round hole has \(\rho = a\): \(K_t = 3\), Kirsch's value. A notch 1 mm deep with a tip radius of 0.05 mm: \(K_t = 1 + 2\sqrt{20} = 9.9\).</p></div>
+      <div class="frag card"><p>A round hole has \(r = a\): \(K_t = 3\), Kirsch's value. A notch 1 mm deep with a tip radius of 0.05 mm: \(K_t = 1 + 2\sqrt{20} = 9.9\).</p></div>
       <div class="frag q"><p><b>Q:</b> Which matters more for the peak: the length of a notch or the radius at its tip?</p></div>
-      <div class="frag a"><p>Both enter as \(a/\rho\), but the radius can shrink almost to nothing: a crack is a notch with a tip radius of a few hundredths of a millimeter or less.</p></div>
+      <div class="frag a"><p>Both enter as \(a/r\), but the radius can shrink almost to nothing: a crack is a notch with a tip radius of a few hundredths of a millimeter or less.</p></div>
     </div>
   </div>
 </section>
@@ -443,8 +443,8 @@ a{color:inherit}
     </div>
     <div class="card amber" style="flex:1.1">
       <div class="eq" style="font-size:21px">\(\sigma_{\max} = 3\sigma\)</div>
-      <div class="eq" style="font-size:21px">\(K_t = 1 + 2\sqrt{a/\rho}\)</div>
-      <p class="mini">Small round hole in a wide plate, Kirsch; elliptical hole of half-length \(a\) and tip radius \(\rho\), Inglis.</p>
+      <div class="eq" style="font-size:21px">\(K_t = 1 + 2\sqrt{a/r}\)</div>
+      <p class="mini">Small round hole in a wide plate, Kirsch; elliptical hole of half-length \(a\) and tip radius \(r\), Inglis.</p>
     </div>
     <div class="card green" style="flex:1">
       <p class="mini" style="color:#14203f;font-size:17px">Ductile part, one static load: \(K_t\) is not usually applied; check \(\sigma_0\) against \(S_y\). Brittle part, gray cast iron excepted, or a load that repeats: apply it.</p>

@@ -90,6 +90,7 @@ $i$ counts the load levels.
 | $l$ | length: of a span, a shaft, a fit or a column | mm or m | Week 1, L2 | same |
 | $a$ | distance from a support or an end to a load | mm or m | Week 1, L2 | same ([Table A-9][TA-9]) |
 | $F$ | a point force, the axial force in a bar, or the normal force on a curved beam's section | N | Week 1, L2 | same |
+| $F_a$ (Week 4) | the axial force on a shaft that also carries a transverse force $F$ | N | Week 4, L8 | course symbol |
 | $P$, $P_{cr}$ | the external tensile load on a bolted joint; the axial load on a column and its critical (buckling) value | N | Week 12, L33; Week 14, L36 | same ([§8-7, p. 459][S8-7]; [§4-12, p. 218][S4-12]) |
 | $q$ | load intensity: distributed load per unit length, positive upward | N/m | Week 2, L3 | same ([§3-2, p. 94][S3-2]) |
 | $m$, $g$, $W$ | mass; acceleration of gravity, 9.81 m/s²; weight, $W = mg$ | kg, m/s², N | Week 1, L1 | same |
@@ -275,8 +276,9 @@ Shigley's. The rule the course follows for each:
   load on a bolted joint and the axial load on a column.
 - **$F_a$ and $F_m$**: in fatigue, the alternating and midrange force. On
   bolted-joint pages $F_m$ is the members' force and $F_b$ the bolt's, as in
-  [§8-7][S8-7]; the two uses never meet on one page. An axial force is $F$,
-  never $F_a$.
+  [§8-7][S8-7]. An axial force is $F$, except in Week 4's combined loading,
+  where a transverse force $F$ acts on the same shaft and the axial force is
+  $F_a$. No page uses two of these meanings.
 - **$L$**: a bolt's length under its head (L33). Every other length is $l$.
   In the bearing examples of L35 and L40, $L$ is a life in revolutions, as
   in $FL^{1/a}$ = constant ([§11-3, p. 594][S11-3]).

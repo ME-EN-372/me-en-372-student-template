@@ -215,7 +215,7 @@ Th = fN * 0.31                                                 # N m
 tau25 = 16 * Th / (math.pi * 0.025 ** 3) / 1e6                 # MPa
 tau30 = 16 * Th / (math.pi * 0.030 ** 3) / 1e6
 check("Deck half shaft N (kN)", DECK, r"{2} = 4.41\ \text{kN}\)", 4.41, Nn / 1000, 2)
-check("Deck half shaft fN (kN)", DECK, r"\(fN = 0.9(4.41) = 3.97\ \text{kN}\)", 3.97, fN / 1000, 2)
+check("Deck half shaft fN (kN)", DECK, r"\(fF_n = 0.9(4.41) = 3.97\ \text{kN}\)", 3.97, fN / 1000, 2)
 check("Deck half shaft T (kN m)", DECK, r"= 3.97(0.31) = 1.23\ \text{kN}", 1.23, Th / 1000, 2)
 check("Deck half shaft T as substituted (N m)", DECK, r"\dfrac{16(1230)}{\pi(0.025)^3} = 401", 1230, Th, -1)
 check("Deck half shaft shear (MPa)", DECK, r"\dfrac{16(1230)}{\pi(0.025)^3} = 401", 401, tau25, 0)
