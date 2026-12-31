@@ -102,6 +102,12 @@ def touch_drag(page, cdp, sel: str, frac: float):
     cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
 
 
+def retype(page, text: str):
+    """Replace the focused input's text from the keyboard: select all, then type."""
+    page.keyboard.press("Control+A")
+    page.keyboard.type(text)
+
+
 def num(x: float) -> str:
     return f"{x:.4g}"
 
@@ -203,23 +209,23 @@ def desktop(browser, base: str, shots: Path):
     page.keyboard.type(num(g["mistakesI"]["swap"]))
     page.keyboard.press("Enter")
     expect(piece.locator(".fb").nth(0)).to_contain_text("b and h are swapped")
-    page.fill("#week05-l12-gauge-i", num(g["mistakesI"]["modulus"]))
+    retype(page, num(g["mistakesI"]["modulus"]))
     page.keyboard.press("Enter")
     expect(piece.locator(".fb").nth(0)).to_contain_text("section modulus")
-    page.fill("#week05-l12-gauge-i", num(g["I"]))
+    retype(page, num(g["I"]))
     page.keyboard.press("Enter")
     expect(piece.locator(".fb").nth(0)).to_contain_text("Right: I =")
     expect(step3).to_be_hidden()
     page.keyboard.type(num(g["mistakesY"]["cantilever"]))       # the focus moved to the reading
     page.keyboard.press("Enter")
     expect(piece.locator(".fb").nth(1)).to_contain_text("cantilever's coefficient")
-    page.fill("#week05-l12-gauge-y", num(g["mistakesY"]["meters"]))
+    retype(page, num(g["mistakesY"]["meters"]))
     page.keyboard.press("Enter")
     expect(piece.locator(".fb").nth(1)).to_contain_text("span went in meters")
-    page.fill("#week05-l12-gauge-y", num(g["y"] / 1000))
+    retype(page, num(g["y"] / 1000))
     page.keyboard.press("Enter")
     expect(piece.locator(".fb").nth(1)).to_contain_text("Off by a factor of 1000")
-    page.fill("#week05-l12-gauge-y", num(g["y"]))
+    retype(page, num(g["y"]))
     page.keyboard.press("Enter")
     expect(piece.locator(".fb").nth(1)).to_contain_text(f"Right: the gauge should read {g['y']:.2f} mm")
     expect(step3).to_be_visible()
