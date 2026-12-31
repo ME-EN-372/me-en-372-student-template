@@ -11,8 +11,10 @@ components.
 
 ## Two editions
 
-- **Fall 2026, as taught:** the course as students received it, frozen. Dates,
-  links and logistics refer to that semester at BYU.
+- **Fall 2026, as taught:** the course's pages as they stood in Fall 2026,
+  frozen. Dates, links and logistics refer to that semester at BYU. Some lab
+  handouts show the lab as planned; [By week](weeks/index.md) says which labs
+  ran differently.
 - **Revised:** the same course, revised page by page after Fall 2026. Each
   page says at the top which edition it is in and whether a person has checked
   it. [Week 2](weeks/week-02/index.md) was the first revised week and is the

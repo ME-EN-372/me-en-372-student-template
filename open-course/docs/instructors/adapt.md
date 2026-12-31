@@ -53,8 +53,10 @@ open copy holds; the course's third exam is not part of the open course.
 
 ## Two editions
 
-The tag `fall-2026-as-taught` holds the course exactly as it was taught. The
-`open-course` branch holds the revised edition. Each page states which it is
+The tag `fall-2026-as-taught` holds the course's pages as they stood in Fall
+2026, with some lab handouts showing the lab as planned rather than as it ran
+(the [By week](../weeks/index.md) page says which). The `open-course` branch
+holds the revised edition. Each page states which it is
 in; [How pages are checked](review-status.md) explains the review record.
 
 ## Hiding the keys
