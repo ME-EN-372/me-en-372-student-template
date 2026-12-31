@@ -1,200 +1,186 @@
-# Lab 1: FEA Onboarding: Teams, Tools, and a First Look at Stress
+# Lab 1: Finite element onboarding, a first model of a steel bracket
 
-- **Course:** ME EN 372, Machine Design; Lab 1 of 14 (Th Sep 3); version 1.4 (2026-09-09)
-- **What this lab certifies:** you can launch the tools, open your course repository, and build and read a first finite element model.
-- **Shigley sections:** [Ch. 1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/32[data-uuid-c7add5e4cc504d288381dabb8d5baa65]!/4) (skim, the design process); the finite element analysis (FEA) overview chapter (skim the first section only)
-- **Duration:** 50 min
-- **Format:** computer lab; individual stations, demo explored in pairs; teardown teams formed in-session (within your lab section)
+## Purpose
 
-**Before you leave:** submit the Lab 1 writeup submission on Canvas. It collects your Table 6-1 numbers, a sentence or two of feedback, and the link to your course GitHub repository.
+Lab 1 sets up the tools for the semester and reads a first finite element
+model. In the first quarter hour you commit a file to your course repository;
+then, with a partner, you load a steel bracket into Ansys Workbench, fix one
+end, load the other, and read the stress and deflection at three points.
+Finite element analysis (FEA) solves for the stress and deflection in many
+small elements, so it reports a number everywhere; this lab starts the habit
+of deciding which number describes the part. The session ends by forming your
+teardown team for the [design project](../../project/index.md).
 
-**No written writeup for Lab 1.** Lab writeups start with Lab 2.
+**Before the session (optional):** watch the
+[walkthrough video](https://www.youtube.com/watch?v=gONKzxTlIh8), in which a
+teaching assistant does the whole session in order. Every click is in the
+[step-by-step tutorial](../../lab-01-fea-onboarding/index.html); this page
+says what to do and why. You need your engineering computer-lab login, and
+the course repository made from the GitHub username you submitted for
+Assignment 0, Part 1 (see the [Week 1 page](index.md)).
 
-> *First of ten FEA-instruction labs in the Thursday computer-lab track (plus four teardown-project labs). This session (Thu Sep 3) is setup and orientation, and it runs simpler than the labs that follow: the first fifteen minutes make sure GitHub is set up for every student, and the rest of the session is a guided Ansys walkthrough in which you load a supplied computer-aided design (CAD) file and run basic stress and deformation tests on it. Teardown teams are formed at the end of the session.*
+**Background (optional):** Shigley [§19-1, p. 976][S19-1] introduces the
+finite element method. The hand values below use bending stress,
+[§3-10, p. 114][S3-10], and the cantilever with an end load in
+[Table A-9, p. 1047][TA-9].
 
----
+## The model
 
-## 1 · Materials & Safety
-
-**Software / accounts needed at your station:** Ansys Workbench (Mechanical), SolidWorks, a browser for GitHub and Canvas, your CAEDM login, your GitHub login. Start file: [`labs/geometry/lab01-onboarding-bracket.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab01-onboarding-bracket.step), already in your course repository under `labs/geometry/`; step 5 says how to fetch it.
-
-- No food or drink at the workstations.
-- Save work to your network home directory or a personal USB/cloud folder, **not** the local `C:` drive, which is wiped between logins.
-
----
-
-## 2 · Learning Objectives
-
-By the end of this session you can:
-
-1. Launch Ansys and SolidWorks with working licenses.
-2. Say what a finite-element model is.
-3. Build, solve, and read a stress model.
-4. Open your course repository, commit a file to it, and ping `@claude`.
-5. Know your teardown team and its first deadline.
-
----
-
-## 3 · Background (read **before** lab)
-
-Finite-element analysis chops a part into many small, simple pieces (elements), writes the stiffness equations for each, assembles and solves them, and reports fields, stress and deflection, everywhere in the part. What comes out of it depends on four choices the analyst makes: the geometry idealization, the mesh, the material data, and the boundary conditions. From Lab 2 onward each finite element analysis (FEA) lab pairs the software result with a hand calculation; this session is software only.
-
-**The demo model.** A supplied STEP file ([`labs/geometry/lab01-onboarding-bracket.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab01-onboarding-bracket.step) in your course repository) of a flat cantilever bracket plate:
-
-| Property | Value |
+| Item | Value |
 |---|---|
-| Plate | 120 mm long × 40 mm wide × 6 mm thick |
-| Hole | 12 mm diameter, on the centerline, 30 mm from the fixed edge |
-| Support | the 40 mm × 6 mm end face at the left end, fixed in all three translations |
-| Load | 100 N total, downward and out-of-plane, distributed over the 40 mm × 6 mm end face at the right end |
-| Material | structural steel, E = 200 GPa, ν = 0.30 |
+| Plate | $l = 120$ mm long, $b = 40$ mm wide, $t = 6$ mm thick |
+| Hole | 12 mm diameter, on the centerline, 30 mm from the fixed end |
+| Support | the 40 by 6 mm end face nearer the hole, fixed |
+| Load | $F = 100$ N, perpendicular to the plate, spread over the other end face |
+| Material | Ansys structural steel, $E = 200$ GPa, $\nu = 0.30$ |
 
-![The bracket plate, with regions A to D and probe points 1 to 3](../../labs/figures/lab01-bracket-regions-probes.png)
+The start file, `lab01-onboarding-bracket.step`, is in the `labs/geometry/`
+folder of your course repository
+([public copy](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab01-onboarding-bracket.step)).
 
-*Course figure, generated by scripts/make_lab_figures.py.*
+![The bracket in top view with regions A to D and probe points 1 to 3](../../labs/figures/lab01-bracket-regions-probes.png)
 
-*The bracket in top view. Regions **A** to **D** name places on the plate this sheet refers to; points **1**, **2**, **3** are where Table 6-1's numbers are probed (step 16).*
+*Top view, dimensions in mm, axes as in the start file. Regions: A, the
+fixed end face, and D, the loaded end face, both seen edge-on and drawn heavy;
+B, the edge of the hole; C, the top face. Probe points: 1 on the top face at
+the edge of the hole, where you choose (the decision below); 2 on the top
+face, 75 mm from the support; 3 at the center of the loaded end face. The load
+points into the page, in $-z$. Drawn by
+[make_lab01_figures.py](../../labs/figures/make_lab01_figures.py).*
 
-**Why Table 6-1 records three probe values.** The model's fixed support pins the material to a rigid wall along a line of zero radius, and linear elasticity has no finite stress at such a line: refine the mesh and the reported peak rises, refine again and it rises again. A real bracket has a weld fillet or a machined radius there, and that is what sets the real stress. So Table 6-1 records three numbers that do converge, the stress probes at points 1 and 2 and the deflection at point 3, and the global maximum is recorded only as evidence of where the biggest number on the screen sits (step 17).
+## Hand values (worked here, to check the model)
 
-**Optional video support** (legacy BYU ME 372 channel):
+Lab 1 hands in no calculations; these values tell you at once whether the
+model is set up right. The plate is a cantilever bent out of its plane. Its
+section has the second moment of area $I = bt^3/12 = 720$ mm⁴, and the
+bending stress at its top face is $\sigma = Mc/I$, where $M$ is the bending
+moment at the section and $c = t/2 = 3$ mm (symbols as on the
+[notation page](../../course/notation.md)).
 
-- [Intro to FEA](https://www.youtube.com/watch?v=L-vrt7bklBQ) (3:08), what the method does, in plain terms
-- [IntroTo FEA and Ansys Total](https://www.youtube.com/watch?v=dOez2dlEz9Q) (15:26), a first walk through the Workbench interface
-- [Start2](https://www.youtube.com/watch?v=nkMddlPmv7s) (2:24), starting a project from scratch
+- **Point 2**, 75 mm from the support, where the moment is
+  $M = F(l - 75\ \text{mm}) = 4500$ N mm:
 
----
+  $$\sigma = \frac{Mc}{I} = \frac{(4500\ \text{N mm})(3\ \text{mm})}{720\ \text{mm}^4} = 18.8\ \text{MPa}$$
 
-## 4 · Before you come (optional; nothing is handed in for this lab)
+- **Point 1**, at the hole, 30 mm from the support. The moment is
+  $M = 9000$ N mm and the net section is $b - 12 = 28$ mm wide, with
+  $I_\text{net} = 504$ mm⁴, so the nominal stress is
 
-**P-1.** Your GitHub username reaches us through the Week 1 homework item **A0 Part 1**, due **Wed Sep 2, 5:00 pm**, the day before this lab. If you don't have an account, create one first (free). Your organization invite and your course repository are built from that username overnight, and this lab opens that repository first. If you miss it, submit as soon as you can and tell a teaching assistant (TA) at the start of lab; there is a catch-up path in step 2.
+  $$\sigma_0 = \frac{Mc}{I_\text{net}} = \frac{(9000\ \text{N mm})(3\ \text{mm})}{504\ \text{mm}^4} = 53.6\ \text{MPa}$$
 
-**P-2.** Confirm you can log in to a CAEDM account at [caedm.et.byu.edu](https://caedm.et.byu.edu/). If you have never had an account, create one there. Optional, and worth doing at home: a login that fails in the session costs you most of it. **You do not need to bring a laptop:** Ansys, SolidWorks, and the demo model are all on the lab machines.
+  The hole raises the stress at its edge above this by the stress
+  concentration factor $K_t$ ([Shigley §3-13, p. 136][S3-13]). The model
+  measures it: $K_t$ is the stress at point 1 divided by 53.6 MPa. Shigley
+  charts $K_t$ for this part, a rectangular bar with a transverse hole in
+  bending, against the same net-section stress, in
+  [Table A-15, p. 1060][TA-15]; reading it is optional, and it gives point 1
+  a check that does not come from the model.
 
-**P-3.** *(Optional.)* Read the lab-policies page of the syllabus, so you know when lab writeups are due and how they are submitted. The videos in §3 are the best preview of what you will do in the session.
+- **Point 3**, the deflection $y$ of the loaded end of a plain cantilever (no
+  hole); it is downward, so $y$ is negative:
 
-Nothing here is graded for this lab.
+  $$y = -\frac{Fl^3}{3EI} = -\frac{(100\ \text{N})(120\ \text{mm})^3}{3(200\,000\ \text{MPa})(720\ \text{mm}^4)} = -0.400\ \text{mm}$$
 
----
+- **The support.** The section at the wall carries $M = Fl = 12\,000$ N mm,
+  a nominal bending stress of 50.0 MPa.
 
-## 5 · Procedure
+## What you do, and why
 
-### GitHub setup for everyone (0-15 min)
+1. **Open your course repository and commit `labs/lab-01/results-<netid>.md`
+   with one line in it, where `<netid>` is your university login name.**
+   Everything you hand in this semester goes into
+   folders like this one.
+2. **Post a first question to `@claude` in an issue in your repository.** It
+   is Assignment 0, Part 2, and carries no Lab 1 points.
+3. **Launch Ansys Workbench and SolidWorks, and check that both licenses
+   work.** A license problem found now is fixed in minutes by a teaching
+   assistant.
+4. **Import the start file into a Static Structural analysis and generate the
+   default mesh.** The geometry is given, so the time goes to the steps every
+   model has: mesh, supports, loads and results.
+5. **Fix the whole end face nearer the hole (region A).** It stands in for the
+   wall the bracket is welded or bolted to. Fixing one edge instead puts the
+   whole reaction on a line and creates a stress the bracket does not have.
+6. **Apply 100 N perpendicular to the plate on the far end face (region D),
+   entered as components: $-100$ N in $z$.** Components make the direction
+   explicit: in the start file $z$ is normal to the plate, so the arrow points
+   out of the plate's plane, downward.
+7. **Solve for the equivalent (von Mises) stress and the total deformation.**
+   The von Mises stress combines the stress components at a point into one
+   number; on the top face, away from the hole and the support, it equals the
+   bending stress.
+8. **Probe the stress at point 2 and the deflection at point 3, then probe
+   around the edge of the hole (region B) on the top face (region C).** Points
+   2 and 3 have hand values above, and a point 2 reading outside 17.5 to
+   20.0 MPa means a unit, a face or a direction is wrong. Where you read point 1 at the hole is the
+   decision below.
+9. **Note the largest stress on the plot and where it sits, then play the
+   deformation animation.** The largest number on the plot is part of the
+   decision. The animation enlarges the deflection by a display scale factor;
+   the real movement is a fraction of a millimeter.
+10. **Optional, if your pair finishes early: refine the mesh on the fixed end
+    face and at the hole (regions A and B) to 0.5 mm and then to 0.25 mm,
+    solving each time, and watch which numbers move.** A number that keeps
+    growing as the elements get smaller belongs to the mesh, not to the part;
+    one that settles belongs to the part.
+11. **Form your teardown team and read the product requirements together.**
+    A team is four or five students from the same lab section, because the
+    project labs meet by section.
+12. **Fill in your results file, commit it, and submit** (below).
 
-1. (2 min) A teaching assistant (TA) or the instructor covers lab logistics: two sections run the same lab each week; finite element analysis (FEA) labs are worked **in pairs at adjacent stations** with **one writeup per pair**; writeups are due 5:00 pm the following Wednesday. From Lab 2 onward each writeup closes with an exit question you answer individually.
+## The decision you make: where to read the stress at the hole
 
-Everything you produce this semester lives in the repository created for you, and you link to it from each Canvas submission.
+The nominal stress at the hole is 53.6 MPa, and the stress at its edge is
+higher by the factor $K_t$. The model gives a different stress at every point
+around the hole and through the thickness, and its largest stress can sit
+where the support or the load is applied. Choose where you read point 1 and
+defend it in one or two sentences in your results file, saying why the
+largest stress on the plot is or is not the stress at the hole. Use these
+criteria:
 
-2. Accept your organization invite and open your repository. The invite goes to the address tied to your GitHub account; if you can't find the email, go to <https://github.com/settings/organizations> instead.
+- **On the section the hand value describes.** The 53.6 MPa is a bending
+  stress on the top face of the section through the hole. Probe around the
+  edge of the hole on that face and say where the stress is largest.
+- **Where the model matches the real part.** The model joins the plate to a
+  rigid wall at a perfectly sharp corner, where a real bracket has a weld or
+  a radius, and it spreads the load evenly over the end face. The hole is
+  modeled as it would be made.
+- **Independent of the mesh, if your pair ran the optional refinement (step 10
+  here, step 18 in the tutorial).** A number that keeps
+  growing as the elements get smaller belongs to the mesh; say which of point 1
+  and the plot's largest stress settled.
 
-    *If you missed Wednesday's A0 Part 1 deadline, or your invite never arrived, tell a TA now.* Submit Part 1 on Canvas and a TA can invite you and create your repository during this session. Today's start file is also readable from the [public template](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab01-onboarding-bracket.step) while that is sorted out.
+The points are for the place you choose and the reasons you give.
 
-3. Post your first **`@claude` ping** in your repository: open an issue and ask it something real, for example to explain one of the files it finds there. This is the supported work time for **A0 Part 2**, due **Fri Sep 11, 5:00 pm**; whatever isn't finished in the session, finish on your own before then.
+## Deliverable (required)
 
-4. Commit your first file. Open the `labs/lab-01/` folder in your repository: everything you hand in this semester goes into folders like this one, through **Add file** on github.com, with no git install needed. Use **Add file → Create new file** to commit `labs/lab-01/results-<netid>.md` containing one line, your name and the date (Thu Sep 3). At the end of the session you paste your Table 6-1 numbers into this same file (step 21). In later labs the prediction you commit at the start of a session goes in the same way.
+Each student hands in their own, due the day of the lab at the time listed
+on the [Week 1 page](index.md). There is no
+report for Lab 1: reports start with [Lab 2](../week-02/lab-2.md), in the
+[lab report format](../../labs/lab-writeup-rubric.md).
 
-5. Download the start file: in your repository open the `labs/geometry/` folder, click [`lab01-onboarding-bracket.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab01-onboarding-bracket.step), and use the **Download raw file** button. Save it to your working folder on your network home directory.
+- **`labs/lab-01/results-<netid>.md`** in your own course repository (if the
+  folder's README says nothing has to go there, this page replaces it),
+  committed in the session, with: the stress at point 1 and where you read
+  it, the stress at point 2 and the deflection at point 3, each with its
+  unit; the largest stress on the plot and where it sits; and your sentences
+  on the decision. If you ran step 10, add what point 1 and the largest
+  stress read on the refined mesh (optional). End with one line on AI use:
+  what you asked an AI tool and what you used, or "None", as the
+  [AI-use policy](../../course/ai-use-policy.md) asks of lab work.
+- **The Lab 1 submission**, where the course collects assignments (Canvas at
+  BYU): the link to your course repository, and the same numbers and
+  sentences.
 
-    If you cannot open your repository yet, use this direct link for this session only: [`lab01-onboarding-bracket.step` from the public template](https://github.com/ME-EN-372/me-en-372-student-template/raw/main/labs/geometry/lab01-onboarding-bracket.step). It is the same file. You still owe A0 Part 2, so tell a TA and get your repository sorted before you leave.
+| Scoring (10 points, graded for accuracy) | Points |
+|---|---:|
+| The link to your course repository, and it opens | 2 |
+| `labs/lab-01/results-<netid>.md` committed during the session (the first commit, in step 1, counts) | 2 |
+| Points 1, 2 and 3, each with its unit and in the range a correctly set-up model gives: point 2 from 17.5 to 20.0 MPa, point 3 from 0.40 to 0.43 mm, point 1 at the place you chose (1 point each); and the decision: where you read point 1 and where the plot's largest stress sits, with reasons that meet the criteria (3 points) | 6 |
 
-### Launch Ansys and check licenses (15-18 min)
-
-6. Log in. Launch **Ansys Workbench** and confirm it reaches the Project Schematic without a license error. Launch **SolidWorks** and confirm it opens a new part. Tick both rows on the session checklist in §6.
-7. If a license fails, raise a hand right away rather than retrying on your own. A teaching assistant (TA) has the license-server checklist (see Instructor Notes).
-
-### Build the bracket model (18-30 min, in pairs)
-
-8. In Workbench, find **Static Structural** in the Toolbox panel on the left and double-click it. A system block appears on the Project Schematic. (Engineering Data already defaults to structural steel, the §3 material, so there is nothing to change there.)
-9. In that block, right-click **Geometry → Import Geometry → Browse**, and pick the STEP file you downloaded in step 5.
-10. Double-click **Model** in the same block. **Mechanical** opens in its own window; it takes a few seconds.
-11. Click **Mesh** in the outline tree on the left, then **Generate Mesh** on the ribbon. The part fills with elements.
-12. Fixed support: click **Static Structural** in the tree, then **Supports → Fixed Support** on the ribbon. Click the 40 mm × 6 mm end **face** nearer the hole (region A on the drawing) so it highlights, then in the details panel at the bottom left click **Geometry → Apply**. The whole face, not one of its edges: fixing a single edge concentrates the entire reaction onto a line and invents a stress that has nothing to do with the bracket.
-13. Load: with **Static Structural** still selected, choose **Loads → Force** on the ribbon. Click the end **face** at the far end (region D), click **Geometry → Apply**, then set **Define By: Components** and enter **−100 N** in the component perpendicular to the plate's large flat face (check the axis triad in the corner; the force arrow on the model should point down, out of the plate's plane). Components rather than a magnitude, so the direction is explicit.
-
-### Solve, then read stress and deformation (30-43 min)
-
-14. Results: right-click **Solution** in the tree, then **Insert → Stress → Equivalent (von Mises)**. Right-click **Solution** again, then **Insert → Deformation → Total**.
-15. Click **Solve**. It should finish in seconds. If it is still running after a minute, or a red error marker appears in the tree, stop and get a teaching assistant (TA): something in the setup is wrong, and waiting will not fix it.
-16. Fill in the three graded rows of Table 6-1, which is on the tutorial's data page and goes into the Canvas lab writeup submission before you leave. Its three graded rows are the probe points **1**, **2**, **3** on the §3 drawing:
-
-    | Quantity | Units |
-    |---|---|
-    | Von Mises stress at probe point 1 (hole edge, at the **flank** where it meets the top face, 90 degrees around from the support side, region B on the drawing) | MPa |
-    | Von Mises stress at probe point 2 (top face, on the centerline, 75 mm from the support) | MPa |
-    | Total deformation at probe point 3 (center of the loaded end face) | mm |
-
-    For the two stress rows, open the von Mises result, use **Probe**, and click the drawn point; for the deflection row, probe the Total Deformation result at point 3. Do not copy the legend maximum into a graded row.
-17. Fill the two diagnostic rows. Read the **Max** annotation on the von Mises plot and record the value and the region letter it sits in. Then click **Total Deformation** in the tree and press the **Play** button on the animation bar under the graph. The part flexes on screen; the number next to the deformed shape is a display scale factor, not a real movement. Record that factor. The real part moves fractions of a millimeter.
-18. *(Optional, if your pair finishes early.)* **Refine and watch.** Click **Mesh**, set **Element Size** to half its current value, **Generate Mesh**, and **Solve** again. Watch three numbers: the global maximum, the probe at point 1, and the tip deflection. Two of them barely move; one climbs. Record what the global maximum did in the optional row of Table 6-1.
-
-### Teardown teams, then wrap up (43-50 min)
-
-19. **Form your teardown team**: 4 to 5 students, within this lab section. Register it in Canvas Groups: in the group set "Teardown project teams", every member joins the same empty group whose name starts with your section, for example "Section 001 Team 03". To team up with someone in the other lab section, one of you switches sections in the first two weeks; a team cannot span sections.
-20. Open the **[product-selection criteria sheet](../../project/handouts/product-selection-criteria-sheet.pdf)** as a team. It lists the four requirements for the product your team will buy; the same table is in your repository as `project/p1-selection.md`, and P1 (that file completed, plus a selection memo) is due **Fri Sep 18, 5 pm**. Nothing is opened in this session.
-
-    **Before you shop, read the energy-isolation procedure** in the design-project brief: once you begin taking the product apart, it is never powered again, and a cordless tool's battery counts.
-21. Paste your Table 6-1 numbers into the `labs/lab-01/results-<netid>.md` file you committed in step 4 (open the file in the browser and use the pencil icon to edit it), and check that the file displays. Then submit the Lab 1 writeup submission on Canvas before you leave. The submission collects your Table 6-1 numbers, a sentence or two of feedback (unscored), and the link to your repository.
-
----
-
-## 6 · Data Tables
-
-### Table 6-1: Demo-model results (one per pair)
-
-**Graded rows.** Each is a probe at a numbered point on the §3 drawing, and each has a converged value that a finer mesh will not move by much.
-
-| Quantity | Value | Units |
-|---|---:|---|
-| Von Mises stress at probe point 1 (hole edge, at the **flank** where it meets the top face, 90 degrees around from the support side, region B on the drawing) | | MPa |
-| Von Mises stress at probe point 2 (top face, on the centerline, 75 mm from the support) | | MPa |
-| Total deformation at probe point 3 (center of the loaded end face) | | mm |
-
-**Diagnostic rows, recorded but not graded on value.**
-
-| Quantity | Value | Units |
-|---|---:|---|
-| Global max von Mises reported by the legend | | MPa |
-| Region the global max sits in (A/B/C/D) | |  |
-| Global max after the optional refinement (step 18; leave blank if you did not run it) | | MPa |
-
-### Session checklist (tick as you go; you report these on the Canvas lab writeup submission)
-
-| Item | Done |
-|---|---|
-| CAEDM login works; files saved to network home directory | |
-| Ansys Workbench launches, license OK | |
-| SolidWorks launches, license OK | |
-| Org invite accepted and course repository opened (A0 Part 2) | |
-| `labs/lab-01/results-<netid>.md` committed (step 4) and carrying your numbers (step 21) | |
-| Demo model opened, solved, Table 6-1 recorded | |
-
----
-
-## 7 · Analysis (discuss in pairs; jot two-sentence answers on the Canvas lab writeup submission)
-
-These two are discussion prompts; jot your answers on the same Canvas lab writeup submission.
-
-**A-1.** Look at your von Mises plot. In one or two sentences, explain where the highest trustworthy stress sits, using the two competing effects: bending moment growing toward the support versus the net-section loss and stress concentration at the hole. (The legend maximum at the fixed support is not the answer; §3 says why.)
-
-**A-2.** The animation in step 17 showed the part swinging visibly, and Table 6-1 says the free end really moved a fraction of a millimeter. Write down both numbers, the display scale factor and the probe-3 deflection, and say in one sentence what the scale factor is for.
-
----
-
-## 8 · Deliverables
-
-- **In your course repository, in the session (required):** `labs/lab-01/results-<netid>.md`, committed in step 4 during the GitHub block and carrying your Table 6-1 numbers by the end of the session (step 21).
-- **On Canvas, before you leave (required):** the Lab 1 writeup submission, which collects both blocks of Table 6-1, a sentence or two of feedback, and the link to your repository.
-- **Reflection (last 2 minutes, unscored):** a sentence or two of feedback on the session.
-
----
-
-## 9 · Wrap-up / Debrief Prompts (instructor-led)
-
-- Ask the room where they expected the peak stress before the solve. Hands usually split between the fixed end (A) and the hole (B). Both instincts are right about the physics, and the question is which effect wins where the answer is trustworthy; worth saying in the debrief even without a tally.
-- The legend maximum deserves one minute out loud: it sits at a zero-radius restraint and climbs without limit as the mesh refines (run the step 18 refinement from the front if no pair ran it). The climbing number is not the software failing, it is the model having no finite answer there, and the fix is to read something else, not to stop refining.
-- From Lab 2 onward, every FEA lab adds the other half of today's pattern: **write down a prediction, run the model, reconcile against a hand number.** Today was deliberately software-only, so the click path is proven before the reconciliation habit starts.
-- The track ahead: chalk in torsion (Th Sep 10), shear versus bending in a beam, mesh convergence, combined loading, shafts with keyways, pressure vessels, bolted joints, buckling, each timed to land beside the matching lecture topic.
-- Teardown teams: DI visit window opens Wed Sep 9; plan your trip and the department-card checkout early.
-
----
-
+<!-- shigley-links -->
+[S19-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/622[data-uuid-320ba27ce8ad4f548ad4022ed77f0b0d]!/4
+[S3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4
+[S3-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4
+[TA-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]
+[TA-15]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]
