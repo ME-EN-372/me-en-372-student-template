@@ -2,7 +2,7 @@
 
 Answer these five analysis questions in your worksheet file,
 [`scratch/ruler-buckling.md`](https://github.com/ME-EN-372/me-en-372-student-template/tree/main/scratch) in one partner's repository (the
-[worksheet layout](ruler-buckling-worksheet.pdf) shows a table and answer space
+[worksheet layout](worksheet/ruler-buckling-worksheet.html) shows a table and answer space
 for each). Each pair commits the file before the end of class.
 
 **A-1.** Compute the **observed** $P_{\mathrm{cr}}$ ratios using your

@@ -5,9 +5,8 @@
 **Duration:** 50 min (computer lab, projector) &nbsp;|&nbsp; **Format:** individual designs brought in, team argument in the room
 **Deliverable:** your own one-page design, plus your team's chosen design with the reasoning that chose it
 
-> **This is a draft option, not the scheduled Lab 14.** It came out of a
-> conversation with Victoria (issue No. 169) and is written up so it can be
-> compared against the showcase-and-wrap lab that currently holds this slot.
+> **This is a draft option, not the scheduled Lab 14.** It is written up so
+> it can be compared against the showcase-and-wrap lab that currently holds this slot.
 > Nothing about it is on Canvas and nothing about it is scheduled. The
 > instructor decides whether it runs, and if it does, what it replaces.
 
@@ -108,9 +107,8 @@ These are the reasons this is a draft rather than a proposal:
 2. **Is 300 lb at two points the right requirement**, or should the number
    come from the student's own body weight with a stated factor? The second
    is a better engineering question and a worse fairness question.
-3. **Does anything get built?** Victoria's note says "it's yours to keep at
-   the end of the course", which is a strong motivator and a real budget
-   line. The version above deliberately does not build, so that the argument
+3. **Does anything get built?** A bar the student keeps at the end of the
+   course is a strong motivator and a real budget line. The version above deliberately does not build, so that the argument
    is about reasoning rather than about who owns a drill.
 4. **Where does the AI disclosure sit** relative to the L4 policy? This asks
    for more detail than a normal homework disclosure, on purpose, and that
@@ -118,10 +116,9 @@ These are the reasons this is a draft rather than a proposal:
 
 ## 8 · Cross-references
 
-- Source: issue No. 169, notes from a conversation with Victoria.
 - Currently scheduled in this slot: [`thursday-labs/lab-14-showcase-fea-wrap.md`](../weeks/week-14/lab-14.md).
 - AI-use policy and disclosure format: L4, Fri Sep 11.
-- The other ideas in the same conversation, not drafted here: weight-restricted
+- Other ideas, not drafted here: weight-restricted
   design as an FEA exercise, video stabilisation for the showcase footage, and
   the observation that extra credit for reassembly may push teams away from
   complex machines.
