@@ -38,9 +38,9 @@ first** with a hand calculation, then load to failure and compete on
 - Practical Engineering, *"Why Do Columns Buckle?"*
 
 Sibling buckling tutorials: the whole-class
-[PVC Pipe Buckling demo](/pvc-pipe-buckling/)
+<a href="/pvc-pipe-buckling/">PVC Pipe Buckling demo</a>
 and the quantitative
-[Ruler Column Buckling lab](/ruler-buckling/)
+<a href="/ruler-buckling/">Ruler Column Buckling lab</a>
 (all four Euler end conditions).
 
 

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Runtime test: PyScript on MicroPython</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.js"></script>
+</head>
+<body>
+<p id="out">Loading.</p>
+<!-- MicroPython lacks itertools.combinations and some typing syntax, so the
+     shaft generator is restated here in the subset it runs. -->
+<script type="mpy">
+import js
+from pyscript import document
+M32 = 0xFFFFFFFF
+def mulberry32(a):
+    st = [a & M32]
+    def nxt():
+        a = (st[0] + 0x6D2B79F5) & M32
+        st[0] = a
+        t = ((a ^ (a >> 15)) * (1 | a)) & M32
+        t = ((t + (((t ^ (t >> 7)) * (61 | t)) & M32)) & M32) ^ t
+        return (t ^ (t >> 14)) & M32
+    return nxt
+def separated(vs, pct):
+    for i in range(len(vs)):
+        for j in range(i + 1, len(vs)):
+            if 100 * abs(vs[i] - vs[j]) < pct * max(abs(vs[i]), abs(vs[j])):
+                return False
+    return True
+def shaft(p):
+    r = mulberry32((p * 2654435761 + 0x5EED0B) % 4294967296)
+    pick = lambda seq: seq[r() % len(seq)]
+    for tries in range(1, 200):
+        L = pick([300, 350, 400, 450, 500, 600])
+        a = L * pick([15, 20, 25, 30, 35]) / 100
+        b = L * pick([55, 60, 65, 70, 75, 80, 85]) / 100
+        F1 = pick(list(range(600, 3001, 200)))
+        F2 = pick(list(range(600, 3001, 200)))
+        ra, rb = F1 * (L - a) + F2 * (L - b), F1 * a + F2 * b
+        m1, m2 = ra * a, rb * (L - b)
+        cra = [2 * ra, 2 * rb, (F1 + F2) * L, 2 * (F1 + F2) * L, 2 * F1 * (L - a)]
+        cm = [max(m1, m2), min(m1, m2), rb * a, ra * (L - b), F1 * a * L, F2 * (L - b) * L]
+        if 10 * abs(m1 - m2) >= max(m1, m2) and separated(cra, 4) and separated(cm, 4):
+            return ra / (L * 1000), max(m1, m2) / (L * 1000)
+RA, M = shaft(1234)
+document.getElementById("out").innerText = "R_A = %.3f kN, largest M = %.1f N m" % (RA, M)
+js.window.__ready = js.performance.now()
+</script>
+</body></html>

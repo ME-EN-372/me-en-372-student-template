@@ -9,9 +9,9 @@ from; the course itself is kept off it.)
 To teach from it:
 
 1. **Fork the repository** with all branches, and work on `open-course`. To
-   publish your copy, move `open-course/pages-workflow.yml` to
-   `.github/workflows/pages.yml` and turn on GitHub Pages (Settings, Pages,
-   Source: GitHub Actions).
+   publish your copy, turn on GitHub Pages (Settings, Pages, Source: GitHub
+   Actions) and let the `github-pages` environment deploy from `open-course`.
+   `.github/workflows/pages.yml` does the rest.
 2. **Edit the markdown.** Each week is a folder under `docs/weeks/`. Pages,
    homework, keys and lab handouts are markdown with LaTeX math, so they render
    on GitHub and on the site alike. Revised weeks keep their meeting days and
