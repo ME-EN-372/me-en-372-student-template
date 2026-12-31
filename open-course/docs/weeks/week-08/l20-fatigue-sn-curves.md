@@ -168,8 +168,8 @@ wagon rests on a bearing outboard of each wheel, 60 mm outside the wheel's
 contact with the rail. Loaded, one axle carries 6.0 kN, shared equally by its
 two bearings. The axle is machined AISI 1040 cold-drawn steel:
 $S_{ut} = 590$ MPa, $S_y = 490$ MPa ([Table A-20, p. 1074][TA-20]). Its body
-between the wheels is 20 mm in diameter, with $S_e = 203$ MPa (Lecture 21,
-Example 2, finds it) and $f = 0.871$. The wheels are 125 mm in diameter.
+between the wheels is 20 mm in diameter, with $S_e = 203$ MPa ([Lecture 21,
+Example 2](l21-marin-notch.md#example-2-the-wheel-seat-fillet-of-the-ballast-wagon-axle) finds it) and $f = 0.871$. The wheels are 125 mm in diameter.
 
 **Find.** The life of the axle body, in revolutions and in kilometers of
 loaded running.

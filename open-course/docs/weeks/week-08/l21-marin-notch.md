@@ -15,7 +15,7 @@ specimen, $S_e' = 0.5\,S_{ut}$, and used a part's endurance limit $S_e$ as a
 given. From [Week 3](../week-03/index.md) you know the stress-concentration
 factor $K_t$ of a hole, fillet or groove ([Shigley §3-13, p. 136][S3-13], with
 the charts in [Table A-15, p. 1060][TA-15]), and from
-[Lecture 19](../week-07/index.md) in Week 7 that a ductile part under one
+[Lecture 19](../week-07/l19-choosing-a-theory.md) in Week 7 that a ductile part under one
 static load can ignore it, because the metal at the notch
 yields and passes the load to its neighbors ([§5-2, p. 257][S5-2]). This
 lecture finds $S_e$ for a real part, and shows that in fatigue the notch
