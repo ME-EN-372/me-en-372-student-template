@@ -21,9 +21,9 @@ python tools/check_open_course.py   # page and ledger checks; must report 0 erro
 mkdocs serve                        # the site, at http://127.0.0.1:8000/
 ```
 
-The step-by-step tutorials are built separately. Each folder in
-`gitbuilding/` is one GitBuilding project: run `gitbuilding build-html` inside
-it to build it, or `gitbuilding serve` to preview it. The script that builds
+The step-by-step tutorials are built separately. Each tutorial,
+`gitbuilding/<slug>/`, is one GitBuilding project: run `gitbuilding build-html`
+inside its folder to build it, or `gitbuilding serve` to preview it. The script that builds
 them all into one site, `gitbuilding/build_site.py` (called by
 [`pages-workflow.yml`](pages-workflow.yml)), imports a helper module,
 `scripts/math_markdown.py`, that is not in the open copy yet.

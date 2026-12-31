@@ -139,7 +139,8 @@ only with the data that determination allows.]**
 
 # AI usage disclosure
 
-This section follows the Open Journals AI policy [@jossai].
+Generative AI drafted most of the course materials and this paper. This
+section follows the Open Journals AI policy [@jossai].
 
 - **Course materials.** Claude models from Anthropic, in Claude Code and its
   GitHub Action, drafted most of the lecture pages and presentations, homework

@@ -25,9 +25,9 @@ model week ([`docs/weeks/week-02/`](docs/weeks/week-02/index.md), with its
    template). Name the branch after the work, for example
    `revise/weeks-03-05`. From outside the course team, fork the repository
    with all its branches first.
-2. Change only the files your task names. Two pull requests never edit the
-   same file; if you need a change in a file someone else owns, say so in your
-   pull request instead.
+2. Change only the files your task names (from outside the team, the pages
+   your fix needs). Two pull requests never edit the same file; if you need a
+   change in a file someone else owns, say so in your pull request instead.
 3. Update your pages' rows in the review ledger, `ledger/` (below).
 4. Run `python open-course/tools/check_open_course.py` and fix every error.
    Build the site with `mkdocs build -f open-course/mkdocs.yml` and fix any
