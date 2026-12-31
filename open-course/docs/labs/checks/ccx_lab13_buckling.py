@@ -24,9 +24,22 @@ twists it about its axis) and its number of half-waves (pinned) or
 quarter-waves (fixed-free), and prints the hand (Euler) values beside
 CalculiX.
 
+Optional bowed beam (--bowed): the pinned beam with every node moved
+A0 sin(pi z / l) along x (the 2 mm bow of lab13-ibeam-bowed.step), loaded to
+5000 N in 20 equal increments with large deflection on (NLGEOM). Each end face
+is tied to a rigid end plate pinned at its center (*RIGID BODY): the plate's
+center is held in x and y (and z at the base), the base plate cannot turn
+about z, and the 5000 N force acts at the top plate's center. Holding every
+end-face node sideways, as the eigenvalue runs do, keeps the end faces from
+turning freely once their rotation is no longer small, and makes the beam too
+stiff near the eigenvalue load. The script prints the added sideways
+deflection at mid-length against the small-deflection formula
+a0 (P/P_cr) / (1 - P/P_cr), and the load at which it reaches 10 mm.
+
 Run:  python ccx_lab13_buckling.py              # 4 mm mesh, both cases, 20 modes
       python ccx_lab13_buckling.py --study      # also 8 and 2 mm along the length,
                                                 # and a finer section (about 8 min)
+      python ccx_lab13_buckling.py --bowed      # the optional bowed beam (about 2.5 min)
 CalculiX: environment variable CCX, else `ccx` on the PATH (on Ubuntu,
 `sudo apt-get install -y calculix-ccx`). It runs on one thread
 (OMP_NUM_THREADS=1), as every course check does.
@@ -53,6 +66,9 @@ L = 1000.0      # length, along z
 E = 200_000.0
 NU = 0.3
 F_REF = 1.0     # reference axial force, N
+A0 = 2.0        # bow at mid-length of the optional bowed beam, along x (mm)
+P_BOWED = 5000.0  # largest load of the bowed run, N, reached in N_INC equal steps
+N_INC = 20
 
 CCX = os.environ.get("CCX") or shutil.which("ccx") or "ccx"
 RUN_ROOT = Path(tempfile.gettempdir()) / "ccx-lab13-buckling"
@@ -225,9 +241,10 @@ def read_modes(path, n_nodes):
 
 def count_extrema(values):
     """Interior extrema of a sampled curve: sign changes of its slope, with
-    slopes below 0.1 percent of the largest ignored as round-off."""
+    slopes below 2 percent of the largest ignored (near an extremum the slope
+    is small anyway, and a small wiggle at a loaded free end is not a wave)."""
     d = np.diff(values)
-    d = d[np.abs(d) > 1e-3 * np.abs(d).max()]
+    d = d[np.abs(d) > 0.02 * np.abs(d).max()]
     return int(np.sum(np.sign(d[1:]) != np.sign(d[:-1])))
 
 
@@ -274,17 +291,93 @@ def run_case(case, nx, nt, nw, nz, n_modes, tag):
                 factors=factors, shapes=shapes)
 
 
+def run_bowed(nz=100):
+    """Large-deflection static run of the bowed beam (see the module notes).
+    Returns [(load in N, added sideways deflection at mid-length in mm)]."""
+    nodes, conn, keys, centroid, _ = build_mesh(3, 1, 4, nz)
+    nodes = nodes.copy()
+    nodes[:, 0] += A0 * np.sin(np.pi * nodes[:, 2] / L)
+    n = len(nodes)
+    iz_top = keys[:, 2].max()
+    ix0, iy0 = centroid
+    mid = np.where((keys[:, 0] == ix0) & (keys[:, 1] == iy0) & (keys[:, 2] == iz_top // 2))[0]
+    if len(mid) != 1:
+        raise SystemExit("no node at the centroid of mid-length; use an even number of layers")
+    run_dir = RUN_ROOT / f"bowed-nz{nz}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    with open(run_dir / "lab13.inp", "w") as f:
+        f.write("*HEADING\nLab 13 bowed I-beam, pinned, large deflection\n*NODE, NSET=NALL\n")
+        for i, (x, y, z) in enumerate(nodes, 1):
+            f.write(f"{i}, {x:.9g}, {y:.9g}, {z:.9g}\n")
+        # reference and rotation nodes of the two end plates
+        f.write(f"{n + 1}, 0, 0, 0\n{n + 2}, 0, 0, 0\n{n + 3}, 0, 0, {L:g}\n{n + 4}, 0, 0, {L:g}\n")
+        f.write("*ELEMENT, TYPE=C3D20R, ELSET=EALL\n")
+        for e, c in enumerate(conn, 1):
+            vals = [e] + list(c)
+            f.write(", ".join(str(v) for v in vals[:16]) + ",\n")
+            f.write(", ".join(str(v) for v in vals[16:]) + "\n")
+        for name, ids in (("BASE", np.where(keys[:, 2] == 0)[0] + 1),
+                          ("TOP", np.where(keys[:, 2] == iz_top)[0] + 1), ("MID", mid + 1)):
+            f.write(f"*NSET, NSET={name}\n")
+            for a in range(0, len(ids), 12):
+                f.write(", ".join(str(int(v)) for v in ids[a:a + 12]) + "\n")
+        f.write("*MATERIAL, NAME=STEEL\n*ELASTIC\n" + f"{E:.6g}, {NU}\n")
+        f.write("*SOLID SECTION, ELSET=EALL, MATERIAL=STEEL\n")
+        f.write(f"*RIGID BODY, NSET=BASE, REF NODE={n + 1}, ROT NODE={n + 2}\n")
+        f.write(f"*RIGID BODY, NSET=TOP, REF NODE={n + 3}, ROT NODE={n + 4}\n")
+        f.write(f"*BOUNDARY\n{n + 1}, 1, 3\n{n + 2}, 3, 3\n{n + 3}, 1, 2\n")
+        f.write(f"*STEP, NLGEOM, INC=1000\n*STATIC, DIRECT\n{1 / N_INC:g}, 1.0\n")
+        f.write(f"*CLOAD\n{n + 3}, 3, {-P_BOWED:g}\n*NODE PRINT, NSET=MID\nU\n*END STEP\n")
+    t0 = time.time()
+    with open(run_dir / "ccx.log", "w") as log:
+        proc = subprocess.run([CCX, "-i", "lab13"], cwd=run_dir, env=ccx_env(),
+                              stdout=log, stderr=subprocess.STDOUT)
+    if proc.returncode != 0:
+        raise SystemExit(f"ccx failed (exit {proc.returncode}); see {run_dir / 'ccx.log'}")
+    out, text = [], (run_dir / "lab13.dat").read_text().splitlines()
+    for i, line in enumerate(text):
+        if line.strip().startswith("displacements") and "MID" in line:
+            t = float(line.split()[-1])
+            for nxt in text[i + 1:i + 4]:
+                parts = nxt.split()
+                if len(parts) == 4:
+                    out.append((t * P_BOWED, float(parts[1])))
+                    break
+    return out, len(conn), time.time() - t0
+
+
+def bowed_report():
+    area, i_y, _ = section_properties()
+    p_cr = math.pi**2 * E * i_y / L**2
+    rows, n_el, wall = run_bowed()
+    print(f"Bowed beam, a0 = {A0:g} mm: {n_el} C3D20R elements, rigid end plates, ccx {wall:.1f} s")
+    print(f"{'Load (N)':>9}{'P/P_cr':>9}{'CalculiX (mm)':>15}{'formula (mm)':>14}")
+    for load, d in rows:
+        r = load / p_cr
+        print(f"{load:>9.0f}{r:>9.3f}{d:>15.4f}{A0 * r / (1 - r):>14.4f}")
+    for (p1, d1), (p2, d2) in zip(rows[:-1], rows[1:]):
+        if d1 < 10.0 <= d2:
+            print(f"Added deflection reaches 10 mm at {p1 + (p2 - p1) * (10 - d1) / (d2 - d1):.0f} N "
+                  f"(straight line between increments); the formula gives "
+                  f"{p_cr * 10 / (10 + A0):.0f} N, 5/6 of P_cr = {p_cr:.1f} N")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--study", action="store_true",
                     help="also run 8 mm and 2 mm elements along the beam, and a finer section")
     ap.add_argument("--modes", type=int, default=20,
                     help="modes on the 4 mm mesh (the lab asks Ansys for 20)")
+    ap.add_argument("--bowed", action="store_true",
+                    help="run only the optional bowed beam, with large deflection")
     args = ap.parse_args()
 
     if not (shutil.which(CCX) or os.path.isfile(CCX)):
         print("CalculiX not found (set CCX or put ccx on the PATH)")
         return 1
+    if args.bowed:
+        return bowed_report()
 
     area, i_y, i_x = section_properties()
     k_min = math.sqrt(i_y / area)

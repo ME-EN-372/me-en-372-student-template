@@ -22,9 +22,7 @@ one end face; 4 mm elements.
    $I_y = 2\dfrac{(2)(20)^3}{12} + \dfrac{(16)(2)^3}{12} = 2666.7 + 10.7 = 2677\ \text{mm}^4$,
    $I_x = 2\left[\dfrac{(20)(2)^3}{12} + (40)(9)^2\right] + \dfrac{(2)(16)^3}{12} = 6506.7 + 682.7 = 7189\ \text{mm}^4$,
    $k = \sqrt{I_y/A} = \sqrt{2677/112} = 4.89\ \text{mm}$ and $l/k = 204.5$.
-2. $I_y$ governs: of all the bent shapes, the beam takes the one that needs the
-   least load, and bending that moves the beam in $x$ has the smaller second
-   moment of area. With $C = 1$,
+2. $I_y$ governs, for the reason under Figure 1 below. With $C = 1$,
    $P_\text{cr} = \dfrac{\pi^2 (200\,000\ \text{MPa})(2677\ \text{mm}^4)}{(1000\ \text{mm})^2} = 5285\ \text{N}$.
    With $I_x$, the load at which it would bend in $y$ is 14 191 N, larger by
    $I_x/I_y = 2.685$. Two half-waves in $x$ act like a pinned beam half as
@@ -41,10 +39,9 @@ The CalculiX run is [ccx_lab13_buckling.py](../../labs/checks/ccx_lab13_buckling
 and [check_lab13.py](../../labs/checks/check_lab13.py) recomputes every hand
 value on this page and the handout. CalculiX uses quadratic hexahedral elements
 (C3D20R), 4 mm long and one through each wall: 4500 elements and 32 843 nodes.
-Pinned, every node of both end faces is held in $x$ and $y$ and a 1 N
-compressive pressure acts on both end faces; fixed-free, every node of one end
-face is held in $x$, $y$ and $z$ and the pressure acts on the other. With
-elements 8 mm, 4 mm and 2 mm long, and with 4 mm elements and the section
+Pinned, every node of both end faces is held sideways; fixed-free, every node
+of one end face is held in all three directions; a 1 N compressive pressure
+loads the beam. With elements 8 mm, 4 mm and 2 mm long, and with 4 mm elements and the section
 split twice as finely, mode 1 is 5268, 5269, 5268 and 5269 N pinned, and
 1321.4, 1321.7, 1321.4 and 1321.7 N fixed-free.
 
@@ -79,8 +76,7 @@ reasonable.
 **The mesh check.** Any second element size with both first loads earns the
 row. In CalculiX, mode 1 changes by 0.03 percent or less between 8 mm, 4 mm
 and 2 mm elements, so 4 mm is fine enough; an Ansys model should show a change
-well under 1 percent. A report that says so, with the percent change, is
-right.
+well under 1 percent.
 
 ## Figure 1 and the explanation
 
@@ -111,8 +107,8 @@ readable, and an explanation that says:
   million times too large or a thousand times too small. The hand value
   catches it.
 - **Concluding that the beam carries 5.3 kN.** The eigenvalue load is the
-  limit for a perfectly straight, centered beam. A real beam has a bow and an
-  off-center load, bends from the first newton, and fails below it. The
+  limit for a perfectly straight, centered beam; a real beam is bowed and
+  loaded off center, and fails below it. The
   agreement with Euler shows the model solves the same idealized problem as
   the hand formula (verification), not that a real beam holds that load.
 
@@ -123,5 +119,9 @@ deflection at mid-length is close to
 $\delta = a_0 \dfrac{P/P_\text{cr}}{1 - P/P_\text{cr}}$: 0.47 mm at 1000 N,
 2.63 mm at 3000 N and 11.5 mm at 4500 N with $P_\text{cr} = 5285$ N. It
 passes 10 mm at $P/P_\text{cr} = 5/6$, about 4400 N, and grows without limit as
-$P$ approaches $P_\text{cr}$. A model that stops near the eigenvalue load has
-not found a strength; its curve should bend toward that load, not cross it.
+$P$ approaches $P_\text{cr}$. CalculiX with large deflection on (the script's
+`--bowed` run, each end tied to a rigid plate pinned at its center) gives the
+same three deflections to the digits shown, and passes 10 mm at about 4380 N
+read with a straight line between its 250 N steps. A model that stops near the
+eigenvalue load has not found a strength; its curve should bend toward that
+load, not cross it.

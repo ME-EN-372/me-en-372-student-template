@@ -15,8 +15,7 @@ Euler's formula answers.
 [walkthrough video](https://www.youtube.com/watch?v=b6orsvT_oVQ) (about 8
 minutes) and work the hand calculations below. Every click is in the
 [step-by-step tutorial](../../lab-13-buckling-fea/index.html); this page says
-what to do and why. Lab 13 meets in [Week 14](../week-14/index.md), after the
-Thanksgiving week.
+what to do and why. Lab 13 meets in [Week 14](../week-14/index.md).
 
 **Background (optional):** Shigley covers Euler columns and their end
 conditions in [§4-12, p. 218][S4-12], the limit of Euler's formula in

@@ -296,6 +296,21 @@ def bowed_fd(P, n=2000):
 for P in (1000, 3000, 4500):
     second(f"Bow at {P} N by finite differences (mm)", bowed_fd(P), delta(P), 0.002 * delta(P))
 
+# printed by ccx_lab13_buckling.py --bowed: added deflection at mid-length (mm)
+# with large deflection on, and the load at 10 mm read with a straight line
+# between the 250 N increments
+CCX_BOWED = {1000: 0.4671, 3000: 2.6312, 4250: 8.2541, 4500: 11.5370}
+CCX_BOWED_P10 = 4250 + 250 * (10 - CCX_BOWED[4250]) / (CCX_BOWED[4500] - CCX_BOWED[4250])
+check("Bow: CalculiX at 1000 N, same digits (mm)", KEY, "{1 - P/P_\\text{cr}}$: 0.47 mm at 1000 N,", 0.47, CCX_BOWED[1000], 2)
+check("Bow: CalculiX at 3000 N, same digits (mm)", KEY, "2.63 mm at 3000 N and 11.5 mm at 4500 N", 2.63, CCX_BOWED[3000], 2)
+check("Bow: CalculiX at 4500 N, same digits (mm)", KEY, "2.63 mm at 3000 N and 11.5 mm at 4500 N", 11.5, CCX_BOWED[4500], 1)
+check("Bow: CalculiX passes 10 mm at about 4380 N", KEY, "same three deflections to the digits shown, and passes 10 mm at about 4380 N",
+      4380, CCX_BOWED_P10, -1)
+text("Bow: 250 N steps", KEY, "read with a straight line between its 250 N steps. A model that stops near the")
+second("Bow: 250 N steps are 5000 N in 20", 5000 / 20, 250, 0)
+for P in (1000, 3000, 4500):
+    second(f"Bow: CalculiX within 1 percent of the formula at {P} N", abs(pct(CCX_BOWED[P], delta(P))) < 1, True, 0)
+
 # ---------------------------------------------------------- optional CalculiX
 if "--ccx" in sys.argv:
     sys.dont_write_bytecode = True
