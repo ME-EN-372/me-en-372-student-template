@@ -513,6 +513,19 @@ read, and its fixes merged in #36 (0a3e342, 20:40).
     ways: the decks that load a pieces script and the decks that hold a
     data-piece element).
 
+  - 21:05: deck credit lines merged into part-9 (merge d884548 of
+    `campaign-17/credits` 23be19c): 183 slides in 32 decks now credit
+    their figure (STYLE rule 4). 71 name the script. The other 112 say
+    "Course figure." because no script in the repository (any branch or
+    history) writes those PNG build frames: 279 frames in L3, L4, L8 to
+    L13, L20 to L28 and L36 to L40, all carrying Matplotlib metadata. The
+    scripts that drew them were never committed; ask the instructor
+    whether they exist. Credits inside a piece's no-script fallback are
+    `<div class="credit">`. Helper's checks: no overflow before or after
+    in the 32 decks, every check_weekNN.py and test_weekNN_pieces.py
+    passing, check_tree 0 errors and 0 broken links, contact sheets of
+    nine decks; I looked at L27's.
+
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
 Credentials: the app token (`gh` default, and the token in the remote URL)
@@ -528,8 +541,9 @@ rebuild the site. Tools: set them up from `campaign/17/tools/README.md`.
    - The live site was last built at 20:45 Dec 31, from a hand-started
      Pages run, and shows #36.
    - Check `campaign-17/part-9`: it starts from open-course at 0a3e342
-     and has the notation h bullet, L36 "Week 14", and the deck credit
-     lines if `campaign-17/credits` merged (see the log).
+     and has the notation h bullet, L36 "Week 14", the paper's count of
+     presentations with pieces, and the deck credit lines (see the log for
+     its last full check).
    - Open part-9 as a PR to open-course with the app token, and set its
      ledger rows to the new PR with `ledger_touch.py <wt> <PR number>`
      (they point at the branch for now).
