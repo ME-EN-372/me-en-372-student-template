@@ -1,12 +1,23 @@
+# Citation metadata for the open course (Citation File Format 1.2.0).
+# TO CONFIRM (instructor): the author list and affiliations. The licenses are
+# PROPOSED until BYU confirms them (see LICENSE-CONTENT.md and LICENSE-CODE.md).
 cff-version: 1.2.0
 message: "If you reuse these course materials, please cite them as below."
 title: "ME EN 372 Machine Design: open course materials"
+abstract: >-
+  Lectures, homework keys, finite element labs with step-by-step tutorials and
+  keys, and a product teardown project from ME EN 372 (Mechanical System
+  Design Fundamentals), a junior machine design course at Brigham Young
+  University that follows Shigley's Mechanical Engineering Design. Published
+  in two editions: as taught in Fall 2026, and revised page by page.
 type: dataset
 authors:
   - family-names: Baird
     given-names: Sterling G.
     affiliation: Brigham Young University
-license: CC-BY-4.0
+license:
+  - CC-BY-4.0
+  - MIT
 repository-code: "https://github.com/ME-EN-372/me-en-372-student-template/tree/open-course/open-course"
 url: "https://me-en-372.github.io/me-en-372-student-template/"
 keywords:
@@ -14,3 +25,4 @@ keywords:
   - mechanical engineering education
   - open educational resources
   - finite element analysis
+  - product teardown
