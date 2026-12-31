@@ -119,7 +119,7 @@ def desktop(browser, base: str, shots: Path):
     up = ref.belt("up", 300)
     read = text(page, '[data-piece="week02-l3-belt"] .read')
     assert f"RA = {up['RA']:.2f} kN" in read and f"{up['M'][0]:.0f} N·m under pulley 1" in read, read
-    expect(piece.locator(".fb")).to_contain_text("As you predicted: it shrinks from 165 to 105")
+    expect(piece.locator(".fb")).to_contain_text("As you predicted, it shrinks from 165 to 105")
     page.screenshot(path=str(shots / "desktop-l3-belt.png"))
     tab_to(page, "e.type === 'range'")
     for _ in range(5):
@@ -181,7 +181,7 @@ def desktop(browser, base: str, shots: Path):
         page.keyboard.press("ArrowRight")                  # about 1 -> 1.5 -> 2
     tab_to(page, "e.id === 'spread'")
     page.keyboard.press("End")
-    expect(piece.locator(".fb")).to_contain_text("As you predicted: piled gives 40")
+    expect(piece.locator(".fb")).to_contain_text("As you predicted, piled gives 40")
     expect(page.locator("#bookread")).to_contain_text(f"{ref.books(1):.0f} N·m, 0.50 of the piled value")
     page.screenshot(path=str(shots / "desktop-l3-books.png"))
 

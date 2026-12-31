@@ -348,8 +348,8 @@ Deck.piece("week02-l3-belt", function (api) {
     if (!st.prediction) { setFb(fb, null, "Choose an answer to unlock the shaft."); return; }
     if (d === "up" && b === 300) {
       var right = st.prediction === "shrink";
-      setFb(fb, right, (right ? "As you predicted: " : "You predicted it would " + (st.prediction === "grow" ? "grow" : "stay the same") + ". ") +
-        "it shrinks from 165 to 105 N·m. The upward pull takes load off bearing A, and M under pulley 1 is R_A times 0.1 m.");
+      setFb(fb, right, (right ? "As you predicted, it shrinks" : "You predicted it would " + (st.prediction === "grow" ? "grow" : "stay the same") + ". It shrinks") +
+        " from 165 to 105 N·m. The upward pull takes load off bearing A, and M under pulley 1 is R_A times 0.1 m.");
       api.done();
     } else if (d === "down" && b === 300) {
       setFb(fb, null, "The lecture's shaft: 165 N·m under pulley 1. Now turn belt 2 to pull up.");
@@ -618,7 +618,7 @@ Deck.piece("week02-l3-books", function (api) {
     if (!st.prediction) setFb(fb, null, "Choose a ratio to unlock the slider.");
     else if (f === 1) {
       var right = st.prediction === "2";
-      setFb(fb, right, (right ? "As you predicted: " : "You chose " + st.prediction + ". ") + "piled gives 40 N·m and spread end to end gives 20 N·m, a ratio of 2.");
+      setFb(fb, right, (right ? "As you predicted, piled" : "You chose " + st.prediction + ". Piled") + " gives 40 N·m and spread end to end gives 20 N·m, a ratio of 2.");
       api.done();
     } else setFb(fb, null, "Slide to 1.00 to spread the books from end to end.");
   }
