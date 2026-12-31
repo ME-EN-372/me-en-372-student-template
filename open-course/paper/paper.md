@@ -6,13 +6,14 @@
 # ready when JOSE reopens. Before it is submitted:
 #   - the instructor confirms the authors, affiliations and ORCID iDs below;
 #   - BYU confirms the licenses (LICENSE-CONTENT.md and LICENSE-CODE.md are PROPOSED);
-#   - rerun `python open-course/paper/count_course.py`, then update the numbers
-#     and the count date it reports on;
+#   - rerun `python open-course/paper/count_course.py`; on a mismatch, update
+#     the numbers it names and the count date in "Learning objectives and content";
 #   - the authors complete the AI usage disclosure, and add the affirmation it
 #     asks for only if it is true;
 #   - the evaluation placeholder stays as it is unless BYU's IRB has made a
 #     determination on the study;
-#   - the release is archived (for example on Zenodo) and its DOI added.
+#   - the release is archived (for example on Zenodo) and its DOI added;
+#   - the authors add acknowledgements if they want them (no student names).
 title: 'ME EN 372 Machine Design: an open course that pairs hand calculations with finite element models'
 tags:
   - machine design
@@ -49,8 +50,9 @@ OpenCourseWare's Elements of Mechanical Design, under a license that excludes
 commercial use [@culpepper2009]. This course is for an instructor who would
 rather adapt a complete course. Its pages are plain text in a public
 repository, proposed for CC BY 4.0 with code under MIT, and built with MkDocs
-[@mkdocs; @mkdocsmaterial]. Each lab has a software tutorial and, from the
-second lab on, a hand calculation to check the model against. Revised weeks
+[@mkdocs; @mkdocsmaterial]. Each lab has a step-by-step tutorial, and each
+finite element lab after the first has a hand calculation to check the model
+against. Revised weeks
 draw parts from CadQuery models [@cadquery] and diagrams with matplotlib
 [@hunter2007], keep each script beside its figure, and recompute every number
 they state with a script.
