@@ -77,8 +77,8 @@ def run(check, second):
     check("Stringer piece: bending allowable, as the card (MPa)", D6, allow, 8.0, S["sAllow"], 1)
     check("Stringer piece: shear allowable, as the card (MPa)", D6, allow, 0.75, S["tAllow"], 2)
     check("Stringer piece: the slider starts at the card's skids (mm)", D6, "each 150 mm from a rack beam", 150, S["e0"], 0)
-    check("Stringer piece: P from the crate, as the deck works it (N)", D6,
-          r"\(P = (1200)(9.81)/6 = 1962\ \text{N}\)", 1962, 1200 * 9.81 / 6, 0)
+    check("Stringer piece: F from the crate, as the deck works it (N)", D6,
+          r"\(F = (1200)(9.81)/6 = 1962\ \text{N}\)", 1962, 1200 * 9.81 / 6, 0)
     check("Stringer piece: the piece's P is the deck's (N)", PIECES, "P: 1962,", 1962, S["P"], 0)
     check("Stringer piece: the constants in the script", PIECES,
           "var STRINGER = { b: 45, h: 95, L: 900, P: 1962, sAllow: 8, tAllow: 0.75, eMin: 50, eMax: 400, eStep: 10, e0: 150 };",
@@ -86,7 +86,7 @@ def run(check, second):
     s0 = ref.stringer(S["e0"])
     check("Stringer piece at 150 mm: shear, as the slide's answer (percent)", D6, "Shear: 92 percent of its allowable", 92, s0["ps"], 0)
     check("Stringer piece at 150 mm: bending, as the slide's answer (percent)", D6, "against 54 percent for bending", 54, s0["pb"], 0)
-    check("Stringer piece: its verdict text is for the card's 150 mm", PIECES, "while M = Pe is small at 150 mm.", 150, S["e0"], 0)
+    check("Stringer piece: its verdict text is for the card's 150 mm", PIECES, "while M = Fe is small at 150 mm.", 150, S["e0"], 0)
     Z, A = S["b"] * S["h"] ** 2 / 6, S["b"] * S["h"]
     e_eq = 3 * Z * S["sAllow"] / (2 * A * S["tAllow"])
     check("Stringer piece: the checks are equal where the worked slide says (mm)", D6,

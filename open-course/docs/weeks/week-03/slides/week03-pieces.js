@@ -77,9 +77,9 @@ function ruler(w, t) {
 }
 
 /* Piece: L6's pallet stringer, 45 mm wide and 95 mm deep on a 900 mm span
-   between the rack beams, with P = 1962 N from each skid, e mm in from each
-   rack beam. V = P from a rack beam out to its skid, whatever e is, and
-   M = Pe between the skids. sigma = M/Z with Z = bh^2/6, tau_max = 3V/(2A),
+   between the rack beams, with F = 1962 N from each skid, e mm in from each
+   rack beam. V = F from a rack beam out to its skid, whatever e is, and
+   M = Fe between the skids. sigma = M/Z with Z = bh^2/6, tau_max = 3V/(2A),
    each over the pallet maker's allowable, 8.0 and 0.75 MPa. */
 var STRINGER = { b: 45, h: 95, L: 900, P: 1962, sAllow: 8, tAllow: 0.75, eMin: 50, eMax: 400, eStep: 10, e0: 150 };
 function stringer(e) {
@@ -373,8 +373,8 @@ Deck.piece("week03-l6-stringer", function (api) {
   var read = el("p", { "class": "read", "aria-live": "polite" });
   [pic, credit, svg, askRow, fb, row, read].forEach(function (n) { fig.appendChild(n); });
   var VERDICT = {
-    shear: "As you predicted: shear. V is the whole skid load P wherever the skids sit, while M = Pe is small at 150 mm.",
-    bending: "You predicted bending, but shear comes closer: V is the whole skid load P wherever the skids sit, while M = Pe is small at 150 mm."
+    shear: "As you predicted: shear. V is the whole skid load F wherever the skids sit, while M = Fe is small at 150 mm.",
+    bending: "You predicted bending, but shear comes closer: V is the whole skid load F wherever the skids sit, while M = Fe is small at 150 mm."
   };
   var XL = 70, XR = 570, PX = (XR - XL) / S.L;   // pixels per mm: the stringer is drawn to scale
   // A check as a bar, its allowable at x = 400; the one that governs in bold.
@@ -409,7 +409,7 @@ Deck.piece("week03-l6-stringer", function (api) {
     svgText(svg, XR - 4, yV + 15, "−P", { "font-size": 16, fill: BLUE, "font-style": "italic", "text-anchor": "end" });
     svgEl("polygon", { points: XL + "," + yM + " " + xa.toFixed(1) + "," + (yM - m).toFixed(1) + " " + xb.toFixed(1) + "," + (yM - m).toFixed(1) + " " + XR + "," + yM,
                        fill: RED, "fill-opacity": 0.15, stroke: RED, "stroke-width": 2 }, svg);
-    svgText(svg, (XL + XR) / 2, yM - m - 6, "Pe", { "text-anchor": "middle", "font-size": 16, fill: RED, "font-style": "italic" });
+    svgText(svg, (XL + XR) / 2, yM - m - 6, "Fe", { "text-anchor": "middle", "font-size": 16, fill: RED, "font-style": "italic" });
     ratioBar(298, "Bending", r.rb, r.pb, RED, !r.shear);
     ratioBar(325, "Shear", r.rs, r.ps, BLUE, r.shear);
     svgEl("line", { x1: 400, y1: 292, x2: 400, y2: 351, stroke: INK, "stroke-width": 2, "stroke-dasharray": "5 4" }, svg);
