@@ -29,7 +29,8 @@ lengths before the session; nothing is handed in until the report.
 [make_lab03_figure.py](../../labs/figures/make_lab03_figure.py).*
 
 A steel bar of square section, width $b$ and depth $h$ both 100 mm, is fixed at
-one end and loaded at the other by $F = 100$ N, straight down. Only its length $l$ changes. Your
+one end and loaded at the other by $F = 100$ N, straight down. It is Ansys's
+default structural steel, with no gravity load. Only its length $l$ changes. Your
 three start files, in `labs/lab-03/` of your course repository with a note
 listing them, are this beam at three lengths; across your section the lengths
 run from 50 mm to 10 m. Symbols are on the
@@ -68,15 +69,19 @@ For each of your three lengths:
 5. **Solve for the normal stress along the length (X) and the shear stress in
    the XY plane, and note where each Maximum and Minimum sits.** The formulas
    say where each largest value should be; the model says where it is.
-6. **Plot the shear stress along a path through the depth at mid-length.**
-   Mid-length is as far as the beam gets from the support and the load, and
-   the mid-depth value is the one H-2 predicts.
+6. **Plot the shear stress along a path through the depth at mid-length, in
+   the middle of the width.** Mid-length is as far as the beam gets from the
+   support and the load. H-2 is the average across the width, and a square
+   section does not carry the shear evenly across it, so say where your path
+   runs when you compare.
 7. **Plot the normal stress along a path on the top face, from the wall to the
    free end.** It shows where the bending stress follows H-1's straight line
    and where the support changes it: the evidence for the decision below.
 8. **Enter two numbers in your section's shared workbook: the Maximum of the
    normal stress, and the mid-depth shear stress from step 6 without its
-   sign.** The class plot compares every beam read the same way.
+   sign.** The class plot compares every beam read the same way. The Maximum
+   sits at the wall, where the support raises it; allow for that when you
+   read the plot against H-3.
 9. **Repeat steps 5 to 8 for your other two beams.** Only the length changes,
    so the support, the load and the mesh carry over; move the two paths to the
    new length.
@@ -124,13 +129,13 @@ the [Week 4 page](../week-04/index.md). The report contains:
 - **Hand calculations:** H-1 to H-3 typed as equations, with units.
 - **Table 1:** for both partners' six beams, $h/l$, the hand and model values
   of both stresses, where each model value was read, and the percent
-  differences.
+  differences, with the hand value as the reference.
 - **The decision:** where you read the bending stress, with the top-face path
   as evidence, and your criterion for leaving out the shear stress, with the
   depth-to-length ratio it implies, read against the class plot.
 - **Figures:** Figure 1, the normal stress at the fixed end of one longest
   beam, zoomed so the top face is readable, with its Maximum marked; Figure 2,
-  the shear stress through the depth at mid-length; Figure 3, the section's
+  the shear stress through the depth at mid-length of the same beam; Figure 3, the section's
   plot of both stresses against beam length on log axes, with the number of
   beams in it. Under them, say where each largest stress sits in the model and
   why the model departs from the formulas near the wall and on the short
