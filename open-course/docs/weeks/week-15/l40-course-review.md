@@ -48,16 +48,16 @@ conditions, and most wrong answers break one of them.
 
 ## What comes next
 
-The rest of Shigley is the machine elements: shafts, springs, bearings,
-lubrication, gears, belts and chains, clutches and brakes (Chapter 7 and
-Chapters 10 to 17), with a gearbox worked end to end in Chapter 18. Each one
-stands on the same pipeline: a gear tooth gets a bending check at its root and
-a contact check on its face.
+The rest of Shigley is the machine elements: springs, bearings,
+lubrication, gears, belts and chains, clutches and brakes (Chapters 10 to
+17), with a gearbox worked end to end in Chapter 18; shafts (Chapter 7) began
+with the fatigue design of L24. Each one stands on the same pipeline: a gear
+tooth gets a bending check at its root and a contact check on its face.
 
-A rolling bearing is the first of them that this course has not used. Its
-catalog rating $C_{10}$ is the load at which 90 percent of a large group of
-identical bearings reach $L_{10} = 10^6$ revolutions, and the life at another
-load $F_D$ follows from
+[L35](../week-13/l35-teardown-showcase.md) compared two ball bearings' lives by the
+cube of their loads. The catalog rating behind that ratio is $C_{10}$, the
+load at which 90 percent of a large group of identical bearings reach
+$L_{10} = 10^6$ revolutions, and the life at another load $F_D$ follows from
 
 $$
 L_D = \left(\frac{C_{10}}{F_D}\right)^{a} L_{10}

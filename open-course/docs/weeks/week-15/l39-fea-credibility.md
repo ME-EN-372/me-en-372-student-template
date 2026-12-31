@@ -47,9 +47,10 @@ distrust.
 ## Convergence: refine until the answer stops moving
 
 Solve the same model on at least three meshes, each with smaller elements
-where the result is read, and watch the result $f$ you will report. This
-course stops when the change between two successive meshes is under
-2 percent:
+where the result is read, and watch the result $f$ you will report. Each
+lab states its stopping rule before it compares; this lecture uses
+[Lab 5](../week-05/lab-5.md)'s, a change under 2 percent between two
+successive meshes:
 
 $$
 \frac{|f_{i+1} - f_i|}{|f_{i+1}|} < 0.02
@@ -84,7 +85,7 @@ safe: local peaks are where fatigue cracks start.
 ## Checks from outside the model
 
 Every hand method of the semester doubles as a check: reactions against
-$\sum F = 0$ and $\sum M = 0$, $P/A$, $Mc/I$ and $Tr/J$ away from features,
+$\sum F = 0$ and $\sum M = 0$, $F/A$, $Mc/I$ and $Tr/J$ away from features,
 $K_t\sigma_0$ at a fillet or hole, Table A-9 for a deflection, Euler
 or Johnson for a buckling load. A hand check verifies. How the part is held
 is a validation question, and it often matters more than the mesh
