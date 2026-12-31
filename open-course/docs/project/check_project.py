@@ -279,7 +279,43 @@ def lab10() -> None:
     check("Lab 10 Delta_% at x = 8 mm", key, r"$\Delta_\% = 0.0$ percent", 0.0, d, 1)
 
 
-LAB_CHECKS = [lab9, lab10]  # one function per lab key with numbers
+def lab14() -> None:
+    """Lab 14 key: the screening arithmetic and the example findings row."""
+    import json
+    key = WEEKS / "week-14" / "lab-14-key.md"
+    text = read(key)
+    block, headline, change = 22 * 60, 15, 5            # s
+    check("Lab 14 screening block (s)", key, "The screening runs 22 minutes, 1320 seconds", 1320, block, 0)
+    for n in range(10, 15):
+        cap = block // n - (headline + change)
+        total = n * (cap + headline + change)
+        m = re.search(rf"^\| {n} \| (\d+) s \| (\d+) s \|$", text, re.M)
+        if not m:
+            fail(f"Lab 14 key: no screening row for {n} teams")
+            continue
+        check(f"Lab 14 highlight for {n} teams (s)", key, m.group(0), int(m.group(1)), cap, 0)
+        check(f"Lab 14 screening total for {n} teams (s)", key, m.group(0), int(m.group(2)), total, 0)
+        second(f"Lab 14 {n} teams fit in the block, and one more second each would not (1 if so)",
+               float(total <= block < n * (cap + 1 + headline + change)), 1.0)
+    two_min = 12 * (120 + headline + change)
+    check("Lab 14 two-minute highlights, 12 teams (s)", key, "140 s a team, 1680 s in all", 1680, two_min, 0)
+    second("Lab 14 two-minute highlights overrun the block (1 if so)", float(two_min > block), 1.0)
+    run = json.loads(read(HERE / "ccx_lab10_crank_arm.json"))
+    meshes = run["meshes"]
+    hand_x8, hand_root = run["hand"]["sigma_read_MPa"], run["hand"]["sigma_root_MPa"]
+    check("Lab 14 example, hand value (MPa)", key, "| Hand value | 60.0 MPa |", 60.0, hand_x8, 1)
+    check("Lab 14 example, model value (MPa)", key, "| Model value, finest mesh | 60.0 MPa |", 60.0,
+          meshes[-1]["sigma_xx_read_MPa"], 1)
+    d = (abs(meshes[-1]["sigma_xx_read_MPa"]) - hand_x8) / hand_x8 * 100
+    check("Lab 14 example, Delta_%", key, "| $\\Delta_\\%$ | 0.0 percent |", 0.0, d, 1)
+    check("Lab 14 example, hand value at the root (MPa)", key, "the hand value at the root, 75.0 MPa", 75.0, hand_root, 1)
+    second("Lab 14 root value, 60 N x 40 mm / (3 x 8^2 / 6)", 60 * 40 / (3 * 8 ** 2 / 6), hand_root)
+    for k, written in enumerate((77, 91, 117)):
+        check(f"Lab 14 example, root peak on mesh {k + 1} (MPa)", key, "(77, 91, 117 MPa)", written,
+              meshes[k]["vm_peak_MPa"], 0)
+
+
+LAB_CHECKS = [lab9, lab10, lab14]  # one function per lab key with numbers
 for fn in LAB_CHECKS:
     fn()
 

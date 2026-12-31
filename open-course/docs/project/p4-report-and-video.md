@@ -9,10 +9,11 @@ time for the comparison.
 
 ## P4a: the showcase video
 
-A video of 3:00 to 5:00, handed in as a link. On YouTube, make it unlisted and
-mark it "not made for kids"; on Box, OneDrive or Google Drive, let anyone with
-the link view and download it. Check the link in a private browser window
-before you submit. One outline that fits (optional):
+A video of 3:00 to 5:00, handed in as a link, with the start time of the
+segment to play at the [Lab 14](../weeks/week-14/lab-14.md) screening. On
+YouTube, make it unlisted and mark it "not made for kids"; on Box, OneDrive or
+Google Drive, let anyone with the link view and download it. Check the link in
+a private browser window before you submit. One outline that fits (optional):
 
 | Part | About | What you say |
 |---|---:|---|
