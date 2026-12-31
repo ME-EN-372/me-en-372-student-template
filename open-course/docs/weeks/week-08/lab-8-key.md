@@ -1,6 +1,7 @@
 # Lab 8 key
 
-For [Lab 8](lab-8.md). Model: the start file `lab08-keyseat-shaft.step`, a
+For [Lab 8](lab-8.md). Model: the start file
+[`lab08-keyseat-shaft.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab08-keyseat-shaft.step), a
 steel shaft stepped from 32 mm to $d = 25$ mm, with an end-milled keyseat in
 the 25 mm section 8 mm wide, 4 mm deep and 32 mm long (rounded ends of 4 mm
 radius, centered 50 mm from the free end) and floor fillets of $r = 0.5$ mm. $T = 60$ N m on the 25 mm end face, the 32 mm end
