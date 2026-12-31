@@ -93,7 +93,7 @@ check("tau_nom (MPa)", KEY, r"{\pi (25\ \text{mm})^3} = 19.56\ \text{MPa}$", 19.
 check("tau_nom in the table (MPa)", KEY, "| 19.56 MPa |", 19.56, tau_nom, 2)
 second("tau_nom as T r / J", T * (d / 2) / (math.pi * d**4 / 32), tau_nom)
 check("chart peak (MPa)", KEY, r"$\tau_\max = 3.0(19.56) = 58.7$ MPa", 58.7, KTS_CHART * 19.56, 1)
-check("chart peak in the table (MPa)", KEY, "| 58.7 MPa (chart) |", 58.7, KTS_CHART * tau_nom, 1)
+check("chart peak in the table (MPa)", KEY, "| 58.7 MPa (table) |", 58.7, KTS_CHART * tau_nom, 1)
 
 kts_ansys = {h: v / tau_nom for h, v in ANSYS.items()}
 kts_ccx = {h: v / tau_nom for h, v in CCX.items()}
@@ -107,9 +107,9 @@ check("CalculiX K_ts, 3 mm", KEY, "| 41.87 MPa (14 552 elements) | 2.14 |", 2.14
 check("CalculiX K_ts, 0.30 mm", KEY, "| 47.95 MPa (23 964 elements) | 2.45 |", 2.45, kts_ccx[0.30], 2)
 check("CalculiX K_ts, 0.20 mm", KEY, "| 48.71 MPa (37 212 elements) | 2.49 |", 2.49, kts_ccx[0.20], 2)
 check("CalculiX K_ts, 0.133 mm", KEY, "| 47.95 MPa (73 353 elements) | 2.45 |", 2.45, kts_ccx[0.133], 2)
-check("K_ts summary, Ansys", KEY, "| 3.0 (chart) | 2.49 | 2.45 to 2.49 |", 2.49, kts_ansys[0.20], 2)
-check("K_ts summary, CalculiX low", KEY, "| 3.0 (chart) | 2.49 | 2.45 to 2.49 |", 2.45, min(kts_ccx[h] for h in conv), 2)
-check("K_ts summary, CalculiX high", KEY, "| 3.0 (chart) | 2.49 | 2.45 to 2.49 |", 2.49, max(kts_ccx[h] for h in conv), 2)
+check("K_ts summary, Ansys", KEY, "| 3.0 (table) | 2.49 | 2.45 to 2.49 |", 2.49, kts_ansys[0.20], 2)
+check("K_ts summary, CalculiX low", KEY, "| 3.0 (table) | 2.49 | 2.45 to 2.49 |", 2.45, min(kts_ccx[h] for h in conv), 2)
+check("K_ts summary, CalculiX high", KEY, "| 3.0 (table) | 2.49 | 2.45 to 2.49 |", 2.49, max(kts_ccx[h] for h in conv), 2)
 check("solvers at 3 mm differ (%)", KEY, "The 3 mm rows differ by 7 percent", 7, abs(pct(CCX[3.0], ANSYS[3.0])), 0)
 check("refined solvers agree (%)", KEY, "the fillet is refined the two solvers agree within about 1 percent", 1,
       max(abs(pct(CCX[h], ANSYS[h])) for h in (0.30, 0.20)), 0)
@@ -121,11 +121,11 @@ kfs_chart = 1 + q * (KTS_CHART - 1)
 kfs_model = 1 + q * (2.49 - 1)
 check("K_fs with the chart", KEY, r"$K_{fs} = 1 + 0.7(3.0 - 1) = 2.40$", 2.40, kfs_chart, 2)
 check("K_fs with the model", KEY, r"$K_{fs} = 1 + 0.7(2.49 - 1) = 2.04$", 2.04, kfs_model, 2)
-check("K_fs table, chart", KEY, "| 2.40 (chart) | 2.04 | 2.02 to 2.04 |", 2.40, kfs_chart, 2)
-check("K_fs table, Ansys", KEY, "| 2.40 (chart) | 2.04 | 2.02 to 2.04 |", 2.04, 1 + q * (kts_ansys[0.20] - 1), 2)
-check("K_fs table, CalculiX low", KEY, "| 2.40 (chart) | 2.04 | 2.02 to 2.04 |", 2.02,
+check("K_fs table, chart", KEY, "| 2.40 (table) | 2.04 | 2.02 to 2.04 |", 2.40, kfs_chart, 2)
+check("K_fs table, Ansys", KEY, "| 2.40 (table) | 2.04 | 2.02 to 2.04 |", 2.04, 1 + q * (kts_ansys[0.20] - 1), 2)
+check("K_fs table, CalculiX low", KEY, "| 2.40 (table) | 2.04 | 2.02 to 2.04 |", 2.02,
       1 + q * (min(kts_ccx[h] for h in conv) - 1), 2)
-check("K_fs table, CalculiX high", KEY, "| 2.40 (chart) | 2.04 | 2.02 to 2.04 |", 2.04,
+check("K_fs table, CalculiX high", KEY, "| 2.40 (table) | 2.04 | 2.02 to 2.04 |", 2.04,
       1 + q * (max(kts_ccx[h] for h in conv) - 1), 2)
 check("percent difference, model against chart", KEY, r"\rvert / 3.0 = 17.0$ percent", 17.0, abs(pct(2.49, 3.0)), 1)
 check("K_fs gap", KEY, r"$2.40 - 2.04 = 0.36 \approx 0.7(0.51)$", 0.36, 2.40 - 2.04, 2)

@@ -25,9 +25,9 @@ the fillet is refined the two solvers agree within about 1 percent.
 | Quantity | Hand | Ansys Workbench, Fall 2026 | CalculiX |
 |---|---:|---:|---:|
 | Nominal shear stress on the 25 mm section, $\tau_\text{nom}$ | 19.56 MPa | within 0.05 percent, away from the keyseat | 19.57 MPa between the step and the keyseat |
-| $K_{ts}$ | 3.0 (chart) | 2.49 | 2.45 to 2.49 |
-| Peak at the fillet | 58.7 MPa (chart) | 48.72 MPa | 47.95 to 48.71 MPa |
-| $K_{fs}$ with $q = 0.7$ | 2.40 (chart) | 2.04 | 2.02 to 2.04 |
+| $K_{ts}$ | 3.0 (table) | 2.49 | 2.45 to 2.49 |
+| Peak at the fillet | 58.7 MPa (table) | 48.72 MPa | 47.95 to 48.71 MPa |
+| $K_{fs}$ with $q = 0.7$ | 2.40 (table) | 2.04 | 2.02 to 2.04 |
 
 **Hand values.**
 
@@ -36,11 +36,11 @@ the fillet is refined the two solvers agree within about 1 percent.
    $r/d = 0.02$, so $\tau_\max = 3.0(19.56) = 58.7$ MPa.
 3. Notch sensitivity in shear from the chart in §6-10 at $r = 0.5$ mm and
    $S_{ut} = 600$ MPa: $q \approx 0.7$ (accept a legible reading from 0.65 to
-   0.75). $K_{fs} = 1 + 0.7(3.0 - 1) = 2.40$ with the chart, and
+   0.75). $K_{fs} = 1 + 0.7(3.0 - 1) = 2.40$ with the table's $K_{ts}$, and
    $K_{fs} = 1 + 0.7(2.49 - 1) = 2.04$ with the model.
-4. Percent difference, with the chart as the hand value:
+4. Percent difference, with the table's value as the hand value:
    $100\,\lvert 2.49 - 3.0 \rvert / 3.0 = 17.0$ percent, the model below the
-   chart. The $q$ step scales only $K_{ts} - 1$, so the gap in $K_{fs}$ is $q$
+   table. The $q$ step scales only $K_{ts} - 1$, so the gap in $K_{fs}$ is $q$
    times the gap in $K_{ts}$: $2.40 - 2.04 = 0.36 \approx 0.7(0.51)$, a
    difference of about 15 percent.
 
@@ -51,7 +51,7 @@ tied to a rigid body carrying the 60 000 N mm moment. The reaction
 moment at the fixed face is 60 000 N mm. The hand values are recomputed by
 [check_lab8.py](../../labs/checks/check_lab8.py).
 
-## Where the peak sits, and why the model reads below the chart
+## Where the peak sits, and why the model reads below the table
 
 **Location.** On the floor fillets along the straight sides of the keyseat,
 highest at mid-length and the same on both sides, falling toward the rounded
@@ -65,10 +65,10 @@ and from 0.30 mm on the readings change by under 2 percent from mesh to mesh.
 A second way: the same cross section solved as two-dimensional torsion (a
 keyseat long enough that its ends do not matter, in the same script) gives
 $K_{ts} = 2.57$, so the short length of this keyseat lowers the model's value
-by only 3 to 5 percent. The rest is the chart: Shigley's 3.0 is a rounded first
+by only 3 to 5 percent. The rest is the table: Shigley's 3.0 is a rounded first
 estimate for end-milled keyseats in general, and the factor depends on the
 keyseat's width, depth and fillet. Accept any cause that names a geometric
-difference between this keyseat and the chart's, says which way it moves the
+difference between this keyseat and the table's, says which way it moves the
 factor, and does not blame the mesh after a converged ladder.
 
 ## The decision: acceptable answers
@@ -83,7 +83,7 @@ settled part.
 
 **Which $K_{ts}$.** Each of these earns full marks with its reasons:
 
-- **The chart's 3.0:** conservative; the fillet an end mill leaves is seldom
+- **The table's 3.0:** conservative; the fillet an end mill leaves is seldom
   specified or inspected, so the model's exact 0.5 mm radius may not be the
   part's; a fatigue failure of a shaft is costly.
 - **The model's 2.49:** converged, and it is this keyseat; acceptable when the
@@ -102,7 +102,7 @@ has.
 Full marks need the scoped plot zoomed until the fillet's colors are readable,
 the probed peak labeled with its value, and an explanation that puts the peak
 on the floor fillet at mid-length and names a specific reason for the gap to
-the chart (above).
+the table (above).
 
 ## Common errors
 
@@ -122,6 +122,6 @@ the chart (above).
   times too small, $\tau_\text{nom} = 0.0196$ MPa.
 - **Stopping at the 3 mm mesh:** 2.31 in Ansys, low by 7 percent, and the peak
   may not even be on the fillet.
-- **Treating agreement with the chart as the goal.** A converged model is the
+- **Treating agreement with the table as the goal.** A converged model is the
   better number for this keyseat; the decision is whether the part will match
   it.
