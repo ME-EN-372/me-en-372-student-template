@@ -163,7 +163,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="Thin wall or thick wall">
-  <h2>Two walls under pressure: a pressure cooker's and a hydraulic cylinder's</h2>
+  <h2>A pressure cooker and a hydraulic cylinder both hold pressure in a round wall</h2>
   <div class="body">
     <div class="col">
       <div class="media-card dark"><img class="media" src="../../../assets/figures/l28-deck-pressure-cooker.jpg" alt="An aluminum pressure cooker with its lid and weighted valve beside it on a table"></div>
@@ -187,15 +187,15 @@ a{color:inherit}
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l28-deck-element-step1.png" alt="A cylinder cross section, inside radius r i and outside radius r o, with pressure p i pushing on the bore">
         <img class="frag" data-step="2" src="../../../assets/figures/l28-deck-element-step2.png" alt="A small element of the wall at radius r">
-        <img class="frag" data-step="3" src="../../../assets/figures/l28-deck-element-step3.png" alt="Radial stress on the element, acting along a radius">
-        <img class="frag" data-step="4" src="../../../assets/figures/l28-deck-element-step4.png" alt="Tangential stress on the element, acting around the circumference">
-        <img class="frag" data-step="5" src="../../../assets/figures/l28-deck-element-step5.png" alt="The element at radius r with its radial and tangential stresses">
+        <img class="frag" data-step="3" src="../../../assets/figures/l28-deck-element-step3.png" alt="Radial stress on the element, acting along a radius and drawn in its positive direction, pulling outward on both faces">
+        <img class="frag" data-step="4" src="../../../assets/figures/l28-deck-element-step4.png" alt="Tangential stress on the element, acting around the circumference and drawn pulling on both side faces">
+        <img class="frag" data-step="5" src="../../../assets/figures/l28-deck-element-step5.png" alt="The element at radius r with its radial and tangential stresses, each drawn in its positive direction, as tension">
       </div></div>
     </div>
     <div class="col narrow">
       <p class="gloss">\(p_i\), \(p_o\): pressure inside and outside. \(r_i\), \(r_o\): inside and outside radii.</p>
       <p class="frag gloss" data-step="2">\(r\): the radius of the element, anywhere from \(r_i\) to \(r_o\).</p>
-      <p class="frag gloss" data-step="3">\(\sigma_r\): radial stress, along a radius.</p>
+      <p class="frag gloss" data-step="3">\(\sigma_r\): radial stress, along a radius, drawn pulling on both faces, its positive direction.</p>
       <p class="frag gloss" data-step="4">\(\sigma_t\): tangential stress, around the circumference. With closed ends there is a third, the longitudinal stress \(\sigma_l\), along the axis. Tension is positive.</p>
       <div class="frag q" data-step="5"><p><b>Q:</b> What is \(\sigma_r\) at the bore, and at an outside surface open to the air?</p></div>
       <div class="frag a" data-step="6"><p>\(\sigma_r = -p_i\) at the bore and \(\sigma_r = 0\) at the free outside surface: a surface's radial stress is the pressure pushing on it, negative because it compresses.</p>
@@ -249,11 +249,9 @@ a{color:inherit}
         <div class="eq small">\(r^2\sigma_r = Ar^2 - B\)</div>
         <div class="eq">\(\sigma_t = A + \dfrac{B}{r^2}\)</div>
         <div class="eq">\(\sigma_r = A - \dfrac{B}{r^2}\)</div>
-        <p class="gloss">\(B\): the constant of integration. \(A\) and \(B\) are fixed for a given cylinder and pair of pressures.</p>
+        <p class="gloss">\(B\): the constant of integration. \(A\) and \(B\) are fixed for a given cylinder and pair of pressures. A free check on your algebra: \(\sigma_t + \sigma_r = 2A\) at every radius.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p>
       </div>
-      <div class="frag q"><p><b>Q:</b> Neither \(A\) nor \(B\) contains the modulus \(E\). Do a steel and an aluminum cylinder of the same size, at the same pressure, carry the same stresses?</p></div>
-      <div class="frag a"><p>Yes. \(E\) and \(\nu\) dropped out on the way, so the material sets how far the bore grows, not the stress. A free check on your algebra: \(\sigma_t + \sigma_r = 2A\) at every radius.</p></div>
     </div>
   </div>
 </section>
@@ -283,6 +281,8 @@ a{color:inherit}
         <div class="eq small">\(\sigma_r = \dfrac{p_i r_i^2 - p_o r_o^2 + r_i^2 r_o^2 (p_o - p_i)/r^2}{r_o^2 - r_i^2}\)</div>
         <p class="src">The form Shigley prints: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Section 3-14, p. 138</a></p>
       </div>
+      <div class="frag q"><p><b>Q:</b> Neither \(A\) nor \(B\) contains the modulus \(E\). Do a steel and an aluminum cylinder of the same size, at the same pressure, carry the same stresses?</p></div>
+      <div class="frag a"><p>Yes. \(E\) and \(\nu\) dropped out on the way, so the material sets how far the bore grows, not the stress.</p></div>
     </div>
   </div>
 </section>
@@ -323,7 +323,7 @@ a{color:inherit}
   <div class="body">
     <div class="col" style="flex:0 0 440px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l28-deck-bore-element.png"
-        alt="A stress element at the bore: tangential stress 78.0, longitudinal stress 24.0, and radial stress minus 30.0 megapascals"></div>
+        alt="A stress element at the bore with each stress drawn in its positive direction, pulling on its face: tangential stress 78.0, longitudinal stress 24.0, and radial stress minus 30.0 megapascals, whose minus sign means compression"></div>
     </div>
     <div class="col">
       <div class="eqblock">
@@ -340,39 +340,39 @@ a{color:inherit}
         <div class="eq">\(n = \dfrac{S_y}{\sigma'} = \dfrac{490}{93.5} = 5.2\)</div>
         <p class="gloss">\(S_y\): yield strength, 490 MPa for AISI 1040 cold-drawn steel, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>. \(n\): factor of safety.</p>
       </div>
-      <div class="frag q"><p><b>Q:</b> Which of the three principal stresses does thin-wall theory leave out?</p></div>
+      <div class="frag q"><p><b>Q:</b> Which of the three principal stresses do the thin-wall formulas leave out?</p></div>
       <div class="frag a"><p>\(\sigma_3 = \sigma_r = -30.0\) MPa. The next slide shows what that costs.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 10 -->
-<section class="slide" data-menu="Thin-wall theory on this cylinder">
-  <h2>Thin-wall theory against Lamé, at the bore of the same cylinder</h2>
+<section class="slide" data-menu="The thin-wall formulas on this cylinder">
+  <h2>Check the mean-diameter thin-wall formula against Lamé at the bore of the same cylinder</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l28-deck-audit-step1.png" alt="Empty axes: stress at the bore, thin-wall theory against Lamé">
-        <img class="frag" data-step="1" src="../../../assets/figures/l28-deck-audit-step2.png" alt="Tangential stress: thin wall 75.0, Lamé 78.0 megapascals">
+        <img src="../../../assets/figures/l28-deck-audit-step1.png" alt="Empty axes: stress at the bore, the thin-wall formulas against Lamé">
+        <img class="frag" data-step="1" src="../../../assets/figures/l28-deck-audit-step2.png" alt="Tangential stress: mean-diameter thin-wall formula 75.0, Lamé 78.0 megapascals">
         <img class="frag" data-step="2" src="../../../assets/figures/l28-deck-audit-step3.png" alt="Von Mises stress: thin wall 65.4, Lamé 93.5 megapascals">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Thin-wall theory gives a hoop stress of 75.0 MPa against Lamé's 78.0. Is its factor of safety just as close?</p></div>
+      <div class="q"><p><b>Q:</b> The mean-diameter thin-wall formula gives a hoop stress of 75.0 MPa against Lamé's 78.0. Is its factor of safety just as close?</p></div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\((\sigma_t)_{\max} = \dfrac{p\,(d_i + t)}{2t}\)</div>
         <div class="eq small">\(= \dfrac{30(80 + 20)}{2(20)} = 75.0\ \text{MPa}\)</div>
-        <p class="gloss">\(d_i\): inside diameter. \(t\): wall thickness. Shigley's thin-wall form, with \(\sigma_l = pd_i/(4t) = 30.0\) MPa and \(\sigma_r\) taken as zero.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 140</a></p>
+        <p class="gloss">\(d_i\): inside diameter. \(t\): wall thickness. The mean-diameter formula of L27, the closer of Shigley's two thin-wall hoop stresses, with \(\sigma_l = pd_i/(4t) = 30.0\) MPa and \(\sigma_r\) taken as zero.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p>
       </div>
-      <div class="frag a" data-step="2"><p>No. Thin-wall theory omits the radial stress, \(-30.0\) MPa at the bore, so its von Mises stress is 65.4 MPa, 30 percent low. Its factor of safety would read 7.5 instead of 5.2, on the unsafe side.</p></div>
+      <div class="frag a" data-step="2"><p>No. The thin-wall formulas omit the radial stress, \(-30.0\) MPa at the bore, so their von Mises stress is 65.4 MPa, 30 percent low. Their factor of safety would read 7.5 instead of 5.2, on the unsafe side.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 11 -->
 <section class="slide" data-menu="Try it: the wall proportion">
-  <h2>Move the wall proportion and watch where thin-wall theory drifts from Lamé</h2>
+  <h2>Move the wall proportion and watch where the thin-wall formulas drift from Lamé</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain" style="padding:4px 8px">
@@ -395,14 +395,14 @@ a{color:inherit}
       </table>
       <p class="mini">Closed ends. Thin wall: \((\sigma_t)_{\max} = p(d_i + t)/(2t)\), \(\sigma_l = pd_i/(4t)\), \(\sigma_r = 0\).</p>
       <div class="q"><p><b>Q:</b> Set \(r_i/t = 10\), the edge of this course's thin-wall range. How far off is each number?</p></div>
-      <div class="frag a"><p>The hoop stress is off by only 0.2 percent, but the von Mises stress is still 9 percent low, because \(\sigma_r = -p\) is still left out.</p></div>
+      <div class="frag a"><p>The mean-diameter hoop stress is off by only 0.2 percent, where the average formula, \(p\,r_i/t\), is 5 percent low. The von Mises stress is still 9 percent low, because \(\sigma_r = -p\) is still left out.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 12 -->
 <section class="slide" data-menu="External pressure">
-  <h2>The same cylinder, loaded from outside</h2>
+  <h2>Now load the same cylinder from outside instead</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -464,7 +464,7 @@ a{color:inherit}
       <div class="q"><p><b>Q:</b> Estimate the hoop stress. Was the wall too weak?</p></div>
       <div class="frag eqblock">
         <div class="eq">\(\sigma_t \approx -\dfrac{p_o r}{t} = -\dfrac{0.101(1506)}{11} = -13.8\ \text{MPa}\)</div>
-        <p class="gloss">\(r\): mean radius. At \(r/t \approx 137\), thin-wall theory and Lamé agree.</p>
+        <p class="gloss">\(r\): mean radius. At \(r/t \approx 137\), the thin-wall formulas and Lamé agree.</p>
       </div>
       <div class="frag a"><p>No. 13.8 MPa is far below the yield strength of any tank steel. A long, thin shell under outside pressure buckles, a loss of stability, long before it yields. Lamé gives the stress and says nothing about buckling, which is Week 14.</p></div>
       <p class="frag mini">At your desk: seal your lips on an empty plastic water bottle and draw out a little air. The wall folds under a pressure difference your lungs can make.</p>
@@ -518,7 +518,7 @@ a{color:inherit}
     </div>
     <div class="card">
       <div class="eq small">\(\sigma' = \sqrt{\dfrac{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}{2}}\)</div>
-      <p class="mini">Von Mises at the bore from \(\sigma_t\), \(\sigma_l\), \(\sigma_r\). Thin-wall theory drops \(\sigma_r\) and reads low. Then \(n = S_y/\sigma'\).</p>
+      <p class="mini">Von Mises at the bore from \(\sigma_t\), \(\sigma_l\), \(\sigma_r\). The thin-wall formulas drop \(\sigma_r\) and read low. Then \(n = S_y/\sigma'\).</p>
     </div>
     <div class="card">
       <div class="eq small">\(\sigma_t(r_i) = -\dfrac{2p_o r_o^2}{r_o^2 - r_i^2}\)</div>

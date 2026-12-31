@@ -34,10 +34,11 @@ The two constants, $A$ in MPa and $B$ in MPa mm² (here $A$ is not an area),
 come from the two surfaces, where the radial stress must equal the pressure
 acting there: $\sigma_r(r_i) = -p_i$ and $\sigma_r(r_o) = -p_o$. Two facts
 follow at once. The sum $\sigma_t + \sigma_r = 2A$ is the same at every
-radius. And the term $B/r^2$ is largest at the bore, so the difference
-$\sigma_t - \sigma_r = 2B/r^2$, and with it the von Mises stress, is largest
-there: the bore is where a pressurized cylinder yields first, whichever side
-the pressure is on.
+radius. And the term $B/r^2$ is largest in size at the bore ($B$ is
+negative when the outside pressure is the larger), so the difference
+$\sigma_t - \sigma_r = 2B/r^2$ is largest in size there, and with it the von
+Mises stress: the bore is where a pressurized cylinder yields first,
+whichever side the pressure is on.
 
 That second fact limits what thickness can buy. As $r_o$ grows without limit
 under internal pressure, $\sigma_t$ at the bore falls toward $p_i$, never

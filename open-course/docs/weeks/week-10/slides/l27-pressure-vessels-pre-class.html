@@ -139,7 +139,7 @@ a{color:inherit}
 
 <!-- 2 -->
 <section class="slide" data-menu="A burst steam pipe: the question">
-  <h2>Q: This steam pipe burst at 36 bar after erosion thinned its wall. Why did it tear open along its length?</h2>
+  <h2>Q: This steam pipe burst at 36 bar after erosion thinned its wall. Why did it tear the way it did?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card dark"><img class="media" src="../../../assets/figures/l27-deck-pipe-burst.jpg" alt="A burst steel pipe bend: the wall has torn open and peeled back along the length of the pipe"></div>
@@ -209,9 +209,9 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> A crack opens across the larger stress. Which way does it run?</p></div>
-      <div class="frag a" data-step="1"><p>Along the axis. The hoop stress, \(\sigma_t = 2\sigma_l\), pulls the wall apart across a lengthwise line, so a burst cylinder splits lengthwise.</p></div>
-      <div class="frag card" data-step="1"><p>The steam pipe: \(\sigma_t = p\,r_i/t\) grows as \(1/t\). Erosion that halves the wall doubles the hoop stress at the same 36 bar.</p></div>
+      <div class="card"><p>A crack opens across the larger stress. The hoop stress, \(\sigma_t = 2\sigma_l\), pulls the wall apart across a lengthwise line, so a burst cylinder splits lengthwise, as the steam pipe did.</p></div>
+      <div class="q"><p><b>Q:</b> Erosion wore the steam pipe's wall to half its thickness. What did that do to the hoop stress at the same 36 bar?</p></div>
+      <div class="frag a" data-step="1"><p>It doubled it: \(\sigma_t = p\,r_i/t\) grows as \(1/t\), while the pressure stayed the same.</p></div>
       <p class="frag mini" data-step="1">The element's two stresses are already principal stresses: no shear acts on it.</p>
     </div>
   </div>
@@ -247,7 +247,7 @@ a{color:inherit}
         alt="A can with one strain gauge wrapped around its circumference and one along its axis"></div>
     </div>
     <div class="col">
-      <div class="q"><p><b>Q:</b> Aluminum: \(E = 71.7\) GPa, \(\nu = 0.333\). Does the hoop gauge read about (a) 231, (b) 1150, or (c) 1380 microstrain?</p></div>
+      <div class="q"><p><b>Q:</b> Aluminum: \(E = 71.7\) GPa, \(\nu = 0.333\) (Shigley Table A-5). Does the hoop gauge read about (a) 231, (b) 1150, or (c) 1380 microstrain?</p></div>
       <div class="frag eqblock">
         <div class="eq small">\(\epsilon_t = \dfrac{\sigma_t - \nu\,\sigma_l}{E} = \dfrac{99 - 0.333(49.5)}{71\,700} = 1150 \times 10^{-6}\)</div>
         <div class="eq small">\(\epsilon_l = \dfrac{\sigma_l - \nu\,\sigma_t}{E} = \dfrac{49.5 - 0.333(99)}{71\,700} = 231 \times 10^{-6}\)</div>
@@ -259,20 +259,20 @@ a{color:inherit}
 </section>
 
 <!-- 8 -->
-<section class="slide" data-menu="When thin-wall theory holds">
-  <h2>Thin-wall theory is a membrane approximation</h2>
+<section class="slide" data-menu="When the thin-wall formulas hold">
+  <h2>The thin-wall formulas rest on two assumptions about the wall</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l27-deck-validity-step1.png" alt="How far p r i over t falls below the exact bore stress, against r i over t">
         <img class="frag" data-step="1" src="../../../assets/figures/l27-deck-validity-step2.png" alt="The line r i over t equals 10">
-        <img class="frag" data-step="2" src="../../../assets/figures/l27-deck-validity-step3.png" alt="At r i over t of 10 the thin-wall stress is 5.0 percent low">
+        <img class="frag" data-step="2" src="../../../assets/figures/l27-deck-validity-step3.png" alt="At r i over t of 10 the average thin-wall formula is 5.0 percent low">
       </div></div>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> The formulas assume the stress is uniform through the wall and the radial stress is negligible. When is that fair?</p></div>
       <div class="frag a" data-step="1"><p>When the wall is thin. This course takes that as \(r_i/t \ge 10\), a wall about one-tenth of the radius or less; Shigley's guideline is stricter, about one-twentieth. Then the radial stress is small next to the tangential stress.</p></div>
-      <div class="frag card" data-step="2"><p>At \(r_i/t = 10\), \(p\,r_i/t\) is 5.0 percent below the exact bore stress; at 20, 2.5 percent. The can, at \(r_i/t = 330\), is far inside the rule.</p>
+      <div class="frag card" data-step="2"><p>At \(r_i/t = 10\), the average formula, \(p\,d_i/(2t) = p\,r_i/t\), is 5.0 percent below the exact bore stress, and the mean-diameter formula, \(p\,(d_i + t)/(2t)\), is within 0.3 percent. At 20 the average formula is 2.5 percent low. The can, at \(r_i/t = 330\), is far inside the rule.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p></div>
     </div>
   </div>
@@ -287,8 +287,8 @@ a{color:inherit}
         <img src="../../../assets/figures/l27-deck-thick-step1.png" alt="A hydraulic cylinder wall from 25 to 35 millimeters radius, above empty stress axes">
         <img class="frag" data-step="1" src="../../../assets/figures/l27-deck-thick-step2.png" alt="The tangential stress, largest at the bore">
         <img class="frag" data-step="2" src="../../../assets/figures/l27-deck-thick-step3.png" alt="The radial stress, minus the pressure at the bore and zero outside">
-        <img class="frag" data-step="3" src="../../../assets/figures/l27-deck-thick-step4.png" alt="The thin-wall estimate, a flat line below the bore value">
-        <img class="frag" data-step="4" src="../../../assets/figures/l27-deck-thick-step5.png" alt="61.7 megapascals at the bore against 50 from the thin-wall formula">
+        <img class="frag" data-step="4" src="../../../assets/figures/l27-deck-thick-step4.png" alt="The average thin-wall formula's estimate, a flat line below the bore value">
+        <img class="frag" data-step="5" src="../../../assets/figures/l27-deck-thick-step5.png" alt="61.7 megapascals at the bore against 50 from the average thin-wall formula">
       </div></div>
     </div>
     <div class="col narrow">
@@ -298,8 +298,9 @@ a{color:inherit}
         <div class="eq small">\(\sigma_r = \dfrac{p_i r_i^2}{r_o^2 - r_i^2}\left(1 - \dfrac{r_o^2}{r^2}\right)\)</div>
         <p class="gloss">\(r\): radius of the point. \(r_i\), \(r_o\): inner and outer radii. \(\sigma_r\): radial stress. Internal pressure only. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p>
       </div>
-      <div class="frag q" data-step="3"><p><b>Q:</b> Does the thin-wall formula guess the bore stress too high or too low?</p></div>
-      <div class="frag a" data-step="4"><p>Too low: 50 MPa against 61.7 MPa at the bore, 19 percent. The bore, the one surface you cannot inspect, carries the largest stresses. Lecture 28 derives these equations.</p></div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> Does \(p\,d_i/(2t)\), the average thin-wall formula, guess the bore stress too high or too low?</p></div>
+      <div class="frag a" data-step="4"><p>Too low: 50 MPa against 61.7 MPa at the bore, 19 percent. The bore, the one surface you cannot inspect, carries the largest stresses.</p></div>
+      <p class="frag mini" data-step="5">The mean-diameter formula, \(p\,(d_i + t)/(2t)\), gives 60.0 MPa, 2.7 percent low, but neither formula shows the radial stress, \(-20\) MPa at the bore. Lecture 28 derives these equations.</p>
     </div>
   </div>
 </section>
@@ -310,14 +311,14 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l27-deck-reconcile-step1.png" alt="The thin-wall hand calculation, 50 megapascals">
+        <img src="../../../assets/figures/l27-deck-reconcile-step1.png" alt="The hand calculation with the average thin-wall formula, 50 megapascals">
         <img class="frag" data-step="1" src="../../../assets/figures/l27-deck-reconcile-step2.png" alt="The exact bore stress, 61.7 megapascals">
         <img class="frag" data-step="2" src="../../../assets/figures/l27-deck-reconcile-step3.png" alt="A 19 percent gap, explained by r i over t of 2.5">
       </div></div>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> A finite element analysis (FEA) of this cylinder reports 61.7 MPa at the bore; the hand calculation said 50. Is the analysis wrong?</p></div>
-      <div class="frag a" data-step="2"><p>No: the gap has a named cause. The hand calculation used thin-wall theory at \(r_i/t = 2.5\), outside its range.</p></div>
+      <div class="frag a" data-step="2"><p>No: the gap has a named cause. The hand calculation used the average thin-wall formula, \(p\,d_i/(2t)\), at \(r_i/t = 2.5\), outside its range.</p></div>
       <div class="frag callout" data-step="2"><p>In the <a href="../../../project/index.html">project</a>, explain each gap between your hand calculations and finite element results: an explained 20 percent gap tells a reader more than an unexplained 2 percent match.</p></div>
       <p class="frag mini" data-step="2">Name a mechanism for each gap: a theory outside its range, a stress concentration the hand calculation left out, or a mesh singularity at a sharp corner.</p>
     </div>

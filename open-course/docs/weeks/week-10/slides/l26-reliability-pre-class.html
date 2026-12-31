@@ -270,7 +270,7 @@ a{color:inherit}
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq">\(p_f = \Phi(-3) = 0.00135\)</div>
-        <p class="gloss">About 1 in 741: out of 100, almost certainly none.</p>
+        <p class="gloss">About 1 in 741. Of the 100, most likely none breaks, but the chance that at least one breaks is 12.6 percent, about 1 in 8.</p>
       </div>
       <div class="frag callout" data-step="3"><p>A rating means nothing until you know which point of the distribution it names.</p></div>
     </div>
@@ -323,12 +323,12 @@ a{color:inherit}
 
 <!-- 10 -->
 <section class="slide" data-menu="A sign arm at 99.9 percent">
-  <h2>A street-sign arm, checked at 50 percent and at 99.9 percent reliability</h2>
+  <h2>Check a street-sign arm at 50 percent and at 99.9 percent reliability</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l26-deck-sign-arm.png" alt="CAD model of a street sign: a steel tube arm clamped to a pole, held up by a tie rod, with a sign hanging from it and gusting wind pushing on the sign">
-        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-sign-goodman.png" alt="Modified Goodman diagram: the 50 percent line from 164 MPa, the 99.9 percent line from 123.5 MPa, both ending at 470 MPa, and the operating point at a midrange stress of 64.0 MPa and an alternating stress of 38.4 MPa">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-sign-goodman.png" alt="Modified Goodman diagram: the 50 percent line from 164 MPa, the 99.9 percent line from 123.5 MPa, both ending at 470 MPa, the first-cycle yield line at 390 MPa, and the operating point at a midrange stress of 64.0 MPa and an alternating stress of 38.4 MPa">
       </div></div>
     </div>
     <div class="col narrow">
@@ -340,6 +340,7 @@ a{color:inherit}
         <p class="gloss">\(n_f\): fatigue factor of safety by the modified Goodman criterion. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4">Shigley Section 6-13, p. 345</a></p>
       </div>
       <div class="frag a" data-step="2"><p>Yes, because the question changed. 2.70 is the margin against the median endurance limit, 2.24 against the one 99.9 percent of arms exceed. Report the factor with its reliability.</p></div>
+      <p class="frag mini" data-step="2">The dotted line is first-cycle yield, \(S_y = 390\) MPa. The arm clears it with \(n_y = 390/102.4 = 3.81\), so fatigue governs.</p>
     </div>
   </div>
 </section>
@@ -505,7 +506,7 @@ a{color:inherit}
   <div class="body">
     <div class="col">
       <div class="card blue reading"><b>Uncertainty, and the design factor</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/52[data-uuid-aefbedd7724d4af6bf21436d467f1ff3]!/4/2[data-uuid-8f645dc9468743e5af2cb08a379aaacd]/8[data-uuid-b60b8505961042ca8ec652bd0a293f75]/12[data-uuid-cd489263ec754c2a8b22331137d2868e]/2[data-uuid-700b40426034497dbfdb32ce00568d81]">Section 1-10, p. 15</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4">Section 1-11, p. 15</a>, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4/2[data-uuid-0dabd0efadce4989ae1352cea7ce5059]/36[data-uuid-64e587e5880644ccb2d6660b4ba10d27]/2[data-uuid-e1027eef59454ef8a4a92bcdb1fc0a29]/1:9[e%201%2C%E2%80%931]">Example 1-1</a>.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/52[data-uuid-aefbedd7724d4af6bf21436d467f1ff3]!/4/2[data-uuid-8f645dc9468743e5af2cb08a379aaacd]/8[data-uuid-b60b8505961042ca8ec652bd0a293f75]/12[data-uuid-cd489263ec754c2a8b22331137d2868e]/2[data-uuid-700b40426034497dbfdb32ce00568d81]">Section 1-10, p. 15</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4">Section 1-11, p. 15</a>, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4/2[data-uuid-0dabd0efadce4989ae1352cea7ce5059]/36[data-uuid-64e587e5880644ccb2d6660b4ba10d27]/2[data-uuid-e1027eef59454ef8a4a92bcdb1fc0a29]/1:9[e%201%2C%E2%80%931]">Example 1-1</a>, p. 17.</div>
       <div class="card violet reading"><b>Reliability, the normal distribution, parts in series</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Section 1-12, pp. 18 to 22</a>, with worked Examples 1-2 and 1-3.</div>
       <div class="card amber reading"><b>Strength against stress: the margin of safety</b><br>
@@ -534,13 +535,13 @@ a{color:inherit}
     </div>
     <div class="card" style="flex:1.2">
       <div class="eq small">\(\bar n = \dfrac{1 + \sqrt{1 - (1 - z^2C_S^2)(1 - z^2C_\sigma^2)}}{1 - z^2C_S^2}\)</div>
-      <p class="mini">The ratio of means \(\bar n = \mu_S/\mu_\sigma\) a target \(z\) needs. \(C = \hat\sigma/\mu\) for each.</p>
+      <p class="mini">The ratio of means \(\bar n = \mu_S/\mu_\sigma\) a target \(z\) needs, for a normal strength and a normal, independent stress. \(C = \hat\sigma/\mu\) for each.</p>
     </div>
   </div>
   <div style="display:flex;gap:13px;margin-top:13px;max-width:1180px">
     <div class="card amber" style="flex:1">
       <div class="eq">\(k_e = 1 - 0.08\,z_a\)</div>
-      <p class="mini">Reliability factor for the endurance limit in fatigue: 0.814 at 99 percent, 0.753 at 99.9 percent (Table 6-4).</p>
+      <p class="mini">Reliability factor for the endurance limit in fatigue, at a reliability above 50 percent, with the 8 percent scatter in \(S_e\) that Table 6-4 assumes: 0.814 at 99 percent, 0.753 at 99.9 percent.</p>
     </div>
     <div class="card green" style="flex:1">
       <div class="eq">\(R = R_1 R_2 \cdots R_k\)</div>
