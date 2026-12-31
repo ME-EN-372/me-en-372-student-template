@@ -365,7 +365,7 @@ function buildPanel() {
   });
   reset.addEventListener("click", function () {
     if (!window.confirm("Reset all progress for this course in this browser? Export it first if you may want it back.")) return;
-    try { window.localStorage.removeItem(KEY); } catch (e) {}
+    try { window.localStorage.removeItem(KEY); window.localStorage.removeItem(KEY + "-pages"); } catch (e) {}
     store = blank(); writeStore();
     msg.textContent = "Progress reset. The page reloads.";
     setTimeout(function () { location.href = location.pathname; }, 600);
