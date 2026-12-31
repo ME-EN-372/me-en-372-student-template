@@ -163,12 +163,12 @@ must have $n_f = 2.0$ at 50 percent reliability. The bar stock comes in 40,
 
 ## Check yourself
 
-**1.** In Example 1, a retaining-ring groove ($K_f = 5.0$, $K_{fs} = 3.0$)
-holds the gear against its shoulder from the other side, on the same 30 mm
-diameter between the gear and the left bearing. The torque enters the shaft
-at the gear and leaves at the pinion, so none passes the groove. What is the
-largest bending moment at the groove for which it does not become the weakest
-feature?
+**1.** In Example 1, a retaining ring holds the gear against its shoulder.
+Its groove ($K_f = 5.0$, $K_{fs} = 3.0$) is cut in the 30 mm diameter on the
+gear's other side, between the gear and the left bearing. The torque enters
+the shaft at the gear and leaves at the pinion, so none passes the groove.
+What is the largest bending moment at the groove for which it does not become
+the weakest feature?
 
 ??? note "Answer"
     With no torque the groove has $\sigma_m' = 0$, and the Goodman line gives
