@@ -7,7 +7,8 @@ Serves open-course/docs on a local port and checks, in this order:
 
 1. desktop slide view, keyboard only: each piece answered, with the numbers
    on screen compared with week03_pieces_ref.py for the student's problem,
-   and the deck's own resize-the-section sliders still working;
+   and the decks' own sliders (L5's resize-the-section, L6's cut and span)
+   still working;
 2. progress: a reload resumes at the last slide and counts the pieces done;
 3. a phone (390 x 844, touch) in portrait and landscape: page view, the
    pieces answered by tapping;
@@ -34,6 +35,8 @@ import week03_pieces_ref as ref
 DOCS = Path(__file__).resolve().parents[3]
 DECK = "weeks/week-03/slides/l5-bending-stress-pre-class.html"
 SLIDES = 14
+DECK6 = "weeks/week-03/slides/l6-transverse-shear-pre-class.html"
+SLIDES6 = 16
 SEED = 1234
 KEY = "me-en-372-open-course"
 external: list[str] = []
@@ -183,6 +186,56 @@ def desktop(browser, base: str, shots: Path):
     page.keyboard.press("p")
     expect(page.locator("#progress-panel")).to_contain_text("Interactive pieces done here: 2 of 2")
     page.keyboard.press("Escape")
+
+    # L6: the deck's own sliders, which stay inline.
+    l6 = base + DECK6
+    page.goto(l6 + "#7")
+    expect(page.locator("html")).to_have_class(re.compile(r"\bdeck-ready\b"))
+    tab_to(page, "e.id === 'cutpos'")
+    for _ in range(10):
+        page.keyboard.press("ArrowLeft")                   # y1/c from 0.50 to 0.00
+    expect(page.locator("#cutread")).to_contain_text("is 100 percent of its value at the neutral axis")
+    assert page.evaluate("location.hash") == "#7", "the cut slider's arrow keys turned the slide"
+    page.goto(l6 + "#11")
+    tab_to(page, "e.id === 'span'")
+    for _ in range(8):
+        page.keyboard.press("ArrowRight")                  # span from 1.20 to 1.60 m
+    expect(page.locator("#spanread")).to_contain_text("so bending governs")
+    assert page.evaluate("location.hash") == "#11", "the span slider's arrow keys turned the slide"
+
+    # Stringer: bending first, then shear, then the skids moved in, keyboard only.
+    page.goto(l6 + "#2")
+    piece = page.locator('[data-piece="week03-l6-stringer"]')
+    expect(piece).to_have_class(re.compile(r"\blive\b"))
+    expect(piece.locator("img.fig")).to_be_visible()      # the deck's picture until a choice is made
+    expect(piece.locator("svg")).to_be_hidden()
+    expect(page.locator("#week03-l6-stringer-e")).to_be_hidden()
+    tab_to(page, "e.name === 'week03-l6-stringer-pick'")
+    page.keyboard.press("Space")                           # Bending
+    expect(piece.locator(".fb")).to_contain_text("You predicted bending, but shear comes closer")
+    page.keyboard.press("ArrowRight")                      # Shear
+    expect(piece.locator(".fb")).to_contain_text("As you predicted: shear.")
+    expect(piece.locator("img.fig")).to_be_hidden()
+    s0 = ref.stringer(150)
+    read = piece.locator("p.read")
+    expect(read).to_contain_text(f"At 150 mm, shear governs: {s0['ps']} percent of its allowable, against {s0['pb']} percent for bending.")
+    expect(piece.locator("svg")).to_contain_text(f"Shear, {s0['ps']} percent")
+    tab_to(page, "e.id === 'week03-l6-stringer-e'")
+    for _ in range(10):
+        page.keyboard.press("ArrowRight")                  # 150 to 250 mm
+    assert ref.stringer(250)["shear"]
+    expect(read).to_contain_text("At 250 mm, shear governs")
+    page.keyboard.press("ArrowRight")                      # 260 mm, past the 253 mm where the checks are equal
+    r260 = ref.stringer(260)
+    assert not r260["shear"]
+    expect(read).to_contain_text(f"At 260 mm, bending governs: {r260['pb']} percent")
+    assert page.evaluate("location.hash") == "#2", "keys in the piece turned the slide"
+    page.screenshot(path=str(shots / "desktop-l6-stringer.png"))
+    page.goto(l6)
+    expect(page.locator(".deck-toast")).to_contain_text("Picked up at slide 2")
+    page.keyboard.press("p")
+    expect(page.locator("#progress-panel")).to_contain_text("Interactive pieces done here: 1 of 1")
+    page.keyboard.press("Escape")
     assert not errors, errors
     ctx.close()
 
@@ -226,6 +279,24 @@ def phone(browser, base: str, shots: Path):
         expect(answer).to_be_hidden()
         page.locator(".slide").nth(7).locator(".step-btn").tap()
         expect(answer).to_be_visible()
+        # Stringer, by tapping the choice and the slider.
+        page.goto(base + DECK6)
+        expect(page.locator("html")).to_have_class(re.compile(r"\bdeck-pages\b"))
+        assert page.locator(".slide").nth(SLIDES6 - 1).is_visible(), "page view shows every slide"
+        st = page.locator('[data-piece="week03-l6-stringer"]')
+        st.scroll_into_view_if_needed()
+        st.locator("label", has_text="Shear").tap()
+        expect(st.locator(".fb")).to_contain_text("As you predicted: shear.")
+        e = page.locator("#week03-l6-stringer-e")
+        e.scroll_into_view_if_needed()
+        tap_range(page, e, 300, 50, 400)
+        r300 = ref.stringer(300)
+        expect(st.locator("p.read")).to_contain_text(f"At 300 mm, bending governs: {r300['pb']} percent")
+        page.locator(".slide").nth(1).screenshot(path=str(shots / f"phone-{name}-stringer.png"))
+        answer = st.locator(".frag.a")
+        expect(answer).to_be_hidden()
+        page.locator(".slide").nth(1).locator(".step-btn").tap()
+        expect(answer).to_be_visible()
         assert not errors, errors
         ctx.close()
 
@@ -245,6 +316,17 @@ def no_scripts(browser, base: str, shots: Path):
         assert not el.locator(".live-only").first.is_visible(), f"{piece}: live part shown without scripts"
     page.locator('[data-piece="week03-l5-ruler"]').scroll_into_view_if_needed()
     page.screenshot(path=str(shots / "noscript-l5-ruler.png"))
+    page.goto(base + DECK6)
+    slides = page.locator(".slide")
+    assert slides.count() == SLIDES6, slides.count()
+    for k in range(SLIDES6):
+        assert slides.nth(k).is_visible(), f"L6 slide {k + 1} hidden with scripts off"
+    el = page.locator('[data-piece="week03-l6-stringer"]')
+    assert el.locator(".piece-static img").is_visible(), "stringer: the deck's picture hidden"
+    assert el.locator(".frag.a").first.is_visible(), "stringer: answer hidden"
+    assert not el.locator(".live-only").first.is_visible(), "stringer: live part shown without scripts"
+    el.scroll_into_view_if_needed()
+    page.screenshot(path=str(shots / "noscript-l6-stringer.png"))
     ctx.close()
 
 

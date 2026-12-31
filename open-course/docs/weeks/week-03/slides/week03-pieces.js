@@ -1,7 +1,8 @@
-/* Week 3 interactive pieces for the L5 presentation.
+/* Week 3 interactive pieces for the L5 and L6 presentations.
 
    The top half is pure arithmetic with no page access: the seeded bar
-   generator and the ruler's section moduli. checks/check_week03_pieces.py
+   generator, the ruler's section moduli, and the pallet stringer's two
+   checks. checks/check_week03_pieces.py
    runs it under Node for every problem number, 0 to 9999, and compares each
    result with its own Python version, week03_pieces_ref.py. The bottom half
    draws the pieces and wires them to ../../../assets/deck/deck.js, which
@@ -75,7 +76,21 @@ function ruler(w, t) {
   return { flat: flat, edge: edge, ratio: edge / flat, Iratio: (t * w * w * w / 12) / (w * t * t * t / 12) };
 }
 
-var W3 = { mulberry32: mulberry32, stream: stream, bending: bending, bar: bar, ruler: ruler, separated: separated };
+/* Piece: L6's pallet stringer, 45 mm wide and 95 mm deep on a 900 mm span
+   between the rack beams, with P = 1962 N from each skid, e mm in from each
+   rack beam. V = P from a rack beam out to its skid, whatever e is, and
+   M = Pe between the skids. sigma = M/Z with Z = bh^2/6, tau_max = 3V/(2A),
+   each over the pallet maker's allowable, 8.0 and 0.75 MPa. */
+var STRINGER = { b: 45, h: 95, L: 900, P: 1962, sAllow: 8, tAllow: 0.75, eMin: 50, eMax: 400, eStep: 10, e0: 150 };
+function stringer(e) {
+  var S = STRINGER, Z = S.b * S.h * S.h / 6, A = S.b * S.h;
+  var M = S.P * e, sigma = M / Z, tau = 3 * S.P / (2 * A);
+  var rb = sigma / S.sAllow, rs = tau / S.tAllow;
+  return { M: M, sigma: sigma, tau: tau, rb: rb, rs: rs, pb: Math.round(100 * rb), ps: Math.round(100 * rs), shear: rs > rb };
+}
+
+var W3 = { mulberry32: mulberry32, stream: stream, bending: bending, bar: bar, ruler: ruler, separated: separated,
+           STRINGER: STRINGER, stringer: stringer };
 if (typeof module !== "undefined" && module.exports) module.exports = W3;
 global.W3 = W3;
 if (typeof document === "undefined" || !global.Deck) return;
@@ -328,6 +343,93 @@ Deck.piece("week03-l5-bar", function (api) {
   });
   again.addEventListener("click", function () { api.nextProblem(); api.save(); setup(); inp.focus(); });
   setup();
+});
+
+/* ================================================================ L6 piece */
+
+/* The pallet stringer: choose the check that comes closer to its allowable,
+   then move the skids. Until the choice the slot shows the deck's own
+   picture of the pallet; after it, the stringer to scale with its shear and
+   moment diagrams and the two checks. */
+Deck.piece("week03-l6-stringer", function (api) {
+  var fig = api.slot("figure"), st = api.state, S = STRINGER;
+  var still = api.el.querySelector(".piece-static");
+  var pic = still.querySelector("img").cloneNode(false);
+  pic.className = "fig";
+  var credit = still.querySelector(".credit").cloneNode(true);
+  credit.querySelectorAll("a").forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+  var svg = svgEl("svg", { viewBox: "0 0 640 352", role: "img", "aria-label": "One stringer drawn to scale on the two rack beams, with the crate's two skids a distance e in from them; below it the shear and moment diagrams, and bars for the bending and shear checks against their allowables" });
+  var askRow = el("div", { "class": "row" });
+  askRow.appendChild(el("span", { "class": "read" }, "Closer to its allowable:"));
+  var pred = choiceGroup(api.id + "-pick", [["bending", "Bending"], ["shear", "Shear"]], st.pick, function (v) {
+    st.pick = v; api.save(); show();
+  });
+  askRow.appendChild(pred);
+  var fb = el("p", { "class": "fb", "aria-live": "polite" });
+  var row = el("div", { "class": "row" });
+  var inp = el("input", { id: api.id + "-e", type: "range", min: String(S.eMin), max: String(S.eMax), step: String(S.eStep), value: String(st.e || S.e0) });
+  var out = el("output", { "for": api.id + "-e" });
+  [el("label", { "for": api.id + "-e" }, "Skids in from the rack beams, e:"), inp, out].forEach(function (n) { row.appendChild(n); });
+  var read = el("p", { "class": "read", "aria-live": "polite" });
+  [pic, credit, svg, askRow, fb, row, read].forEach(function (n) { fig.appendChild(n); });
+  var VERDICT = {
+    shear: "As you predicted: shear. V is the whole skid load P wherever the skids sit, while M = Pe is small at 150 mm.",
+    bending: "You predicted bending, but shear comes closer: V is the whole skid load P wherever the skids sit, while M = Pe is small at 150 mm."
+  };
+  var XL = 70, XR = 570, PX = (XR - XL) / S.L;   // pixels per mm: the stringer is drawn to scale
+  // A check as a bar, its allowable at x = 400; the one that governs in bold.
+  function ratioBar(y, label, ratio, pct, color, governs) {
+    svgText(svg, 230, y + 16, label + ", " + pct + " percent", { "text-anchor": "end", "font-size": 17, "font-weight": governs ? 700 : 400 });
+    svgEl("rect", { x: 240, y: y, width: (160 * ratio).toFixed(1), height: 21, fill: color, "fill-opacity": 0.75 }, svg);
+  }
+  function draw(e) {
+    clear(svg);
+    var xa = XL + e * PX, xb = XR - e * PX, top = 72, d = S.h * PX;
+    svgEl("rect", { x: (xa - 26).toFixed(1), y: 14, width: (xb - xa + 52).toFixed(1), height: 44, fill: "#eef1f7", stroke: INK, "stroke-width": 2 }, svg);
+    svgText(svg, (xa + xb) / 2, 42, "crate", { "text-anchor": "middle", "font-size": 16, fill: MUTED });
+    [xa, xb].forEach(function (x) {
+      svgEl("rect", { x: (x - 18).toFixed(1), y: 58, width: 36, height: 14, fill: WOOD, stroke: INK, "stroke-width": 2 }, svg);
+    });
+    svgEl("rect", { x: XL - 14, y: top, width: XR - XL + 28, height: d.toFixed(1), fill: WOOD, stroke: INK, "stroke-width": 2.5 }, svg);
+    [XL, XR].forEach(function (x) {
+      svgEl("rect", { x: x - 9, y: (top + d).toFixed(1), width: 18, height: 30, fill: "#d8dde8", stroke: INK, "stroke-width": 2 }, svg);
+    });
+    var yd = 146;
+    svgEl("line", { x1: XL, y1: yd, x2: xa.toFixed(1), y2: yd, stroke: INK, "stroke-width": 1.5 }, svg);
+    [XL, xa].forEach(function (x) { svgEl("line", { x1: x.toFixed(1), y1: yd - 6, x2: x.toFixed(1), y2: yd + 6, stroke: INK, "stroke-width": 1.5 }, svg); });
+    if (xa - XL > 40) svgText(svg, (XL + xa) / 2, yd - 5, "e", { "text-anchor": "middle", "font-size": 18, "font-style": "italic" });
+    else svgText(svg, xa + 8, yd + 6, "e", { "font-size": 18, "font-style": "italic" });
+    var yV = 196, hV = 18, yM = 274, m = 46 * e / S.eMax, r = stringer(e);
+    svgText(svg, 30, yV + 7, "V", { "text-anchor": "middle", "font-size": 20, "font-weight": 700, "font-style": "italic" });
+    svgText(svg, 30, yM - 1, "M", { "text-anchor": "middle", "font-size": 20, "font-weight": 700, "font-style": "italic" });
+    [yV, yM].forEach(function (y) { svgEl("line", { x1: XL, y1: y, x2: XR, y2: y, stroke: GRID, "stroke-width": 1.5 }, svg); });
+    svgEl("rect", { x: XL, y: yV - hV, width: (xa - XL).toFixed(1), height: hV, fill: BLUE, "fill-opacity": 0.18, stroke: BLUE, "stroke-width": 2 }, svg);
+    svgEl("rect", { x: xb.toFixed(1), y: yV, width: (XR - xb).toFixed(1), height: hV, fill: BLUE, "fill-opacity": 0.18, stroke: BLUE, "stroke-width": 2 }, svg);
+    svgText(svg, XL + 4, yV - 3, "P", { "font-size": 16, fill: BLUE, "font-style": "italic" });
+    svgText(svg, XR - 4, yV + 15, "−P", { "font-size": 16, fill: BLUE, "font-style": "italic", "text-anchor": "end" });
+    svgEl("polygon", { points: XL + "," + yM + " " + xa.toFixed(1) + "," + (yM - m).toFixed(1) + " " + xb.toFixed(1) + "," + (yM - m).toFixed(1) + " " + XR + "," + yM,
+                       fill: RED, "fill-opacity": 0.15, stroke: RED, "stroke-width": 2 }, svg);
+    svgText(svg, (XL + XR) / 2, yM - m - 6, "Pe", { "text-anchor": "middle", "font-size": 16, fill: RED, "font-style": "italic" });
+    ratioBar(298, "Bending", r.rb, r.pb, RED, !r.shear);
+    ratioBar(325, "Shear", r.rs, r.ps, BLUE, r.shear);
+    svgEl("line", { x1: 400, y1: 292, x2: 400, y2: 351, stroke: INK, "stroke-width": 2, "stroke-dasharray": "5 4" }, svg);
+    svgText(svg, 400, 288, "allowable", { "text-anchor": "middle", "font-size": 15, fill: MUTED });
+    out.textContent = e + " mm";
+    read.textContent = r.shear ? "At " + e + " mm, shear governs: " + r.ps + " percent of its allowable, against " + r.pb + " percent for bending."
+                               : "At " + e + " mm, bending governs: " + r.pb + " percent of its allowable, against " + r.ps + " percent for shear.";
+  }
+  function show() {
+    var on = !!st.pick;
+    pic.style.display = on ? "none" : ""; credit.style.display = on ? "none" : "";
+    svg.style.display = on ? "" : "none"; row.style.display = on ? "" : "none"; read.style.display = on ? "" : "none";
+    lock(row, !on);
+    if (!on) { setFb(fb, null, "Choose one to see the stringer's shear and moment diagrams and both checks."); return; }
+    setFb(fb, st.pick === "shear", VERDICT[st.pick]);
+    draw(parseInt(inp.value, 10));
+    api.done();
+  }
+  inp.addEventListener("input", function () { st.e = parseInt(inp.value, 10); api.save(); draw(st.e); });
+  show();
 });
 
 })(typeof window !== "undefined" ? window : globalThis);

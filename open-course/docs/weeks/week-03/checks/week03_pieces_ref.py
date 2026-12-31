@@ -70,6 +70,26 @@ def ruler(w, t) -> dict:
     return {"flat": flat, "edge": edge, "ratio": edge / flat, "Iratio": (t * w * w * w / 12) / (w * t * t * t / 12)}
 
 
+STRINGER = {"b": 45, "h": 95, "L": 900, "P": 1962, "sAllow": 8, "tAllow": 0.75,
+            "eMin": 50, "eMax": 400, "eStep": 10, "e0": 150}
+
+
+def js_round(x: float) -> int:
+    """Math.round in JavaScript: a half rounds up."""
+    return math.floor(x + 0.5)
+
+
+def stringer(e) -> dict:
+    """L6's pallet stringer with the skids e mm in from the rack beams."""
+    S = STRINGER
+    Z, A = S["b"] * S["h"] * S["h"] / 6, S["b"] * S["h"]
+    M = S["P"] * e
+    sigma, tau = M / Z, 3 * S["P"] / (2 * A)
+    rb, rs = sigma / S["sAllow"], tau / S["tAllow"]
+    return {"M": M, "sigma": sigma, "tau": tau, "rb": rb, "rs": rs,
+            "pb": js_round(100 * rb), "ps": js_round(100 * rs), "shear": rs > rb}
+
+
 def classify(answer, right, mistakes, tol=0.01, close=0.05) -> str:
     """Deck.classify in deck.js: 'ok', the kind of a named mistake, or a generic kind."""
     def near(a, b, r):
