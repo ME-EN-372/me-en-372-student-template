@@ -6,7 +6,8 @@ read Shigley [§3-9, p. 112][S3-9], uniformly distributed stresses;
 [§3-12, p. 126][S3-12], torsion; [§3-5, p. 101][S3-5], Cartesian stress
 components; and [§3-6, p. 102][S3-6], Mohr's circle for plane stress,
 including [Figure 3-12, p. 106][F3-12]. Optional: [§3-7, p. 109][S3-7],
-general three-dimensional stress, which L10 uses.
+general three-dimensional stress, which
+[L8](../week-04/l8-critical-point.md) uses.
 
 ## What you already know
 
@@ -61,10 +62,16 @@ $$
 \tau = \frac{T r}{J}
 $$
 
-Polar second moment of area, solid and hollow ([Eq. (3-38)][E3-38]):
+Polar second moment of area of a solid round section ([Eq. (3-38)][E3-38]):
 
 $$
-J = \frac{\pi d^4}{32} \qquad J = \frac{\pi\left(d_o^4 - d_i^4\right)}{32}
+J = \frac{\pi d^4}{32}
+$$
+
+and of a hollow one, the solid outside less the bore:
+
+$$
+J = \frac{\pi\left(d_o^4 - d_i^4\right)}{32}
 $$
 
 For a solid shaft these combine to $\tau_{\max} = 16T/(\pi d^3)$
@@ -87,15 +94,29 @@ $$
 \tan 2\phi_p = \frac{2\tau_{xy}}{\sigma_x - \sigma_y}
 $$
 
-Mohr's circle: center, radius, principal stresses and the largest in-plane
-shear ([Eq. (3-14), p. 104][E3-14], and [§3-6, p. 104][S3-6]):
+Mohr's circle ([§3-6, p. 104][S3-6]). Its center:
 
 $$
-C = \frac{\sigma_x + \sigma_y}{2} \qquad R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}
+C = \frac{\sigma_x + \sigma_y}{2}
 $$
 
+Its radius:
+
 $$
-\sigma_1,\ \sigma_2 = C \pm R \qquad \tau_{\max,\,\text{in-plane}} = R
+R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}
+$$
+
+The principal stresses, where the circle crosses the $\sigma$ axis
+([Eq. (3-14), p. 104][E3-14]):
+
+$$
+\sigma_1,\ \sigma_2 = C \pm R
+$$
+
+The largest in-plane shear, at the top and bottom of the circle:
+
+$$
+\tau_{\max,\,\text{in-plane}} = R
 $$
 
 Here $F$ is the axial force (N), $A$ the area (mm²), $T$ the torque (N mm),
@@ -116,7 +137,7 @@ section warps and needs its own formula. The transformation equations and
 Mohr's circle hold for any plane stress state, elastic or not. At a free
 surface the third principal stress is zero, and the largest shear overall
 can exceed $R$ when $\sigma_1$ and $\sigma_2$ have the same sign
-([§3-7, p. 109][S3-7]); L10 covers that case.
+([§3-7, p. 109][S3-7]); [L8](../week-04/l8-critical-point.md) covers that case.
 
 ## Example 1: a bolt shank during tightening
 
@@ -261,7 +282,7 @@ first face land on Mohr's circle, and what stresses act on it?
 | Stress on a turned face, Eq. (3-8) and p. 103 | $\sigma = C + \dfrac{\sigma_x - \sigma_y}{2}\cos 2\phi + \tau_{xy}\sin 2\phi$; $\tau = -\dfrac{\sigma_x - \sigma_y}{2}\sin 2\phi + \tau_{xy}\cos 2\phi$ | the stresses on a weld, glue line or layer at angle $\phi$ | plane stress |
 | Principal directions, Eq. (3-13) | $\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}$ | the angle from $x$ to a principal direction; check which one with Eq. (3-8) | plane stress |
 | Principal stresses, Eq. (3-14) | $\sigma_1, \sigma_2 = C \pm R$ | largest and smallest normal stress in the plane | plane stress |
-| Mohr's circle center and radius | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ | drawing the circle; $R$ is the largest in-plane shear | plane stress; the absolute largest shear needs the third principal stress (L10) |
+| Mohr's circle center and radius | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ | drawing the circle; $R$ is the largest in-plane shear | plane stress; the absolute largest shear needs the third principal stress (L8) |
 
 Symbols: $F$ axial force, $A$ area, $T$ torque, $r$ radius from the axis,
 $J$ polar second moment of area, $d$ diameter, $\sigma$ and $\tau$ normal
