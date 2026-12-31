@@ -33,7 +33,8 @@ A steel bar of square section, width $b$ and depth $h$ both 100 mm, is fixed at
 one end and loaded at the other by $F = 100$ N, straight down. It is Ansys's
 default structural steel, with no gravity load. Only its length $l$ changes. Your
 instructor assigns each student three lengths, so that across your section
-they run from 50 mm to 10 m. In Fall 2026 each student found the three bars as
+they run from 50 mm to 10 m. Without an assigned set, choose three that span
+that range, such as 100 mm, 1 m and 10 m. In Fall 2026 each student found the three bars as
 start files in `labs/lab-03/` of their course repository; without them, draw
 the bar in SpaceClaim (a 100 mm square pulled to the length), as in Lab 2. Symbols are on the
 [notation page](../../course/notation.md).

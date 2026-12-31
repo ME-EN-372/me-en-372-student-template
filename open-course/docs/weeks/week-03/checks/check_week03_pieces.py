@@ -86,7 +86,7 @@ def run(check, second):
     s0 = ref.stringer(S["e0"])
     check("Stringer piece at 150 mm: shear, as the slide's answer (percent)", D6, "Shear: 92 percent of its allowable", 92, s0["ps"], 0)
     check("Stringer piece at 150 mm: bending, as the slide's answer (percent)", D6, "against 54 percent for bending", 54, s0["pb"], 0)
-    check("Stringer piece: its verdict text is for the card's 150 mm", PIECES, "while M = Fe is small at 150 mm.", 150, S["e0"], 0)
+    check("Stringer piece: its verdict text is for the card's 150 mm", PIECES, "while M = Fa is small at 150 mm.", 150, S["e0"], 0)
     Z, A = S["b"] * S["h"] ** 2 / 6, S["b"] * S["h"]
     e_eq = 3 * Z * S["sAllow"] / (2 * A * S["tAllow"])
     check("Stringer piece: the checks are equal where the worked slide says (mm)", D6,

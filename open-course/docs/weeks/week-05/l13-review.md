@@ -84,7 +84,7 @@ $Mc/I$ and $VQ/(Ib)$ for slender beams, and $Tr/J$ for round shafts.
 
 ![CAD model of a barbell resting in two J-hooks A and B, 1220 mm apart, with a stack of plates on each sleeve centered 250 mm outside its hook](figures/l13-ex1-barbell.png)
 
-*Barbell racked on two J-hooks. CAD model and render:
+*Barbell racked on two J-hooks. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l13-ex1-barbell.step)).*
 

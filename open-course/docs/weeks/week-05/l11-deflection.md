@@ -116,8 +116,8 @@ describes the setup (optional).
 
 ![CAD model of the nip rollers of a laminating machine: a solid 40 mm lower roller running in pillow-block bearings A and B, with the upper roller pressing on it along its whole length](figures/l11-ex1-roller.png)
 
-*Nip rollers of a laminating machine. CAD model and render:
-[make_cad_figures.py](figures/make_cad_figures.py)
+*Nip rollers of a laminating machine. Computer-aided design (CAD) model and
+render: [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l11-ex1-roller.step)).*
 
 **Given.** The lower roller is solid steel, $d = 40$ mm, and runs in bearings

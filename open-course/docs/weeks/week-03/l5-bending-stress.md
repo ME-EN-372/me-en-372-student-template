@@ -124,8 +124,8 @@ $\sigma_x$ in a long beam; Lecture 6 finds the shear stress it adds.
 
 ![CAD model of a cast iron pitcher pump on a post, with its T-section handle pinned to the pump head at a fulcrum; the plunger rod hangs from a pin just in front of the fulcrum and the hand pushes down at the far end of the handle](figures/l5-ex1-pump-handle.png)
 
-*A pitcher pump with a cast iron T-section handle, flange on top. CAD model
-and render: [make_cad_figures.py](figures/make_cad_figures.py)
+*A pitcher pump with a cast iron T-section handle, flange on top.
+Computer-aided design (CAD) model and render: [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l5-ex1-pump-handle.step)).*
 
 **Given.** The handle pivots on a fulcrum pin at the pump head. The plunger rod
@@ -180,9 +180,10 @@ up.
    the factor of safety, because its farthest fiber would then be in tension.
 10. The end of the boss is an abrupt change of section, so 23.6 MPa is the
     nominal stress there: the corner where the T meets the boss raises the
-    local peak above it (Lecture 7). For gray cast iron Shigley does not
-    apply that factor. The iron's graphite flakes already act as notches in
-    the tensile test, so its tested strength, 140 MPa, includes their effect
+    local peak above it. Lecture 7 finds that peak with a
+    stress-concentration factor, which Shigley does not apply to gray cast
+    iron. The iron's graphite flakes already act as notches in the tensile
+    test, so its tested strength, 140 MPa, includes their effect
     ([§5-2, p. 257][S5-2]).
 
 ## Example 2: where does a hand-truck axle bend hardest?

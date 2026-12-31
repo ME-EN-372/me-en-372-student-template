@@ -112,8 +112,8 @@ a little way along the part. Torsion adds a different shear stress (Lecture 2).
 
 ![CAD model of a wooden pallet resting on the front and back beams of a pallet rack, with a crated machine on two skids that cross all three stringers near the rack beams](figures/l6-ex1-pallet.png)
 
-*A pallet on two rack beams, carrying a crate on two skids. CAD model and
-render: [make_cad_figures.py](figures/make_cad_figures.py)
+*A pallet on two rack beams, carrying a crate on two skids.
+Computer-aided design (CAD) model and render: [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l6-ex1-pallet.step)).*
 
 **Given.** A wooden pallet sits on the front and back beams of a pallet rack,
@@ -154,10 +154,10 @@ the critical point is.
    critical point is at mid-depth of each stringer, between a rack beam and
    the nearer skid**, where a wooden stringer splits along its grain.
 7. The skids sit close to the supports, so $V$ is the full skid load while
-   $M$ stays small. With $e$ the distance from a support to its skid, the
+   $M$ stays small. With $a$ the distance from a support to its skid, the
    two checks are equal when
-   $\dfrac{Fe}{Z\,\sigma_{\text{allow}}} = \dfrac{3F}{2A\,\tau_{\text{allow}}}$,
-   that is at $e = \dfrac{3 Z \sigma_{\text{allow}}}{2 A \tau_{\text{allow}}} = 253\ \text{mm}$
+   $\dfrac{Fa}{Z\,\sigma_{\text{allow}}} = \dfrac{3F}{2A\,\tau_{\text{allow}}}$,
+   that is at $a = \dfrac{3 Z \sigma_{\text{allow}}}{2 A \tau_{\text{allow}}} = 253\ \text{mm}$
    from the support.
    With the skids closer than that, shear governs.
 

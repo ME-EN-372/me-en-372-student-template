@@ -80,7 +80,7 @@ slender members, and supports that do not move.
 
 ![CAD model of a centrifugal-pump shaft: a coupling at the left end, bearings A and B 200 mm apart, and an impeller overhanging bearing B by 120 mm](figures/l12-ex1-pump.png)
 
-*Overhung pump shaft. CAD model and render:
+*Overhung pump shaft. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l12-ex1-pump.step)).*
 
@@ -118,11 +118,11 @@ uses, and whether bearing B tolerates its tilt.
    farther apart would make it worse; shortening the overhang helps most,
    because $y_C$ grows with $a^2$.
 
-## Example 2: sizing the gantry beam of a CNC router
+## Example 2: sizing the gantry beam of a computer-controlled router
 
-![CAD model of a CNC router gantry: two uprights on floor rails 1200 mm apart, a square aluminum beam between them, and a spindle carriage on two bearing blocks at midspan](figures/l12-ex2-gantry.png)
+![CAD model of the gantry of a computer-controlled router: two uprights on floor rails 1200 mm apart, a square aluminum beam between them, and a spindle carriage on two bearing blocks at midspan](figures/l12-ex2-gantry.png)
 
-*CNC router gantry with the spindle carriage at midspan. CAD model and
+*The router's gantry with the spindle carriage at midspan. CAD model and
 render: [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l12-ex2-gantry.step)).*
 
@@ -145,10 +145,10 @@ strength decides it.
 
 1. The worst case is the carriage at midspan: two forces of $F/2 = 150$ N at
    $a = (1200 - 100)/2 = 550$ mm from each support.
-2. A force $P$ at distance $a$ from the nearer support of a simple span
-   deflects the midspan by $P a (3l^2 - 4a^2)/(48EI)$ (the simple-supports,
-   intermediate-load case of [Table A-9][TA-9], read at $x = l/2$). Both
-   forces together:
+2. Each block's force, $F/2$, at distance $a$ from the nearer support of a
+   simple span, deflects the midspan by $(F/2)\,a (3l^2 - 4a^2)/(48EI)$ (the
+   simple-supports, intermediate-load case of [Table A-9][TA-9], read at
+   $x = l/2$). Both forces together:
    $|y_{\text{mid}}| = \dfrac{F a\,(3l^2 - 4a^2)}{48EI} = \dfrac{(300)(550)\left[3(1200)^2 - 4(550)^2\right]}{48EI} = \dfrac{1.069 \times 10^{10}\ \text{N mm}^3}{EI}$.
 3. Required: $I_{\text{req}} = \dfrac{1.069 \times 10^{10}}{(69\,000)(0.05)} = 3.10 \times 10^6\ \text{mm}^4$.
 4. A square tube of side $s$ and wall $t$ has $I = \dfrac{s^4 - (s - 2t)^4}{12}$:
@@ -204,7 +204,7 @@ of acrylic, $E = 2.8$ to 3.3 GPa.
 | Tangent extension | $y_{\text{tip}} = y_a + \theta_a (l - a) = -\dfrac{F a^2 (3l - a)}{6EI}$ | cantilever with the force short of the tip | $M = 0$ beyond the force |
 | Tilt at a support from an overhang | $\theta_B = -\dfrac{F a\, l}{3EI}$ | rotation of the shaft at bearing B | simple supports, force at the overhang's end |
 | Overhang deflection | $y_C = -\dfrac{F a^2 (l + a)}{3EI}$ | how far the overhung end moves | same |
-| Midspan, force off center | $\lvert y_{\text{mid}} \rvert = \dfrac{P a (3l^2 - 4a^2)}{48EI}$ | sag at midspan from a force $a$ from the nearer support | simple supports, $a \le l/2$ |
+| Midspan, force off center | $\lvert y_{\text{mid}} \rvert = \dfrac{F a (3l^2 - 4a^2)}{48EI}$ | sag at midspan from a force $F$ at $a$ from the nearer support, or from two forces $F/2$ at $a$ from each support | simple supports, $a \le l/2$ |
 | Sizing to a limit | $I_{\text{req}} = \dfrac{\beta\, F l^3}{E\, y_{\text{allow}}}$ | the smallest section that meets a deflection limit | any case written as $\beta F l^3/(EI)$ |
 | Hollow square section | $I = \dfrac{s^4 - (s - 2t)^4}{12}$ | $I$ of a square tube | side $s$, wall $t$ |
 
