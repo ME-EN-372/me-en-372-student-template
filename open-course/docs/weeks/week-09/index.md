@@ -29,7 +29,7 @@ due:
 ## Read before class
 
 - For L23 (required): Shigley [§6-16, p. 359][S6-16], combinations of loading
-  modes. Review the modified Goodman line in [§6-13, p. 345][S6-13].
+  modes. Review the modified Goodman line in [§6-12, p. 339][S6-12].
 - For L24 (required): Shigley [§7-4, p. 392][S7-4], shaft design for stress,
   with the first-pass stress-concentration factors in
   [Table 7-1, p. 398][T7-1].
@@ -68,7 +68,7 @@ Symbols and sign conventions for the whole course are on the
 
 <!-- shigley-links -->
 [S6-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4
-[S6-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4
+[S6-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4
 [S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
 [S6-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4

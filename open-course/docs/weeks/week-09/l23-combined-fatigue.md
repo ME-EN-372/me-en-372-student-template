@@ -11,7 +11,7 @@ value $S_e'$ and the Marin factors ([§6-9, p. 321][S6-9]), turn a geometric
 stress-concentration factor into a fatigue one with
 $K_f = 1 + q(K_t - 1)$ ([§6-10, p. 332][S6-10]), split a fluctuating stress
 into alternating and midrange parts, and use the modified Goodman line for
-**one** normal stress ([§6-13, p. 345][S6-13]). A real shaft carries bending
+**one** normal stress ([§6-12, p. 339][S6-12]). A real shaft carries bending
 and torsion at the same point, often one fluctuating and the other steady.
 This lecture answers: **how do several fluctuating stresses at one point
 combine into one fatigue check?**
@@ -44,7 +44,7 @@ $$
 \sigma_m' = \sqrt{\left[(K_f)_b\,\sigma_{m,b} + (K_f)_{ax}\,\sigma_{m,ax}\right]^2 + 3\left[K_{fs}\,\tau_m\right]^2}
 $$
 
-Fatigue factor of safety, modified Goodman ([§6-13, p. 345][S6-13]):
+Fatigue factor of safety, modified Goodman ([§6-12, p. 339][S6-12]):
 
 $$
 \frac{1}{n_f} = \frac{\sigma_a'}{S_e} + \frac{\sigma_m'}{S_{ut}}
@@ -70,11 +70,11 @@ and torsion; $S_e$ is the bending endurance limit of the part with every Marin
 factor applied and $k_c = 1$; $S_{ut}$ and $S_y$ are the ultimate and yield
 strengths; $n_f$ and $n_y$ are the fatigue and yield factors of safety.
 
-**When they apply.** The material is ductile. The stress components peak at
-the same point on the surface and rise and fall in phase at the same
-frequency; when they do not, the in-phase result is the conservative one. The
-alternating and midrange parts of each component are found first, from its
-largest and smallest values: $\sigma_a = |\sigma_{max} - \sigma_{min}|/2$ and
+**When they apply.** The material is ductile, and the stress components peak
+at the same point on the surface and rise and fall in phase, at the same
+frequency; loads out of phase need other methods. The alternating and
+midrange parts of each component are found first, from its largest and
+smallest values: $\sigma_a = |\sigma_{max} - \sigma_{min}|/2$ and
 $\sigma_m = (\sigma_{max} + \sigma_{min})/2$. A rotating shaft under a bending
 moment fixed in space sees fully reversed bending ($\sigma_m = 0$), whatever
 its torque does.
@@ -220,7 +220,7 @@ of safety, $M$ bending moment (N m), $T$ torque (N m), $d$ diameter (mm).
 <!-- shigley-links -->
 [S6-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4
 [S6-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4
-[S6-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4
+[S6-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4
 [S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
 [T6-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/18[data-uuid-3be8169f4d1d469da4ee84016b41f854]/28[data-uuid-8346e37113b243fea852d53c499effd5]/2[data-uuid-3791f8d64d6343f18c7c54f567899ca5]/2[data-uuid-a3a816c33a674ed29fcb7802f13e5eb6]/2/2/4[data-uuid-421add8fc749429498f22a065cb543a7]

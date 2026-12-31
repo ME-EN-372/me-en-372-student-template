@@ -15,8 +15,8 @@ first, and how large must it be so that it does not?**
 
 ## The idea: check every feature, not just the largest moment
 
-A shaft rarely cracks where the moment is largest. It cracks at a stress
-raiser: a shoulder fillet, the end of a keyseat, a retaining-ring groove, the
+A shaft cracks at a stress raiser, which is not always where the moment is
+largest: a shoulder fillet, the end of a keyseat, a retaining-ring groove, the
 edge of a press fit. The stress there is the nominal stress multiplied by
 $K_f$, so a sharp feature at a modest moment can be worse than a gentle one at
 the peak moment. The check therefore runs over a list of features
@@ -24,7 +24,8 @@ the peak moment. The check therefore runs over a list of features
 
 1. Draw the bending moment and torque diagrams. When the loads act in two
    planes, the moment at each section is the resultant,
-   $M = \sqrt{M_{xy}^2 + M_{xz}^2}$.
+   $M = \sqrt{M_{xy}^2 + M_{xz}^2}$, where $M_{xy}$ and $M_{xz}$ are the
+   moments in the two perpendicular planes that contain the shaft's axis $x$.
 2. List every feature with its diameter, $M$, $T$, $K_t$ and $K_{ts}$.
 3. At each feature find $K_f$ and $K_{fs}$, then $\sigma_a'$, $\sigma_m'$ and
    $n_f$. The smallest $n_f$ governs.
