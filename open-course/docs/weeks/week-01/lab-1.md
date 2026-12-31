@@ -40,10 +40,12 @@ folder of your course repository
 
 ![The bracket in top view with regions A to D and probe points 1 to 3](../../labs/figures/lab01-bracket-regions-probes.png)
 
-*Top view, dimensions in mm, with the regions the steps name (A to D) and
-the probe points: 1 on the top face at the edge of the hole, where you choose
-(the decision below); 2 on the top face, 75 mm from the support; 3 at the
-center of the loaded end face. The load points into the page. Drawn by
+*Top view, dimensions in mm, axes as in the start file. Regions: A, the
+fixed end face, and D, the loaded end face, both seen edge-on and drawn heavy;
+B, the edge of the hole; C, the top face. Probe points: 1 on the top face at
+the edge of the hole, where you choose (the decision below); 2 on the top
+face, 75 mm from the support; 3 at the center of the loaded end face. The load
+points into the page, in $-z$. Drawn by
 [make_lab01_figures.py](../../labs/figures/make_lab01_figures.py).*
 
 ## Hand values (worked here, to check the model)
@@ -81,7 +83,8 @@ moment at the section and $c = t/2 = 3$ mm (symbols as on the
 ## What you do, and why
 
 1. **Open your course repository and commit `labs/lab-01/results-<netid>.md`
-   with one line in it.** Everything you hand in this semester goes into
+   with one line in it, where `<netid>` is your university login name.**
+   Everything you hand in this semester goes into
    folders like this one.
 2. **Post a first question to `@claude` in an issue in your repository.** It
    is Assignment 0, Part 2, and carries no Lab 1 points.
@@ -95,24 +98,27 @@ moment at the section and $c = t/2 = 3$ mm (symbols as on the
    wall the bracket is welded or bolted to. Fixing one edge instead puts the
    whole reaction on a line and creates a stress the bracket does not have.
 6. **Apply 100 N perpendicular to the plate on the far end face (region D),
-   entered as components.** Components make the direction explicit: the arrow
-   points out of the plate's plane, downward.
+   entered as components: $-100$ N in $z$.** Components make the direction
+   explicit: in the start file $z$ is normal to the plate, so the arrow points
+   out of the plate's plane, downward.
 7. **Solve for the equivalent (von Mises) stress and the total deformation.**
    The von Mises stress combines the stress components at a point into one
    number; on the top face, away from the hole and the support, it equals the
    bending stress.
 8. **Probe the stress at point 2 and the deflection at point 3, then probe
-   around the edge of the hole on the top face.** Points 2 and 3 have hand
-   values above, and a point 2 reading far from 18.8 MPa means a unit, a face
-   or a direction is wrong. Where you read point 1 at the hole is the
+   around the edge of the hole (region B) on the top face (region C).** Points
+   2 and 3 have hand values above, and a point 2 reading outside 17.5 to
+   20.0 MPa means a unit, a face or a direction is wrong. Where you read point 1 at the hole is the
    decision below.
 9. **Note the largest stress on the plot and where it sits, then play the
    deformation animation.** The largest number on the plot is part of the
    decision. The animation enlarges the deflection by a display scale factor;
    the real movement is a fraction of a millimeter.
 10. **Optional, if your pair finishes early: refine the mesh on the fixed end
-    face, solve again, and watch which numbers move.** A number that keeps
-    growing as the elements get smaller belongs to the mesh, not to the part.
+    face and at the hole (regions A and B) to 0.5 mm and then to 0.25 mm,
+    solving each time, and watch which numbers move.** A number that keeps
+    growing as the elements get smaller belongs to the mesh, not to the part;
+    one that settles belongs to the part.
 11. **Form your teardown team and read the product requirements together.**
     A team is four or five students from the same lab section, because the
     project labs meet by section.
@@ -120,12 +126,13 @@ moment at the section and $c = t/2 = 3$ mm (symbols as on the
 
 ## The decision you make: where to read the stress at the hole
 
-The hand value at the hole is $K_t$ times 53.6 MPa, but the model gives a
-different stress at every point around the hole and through the thickness,
-and its largest stress can sit where the support or the load is applied.
-Choose where you read point 1 and defend it in one or two sentences in your
-results file, saying why the largest stress on the plot is or is not the
-number to compare with the hand values. Use these criteria:
+The nominal stress at the hole is 53.6 MPa, and the stress at its edge is
+higher by the factor $K_t$. The model gives a different stress at every point
+around the hole and through the thickness, and its largest stress can sit
+where the support or the load is applied. Choose where you read point 1 and
+defend it in one or two sentences in your results file, saying why the
+largest stress on the plot is or is not the stress at the hole. Use these
+criteria:
 
 - **On the section the hand value describes.** The 53.6 MPa is a bending
   stress on the top face of the section through the hole. Probe around the
@@ -134,9 +141,9 @@ number to compare with the hand values. Use these criteria:
   rigid wall at a perfectly sharp corner, where a real bracket has a weld or
   a radius, and it spreads the load evenly over the end face. The hole is
   modeled as it would be made.
-- **Independent of the mesh.** A number that keeps growing as the elements
-  get smaller belongs to the mesh; step 10 shows which numbers do, if your
-  pair has time for it.
+- **Independent of the mesh, if your pair ran step 10.** A number that keeps
+  growing as the elements get smaller belongs to the mesh; say which of point 1
+  and the plot's largest stress settled.
 
 The points are for the place you choose and the reasons you give.
 
@@ -153,14 +160,15 @@ report for Lab 1: reports start with [Lab 2](../week-02/lab-2.md), in the
   unit; the largest stress on the plot and where it sits; and your sentences
   on the decision. If you ran step 10, add what point 1 and the largest
   stress read on the refined mesh (optional).
-- **The Lab 1 submission:** the link to your course repository, and the same
-  numbers and sentences.
+- **The Lab 1 submission**, where the course collects assignments (Canvas at
+  BYU): the link to your course repository, and the same numbers and
+  sentences.
 
 | Scoring (10 points, graded for accuracy) | Points |
 |---|---:|
 | The link to your course repository, and it opens | 2 |
-| `labs/lab-01/results-<netid>.md` committed during the session | 2 |
-| Points 1, 2 and 3, each with its unit and in the range a correctly set-up model gives (1 point each), and the decision: where you read point 1, with reasons that meet the criteria (3 points) | 6 |
+| `labs/lab-01/results-<netid>.md` committed during the session (the first commit, in step 1, counts) | 2 |
+| Points 1, 2 and 3, each with its unit and in the range a correctly set-up model gives: point 2 from 17.5 to 20.0 MPa, point 3 from 0.40 to 0.43 mm, point 1 at the place you chose (1 point each); and the decision: where you read point 1 and where the plot's largest stress sits, with reasons that meet the criteria (3 points) | 6 |
 
 <!-- shigley-links -->
 [S19-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/622[data-uuid-320ba27ce8ad4f548ad4022ed77f0b0d]!/4

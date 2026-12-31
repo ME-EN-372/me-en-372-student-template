@@ -62,9 +62,11 @@ flanks, 90 degrees around from the side that faces the support: 80.7 MPa on
 the finest CalculiX mesh, against 11.3 MPa on the side that faces the support.
 Where the plot's largest stress sits depends on the mesh. On CalculiX's
 three coarser meshes it is at the hole. The fixed face reads 39 MPa on the
-two coarsest, and refining it raises its peak every time (71 MPa at 0.5 mm,
-87 MPa at 0.25 mm, where it passes point 1), while point 1 moves from 79.4 to
-80.7 MPa. The Fall 2026 key
+two coarsest. The handout's optional step 10 refines the fixed face and the
+hole together, close to CalculiX's two finest meshes (0.5 and 0.25 mm at the
+face, 0.6 and 0.3 mm at the hole): there the fixed face's peak climbs from
+70.9 to 86.9 MPa, 23 percent, and passes point 1, while point 1 moves from
+80.5 to 80.7 MPa, 0.2 percent. The Fall 2026 key
 expected the largest stress at the fixed end on the default Ansys mesh, and no
 recorded run settles which.
 

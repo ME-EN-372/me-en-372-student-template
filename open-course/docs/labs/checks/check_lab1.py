@@ -80,7 +80,6 @@ check("K_t divisor (MPa)", LAB, "is the stress at point 1 divided by 53.6 MPa", 
 check("delta at point 3 (mm)", LAB, r"(720\ \text{mm}^4)} = 0.400\ \text{mm}$$", 0.400, delta, 3)
 check("M at the support (N mm)", LAB, r"$M = Fl = 12\,000$ N mm", 12000, M0, 0)
 check("sigma at the support (MPa)", LAB, "a nominal bending stress of 50.0 MPa", 50.0, sig0, 1)
-check("point 2 setup check (MPa)", LAB, "a point 2 reading far from 18.8 MPa", 18.8, sig2, 1)
 
 # ------------------------------------------------------------ the key
 check("key table: point 2 hand (MPa)", KEY, "| 18.8 MPa | 17.5 to 20.0 MPa | 18.8 MPa |", 18.8, sig2, 1)
@@ -114,6 +113,13 @@ check("key: what the hole adds (mm)", KEY, "which beam theory puts at 0.021 mm",
 check("key: hole share of the width (%)", KEY, "The hole removes 30 percent of the section", 30, 100 * d_hole / b, 0)
 check("key: hole as a fraction of width (tenths)", KEY, "the hole is three tenths of the", 3, 10 * d_hole / b, 0)
 
+# The grading ranges the handout prints for points 2 and 3 hold the hand values
+for text in ("a point 2 reading outside 17.5 to", "point 2 from 17.5 to 20.0 MPa, point 3 from 0.40 to 0.43 mm"):
+    check(f"handout prints the range: {text[:34]}", LAB, text, 1, 1, 0)
+second("point 2 range holds the hand value", float(17.5 <= sig2 <= 20.0), 1.0)
+second("point 3 range holds the hand values, plain and with the hole",
+       float(0.40 <= round(delta, 3) <= 0.43 and 0.40 <= delta_hole <= 0.43), 1.0)
+
 # Values the key quotes from CalculiX, as ccx_lab1_bracket.py prints them for
 # its four meshes (default, coarse, medium, fine), checked against the page
 # and against each other
@@ -123,6 +129,13 @@ CCX_SIDE_FINE = 11.26                      # MPa, the side facing the support
 CCX_NODES = [2233, 194600]                 # coarsest and finest meshes
 CCX_RIM_ANGLE = [90.0, 96.4, 92.8, 91.4]   # deg from the axis, largest stress on the hole's top edge
 ccx_p1, ccx_p3 = CCX_P1[-1], 0.4262
+check("key: step 10, fixed face from (MPa)", KEY, "70.9 to 86.9 MPa, 23 percent, and passes point 1", 70.9, CCX_WALL[2], 1)
+check("key: step 10, fixed face to (MPa)", KEY, "70.9 to 86.9 MPa, 23 percent, and passes point 1", 86.9, CCX_WALL[3], 1)
+check("key: step 10, fixed face rise (percent)", KEY, "70.9 to 86.9 MPa, 23 percent", 23,
+      100 * (CCX_WALL[3] - CCX_WALL[2]) / CCX_WALL[2], 0)
+check("key: step 10, point 1 from (MPa)", KEY, "80.5 to 80.7 MPa, 0.2 percent", 80.5, CCX_P1[2], 1)
+check("key: step 10, point 1 change (percent)", KEY, "80.5 to 80.7 MPa, 0.2 percent", 0.2,
+      100 * (CCX_P1[3] - CCX_P1[2]) / CCX_P1[2], 1)
 check("key: point 1, coarsest mesh (MPa)", KEY, "Point 1 reads 72.0 MPa on the coarsest", 72.0, CCX_P1[0], 1)
 check("key: point 1 settles (MPa)", KEY, "and settles at 80.7 MPa", 80.7, CCX_P1[-1], 1)
 for i, w in enumerate(("39.0", "39.2", "70.9", "86.9")):
@@ -139,10 +152,6 @@ check("key decision: support side (MPa)", KEY, "against 11.3 MPa on the side tha
 check("key errors: support side (MPa)", KEY, "**Point 1 reads about 11 MPa.**", 11, CCX_SIDE_FINE, 0)
 check("key decision: fixed face, coarser meshes (MPa)", KEY, "The fixed face reads 39 MPa on the", 39,
       max(CCX_WALL[:2]), 0)
-check("key decision: fixed face at 0.5 mm (MPa)", KEY, "(71 MPa at 0.5 mm,", 71, CCX_WALL[2], 0)
-check("key decision: fixed face at 0.25 mm (MPa)", KEY, "87 MPa at 0.25 mm, where it passes point 1", 87, CCX_WALL[3], 0)
-check("key decision: point 1 from (MPa)", KEY, "while point 1 moves from 79.4 to", 79.4, CCX_P1[1], 1)
-check("key decision: point 1 to (MPa)", KEY, "80.7 MPa. The Fall 2026 key", 80.7, CCX_P1[3], 1)
 check("key decision: about 81 MPa", KEY, "about 81 MPa, with reasons", 81, CCX_P1[-1], 0)
 second("CalculiX: the fixed-face peak passes point 1 only on the finest mesh",
        float(CCX_WALL[-1] > CCX_P1[-1] and all(w < p for w, p in zip(CCX_WALL[:3], CCX_P1[:3]))), 1.0)

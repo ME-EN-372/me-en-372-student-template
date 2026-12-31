@@ -49,16 +49,18 @@ def main():
     ax.add_patch(Rectangle((-6, -B / 2 - 6), 6, B + 12, fc="none", ec=INK, hatch="///", lw=1.2))
     ax.add_patch(Rectangle((0, -B / 2), L, B, fc=FILL, ec=INK, lw=2))
     ax.add_patch(Circle((XH, 0), D / 2, fc="white", ec=INK, lw=3.5))
+    for x in (0, L):  # the two end faces, seen edge-on in top view
+        ax.plot([x, x], [-B / 2, B / 2], color=INK, lw=6, solid_capstyle="butt", zorder=3)
     for y in (-12, 0, 12):  # the load, into the page, spread over the end face
         ax.add_patch(Circle((L + 9, y), 2.4, fc="white", ec=INK, lw=1.2))
         ax.plot([L + 9 - 1.7, L + 9 + 1.7], [y - 1.7, y + 1.7], color=INK, lw=1.2)
         ax.plot([L + 9 - 1.7, L + 9 + 1.7], [y + 1.7, y - 1.7], color=INK, lw=1.2)
     ax.text(L + 9, 18, "$F$ = 100 N", ha="center", va="bottom", fontsize=11, color=INK)
 
-    region(ax, 3, 33, "A", (0.6, 21))
-    region(ax, 18, 33, "B", (XH - 4.7, 4.7))
-    region(ax, 75, 33, "C", (75, 21))
-    region(ax, L - 3, 33, "D", (L - 0.6, 21))
+    region(ax, 3, 33, "A", (0.9, 9))        # the fixed end face
+    region(ax, 18, 33, "B", (XH - 4.7, 4.7))  # the edge of the hole
+    region(ax, 75, 33, "C", (75, 9))          # the top face
+    region(ax, L - 3, 33, "D", (L - 0.9, 9))  # the loaded end face
     probe(ax, XH, 0, "1")  # the hole edge; the place on it is the decision
     probe(ax, 75, 0, "2")
     probe(ax, L, 0, "3")
@@ -71,6 +73,16 @@ def main():
     ax.text(XH + 13.5, -13.5, "Ø12", ha="left", va="top", fontsize=11, color=INK)
     ax.plot([75, 75], [-B / 2, -36], ls=":", color=GREY, lw=1)
     ax.plot([XH, XH], [-D / 2, -22.5], ls=":", color=GREY, lw=1)
+
+    # Axes of the start file: x along the plate, y across it, z out of the page.
+    ox, oy = L + 8, -36
+    ax.annotate("", (ox + 10, oy), (ox, oy), arrowprops=dict(arrowstyle="->", color=INK, lw=1.2))
+    ax.annotate("", (ox, oy + 10), (ox, oy), arrowprops=dict(arrowstyle="->", color=INK, lw=1.2))
+    ax.add_patch(Circle((ox, oy), 1.4, fc="white", ec=INK, lw=1.2, zorder=4))
+    ax.add_patch(Circle((ox, oy), 0.4, fc=INK, ec=INK, zorder=5))
+    ax.text(ox + 11, oy, "$x$", ha="left", va="center", fontsize=12, color=INK)
+    ax.text(ox, oy + 11, "$y$", ha="center", va="bottom", fontsize=12, color=INK)
+    ax.text(ox - 2.2, oy - 2.2, "$z$", ha="right", va="top", fontsize=12, color=INK)
 
     ax.set_xlim(-10, L + 30)
     ax.set_ylim(-41, 40)

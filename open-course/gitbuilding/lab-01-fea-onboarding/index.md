@@ -64,7 +64,7 @@ _Drag to rotate, scroll to zoom. For Ansys, use the STEP file linked above, not 
 
 ![The bracket plate, with regions A to D and probe points 1 to 3](figures/lab01-bracket-regions-probes.png)
 
-*The bracket in top view, dimensions in mm. Regions **A** to **D** name places on the plate that the steps refer to; points **1**, **2**, **3** are where you probe the model (step 16). Point 1 is on the top face at the edge of the hole, at the place you choose (the handout's decision). The load points into the page, downward. Course figure, drawn by [make_lab01_figures.py](https://me-en-372.github.io/me-en-372-student-template/labs/figures/make_lab01_figures.py).*
+*The bracket in top view, dimensions in mm, axes as in the start file. Regions: **A**, the fixed end face, and **D**, the loaded end face, both seen edge-on and drawn heavy; **B**, the edge of the hole; **C**, the top face; points **1**, **2**, **3** are where you probe the model (step 16). Point 1 is on the top face at the edge of the hole, at the place you choose (the handout's decision). The load points into the page, downward. Course figure, drawn by [make_lab01_figures.py](https://me-en-372.github.io/me-en-372-student-template/labs/figures/make_lab01_figures.py).*
 
 **Optional video support** (legacy BYU ME 372 channel):
 
