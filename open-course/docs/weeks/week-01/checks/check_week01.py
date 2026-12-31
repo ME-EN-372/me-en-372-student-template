@@ -221,6 +221,7 @@ check("Deck half shaft shear (MPa)", DECK, r"\dfrac{16(1230)}{\pi(0.025)^3} = 40
 check("Deck half shaft shear, title (MPa)", DECK, "half shaft carries 401 MPa of shear", 401, tau25, 0)
 check("Deck half shaft shear, first answer (MPa)", DECK, "About 400 MPa: more than", 400, tau25, -1)
 check("Deck shear at 30 mm (MPa)", DECK, "At 30 mm the shear falls to 232 MPa", 232, tau30, 0)
+check("Deck half shaft upper bound (MPa)", DECK, "makes 401 MPa an upper bound", 401, tau25, 0)
 second("Deck 16(1230)/(pi 0.025^3) also rounds to 401 (MPa)", round(16 * 1230 / (math.pi * 0.025 ** 3) / 1e6), 401.0)
 check("Deck halve d: shear grows (times)", DECK, r"It grows 8 times, because", 8, (1 / 0.5) ** 3, 0)
 # the bolt shank (same numbers as L2 Example 1)
