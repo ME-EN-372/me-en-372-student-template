@@ -13,7 +13,7 @@ On the course's YouTube channel:
 
 ## 1. Foam beam: plane sections stay plane
 
-**Teaches:** in a sagging beam, cross-sections stay plane: the top shortens, the bottom stretches, the neutral axis keeps its length (Shigley [§3-10](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4), p. 114). **Appears on:** [Week 3](../weeks/week-03/index.md), Lecture 5, replacing another channel's clip on the foam-beam slide.
+**Teaches:** in a sagging beam, cross-sections stay plane: the top shortens, the bottom stretches, the neutral axis keeps its length (Shigley [§3-10](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4), p. 114). **Appears on:** [Week 3](../weeks/week-03/index.md), Lecture 5, the foam-beam slide, whose photo and clip are not in the open copy.
 
 **Have ready:** a long foam block with a marker line along mid-depth on one side and lines across it every 25 mm; a ruler; a straightedge. Camera square to that face.
 
@@ -56,7 +56,7 @@ $\delta$: downward deflection at the thread.
 
 ## 3. Foam rod: principal directions in torsion
 
-**Teaches:** twisted, a square along the axis shears; a square turned 45 degrees stretches one way and shortens the other, along the principal directions. **Appears on:** [Week 4](../weeks/week-04/index.md), Lecture 8, the marker-square section, whose video slot is empty.
+**Teaches:** twisted, a square along the axis shears; a square turned 45 degrees stretches one way and shortens the other, along the principal directions. **Appears on:** [Week 4](../weeks/week-04/index.md), Lecture 8, the slide with two squares on a twisted rod, whose photo is not in the open copy.
 
 **Have ready:** half a pool noodle with both squares drawn side by side; camera square to them.
 

@@ -142,9 +142,11 @@ REFERENCE_BLOCK = (
     "product you take apart.",
 )
 
+# On the course site {home} is the course home page, which reaches every
+# tutorial through its week's lab; the tutorial gallery page is not published.
 HUB_BAR = (
     '<div class="hub-bar">'
-    '<a href="{home}">&#8592; All ME EN 372 hands-on tutorials</a>'
+    '<a href="{home}">&#8592; ME EN 372 course home</a>'
     "</div>"
 )
 
