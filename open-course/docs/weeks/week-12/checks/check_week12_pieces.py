@@ -15,8 +15,14 @@ expected, tol) records a check made a second way.
   load), that the answers come out the same a second way (equal deflection
   of two springs in parallel), that each answer is the only right one, and
   that every wrong answer a hint names is clear of the right one.
-* Both: the JavaScript, run under Node, gives the same numbers as
-  week12_pieces_ref.py.
+* The brake rotor (L34): its stated radius ratio against the slide, and at
+  every caliper position (0 to 345 degrees): equilibrium of the rotor (the
+  bolt forces add up to the pad force, and their moment to the pad force's),
+  each couple share equal to M r / sum(r^2) as the deck writes it, each
+  bolt's load by the law of cosines, the hardest bolt the nearest one, and
+  one right answer at the starting position.
+* All: the JavaScript, run under Node, gives the same numbers as
+  week12_pieces_ref.py (to the last digit, or to 1e-12 where sines enter).
 """
 import json
 import shutil
@@ -27,6 +33,7 @@ import week12_pieces_ref as ref
 
 WEEK = Path(__file__).resolve().parents[1]
 L33 = "slides/l33-joint-stiffness-pre-class.html"
+L34 = "slides/l34-bolt-fatigue-patterns-pre-class.html"
 PIECES = "slides/week12-pieces.js"
 
 
@@ -127,6 +134,44 @@ def run(check, second):
     second("Own-joint piece: problems 0 to 9999 failing a check", bad_share, 0)
     second("Own-joint piece: most redraws any problem needed is under 200", float(most < 200), 1.0)
 
+    # ------------------------------------------------ the brake rotor (L34)
+    import math
+    check("Rotor piece: pad force 3 times as far out as the bolts", L34,
+          "The drawing puts the pad force 3 times as far from the center as the bolts.", 3, ref.K, 0)
+    check("Rotor piece file: the ratio", PIECES, "var K = 3, NBOLT = 6;", 3, ref.K, 0)
+    bad_rotor = 0
+    for cal in range(0, 360, 15):
+        r = ref.rotor(cal)
+        c = ref.rad(cal)
+        tx, ty = -math.sin(c), math.cos(c)
+        pos = [(math.cos(ref.rad(b["angle"])), math.sin(ref.rad(b["angle"]))) for b in r["bolts"]]   # bolt circle radius 1
+        sum_fx = sum(b["fx"] for b in r["bolts"])
+        sum_fy = sum(b["fy"] for b in r["bolts"])
+        moment = sum(x * b["fy"] - y * b["fx"] for (x, y), b in zip(pos, r["bolts"]))      # about the center, units (F/6) r
+        pad = ref.K * 6                     # F R = (6 F/6)(K r): the pad force's moment about the center
+        seps = [b["sep"] for b in r["bolts"]]
+        nearest = [b["bolt"] for b in r["bolts"] if b["sep"] == min(seps)]
+        ok = (abs(sum_fx - 6 * tx) < 1e-12 and abs(sum_fy - 6 * ty) < 1e-12                 # forces balance the pad force
+              and abs(moment - pad) < 1e-12                                                   # moments balance
+              # the deck's F'' = M r_j / sum(r^2), with M = F R = 6K (F/6) r, r_j = r = 1 and sum(r^2) = 6
+              and all(abs(math.hypot(b["sx"], b["sy"]) - pad * 1 / (6 * 1 ** 2)) < 1e-12 for b in r["bolts"])
+              and all(abs(x * b["sx"] + y * b["sy"]) < 1e-12 for (x, y), b in zip(pos, r["bolts"]))    # at right angles to r
+              and all(abs(math.hypot(b["px"], b["py"]) - 1) < 1e-12 for b in r["bolts"])            # direct share F/6
+              and all(abs(b["size"] - math.sqrt(1 + ref.K ** 2 + 2 * ref.K * math.cos(ref.rad(b["sep"])))) < 1e-12
+                      for b in r["bolts"])                                                    # law of cosines
+              and r["hardest"] == nearest
+              and len(r["hardest"]) == (2 if cal % 60 == 0 else 1))                          # a pair when midway
+        bad_rotor += not ok
+    second("Rotor piece: caliper positions failing a check", bad_rotor, 0)
+    r0 = ref.rotor(30)
+    verdicts = [ref.rotor_verdict(r0, p) for p in (1, 2, 3, 4, 5, 6, "all")]
+    second("Rotor piece: one right answer at the start, bolt 2",
+           float(verdicts == ["near", "right", "near", "far", "opposite", "far", "all"]), 1.0)
+    others = sorted((b["size"] for b in r0["bolts"] if b["bolt"] != 2), reverse=True)
+    second("Rotor piece: bolt 2 clear of the next bolt by more than 5 percent", float(r0["max"] > 1.05 * others[0]), 1.0)
+    second("Rotor piece: hardest 4.0 direct shares (1 + K)", round(r0["max"], 1), 4.0, 1e-12)
+    second("Rotor piece: lightest 2.0 direct shares (K - 1)", round(min(b["size"] for b in r0["bolts"]), 1), 2.0, 1e-12)
+
     # ------------------------------------------------ JavaScript against Python
     node = shutil.which("node")
     if node is None:
@@ -136,7 +181,20 @@ def run(check, second):
                                    text=True, check=True).stdout)
     diff_share = sum(not same(js["share"][p], ref.share(p)) for p in range(10000))
     diff_joint = sum(not same(js["joint"][f"{k}-{P}"], ref.joint(k, P)) for k in range(10, 20) for P in range(0, 91))
-    diff_const = int(not same(js["constants"], {"KB": ref.KB, "KM": ref.KM, "FP": ref.FP}))
+    diff_const = int(not same(js["constants"], {"KB": ref.KB, "KM": ref.KM, "FP": ref.FP, "K": ref.K}))
+
+    def close(x, y):
+        """Equal, or within 1e-12 where Math.sin and math.sin may differ in the last bit."""
+        if isinstance(x, dict) and isinstance(y, dict):
+            return x.keys() == y.keys() and all(close(x[k], y[k]) for k in x)
+        if isinstance(x, (list, tuple)) and isinstance(y, (list, tuple)):
+            return len(x) == len(y) and all(close(u, v) for u, v in zip(x, y))
+        if isinstance(x, (int, float)) and isinstance(y, (int, float)) and not isinstance(x, bool):
+            return x == y or rel(x, y) < 1e-12 or abs(x - y) < 1e-15
+        return x == y
+    diff_rotor = sum(not close(js["rotor"][str(cal)], ref.rotor(cal)) for cal in range(0, 360, 15))
+    diff_rotor += int(js["verdicts"] != [ref.rotor_verdict(ref.rotor(30), p) for p in (1, 2, 3, 4, 5, 6, "all")])
+    second("Rotor piece: caliper positions where they differ", diff_rotor, 0)
     second("Own-joint piece: problems where JavaScript and Python differ", diff_share, 0)
     second("Proof piece: slider states where they differ", diff_joint, 0)
     second("Pieces: constants where they differ", diff_const, 0)

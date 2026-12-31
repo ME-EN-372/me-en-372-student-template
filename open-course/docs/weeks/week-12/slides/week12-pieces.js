@@ -1,4 +1,5 @@
-/* Week 12 interactive pieces for the L33 presentation (joint stiffness).
+/* Week 12 interactive pieces for the L33 presentation (joint stiffness) and
+   the L34 presentation (bolt fatigue and bolt patterns).
 
    The top half is pure arithmetic with no page access: the seeded problem
    generator and the fixed joint's load sweep. checks/check_week12_pieces.py
@@ -9,7 +10,10 @@
 
    Units: forces in kN, stiffnesses in kN/mm. Relations as the deck writes
    them: C = k_b/(k_b + k_m), F_b = CP + F_i, F_m = (1 - C)P - F_i while the
-   faces touch, P_0 = F_i/(1 - C), and F_b = P once they part. */
+   faces touch, P_0 = F_i/(1 - C), and F_b = P once they part. L34's bolt
+   group: an eccentric load is a direct shear V/N on every bolt, parallel to
+   the load, plus a couple whose share M r_j / sum(r^2) on bolt j is at right
+   angles to its radius. */
 (function (global) {
 "use strict";
 
@@ -82,7 +86,41 @@ function joint(k, P) {
            switchFi: (1 - C) * FP };
 }
 
-var W12 = { mulberry32: mulberry32, stream: stream, share: share, joint: joint, KB: KB, KM: KM, FP: FP };
+/* Piece: the brake rotor (L34). Six bolts on a circle of radius r; the pad
+   force F acts at R = K r from the center, along the counterclockwise
+   tangent at the caliper's angle (degrees, counterclockwise from the right).
+   Bolt j (1 to 6, clockwise from the top) sits at 90 - 60 (j - 1) degrees.
+   Each bolt's load is returned as a multiple of the direct share F/6: the
+   direct share is the unit vector of F, and the couple F R gives each bolt
+   K times that, along the counterclockwise tangent at the bolt. */
+var K = 3, NBOLT = 6;
+function rad(deg) { return deg * Math.PI / 180; }
+function rotor(cal) {
+  var c = rad(cal), tx = -Math.sin(c), ty = Math.cos(c);
+  var bolts = [], max = 0;
+  for (var j = 0; j < NBOLT; j++) {
+    var ang = 90 - 60 * j, a = rad(ang);
+    var sx = -K * Math.sin(a), sy = K * Math.cos(a);
+    var fx = tx + sx, fy = ty + sy;
+    var size = Math.sqrt(fx * fx + fy * fy);
+    // How far round from the caliper the bolt sits, 0 to 180 degrees.
+    var d = ((ang - cal) % 360 + 360) % 360;
+    bolts.push({ bolt: j + 1, angle: ang, sep: d > 180 ? 360 - d : d, px: tx, py: ty, sx: sx, sy: sy, fx: fx, fy: fy, size: size });
+    if (size > max) max = size;
+  }
+  var hardest = bolts.filter(function (b) { return b.size > max - 1e-9; }).map(function (b) { return b.bolt; });
+  return { cal: cal, K: K, bolts: bolts, max: max, hardest: hardest };
+}
+// The verdict on a pick: a bolt number 1 to 6, or "all".
+function rotorVerdict(r, pick) {
+  if (pick === "all") return "all";
+  var b = r.bolts[pick - 1];
+  if (r.hardest.indexOf(pick) >= 0) return "right";
+  return b.sep >= 150 ? "opposite" : b.sep >= 90 ? "far" : "near";
+}
+
+var W12 = { mulberry32: mulberry32, stream: stream, share: share, joint: joint, rotor: rotor, rotorVerdict: rotorVerdict,
+            KB: KB, KM: KM, FP: FP, K: K };
 if (typeof module !== "undefined" && module.exports) module.exports = W12;
 global.W12 = W12;
 if (typeof document === "undefined" || !global.Deck) return;
@@ -141,6 +179,9 @@ function rich(text) { return String(text).replace(/\b([kFPn])_([bmip0L])\b/g, "$
 // A locked step is dimmed and out of reach of the mouse and the keyboard.
 function lock(node, on) { node.classList.toggle("locked", !!on); node.inert = !!on; }
 function setFb(node, ok, text) { node.innerHTML = rich(text); node.className = "fb " + (ok === null ? "" : ok ? "ok" : "no"); }
+// In a slide's fixed-height card only the drawing may shrink; text and
+// controls keep their full height.
+function keep(nodes) { nodes.forEach(function (n) { n.style.flexShrink = "0"; }); }
 function mistakes(map, hints) { return Object.keys(map).map(function (k) { return { value: map[k], hint: hints[k], kind: k }; }); }
 
 /* Two springs in parallel between two rigid bars, pulled apart by P. */
@@ -208,6 +249,7 @@ Deck.piece("week12-l33-share", function (api) {
   foot.appendChild(showSol); foot.appendChild(again); foot.appendChild(badge); foot.appendChild(count);
   var sol = el("div", { "class": "read" }); sol.hidden = true;
   [head, svg, s1.row, fb1, step2].forEach(function (n) { fig.appendChild(n); });
+  keep([head, s1.row, fb1, step2]);
   [foot, sol].forEach(function (n) { ctl.appendChild(n); });
   var J;
   var SHARE_HINT = {
@@ -305,6 +347,7 @@ Deck.piece("week12-l33-proof", function (api) {
   var read = el("p", { "class": "read" });
   var fb = el("p", { "class": "fb", "aria-live": "polite" });
   [ask, pred, svg, controls, read, fb].forEach(function (n) { fig.appendChild(n); });
+  keep([ask, pred, controls, read, fb]);
   function unlock() {
     var off = !st.prediction;
     controls.classList.toggle("locked", off);
@@ -387,6 +430,131 @@ Deck.piece("week12-l33-proof", function (api) {
   load.s.addEventListener("input", function () { st.P = parseInt(load.s.value, 10); api.save(); update(); });
   pre.s.addEventListener("input", function () { st.k = parseInt(pre.s.value, 10); api.save(); update(); });
   unlock(); update();
+});
+
+/* ================================================================ L34 pieces */
+
+/* Six bolts hold a brake rotor: pick the bolt that works hardest, then move
+   the caliper and watch the worst load follow it. */
+Deck.piece("week12-l34-rotor", function (api) {
+  var fig = api.slot("figure"), ctl = api.slot("controls"), st = api.state;
+  var CAL0 = 30;                                  // the caliper starts in line with bolt 2
+  var svg = svgEl("svg", { role: "img", "aria-label": "A brake rotor with six bolts on a circle around its center, numbered 1 to 6 clockwise from the top, and the caliper gripping the rim" });
+  var ask = el("p", { "class": "read" }, "Tap the bolt that works hardest, or choose all six the same, then check.");
+  var opts = [1, 2, 3, 4, 5, 6].map(function (n) { return [String(n), String(n)]; }).concat([["all", "All six the same"]]);
+  var pick = choiceGroup(api.id + "-pick", opts, st.pick || null, function (v) { st.pick = v; api.save(); draw(); });
+  pick.querySelectorAll("input").forEach(function (i) { if (i.value !== "all") i.setAttribute("aria-label", "Bolt " + i.value); });
+  pick.setAttribute("aria-label", "The bolt that works hardest");
+  var pickRow = el("div", { "class": "row" });
+  pickRow.appendChild(el("span", { "class": "read" }, "Bolt:"));
+  pickRow.appendChild(pick);
+  var row = el("div", { "class": "row" });
+  var check = el("button", { type: "button", "class": "primary" }, "Check");
+  var show = el("button", { type: "button" }, "Show the forces");
+  var badge = el("span", { "class": "badge" }, "Done");
+  row.appendChild(check); row.appendChild(show); row.appendChild(badge);
+  var fb = el("p", { "class": "fb", "aria-live": "polite" });
+  var read = el("p", { "class": "read" });
+  [svg, ask, pickRow, row, fb, read].forEach(function (n) { fig.appendChild(n); });
+  keep([ask, pickRow, row, fb, read]);
+  var explore = el("div", { "class": "controls" });
+  var calRow = el("div", { "class": "row" });
+  var calLab = el("label", { "for": api.id + "-cal" }, "Caliper position:");
+  var cal = el("input", { id: api.id + "-cal", type: "range", min: "0", max: "345", step: "15", value: String(st.cal === undefined ? CAL0 : st.cal) });
+  var calOut = el("output", { "for": api.id + "-cal" });
+  calRow.appendChild(calLab); calRow.appendChild(cal); calRow.appendChild(calOut);
+  explore.appendChild(calRow);
+  ctl.appendChild(explore);
+  var HINT = {
+    right: "Right. The pad force is the same force at the center plus a couple. The force gives every bolt an equal share, parallel to it; the couple gives each a share at right angles to its radius. The two line up, and add, at the bolt nearest the caliper.",
+    all: "Equal shares would come from a pure couple, a torque with no net force. The pads push with one force, so every bolt also carries an equal share parallel to it, which adds to the couple's share at one bolt and takes away at another.",
+    opposite: "Opposite the caliper the couple's share points against the pad force, so the two partly cancel: this bolt works least.",
+    near: "Here the couple's share is at 60 degrees to the pad force, so the two add only in part. Look for the bolt where they line up.",
+    far: "Here the couple's share is at 120 degrees to the pad force, so the two partly cancel. Look for the bolt where they line up."
+  };
+  var CX = 210, CY = 200, RB = 52, RP = K * RB, S = 22;          // px; S px per direct share F/6
+  function at(radius, deg) { var a = rad(deg); return [CX + radius * Math.cos(a), CY - radius * Math.sin(a)]; }
+  function arrow(x0, y0, x1, y1, color, width) {
+    var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy);
+    if (len < 1) return;
+    var ux = dx / len, uy = dy / len, h = 6 + width * 1.6;
+    svgEl("line", { x1: x0, y1: y0, x2: x1 - ux * h * 0.8, y2: y1 - uy * h * 0.8, stroke: color, "stroke-width": width, "stroke-linecap": "round" }, svg);
+    svgEl("path", { d: "M" + x1 + " " + y1 + " L" + (x1 - ux * h - uy * h * 0.55) + " " + (y1 - uy * h + ux * h * 0.55) +
+      " L" + (x1 - ux * h + uy * h * 0.55) + " " + (y1 - uy * h - ux * h * 0.55) + " Z", fill: color }, svg);
+  }
+  function revealed() { return !!(st.solved || st.shown); }
+  function draw() {
+    var c = revealed() ? parseInt(cal.value, 10) : CAL0;
+    var r = rotor(c);
+    clear(svg);
+    svg.setAttribute("viewBox", "0 0 420 400");
+    svgEl("circle", { cx: CX, cy: CY, r: 182, fill: "#eef1f6", stroke: INK, "stroke-width": 2 }, svg);
+    svgEl("circle", { cx: CX, cy: CY, r: 172, fill: "none", stroke: GRID, "stroke-width": 1.5 }, svg);
+    svgEl("circle", { cx: CX, cy: CY, r: 138, fill: "none", stroke: GRID, "stroke-width": 1.5 }, svg);
+    svgEl("circle", { cx: CX, cy: CY, r: 30, fill: "#fff", stroke: INK, "stroke-width": 2 }, svg);
+    svgEl("circle", { cx: CX, cy: CY, r: RB, fill: "none", stroke: GRID, "stroke-width": 1.2, "stroke-dasharray": "4 4" }, svg);
+    // The caliper straddles the rim; the pads push the rotor along its tangent.
+    var pc = at(RP, c);
+    svgEl("rect", { x: pc[0] - 30, y: pc[1] - 17, width: 60, height: 34, rx: 7, fill: "#3b4458", "fill-opacity": 0.85,
+                    transform: "rotate(" + (-c) + " " + pc[0] + " " + pc[1] + ")" }, svg);
+    var t = [-Math.sin(rad(c)), -Math.cos(rad(c))];              // counterclockwise tangent on screen
+    arrow(pc[0], pc[1], pc[0] + 62 * t[0], pc[1] + 62 * t[1], RED, 4);
+    var lp = at(RP + 40, c + 14);
+    svgText(svg, lp[0], lp[1], "pad force", { fill: RED, "text-anchor": "middle", "font-size": 15 });
+    r.bolts.forEach(function (b) {
+      var p = at(RB, b.angle);
+      var picked = st.pick === String(b.bolt);
+      var hot = revealed() && r.hardest.indexOf(b.bolt) >= 0;
+      svgEl("circle", { cx: p[0], cy: p[1], r: 9, fill: hot ? RED : "#fff", stroke: picked ? VIOLET : INK, "stroke-width": picked ? 4 : 2 }, svg);
+      var lab = at(RB + 20, b.angle + 22);
+      svgText(svg, lab[0], lab[1] + 5, String(b.bolt), { "text-anchor": "middle", "font-size": 15, fill: picked ? VIOLET : INK, "font-weight": picked ? 700 : 400 });
+      var hit = svgEl("circle", { cx: p[0], cy: p[1], r: 22, fill: "transparent", style: "cursor:pointer" }, svg);
+      hit.addEventListener("click", function () {
+        var inp = pick.querySelector('input[value="' + b.bolt + '"]');
+        inp.checked = true;
+        inp.dispatchEvent(new Event("change"));
+        inp.focus();
+      });
+    });
+    if (revealed()) {
+      // Each bolt's load in red. Where the two shares line up (the hardest
+      // bolt) and where they cancel most (the lightest), also the direct
+      // share (blue) and the couple's share (violet), head to tail.
+      var least = Math.min.apply(null, r.bolts.map(function (b) { return b.size; }));
+      r.bolts.forEach(function (b) {
+        var p = at(RB, b.angle);
+        if (r.hardest.indexOf(b.bolt) >= 0 || b.size < least + 1e-9) {
+          var q = [p[0] + S * b.px, p[1] - S * b.py], e = [q[0] + S * b.sx, q[1] - S * b.sy];
+          arrow(p[0], p[1], q[0], q[1], BLUE, 2.5);
+          arrow(q[0], q[1], e[0], e[1], VIOLET, 2.5);
+        }
+        arrow(p[0], p[1], p[0] + S * b.fx, p[1] - S * b.fy, RED, 3.5);
+        svgText(svg, p[0] + (S + 7) * b.fx, p[1] - (S + 7) * b.fy + 5, fmt(b.size, 1), { "text-anchor": "middle", "font-size": 15, fill: RED, "font-weight": 700 });
+      });
+    }
+    calOut.textContent = c + "°";
+    var off = !revealed();
+    explore.classList.toggle("locked", off); cal.disabled = off;
+    if (off) { read.textContent = ""; return; }
+    var order = r.bolts.slice().sort(function (a, b) { return b.size - a.size || a.bolt - b.bolt; });
+    read.innerHTML = rich("Red: the rotor's force on each bolt, in multiples of the direct share F/6. At the hardest and lightest bolts, blue is the direct share and violet the couple's share, " +
+      K + " times as large. Largest: " + fmt(r.max, 1) + ", on " +
+      (r.hardest.length > 1 ? "bolts " + r.hardest.join(" and ") + ", a pair" : "bolt " + r.hardest[0]) +
+      "; smallest: " + fmt(order[order.length - 1].size, 1) + ".");
+  }
+  check.addEventListener("click", function () {
+    if (!st.pick) { setFb(fb, false, "Tap a bolt or choose all six the same first."); return; }
+    var v = rotorVerdict(rotor(CAL0), st.pick === "all" ? "all" : parseInt(st.pick, 10));
+    st.verdict = v;
+    if (v === "right") { st.solved = true; api.done(); }
+    api.save();
+    setFb(fb, v === "right", HINT[v]);
+    draw();
+  });
+  show.addEventListener("click", function () { st.shown = true; api.save(); draw(); });
+  cal.addEventListener("input", function () { st.cal = parseInt(cal.value, 10); api.save(); draw(); });
+  if (st.verdict) setFb(fb, st.verdict === "right", HINT[st.verdict]);
+  draw();
 });
 
 })(typeof window !== "undefined" ? window : globalThis);

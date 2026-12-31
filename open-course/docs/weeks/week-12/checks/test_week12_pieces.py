@@ -32,6 +32,8 @@ import week12_pieces_ref as ref
 
 DOCS = Path(__file__).resolve().parents[3]
 DECK = "weeks/week-12/slides/l33-joint-stiffness-pre-class.html"
+DECK34 = "weeks/week-12/slides/l34-bolt-fatigue-patterns-pre-class.html"
+SLIDES34, ROTOR, TRY34 = 18, 11, 10
 SEED = 1234
 KEY = "me-en-372-open-course"
 SLIDES = 19
@@ -200,6 +202,52 @@ def desktop(browser, base: str, shots: Path):
     page.fill("#l33-E", "71")
     expect(page.locator("#l33-C")).to_contain_text("0.404")
 
+    # The brake rotor (L34): the opposite bolt first, then the right one, then
+    # move the caliper half way to the next bolt, keyboard only.
+    page.goto(base + DECK34 + f"#{ROTOR}")
+    piece = page.locator('[data-piece="week12-l34-rotor"]')
+    expect(piece).to_have_class(re.compile(r"\blive\b"))
+    assert page.locator("#week12-l34-rotor-cal").is_disabled(), "the caliper waits for a check"
+    tab_to(page, "e.name === 'week12-l34-rotor-pick'")          # bolt 1
+    for _ in range(4):
+        page.keyboard.press("ArrowRight")                        # bolt 5, opposite the caliper
+    tab_to(page, "e.textContent === 'Check'")
+    page.keyboard.press("Enter")
+    expect(piece.locator(".fb")).to_contain_text("Opposite the caliper")
+    expect(piece.locator("svg")).not_to_contain_text("4.0")
+    for _ in range(6):                                           # back to the bolt choices
+        page.keyboard.press("Shift+Tab")
+        if page.evaluate("document.activeElement.name") == "week12-l34-rotor-pick":
+            break
+    assert page.evaluate("document.activeElement.value") == "5", "Shift+Tab returns to the chosen bolt"
+    for _ in range(3):
+        page.keyboard.press("ArrowLeft")                         # bolt 2
+    tab_to(page, "e.textContent === 'Check'")
+    page.keyboard.press("Enter")
+    r0 = ref.rotor(30)
+    expect(piece.locator(".fb")).to_contain_text("Right. The pad force is the same force at the center plus a couple")
+    expect(piece.locator("svg")).to_contain_text(f"{r0['max']:.1f}")
+    expect(piece.locator(".read").last).to_contain_text(f"Largest: {r0['max']:.1f}, on bolt 2; smallest: 2.0.")
+    assert page.evaluate("location.hash") == f"#{ROTOR}", "keys in the rotor piece turned the slide"
+    page.screenshot(path=str(shots / "w12-desktop-l34-rotor.png"))
+    tab_to(page, "e.id === 'week12-l34-rotor-cal'")
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("ArrowLeft")                             # 30 -> 0 degrees: between bolts 2 and 3
+    r1 = ref.rotor(0)
+    assert r1["hardest"] == [2, 3]
+    expect(piece.locator(".read").last).to_contain_text(f"Largest: {r1['max']:.1f}, on bolts 2 and 3, a pair")
+    page.screenshot(path=str(shots / "w12-desktop-l34-rotor-pair.png"))
+    # L34's own slider (preload and C) still works on the shared engine.
+    page.goto(base + DECK34 + f"#{TRY34}")
+    tab_to(page, "e.id === 'l34-fi'")
+    page.keyboard.press("ArrowRight")
+    assert page.evaluate("location.hash") == f"#{TRY34}", "the preload slider turned the slide"
+    expect(page.locator("#l34-fi-out")).to_have_text("0.80")
+    page.goto(base + DECK34)
+    page.keyboard.press("p")
+    expect(page.locator("#progress-panel")).to_contain_text("Interactive pieces done here: 1 of 1")
+    page.keyboard.press("Escape")
+
     # Progress: both pieces saved as done.
     page.goto(url)
     page.keyboard.press("p")
@@ -248,6 +296,21 @@ def phone(browser, base: str, shots: Path):
         assert value >= 85, f"dragging the thumb to the end of the slider set {value}"
         expect(proof.locator(".fb")).to_contain_text("Not the proof load: the faces part first, at 64.7 kN")
         page.locator(".slide").nth(PROOF - 1).screenshot(path=str(shots / f"w12-phone-{name}-l33-proof.png"))
+        # The brake rotor: tap bolt 2 on the drawing, then Check.
+        page.goto(base + DECK34)
+        expect(page.locator("html")).to_have_class(re.compile(r"\bdeck-pages\b"))
+        rotor = page.locator('[data-piece="week12-l34-rotor"]')
+        svg = rotor.locator("svg")
+        svg.scroll_into_view_if_needed()
+        box = svg.bounding_box()
+        sc = min(box["width"] / 420, box["height"] / 400)
+        ox, oy = box["x"] + (box["width"] - 420 * sc) / 2, box["y"] + (box["height"] - 400 * sc) / 2
+        bx, by = 210 + 52 * 0.8660254, 200 - 52 * 0.5                 # bolt 2, at 30 degrees, in drawing units
+        page.touchscreen.tap(ox + bx * sc, oy + by * sc)
+        expect(rotor.locator("label.picked")).to_have_text("2")
+        rotor.get_by_role("button", name="Check").tap()
+        expect(rotor.locator(".fb")).to_contain_text("Right.")
+        page.locator(".slide").nth(ROTOR - 1).screenshot(path=str(shots / f"w12-phone-{name}-l34-rotor.png"))
         # Nothing on the piece slides is wider than the phone.
         wide = page.evaluate("""() => [...document.querySelectorAll('.piece *')].filter(e => {
             const r = e.getBoundingClientRect(); return r.width > 0 && r.right > innerWidth + 1; }).length""")
@@ -271,6 +334,15 @@ def no_scripts(browser, base: str, shots: Path):
         assert slide.locator(".live-only").first.is_hidden(), f"slide {n}: live part shown without scripts"
     slides.nth(PROOF - 1).scroll_into_view_if_needed()
     page.screenshot(path=str(shots / "w12-noscript-l33.png"))
+    page.goto(base + DECK34)
+    slides = page.locator(".slide")
+    assert slides.count() == SLIDES34, slides.count()
+    for k in range(SLIDES34):
+        assert slides.nth(k).is_visible(), f"L34 slide {k + 1} hidden with scripts off"
+    slide = slides.nth(ROTOR - 1)
+    assert slide.locator(".piece-static img").is_visible(), "L34 rotor: the photo shows without scripts"
+    assert slide.locator(".frag.a").is_visible(), "L34 rotor: the answer shows without scripts"
+    assert slide.locator(".live-only").first.is_hidden(), "L34 rotor: live part shown without scripts"
     ctx.close()
 
 

@@ -7,6 +7,7 @@ JavaScript run under Node. Units: forces in kN, stiffnesses in kN/mm.
 """
 from __future__ import annotations
 
+import math
 from itertools import combinations
 
 M32 = 0xFFFFFFFF
@@ -79,3 +80,41 @@ def joint(k: int, P: float) -> dict:
     first = "sep" if P0 < Pproof else ("proof" if P0 > Pproof else "same")
     return {"k": k, "P": P, "C": C, "Fi": Fi, "P0": P0, "together": together, "Fb": Fb, "Fm": Fm,
             "Pproof": Pproof, "first": first, "switchFi": (1 - C) * FP}
+
+
+# The brake rotor (L34): six bolts on a circle of radius r, the pad force at
+# R = K r along the counterclockwise tangent at the caliper's angle.
+K, NBOLT = 3, 6
+
+
+def rad(deg: float) -> float:
+    return deg * math.pi / 180
+
+
+def rotor(cal: int) -> dict:
+    """Each bolt's load as a multiple of the direct share F/6."""
+    c = rad(cal)
+    tx, ty = -math.sin(c), math.cos(c)
+    bolts, mx = [], 0
+    for j in range(NBOLT):
+        ang = 90 - 60 * j
+        a = rad(ang)
+        sx, sy = -K * math.sin(a), K * math.cos(a)
+        fx, fy = tx + sx, ty + sy
+        size = math.sqrt(fx * fx + fy * fy)
+        d = ((ang - cal) % 360 + 360) % 360
+        bolts.append({"bolt": j + 1, "angle": ang, "sep": 360 - d if d > 180 else d, "px": tx, "py": ty,
+                      "sx": sx, "sy": sy, "fx": fx, "fy": fy, "size": size})
+        if size > mx:
+            mx = size
+    hardest = [b["bolt"] for b in bolts if b["size"] > mx - 1e-9]
+    return {"cal": cal, "K": K, "bolts": bolts, "max": mx, "hardest": hardest}
+
+
+def rotor_verdict(r: dict, pick) -> str:
+    if pick == "all":
+        return "all"
+    b = r["bolts"][pick - 1]
+    if pick in r["hardest"]:
+        return "right"
+    return "opposite" if b["sep"] >= 150 else ("far" if b["sep"] >= 90 else "near")
