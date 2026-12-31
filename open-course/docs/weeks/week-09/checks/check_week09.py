@@ -188,9 +188,14 @@ check("L24 Ex1 S_e at 99 percent (MPa)", L24, r"$S_e = 166$ MPa and the keyseat"
 check("L24 Ex1 keyseat n_f at 99 percent", L24, "drops to 1.30", 1.30, goodman_n(sa_ks, sm_ks, Se3_99, Sut), 2)
 second("L24 Ex1 keyseat one-line criterion = von Mises route",
        de_goodman_n(d, 120, 0, 0, T, 2.14, 3.0, Se3, Sut), n_ks, 1e-9)
-check("L24 Q1 largest groove moment (N m)", L24, r"so $M \le 51.4$ N m", 51.4, 2.14 * 120 / 5.0, 1)
-second("L24 Q1 groove at 51.4 N m matches keyseat n_f",
-       goodman_n(5.0 * sig(2.14 * 120 / 5.0, d), sm_ks, Se3, Sut), n_ks, 1e-9)
+# Q1: the groove sits between the gear and the left bearing, where T = 0.
+check("L24 Q1 groove sigma'_a limit (MPa)", L24, r"$\sigma_a' \le 204/1.51 = 135$ MPa", 135, 204 / 1.51, 0)
+check("L24 Q1 groove nominal limit (MPa)", L24, r"most $135/5.0 = 27.0$ MPa", 27.0, 135 / 5.0, 1)
+M_gr_lim = Se3 / n_ks / 5.0 * math.pi * d ** 3 / 32 / 1e3
+check("L24 Q1 largest groove moment (N m)", L24, r"(27.0\ \text{MPa})/32 = 71.6$ N m", 71.6, M_gr_lim, 1)
+second("L24 Q1 groove moment from the printed 27.0 MPa (N m)", math.pi * d ** 3 * 27.0 / 32 / 1e3, 71.6, 0.05)
+second("L24 Q1 groove at the limit, no torque, matches keyseat n_f",
+       goodman_n(5.0 * sig(M_gr_lim, d), 0.0, Se3, Sut), n_ks, 1e-9)
 
 # ------------------------------------------- L24 Example 2, elevator head shaft
 M, T, Kf, Kfs, Sut, Sy, nd = 200, 300, 2.14, 3.0, 590, 490, 2.0
