@@ -229,10 +229,10 @@ where the cones meet. Drawn by [make_diagrams.py](figures/make_diagrams.py).*
    $CP = 2.85$ kN, so $F_b = 55.33$ kN, and $F_m = (1 - 0.380)(7.5) - 52.48 = -47.83$ kN.
 7. $n_0 = \dfrac{52.48}{7.5(1 - 0.380)} = 11.29$ and
    $n_L = \dfrac{69.97 - 52.48}{2.85} = 6.14$.
-8. Steel plate instead: one material, $l = 35$ mm, so $k_m = 2348$ kN/mm and
-   $C = 0.199$.
-9. **The aluminum plate nearly doubles the bolt's share**, from
-   $C = 0.199$ to $0.380$. Here the load factor governs: the bolt would reach
+8. Steel plate instead: frustum 2 becomes steel, $k_2 = 4996$ kN/mm, while
+   frusta 1 and 3 stay cast iron, so $k_m = 1498$ kN/mm and $C = 0.280$.
+9. **The aluminum plate raises the bolt's share by about a third**, from
+   $C = 0.280$ to $0.380$. Here the load factor governs: the bolt would reach
    its proof load at $6.14P$, well before the joint opens at $11.29P$.
 
 ## Check yourself

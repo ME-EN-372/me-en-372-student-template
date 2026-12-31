@@ -2,9 +2,11 @@
 
 **Pre-class (required):** step through the
 [L32 presentation](slides/l32-exam-review-pre-class.html){target=_blank}, which
-follows one pedal spindle through every step on this page. The format of
-Exam 2 and what it covers are on the
-[assessments page](../../assessments/index.md).
+follows one bicycle crank spindle through every step on this page. Exam 2 is
+cumulative: besides the chain on this page, it covers the pressure vessels,
+press and shrink fits and curved beams of Weeks 10 and 11, which this review
+does not repeat. Its window is on the [Week 12 page](index.md), and the
+[assessments page](../../assessments/index.md) has the course's rubrics.
 
 ## What you already know
 
@@ -75,7 +77,7 @@ n = \frac{S_y}{\sigma'} \quad\text{or}\quad n = \frac{S_y}{\sigma_1 - \sigma_3}.
 $$
 
 Fatigue ([§6-9, p. 321][S6-9], [§6-10, p. 332][S6-10],
-[§6-12, p. 339][S6-12], [§6-16, p. 359][S6-16]):
+[§6-13, p. 345][S6-13], [§6-16, p. 359][S6-16]):
 
 $$
 K_f = 1 + q(K_t - 1), \qquad q = \frac{1}{1 + \sqrt{a}/\sqrt{r}}, \qquad
@@ -266,8 +268,8 @@ blocks will it last?
 | Notch sensitivity, [§6-10][S6-10] | $q = \dfrac{1}{1 + \sqrt{a}/\sqrt{r}}$, $K_f = 1 + q(K_t - 1)$ | the fatigue stress-concentration factor | steels; $\sqrt{a}$ from $S_{ut}$ in kpsi, $r$ in inches |
 | Endurance limit, [§6-8][S6-8], [§6-9][S6-9] | $S_e = k_a k_b k_c k_d k_e k_f\, S_e'$, $S_e' = 0.5S_{ut}$, $k_a = aS_{ut}^{\,b}$, $k_b = (d/7.62)^{-0.107}$ | the part's endurance limit | steel with $S_{ut} \le 1400$ MPa; $k_b$ for rotating round parts, $d$ in mm |
 | Von Mises fluctuating stresses, [§6-16][S6-16] | $\sigma_a' = \sqrt{(K_f\sigma_a)^2 + 3(K_{fs}\tau_a)^2}$, and $\sigma_m'$ the same with midrange parts | combined bending and torsion in fatigue | $k_c = 1$ with these |
-| Modified Goodman, [§6-12][S6-12] | $\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}$ | fatigue factor of safety | infinite life; $\sigma_m' \ge 0$ |
-| First-cycle yield, [§7-4][S7-4] | $n_y = S_y/\sigma'_{max}$, $\sigma'_{max} = \sqrt{[K_f(\sigma_m + \sigma_a)]^2 + 3[K_{fs}(\tau_m + \tau_a)]^2}$ | yielding on the first cycle | ductile shaft |
+| Modified Goodman, [§6-13, p. 345][S6-13] | $\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}$ | fatigue factor of safety | infinite life; $\sigma_m' \ge 0$ |
+| First-cycle yield, [§7-4, p. 392][S7-4] | $n_y = S_y/\sigma'_{max}$, $\sigma'_{max} = \sqrt{[K_f(\sigma_m + \sigma_a)]^2 + 3[K_{fs}(\tau_m + \tau_a)]^2}$ | yielding on the first cycle | ductile shaft |
 | Miner's rule, [§6-17][S6-17] | $D = \sum \dfrac{n_i}{N_i}$ | life under blocks of different amplitude | failure predicted at $D = 1$; cycles below $S_e$ add nothing |
 
 Symbols: $F$ axial force (N), $A$ area (mm²), $M$ bending moment (N mm), $T$
@@ -298,7 +300,7 @@ constant $a$ (MPa) and the Neuber constant $\sqrt{a}$ ($\sqrt{\text{in}}$).
 [S6-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4
 [S6-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4
 [S6-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4
-[S6-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4
+[S6-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4
 [S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
 [S6-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4

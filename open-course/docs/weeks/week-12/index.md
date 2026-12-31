@@ -19,7 +19,7 @@ due:
 ## By the end of the week you can
 
 - take a machine part from its loads to a stress state, a factor of safety
-  against yielding and a fatigue life, the chain Exam 2 tests;
+  against yielding and a fatigue life, the chain at the center of Exam 2;
 - find how a preloaded bolt and the parts it clamps share an external load,
   and the factors of safety against yielding, overload and separation;
 - check a preloaded bolt in fatigue, and find the bolt that carries the most
@@ -28,8 +28,9 @@ due:
 ## Read before class
 
 - For L32 (required): no new reading. Bring your questions on stress at a
-  point, failure theories and fatigue; the
-  [assessments page](../../assessments/index.md) describes the exams.
+  point, failure theories and fatigue. Exam 2 also covers the pressure
+  vessels, press and shrink fits and curved beams of Weeks 10 and 11; the
+  [assessments page](../../assessments/index.md) has the course's rubrics.
 - For L33 (required): Shigley [§8-4, p. 448][S8-4], fastener stiffness;
   [§8-5, p. 451][S8-5], member stiffness; [§8-7, p. 459][S8-7], the external
   load; and [§8-9, p. 464][S8-9], the statically loaded joint with preload.
