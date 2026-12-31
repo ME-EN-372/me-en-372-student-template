@@ -1,4 +1,4 @@
-# Refine the fillet and read the peak
+# Refine the fillet and read the peak (20-45 min)
 
 *(Swap driver.)*
 

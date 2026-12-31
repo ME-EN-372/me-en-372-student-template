@@ -1,4 +1,4 @@
-# Upload, report and submit
+# Upload, report and submit (45-50 min, and at home)
 
 13. **Open the folder on GitHub** (required). Your course repository already has `labs/lab-08/`; open it. If the folder's README asks for the Fall 2026 screenshots, the report replaces them.
 14. **Upload the archive** (required). In `labs/lab-08/`, **Add file → Upload files → choose your files**, pick the `.wbpz` you just saved, and **Commit changes**. Clicking the file on GitHub afterwards should offer to download it.

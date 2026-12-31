@@ -1,4 +1,4 @@
-# Build the keyseat model and solve it once
+# Build the keyseat model and solve it once (0-20 min)
 
 Work in pairs at adjacent stations; swap driver and navigator when you start refining the fillet.
 
