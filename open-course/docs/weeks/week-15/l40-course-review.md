@@ -191,7 +191,7 @@ that stretch?
 | Bearing life, [§11-3, p. 594][S11-3] | $L_D = \left(\dfrac{C_{10}}{F_D}\right)^{a} L_{10}$ | rolling-contact fatigue life at 90 percent reliability | clean, lubricated, aligned; $a = 3$ ball, $10/3$ roller |
 
 Symbols: $M$ bending moment (N·mm), $c$ distance from the neutral axis (mm),
-$I$ second moment of area (mm⁴), $w$ load per length (N/mm), $l$ span (mm),
+$I$ second moment of area (mm⁴), $w$ downward load per unit length (N/mm), $w = -q$ on the [notation page](../../course/notation.md), $l$ span (mm),
 $E$ modulus (MPa), $y$ deflection (mm), $S_y$ yield strength (MPa), $n$
 factor of safety, $\sigma_1, \sigma_3$ largest and smallest principal
 stresses (MPa), $L_D$ life at the design load (rev), $C_{10}$ catalog load

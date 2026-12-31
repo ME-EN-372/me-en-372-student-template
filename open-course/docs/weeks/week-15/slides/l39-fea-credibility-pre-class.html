@@ -208,8 +208,8 @@ a{color:inherit}
       <div class="q"><p><b>Q:</b> Each mesh halves the element size near the hole. At which mesh has \(K_t\) stopped changing?</p></div>
       <p class="gloss">\(K_t = \sigma_{\max}/\sigma_{\text{nom}}\), with \(\sigma_{\text{nom}}\) on the net section, as the charts of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Shigley Table A-15, p. 1060</a>, define it.</p>
       <div class="frag eqblock" data-step="1">
-        <div class="eq">\(\dfrac{|q_{i+1} - q_i|}{|q_{i+1}|} &lt; 0.02\)</div>
-        <p class="gloss">\(q_i\): the quantity from mesh \(i\). \(q_{i+1}\): the same quantity from the next, finer mesh.</p>
+        <div class="eq">\(\dfrac{|f_{i+1} - f_i|}{|f_{i+1}|} &lt; 0.02\)</div>
+        <p class="gloss">\(f_i\): the quantity from mesh \(i\). \(f_{i+1}\): the same quantity from the next, finer mesh.</p>
         <div class="eq small">\(\dfrac{|2.441 - 2.465|}{2.441} = 1.0\%\)</div>
       </div>
       <div class="frag a" data-step="1"><p>At the third mesh, 256 elements. Finer meshes settle at 2.436, and Heywood's formula, \(2 + (1 - d/w)^3 = 2.42\) at \(d/w = 0.25\) (a result outside Shigley), is 0.6 percent below. The 2 percent is the course's stopping rule, not a proof that the answer is exact.</p></div>
@@ -383,8 +383,8 @@ a{color:inherit}
   <h1>Converge it, know where it cannot converge, and check it against something real</h1>
   <div style="display:flex;gap:15px;margin-top:25px;max-width:1150px">
     <div class="card blue" style="flex:1">
-      <div class="eq">\(\dfrac{|q_{i+1} - q_i|}{|q_{i+1}|} &lt; 0.02\)</div>
-      <p class="mini">\(q_i\), \(q_{i+1}\): the quantity on two successive meshes. At least three meshes, and a tolerance set before you start.</p>
+      <div class="eq">\(\dfrac{|f_{i+1} - f_i|}{|f_{i+1}|} &lt; 0.02\)</div>
+      <p class="mini">\(f_i\), \(f_{i+1}\): the quantity on two successive meshes. At least three meshes, and a tolerance set before you start.</p>
     </div>
     <div class="card amber" style="flex:1">
       <div class="eq">\(\sigma \propto r^{\lambda - 1}\)</div>

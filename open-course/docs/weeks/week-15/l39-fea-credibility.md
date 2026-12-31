@@ -45,15 +45,15 @@ distrust.
 ## Convergence: refine until the answer stops moving
 
 Solve the same model on at least three meshes, each with smaller elements
-where the result is read, and watch the quantity $q$ you will report. This
+where the result is read, and watch the result $f$ you will report. This
 course stops when the change between two successive meshes is under
 2 percent:
 
 $$
-\frac{|q_{i+1} - q_i|}{|q_{i+1}|} < 0.02
+\frac{|f_{i+1} - f_i|}{|f_{i+1}|} < 0.02
 $$
 
-where $q_i$ is the result on mesh $i$ and $q_{i+1}$ on the next, finer mesh
+where $f_i$ is the result on mesh $i$ and $f_{i+1}$ on the next, finer mesh
 ([§19-4, p. 982][S19-4]). The 2 percent is a stopping rule, not a proof that
 the answer is exact; the hand check below is what catches a model that has
 converged to the wrong thing.
@@ -248,14 +248,14 @@ what do you change?
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
 | Stiffness equations, [§19-1, p. 976][S19-1] | $[K]\{u\} = \{F\}$ | what the solver computes: node displacements | linear elastic model |
-| Convergence rule (course) | $\dfrac{\lvert q_{i+1} - q_i\rvert}{\lvert q_{i+1}\rvert} < 0.02$ | deciding a mesh study is done | at least three meshes, $q$ read at the same place |
+| Convergence rule (course) | $\dfrac{\lvert f_{i+1} - f_i\rvert}{\lvert f_{i+1}\rvert} < 0.02$ | deciding a mesh study is done | at least three meshes, $f$ read at the same place |
 | Sharp-corner field (Williams) | $\sigma \propto r^{\lambda - 1}$, $\lambda = 0.544$ | recognizing a peak that cannot converge | 270 degree inside corner, elastic |
 | Net-section $K_t$ (Heywood) | $K_t = 2 + (1 - d/w)^3$ | checking a hole in a strap | central round hole, tension |
 | Bending stress, [§3-10, p. 114][S3-10] | $\sigma = \dfrac{Mc}{I}$ | hand check away from features | linear elastic beam |
 | Cantilever deflection, Table A-9 | $y = \dfrac{Fl^3}{3EI}$ | bounding a tip deflection | end load, fixed root |
 
 Symbols: $[K]$ stiffness matrix, $\{u\}$ nodal displacements, $\{F\}$ nodal
-forces, $q_i$ the reported quantity on mesh $i$, $r$ distance from the corner
+forces, $f_i$ the reported result on mesh $i$, $r$ distance from the corner
 (mm), $\lambda$ the corner's exponent, $K_t$ stress concentration factor on
 the net section, $d$ hole diameter (mm), $w$ plate width (mm), $M$ bending
 moment (N·mm), $c$ distance from the neutral axis (mm), $I$ second moment of
