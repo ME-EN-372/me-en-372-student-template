@@ -364,6 +364,10 @@ second("L12 deck 3 percent thinner at 2.8 GPa reaches 11.5 mm", float(yac * 3.2 
 check("L12 deck 3 percent thinner at 2.8 GPa (mm)", D12, "with the low modulus that makes 11.6 mm", 11.6, yac * 3.2 / 2.8 / 0.97 ** 3, 1)
 check("L12 deck reading tested above (mm)", D12, "Suppose the gauge reads 11.5 mm, outside that range", 11.5, 11.5, 1)
 
+# ---------------------------------------------- interactive pieces (slides/week05-pieces.js)
+import check_week05_pieces  # noqa: E402
+check_week05_pieces.run(check, second, rows)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<30} {'written':>10} {'computed':>12}  result")

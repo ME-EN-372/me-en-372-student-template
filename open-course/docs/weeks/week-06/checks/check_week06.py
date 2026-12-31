@@ -367,6 +367,10 @@ check("HW P2 bearing spacing (mm)", HW, "diameter, runs in bearings A and B, 400
 check("HW P3 rod length (m)", HW, "A closet rod is a steel tube, 25 mm outside diameter with a 1.5 mm wall, 1.2 m", 1.2, lr / 1000, 1)
 check("HW P4 span (m)", HW, "set on edge. It spans 1.6 m: one end is bolted between steel plates fixed to", 1.6, lj / 1000, 1)
 
+# ---------------------------------------------- interactive pieces (slides/week06-pieces.js)
+import check_week06_pieces  # noqa: E402
+check_week06_pieces.run(check, second, rows)
+
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<30} {'written':>10} {'computed':>12}  result")
 for r in rows:
