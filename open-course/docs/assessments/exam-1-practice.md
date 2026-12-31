@@ -40,8 +40,7 @@ largest bending stress in the second position is:
 - (c) one third of the first
 - (d) the same as in the first
 
-*Taught in L5 ([Week 3](../weeks/week-03/index.md)); practiced in
-Homework 3.*
+*Taught in L5 ([Week 3](../weeks/week-03/index.md)); practiced in Homework 2.*
 
 **A3** (about 3 minutes). A solid rectangular cantilever of depth $h$ and
 length $l$ carries a force $F$ at its free end. At what length is the
@@ -53,7 +52,8 @@ largest bending stress there?
 - (c) $l = 10h$
 - (d) $l = 25h$
 
-*Taught in L5 and L6 ([Week 3](../weeks/week-03/index.md)) and Lab 3.*
+*Taught in L5 and L6 ([Week 3](../weeks/week-03/index.md)) and Lab 3;
+practiced in Homework 2.*
 
 **A4** (about 2 minutes). On Mohr's circle, drawn with the convention of
 Shigley [§3-6, p. 102][S3-6] (shear that turns an element clockwise is
@@ -67,8 +67,7 @@ it from the $x$ axis:
 - (c) $60°$ counterclockwise
 - (d) $120°$ clockwise
 
-*Taught in L2 ([Week 1](../weeks/week-01/index.md)); practiced in
-Homework 1 and Homework 2.*
+*Taught in L2 ([Week 1](../weeks/week-01/index.md)); practiced in Homework 1.*
 
 **A5** (about 2 minutes). A solid round cantilever with a force at its free
 end is replaced by one twice as long and twice the diameter, made of the
@@ -141,8 +140,7 @@ line) and the shear stress along the weld line. Then find the principal
 stresses at the point, the angle from $x$ to the larger one, and the
 largest in-plane shear stress.
 
-*Taught in L2 ([Week 1](../weeks/week-01/index.md)); practiced in
-Homework 1 and Homework 2.*
+*Taught in L2 ([Week 1](../weeks/week-01/index.md)); practiced in Homework 1.*
 
 ### B3. Does shear matter in the robot arm? (about 12 minutes)
 
@@ -162,7 +160,7 @@ the base, and where on the cross section each acts. Is it reasonable to
 leave the transverse shear out of a strength check of this arm?
 
 *Taught in L5 and L6 ([Week 3](../weeks/week-03/index.md)) and Lab 3;
-practiced in Homework 3.*
+practiced in Homework 2.*
 
 ### B4. Is the camera slider stiff enough? (about 9 minutes)
 
@@ -188,8 +186,8 @@ Homework 4.*
 The extension shaft of a post-hole auger is a steel tube, outside diameter
 $d_o = 30$ mm and inside diameter $d_i = 24$ mm, 1.5 m long between the
 powerhead's output and the auger. Digging at full power, it carries a
-steady torque of 250 N m. For the steel, $G = 79$ GPa and the shear yield strength
-is $S_{sy} = 200$ MPa. Leave out the thrust and any bending.
+steady torque of 250 N m. For the steel, $G = 79$ GPa and the shear yield
+strength is $S_{sy} = 200$ MPa. Leave out the thrust and any bending.
 
 ![Tube 1.5 m long with equal and opposite 250 N m torques at its two ends, drawn as double-headed vectors, and its cross section with outside diameter 30 mm and inside diameter 24 mm](figures/e1-b5-hollow-shaft.png)
 
@@ -201,7 +199,7 @@ factor of safety against yielding, and the angle by which the auger end
 twists relative to the powerhead end, in degrees.
 
 *Taught in L2 ([Week 1](../weeks/week-01/index.md)) and Lab 2
-([Week 2](../weeks/week-02/lab-2.md)); practiced in Homework 1 and Homework 2.*
+([Week 2](../weeks/week-02/lab-2.md)); practiced in Homework 1 and Homework 3.*
 
 <!-- shigley-links -->
 [S3-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4

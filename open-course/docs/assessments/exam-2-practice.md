@@ -144,8 +144,8 @@ factor of safety to 2.5?
 
 *Taught in L8 to L10 ([Week 4](../weeks/week-04/index.md)), L16
 ([Week 6](../weeks/week-06/index.md)) and L17
-([Week 7](../weeks/week-07/index.md)); practiced in Homework 5 and
-Homework 6.*
+([Week 7](../weeks/week-07/index.md)); practiced in Homework 3, Homework 5
+and Homework 6.*
 
 ### B2. Will the cast-iron shaft break when the mill jams? (about 16 minutes)
 
@@ -222,8 +222,8 @@ the damage per week by Miner's rule, and the expected life in weeks. Which
 load uses up the most life?
 
 *Taught in L20 ([Week 8](../weeks/week-08/index.md)) and L25
-([Week 9](../weeks/week-09/index.md)); practiced in Homework 8 and
-Homework 9.*
+([Week 9](../weeks/week-09/index.md)); practiced in Homework 7 and
+Homework 8.*
 
 ### B5. Will the shrink fit hold the flywheel? (about 18 minutes)
 

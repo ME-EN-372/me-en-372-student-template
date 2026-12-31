@@ -48,22 +48,22 @@ week page.
 |---|---|---|---|---|
 | Factor of safety and design factor | 1 and 2 | L1 ([Week 1](../weeks/week-01/index.md)) | 1 | |
 | Free-body diagrams, reactions, shear and moment diagrams | 1 and 2 | L3 ([Week 2](../weeks/week-02/l3-internal-loads.md)) | 1, 2 | |
-| Axial stress, torsional stress and angle of twist | 1 and 2 | L2 ([Week 1](../weeks/week-01/index.md)) | 1, 2 | [Lab 2](../weeks/week-02/lab-2.md) |
-| Plane stress, stress transformation and Mohr's circle | 1 and 2 | L2 ([Week 1](../weeks/week-01/index.md)) | 1, 2 | [Lab 2](../weeks/week-02/lab-2.md) |
-| Bending stress | 1 and 2 | L5 ([Week 3](../weeks/week-03/index.md)) | 3, 4 | Lab 3 ([Week 3](../weeks/week-03/index.md)) |
-| Transverse shear stress | 1 and 2 | L6 ([Week 3](../weeks/week-03/index.md)) | 3 | Lab 3 ([Week 3](../weeks/week-03/index.md)) |
+| Axial stress, torsional stress and angle of twist | 1 and 2 | L2 ([Week 1](../weeks/week-01/index.md)) | 1, 3 | [Lab 2](../weeks/week-02/lab-2.md) |
+| Plane stress, stress transformation and Mohr's circle | 1 and 2 | L2 ([Week 1](../weeks/week-01/index.md)) | 1, 3 | [Lab 2](../weeks/week-02/lab-2.md) |
+| Bending stress | 1 and 2 | L5 ([Week 3](../weeks/week-03/index.md)) | 2, 4 | Lab 3 ([Week 3](../weeks/week-03/index.md)) |
+| Transverse shear stress | 1 and 2 | L6 ([Week 3](../weeks/week-03/index.md)) | 2 | Lab 3 ([Week 3](../weeks/week-03/index.md)) |
 | Deflection by integration | 1 and 2 | L11 ([Week 5](../weeks/week-05/index.md)) | 4 | |
-| Deflection by superposition of beam cases | 1 and 2 | L11, L12 ([Week 5](../weeks/week-05/index.md)), L14 ([Week 6](../weeks/week-06/index.md)) | 4 | |
-| Stress concentration factor $K_t$ | 2 | L7 ([Week 3](../weeks/week-03/index.md)) | 3 | Lab 5 ([Week 5](../weeks/week-05/index.md)) |
-| Combined loading, the critical point, three-dimensional stress and Mohr's circle | 2 | L8, L9, L10 ([Week 4](../weeks/week-04/index.md)), L14 ([Week 6](../weeks/week-06/index.md)) | 3, 5, 9 | |
+| Deflection by superposition of beam cases | 1 and 2 | L11, L12 ([Week 5](../weeks/week-05/index.md)), L14 ([Week 6](../weeks/week-06/index.md)) | 4, 5 | |
+| Stress concentration factor $K_t$ | 2 | L7 ([Week 3](../weeks/week-03/index.md)) | 3 | Lab 5 ([Week 5](../weeks/week-05/index.md)), Lab 8 ([Week 8](../weeks/week-08/index.md)) |
+| Combined loading, the critical point, three-dimensional stress and Mohr's circle | 2 | L8, L9, L10 ([Week 4](../weeks/week-04/index.md)), L14 ([Week 6](../weeks/week-06/index.md)) | 3, 5 | |
 | Von Mises stress | 2 | L16 ([Week 6](../weeks/week-06/index.md)) | 5 | |
 | Static failure of ductile materials: maximum shear stress and distortion energy | 2 | L17, L19 ([Week 7](../weeks/week-07/index.md)) | 6 | |
 | Static failure of brittle materials: Coulomb-Mohr and modified Mohr | 2 | L18, L19 ([Week 7](../weeks/week-07/index.md)) | 6 | |
-| Fatigue: the S-N diagram, endurance limit and Marin factors | 2 | L20, L21 ([Week 8](../weeks/week-08/index.md)) | 7 | Lab 8 ([Week 8](../weeks/week-08/index.md)) |
+| Fatigue: the S-N diagram, endurance limit and Marin factors | 2 | L20, L21 ([Week 8](../weeks/week-08/index.md)) | 7 | |
 | Notch sensitivity and the fatigue factor $K_f$ | 2 | L21 ([Week 8](../weeks/week-08/index.md)) | 7, 8 | Lab 8 ([Week 8](../weeks/week-08/index.md)) |
 | Fluctuating stresses and the modified Goodman line | 2 | L22 ([Week 8](../weeks/week-08/index.md)) | 7, 8, 9 | |
 | Combined loading in fatigue, and shafts | 2 | L23, L24 ([Week 9](../weeks/week-09/index.md)) | 8 | |
-| Cumulative damage and Miner's rule | 2 | L25 ([Week 9](../weeks/week-09/index.md)) | 8, 9 | |
+| Cumulative damage and Miner's rule | 2 | L25 ([Week 9](../weeks/week-09/index.md)) | 8 | |
 | Thin-walled and thick-walled pressure vessels | 2 | L27, L28 ([Week 10](../weeks/week-10/index.md)) | 9 | Lab 11 ([Week 11](../weeks/week-11/index.md)) |
 | Press and shrink fits | 2 | L29 ([Week 11](../weeks/week-11/index.md)) | 10 | Lab 11 ([Week 11](../weeks/week-11/index.md)) |
 | Curved beams | 2 | L30 ([Week 11](../weeks/week-11/index.md)) | 10 | |
