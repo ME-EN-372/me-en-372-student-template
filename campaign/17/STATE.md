@@ -611,6 +611,22 @@ rebuild the site. Tools: set them up from `campaign/17/tools/README.md`.
      rebuilds.
    - Check the deploy run and the live site: home page, a week page, a
      deck with a piece.
+   - The commands, in order (N is the new PR's number; set up the tools
+     first, from `campaign/17/tools/README.md`):
+
+     ```bash
+     R=ME-EN-372/me-en-372-student-template; ID=(-c user.name="claude[bot]" -c user.email="41898282+claude[bot]@users.noreply.github.com")
+     git fetch origin open-course campaign-17/part-9
+     git worktree add -B campaign-17/part-9 /home/runner/p9 origin/campaign-17/part-9
+     gh pr create --repo $R --base open-course --head campaign-17/part-9 \
+       --title "$(sed -n 's/^Title: //p' campaign/17/pr-part9.md)" --body "$(sed '1,2d' campaign/17/pr-part9.md)"
+     /home/runner/venv17/bin/python /home/runner/tools17/ledger_touch.py /home/runner/p9 N
+     git -C /home/runner/p9 "${ID[@]}" commit -qam "Ledger: part-9's rows point at #N" -m "Co-Authored-By: ..."
+     git -C /home/runner/p9 push origin HEAD:campaign-17/part-9
+     /home/runner/tools17/full_check.sh /home/runner/p9
+     gh pr merge N --repo $R --squash --match-head-commit "$(git -C /home/runner/p9 rev-parse HEAD)"
+     gh run list --repo $R --branch open-course --limit 3
+     ```
 2. If nothing more is asked in the thread, the goal is met. Write `stop`
    once the live site shows #36 and part-9. Before that, decide with
    sgbaird what to do with #18, whose branch only carries `campaign/17/`
