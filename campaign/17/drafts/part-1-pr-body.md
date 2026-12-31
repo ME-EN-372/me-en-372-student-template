@@ -5,7 +5,7 @@ What a student gets on the live site once this merges:
 - **Week 2 lectures are interactive.** Six pieces in the L3 and L4 presentations each ask for a prediction or a decision before showing anything. Three are seeded from the student's own problem number (0 to 9999).
 - **Progress stays in the browser.** The presentations remember the last slide and every answer, with export, import and reset. Course pages offer "pick up where you left off". There are no accounts and no analytics.
 - **It works on a phone and with scripts off.** On a phone the presentations read as one page. With scripts off, each piece keeps a static figure and its click-to-reveal answer.
-- **Pages ask no other server for anything** but embedded YouTube clips. MathJax 3.2.2 is served from `docs/assets/vendor/mathjax/`, and pages use the reader's own fonts.
+- **Pages load nothing from other sites** except a YouTube clip the student opens and the repository's star count from GitHub's API. MathJax 3.2.2 is served from `docs/assets/vendor/mathjax/`, and pages use the reader's own fonts.
 - **The chalk and taffy clips** are on the Lab 2 page and the chalk activity, each with a question to answer first.
 - **The hands-on activities index**, where Week 1 sends new students, says what each activity asks, where the course teaches it and how long it takes, and links its tutorial.
 - **31 broken links are fixed.** The site build now runs a link check (`tools/check_links.py`, called at the end of `gitbuilding/build_site.py`), so a new broken link stops the deploy. Links already known to be broken are listed in `tools/known-broken-links.txt` with the reason and the owner. The check warns when a line there matches nothing, so the list shrinks as fixes merge.
