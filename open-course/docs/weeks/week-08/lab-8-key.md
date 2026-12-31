@@ -18,6 +18,11 @@ to those faces, quadratic tetrahedra, 3 mm elements away from the keyseat:
 | 0.20 mm | 48.72 MPa (45 773 elements) | 2.49 | 48.71 MPa (37 212 elements) | 2.49 |
 | 0.133 mm | not run | | 47.95 MPa (73 353 elements) | 2.45 |
 
+The Ansys values are the course's Fall 2026 reference run of this model, the
+one the [course video](https://www.youtube.com/watch?v=2GMW66gFWfc) refines on
+screen. The Fall 2026 class ran a different Lab 8, an engine piston in
+fatigue, so no class results exist for this one.
+
 The 3 mm rows differ by 7 percent because a 3 mm element cannot resolve a
 0.5 mm fillet, so each reading depends on where a mesher puts its nodes; once
 the fillet is refined the two solvers agree within about 1 percent.
