@@ -374,9 +374,10 @@ Deck.piece("week11-l31-hold", function (api) {
     if (showFriction) {
       var fr = (X1 - X0) * S.f;
       svgEl("line", { x1: X0, y1: Y0, x2: X1, y2: (Y0 - fr).toFixed(1), stroke: GREEN, "stroke-width": 3, "stroke-dasharray": "8 6" }, svg);
-      // The label sits above both lines, 60 percent of the way along.
+      // The label ends 60 percent of the way along, above both lines, which
+      // are lower everywhere to its left.
       var xl = X0 + 0.6 * (X1 - X0), yl = Y0 - 0.6 * Math.max(rise, fr) - 10;
-      t = svgEl("text", { x: xl.toFixed(1), y: yl.toFixed(1), "font-size": 17, "text-anchor": "middle", fill: GREEN }, svg);
+      t = svgEl("text", { x: xl.toFixed(1), y: yl.toFixed(1), "font-size": 17, "text-anchor": "end", fill: GREEN }, svg);
       t.textContent = "dashed: slope f = " + fmt(S.f, 2);
       key.textContent = "Drawn to scale. Solid: the thread, slope tan λ. Dashed: slope f. The screw holds when the dashed line is the steeper.";
     } else {
