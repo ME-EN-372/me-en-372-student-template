@@ -1,25 +1,73 @@
-# Week 9: Combined-loading fatigue, von Mises alternating and midrange stresses; Fatigue design examples, shaft-type problems; Cumulative damage, Miner's rule
+---
+week: 9
+title: Fatigue under combined loading, fatigue design of shafts, and cumulative damage
+as_taught: Mon Oct 26 to Fri Oct 30, 2026
+meetings:
+  - {day: Mon, item: "L23: fatigue under combined loading", page: l23-combined-fatigue.md}
+  - {day: Wed, item: "L24: fatigue design of a shaft", page: l24-shaft-fatigue-design.md}
+  - {day: Thu, item: "Lab 9: analysis studio (project lab 2)", page: lab-9.md}
+  - {day: Fri, item: "L25: cumulative damage and Miner's rule", page: l25-miners-rule.md}
+due:
+  - {day: Mon, time: "12:00", item: "Pre-class check-in on the L23, L24 and L25 presentations", required: true}
+  - {day: Wed, time: "17:00", item: "Lab 8 writeup", page: ../week-08/lab-8.md, required: true}
+  - {day: Fri, time: "20:00", item: "Homework 8", page: homework-8.md, required: true}
+---
+
+# Week 9: Fatigue under combined loading, fatigue design of shafts, and cumulative damage
+
+## By the end of the week you can
+
+- combine bending, axial and torsional stresses at a notch into von Mises
+  alternating and midrange stresses, and find the fatigue and first-cycle
+  yield factors of safety;
+- check every stress raiser along a shaft, name the one that governs, and size
+  a shaft for a required factor of safety;
+- predict the life of a part under a mix of load levels with Miner's rule, and
+  say how far to trust the prediction.
+
+## Read before class
+
+- For L23 (required): Shigley [§6-16, p. 359][S6-16], combinations of loading
+  modes. Review the modified Goodman line in [§6-12, p. 339][S6-12].
+- For L24 (required): Shigley [§7-4, p. 392][S7-4], shaft design for stress,
+  with the first-pass stress-concentration factors in
+  Table 7-1 in [§7-4][S7-4], p. 398.
+- For L25 (required): Shigley [§6-17, p. 363][S6-17], cumulative fatigue
+  damage. Review the S-N line between $10^3$ and $10^6$ cycles in
+  [§6-8, p. 316][S6-8].
+
+Symbols and sign conventions for the whole course are on the
+[notation page](../../course/notation.md).
 
 ## Lectures
 
-- [Lecture page for the week](lectures/index.md)
-- [L23 pre-class: combined-loading fatigue](lectures/slides/l23-combined-fatigue-pre-class.html){target=_blank} (interactive presentation)
-- [L24 pre-class: fatigue design of a shaft](lectures/slides/l24-shaft-fatigue-design-pre-class.html){target=_blank} (interactive presentation)
-- [L25 pre-class: cumulative damage and Miner's rule](lectures/slides/l25-miners-rule-pre-class.html){target=_blank} (interactive presentation)
+- [L23: Fatigue under combined loading](l23-combined-fatigue.md): von Mises
+  alternating and midrange stresses, the yield check, and two parts worked
+  through. Pre-class presentation:
+  [L23 presentation](slides/l23-combined-fatigue-pre-class.html){target=_blank}.
+- [L24: Fatigue design of a shaft](l24-shaft-fatigue-design.md): checking
+  every feature, and sizing a shaft for a factor of safety. Pre-class
+  presentation:
+  [L24 presentation](slides/l24-shaft-fatigue-design-pre-class.html){target=_blank}.
+- [L25: Cumulative damage and Miner's rule](l25-miners-rule.md): life under a
+  load history, and how far to trust it. Pre-class presentation:
+  [L25 presentation](slides/l25-miners-rule-pre-class.html){target=_blank}.
 
 ## Homework
 
-- [Problem set](homework/index.md)
-- [Key](homework/homework-8-solutions.md)
+- [Homework 8](homework-8.md): four problems on combined-loading fatigue,
+  shaft checks and sizing, and Miner's rule. [Key](homework-8-key.md).
 
 ## Lab
 
-- [Lab page](lab/index.md)
-- [Key: Lab 9 Key: Analysis Studio, Project Lab 2 (Th Oct 29)](lab-9-key.md)
-- [Model write-up: Lab 9 model deliverable: Analysis Studio, Project Lab 2 (Th Oct 29)](lab-9-model-writeup.md)
-- [Handout: Lab 9: Analysis Studio (Project Lab 2)](lab-9.md)
-- [Step-by-step tutorial](../../lab-09-analysis-studio/index.html)
+- [Lab 9: Analysis studio (project lab 2)](lab-9.md): the team idealizes its
+  project component for hand analysis. Clicks are in the
+  [step-by-step tutorial](../../lab-09-analysis-studio/index.html).
+  [Key](lab-9-key.md).
 
-## Resources
-
-- [Additional resources](resources/index.md)
+<!-- shigley-links -->
+[S6-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4
+[S6-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4
+[S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
+[S6-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4
+[S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
