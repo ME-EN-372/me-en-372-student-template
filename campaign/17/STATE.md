@@ -500,6 +500,19 @@ read, and its fixes merged in #36 (0a3e342, 20:40).
     ledger rows point at the branch until a PR exists. Helper (20:45):
     deck credit lines (`campaign-17/credits`, from part-9).
 
+  - 20:45: a hand-started Pages run (workflow_dispatch) built open-course
+    with #36 and succeeded. Live site checked at 20:55: home page, the L9
+    deck and week04-pieces.js, the L20 deck's 73 minutes, notation.html
+    (bolt group), ruler-buckling-lab.html (5.76), HW5's axis sentence,
+    Week 15's "Lab 13 report". (The site uses .html addresses:
+    use_directory_urls is false.)
+  - The three NASA NTRS citations time out from the runner but have 200
+    snapshots on the Wayback Machine (2023 to 2026): valid links.
+  - part-9 so far: notation h bullet (HW3 P3), L36 "Week 14", paper counts
+    the presentations with pieces (25 of 39; count_course.py checks it two
+    ways: the decks that load a pieces script and the decks that hold a
+    data-piece element).
+
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
 Credentials: the app token (`gh` default, and the token in the remote URL)
@@ -512,9 +525,8 @@ rebuild the site. Tools: set them up from `campaign/17/tools/README.md`.
 
 1. First hour, with the app token:
    - Read #17 for news and answers.
-   - The live site was last built at 18:42 Dec 31, from a hand-started
-     Pages run after #24, so it lacks #36 (merged 20:40 with the job
-     token).
+   - The live site was last built at 20:45 Dec 31, from a hand-started
+     Pages run, and shows #36.
    - Check `campaign-17/part-9`: it starts from open-course at 0a3e342
      and has the notation h bullet, L36 "Week 14", and the deck credit
      lines if `campaign-17/credits` merged (see the log).
