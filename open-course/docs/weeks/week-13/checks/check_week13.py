@@ -91,7 +91,7 @@ s0s = 32 * Ms / (math.pi * 10.0 ** 3)
 s0g = 32 * Mg / (math.pi * 9.6 ** 3)
 pk_s, pk_g = 1.7 * s0s, 5.0 * s0g
 check("Ex2 resultant tooth force (N)", L35, r"$W = W^t/\cos 20° = 454.0$ N", 454.0, W, 1)
-check("Ex2 given W^t (N)", L35, r"the resultant of $W^t = 426.7$ N", 426.7, Wt, 1)
+check("Ex2 given W^t (N)", L35, r"$W^t = 426.7$ N it has a radial part", 426.7, Wt, 1)
 check("Ex2 R_A (N)", L35, r"$R_A = W(40 - 11)/40 = 329.19$ N", 329.19, RA, 2)
 check("Ex2 R_B (N)", L35, r"$R_B = W(11)/40 = 124.86$ N", 124.86, RB, 2)
 check("Ex2 M at shoulder (N mm)", L35, r"$M = R_A(6\ \text{mm}) = 1975$ N mm", 1975, Ms, 0)
@@ -107,6 +107,11 @@ second("Ex2 reactions sum to W (N)", RA + RB, W)
 second("Ex2 M at shoulder from the right-hand piece", RB * (Lb - xs) - W * (xp - xs), Ms, 1e-9)
 second("Ex2 M at groove from the left-hand piece", RA * xg - W * (xg - xp), Mg, 1e-9)
 second("Ex2 W from its components", math.hypot(Wt, Wt * math.tan(phi)), W)
+check("Ex2 figure: W in the alt text (N)", L35, "the tooth force W = 454.0 N down", 454.0, W, 1)
+check("Ex2 figure: M at the shoulder (N mm)", L35, "1975 N mm at the shoulder", 1975, Ms, 0)
+check("Ex2 figure: peak M under the pinion (N mm)", L35, "3621 N mm under the pinion", 3621, RA * xp, 0)
+check("Ex2 figure: M at the groove (N mm)", L35, "2872 N mm at the groove", 2872, Mg, 0)
+second("Ex2 figure: peak M from the right-hand piece", RB * (Lb - xp), RA * xp, 1e-9)
 second("Ex2 sigma_0 from Mc/I at the groove",
        Mg * 4.8 / (math.pi * 9.6 ** 4 / 64), s0g)
 
@@ -157,17 +162,10 @@ check("Deck bolt failures add to 100 percent", DECK,
 check("Deck bearing: 25 percent more load", DECK, r"(1/1.25)^3 = 0.51\)", 0.51, (1 / 1.25) ** 3, 2)
 check("Deck bearing: doubling leaves one eighth", DECK, "Doubling the load leaves one eighth",
       0.125, (1 / 2) ** 3, 3)
-check("Deck summary: about half the life", DECK, "so 25 percent more load leaves about half the life",
+check("Deck summary: about half the life", DECK, "25 percent more load leaves about half the life",
       0.5, (1 / 1.25) ** 3, 1)
 second("Deck bearing ratio from logs: 3 log(1/1.25)", math.exp(3 * math.log(1 / 1.25)),
        (1 / 1.25) ** 3)
-
-# ------------------------------ statement tightened after the independent check
-phi20, mG = math.radians(20), 60 / 15
-Nmin = 2 / ((1 + 2 * mG) * math.sin(phi20) ** 2) * (mG + math.sqrt(mG ** 2 + (1 + 2 * mG) * math.sin(phi20) ** 2))
-second("L35 Ex1 smallest pinion for 4:1 without interference is 16 teeth", math.ceil(Nmin), 16)
-check("L35 Ex1 fifteen teeth are one fewer than needed", L35, "(Fifteen such teeth are one fewer",
-      15, math.ceil(Nmin) - 1, 0)
 
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)

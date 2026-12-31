@@ -200,7 +200,7 @@ a{color:inherit}
       alt="An element-bingo card with three columns: name the element, spot the stress raiser, guess the failure mode, each with four example squares and the lecture that covered it"></div>
     <p class="credit">Course figure.</p>
     <div style="display:flex;gap:14px">
-      <div class="card" style="flex:1.3"><p>Each column is one step of reading a product. Filling one square in each column for another team's product is practice for reading your own.</p></div>
+      <div class="card" style="flex:1.3"><p>Each column is one step of reading a product. Filling one square in each column for another team's product is practice for reading your own. Keep the sheet: at Lab 14 the class sets these guesses beside what each team's hand calculations and finite element analysis found.</p></div>
       <div class="q" style="flex:0.8"><p><b>Q:</b> A team holds up a bolted bracket. Which squares can it fill?</p></div>
       <div class="frag a" data-step="1" style="flex:1"><p>One in each column: the bolt is a threaded fastener, its first engaged thread is a stress raiser, and loosening is a failure mode.</p></div>
     </div>
@@ -238,7 +238,7 @@ a{color:inherit}
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l35-deck-gearbox-raisers-step1.png" alt="The same gearbox output shaft, parts lettered A to D">
         <img class="frag" data-step="1" src="../../../assets/figures/l35-deck-gearbox-raisers-step2.png" alt="C, the interface between the bearing's outer ring and the housing bore, highlighted">
-        <img class="frag" data-step="3" src="../../../assets/figures/l35-deck-gearbox-raisers-step3.png" alt="D, the end of the keyway under the gear hub, circled">
+        <img class="frag" data-step="3" src="../../../assets/figures/l35-deck-gearbox-raisers-step3.png" alt="D, the end of the keyseat under the gear hub, circled">
       </div></div>
       <p class="credit">Course figure.</p>
     </div>
@@ -246,7 +246,7 @@ a{color:inherit}
       <div class="q"><p><b>Q:</b> The bearing's outer ring at C has no fastener or retaining ring. What holds it in the housing?</p></div>
       <div class="frag a" data-step="1"><p>Interference. The ring is slightly larger than the bore it is pressed into, so it is a press fit, held by the pressure at the interface.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4">Shigley Section 3-16, p. 144</a></p></div>
-      <div class="frag q" data-step="2"><p><b>Q:</b> Why is the keyway at D worth pointing at?</p></div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> Why is the keyseat at D worth pointing at?</p></div>
       <div class="frag a" data-step="3"><p>Its sharp corner is a severe stress concentration, and in fatigue it often governs the whole shaft.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Shigley Section 6-10, p. 332</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Section 7-7, p. 412</a></p></div>
     </div>
@@ -326,8 +326,8 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="card"><p>Every ball that rolls past a point cycles the contact stress in the rings and the balls. In a clean, lubricated bearing, fatigue is the only way it fails: after enough cycles, a fatigue crack starts under the surface and a flake of the race spalls out.</p>
-        <div class="eq small">\(F L^{1/a} = \text{constant}\)</div>
-        <p class="gloss">\(F\): the bearing load. \(L\): the life, in revolutions. \(a = 3\) for ball bearings, \(10/3\) for roller bearings.</p>
+        <div class="eq small">\(F L^{1/3} = \text{constant}\)</div>
+        <p class="gloss">\(F\): the bearing load (on this slide, not a face width). \(L\): the life, in revolutions. The exponent is \(1/3\) for ball bearings and \(3/10\) for roller bearings.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4">Shigley Section 11-2, p. 593</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4">Section 11-3, p. 594</a></p></div>
       <div class="frag q" data-step="1"><p><b>Q:</b> A belt is tightened so its pulley's ball bearing carries 25 percent more load. What fraction of its life is left?</p></div>
       <div class="frag a" data-step="2"><p>\(L_2/L_1 = (F_1/F_2)^3 = (1/1.25)^3 = 0.51\), about half. Doubling the load leaves one eighth.</p></div>
@@ -368,8 +368,8 @@ a{color:inherit}
       <p class="mini">The peak at a notch: the nominal stress at the root diameter times \(K_t\). A ring groove's 5.0 usually beats a larger moment elsewhere.</p>
     </div>
     <div class="card green" style="flex:1">
-      <div class="eq">\(F L^{1/a} = \text{constant}\)</div>
-      <p class="mini">Bearing life against load: \(a = 3\) for ball bearings, so 25 percent more load leaves about half the life.</p>
+      <div class="eq">\(F L^{1/3} = \text{constant}\)</div>
+      <p class="mini">Ball-bearing life against the bearing load \(F\) (here not a face width): 25 percent more load leaves about half the life.</p>
     </div>
   </div>
   <p class="sub" style="font-size:18px">Every number needs a source: measured on the part, read from a named table, or assumed and said to be. What the showcase asks of each team is in the <a href="../../../project/index.html">project brief</a>.</p>

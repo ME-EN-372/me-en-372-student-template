@@ -4,6 +4,7 @@
 [L35 presentation](slides/l35-showcase-pre-class.html){target=_blank} and read
 Shigley [§3-16, p. 144][S3-16], [§6-10, p. 332][S6-10],
 [§7-7, p. 412][S7-7], [§11-1, p. 591][S11-1] and [§14-1, p. 758][S14-1].
+Optional: [§11-3, p. 594][S11-3], bearing load and life.
 What the showcase asks of each team is in the
 [project brief](../../project/index.md); this page is about the engineering
 behind it.
@@ -15,9 +16,10 @@ A moment diagram finds the most heavily loaded section of a part
 there by $K_t$ ([§3-13, p. 136][S3-13]), and in fatigue by a $K_f$ that is no
 larger ([§6-10, p. 332][S6-10]). Table 7-1 in [§7-4, p. 392][S7-4] gives
 first-iteration values of $K_t$ for shaft features before their radii are
-known, and the Lewis equation gives the bending stress at the root of a gear
-tooth ([§14-1, p. 758][S14-1]). This lecture puts those tools to work on a
-product someone has taken apart.
+known. This lecture puts those tools to work on a product someone has taken
+apart, and adds two short relations for elements the course has not analyzed
+yet: the Lewis bending stress in a gear tooth and the load-life relation of a
+ball bearing.
 
 ## The idea: follow the load path to the critical element
 
@@ -74,6 +76,20 @@ $$
 \sigma_{max} = K_t\,\sigma_0, \qquad \sigma_0 = \frac{32M}{\pi d^3}
 $$
 
+A rolling bearing fails by fatigue of its races, so its life falls steeply as
+its load rises. Two identical ball bearings at the same reliability have
+rating lives in the inverse ratio of the cubes of their loads
+([§11-3, p. 594][S11-3]):
+
+$$
+\frac{L_A}{L_B} = \left(\frac{R_B}{R_A}\right)^3
+$$
+
+with $R_A$ and $R_B$ the radial loads on the two bearings and $L$ the life in
+revolutions. Shigley writes the load as $F$ and gives roller bearings an
+exponent of 10/3 in place of 3; here the load is $R$, because $F$ is the face
+width above.
+
 ## Example 1: the pinion tooth in a paper shredder
 
 ![CAD model of a shredder's last gear stage: a 15-tooth pinion on a short shaft meshing with a 60-tooth gear on the cutter shaft above it](figures/l35-ex1-shredder-gears.png)
@@ -84,12 +100,12 @@ render: [make_cad_figures.py](figures/make_cad_figures.py)
 
 **Given.** A 15-tooth steel pinion drives a 60-tooth gear on the cutter shaft.
 Counted and measured on the bench: module $m = 1.25$ mm (from the outside
-diameters) and face width $F = 10$ mm. The teeth are taken to be 20°
-full-depth spur teeth with cut profiles. (Fifteen such teeth are one fewer
-than a pinion needs to mesh with 60 teeth without interference, so a real
-pinion this small is undercut or cut with a profile shift; the standard form
-factor is an estimate for it.) With the cutters
-working through a full stack of paper, the pinion carries $T = 4.0$ N m at
+diameters) and face width $F = 10$ mm. The teeth are taken to be the
+standard spur-tooth form of Table 14-2, with a 20° pressure angle (Example 2
+says what that is) and cut profiles. A pinion with this few teeth is usually
+cut with a modified profile, so the standard form factor is an estimate for
+it. With the cutters working through a full stack of paper, the pinion
+carries $T = 4.0$ N m at
 $n = 60$ rev/min (an assumed load, from the motor's rating and the gear
 ratios). Lewis form factors: $Y = 0.290$ for 15 teeth and $Y = 0.422$ for
 60 teeth (Table 14-2 in [§14-1, p. 758][S14-1]). Both gears are AISI 1045
@@ -134,11 +150,18 @@ $x = 40$ mm, treated as simple supports. The pinion is centered at
 $x = 11$ mm. It is located by a shoulder at $x = 6$ mm (to a 12 mm collar,
 with a well-rounded fillet) and by a retaining ring in a groove at
 $x = 17$ mm, whose root diameter is 9.6 mm. The tooth force from Example 1
-acts through the pinion's center: the resultant of $W^t = 426.7$ N and the
-radial component $W^t \tan 20°$, $W = W^t/\cos 20° = 454.0$ N. First-iteration
+acts at the pinion's center plane, along a line 20° off the tangent to the
+pitch circle (the pressure angle). So besides the tangential load
+$W^t = 426.7$ N it has a radial part $W^t \tan 20°$, and their resultant is
+$W = W^t/\cos 20° = 454.0$ N. First-iteration
 stress-concentration factors in bending (Table 7-1 in [§7-4, p. 392][S7-4]):
 $K_t = 1.7$ for a well-rounded shoulder fillet and $K_t = 5.0$ for a
 retaining-ring groove. The weights of the parts are neglected.
+
+![Free body of the pinion shaft: supports A at x = 0 and B at x = 40 mm, the tooth force W = 454.0 N down at x = 11 mm, the shoulder at x = 6 mm and the ring groove at x = 17 mm; below it, the triangular moment diagram, 1975 N mm at the shoulder, 3621 N mm under the pinion and 2872 N mm at the groove](figures/l35-ex2-fbd-moment.png)
+
+*Free body and moment diagram of the pinion shaft, positions in mm. Drawn by
+[make_diagrams.py](figures/make_diagrams.py).*
 
 **Find.** The peak bending stress at each notch, and the critical one.
 
@@ -199,8 +222,8 @@ team expect to find worn first, and how do their rating
 lives compare?
 
 ??? note "Answer"
-    Bearing A, which carries $R_A = 329.19$ N against $R_B = 124.86$ N. For
-    ball bearings $F L^{1/3}$ is constant ([§11-2, p. 593][S11-2]), so
+    Bearing A, which carries $R_A = 329.19$ N against $R_B = 124.86$ N. By
+    the bearing life relation,
     $L_A/L_B = (R_B/R_A)^3 = (124.86/329.19)^3 = 0.0546$: bearing A's rating
     life is about one eighteenth of B's.
 
@@ -213,15 +236,15 @@ lives compare?
 | Velocity factor, cut or milled teeth | $K_v = \dfrac{6.1 + V}{6.1}$ | the dynamic allowance in the Lewis stress | $V = \pi d n/60$ in m/s |
 | Peak stress at a notch, [§3-13][S3-13] | $\sigma_{max} = K_t \sigma_0$ | ranking notches | linear elastic; $\sigma_0$ at the root diameter |
 | Bending and torsion of a round shaft | $\sigma_0 = \dfrac{32M}{\pi d^3}$, $\tau_0 = \dfrac{16T}{\pi d^3}$ | nominal stresses at a section | solid round section |
-| Bearing life and load, [§11-2][S11-2] | $F L^{1/a}$ constant | comparing two lives | same bearing and reliability; $a = 3$ for ball, $10/3$ for roller bearings |
+| Bearing lives, [§11-3][S11-3] | $\dfrac{L_A}{L_B} = \left(\dfrac{R_B}{R_A}\right)^3$ | comparing two lives | two identical ball bearings at the same reliability; the exponent is 10/3 for roller bearings |
 
 Symbols: $W^t$ transmitted load (N), $T$ torque (N m), $d$ pitch or shaft
-diameter (mm), $N$ number of teeth, $m$ module (mm), $F$ face width (mm) in
-the Lewis equation and bearing load (N) in the life relation, $Y$ Lewis form
-factor, $K_v$ velocity factor, $V$ pitch-line velocity (m/s), $n$ speed
+diameter (mm), $N$ number of teeth, $m$ module (mm), $F$ face width (mm),
+$Y$ Lewis form factor, $K_v$ velocity factor, $V$ pitch-line velocity (m/s), $n$ speed
 (rev/min) or factor of safety, $K_t$ and $K_{ts}$ stress-concentration factors
 in bending and torsion, $\sigma_0$ and $\tau_0$ nominal stresses (MPa), $M$
-bending moment (N mm), $L$ bearing life (revolutions).
+bending moment (N mm), $R_A$ and $R_B$ bearing loads (N), $L$ bearing life
+(revolutions).
 
 <!-- shigley-links -->
 [S3-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4
@@ -230,7 +253,7 @@ bending moment (N mm), $L$ bearing life (revolutions).
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
 [S7-7]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4
 [S11-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/384[data-uuid-fabc2997fd18481390a931d5e250933d]!/4
-[S11-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4
+[S11-3]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4
 [S14-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/484[data-uuid-b979f3e631bf4c8e985301754e894ea3]!/4
 [S14-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/486[data-uuid-e5b8aa1bc8c74973bc9eab1d7e579291]!/4
 [TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]
