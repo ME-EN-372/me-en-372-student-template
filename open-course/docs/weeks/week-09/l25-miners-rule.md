@@ -39,7 +39,15 @@ the predicted life.
 The S-N line between $10^3$ and $10^6$ cycles ([§6-8, p. 316][S6-8]):
 
 $$
-S_f = a N^b, \qquad a = \frac{(f S_{ut})^2}{S_e}, \qquad b = -\frac{1}{3}\log\frac{f S_{ut}}{S_e}
+S_f = a N^b
+$$
+
+$$
+a = \frac{(f S_{ut})^2}{S_e}
+$$
+
+$$
+b = -\frac{1}{3}\log\frac{f S_{ut}}{S_e}
 $$
 
 Life at a fully reversed stress $\sigma_{ar}$ between $S_e$ and $f S_{ut}$:
@@ -60,7 +68,13 @@ Miner's rule ([§6-17, p. 363][S6-17]), with failure predicted when the sum
 reaches 1:
 
 $$
-\sum_i \frac{n_i}{N_i} = 1, \qquad \text{life in blocks} = \frac{1}{\sum_i n_i/N_i \ \text{(one block)}}
+\sum_i \frac{n_i}{N_i} = 1
+$$
+
+and the life in repeating blocks, with the sum taken over one block:
+
+$$
+\text{life in blocks} = \frac{1}{\sum_i n_i/N_i}
 $$
 
 Here $S_f$ is the fatigue strength at $N$ cycles; $f$ is the fraction of

@@ -181,7 +181,7 @@ a{color:inherit}
       <div class="q"><p><b>Q:</b> Which of these six features could start a fatigue crack?</p></div>
       <div class="frag a"><p>Every one. Each is a stress concentration with its own \(K_t\), so the fatigue check is run at each feature, not once at the largest moment.</p></div>
       <div class="frag card green"><span class="tag try">try it</span>
-        <p>Find a shaft at home: a fan, a mixer beater, a bicycle hub axle. Sketch it and mark every stress raiser, including the first engaged thread.</p></div>
+        <p>Optional: find a shaft at home, such as a fan, a mixer beater or a bicycle hub axle, sketch it, and mark every stress raiser, including the first engaged thread.</p></div>
     </div>
   </div>
 </section>
@@ -197,7 +197,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p>The intermediate shaft of a spur-gear reducer, rotating, with a steady torque \(T = 120\ \text{N}\cdot\text{m}\) through both features. Bending moment fixed in space: \(M = 150\ \text{N}\cdot\text{m}\) at the shoulder, \(120\ \text{N}\cdot\text{m}\) at the keyseat.</p>
         <p>Machined AISI 1045 cold drawn: \(S_{ut} = 630\), \(S_y = 530\ \text{MPa}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>).</p></div>
-      <div class="q"><p><b>Q:</b> Pick one before advancing.</p></div>
+      <div class="q"><p><b>Q:</b> Shoulder or keyseat? Pick one, and guess how far apart their factors of safety are.</p></div>
       <div class="frag card"><p>Four steps at each feature: \(S_e\) from the Marin factors; \(K_f\) and \(K_{fs}\) from \(K_t\) and \(q\); \(\sigma_a'\) and \(\sigma_m'\) by von Mises; \(n\) by Goodman.</p></div>
     </div>
   </div>
@@ -288,7 +288,8 @@ a{color:inherit}
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Which feature has the larger alternating stress? The larger midrange stress?</p></div>
       <div class="eqblock">
-        <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}, \qquad \sigma_m' = \sqrt{3}\,K_{fs}\dfrac{16T}{\pi d^3}\)</div>
+        <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}\)</div>
+        <div class="eq small">\(\sigma_m' = \sqrt{3}\,K_{fs}\dfrac{16T}{\pi d^3}\)</div>
         <p class="gloss">Rotating shaft only: the bending moment \(M\) is fixed in space, so it alternates; the torque \(T\) is steady, so it is midrange. \(d = 30\ \text{mm}\) at both features.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a></p>
       </div>

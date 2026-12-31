@@ -239,8 +239,9 @@ a{color:inherit}
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8, p. 316</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(N = \left(\dfrac{\sigma_a}{a}\right)^{1/b}, \quad 1/b = -7.22\)</div>
-        <p class="gloss">\(N\): cycles to failure at a fully reversed amplitude \(\sigma_a\). A fluctuating stress first becomes the equivalent fully reversed \(\sigma_{ar} = \sigma_a/(1 - \sigma_m/S_{ut})\).</p>
+        <div class="eq small">\(N = \left(\dfrac{\sigma_{ar}}{a}\right)^{1/b}\)</div>
+        <div class="eq small">\(1/b = -7.22\)</div>
+        <p class="gloss">\(N\): cycles to failure at the fully reversed amplitude \(\sigma_{ar}\), which is \(\sigma_a\) on this rotating axle.</p>
       </div>
       <div class="frag q" data-step="2"><p><b>Q:</b> What life does 300 MPa give?</p></div>
       <div class="frag a" data-step="3"><p>\(N = (300/1356)^{-7.22} = 5.4 \times 10^4\) cycles. A life under 1 means the minus sign went missing.</p></div>
@@ -264,7 +265,7 @@ a{color:inherit}
       </div>
       <div class="q"><p><b>Q:</b> A segment runs at 180 MPa, below \(S_e = 200\ \text{MPa}\). What does it cost?</p></div>
       <div class="frag a"><p>Nothing in this model: \(N_i\) is infinite, so \(n_i/N_i = 0\). That holds for uncracked steel only; once a crack exists, small cycles can grow it.</p></div>
-      <div class="frag card amber"><p>Each \(\sigma_a\) is the fully corrected amplitude: notch factors, the two von Mises stresses and any mean-stress correction come first.</p></div>
+      <div class="frag card amber"><p>Each \(\sigma_{ar}\) is the fully corrected amplitude: notch factors, the two von Mises stresses and any mean-stress correction come first.</p></div>
     </div>
   </div>
 </section>
@@ -275,7 +276,7 @@ a{color:inherit}
   <div class="body">
     <div class="col">
       <table class="num">
-        <thead><tr><th>Segment</th><th>\(\sigma_a\) (MPa)</th><th>\(n\) per year</th><th>\(N\)</th><th>\(n/N\)</th></tr></thead>
+        <thead><tr><th>Segment</th><th>\(\sigma_{ar}\) (MPa)</th><th>\(n\) per year</th><th>\(N\)</th><th>\(n/N\)</th></tr></thead>
         <tbody>
           <tr><td>1: full load</td><td>350</td><td>5,000</td><td class="frag" data-step="1">17,600</td><td class="frag" data-step="2">0.284</td></tr>
           <tr><td>2: half load</td><td>260</td><td>50,000</td><td class="frag" data-step="1">151,000</td><td class="frag" data-step="2">0.332</td></tr>
@@ -284,11 +285,12 @@ a{color:inherit}
       </table>
       <p class="mini" style="margin-top:10px">The axle steel: \(a = 1356\ \text{MPa}\), \(b = -0.139\), \(S_e = 200\ \text{MPa}\). Stresses at the fillet, \(K_f\) included.</p>
       <div class="frag eqblock" data-step="1" style="margin-top:12px">
-        <div class="eq small">\(N_1 = \left(\dfrac{350}{1356}\right)^{-7.22} = 17{,}600, \quad N_2 = \left(\dfrac{260}{1356}\right)^{-7.22} = 151{,}000\)</div>
+        <div class="eq small">\(N_1 = \left(\dfrac{350}{1356}\right)^{-7.22} = 17{,}600\)</div>
+        <div class="eq small">\(N_2 = \left(\dfrac{260}{1356}\right)^{-7.22} = 151{,}000\)</div>
       </div>
     </div>
     <div class="col narrow" style="flex:0 0 380px">
-      <div class="q"><p><b>Q:</b> Work it before advancing: \(N\) for each segment, then \(n/N\), then the damage sum for one year, then its reciprocal.</p></div>
+      <div class="q"><p><b>Q:</b> Which segment costs the most? Find \(N\) for each, then \(n/N\), then the damage sum for one year.</p></div>
       <div class="frag a" data-step="2"><p>The largest cycle count, 100,000 at 180 MPa, costs nothing. The 260 MPa segment costs the most.</p></div>
     </div>
   </div>
@@ -338,7 +340,7 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="frag a"><p>Half the full-load revolutions: damage 0.474 per year, 2.11 years. Half-load stress at 230 MPa: \(N = 365{,}000\), damage 0.421 per year, 2.38 years.</p></div>
-      <div class="frag card"><p>With \(1/b = -7.22\), life goes roughly as \(\sigma_a^{-7}\): a 12 percent lower stress more than doubles the life of that segment.</p></div>
+      <div class="frag card"><p>With \(1/b = -7.22\), life goes roughly as \(\sigma_{ar}^{-7}\): a 12 percent lower stress more than doubles the life of that segment.</p></div>
     </div>
   </div>
 </section>
@@ -417,13 +419,15 @@ a{color:inherit}
   <div style="display:flex;gap:14px;margin-top:22px;max-width:1180px">
     <div class="card violet" style="flex:1.2">
       <p class="mini"><b>S-N line and life at one stress</b></p>
-      <div class="eq small">\(a = \dfrac{(fS_{ut})^2}{S_e}, \ \ b = -\dfrac{1}{3}\log\dfrac{fS_{ut}}{S_e}\)</div>
-      <div class="eq small">\(N = \left(\dfrac{\sigma_a}{a}\right)^{1/b}\)</div>
-      <p class="mini">For: the life \(N\) at a fully reversed amplitude \(\sigma_a\). Applies when: steel, \(S_e < \sigma_a < fS_{ut}\), so \(10^3 \le N \le 10^6\).</p>
+      <div class="eq small">\(a = \dfrac{(fS_{ut})^2}{S_e}\)</div>
+      <div class="eq small">\(b = -\dfrac{1}{3}\log\dfrac{fS_{ut}}{S_e}\)</div>
+      <div class="eq small">\(N = \left(\dfrac{\sigma_{ar}}{a}\right)^{1/b}\)</div>
+      <p class="mini">For: the life \(N\) at a fully reversed amplitude \(\sigma_{ar}\). Applies when: steel, \(S_e < \sigma_{ar} < fS_{ut}\), so \(10^3 \le N \le 10^6\).</p>
     </div>
     <div class="card blue" style="flex:1">
       <p class="mini"><b>Miner's rule</b></p>
-      <div class="eq small">\(\displaystyle\sum_i \dfrac{n_i}{N_i} = 1, \quad \text{life} = \dfrac{1}{\sum n_i/N_i}\)</div>
+      <div class="eq small">\(\displaystyle\sum_i \dfrac{n_i}{N_i} = 1\)</div>
+      <div class="eq small">\(\text{life} = \dfrac{1}{\sum n_i/N_i}\)</div>
       <p class="mini">For: life in blocks under several stress levels; \(n_i\), cycles in segment \(i\). Applies when: uncracked part, block repeats; below \(S_e\), \(N_i\) is infinite.</p>
     </div>
     <div class="card amber" style="flex:0.9">

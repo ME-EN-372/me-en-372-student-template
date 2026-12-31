@@ -254,9 +254,10 @@ a{color:inherit}
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> The load \(F\) never changes. Why does the bending stress at A reverse?</p></div>
       <div class="frag a" data-step="1"><p>The load stands still while the shaft turns through it. A passes the bottom (tension) and the top (compression) once per revolution: \(\sigma_m = 0\).</p></div>
-      <div class="frag a" data-step="2"><p>The torque turns with the shaft, so the shear at A stays constant: \(\tau_a = 0\).</p></div>
+      <div class="frag a" data-step="2"><p>The torque is steady, and it stresses every point on the surface alike, so the shear at A stays constant as A goes round: \(\tau_a = 0\).</p></div>
       <div class="frag eqblock" data-step="3">
-        <div class="eq small">\(\sigma = \dfrac{32M}{\pi d^3}, \qquad \tau = \dfrac{16T}{\pi d^3}\)</div>
+        <div class="eq small">\(\sigma = \dfrac{32M}{\pi d^3}\)</div>
+        <div class="eq small">\(\tau = \dfrac{16T}{\pi d^3}\)</div>
         <p class="gloss">\(M\): bending moment at the section. \(T\): torque. \(d\): shaft diameter. Here \(M = 120\ \text{N}\cdot\text{m}\), \(T = 180\ \text{N}\cdot\text{m}\), \(d = 25\ \text{mm}\).</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a></p>
       </div>
@@ -278,7 +279,8 @@ a{color:inherit}
         </tbody>
       </table>
       <div class="frag eqblock" data-step="2" style="margin-top:14px">
-        <div class="eq">\(\sigma_a' = \sqrt{\sigma_a^2 + 3\tau_a^2}, \qquad \sigma_m' = \sqrt{\sigma_m^2 + 3\tau_m^2}\)</div>
+        <div class="eq">\(\sigma_a' = \sqrt{\sigma_a^2 + 3\tau_a^2}\)</div>
+        <div class="eq">\(\sigma_m' = \sqrt{\sigma_m^2 + 3\tau_m^2}\)</div>
         <p class="gloss">\(\sigma_a'\), \(\sigma_m'\): alternating and midrange von Mises stresses. Each is the distortion-energy stress \(\sqrt{\sigma^2 + 3\tau^2}\) of a shaft surface (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Shigley Section 5-5, p. 261</a>). So von Mises runs twice: once on the alternating components, once on the midrange components.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4">Shigley Section 6-16, p. 359</a></p>
       </div>
@@ -476,7 +478,8 @@ a{color:inherit}
     </div>
     <div class="card violet" style="flex:1">
       <p class="mini"><b>Rotating shaft</b></p>
-      <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}, \quad \sigma_m' = \sqrt{3}K_{fs}\dfrac{16T}{\pi d^3}\)</div>
+      <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}\)</div>
+      <div class="eq small">\(\sigma_m' = \sqrt{3}K_{fs}\dfrac{16T}{\pi d^3}\)</div>
       <p class="mini">For: a solid round shaft. Applies when: the bending moment \(M\) is fixed in space and the torque \(T\) is steady; \(d\), diameter.</p>
     </div>
     <div class="card green" style="flex:0.9">
