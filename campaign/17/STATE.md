@@ -100,7 +100,9 @@ finished and checked.
 Status at the end of leg 3 (20:55 Dec 31): items 1 to 6 done (every week
 has pieces); item 7 done except removing campaign/17 (the last leg's job):
 every week, the labs, activities and course-wide pages have had a cold
-read, and its fixes merged in #36 (0a3e342, 20:40).
+read, and its fixes merged in #36 (0a3e342, 20:40). part-9 (figure
+credits on 183 slides, notation for h, the paper's count of practice
+pieces) passed every check at d884548 and needs a PR.
 
 ## Log
 
@@ -525,6 +527,26 @@ read, and its fixes merged in #36 (0a3e342, 20:40).
     in the 32 decks, every check_weekNN.py and test_weekNN_pieces.py
     passing, check_tree 0 errors and 0 broken links, contact sheets of
     nine decks; I looked at L27's.
+  - 21:08: **part-9 at d884548 passed the full check**:
+    - checker 0 errors 0 warnings;
+    - 39 check scripts, mkdocs, 44/44 tutorials;
+    - links 20,409 on 752 pages, 0 broken, 0 missing anchors;
+    - test_resume 0 failures;
+    - piece tests 4 ok in all 15 weeks.
+
+    Its PR body is drafted in `campaign/17/pr-part9.md`. 34 ledger rows
+    point at the branch.
+  - 21:10: 16 external links answer a script with 403, 405, 502 or 503,
+    so I rechecked them in a browser:
+    - BYU (CloudFront), Moodle docs (Cloudflare), Amazon, eBay, Home Depot
+      and Shars all block bots. Each page has an archive capture from 2025
+      or 2026, or shows up in a search.
+    - The Forest Products Lab site answers 502 even at its root (down as
+      seen from the runner). Its Wood Handbook chapter 5 PDF has a 200
+      capture from 2026-04-04.
+
+    No link changed.
+  - No new comment on #17 since 18:29 (read at 21:09).
 
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
@@ -544,9 +566,10 @@ rebuild the site. Tools: set them up from `campaign/17/tools/README.md`.
      and has the notation h bullet, L36 "Week 14", the paper's count of
      presentations with pieces, and the deck credit lines (see the log for
      its last full check).
-   - Open part-9 as a PR to open-course with the app token, and set its
-     ledger rows to the new PR with `ledger_touch.py <wt> <PR number>`
-     (they point at the branch for now).
+   - Open part-9 as a PR to open-course with the app token, using the
+     title and body drafted in `campaign/17/pr-part9.md`. Then point its
+     34 ledger rows at the new PR with `ledger_touch.py <wt> <PR number>`
+     (they point at the branch for now), and commit and push that.
    - Run check_tree, test_resume and the piece tests for the weeks it
      touches, then squash-merge it with the app token inside the hour, so
      the site rebuilds.
@@ -558,9 +581,11 @@ rebuild the site. Tools: set them up from `campaign/17/tools/README.md`.
    and is far behind open-course: close it, or remove `campaign/17/` and
    merge. Don't merge #18 as it is.
 3. Optional, only if asked or time allows:
-   - The paper could count the interactive pieces (25 of 39 decks) with a
-     count_course.py fact.
-   - Check the NASA NTRS links (they time out from the runner) and the two
-     tutorial YouTube links that refuse embedding.
    - The activity sheets and their tutorials run different designs
      (paper clip, bolted joint, chalk, bracket): the instructor's call.
+   - Done in leg 3, so don't redo them:
+     - The paper's count of decks with pieces, on part-9.
+     - The NTRS links, which are valid (archive captures).
+     - The two YouTube links that refuse embedding, which are linked and
+       not embedded.
+     - The 16 bot-blocked shop and BYU links, which exist.
