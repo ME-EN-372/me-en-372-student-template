@@ -591,6 +591,10 @@ second("L38 deck thin-wall I = pi R^3 t is within 1 percent",
        pi * ((33.05) ** 4 - (32.95) ** 4) / 4 / Ic, 1.0, 0.01)
 check("L38 deck half thickness", D38, "It divides it by four", 4, (1 / 0.5) ** 2, 0)
 
+# ------------------------------------------------ interactive pieces (slides/week14-pieces.js)
+import check_week14_pieces
+check_week14_pieces.run(check, second, lambda label: rows.append((label, "(node not found)", "-", "-", "skipped")))
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<34} {'written':>10} {'computed':>12}  result")
