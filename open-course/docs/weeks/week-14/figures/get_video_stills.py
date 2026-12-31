@@ -6,8 +6,9 @@ each slide shows one frame of its clip instead and keeps the clip's credit
 and link:
 
 - the NTSB animation of the I-35W bridge's structure, from the copy on
-  Wikimedia Commons, at 2:42, where the U10 gusset plate is shown with its
-  thickness, length and height;
+  Wikimedia Commons, at 2:39, where the U10 gusset plate is shown with its
+  thickness (the slide takes the plate's size from the design plans, not
+  from the animation's labels a few seconds later);
 - NASA's video of its liquid hydrogen test tank loaded to failure on
   December 5, 2019, from the NASA Image and Video Library, at 27.5 s, as
   the wall buckles.
@@ -34,7 +35,7 @@ STILLS = [
     ("l38-deck-u10-gusset-still.jpg",
      "https://upload.wikimedia.org/wikipedia/commons/9/90/"
      "I-35W_Bridge_Collapse_Structure_and_Components_and_Initial_Failure.webm",
-     "2:42"),  # inside the 2:00 to 2:43 the slide cites
+     "2:39"),  # inside the 2:00 to 2:43 the slide cites
     ("l38-deck-sls-tank-still.jpg",
      f"https://images-assets.nasa.gov/video/{NASA_ID}/{NASA_ID}~large.mp4",
      "27.5"),

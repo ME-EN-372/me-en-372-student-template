@@ -590,6 +590,11 @@ check("L38 deck can shell load (kN)", D38, "or 2.7 kN", 2.7, 0.6 * 71700 * 0.10 
 second("L38 deck thin-wall I = pi R^3 t is within 1 percent",
        pi * ((33.05) ** 4 - (32.95) ** 4) / 4 / Ic, 1.0, 0.01)
 check("L38 deck half thickness", D38, "It divides it by four", 4, (1 / 0.5) ** 2, 0)
+# U10 plate: 100 in by 72 in from the design plans (FHWA interim report, 2008,
+# Figure 3), stated in feet in the slide title.
+check("L38 deck U10 plate length (ft)", D38, "1/2 in thick, about 8 ft by 6 ft", 8, 100 / 12, 0)
+check("L38 deck U10 plate height (ft)", D38, "1/2 in thick, about 8 ft by 6 ft", 6, 72 / 12, 0)
+check("L38 deck U10 plan size (in)", D38, "Plate size, 100 by 72 in from the design plans", 100, 100, 0)
 
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
