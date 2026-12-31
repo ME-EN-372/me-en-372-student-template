@@ -225,8 +225,8 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
     </div>
     <div class="col">
       <div class="eqblock">
-        <div class="eq small">\(\delta = \dfrac{F l}{AE}, \qquad k = \dfrac{AE}{l}\)</div>
-        <p class="gloss">A bar of length \(l\), area \(A\) and modulus \(E\) under an axial force \(F\) changes length by \(\delta\): a spring of stiffness \(k\).</p>
+        <div class="eq small">\(\delta = \dfrac{F l}{AE}, \qquad \dfrac{F}{\delta} = \dfrac{AE}{l}\)</div>
+        <p class="gloss">A bar of length \(l\), area \(A\) and modulus \(E\) under an axial force \(F\) changes length by \(\delta\): a spring of stiffness \(F/\delta\).</p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/168[data-uuid-0f9d708f4a3f42d8852d3a6762e20f19]!/4/2[data-uuid-fb3f960131214b679126d881d15fd9b5]/8[data-uuid-06ab1fd1358e4b6faac03bcae660bccc]/11:62[ing%2C%20co]">Section 4-2, p. 181</a></p>
       </div>
       <div class="frag eqblock" data-step="1">
@@ -239,7 +239,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
         <p class="gloss">Held rigidly at both ends: compressive for a rise in temperature.</p>
       </div>
       <div class="q"><p><b>Q:</b> A longer bar of the same steel, between the same rigid walls, is warmed by the same amount. More stress, less, or the same?</p></div>
-      <div class="frag a" data-step="3"><p>The same. It tries to grow more, but it is also softer, \(k = AE/l\), and the two cancel: \(\sigma = -E\alpha\,\Delta T\) for any length or area.</p></div>
+      <div class="frag a" data-step="3"><p>The same. It tries to grow more, but it is also softer, \(AE/l\), and the two cancel: \(\sigma = -E\alpha\,\Delta T\) for any length or area.</p></div>
     </div>
   </div>
 </section>
@@ -264,7 +264,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       </div>
       <div class="card"><p><b>Stiffness decides who carries the load.</b> In a determinate member the reactions follow from the loads and the geometry alone. In an indeterminate one, a stiffer path takes more of the load.</p></div>
       <div class="q"><p><b>Q:</b> Which takes most of the growth: the stiffer spring or the softer one?</p></div>
-      <div class="frag a" data-step="2"><p>The softer. The same force \(F\) passes through both, so each gives \(F/k\), and the smaller \(k\) gives more. A soft housing stretches and keeps the force down.</p></div>
+      <div class="frag a" data-step="2"><p>The softer. The same force \(F\) passes through both, so each stretches \(F/k_s\) or \(F/k_h\), and the smaller stiffness gives more. A soft housing stretches and keeps the force down.</p></div>
     </div>
   </div>
 </section>
@@ -564,7 +564,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
   <table style="font-size:15px;margin-top:16px;max-width:1184px">
     <thead><tr><th style="padding:5px 9px">Name</th><th style="padding:5px 9px">Equation</th><th style="padding:5px 9px">Used for</th><th style="padding:5px 9px">Applies when</th></tr></thead>
     <tbody>
-      <tr><td style="padding:4px 9px">Axial stiffness</td><td style="padding:4px 9px;white-space:nowrap">\(k = \dfrac{AE}{l}\)</td><td style="padding:4px 9px">a bar as a spring</td><td style="padding:4px 9px">uniform bar, elastic</td></tr>
+      <tr><td style="padding:4px 9px">Axial stiffness</td><td style="padding:4px 9px;white-space:nowrap">\(\dfrac{F}{\delta} = \dfrac{AE}{l}\)</td><td style="padding:4px 9px">a bar as a spring</td><td style="padding:4px 9px">uniform bar, elastic</td></tr>
       <tr><td style="padding:4px 9px">Free thermal growth</td><td style="padding:4px 9px;white-space:nowrap">\(\delta = \alpha\,\Delta T\,l\)</td><td style="padding:4px 9px">how much a part tries to grow</td><td style="padding:4px 9px">uniform temperature change</td></tr>
       <tr><td style="padding:4px 9px">Fully restrained thermal stress</td><td style="padding:4px 9px;white-space:nowrap">\(\sigma = -E\alpha\,\Delta T\)</td><td style="padding:4px 9px">stress when growth is prevented</td><td style="padding:4px 9px">rigid supports, elastic</td></tr>
       <tr><td style="padding:4px 9px">Springs in series</td><td style="padding:4px 9px;white-space:nowrap">\(F = \dfrac{\alpha\,\Delta T\,l}{1/k_s + 1/k_h}\)</td><td style="padding:4px 9px">force when the supports give</td><td style="padding:4px 9px">shaft and supports elastic</td></tr>

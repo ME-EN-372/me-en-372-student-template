@@ -55,11 +55,11 @@ notch; that is fatigue, from Week 8.
 **Stress concentration.**
 
 $$
-\sigma_{\max} = K_t\, \sigma_{\text{nom}}
+\sigma_{\max} = K_t\, \sigma_0
 $$
 
 is compared with $S_{ut}$ for a brittle part; for a ductile part under a
-steady load, $\sigma_{\text{nom}}$ is compared with $S_y$.
+steady load, $\sigma_0$ is compared with $S_y$.
 
 **Sizing a solid round shaft.** For a section carrying a bending moment $M$
 and a torque $T$, with design factor $n_d$, substituting
@@ -104,9 +104,9 @@ hole, and the tension is a steady load.
 **Solution.**
 
 1. Net section: $A = (50 - 20)(15) = 450\ \text{mm}^2$, so
-   $\sigma_{\text{nom}} = 12\,000/450 = 26.67$ MPa.
+   $\sigma_0 = 12\,000/450 = 26.67$ MPa.
 2. Steel: ductile, so DE (here a single tensile stress, so $\sigma' =
-   \sigma_{\text{nom}}$), with $K_t$ left out:
+   \sigma_0$), with $K_t$ left out:
    $n = 260/26.67 = 9.75$.
 3. Gray iron: brittle, so a fracture theory with $K_t$ applied. The peak
    stress at the hole edge is $2.2 \times 26.67 = 58.7$ MPa, a single tensile
@@ -208,8 +208,8 @@ by both theories.
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
 | Ductile or brittle | ductile if the elongation at fracture is at least about 5 percent | choosing the family of theory | the material as used |
-| Stress concentration, brittle | $\sigma_{\max} = K_t\, \sigma_{\text{nom}}$, compared with $S_{ut}$ | fracture at a notch | brittle, any load |
-| Stress concentration, ductile | $\sigma_{\text{nom}}$ compared with $S_y$ | yielding at a notch | ductile, one steady load |
+| Stress concentration, brittle | $\sigma_{\max} = K_t\, \sigma_0$, compared with $S_{ut}$ | fracture at a notch | brittle, any load |
+| Stress concentration, ductile | $\sigma_0$ compared with $S_y$ | yielding at a notch | ductile, one steady load |
 | Shaft diameter, DE | $d = \left(\dfrac{32\, n_d}{\pi S_y}\sqrt{M^2 + \tfrac{3}{4}T^2}\right)^{1/3}$ | sizing a shaft for bending and torsion | ductile, steady loads, solid round |
 | Shaft diameter, MSS | $d = \left(\dfrac{32\, n_d}{\pi S_y}\sqrt{M^2 + T^2}\right)^{1/3}$ | same, conservative | same |
 

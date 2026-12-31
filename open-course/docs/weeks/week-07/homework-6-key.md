@@ -126,7 +126,7 @@ would crack at the fillet.
 **Solution.**
 
 1. Steel is ductile. Under a steady load the fillet yields locally and $K_t$
-   is left out; with a single stress, $\sigma' = \sigma_{\text{nom}}$, so
+   is left out; with a single stress, $\sigma' = \sigma_0$, so
    $n = 370/40 = 9.25$ (DE and MSS agree here).
 2. Gray iron is brittle, so $K_t$ applies:
    $\sigma_{\max} = (1.9)(40) = 76$ MPa, a single tensile stress, for which

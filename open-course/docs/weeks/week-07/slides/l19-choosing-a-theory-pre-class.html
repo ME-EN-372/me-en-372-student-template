@@ -227,8 +227,8 @@ a{color:inherit}
       <div class="q"><p><b>Q:</b> A hole raises the peak stress by \(K_t\). Under one steady load, does it cut the strength of a steel strip and of a cast acrylic strip by \(K_t\)?</p></div>
       <div class="frag a" data-step="1"><p>Only the acrylic's. The steel yields at the edge of the hole once the peak reaches \(S_y\), and the extra load moves to the material around it; the strip as a whole yields only when the nominal stress reaches about \(S_y\). In brittle acrylic nothing yields, and the peak starts the crack.</p></div>
       <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\sigma_{\max} = K_t\, \sigma_{\text{nom}}\)</div>
-        <p class="gloss">Compared with \(S_{ut}\) for a brittle part. For a ductile part under one steady load, \(K_t\) is usually left out and \(\sigma_{\text{nom}}\) is compared with \(S_y\). \(\sigma_{\text{nom}}\): nominal stress at the section. \(\sigma_{\max}\): peak stress at the notch.</p>
+        <div class="eq small">\(\sigma_{\max} = K_t\, \sigma_0\)</div>
+        <p class="gloss">Compared with \(S_{ut}\) for a brittle part. For a ductile part under one steady load, \(K_t\) is usually left out and \(\sigma_0\) is compared with \(S_y\). \(\sigma_0\): nominal stress at the section. \(\sigma_{\max}\): peak stress at the notch.</p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">§5-2, p. 257</a>, stress concentration in static loading</p>
       </div>
       <p class="frag mini" data-step="2">Under repeated loading every material feels the notch: that is fatigue, from Week 8.</p>
@@ -308,11 +308,11 @@ a{color:inherit}
     </div>
     <div class="col" style="gap:8px">
       <div class="frag step" data-step="1"><span class="n">1</span><div>
-        <div class="eq small">\(A = (50 - 20)(15) = 450\ \text{mm}^2, \qquad \sigma_{\text{nom}} = \dfrac{12\,000}{450} = 26.67\ \text{MPa}\)</div>
+        <div class="eq small">\(A = (50 - 20)(15) = 450\ \text{mm}^2, \qquad \sigma_0 = \dfrac{12\,000}{450} = 26.67\ \text{MPa}\)</div>
         <p class="mini">Net section at the hole.</p></div></div>
       <div class="frag step" data-step="2"><span class="n">2</span><div>
         <div class="eq small">\(n = \dfrac{260}{26.67} = 9.75\)</div>
-        <p class="mini">Steel: ductile, so DE, with \(K_t\) left out. A single tensile stress, so \(\sigma' = \sigma_{\text{nom}}\).</p></div></div>
+        <p class="mini">Steel: ductile, so DE, with \(K_t\) left out. A single tensile stress, so \(\sigma' = \sigma_0\).</p></div></div>
       <div class="frag step" data-step="3"><span class="n">3</span><div>
         <div class="eq small">\(\sigma_{\max} = 2.2 \times 26.67 = 58.7\ \text{MPa}, \qquad n = \dfrac{214}{58.7} = 3.65\)</div>
         <p class="mini">Gray iron: brittle, so a fracture theory with \(K_t\) applied. The peak at the edge of the hole is a single tensile stress, for which both brittle theories give the same \(n\).</p></div></div>
@@ -441,13 +441,13 @@ a{color:inherit}
     <thead><tr><th style="padding:5px 9px">Name</th><th style="padding:5px 9px">Equation</th><th style="padding:5px 9px">Used for</th><th style="padding:5px 9px">Applies when</th></tr></thead>
     <tbody>
       <tr><td style="padding:4px 9px">Ductile or brittle</td><td style="padding:4px 9px">ductile if the elongation at fracture is at least about 5 percent</td><td style="padding:4px 9px">choosing the family of theory</td><td style="padding:4px 9px">the material as used</td></tr>
-      <tr><td style="padding:4px 9px">Stress concentration, brittle</td><td style="padding:4px 9px">\(\sigma_{\max} = K_t\, \sigma_{\text{nom}}\), compared with \(S_{ut}\)</td><td style="padding:4px 9px">fracture at a notch</td><td style="padding:4px 9px">brittle, any load; gray cast iron may leave \(K_t\) out (§3-13)</td></tr>
-      <tr><td style="padding:4px 9px">Stress concentration, ductile</td><td style="padding:4px 9px">\(\sigma_{\text{nom}}\) compared with \(S_y\)</td><td style="padding:4px 9px">yielding at a notch</td><td style="padding:4px 9px">ductile, one steady load</td></tr>
+      <tr><td style="padding:4px 9px">Stress concentration, brittle</td><td style="padding:4px 9px">\(\sigma_{\max} = K_t\, \sigma_0\), compared with \(S_{ut}\)</td><td style="padding:4px 9px">fracture at a notch</td><td style="padding:4px 9px">brittle, any load; gray cast iron may leave \(K_t\) out (§3-13)</td></tr>
+      <tr><td style="padding:4px 9px">Stress concentration, ductile</td><td style="padding:4px 9px">\(\sigma_0\) compared with \(S_y\)</td><td style="padding:4px 9px">yielding at a notch</td><td style="padding:4px 9px">ductile, one steady load</td></tr>
       <tr><td style="padding:4px 9px">Shaft diameter, distortion energy (DE)</td><td style="padding:4px 9px">\(d = \left(\dfrac{32\, n_d}{\pi S_y}\sqrt{M^2 + \tfrac{3}{4}T^2}\right)^{1/3}\)</td><td style="padding:4px 9px">sizing a shaft for bending and torsion</td><td style="padding:4px 9px">ductile, steady loads, solid round</td></tr>
       <tr><td style="padding:4px 9px">Shaft diameter, maximum shear stress (MSS)</td><td style="padding:4px 9px">\(d = \left(\dfrac{32\, n_d}{\pi S_y}\sqrt{M^2 + T^2}\right)^{1/3}\)</td><td style="padding:4px 9px">same, conservative</td><td style="padding:4px 9px">same</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:12px;max-width:1184px">\(K_t\): stress-concentration factor. \(\sigma_{\max}\): peak stress at the notch (MPa). \(\sigma_{\text{nom}}\): nominal stress (MPa). \(S_y\), \(S_{ut}\): yield strength and ultimate tensile strength (MPa). \(d\): shaft diameter (mm). \(n_d\): design factor. \(M\): bending moment (N mm). \(T\): torque (N mm). The two shaft diameters differ by at most 5 percent, because the diameter goes as the cube root of the stress.</p>
+  <p class="mini" style="margin-top:12px;max-width:1184px">\(K_t\): stress-concentration factor. \(\sigma_{\max}\): peak stress at the notch (MPa). \(\sigma_0\): nominal stress (MPa). \(S_y\), \(S_{ut}\): yield strength and ultimate tensile strength (MPa). \(d\): shaft diameter (mm). \(n_d\): design factor. \(M\): bending moment (N mm). \(T\): torque (N mm). The two shaft diameters differ by at most 5 percent, because the diameter goes as the cube root of the stress.</p>
 </section>
 
 <!-- 18 -->

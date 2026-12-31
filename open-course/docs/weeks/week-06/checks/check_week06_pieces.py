@@ -70,7 +70,7 @@ def run(check, second, rows):
           ref.thrust_values(40, 400, 30, 200000)["F"] / 1000, 1)
     deep = ref.ball(11, 0)
     check("Ball piece: principal stresses at 11 km (MPa)", D16, r"\(\sigma_1 = \sigma_2 = \sigma_3 = -110.6\) MPa", -110.6, deep["s3"], 1)
-    check("Ball piece: water density (kg/m^3), as L16 states", D16, r"\(\rho = 1025\ \text{kg/m}^3\)", 1025, ref.RHO, 0)
+    check("Ball piece: water density (kg/m^3), as L16 states", D16, r"density, \(1025\ \text{kg/m}^3\)", 1025, ref.RHO, 0)
     check("Ball piece: title, roughly 110 MPa", D16, "squeezed from every side by roughly 110 MPa", 110, deep["p"], -1)
     check("Ball piece: S_y (MPa), as L16 states", D16, r"\(S_y = 370\) MPa.</span></p></div>", 370, ref.SY, 0)
     check("Ball piece text: S_y (MPa)", PIECES, "has reached S_y = 370 MPa", 370, ref.SY, 0)

@@ -458,7 +458,7 @@ Deck.piece("week06-l16-ball", function (api) {
     var atYield = b.vm >= SY - 1e-9;
     var verdict = b.vm === 0 ? "no yielding is predicted" : atYield ? "yielding is predicted, since \u03c3\u2032 has reached S_y = 370 MPa"
       : "n = S_y/\u03c3\u2032 = 370/" + fmt(b.vm, 0) + " = " + fmt(b.n, 2);
-    read.innerHTML = rich("Depth " + fmt(hkm, 1) + " km: p = \u03c1gh = " + fmt(b.p, 1) + " MPa. " + states + ", so \u03c3\u2032 = " +
+    read.innerHTML = rich("Depth " + fmt(hkm, 1) + " km: water pressure p = "  + fmt(b.p, 1) + " MPa. " + states + ", so \u03c3\u2032 = " +
       fmt(b.vm, 1) + " MPa: " + verdict + ".");
     if (hkm === 11 && pu === 0) {
       var right = st.prediction === "no";

@@ -225,7 +225,7 @@ def desktop(browser, base: str, shots: Path):
     deep = ref.ball(11, 0)
     expect(piece.locator(".fb")).to_contain_text("As you predicted, it does not yield")
     expect(piece.locator(".fb")).to_contain_text(fmt1(deep["s3"]) + " MPa")
-    expect(piece.locator("p.read").first).to_contain_text(f"p = ρgh = {deep['p']:.1f} MPa")
+    expect(piece.locator("p.read").first).to_contain_text(f"water pressure p = {deep['p']:.1f} MPa")
     tab_to(page, "e.id === 'week06-l16-ball-pull'")
     for _ in range(20):
         page.keyboard.press("ArrowRight")               # 200 MPa
