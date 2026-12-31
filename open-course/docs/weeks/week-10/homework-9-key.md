@@ -13,7 +13,7 @@ credit; so does a normal-table value read to the table's precision.
 1 strike in 610 ($p_f = 1.63 \times 10^{-3}$): it misses both targets. No
 mean with the same spread meets both, because the clay target needs a mean
 breaking torque of at least 1136 N m and the gearbox target at most
-1075 N m. A bolt with half the spread meets both for any mean from **1070 to
+1075 N m. A bolt with half the spread meets both for any mean from **1071 to
 1120 N m**, which includes the present 1100 N m.
 
 **Assumptions.**
@@ -54,9 +54,11 @@ breaking torque of at least 1136 N m and the gearbox target at most
 7. Half the spread, $\hat\sigma_B = 40$ N m: the two spreads of the margin
    become $\sqrt{40^2 + 120^2} = 126.5$ N m and
    $\sqrt{150^2 + 40^2} = 155.2$ N m, so
-   $\mu_B \ge 600 + 3.72(126.5) = 1070$ N m and
-   $\mu_B \le 1600 - 3.09(155.2) = 1120$ N m.
-8. **Result: a bolt with a standard deviation of 40 N m and a mean from 1070
+   $\mu_B \ge 600 + 3.72(126.5) = 1070.6$ N m and
+   $\mu_B \le 1600 - 3.09(155.2) = 1120.4$ N m. Round the lower bound up
+   and the upper bound down, so that both targets still hold at the ends of
+   the window: at 1070 N m the clay rate is just over one in 10,000.
+8. **Result: a bolt with a standard deviation of 40 N m and a mean from 1071
    to 1120 N m meets both targets**, and the present mean, 1100 N m, is
    inside that window.
 
@@ -78,7 +80,7 @@ helps one target only by hurting the other.
 | Needless breaks: $\mu_m = 500$ and $\hat\sigma_m = 144.2$ N m, $z = -3.47$, $p_f = 2.6 \times 10^{-4}$ | 5 |
 | Rock strikes as gearbox strength against bolt strength: $\hat\sigma_m = 170.0$ N m, $z = -2.94$, $p_f = 1.6 \times 10^{-3}$ | 5 |
 | Targets at $z = -3.72$ and $-3.09$; same spread needs at least 1136 and at most 1075 N m, so no mean works | 5 |
-| Half the spread: the window 1070 to 1120 N m, with the present mean inside | 5 |
+| Half the spread: the window 1071 to 1120 N m, with the present mean inside | 5 |
 
 ## Problem 2 (20 points)
 
