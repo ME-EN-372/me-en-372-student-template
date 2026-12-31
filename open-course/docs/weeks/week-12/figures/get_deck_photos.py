@@ -22,6 +22,10 @@ AMBER = (184, 79, 50)  # the presentations' --amber
 # (file saved, Commons file name, license, circle (cx, cy, rx, ry) or None)
 PHOTOS = [
     ("l32-deck-crank-fracture-photo.jpg", "Pedalarm_Bruch.jpg", "CC BY-SA 3.0", None),
+    ("l33-deck-head-gasket-photo.jpg", "Damaged_head_gasket.jpg", "CC BY-SA 3.0", None),
+    ("l34-deck-wheel-nut-indicators-photo.jpg", "Wheel_nut_indicators.jpg", "CC BY-SA 2.0", None),
+    ("l34-deck-disc-rotor-photo.jpg", "Bike_disc_brake_rotor.jpg", "CC BY-SA 3.0", None),
+    ("l34-deck-challenger-photo.jpg", "Challenger_explosion.jpg", "public domain", None),
 ]
 
 

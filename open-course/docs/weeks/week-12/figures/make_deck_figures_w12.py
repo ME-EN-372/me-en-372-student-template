@@ -21,6 +21,10 @@ time, so every frame of a set has the same size and layout:
   the preload stress.
 * l34-deck-gasketnf-step1..2: the fatigue factor of safety, steel on steel
   and with a soft gasket (C = 0.67, an assumed value).
+* l34-deck-bracket-step1..5: a bracket on three bolts in a line, 75 mm apart,
+  carrying 6 kN at 250 mm from the middle bolt: the primary shear, the
+  secondary shear and their resultants on the bolts, then the bolts 150 mm
+  apart. Forces in kN, lengths in mm.
 
 Every number drawn here is computed below from those inputs, the same inputs
 that ../checks/deck_checks_week12.py recomputes. No sentences are drawn into
@@ -72,6 +76,21 @@ sig_a_g = C_gasket * P * 1000 / (2 * At)
 nf_g = Sa / sig_a_g
 Fi_low = 5.0
 P0_low = Fi_low / (1 - C)
+
+P_SHOWN = 40.0          # kN, how far the bolt line runs before step 3
+
+# The bracket of the L34 bolt-group slides: three bolts in a vertical line,
+# s apart, and a load V at e from the middle bolt, the centroid.
+V_BR, E_BR, S_BR, S_BR_WIDE = 6.0, 250.0, 75.0, 150.0      # kN, mm
+
+
+def bracket_forces(s_mm):
+    """Primary and secondary shear (kN) and the resultant on an end bolt."""
+    Fp1 = V_BR / 3
+    M = V_BR * E_BR                                   # kN mm
+    Fs = M * s_mm / (2 * s_mm ** 2)
+    return Fp1, Fs, math.hypot(Fp1, Fs)
+
 
 FIGSIZE = (7.6, 4.9)
 
@@ -146,8 +165,11 @@ def bolt_force():
         ax.set_ylim(0, 80)
         ax.set_xticks([0, 80])
         ax.set_yticks([0, 80])
-        ax.plot([0, 80], [0, 80], color="#b9bfcc", lw=1.2, ls="--", zorder=1)
-        ax.plot([0, P0], [Fi, P0], color=BLUE, lw=3.2, zorder=3)
+        # Until step 3 the line stops short of the separation load, so the
+        # frames that ask for it do not show it.
+        ax.plot([0, P0 if step >= 3 else P_SHOWN],
+                [Fi, P0 if step >= 3 else Fi + C * P_SHOWN],
+                color=BLUE, lw=3.2, zorder=3)
         ax.text(3, Fi - 3, f"slope $C = {C:.3f}$", color=BLUE, fontsize=15,
                 va="top")
         if step >= 2:
@@ -155,6 +177,8 @@ def bolt_force():
             ax.text(P + 1, Fb - 3, f"${Fb:.1f}$ at $P = {P:.0f}$", color=BLUE,
                     fontsize=15, va="top")
         if step >= 3:
+            ax.plot([0, 80], [0, 80], color="#b9bfcc", lw=1.2, ls="--",
+                    zorder=1)
             ax.plot([P0, 80], [P0, 80], color=AMBER, lw=3.2, zorder=3)
             ax.plot([P0], [P0], "o", color=AMBER, ms=8, zorder=5)
             ax.text(P0 + 1.5, P0 - 4, f"$P_0 = {P0:.1f}$", color=AMBER,
@@ -240,14 +264,14 @@ def load_line():
         if step >= 3:
             ax.plot([sig_i, sig_i + Sa], [0, Sa], color=VIOLET, lw=2.4,
                     ls=(0, (5, 3)), zorder=4)
+        if step >= 4:
             ax.plot([sig_m_op], [sig_a], "o", color=BLUE, ms=9, zorder=5)
             ax.text(sig_m_op + 22, sig_a, f"$\\sigma_a = {sig_a:.1f}$",
                     color=BLUE, fontsize=15, va="center")
-        if step >= 4:
+        if step >= 5:
             ax.plot([sig_i + Sa], [Sa], "o", color=AMBER, ms=9, zorder=5)
             ax.text(sig_i + Sa + 22, Sa + 4, f"$S_a = {Sa:.1f}$", color=AMBER,
                     fontsize=15, va="bottom")
-        if step >= 5:
             ax.text(sig_i + Sa + 22, Sa + 40,
                     f"$n_f = S_a/\\sigma_a = {nf:.2f}$", color=INK,
                     fontsize=15, va="bottom")
@@ -284,6 +308,82 @@ def gasket_bars():
         save(fig, f"l34-deck-gasketnf-step{step}")
 
 
+# ------------------------------------------ L34: an eccentric load on a bracket
+def bracket():
+    k = 13.0                                   # mm of drawing per kN of force
+    label = dict(fontsize=14)
+    for step in (1, 2, 3, 4, 5):
+        s_mm = S_BR_WIDE if step == 5 else S_BR
+        Fp1, Fs, Fr = bracket_forces(s_mm)
+        fig, ax = plt.subplots(figsize=FIGSIZE, dpi=DPI)
+        fig.subplots_adjust(left=0.01, right=0.99, bottom=0.01, top=0.99)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_xlim(-290, 400)
+        ax.set_ylim(-235, 245)
+        h = s_mm + 35
+        ax.add_patch(plt.Rectangle((-45, -h), 90, 2 * h, fc="#e6edf5",
+                                   ec=INK, lw=1.6, zorder=1))
+        ax.add_patch(plt.Polygon([(45, 30), (265, 12), (265, -8), (45, -50)],
+                                 closed=True, fc="#e6edf5", ec=INK, lw=1.6,
+                                 zorder=1))
+        ys = (s_mm, 0.0, -s_mm)
+        for y in ys:
+            ax.add_patch(plt.Circle((0, y), 11, fc="#c9d3e0", ec=INK, lw=1.6,
+                                    zorder=2))
+        # The load hangs from the tip of the arm, e from the middle bolt.
+        ax.annotate("", xy=(250, -85), xytext=(250, -11),
+                    arrowprops=dict(arrowstyle="-|>", color=AMBER, lw=2.4,
+                                    mutation_scale=18, shrinkA=0, shrinkB=0))
+        ax.text(262, -55, f"$V = {V_BR:.0f}$ kN", color=AMBER, fontsize=15,
+                va="center")
+        ye = h + 25
+        ax.plot([0, 0], [h + 5, ye + 8], color=GRAY, lw=0.8)
+        ax.plot([250, 250], [95, ye + 8], color=GRAY, lw=0.8)
+        ax.annotate("", xy=(0, ye), xytext=(250, ye),
+                    arrowprops=dict(arrowstyle="<->", color=INK, lw=1.0,
+                                    shrinkA=0, shrinkB=0))
+        ax.text(125, ye + 6, f"$e = {E_BR:.0f}$", color=INK, fontsize=14,
+                ha="center", va="bottom")
+        # bolt spacing
+        for y0, y1 in ((0, s_mm), (-s_mm, 0)):
+            ax.annotate("", xy=(-60, y0), xytext=(-60, y1),
+                        arrowprops=dict(arrowstyle="<->", color=INK, lw=1.0,
+                                        shrinkA=0, shrinkB=0))
+            ax.text(-70, (y0 + y1) / 2, f"{s_mm:.0f}", color=INK,
+                    fontsize=14, ha="right", va="center")
+        for y in ys:
+            ax.plot([-66, -14], [y, y], color=GRAY, lw=0.8, zorder=1.5)
+
+        def arrow(x0, y0, dx, dy, color, lw):
+            ax.annotate("", xy=(x0 + dx, y0 + dy), xytext=(x0, y0),
+                        arrowprops=dict(arrowstyle="-|>", color=color, lw=lw,
+                                        mutation_scale=16, shrinkA=0,
+                                        shrinkB=0), zorder=4)
+        if step >= 2:
+            for y in ys:
+                arrow(0, y, 0, -k * Fp1, BLUE, 2.2)
+            ax.text(52, -s_mm - 8, f"$F^{{\\prime}} = {Fp1:.0f}$ kN",
+                    color=BLUE, ha="left", va="top", **label)
+        if step >= 3:
+            arrow(0, s_mm, k * Fs, 0, VIOLET, 2.2)
+            arrow(0, -s_mm, -k * Fs, 0, VIOLET, 2.2)
+            ax.text(k * Fs + 8, s_mm, f"$F^{{\\prime\\prime}} = {Fs:.0f}$ kN",
+                    color=VIOLET, ha="left", va="center", **label)
+            ax.text(-k * Fs - 8, -s_mm,
+                    f"$F^{{\\prime\\prime}} = {Fs:.0f}$ kN",
+                    color=VIOLET, ha="right", va="center", **label)
+        if step >= 4:
+            arrow(0, s_mm, k * Fs, -k * Fp1, INK, 2.8)
+            arrow(0, -s_mm, -k * Fs, -k * Fp1, INK, 2.8)
+            ax.text(k * Fs + 8, s_mm - k * Fp1 - 6, f"{Fr:.1f} kN", color=INK,
+                    fontsize=15, ha="left", va="top", fontweight="bold")
+            ax.text(-k * Fs - 8, -s_mm - k * Fp1 - 6, f"{Fr:.1f} kN",
+                    color=INK, fontsize=15, ha="right", va="top",
+                    fontweight="bold")
+        save(fig, f"l34-deck-bracket-step{step}")
+
+
 if __name__ == "__main__":
     print(f"k_b = {kb:.1f} kN/mm, k_m = {km:.0f} kN/mm, C = {C:.4f}, "
           f"F_i = {Fi:.2f} kN, F_b = {Fb:.2f} kN, P_0 = {P0:.2f} kN, "
@@ -294,3 +394,4 @@ if __name__ == "__main__":
     cycle()
     load_line()
     gasket_bars()
+    bracket()
