@@ -558,7 +558,8 @@ a{color:inherit}
       <p class="mini">The endurance limit of the part, for steels. \(k_a\) to \(k_e\): surface, size, loading, temperature, reliability, each 1 when the part matches the polished specimen of \(S_e'\).</p>
     </div>
     <div class="card violet">
-      <div class="eq small">\(k_a = 3.04\,S_{ut}^{-0.217},\quad k_b = (d/7.62)^{-0.107}\)</div>
+      <div class="eq small">\(k_a = 3.04\,S_{ut}^{-0.217}\)</div>
+      <div class="eq small">\(k_b = (d/7.62)^{-0.107}\)</div>
       <p class="mini">Surface, here machined or cold-drawn; other finishes take their constants from Table 6-2, \(S_{ut}\) in MPa. Size: \(d\) in mm, 2.79 to 51 mm, rotating bending or torsion (\(d_e = 0.370\,d\) if not rotating); \(k_b = 1\) in axial loading.</p>
     </div>
     <div class="card">
@@ -566,11 +567,13 @@ a{color:inherit}
       <p class="mini">\(k_c\), loading. The torsion value is for torsion alone; combined loads take \(k_c = 1\) with von Mises stresses (Lecture 23).</p>
     </div>
     <div class="card">
-      <div class="eq small">\(k_d = S_T/S_{RT},\quad k_e = 1 - 0.08\,z_a\)</div>
+      <div class="eq small">\(k_d = S_T/S_{RT}\)</div>
+      <div class="eq small">\(k_e = 1 - 0.08\,z_a\)</div>
       <p class="mini">\(k_d\), temperature: \(S_T\) and \(S_{RT}\), tensile strength at the operating temperature and at room temperature; 1 at room temperature. \(k_e\), reliability: \(z_a\) from Table 6-4 gives 0.897, 0.814, 0.753 at 90, 99, 99.9 percent.</p>
     </div>
     <div class="card green">
-      <div class="eq small">\(K_f = 1 + q(K_t - 1),\quad \sigma_{\max} = K_f\,\sigma_0\)</div>
+      <div class="eq small">\(K_f = 1 + q(K_t - 1)\)</div>
+      <div class="eq small">\(\sigma_{\max} = K_f\,\sigma_0\)</div>
       <p class="mini">\(K_f\): fatigue stress-concentration factor, the stress at a notch in fatigue, even in a ductile part. \(K_t\): chart value. \(\sigma_0\): nominal stress. Apply it once, to the stress.</p>
     </div>
     <div class="card amber">
