@@ -11,6 +11,8 @@
 #     numbers it names and the count date in "Learning objectives and content";
 #   - the authors complete the AI usage disclosure, and add the affirmation it
 #     asks for only if it is true;
+#   - "Experience of use" restates how the labs ran from the "Two editions"
+#     section of docs/index.md; count_course.py checks that the two agree;
 #   - the evaluation placeholder stays as it is unless BYU's IRB has made a
 #     determination on the study;
 #   - the release is archived (for example on Zenodo) and its DOI added;

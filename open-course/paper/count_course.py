@@ -251,6 +251,16 @@ FACTS_MAIN = [
 # "From Lab 5 on, the finite element labs ... followed a walkthrough video and handed in screenshots."
 SHORT_FORM_LABS = (5, 8, 9, 11, 12, 13)
 
+# The same account of how the labs ran is on the home page ("Two editions"); the two must agree.
+FACTS += [
+    ("From Lab 5 on, the finite element labs ran in a shorter form", "docs/index.md",
+     r"From Lab 5 on,\s+the finite element labs ran in a shorter form"),
+    ("an engine piston in fatigue", "docs/index.md", r"an engine piston in fatigue"),
+    ("topology optimization of a beam", "docs/index.md", r"topology optimization of a beam"),
+    ("a gear pair with a slider-crank", "docs/index.md", r"a gear pair and a slider-crank"),
+    ("walkthrough video", "docs/index.md", r"walkthrough\s+video"),
+]
+
 
 def check_paper(c: dict) -> list[str]:
     text = re.sub(r"\s+", " ", PAPER.read_text(encoding="utf-8"))
