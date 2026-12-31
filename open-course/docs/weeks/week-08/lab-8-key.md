@@ -53,8 +53,8 @@ moment at the fixed face is 60 000 N mm. The hand values are recomputed by
 highest at mid-length and the same on both sides, falling toward the rounded
 ends: in the CalculiX run about 48 MPa at mid-length and at most 42 MPa on the
 rounded ends. Mid-length is farthest from both ends, where the section is most
-like a long keyseat. A pair that reports "on the floor
-fillet" is right; mid-length on the straight part is the full answer.
+like a long keyseat. A pair that reports "on the floor fillet" is right;
+mid-length on the straight part is the full answer.
 
 **The gap to 3.0 is not the mesh.** Two solvers agree within about 1 percent,
 and from 0.30 mm on the readings change by under 2 percent from mesh to mesh.
