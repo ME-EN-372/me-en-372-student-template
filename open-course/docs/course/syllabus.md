@@ -1,7 +1,7 @@
 # Syllabus
 
-The course policies of the open course. This page is being rewritten from the
-Fall 2026 syllabus, which is not part of the open copy.
+ME EN 372, Machine Design, as taught at BYU in Fall 2026 and revised as an
+open course.
 
 ## What the course covers
 
@@ -20,17 +20,26 @@ lectures, the homework and the lab: [By week](../weeks/index.md). The
 
 ## Assessment
 
-| Category | Fall 2026 weight |
-|---|---|
-| Exams (three) | 46% |
-| Design project (team) | 24% |
-| Oral defense of the design project | 10% |
-| Homework | 8% |
-| Lab writeups | 5% |
-| Participation | 5% |
-| Preparation (pre-class check-ins) | 2% |
+| Category | What it is | Fall 2026 weight |
+|---|---|---|
+| Exams (three) | Exam 1 and Exam 2, on the [exams page](../assessments/index.md); the third exam, at the end of the semester, is not part of the open course | 46% |
+| Design project (team) | a used product taken apart, and one of its components analyzed by hand and by finite elements: the [design project](../project/index.md) | 24% |
+| Oral defense of the design project | each student explains the team's analysis in a short appointment | 10% |
+| Homework | a problem set most weeks, with a key | 8% |
+| Lab writeups | writeups of the Thursday finite element [labs](../labs/index.md) | 5% |
+| Participation | in Fall 2026, a short question answered on Canvas at the end of each class meeting | 5% |
+| Preparation (pre-class check-ins) | a short quiz on each week's presentations, due as its week page says: [how the check-ins work](../assessments/rubrics/preparation-check-in-rubric.md) | 2% |
 
 The points for one assignment are on that assignment's page.
+
+**How homework is graded.** Each problem in a homework key ends with a
+checklist of points, and most of the points are for the process: the
+sketch, the assumptions, the equations in symbols, the result with units and
+the sanity check. Grading your own work against that checklist is how you
+find where your points went; the
+[homework grading rubric](../assessments/rubrics/homework-grading-rubric.md)
+explains the rows and the tolerances. Whether corrections earn points back is
+set by the instructor, as below.
 
 ## Policies each instructor sets
 
