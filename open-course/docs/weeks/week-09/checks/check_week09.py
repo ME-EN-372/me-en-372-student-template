@@ -589,6 +589,11 @@ check("D25 drops per ride (percent)", D25, r"\(20/17{,}600 = 0.114\) percent per
 check("D25 rides", D25, "about 880 rides", 880, N1 / 20, -1)
 check("D25 slider f and S_e", D25, "var F=0.868, A=Math.pow(F*600,2)/200", 0.868, 0.868, 3)
 
+# ---------------------------------------------- interactive pieces (checks/check_week09_pieces.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_week09_pieces  # noqa: E402
+check_week09_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<34} {'written':>10} {'computed':>12}  result")
