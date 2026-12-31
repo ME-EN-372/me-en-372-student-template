@@ -10,7 +10,7 @@ images: captions live in the pages.
 Run:  python make_hw2_figures.py
 """
 import numpy as np
-from matplotlib.patches import Polygon, Rectangle
+from matplotlib.patches import FancyArrowPatch, Polygon, Rectangle
 
 from make_diagrams import (COMP, FILL, HERE, INK, LOAD, REACT, SHADE, TENS,
                            arrow, label_y, pin, plt, rects, roller,
@@ -198,40 +198,46 @@ def runway():
 
 
 # ------------------------------------------------------------ Key figures
+def wall(ax, x, y0, y1, d=0.025):
+    """A fixed support: a thick line with hatching on its left."""
+    ax.plot([x, x], [y0, y1], color=INK, lw=2.2)
+    for yy in np.linspace(y0, y1, 7):
+        ax.plot([x, x - d], [yy, yy - d], color=INK, lw=1.0)
+
+
 def key_p1_vm():
-    W = 2 * 100 * G                       # N, racked hard
-    a, span = 0.20, 1.10                   # m
-    x = np.array([0, a, a, a + span, a + span, 2 * a + span])
-    V = np.array([-W, -W, 0, 0, W, W])
-    M = -W * a                             # N m, between the hooks
+    F = 2 * (180 / 2) * G                 # N on one arm, set down hard
+    a = 0.50                               # m, sleeve face to the bar
+    M0 = -F * a                            # N m at the sleeve, hogging
     fig, axs = vm_axes("m")
     ax = axs[0]
-    Lt = 2 * a + span
-    ax.plot([0, Lt], [0, 0], color=INK, lw=4, solid_capstyle="butt")
-    for xx in (0, Lt):
-        arrow(ax, (xx, 0.16), (xx, 0.01), LOAD)
-        ax.text(xx + (0.03 if xx == 0 else -0.03), 0.13, f"{W:.0f} N",
-                color=LOAD, ha="left" if xx == 0 else "right")
-    for xx in (a, a + span):
-        arrow(ax, (xx, -0.2), (xx, -0.015), REACT)
-        ax.text(xx + 0.03, -0.17, f"{W:.0f} N", color=REACT)
+    ax.plot([0, a], [0, 0], color=INK, lw=4, solid_capstyle="butt")
+    wall(ax, 0, -0.07, 0.07)
+    arrow(ax, (a, 0.16), (a, 0.01), LOAD)
+    ax.text(a - 0.012, 0.13, f"{F:.0f} N", color=LOAD, ha="right")
+    arrow(ax, (-0.045, -0.2), (-0.045, -0.02), REACT)
+    ax.text(-0.055, -0.17, f"{F:.0f} N", color=REACT, ha="right")
+    ax.add_patch(FancyArrowPatch((-0.03, 0.07), (-0.03, -0.07),
+                                 connectionstyle="arc3,rad=0.6",
+                                 arrowstyle="-|>", mutation_scale=13,
+                                 color=REACT, lw=1.8, shrinkA=0, shrinkB=0))
+    ax.text(-0.075, 0.12, f"{-M0:.1f} N m", color=REACT, ha="right")
     ax.set_ylim(-0.22, 0.2)
-    ax.set_xlim(-0.05, Lt + 0.05)
-    axs[1].fill_between(x, V, color=FILL)
-    axs[1].plot(x, V, color=INK, lw=1.6)
+    ax.set_xlim(-0.2, a + 0.03)
+    axs[1].fill_between([0, a], [F, F], color=FILL)
+    axs[1].plot([0, 0, a, a], [0, F, F, 0], color=INK, lw=1.6)
     label_y(axs[1], "$V$ (N)")
-    axs[1].set_yticks([-W, 0, W])
-    axs[1].set_yticklabels([f"{-W:.0f}", "0", f"{W:.0f}"])
-    xm, Mm = [0, a, a + span, Lt], [0, M, M, 0]
-    axs[2].fill_between(xm, Mm, color=FILL)
-    axs[2].plot(xm, Mm, color=INK, lw=1.6)
+    axs[1].set_yticks([0, F])
+    axs[1].set_yticklabels(["0", f"{F:.0f}"])
+    axs[2].fill_between([0, a], [M0, 0], color=FILL)
+    axs[2].plot([0, 0, a], [0, M0, 0], color=INK, lw=1.6)
     label_y(axs[2], "$M$ (N m)")
-    axs[2].set_yticks([M, 0]); axs[2].set_yticklabels([f"{M:.1f}", "0"])
-    axs[2].set_xticks([0, a, a + span, Lt])
-    axs[2].set_xticklabels(["0", "0.20", "1.30", "1.50"])
+    axs[2].set_yticks([M0, 0]); axs[2].set_yticklabels([f"{M0:.1f}", "0"])
+    axs[2].set_xticks([0, a])
+    axs[2].set_xticklabels(["0", "0.50"])
     fig.savefig(HERE / "key-p1-vm.png")
     plt.close(fig)
-    return W, M
+    return F, M0
 
 
 def key_p2_stress():
