@@ -6,7 +6,8 @@ the coverage). Each equation is written with the symbols of the
 [notation page](../course/notation.md), says when it applies, and cites
 Shigley by section and printed page. Every equation here is derived or used
 in a lecture; [check_equation_sheet.py](checks/check_equation_sheet.py) finds
-each one in the lecture pages.
+each one in the lecture pages, and [check_symbols.py](checks/check_symbols.py)
+finds each subscripted symbol on the notation page.
 
 ## 1. Factor of safety
 
