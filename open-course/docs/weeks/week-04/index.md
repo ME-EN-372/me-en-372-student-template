@@ -50,14 +50,15 @@ Symbols and sign conventions for the whole course are on the
   go-kart axle and a compressor tank. Pre-class presentation:
   [L8 presentation](slides/l8-combined-loading-critical-point-pre-class.html){target=_blank}.
 - [L9: Combined loading II: from the machine's loads to the critical
-  point](l9-full-pipeline.md): the five-step pipeline, worked on a stand
-  mixer's gearbox shaft and a pump shaft with axial thrust. Pre-class
-  presentation:
+  point](l9-full-pipeline.md): the five-step pipeline, worked on a
+  front-loading washer's drum shaft and a pump shaft with axial thrust.
+  Pre-class presentation:
   [L9 presentation](slides/l9-combined-loading-worked-pre-class.html){target=_blank}.
 - [L10: Combined loading III: the general stress state and every load at
   once](l10-three-dimensional-stress.md): the stress tensor and its
-  invariants, on a robot wrist's stub shaft and a motorcycle countershaft
-  where the neutral axis governs. Pre-class presentation:
+  invariants, on the pressurized bore of a hydraulic rotary actuator and a
+  motorcycle countershaft where the neutral axis governs. Pre-class
+  presentation:
   [L10 presentation](slides/l10-stub-shaft-3d-stress-pre-class.html){target=_blank}.
 
 ## Homework

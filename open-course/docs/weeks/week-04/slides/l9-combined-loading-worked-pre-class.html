@@ -157,7 +157,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p>The output shaft of a stand mixer's gearbox runs in two bearings, with the drive gear overhung past bearing 2. The mating gear pushes on its teeth with 300 N at full load.</p></div>
       <div class="q"><p><b>Q:</b> 300 N is about the weight of a 30 kg bag. In a 10 mm steel shaft, is the largest stress well under 100 MPa, about 100 MPa, or well over? Pick one before advancing.</p></div>
-      <div class="frag a"><p>About 100 MPa: 100.9 MPa, with the gear 30 mm past bearing 2. The one force bends the thin shaft over the overhang and twists it at the gear's radius, both at once. Example 1 works it out step by step.</p></div>
+      <div class="frag a"><p>About 100 MPa: 100.9 MPa, with the gear 30 mm past bearing 2. The one force bends the thin shaft over the overhang and twists it at the gear's radius, both at once. The slides that follow work it out step by step.</p></div>
     </div>
   </div>
 </section>
@@ -185,8 +185,8 @@ a{color:inherit}
 </section>
 
 <!-- 4 -->
-<section class="slide" data-menu="Example 1: loads at bearing 2">
-  <h2>Example 1: one 300 N gear force makes both a 9.0 N·m bending moment and a 6.0 N·m torque at bearing 2</h2>
+<section class="slide" data-menu="The mixer shaft: loads at bearing 2">
+  <h2>The mixer shaft: one 300 N gear force makes both a 9.0 N·m bending moment and a 6.0 N·m torque at bearing 2</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -214,7 +214,7 @@ a{color:inherit}
 
 <!-- 5 -->
 <section class="slide" data-menu="Critical point A, on top">
-  <h2>At bearing 2, bending and torsion stack at the top, point A, where the transverse shear is zero</h2>
+  <h2>At bearing 2, two points of the section compete to be the critical point</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -297,7 +297,7 @@ a{color:inherit}
 
 <!-- 8 -->
 <section class="slide" data-menu="Rank all three">
-  <h2>The free surface adds a third principal stress, zero, and here it falls between the other two</h2>
+  <h2>The free surface adds a third principal stress, zero, to rank with the other two</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -362,7 +362,7 @@ a{color:inherit}
       <div class="card"><p>A test rig turns a hub against a keyed shaft until the joint gives. The mixer's gear drives its shaft the same way, through a key or a flat.</p></div>
       <div class="q"><p><b>Q:</b> The clip shows the joint failing in two ways. What are they?</p></div>
       <div class="frag a"><p>First the key shears across, between the hub and the shaft. In the second test the key crushes the wall of the shaft's keyseat instead.</p></div>
-      <div class="frag card"><p>Example 1 checked the shaft body. A key gets its own checks, for shear and for crushing, in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Shigley Section 7-7, p. 412</a>, later in the course.</p></div>
+      <div class="frag card"><p>The steps above checked the mixer shaft's body. A key gets its own checks, for shear and for crushing, in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Shigley Section 7-7, p. 412</a>, later in the course.</p></div>
     </div>
   </div>
 </section>
@@ -374,7 +374,7 @@ a{color:inherit}
     <div class="col wide">
       <div class="card widget">
         <div class="plotbox">
-          <svg id="mohrsvg" width="640" height="370" viewBox="0 0 640 370" aria-label="Mohr's circle for the top of the section at B, for the chosen overhang and shaft diameter; the Example 1 circle in gray">
+          <svg id="mohrsvg" width="640" height="370" viewBox="0 0 640 370" aria-label="Mohr's circle for the top of the section at B, for the chosen overhang and shaft diameter; the mixer shaft's own circle in gray">
             <line x1="30" y1="185" x2="622" y2="185" stroke="#14203f" stroke-width="1.5"/>
             <path d="M622 185 L612 180 L612 190 Z" fill="#14203f"/>
             <line x1="100" y1="6" x2="100" y2="364" stroke="#14203f" stroke-width="1.5"/>
@@ -400,7 +400,7 @@ a{color:inherit}
           <output id="diamval">10</output>
         </div>
         <p class="readout" id="mohrread"></p>
-        <p class="mini" style="margin:0">Dashed gray circle: Example 1, \(L = 30\) mm and \(d = 10\) mm. The readout gives point A, the top of the section at bearing 2, which it calls the section at B.</p>
+        <p class="mini" style="margin:0">Dashed gray circle: the mixer shaft as given, \(L = 30\) mm and \(d = 10\) mm. The readout gives point A, the top of the section at bearing 2, which it calls the section at B.</p>
       </div>
     </div>
     <div class="col narrow">
@@ -436,8 +436,8 @@ a{color:inherit}
 </section>
 
 <!-- 13 -->
-<section class="slide" data-menu="Example 2: which side governs">
-  <h2>The top governs, with 28.0 MPa of shear against 22.0 MPa at the bottom</h2>
+<section class="slide" data-menu="Example 2: top or bottom">
+  <h2>On the pump shaft, the axial tension adds to bending at the top and offsets it at the bottom</h2>
   <div class="body" style="flex-direction:column;gap:10px">
     <div class="media-card plain" style="flex:0 0 330px"><img class="media" src="../../../assets/figures/l9-ex2-pump-mohr.png"
       alt="Two three-circle Mohr's diagrams for the pump shaft. Top fiber: in-plane circle from minus 5.0 to 51.1 megapascals, tau max 28.0. Bottom fiber: in-plane circle from minus 37.1 to 6.8 megapascals, tau max 22.0."></div>
@@ -485,7 +485,7 @@ a{color:inherit}
       <div class="card blue reading"><b>Required: torsion, torque and power</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, again, for \(\tau = Tr/J\) and for the torque a shaft carries at a given power and speed.</div>
       <div class="card amber reading"><b>Optional: the forces at a spur-gear mesh</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/472[data-uuid-c468f7d57fe2418b942c89705c92866b]!/4">Section 13-14, p. 727</a>, the tangential and radial forces of Example 1. Chapter 13 comes back later in the course.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/472[data-uuid-c468f7d57fe2418b942c89705c92866b]!/4">Section 13-14, p. 727</a>, the tangential and radial forces on the mixer shaft's gear. Chapter 13 comes back later in the course.</div>
       <div class="card violet reading"><b>Optional: from the element to the largest shear, again</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Section 3-5, p. 101</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/2[data-uuid-2393032c2ff64c139817de2a458c2071]/1:9[e%203%2C%E2%80%936]">Example 3-6, p. 111</a>; transverse shear in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Table 3-1, p. 121</a>.</div>
       <div class="card reading"><b>In class</b><br>
@@ -615,7 +615,7 @@ addEventListener("hashchange",function(){if(readHash())render();});
 })();
 </script>
 <script>
-// Slide 11: move the gear along the shaft or change the shaft diameter. Example 1 with
+// Slide 11: move the gear along the shaft or change the shaft diameter. The mixer shaft with
 // W_t = 300 N at r = 20 mm: M_B = W_t L, T = W_t r, and at the top of the section at B
 // sigma_x = 32 M/(pi d^3), tau_xy = 16 T/(pi d^3), sigma_y = 0 (Shigley Sections 3-6 and 3-7).
 (function(){

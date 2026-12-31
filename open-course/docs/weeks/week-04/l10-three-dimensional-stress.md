@@ -11,10 +11,11 @@ Lectures 8 and 9 found the critical point of a shaft and the largest shear
 there, with the third principal stress set to zero by the free surface
 ([§3-7, p. 109][S3-7]). This lecture writes the stress at a point in its
 general form, three normal and three shear components, and shows that the
-free-surface case is a special case of it. Both worked examples are points on
-a free surface of a part where every load matters: bending, an axial force,
-torsion and transverse shear at once. Points inside a part, where the general
-form earns its keep, are in Check yourself 3 and Homework 3 Problem 4.
+free-surface case is a special case of it. Example 1 is a surface that is not
+free: the bore of a hydraulic barrel, where the oil pressure is the third
+principal stress and sets the largest shear. Example 2 is a free-surface point
+where the neutral axis decides. Points inside a part are in Check yourself 3
+and Homework 3 Problem 4.
 
 ## The idea: the stress at a point is a matrix
 
@@ -29,12 +30,12 @@ three Mohr's circles drawn between them give the largest shear
 
 At an unloaded surface one row and one column of the matrix are zero, so one
 principal stress is zero and the other two are $C \pm R$ from the in-plane
-circle: exactly the Lecture 8 procedure, and both examples below are such
-points. Inside a part (under a press-fitted hub, or where two parts touch)
-the third normal stress is not zero. If one direction still carries no shear,
-its normal stress is a principal stress and the in-plane circle gives the
-other two (Check yourself 3); if every direction carries shear, only the
-cubic below gives them (Homework 3 Problem 4).
+circle: exactly the Lecture 8 procedure, and Example 2 below is such a point.
+At a surface under pressure (the bore of Example 1) and inside a part (in a hub
+pressed onto a shaft, Check yourself 3) the third normal stress is not zero. If
+that direction still carries no shear, its normal stress is a principal stress
+and the in-plane circle gives the other two; if every direction carries shear,
+only the cubic below gives them (Homework 3 Problem 4).
 
 ## The equations
 
@@ -83,67 +84,137 @@ the principal stresses and the other two come from the in-plane circle. A
 computer finds the roots as the eigenvalues of the matrix, for example with
 `numpy.linalg.eigvalsh`.
 
-## Example 1: a robot wrist's stub shaft
+## Example 1: the barrel of a hydraulic rotary actuator
 
-![Model of a robot wrist: a solid 30 mm stub shaft leaves the face of a housing and carries a coupler flange at its end, 120 mm out; arrows show a 4.0 kN force down on the coupler and an 8.0 kN axial force pulling it away from the housing; the coupler also carries a 150 N m torque](figures/l10-ex1-robot-wrist.png)
+![Model of a helical hydraulic rotary actuator: a steel barrel, 105 mm outside with an 85 mm bore, bolted to the frame by a foot at one end and closed by an output flange at the other; a quarter of the barrel is cut away to show the bore, the piston and the shaft inside, and a dot marks point A on the bore; labels give the oil pressure, 21 MPa, and a curved arrow around the output flange gives the torque, 4.0 kN m](figures/l10-ex1-actuator.png)
 
-*Stub shaft of an industrial robot's wrist, carrying a tool coupler.
-Computer-aided design (CAD) model and render:
+*Helical hydraulic rotary actuator that tilts an excavator's bucket, with a
+quarter of its barrel cut away. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
-([STEP file](figures/l10-ex1-robot-wrist.step)).*
+([STEP file](figures/l10-ex1-actuator.step)).*
 
-**Given.** A solid steel stub shaft, $d = 30$ mm, fixed in the housing. At the
-coupler, 120 mm from the housing face, the tool load gives a force
-$F = 4.0$ kN down, an axial pull $F_a = 8.0$ kN and a torque $T = 150$ N m,
-all at once. The torque's sense makes $\tau_{xy}$ positive at the top of the
-shaft, as defined on the [notation page](../../course/notation.md); the
-opposite sense would mirror the principal directions and leave the principal
-stresses unchanged.
+**Given.** Oil at $p = 21$ MPa pushes the actuator's piston along helical
+splines, which turns the output shaft with $T = 4.0$ kN m. The steel barrel,
+$d_o = 105$ mm outside and $d_i = 85$ mm bore, is bolted to the frame by its
+foot, so it carries the same torque, as a reaction, from the splines to the
+foot. Point A is on the bore between the foot and the piston, where the oil is
+at full pressure. Assume:
 
-**Find.** The stress tensor at the critical point, its principal stresses and
-the largest shear stress, and how much the neutral axis matters.
+- The barrel is a thick-walled cylinder with closed ends: the oil's push on
+  the end caps is carried by the wall in axial tension. Its stresses at the
+  bore come from the formulas in Shigley [§3-14, p. 138][S3-14], which Week 10
+  derives.
+- Point A is far enough from the foot, the end caps and the splines for those
+  formulas and the torsion formula to hold.
+- The torque's sense makes $\tau_{xy}$ positive at A; the opposite sense would
+  mirror the principal directions and leave the principal stresses unchanged.
+
+**Find.** The stress tensor at A, its principal stresses and the largest shear
+stress, and the error in $\tau_{\max}$ if the bore were treated as a free
+surface.
 
 **Solution.**
 
-1. Internal loads at the housing face, the critical section:
-   $M = (4000\ \text{N})(120\ \text{mm}) = 480\ \text{N m}$, $V = 4.0$ kN,
-   $F_a = 8.0$ kN and $T = 150$ N m. The downward end force puts the top
-   fiber in tension: point A.
-2. At A: $A = \pi(30)^2/4 = 706.9\ \text{mm}^2$, so
-   $F_a/A = 11.3$ MPa and $32M/(\pi d^3) = 181.1$ MPa, giving
-   $\sigma_x = 11.3 + 181.1 = 192.4$ MPa; $\tau_{xy} = 16T/(\pi d^3) = 28.3$ MPa.
-3. With $x$ along the shaft, $y$ around it and $z$ out of the surface:
+1. Radii: $r_i = d_i/2 = 42.5$ mm and $r_o = d_o/2 = 52.5$ mm, so
+
+    $$
+    r_o^2 - r_i^2 = 2756.25 - 1806.25 = 950.0\ \text{mm}^2
+    $$
+
+2. Axes at A: $x$ along the barrel, $y$ around it, and $z$ normal to the bore
+   surface, pointing into the oil. The hoop stress at the bore is
+
+    $$
+    \sigma_y = p\,\frac{r_o^2 + r_i^2}{r_o^2 - r_i^2}
+    = (21\ \text{MPa})\,\frac{2756.25 + 1806.25}{950.0} = 100.9\ \text{MPa}
+    $$
+
+    Sanity check: through the wall, the hoop stress must balance the oil's
+    push on the bore, so its average is $p r_i/(r_o - r_i) = 89$ MPa. The bore
+    carries more than the average, as the inside of a thick wall does.
+
+3. The closed ends give the axial stress
+
+    $$
+    \sigma_x = p\,\frac{r_i^2}{r_o^2 - r_i^2}
+    = (21\ \text{MPa})\,\frac{1806.25}{950.0} = 39.9\ \text{MPa}
+    $$
+
+4. The oil presses on the bore, so $\sigma_z = -p = -21.0$ MPa, and oil that
+   is nearly at rest puts no shear on it, so $\tau_{yz} = \tau_{zx} = 0$.
+5. The torsional shear at the bore radius ([Eq. (3-37), p. 127][E3-37]), with
+   $J$ the polar second moment of area of the tube:
+
+    $$
+    J = \frac{\pi (d_o^4 - d_i^4)}{32}
+    = \frac{\pi \left[(105\ \text{mm})^4 - (85\ \text{mm})^4\right]}{32}
+    = 6.808 \times 10^6\ \text{mm}^4
+    $$
+
+    $$
+    \tau_{xy} = \frac{T r_i}{J}
+    = \frac{(4.0 \times 10^6\ \text{N mm})(42.5\ \text{mm})}{6.808 \times 10^6\ \text{mm}^4}
+    = 25.0\ \text{MPa}
+    $$
+
+6. The stress tensor at A:
 
     $$
     \boldsymbol{\sigma}_A =
     \begin{bmatrix}
-    192.4 & 28.3 & 0 \\
-    28.3 & 0 & 0 \\
-    0 & 0 & 0
+    39.9 & 25.0 & 0 \\
+    25.0 & 100.9 & 0 \\
+    0 & 0 & -21.0
     \end{bmatrix}
     \ \text{MPa}
     $$
 
-4. Invariants: $I_1 = 192.4$, $I_2 = -28.3^2 = -800.6$ and $I_3 = 0$, so the
-   cubic is $\lambda(\lambda^2 - 192.4\lambda - 800.6) = 0$, with roots
-   $196.5$, $0$ and $-4.1$ MPa. The in-plane circle gives the same:
-   $C = 96.2$ MPa and $R = 100.3$ MPa.
-5. $\sigma_1 = 196.5$ MPa, $\sigma_2 = 0$, $\sigma_3 = -4.1$ MPa and
-   $\tau_{\max} = (196.5 + 4.1)/2 = 100.3$ MPa.
-6. Point B, on the neutral axis: $\sigma_x = 11.3$ MPa and
-   $\tau = 28.3 + 4V/(3A) = 28.3 + 7.5 = 35.8$ MPa, so $C = 5.7$ MPa,
-   $R = 36.3$ MPa, $\sigma_1 = 41.9$ MPa and $\tau_{\max} = 36.3$ MPa.
-   The bottom fiber, $\sigma_x = 11.3 - 181.1 = -169.8$ MPa, gives
-   $\tau_{\max} = 89.5$ MPa.
-7. **Critical point: A, the top of the stub at the housing face, with
-   $\sigma_1 = 196.5$ MPa and $\tau_{\max} = 100.3$ MPa**, 2.8 times the
-   largest shear at B. If the tool pushed instead of pulled, the bottom fiber
-   would carry $-192.4$ MPa and govern with the same 100.3 MPa.
+7. The $z$ row and column carry no shear, so the characteristic equation
+   factors:
 
-![Two three-circle Mohr's diagrams for the stub shaft. Point A: in-plane circle from -4.1 to 196.5 MPa, tau_max = 100.3 MPa. Point B: in-plane circle from -30.6 to 41.9 MPa, tau_max = 36.3 MPa.](figures/l10-ex1-wrist-mohr.png)
+    $$
+    (\lambda - \sigma_z)\left[\lambda^2 - (\sigma_x + \sigma_y)\lambda
+    + \sigma_x \sigma_y - \tau_{xy}^2\right] = 0
+    $$
 
-*Three Mohr's circles at A and at B, to the same scale within each panel.
-Drawn by [make_diagrams.py](figures/make_diagrams.py).*
+    One root is $\sigma_z = -21.0$ MPa. The bracket is the in-plane problem,
+    with roots $C \pm R$:
+
+    $$
+    C = \frac{39.9 + 100.9}{2} = 70.4\ \text{MPa}
+    $$
+
+    $$
+    R = \sqrt{\left(\frac{100.9 - 39.9}{2}\right)^2 + 25.0^2} = 39.4\ \text{MPa}
+    $$
+
+    so the other two roots are $70.4 + 39.4 = 109.8$ MPa and
+    $70.4 - 39.4 = 31.0$ MPa.
+
+8. Check with the first invariant: $I_1 = 39.9 + 100.9 - 21.0 = 119.8$ MPa,
+   and the three roots sum to $109.8 + 31.0 - 21.0 = 119.8$ MPa.
+9. Ranked, $\sigma_1 = 109.8$ MPa, $\sigma_2 = 31.0$ MPa and
+   $\sigma_3 = -21.0$ MPa, so
+
+    $$
+    \tau_{\max} = \frac{\sigma_1 - \sigma_3}{2}
+    = \frac{109.8 - (-21.0)}{2} = 65.4\ \text{MPa}
+    $$
+
+    The largest circle runs from the oil pressure to $\sigma_1$. The in-plane
+    circle, radius 39.4 MPa, is not the one that sets the largest shear.
+
+10. Treating the bore as a free surface would put $\sigma_3 = 0$ and give
+    $\tau_{\max} = 109.8/2 = 54.9$ MPa, 16 percent low.
+11. **At A, on the bore: $\sigma_1 = 109.8$ MPa, $\sigma_3 = -21.0$ MPa and
+    $\tau_{\max} = 65.4$ MPa**, with the oil pressure as the third principal
+    stress. Check yourself 1 shows that the outer surface, where the radial
+    stress is zero, carries less.
+
+![The stress element at point A beside its three Mohr's circles. The element shows sigma_x = 39.9 MPa, sigma_y = 100.9 MPa, tau_xy = 25.0 MPa, and sigma_z = -21.0 MPa normal to the page. The in-plane circle runs from 31.0 to 109.8 MPa, a small circle from -21.0 to 31.0 MPa, and the largest from -21.0 to 109.8 MPa, whose top gives tau_max = 65.4 MPa.](figures/l10-ex1-actuator-mohr.png)
+
+*The stress element at A, with $\sigma_z$ normal to the page, and its three
+Mohr's circles. Drawn by [make_diagrams.py](figures/make_diagrams.py).*
 
 ## Example 2: a motorcycle's countershaft sprocket
 
@@ -159,7 +230,7 @@ plane. Hard acceleration in first gear pulls the chain with $F = 6.0$ kN,
 tangent to the sprocket. Take the bearing as a simple support.
 
 **Find.** The critical point at the bearing, and why it differs from the
-long overhangs of the earlier examples. Both candidate points are on the free
+long overhang of the go-kart axle in Lecture 8. Both candidate points are on the free
 surface, so the Lecture 8 procedure is enough; what this example adds is the
 comparison.
 
@@ -203,14 +274,19 @@ comparison.
 
 ## Check yourself
 
-**1.** For point A of Example 1, check the invariants: compute $I_1$, $I_2$
-and $I_3$ in a rotated frame, the principal one, and compare.
+**1.** In Example 1, check the outer surface of the barrel at the same
+section, where the radial stress is zero. Find the principal stresses and
+$\tau_{\max}$ there. Which surface governs?
 
 ??? note "Answer"
-    In the principal frame the matrix is diagonal with 196.5, 0 and
-    $-4.1$ MPa. $I_1 = 196.5 + 0 - 4.1 = 192.4$, $I_2 = (196.5)(0) + (0)(-4.1)
-    + (-4.1)(196.5) = -800.6$ and $I_3 = 0$: the same as in the $x$, $y$, $z$
-    frame, as invariants must be.
+    At $r_o$ the hoop stress is
+    $\sigma_y = 2p r_i^2/(r_o^2 - r_i^2) = 2(21)(1806.25)/950.0 = 79.9$ MPa,
+    the axial stress is still $\sigma_x = 39.9$ MPa, $\sigma_z = 0$, and
+    $\tau_{xy} = T r_o/J = (4.0 \times 10^6)(52.5)/(6.808 \times 10^6) = 30.8$ MPa.
+    So $C = 59.9$ MPa and $R = \sqrt{20.0^2 + 30.8^2} = 36.7$ MPa, giving
+    $\sigma_1 = 96.6$ MPa, $\sigma_2 = 23.2$ MPa and $\sigma_3 = 0$, and
+    $\tau_{\max} = 96.6/2 = 48.3$ MPa. The bore governs, with 65.4 against
+    48.3 MPa, although the torsional shear is larger at the outer surface.
 
 **2.** In Example 2, the rider fits a spacer that moves the sprocket out to
 40 mm from the bearing. Which point governs now, and what is its largest
@@ -240,14 +316,21 @@ shear on the $z$ planes. Find the principal stresses and $\tau_{\max}$.
 | Stress tensor | symmetric 3 by 3 matrix of $\sigma_x$, $\sigma_y$, $\sigma_z$, $\tau_{xy}$, $\tau_{yz}$, $\tau_{zx}$ | the full stress state at a point | always ([§3-5, p. 101][S3-5]) |
 | Characteristic equation | $\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0$ | the three principal stresses | always ([§3-7, p. 109][S3-7]) |
 | Invariants | $I_1 = \sigma_x + \sigma_y + \sigma_z$, $I_2$ and $I_3$ as above | checking a rotation or a root | the same in every frame |
-| Unloaded direction | $\sigma_z$ principal; the others are $C \pm R$ | free surfaces, and any direction with no shear | $\tau_{yz} = \tau_{zx} = 0$ |
+| Direction with no shear | $\sigma_z$ principal; the others are $C \pm R$ | free surfaces, pressurized bores, and any direction with no shear | $\tau_{yz} = \tau_{zx} = 0$ |
+| Thick-walled cylinder, at the bore | $\sigma_\theta = p\,\dfrac{r_o^2 + r_i^2}{r_o^2 - r_i^2}$, $\sigma_r = -p$, $\sigma_l = p\,\dfrac{r_i^2}{r_o^2 - r_i^2}$ | hoop, radial and axial stress at the bore | internal pressure only, closed ends ([§3-14, p. 138][S3-14]; Week 10 derives them) |
+| Torsion of a tube | $\tau = \dfrac{Tr}{J}$, $J = \dfrac{\pi (d_o^4 - d_i^4)}{32}$ | shear at radius $r$ | hollow round section, elastic ([Eq. (3-37), p. 127][E3-37]) |
 | Largest shear | $\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | the biggest Mohr's circle | all three ranked |
 | Transverse against bending | $\dfrac{\tau_V}{\sigma_x} = \dfrac{d}{6s}$ | when the neutral axis can govern | solid round shaft, end force at overhang $s$ |
 
 Symbols: $\lambda$ a principal stress, $I_1$, $I_2$, $I_3$ stress invariants,
-$s$ overhang from the support to the force; the rest as in Lectures 8 and 9.
+$p$ internal pressure, $r_i$ and $r_o$ inner and outer radii, $d_i$ and $d_o$
+inner and outer diameters, $\sigma_\theta$, $\sigma_r$ and $\sigma_l$ hoop,
+radial and axial stress, $s$ overhang from the support to the force; the rest
+as in Lectures 8 and 9.
 
 <!-- shigley-links -->
+[E3-37]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/26[data-uuid-4a93923b499949a09fc8af8c222f2574]/2[data-uuid-1d3937441fe24ff3a62358ccd036a098]/2[data-uuid-c97fffca52624b56b1d92c99dca74c63]/2/2/4[data-uuid-b0f9e091ab1b4c55a241d923db3a7036]
+[S3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4
 [S3-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4
 [S3-7]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4
 [X3-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/2[data-uuid-2393032c2ff64c139817de2a458c2071]/1:9[e%203%2C%E2%80%936]

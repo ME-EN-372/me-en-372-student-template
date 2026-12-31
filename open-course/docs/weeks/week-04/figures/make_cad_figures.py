@@ -270,7 +270,7 @@ def air_tank():
            size=(9, 4.4), max_edge=20.0, tol=0.25)
 
 
-# ======================================================= L9, Example 1
+# ======================================================= L9 presentation
 def mixer_shaft():
     """Stand-mixer gearbox output shaft: 10 mm, bearing 1 (x = -50) and
     bearing 2 (x = 0), spur gear (pitch radius 20 mm) 30 mm outboard of
@@ -300,6 +300,62 @@ def mixer_shaft():
 
     render(parts, "l9-ex1-mixer-shaft", elev=16, azim=-58, annotate=ann,
            size=(8.5, 4.6), max_edge=4.0, tol=0.15)
+
+
+# ======================================================= L9, Example 1
+def washer_shaft():
+    """Front-loading washer drum shaft: solid 25 mm, drum-side bearing at
+    x = 0, pulley-side bearing at x = 120, pulley (pitch radius 150 mm) at
+    x = 150; the drum and wet laundry act at x = -180. Near half of the drum
+    and of the bearing housing cut away to show the shaft."""
+    near = box(-400, 200, -400, 0, -400, 400)
+    drum = (tube_x(240, 235, -330, -52).union(cyl_x(240, -58, -52))
+            .union(cyl_x(30, -70, -58)))
+    for k in range(3):
+        arm = box(-70, -58, -6, 6, 20, 220).rotate((0, 0, 0), (1, 0, 0), 120 * k + 90)
+        drum = drum.union(arm)
+    drum = drum.cut(near)
+    shaft = cyl_x(12.5, -70, 166)
+    housing = (tube_x(46, 30, -14, 134).union(tube_x(110, 30, -22, -14))).cut(near)
+    brg_a = ball_bearing_x(30, 12.5, -8, 8)
+    brg_b = ball_bearing_x(30, 12.5, 112, 128)
+    pulley = cyl_x(156, 143, 157).cut(cyl_x(140, 140, 160)).union(
+        cyl_x(24, 140, 160))
+    for k in range(5):
+        spoke = box(146, 154, -7, 7, 20, 142).rotate((0, 0, 0), (1, 0, 0), 72 * k)
+        pulley = pulley.union(spoke)
+    pulley = pulley.cut(cyl_x(12.5, 130, 170))
+    belt = (tube_x(160, 156, 144, 156).cut(box(130, 170, -200, 200, -200, 0))
+            .union(box(144, 156, -160, -156, -210, 0))
+            .union(box(144, 156, 156, 160, -210, 0)))
+    parts = [
+        (drum, "#9aa7b4", 1.0),
+        (housing, DARK, 1.0),
+        (brg_a, MID, 1.0),
+        (brg_b, MID, 1.0),
+        (shaft, STEEL, 1.0),
+        (pulley, BLUE, 1.0),
+        (belt, "#2b2b2b", 1.0),
+    ]
+    save_cad(parts, "l9-ex1-washer-shaft")
+
+    def ann(ax):
+        force(ax, (-180, 0, 0), (0, 0, -150), "W", at=1.0)
+        force(ax, (150, -158, -210), (0, 0, -80), r"$F_1$", side="left", at=1.0)
+        force(ax, (150, 158, -210), (0, 0, -80), r"$F_2$", at=1.0)
+        for x0, x1, t, o, h, v in ((-180, 0, "180 mm", (0, 0, -22), "center", "top"),
+                                   (0, 120, "120 mm", (0, 0, 22), "center", "bottom"),
+                                   (120, 150, "30 mm", (30, 0, -22), "left", "top")):
+            dim(ax, (x0, 0, -460), (x1, 0, -460), t, tick=(0, 0, 14),
+                off=o, ha=h, va=v)
+        leader(ax, (-250, 60, 236), (-300, 20, 320), "drum and wet laundry", ha="center", va="bottom")
+        leader(ax, (0, -20, 26), (40, -60, 200), "", va="bottom")
+        leader(ax, (120, -20, 26), (40, -60, 200), "bearings", ha="center", va="bottom")
+        leader(ax, (150, 0, 158), (210, 0, 265), "pulley, pitch\nradius 150 mm", va="bottom")
+        return np.array([-420, -330, -520]), np.array([380, 330, 360])
+
+    render(parts, "l9-ex1-washer-shaft", elev=12, azim=-76, annotate=ann,
+           size=(9, 5.4), max_edge=14.0, tol=0.3)
 
 
 # ======================================================= L9, Example 2
@@ -340,7 +396,7 @@ def pump_shaft():
            size=(9, 4.8), max_edge=12.0, tol=0.3)
 
 
-# ======================================================= L10, Example 1
+# ======================================================= L10 presentation
 def robot_wrist():
     """Robot wrist stub shaft: solid 30 mm, 120 mm from the housing face to
     the coupler flange at its end."""
@@ -367,6 +423,48 @@ def robot_wrist():
 
     render(parts, "l10-ex1-robot-wrist", elev=16, azim=-58, annotate=ann,
            size=(9, 4.6), max_edge=12.0, tol=0.3)
+
+
+# ======================================================= L10, Example 1
+def rotary_actuator():
+    """Helical hydraulic rotary actuator: barrel 105 mm outside, 85 mm bore,
+    from x = 0 to x = 240, foot flange at x = 0 bolted to the frame, output
+    flange at x = 240. A quarter of the barrel is cut away to show the bore;
+    point A is on the bore at x = 120, seen through the cut."""
+    quarter = box(20, 228, -80, 0, 0, 80)
+    barrel = tube_x(52.5, 42.5, 0, 240).cut(quarter)
+    foot = box(-16, 0, -80, 80, -80, 80).cut(cyl_x(42.5, -30, 10))
+    for y in (-60, 60):
+        for z in (-60, 60):
+            foot = foot.cut(cyl_x(7, -30, 10, y=y, z=z))
+    cap = tube_x(52.5, 22, 240, 252)
+    shaft = cyl_x(20, -10, 270)
+    piston = tube_x(42.5, 20, 150, 200).cut(quarter)
+    out = cyl_x(62, 270, 284)
+    for k in range(6):
+        a = math.radians(60 * k + 30)
+        out = out.cut(cyl_x(6, 260, 290, y=46 * math.cos(a), z=46 * math.sin(a)))
+    parts = [
+        (foot, DARK, 1.0),
+        (barrel, "#8fa3b8", 1.0),
+        (piston, "#a0782f", 1.0),
+        (shaft, STEEL, 1.0),
+        (cap, MID, 1.0),
+        (out, BLUE, 1.0),
+    ]
+    save_cad(parts, "l10-ex1-actuator")
+
+    def ann(ax):
+        ax.scatter([120], [25], [34.4], s=30, color="#b84f32", zorder=14)
+        leader(ax, (120, 25, 34.4), (170, -30, 185), "A, on the bore", va="bottom")
+        leader(ax, (70, 5, 33), (20, -50, 185), "oil, p = 21 MPa", ha="right", va="bottom")
+        leader(ax, (200, -50, -35), (230, -120, -150), "barrel, 105 mm\noutside, 85 mm bore", va="top")
+        leader(ax, (-8, -70, -70), (-40, -120, -160), "foot, bolted\nto the frame", ha="right", va="top")
+        torque(ax, 284, 78, "T = 4.0 kN m", sense=1)
+        return np.array([-260, -180, -230]), np.array([540, 100, 230])
+
+    render(parts, "l10-ex1-actuator", elev=18, azim=-58, annotate=ann,
+           size=(9, 4.8), max_edge=10.0, tol=0.25)
 
 
 # ======================================================= L10, Example 2
@@ -505,8 +603,9 @@ def sign_post():
 
 if __name__ == "__main__":
     import sys
-    jobs = [gokart_axle, air_tank, mixer_shaft, pump_shaft, robot_wrist,
-            sprocket_stub, lug_wrench, oil_hole_shaft, sign_post]
+    jobs = [gokart_axle, air_tank, mixer_shaft, washer_shaft, pump_shaft,
+            robot_wrist, rotary_actuator, sprocket_stub, lug_wrench,
+            oil_hole_shaft, sign_post]
     names = sys.argv[1:]
     for job in jobs:
         if not names or job.__name__ in names:

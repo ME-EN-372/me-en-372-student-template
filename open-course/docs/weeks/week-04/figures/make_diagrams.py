@@ -42,12 +42,13 @@ plt.rcParams.update({
 
 
 # ---------------------------------------------------------------- numbers
-def principal(sx, sy, txy):
-    """Plane stress with the third direction free: returns C, R and the
+def principal(sx, sy, txy, sz=0.0):
+    """In-plane stresses plus a third direction with no shear, whose normal
+    stress sz is principal (zero at a free surface): returns C, R and the
     three principal stresses ordered s1 >= s2 >= s3."""
     C = (sx + sy) / 2
     R = math.hypot((sx - sy) / 2, txy)
-    s = sorted([C + R, C - R, 0.0], reverse=True)
+    s = sorted([C + R, C - R, sz], reverse=True)
     return C, R, s
 
 
@@ -124,13 +125,14 @@ def element(ax, sx=None, sy=None, txy=None, sx_out=True, sy_out=True,
     clean(ax, (-1.75 * s, 2.6 * s), (-1.7 * s, 1.75 * s))
 
 
-def mohr3(ax, sx, sy, txy, unit="MPa", show_xy=True, title=None):
-    """Three Mohr's circles for a free-surface point (third principal stress
-    zero), in the clockwise-up convention. The in-plane circle is solid
+def mohr3(ax, sx, sy, txy, unit="MPa", show_xy=True, title=None, sz=0.0):
+    """Three Mohr's circles for a point whose third direction carries no
+    shear, with normal stress sz there (zero at a free surface), in the
+    clockwise-up convention. The in-plane circle is solid
     black; the other two are dashed gray; the top of the largest circle is
     the absolute maximum shear, in red. The values are listed beside the
     circles."""
-    C, R, (s1, s2, s3) = principal(sx, sy, txy)
+    C, R, (s1, s2, s3) = principal(sx, sy, txy, sz)
     big_c, big_r = (s1 + s3) / 2, (s1 - s3) / 2
     span = max(s1 - s3, 1e-9)
     th = np.linspace(0, 2 * np.pi, 400)
@@ -302,12 +304,13 @@ def tank():
 
 
 # ---------------------------------------------------------------- L9
-def mixer():
-    d, Ft, rp, s = 10.0, 300.0, 20.0, 30.0
-    T, M = Ft * rp, Ft * s
+def washer():
+    m, g, a, d, P, n = 40.0, 9.81, 180.0, 25.0, 400.0, 50.0
+    T = P / (2 * math.pi * n / 60) * 1e3          # N mm
+    M = m * g * a                                  # N mm
     sx = 32 * M / (math.pi * d ** 3)
     t = 16 * T / (math.pi * d ** 3)
-    element_and_mohr("l9-ex1-mixer-mohr", sx, 0.0, t,
+    element_and_mohr("l9-ex1-washer-mohr", sx, 0.0, t,
                      (f"$σ_x$ = {num(sx)} MPa", None, f"$τ_{{xy}}$ = {num(t)} MPa"),
                      title="point A")
 
@@ -322,14 +325,29 @@ def pump():
 
 
 # ---------------------------------------------------------------- L10
-def wrist():
-    d, F, Fa, L, T = 30.0, 4000.0, 8000.0, 120.0, 150e3
-    A = math.pi * d ** 2 / 4
-    sA = Fa / A + 32 * F * L / (math.pi * d ** 3)
-    tT = 16 * T / (math.pi * d ** 3)
-    tV = 4 * F / (3 * A)
-    two_mohr("l10-ex1-wrist-mohr", [(sA, 0.0, tT, "point A"),
-                                    (Fa / A, 0.0, tT + tV, "point B")])
+def actuator():
+    """Bore of the rotary actuator's barrel: x along the barrel, y around it,
+    z normal to the bore surface (toward the axis), where the oil pressure
+    gives sigma_z = -p with no shear."""
+    p, T, do, di = 21.0, 4.0e6, 105.0, 85.0
+    ro, ri = do / 2, di / 2
+    sy = p * (ro ** 2 + ri ** 2) / (ro ** 2 - ri ** 2)
+    sx = p * ri ** 2 / (ro ** 2 - ri ** 2)
+    t = T * ri / (math.pi / 32 * (do ** 4 - di ** 4))
+    fig = plt.figure(figsize=(10.5, 4.0))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.9])
+    ax1, ax2 = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+    element(ax1, f"$σ_x$ = {num(sx)} MPa", f"$σ_y$ = {num(sy)} MPa",
+            f"$τ_{{xy}}$ = {num(t)} MPa")
+    ax1.plot(0, 0, "o", ms=15, mfc="white", mec=INK, mew=1.3, zorder=6)
+    ax1.plot(0, 0, "x", ms=8, mec=INK, mew=1.5, zorder=7)
+    ax1.plot([-0.09, -0.78], [0.09, 0.98], color=INK, lw=0.9, zorder=5)
+    ax1.text(-0.8, 1.0, f"$σ_z$ = {num(-p)} MPa", ha="right", va="bottom",
+             fontsize=FS - 1, zorder=7)
+    mohr3(ax2, sx, sy, t, sz=-p, title="point A, on the bore")
+    fig.savefig(OUT / "l10-ex1-actuator-mohr.png")
+    plt.close(fig)
+    print("wrote l10-ex1-actuator-mohr")
 
 
 def sprocket():
@@ -528,7 +546,7 @@ def key_p4():
 
 if __name__ == "__main__":
     import sys
-    jobs = [section_map, gokart, tank, mixer, pump, wrist, sprocket,
+    jobs = [section_map, gokart, tank, washer, pump, actuator, sprocket,
             key_p1, key_p2, key_p3_section, key_p3_fbd, key_p4]
     names = sys.argv[1:]
     for job in jobs:

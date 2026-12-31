@@ -154,52 +154,81 @@ check("L8 Ex2 inner surface increase (percent)", L8, "there, about 1 percent mor
 second("L8 Ex2 G2 eigenvalues equal G1's", eig(g2x, g2y, g2t)[0], hoop, 1e-9)
 second("L8 Ex2 G2 sum of normal stresses equals G1's", g2x + g2y, axial + hoop, 1e-9)
 
-# ============================================ L9 Example 1, mixer shaft
-d, Ft, rp, s = 10.0, 300.0, 20.0, 30.0
-T, M = Ft * rp, Ft * s
+# ============================================ L9 Example 1, washer drum shaft
+m, g, a, b, Lb, rp, H, n, d = 40.0, 9.81, 180.0, 30.0, 120.0, 150.0, 400.0, 50.0, 25.0
+W = m * g                                           # N
+w = n * 2 * pi / 60                                 # rad/s
+T = H / w * 1e3                                     # N mm
+dF = T / rp                                         # F1 - F2, N
+F2 = dF / 2                                         # from F1 = 3 F2
+F1 = 3 * F2
+Fb = F1 + F2
+Md, Mp = W * a, Fb * b                              # N mm at each bearing
 A = pi * d ** 2 / 4
-sx = 32 * M / (pi * d ** 3)
+sx = 32 * Md / (pi * d ** 3)
 tx = 16 * T / (pi * d ** 3)
 C, R, s1, s2, s3 = mohr(sx, 0, tx)
-tV = 4 * Ft / (3 * A)
-Fr = Ft * math.tan(math.radians(20))
-Fres = math.hypot(Ft, Fr)
-M2 = Fres * s
-sx2 = 32 * M2 / (pi * d ** 3)
-C2, R2, t1, _, t3 = mohr(sx2, 0, tx)
-check("L9 Ex1 T (N m)", L9, r"(20\ \text{mm}) = 6.0\ \text{N m}$", 6.0, T / 1e3, 1)
-check("L9 Ex1 M (N m)", L9, r"$M = (300\ \text{N})(30\ \text{mm}) = 9.0\ \text{N m}$", 9.0, M / 1e3, 1)
-check("L9 Ex1 sigma_x (MPa)", L9, r"{\pi (10\ \text{mm})^3} = 91.7\ \text{MPa}$", 91.7, sx, 1)
-check("L9 Ex1 tau_xy (MPa)", L9, r"{\pi (10\ \text{mm})^3} = 30.6\ \text{MPa}$", 30.6, tx, 1)
-check("L9 Ex1 C (MPa)", L9, r"$C = 45.8$ MPa and $R = \sqrt{45.8^2 + 30.6^2} = 55.1$ MPa", 45.8, C, 1)
-check("L9 Ex1 R (MPa)", L9, r"$C = 45.8$ MPa and $R = \sqrt{45.8^2 + 30.6^2} = 55.1$ MPa", 55.1, R, 1)
-check("L9 Ex1 sigma_1 (MPa)", L9, r"so $\sigma_1 = 100.9$ MPa", 100.9, s1, 1)
-check("L9 Ex1 sigma_3 (MPa)", L9, r"$\sigma_3 = -9.3$ MPa and", -9.3, s3, 1)
-check("L9 Ex1 area (mm^2)", L9, r"(3 \times 78.5) = 5.1$ MPa", 78.5, A, 1)
-check("L9 Ex1 tau_V (MPa)", L9, r"(3 \times 78.5) = 5.1$ MPa", 5.1, tV, 1)
-check("L9 Ex1 shear at B (MPa)", L9, "$30.6 + 5.1 = 35.7$ MPa", 35.7, tx + tV, 1)
-check("L9 Ex1 F_r (N)", L9, r"$F_r = F_t \tan 20° = 109.2$ N", 109.2, Fr, 1)
-check("L9 Ex1 resultant (N)", L9, r"$\sqrt{300^2 + 109.2^2} = 319.3$ N", 319.3, Fres, 1)
-check("L9 Ex1 M with F_r (N m)", L9, r"= 9.58\ \text{N m}$, 6.4 percent more", 9.58, M2 / 1e3, 2)
-check("L9 Ex1 M increase (percent)", L9, r"= 9.58\ \text{N m}$, 6.4 percent more", 6.4, (M2 / M - 1) * 100, 1)
-check("L9 Ex1 sigma_x with F_r (MPa)", L9, r"$\sigma_x = 97.6$ MPa, $C = 48.8$ MPa", 97.6, sx2, 1)
-check("L9 Ex1 C with F_r (MPa)", L9, r"$\sigma_x = 97.6$ MPa, $C = 48.8$ MPa", 48.8, C2, 1)
-check("L9 Ex1 R with F_r (MPa)", L9, r"and $R = 57.6$ MPa, so", 57.6, R2, 1)
-check("L9 Ex1 sigma_1 with F_r (MPa)", L9, r"$\sigma_1 = 106.3$ MPa and $\tau_{\max} = 57.6$ MPa. Point A", 106.3, t1, 1)
-check("L9 Ex1 sigma_1 low without F_r (percent)", L9, "puts them 5 and", 5, (t1 - s1) / t1 * 100, 0)
-check("L9 Ex1 tau_max low without F_r (percent)", L9, "4 percent low.", 4, (R2 - R) / R2 * 100, 0)
-second("L9 Ex1 eigenvalues", eig(sx2, 0, tx)[0], t1, 1e-9)
-# check yourself 1: gear at 15 mm
-sxq = 32 * Ft * 15 / (pi * d ** 3)
+tV = 4 * W / (3 * A)
+sxp = 32 * Mp / (pi * d ** 3)
+Cp_, Rp_, _, _, _ = mohr(sxp, 0, tx)
+check("L9 Ex1 W (N)", L9, r"(9.81\ \text{m/s}^2) = 392.4$ N", 392.4, W, 1)
+check("L9 Ex1 omega (rad/s)", L9, r"\omega = 50 \left(\frac{2\pi}{60}\right) = 5.236\ \text{rad/s}", 5.236, w, 3)
+check("L9 Ex1 T (N m)", L9, r"{5.236\ \text{rad/s}} = 76.4\ \text{N m}", 76.4, T / 1e3, 1)
+check("L9 Ex1 F1 - F2 (N)", L9, r"(76.4\ \text{N m})/(0.150\ \text{m}) = 509.3$ N, and", 509.3, dF, 1)
+check("L9 Ex1 F1 + F2 (N)", L9, r"$F_1 + F_2 = 2(F_1 - F_2) = 1018.6$ N", 1018.6, Fb, 1)
+check("L9 Ex1 M at drum-side bearing (N m)", L9, r"(392.4\ \text{N})(0.180\ \text{m}) = 70.6\ \text{N m}", 70.6, Md / 1e3, 1)
+check("L9 Ex1 M at pulley-side bearing (N m)", L9, r"(1018.6\ \text{N})(0.030\ \text{m}) = 30.6\ \text{N m}", 30.6, Mp / 1e3, 1)
+check("L9 Ex1 belt pull over weight", L9, "2.6 times as hard as the drum weighs", 2.6, Fb / W, 1)
+check("L9 Ex1 arm ratio", L9, "on an arm 6 times shorter", 6, a / b, 0)
+check("L9 Ex1 V at B (N)", L9, r"$V = W = 392.4$ N", 392.4, W, 1)
+check("L9 Ex1 sigma_x (MPa)", L9, r"{\pi (25\ \text{mm})^3} = 46.0\ \text{MPa}", 46.0, sx, 1)
+check("L9 Ex1 tau_xy (MPa)", L9, r"{\pi (25\ \text{mm})^3} = 24.9\ \text{MPa}", 24.9, tx, 1)
+check("L9 Ex1 C (MPa)", L9, "$C = 46.0/2 = 23.0$ MPa and", 23.0, C, 1)
+check("L9 Ex1 R (MPa)", L9, r"$R = \sqrt{23.0^2 + 24.9^2} = 33.9$ MPa, so", 33.9, R, 1)
+check("L9 Ex1 sigma_1 (MPa)", L9, r"$\sigma_1 = 23.0 + 33.9 = 56.9$ MPa and", 56.9, s1, 1)
+check("L9 Ex1 sigma_3 (MPa)", L9, r"$\sigma_3 = 23.0 - 33.9 = -10.9$ MPa, with", -10.9, s3, 1)
+check("L9 Ex1 tau_max (MPa)", L9, r"(56.9 + 10.9)/2 = 33.9$ MPa,", 33.9, (s1 - s3) / 2, 1)
+check("L9 Ex1 area (mm^2)", L9, r"4(392.4)/(3 \times 490.9) = 1.1$ MPa", 490.9, A, 1)
+check("L9 Ex1 tau_V (MPa)", L9, r"4(392.4)/(3 \times 490.9) = 1.1$ MPa", 1.1, tV, 1)
+check("L9 Ex1 shear at B (MPa)", L9, "shear is $24.9 + 1.1 = 26.0$ MPa", 26.0, tx + tV, 1)
+check("L9 Ex1 tau_max at B (MPa)", L9, r"normal stress: $\tau_{\max} = 26.0$ MPa. A governs.", 26.0, tx + tV, 1)
+check("L9 Ex1 pulley-side sigma_x (MPa)", L9, r"for comparison: $\sigma_x = 19.9$ MPa with the", 19.9, sxp, 1)
+check("L9 Ex1 pulley-side R (MPa)", L9, "MPa gives $R = 26.8$ MPa, less than", 26.8, Rp_, 1)
+check("L9 Ex1 result sigma_1 (MPa)", L9, r"$\sigma_1 = 56.9$ MPa and $\tau_{\max} = 33.9$ MPa.** The shaft", 56.9, s1, 1)
+check("L9 Ex1 result tau_max (MPa)", L9, r"$\sigma_1 = 56.9$ MPa and $\tau_{\max} = 33.9$ MPa.** The shaft", 33.9, R, 1)
+check("L9 Ex1 figure sigma_x (MPa)", L9, "point A with sigma_x = 46.0 MPa and tau_xy = 24.9 MPa", 46.0, sx, 1)
+check("L9 Ex1 figure circle (MPa)", L9, "circle from -10.9 to 56.9 MPa is the largest, with tau_max = 33.9 MPa", 33.9, R, 1)
+second("L9 Ex1 eigenvalue 1 = sigma_1", eig(sx, 0, tx)[0], s1, 1e-9)
+second("L9 Ex1 eigenvalue 3 = sigma_3", eig(sx, 0, tx)[2], s3, 1e-9)
+second("L9 Ex1 power: T omega = H", T / 1e3 * w, H, 1e-9)
+second("L9 Ex1 belt pulls: F1/F2 = 3", F1 / F2, 3.0, 1e-12)
+second("L9 Ex1 belt torque: (F1 - F2) r_p = T", (F1 - F2) * rp, T, 1e-6)
+# the moment at the drum-side bearing again, from the forces on the pulley side
+R2b = (Fb * (Lb + b) - W * a) / Lb                  # pulley-side reaction, N
+R1b = W + Fb - R2b
+second("L9 Ex1 vertical equilibrium", R1b + R2b - W - Fb, 0.0, 1e-9)
+second("L9 Ex1 M at drum-side bearing from the other side (N mm)", Fb * (Lb + b) - R2b * Lb, Md, 1e-6)
+xs = np.unique(np.concatenate([np.linspace(-a, Lb + b, 3001), [0.0, Lb]]))  # hogging positive
+Mx = np.where(xs < 0, W * (xs + a), 0) + np.where(xs > Lb, Fb * (Lb + b - xs), 0)
+Mx = Mx + np.where((xs >= 0) & (xs <= Lb), Md + (Mp - Md) * xs / Lb, 0)
+second("L9 Ex1 largest moment is at the drum-side bearing (N mm)", Mx.max(), Md, 1e-6)
+second("L9 Ex1 shear between the bearings below W (N)", float(abs(R1b - W) < W), 1.0)
+# check yourself 1: drum center of mass at 250 mm
+Mq = W * 250.0
+sxq = 32 * Mq / (pi * d ** 3)
 Cq, Rq, q1_, _, _ = mohr(sxq, 0, tx)
-check("L9 Q1 M (N m)", L9, "$M = (300)(15) = 4.5$ N m", 4.5, Ft * 15 / 1e3, 1)
-check("L9 Q1 sigma_x (MPa)", L9, r"so $\sigma_x = 45.8$ MPa with the same", 45.8, sxq, 1)
-check("L9 Q1 C (MPa)", L9, "$C = 22.9$ MPa and $R = 38.2$ MPa", 22.9, Cq, 1)
-check("L9 Q1 R (MPa)", L9, "$C = 22.9$ MPa and $R = 38.2$ MPa", 38.2, Rq, 1)
-check("L9 Q1 sigma_1 (MPa)", L9, r"$\sigma_1 = 61.1$ MPa and $\tau_{\max} = 38.2$ MPa, 31 percent", 61.1, q1_, 1)
-check("L9 Q1 shear reduction (percent)", L9, "MPa, 31 percent less", 31, (1 - Rq / R) * 100, 0)
-check("L9 Q3 R (MPa)", L9, "the in-plane circle has $R = 55.1$ MPa", 55.1, R, 1)
-check("L9 Q3 with F_r (MPa)", L9, "With the radial force it is 57.6 MPa.", 57.6, R2, 1)
+check("L9 Q1 M (N m)", L9, "$M = (392.4)(0.250) = 98.1$ N m", 98.1, Mq / 1e3, 1)
+check("L9 Q1 sigma_x (MPa)", L9, r"so $\sigma_x = 64.0$ MPa with the same", 64.0, sxq, 1)
+check("L9 Q1 C (MPa)", L9, "$C = 32.0$ MPa and $R = 40.5$ MPa, so", 32.0, Cq, 1)
+check("L9 Q1 R (MPa)", L9, "$C = 32.0$ MPa and $R = 40.5$ MPa, so", 40.5, Rq, 1)
+check("L9 Q1 sigma_1 (MPa)", L9, r"$\sigma_1 = 72.5$ MPa and $\tau_{\max} = 40.5$ MPa. The moment", 72.5, q1_, 1)
+check("L9 Q1 moment increase (percent)", L9, "    39 percent, but the largest shear only from 33.9 to 40.5 MPa", 39, (Mq / Md - 1) * 100, 0)
+check("L9 Q1 shear before (MPa)", L9, "    39 percent, but the largest shear only from 33.9 to 40.5 MPa", 33.9, R, 1)
+check("L9 Q1 shear after (MPa)", L9, "    39 percent, but the largest shear only from 33.9 to 40.5 MPa", 40.5, Rq, 1)
+second("L9 Q1 eigenvalue 1", eig(sxq, 0, tx)[0], q1_, 1e-9)
+check("L9 Q3 reported value (MPa)", L9, r"$\tau_{\max} = 24.9$ MPa. What did they compute", 24.9, tx, 1)
+check("L9 Q3 torsional shear (MPa)", L9, "24.9 MPa is the torsional shear on the $x$ face at A", 24.9, tx, 1)
+check("L9 Q3 R (MPa)", L9, "the in-plane circle has $R = 33.9$ MPa", 33.9, R, 1)
 
 # ============================================ L9 Example 2, pump shaft
 d, Fa, Fr, s, H, n = 20.0, 2500.0, 500.0, 60.0, 3800.0, 1450.0
@@ -246,51 +275,90 @@ check("L9 Q2 sigma_1 (MPa)", L9, r"$\sigma_1 = 5.0$ MPa, $\sigma_3 = -51.1$ MPa 
 check("L9 Q2 sigma_3 (MPa)", L9, r"$\sigma_1 = 5.0$ MPa, $\sigma_3 = -51.1$ MPa and $\tau_{\max} = 28.0$ MPa", -51.1, x3, 1)
 check("L9 Q2 tau_max (MPa)", L9, r"$\sigma_1 = 5.0$ MPa, $\sigma_3 = -51.1$ MPa and $\tau_{\max} = 28.0$ MPa", 28.0, Rr, 1)
 
-# ============================================ L10 Example 1, robot wrist
-d, F, Fa, L, T = 30.0, 4000.0, 8000.0, 120.0, 150e3
-A = pi * d ** 2 / 4
-M = F * L
-sa = Fa / A
-sb = 32 * M / (pi * d ** 3)
-tT = 16 * T / (pi * d ** 3)
-tV = 4 * F / (3 * A)
-sxA = sa + sb
-C, R, s1, s2, s3 = mohr(sxA, 0, tT)
-S = np.array([[sxA, tT, 0], [tT, 0, 0], [0, 0, 0]])
+# ============================================ L10 Example 1, rotary actuator barrel
+p, T, do, di = 21.0, 4.0e6, 105.0, 85.0             # MPa, N mm, mm, mm
+ro, ri = do / 2, di / 2
+dr2 = ro ** 2 - ri ** 2
+sy = p * (ro ** 2 + ri ** 2) / dr2                  # hoop at the bore
+sx = p * ri ** 2 / dr2                              # axial, closed ends
+sz = -p                                             # radial at the bore
+J = pi / 32 * (do ** 4 - di ** 4)
+tb = T * ri / J
+S = np.array([[sx, tb, 0], [tb, sy, 0], [0, 0, sz]])
+C = (sx + sy) / 2
+R = math.hypot((sy - sx) / 2, tb)
+pr = sorted([C + R, C - R, sz], reverse=True)
+tmax = (pr[0] - pr[2]) / 2
+check("L10 Ex1 r_o^2 - r_i^2 (mm^2)", L10, r"r_o^2 - r_i^2 = 2756.25 - 1806.25 = 950.0\ \text{mm}^2", 950.0, dr2, 1)
+check("L10 Ex1 r_o^2 (mm^2)", L10, r"r_o^2 - r_i^2 = 2756.25 - 1806.25 = 950.0\ \text{mm}^2", 2756.25, ro ** 2, 2)
+check("L10 Ex1 r_i^2 (mm^2)", L10, r"r_o^2 - r_i^2 = 2756.25 - 1806.25 = 950.0\ \text{mm}^2", 1806.25, ri ** 2, 2)
+check("L10 Ex1 hoop at the bore (MPa)", L10, r"\frac{2756.25 + 1806.25}{950.0} = 100.9\ \text{MPa}", 100.9, sy, 1)
+check("L10 Ex1 mean hoop (MPa)", L10, r"$p r_i/(r_o - r_i) = 89$ MPa", 89, p * ri / (ro - ri), 0)
+check("L10 Ex1 axial (MPa)", L10, r"\frac{1806.25}{950.0} = 39.9\ \text{MPa}", 39.9, sx, 1)
+check("L10 Ex1 radial (MPa)", L10, r"$\sigma_z = -p = -21.0$ MPa", -21.0, sz, 1)
+check("L10 Ex1 J (10^6 mm^4)", L10, r"= 6.808 \times 10^6\ \text{mm}^4", 6.808, J / 1e6, 3)
+check("L10 Ex1 tau_xy at the bore (MPa)", L10, r"    = 25.0\ \text{MPa}", 25.0, tb, 1)
+check("L10 Ex1 matrix row 1 (MPa)", L10, "39.9 & 25.0 & 0", 39.9, S[0, 0], 1)
+check("L10 Ex1 matrix row 2 (MPa)", L10, "25.0 & 100.9 & 0", 100.9, S[1, 1], 1)
+check("L10 Ex1 matrix row 3 (MPa)", L10, "0 & 0 & -21.0", -21.0, S[2, 2], 1)
+check("L10 Ex1 C (MPa)", L10, r"C = \frac{39.9 + 100.9}{2} = 70.4\ \text{MPa}", 70.4, C, 1)
+check("L10 Ex1 R (MPa)", L10, r"\right)^2 + 25.0^2} = 39.4\ \text{MPa}", 39.4, R, 1)
+check("L10 Ex1 root C + R (MPa)", L10, "$70.4 + 39.4 = 109.8$ MPa and", 109.8, C + R, 1)
+check("L10 Ex1 root C - R (MPa)", L10, "$70.4 - 39.4 = 31.0$ MPa.", 31.0, C - R, 1)
+check("L10 Ex1 I_1 (MPa)", L10, r"$I_1 = 39.9 + 100.9 - 21.0 = 119.8$ MPa", 119.8, np.trace(S), 1)
+check("L10 Ex1 sum of roots (MPa)", L10, "$109.8 + 31.0 - 21.0 = 119.8$ MPa", 119.8, sum(pr), 1)
+check("L10 Ex1 sigma_1 (MPa)", L10, r"Ranked, $\sigma_1 = 109.8$ MPa, $\sigma_2 = 31.0$ MPa and", 109.8, pr[0], 1)
+check("L10 Ex1 sigma_2 (MPa)", L10, r"Ranked, $\sigma_1 = 109.8$ MPa, $\sigma_2 = 31.0$ MPa and", 31.0, pr[1], 1)
+check("L10 Ex1 tau_max (MPa)", L10, r"= \frac{109.8 - (-21.0)}{2} = 65.4\ \text{MPa}", 65.4, tmax, 1)
+check("L10 Ex1 in-plane radius (MPa)", L10, "circle, radius 39.4 MPa, is not the one", 39.4, R, 1)
+check("L10 Ex1 free-surface tau_max (MPa)", L10, r"$\tau_{\max} = 109.8/2 = 54.9$ MPa, 16 percent low.", 54.9, pr[0] / 2, 1)
+check("L10 Ex1 free-surface error (percent)", L10, r"$\tau_{\max} = 109.8/2 = 54.9$ MPa, 16 percent low.", 16, (1 - pr[0] / 2 / tmax) * 100, 0)
+check("L10 Ex1 result sigma_1 (MPa)", L10, r"**At A, on the bore: $\sigma_1 = 109.8$ MPa, $\sigma_3 = -21.0$ MPa and", 109.8, pr[0], 1)
+check("L10 Ex1 result sigma_3 (MPa)", L10, r"**At A, on the bore: $\sigma_1 = 109.8$ MPa, $\sigma_3 = -21.0$ MPa and", -21.0, pr[2], 1)
+check("L10 Ex1 result tau_max (MPa)", L10, r"$\tau_{\max} = 65.4$ MPa**, with the oil pressure", 65.4, tmax, 1)
+check("L10 Ex1 figure element (MPa)", L10, "sigma_x = 39.9 MPa, sigma_y = 100.9 MPa, tau_xy = 25.0 MPa, and sigma_z = -21.0 MPa", 25.0, tb, 1)
+check("L10 Ex1 figure in-plane circle (MPa)", L10, "The in-plane circle runs from 31.0 to 109.8 MPa", 31.0, pr[1], 1)
+check("L10 Ex1 figure largest circle (MPa)", L10, "whose top gives tau_max = 65.4 MPa", 65.4, tmax, 1)
+ev = sorted(np.linalg.eigvalsh(S), reverse=True)
+second("L10 Ex1 eigvalsh sigma_1", ev[0], pr[0], 1e-9)
+second("L10 Ex1 eigvalsh sigma_2", ev[1], pr[1], 1e-9)
+second("L10 Ex1 eigvalsh sigma_3", ev[2], pr[2], 1e-9)
 I1 = np.trace(S)
-I2 = (S[0, 0] * S[1, 1] + S[1, 1] * S[2, 2] + S[2, 2] * S[0, 0]
-      - S[0, 1] ** 2 - S[1, 2] ** 2 - S[0, 2] ** 2)
+I2 = sx * sy + sy * sz + sz * sx - tb ** 2
 I3 = np.linalg.det(S)
-roots = sorted(np.roots([1, -I1, I2, -I3]).real, reverse=True)
-check("L10 Ex1 M (N m)", L10, r"(120\ \text{mm}) = 480\ \text{N m}$", 480, M / 1e3, 0)
-check("L10 Ex1 area (mm^2)", L10, r"$A = \pi(30)^2/4 = 706.9\ \text{mm}^2$", 706.9, A, 1)
-check("L10 Ex1 F_a/A (MPa)", L10, r"$F_a/A = 11.3$ MPa and $32M/(\pi d^3) = 181.1$ MPa", 11.3, sa, 1)
-check("L10 Ex1 bending (MPa)", L10, r"$F_a/A = 11.3$ MPa and $32M/(\pi d^3) = 181.1$ MPa", 181.1, sb, 1)
-check("L10 Ex1 sigma_x at A (MPa)", L10, r"$\sigma_x = 11.3 + 181.1 = 192.4$ MPa", 192.4, sxA, 1)
-check("L10 Ex1 tau_xy (MPa)", L10, r"$\tau_{xy} = 16T/(\pi d^3) = 28.3$ MPa", 28.3, tT, 1)
-check("L10 Ex1 matrix entry (MPa)", L10, "192.4 & 28.3 & 0", 192.4, S[0, 0], 1)
-check("L10 Ex1 I_1 (MPa)", L10, "Invariants: $I_1 = 192.4$", 192.4, I1, 1)
-check("L10 Ex1 I_2 (MPa^2)", L10, "$I_2 = -28.3^2 = -800.6$", -800.6, I2, 1)
-check("L10 Ex1 root 1 (MPa)", L10, "$196.5$, $0$ and $-4.1$ MPa", 196.5, roots[0], 1)
-check("L10 Ex1 root 3 (MPa)", L10, "$196.5$, $0$ and $-4.1$ MPa", -4.1, roots[2], 1)
-check("L10 Ex1 C (MPa)", L10, "$C = 96.2$ MPa and $R = 100.3$ MPa", 96.2, C, 1)
-check("L10 Ex1 R (MPa)", L10, "$C = 96.2$ MPa and $R = 100.3$ MPa", 100.3, R, 1)
-check("L10 Ex1 tau_max (MPa)", L10, r"$\tau_{\max} = (196.5 + 4.1)/2 = 100.3$ MPa", 100.3, (s1 - s3) / 2, 1)
-second("L10 Ex1 I_3 is zero", I3, 0.0, 1e-6)
-second("L10 Ex1 cubic root = C + R", roots[0], C + R, 1e-9)
-second("L10 Ex1 eigvalsh = C - R", eig(sxA, 0, tT)[2], C - R, 1e-9)
-CB, RB, y1, _, y3 = mohr(sa, 0, tT + tV)
-check("L10 Ex1 tau_V (MPa)", L10, r"$\tau = 28.3 + 4V/(3A) = 28.3 + 7.5 = 35.8$ MPa", 7.5, tV, 1)
-check("L10 Ex1 shear at B (MPa)", L10, r"$\tau = 28.3 + 4V/(3A) = 28.3 + 7.5 = 35.8$ MPa", 35.8, tT + tV, 1)
-check("L10 Ex1 C at B (MPa)", L10, "so $C = 5.7$ MPa,", 5.7, CB, 1)
-check("L10 Ex1 R at B (MPa)", L10, r"$R = 36.3$ MPa, $\sigma_1 = 41.9$ MPa", 36.3, RB, 1)
-check("L10 Ex1 sigma_1 at B (MPa)", L10, r"$R = 36.3$ MPa, $\sigma_1 = 41.9$ MPa", 41.9, y1, 1)
-_, Rbot, _, _, _ = mohr(sa - sb, 0, tT)
-check("L10 Ex1 bottom sigma_x (MPa)", L10, r"$\sigma_x = 11.3 - 181.1 = -169.8$ MPa", -169.8, sa - sb, 1)
-check("L10 Ex1 bottom tau_max (MPa)", L10, r"$\tau_{\max} = 89.5$ MPa.", 89.5, Rbot, 1)
-check("L10 Ex1 ratio A to B", L10, "2.8 times the", 2.8, R / RB, 1)
-check("L10 Ex1 push case (MPa)", L10, "would carry $-192.4$ MPa", -192.4, -sa - sb, 1)
-second("L10 Ex1 push case tau_max equals A", mohr(-sa - sb, 0, tT)[1], R, 1e-9)
+cub = sorted(np.roots([1, -I1, I2, -I3]).real, reverse=True)
+second("L10 Ex1 cubic root 1 = sigma_1", cub[0], pr[0], 1e-9)
+second("L10 Ex1 cubic root 3 = sigma_z", cub[2], sz, 1e-9)
+second("L10 Ex1 I_2 in the principal frame", pr[0] * pr[1] + pr[1] * pr[2] + pr[2] * pr[0], I2, 1e-6)
+second("L10 Ex1 I_3 in the principal frame", pr[0] * pr[1] * pr[2], I3, 1e-6)
+# the thick-wall formulas a second way: equilibrium and the boundary conditions
+lam_t = lambda r: p * ri ** 2 / dr2 * (1 + ro ** 2 / r ** 2)
+lam_r = lambda r: p * ri ** 2 / dr2 * (1 - ro ** 2 / r ** 2)
+rr = np.linspace(ri, ro, 20001)
+second("L10 Ex1 hoop force balances the bore pressure (N/mm)", np.trapezoid(lam_t(rr), rr), p * ri, 1e-5)
+second("L10 Ex1 radial stress at the bore", lam_r(ri), -p, 1e-9)
+second("L10 Ex1 radial stress at the outside", lam_r(ro), 0.0, 1e-9)
+second("L10 Ex1 hoop formula at the bore", lam_t(ri), sy, 1e-9)
+second("L10 Ex1 closed-end axial force balance (N)", sx * pi * dr2, p * pi * ri ** 2, 1e-6)
+second("L10 Ex1 J by integration (mm^4)", np.trapezoid(2 * pi * rr ** 3, rr), J, 1e-2)
+# check yourself 1: the outer surface
+syo = 2 * p * ri ** 2 / dr2
+to = T * ro / J
+Co = (sx + syo) / 2
+Ro = math.hypot((syo - sx) / 2, to)
+po = sorted([Co + Ro, Co - Ro, 0.0], reverse=True)
+check("L10 Q1 hoop at the outside (MPa)", L10, r"2(21)(1806.25)/950.0 = 79.9$ MPa,", 79.9, syo, 1)
+check("L10 Q1 tau at the outside (MPa)", L10, r"(4.0 \times 10^6)(52.5)/(6.808 \times 10^6) = 30.8$ MPa.", 30.8, to, 1)
+check("L10 Q1 C (MPa)", L10, "So $C = 59.9$ MPa and", 59.9, Co, 1)
+check("L10 Q1 half difference (MPa)", L10, r"$R = \sqrt{20.0^2 + 30.8^2} = 36.7$ MPa, giving", 20.0, (syo - sx) / 2, 1)
+check("L10 Q1 R (MPa)", L10, r"$R = \sqrt{20.0^2 + 30.8^2} = 36.7$ MPa, giving", 36.7, Ro, 1)
+check("L10 Q1 sigma_1 (MPa)", L10, r"$\sigma_1 = 96.6$ MPa, $\sigma_2 = 23.2$ MPa and", 96.6, po[0], 1)
+check("L10 Q1 sigma_2 (MPa)", L10, r"$\sigma_1 = 96.6$ MPa, $\sigma_2 = 23.2$ MPa and", 23.2, po[1], 1)
+check("L10 Q1 tau_max (MPa)", L10, r"$\tau_{\max} = 96.6/2 = 48.3$ MPa.", 48.3, (po[0] - po[2]) / 2, 1)
+check("L10 Q1 bore against outside (MPa)", L10, "The bore governs, with 65.4 against", 65.4, tmax, 1)
+second("L10 Q1 hoop formula at the outside", lam_t(ro), syo, 1e-9)
+second("L10 Q1 eigvalsh sigma_1", eig(sx, syo, to)[0], po[0], 1e-9)
+second("L10 Q1 bore governs", float(tmax > (po[0] - po[2]) / 2), 1.0)
 
 # ============================================ L10 Example 2, countershaft
 d, F, rp, s = 25.0, 6000.0, 35.0, 15.0
@@ -320,13 +388,6 @@ for _ in range(100):
     lo, hi = (mid, hi) if g(mid) < 0 else (lo, mid)
 check("L10 Ex2 tie overhang (mm)", L10, "gives $s = 25.5$ mm", 25.5, lo, 1)
 check("L10 Ex2 result (MPa)", L10, r"$\tau_{\max} = 84.7$ MPa.** A short", 84.7, tT + tV, 1)
-# check yourself 1: invariants in the principal frame (wrist, point A)
-d0, F0, Fa0, L0, T0 = 30.0, 4000.0, 8000.0, 120.0, 150e3
-sxw = Fa0 / (pi * d0 ** 2 / 4) + 32 * F0 * L0 / (pi * d0 ** 3)
-tw = 16 * T0 / (pi * d0 ** 3)
-_, _, w1, w2, w3 = mohr(sxw, 0, tw)
-check("L10 Q1 I_1 principal (MPa)", L10, r"$I_1 = 196.5 + 0 - 4.1 = 192.4$", 192.4, w1 + w2 + w3, 1)
-check("L10 Q1 I_2 principal (MPa^2)", L10, "+ (-4.1)(196.5) = -800.6$", -800.6, w1 * w2 + w2 * w3 + w3 * w1, 1)
 # check yourself 2: spacer, 40 mm
 sxs = 32 * F * 40 / (pi * d ** 3)
 _, Rs, _, _, _ = mohr(sxs, 0, tT)
