@@ -154,8 +154,8 @@ mill jams, the operator leans on the crank once; at the shoulder fillet
 nearest the crank, where the shaft is 25 mm in diameter, it carries a
 bending moment of 120 N m and a torque of 80 N m. The fillet's
 stress-concentration factors are $K_t = 1.8$ in bending and $K_{ts} = 1.5$
-in torsion; apply both. For the iron, $S_{ut} = 210$ MPa and $S_{uc} = 750$ MPa. Leave
-out transverse shear.
+in torsion; apply both. For the iron, $S_{ut} = 210$ MPa and
+$S_{uc} = 750$ MPa. Leave out transverse shear.
 
 ![Side view of a stepped round shaft with a fillet at the shoulder, the smaller diameter 25 mm, a bending moment of 120 N m drawn as a curved arrow at the fillet section, and a torque of 80 N m drawn as a double-headed vector along the axis at the crank end, on the left](figures/e2-b2-mill-shaft.png)
 

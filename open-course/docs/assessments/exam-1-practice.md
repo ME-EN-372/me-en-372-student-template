@@ -19,13 +19,13 @@ problem needs is given in it.
 Choose one answer for each question.
 
 **A1** (about 2 minutes). A simply supported shaft of length $l$ carries a
-single clockwise couple $C_0$ at midspan and nothing else. Its shear diagram
+single clockwise couple $M_0$ at midspan and nothing else. Its shear diagram
 is:
 
 - (a) zero everywhere
-- (b) zero except for a jump of $C_0$ at midspan
-- (c) a straight line from zero at one support to $C_0/l$ at the other
-- (d) constant over the whole span, with magnitude $C_0/l$
+- (b) zero except for a jump of $M_0$ at midspan
+- (c) a straight line from zero at one support to $M_0/l$ at the other
+- (d) constant over the whole span, with magnitude $M_0/l$
 
 *Taught in L3 ([Week 2](../weeks/week-02/l3-internal-loads.md)); practiced
 in Homework 1 and Homework 2.*

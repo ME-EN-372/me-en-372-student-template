@@ -72,6 +72,10 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 
 ## Symbols
 
+Subscripts keep one meaning everywhere: $i$ and $o$ mean inside and
+outside, $\max$ and $\min$ the largest and smallest value, and a point's
+letter the value at that point ($V_A$, $M_B$).
+
 ### Loads, geometry and sections
 
 | Symbol | Meaning | Units | First used | Shigley |
@@ -84,15 +88,17 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 | $q$ | load intensity: distributed load per unit length, positive upward | N/m | Week 2, L3 | same ([§3-2, p. 94][S3-2]) |
 | $m$, $g$, $W$ | mass; acceleration of gravity, 9.81 m/s²; weight, $W = mg$ | kg, m/s², N | Week 2, L4 | same |
 | $W_t$ | tangential force on a gear tooth | N | Week 4, L9 | same |
-| $R_A$, $R_B$; $M_A$ | support reaction at point A or B; the moment reaction at a fixed support A | N; N m | Week 2, L3 | numbers them $R_1$, $R_2$, $M_1$ in its examples |
+| $R_A$, $R_B$ | support reaction at point A or B | N | Week 2, L3 | numbers them $R_1$, $R_2$ in its examples |
+| $V_A$, $V_B$, $M_A$, $M_B$, $x_A$, $x_B$ | a quantity at a named point: the shear, the moment or the position at A or B; at a fixed support A, $M_A$ is the moment the support carries | as the quantity | Week 2, L3 | same in [§3-2][S3-2]; numbers a fixed end's moment $M_1$ in its examples |
 | $V$, $M$, $T$ | internal shear force; internal bending moment; torque | N; N m; N m | Week 2, L3; Week 1, L2 for $T$ | same ([Figure 3-3][F3-3]) |
+| $M_0$ | a concentrated couple applied to a beam, a load rather than an internal moment | N m | Week 2, L3 | course symbol; L3 describes the couple in words |
 | $A$ | cross-sectional area | mm² | Week 1, L2 | same |
 | $d$, $D$ | diameter; at a shoulder, $d$ is the smaller diameter and $D$ the larger | mm | Week 1, L2; Week 3, L7 | same ([Table A-15, p. 1060][TA-15]) |
-| $d_o$, $d_i$ | outside and inside diameter of a tube or a vessel | mm | Week 3, Homework 2 | same |
+| $d_o$, $d_i$; $b_i$, $h_i$ | outside and inside diameter of a tube or a vessel; inside width and depth of a rectangular tube | mm | Week 3, Homework 2 | same |
 | $r$ | radius: the radial distance in a shaft, a cylinder or a curved beam; the fillet or notch radius in a stress-concentration chart | mm | Week 1, L2 | same |
 | $b$, $h$, $t$ | width and depth of a rectangular section, $h$ in the plane of bending; thickness of a wall or plate | mm | Week 3, L5 | same |
 | $c$ | distance from the neutral axis to the outer fiber | mm | Week 3, L5 | same ([§3-10, p. 114][S3-10]) |
-| $I$, $J$ | second moment of area; polar second moment of area | mm⁴ | Week 3, L5; Week 1, L2 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
+| $I$, $J$; $I_{\min}$ | second moment of area; polar second moment of area; the smallest $I$ that meets a limit | mm⁴ | Week 3, L5; Week 1, L2 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
 | $Q$, $Z$ | first moment of area, for transverse shear; section modulus $I/c$ | mm³ | Week 3, L6; Week 3, L5 | same |
 | $k$ | radius of gyration of a column's section, $k = \sqrt{I/A}$ | mm | Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
 
@@ -106,13 +112,13 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 | $\sigma_1$, $\sigma_2$, $\sigma_3$ | the three principal stresses, ordered $\sigma_1 \ge \sigma_2 \ge \sigma_3$ | MPa | Week 4, L8 | same ([§3-7, p. 109][S3-7]) |
 | $\phi$, $\phi_p$ | rotation of a stress element, counterclockwise positive; the angle from $x$ to a principal direction | degrees | Week 1, L2 | same ([§3-6, p. 102][S3-6]) |
 | $C$, $R$ | center and radius of Mohr's circle | MPa | Week 1, L2 | course symbols; Shigley writes the center and radius out in full ([§3-6, p. 102][S3-6]) |
-| $\tau_{\max}$ | the largest shear stress of the case the page names: $(\sigma_1 - \sigma_3)/2$ at a point, $Tr/J$ at a shaft's surface, or the neutral-axis value in transverse shear | MPa | Week 1, L2 | same |
+| $\tau_{\max}$; $\tau_i$ | the largest shear stress of the case the page names: $(\sigma_1 - \sigma_3)/2$ at a point, $Tr/J$ at a shaft's surface, or the neutral-axis value in transverse shear; the torsional shear stress at a tube's inside surface | MPa | Week 1, L2 | same |
 | $\sigma'$ | von Mises stress | MPa | Week 6, L16 | same ([§5-5, p. 261][S5-5]) |
 | $\sigma_0$, $\tau_0$ | nominal stress at a notch, as the stress-concentration chart defines it | MPa | Week 3, L7 | same ([§3-13, p. 136][S3-13]) |
 | $\sigma_{\max}$, $\sigma_{\min}$ | the largest and smallest normal stress: at a notch, $\sigma_{\max} = K_t\sigma_0$; in fatigue, the extremes of a cycle | MPa | Week 3, L5 | same |
 | $\epsilon$ | normal strain | none | Week 3, L5 | same |
 | $E$, $G$, $\nu$ | modulus of elasticity, shear modulus, Poisson's ratio | GPa, GPa, none | Week 2, Lab 2 | same |
-| $y$ | deflection of a beam, positive upward | mm | Week 5, L11 | same ([§4-3, p. 182][S4-3]) |
+| $y$, $y_{\max}$; $y_1$, $y_2$ | deflection of a beam, positive upward, and its largest value; the deflections of separate load cases, added by superposition (also named for their load, as $y_F$ and $y_q$) | mm | Week 5, L11 | same ([§4-3, p. 182][S4-3]) |
 | $\theta$ | angle of twist of a shaft | rad | Week 2, Lab 2 | same ([§3-12, p. 126][S3-12]) |
 | $\delta$ | a change of length (the elongation of a bar, the compression of a joint's members) or the radial interference of a fit | mm | Week 6, L15 | same |
 | $\rho$ | radius of curvature of a bent beam | mm | Week 3, L5 | same |
@@ -155,6 +161,7 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 | $\sigma_t$, $\sigma_r$, $\sigma_l$ | tangential (hoop), radial and longitudinal stress | MPa | Week 10, L27 | same |
 | $R$ (fit) | interface radius of a press or shrink fit | mm | Week 11, L29 | same ([§3-16, p. 144][S3-16]) |
 | $\delta_o$, $\delta_i$, $\delta_d$ | growth of the hub's bore; change of the shaft's radius (negative); diametral interference $2\delta$ | mm | Week 11, L29 | same |
+| $E_o$, $\nu_o$; $E_i$, $\nu_i$ | modulus and Poisson's ratio of the outer member (the hub) and of the inner member (the shaft) of a fit | GPa, none | Week 11, L29 | same |
 | $f$ (friction) | coefficient of friction | none | Week 11, L29 | same |
 | $r_c$, $r_n$, $e$ | radius of the centroidal axis and of the neutral axis of a curved beam; $e = r_c - r_n$ | mm | Week 11, L30 | same ([§3-18, p. 146][S3-18]) |
 | $c_i$, $c_o$; $\sigma_i$, $\sigma_o$ | distance from the neutral axis to the inner and outer fibers; the stress there | mm; MPa | Week 11, L30 | same |

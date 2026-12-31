@@ -9,9 +9,9 @@ points to a radius used for a diameter or a unit left in mm.
 ## Part A
 
 **A1: (d).** Moments about the left support, counterclockwise positive:
-$R_B l - C_0 = 0$, so $R_B = C_0/l$ up and $R_A = -C_0/l$ (down). No force
+$R_B l - M_0 = 0$, so $R_B = M_0/l$ up and $R_A = -M_0/l$ (down). No force
 acts between the supports, so $V = R_A$ along the whole span: constant, with
-magnitude $C_0/l$. The couple steps $M$, not $V$ ([§3-2, p. 94][S3-2]).
+magnitude $M_0/l$. The couple steps $M$, not $V$ ([§3-2, p. 94][S3-2]).
 
 **A2: (c).** For a rectangle, $\sigma_{\max} = Mc/I = 6M/(bh^2)$, with $h$
 the vertical side. First position: $6M/(60 \times 20^2) = 6M/24\,000$.
