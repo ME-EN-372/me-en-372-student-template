@@ -167,6 +167,10 @@ check("Deck summary: about half the life", DECK, "25 percent more load leaves ab
 second("Deck bearing ratio from logs: 3 log(1/1.25)", math.exp(3 * math.log(1 / 1.25)),
        (1 / 1.25) ** 3)
 
+# ------------------------------------------ interactive pieces (slides/week13-pieces.js)
+import check_week13_pieces
+check_week13_pieces.run(check, second, lambda label: rows.append((label, "(node not found)", "-", "-", "skipped")))
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<44} {'written':>10} {'computed':>12}  result")
