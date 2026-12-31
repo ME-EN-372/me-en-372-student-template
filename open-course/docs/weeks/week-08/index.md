@@ -3,9 +3,9 @@
 ## Lectures
 
 - [Lecture page for the week](lectures/index.md)
-- [L20 pre-class: fatigue, S-N curves and the endurance limit](lectures/slides/l20-fatigue-sn-pre-class.html){target=_blank} (interactive presentation)
-- [L21 pre-class: Marin factors and notch sensitivity](lectures/slides/l21-marin-notch-pre-class.html){target=_blank} (interactive presentation)
-- [L22 pre-class: fluctuating stresses and the Goodman diagram](lectures/slides/l22-goodman-pre-class.html){target=_blank} (interactive presentation)
+- [L20 pre-class: fatigue, S-N curves and the endurance limit](slides/l20-fatigue-sn-pre-class.html){target=_blank} (interactive presentation)
+- [L21 pre-class: Marin factors and notch sensitivity](slides/l21-marin-notch-pre-class.html){target=_blank} (interactive presentation)
+- [L22 pre-class: fluctuating stresses and the Goodman diagram](slides/l22-goodman-pre-class.html){target=_blank} (interactive presentation)
 
 ## Homework
 
