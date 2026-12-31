@@ -40,9 +40,9 @@ stresses and deflections they cause, and whether it fails by yielding,
 fracture, fatigue or buckling. This repository publishes its lectures,
 homework keys, finite element labs with tutorials and keys, and product
 teardown project as an open course. It follows Shigley's *Mechanical
-Engineering Design* [@nisbett2024shigley] by section and printed page, without
-copying it. One edition is the Fall 2026 materials, frozen as a git tag; the
-other is being revised page by page.
+Engineering Design* [@nisbett2024shigley], citing it by section and printed
+page. One edition is the Fall 2026 materials, frozen as a git tag; the other
+is being revised page by page.
 
 # Statement of need
 
