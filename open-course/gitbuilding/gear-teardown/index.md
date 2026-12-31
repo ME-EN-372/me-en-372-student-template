@@ -39,9 +39,7 @@ the Station 4 arithmetic as homework and debrief the ratios only.
 
 **Where this sits in the course.** This activity is published as **unscheduled
 reference and enrichment**: gears are not a scheduled ME EN 372 lecture topic,
-and no lecture in
-[the tutorial gallery, ordered by learning outcome](/)
-assigns it. It is published on the hub because it supports the teardown
+and no lecture assigns it. It is published on the hub because it supports the teardown
 project and the follow-on elements courses, so run it as an optional session
 or as support for a team whose teardown product contains a gearbox, rather
 than as a class meeting the schedule owes time to.
