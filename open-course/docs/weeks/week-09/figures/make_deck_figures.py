@@ -1,5 +1,6 @@
 """Figures for the L25 presentation: the crane axle's year of service and its
-damage sum, built up one duty at a time (matplotlib only).
+damage sum, built up one duty at a time, and the damage of one mountain-bike
+ride on the same S-N line (matplotlib only).
 
 The numbers are the L25 Example 1 numbers, recomputed here from the stated
 inputs, the same inputs that checks/check_week09.py uses. No sentences are
@@ -97,7 +98,37 @@ def damage_steps():
         save(fig, f"l25-crane-damage-step{step}")
 
 
+def bike_steps():
+    """The mountain-bike ride on the axle's S-N line: 10,000 small bumps at
+    an assumed 150 MPa and 20 drops at 350 MPa. Step 1 is the empty chart,
+    step 2 adds the damage per ride, so the answer waits for a click."""
+    rows = [("small bumps\n10,000 at 150 MPa", 150.0, 10000),
+            ("drops\n20 at 350 MPa", 350.0, 20)]
+    d = [damage(s, n) * 1e3 for _, s, n in rows]
+    assert d[0] == 0.0 and abs(d[1] - 1.14) < 0.005
+    for step in (1, 2):
+        fig, ax = plt.subplots(figsize=(7.2, 3.8))
+        for k, ((label, s, n), dk) in enumerate(zip(rows, d)):
+            y = 1 - k
+            if step == 2:
+                ax.barh(y, dk, height=0.5, color=FULL)
+                ax.text(dk + 0.02, y, f"{dk:.2f}" if dk else "0", color=INK,
+                        ha="left", va="center", fontsize=17)
+        ax.set_yticks([1, 0])
+        ax.set_yticklabels([r[0] for r in rows], fontsize=15, color=INK)
+        ax.tick_params(axis="y", length=0)
+        ax.set_ylim(-0.6, 1.6)
+        ax.set_xlim(0, 1.4)
+        ax.set_xticks([0, 1])
+        ax.tick_params(axis="x", labelsize=15, colors=INK)
+        ax.set_xlabel(r"damage per ride, $\times 10^{-3}$", fontsize=17, color=INK)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        fig.tight_layout()
+        save(fig, f"l25-deck-bike-step{step}")
+
+
 if __name__ == "__main__":
     duty_block()
     damage_steps()
+    bike_steps()
     print("wrote the L25 presentation figures")
