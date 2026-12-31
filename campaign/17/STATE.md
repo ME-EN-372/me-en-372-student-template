@@ -279,6 +279,30 @@ finished and checked.
     venv /home/runner/venv17 (mkdocs-material, gitbuilding, playwright +
     chromium, numpy, scipy, matplotlib); /home/runner/tools17/check_tree.sh
     <worktree> runs the checker, every check_*.py and the full build.
+  - **#19 merged** (merge commit a787583, 18:12) after its run ended and a
+    check of open-course + #19 (0 errors, 0 broken).
+  - **#33 merged** (squash ca3ff4f, 18:16): pieces for Weeks 1 and 3 (L7
+    deck conflict resolved by keeping #19's photoelasticity slide; stringer
+    piece P renamed F); L7 page's two clips in closed demo-video blocks; the
+    AI-use line on every revised homework page (HW1-3, 7-12); sigma_0 in
+    L39; k_i in L33; notation page gains the L34 bolt sigma_i exception;
+    HW1 and Lab 2 keys use sigma_A, sigma_B (figures regenerated); L4 deck's
+    take-home wording follows the AI-use policy.
+  - **#35 merged** (squash 79108e9, 18:24): Week 2 cold-read fixes (19
+    findings): L3 foam-beam link; home page section "Working through it on
+    your own"; Lab 2 deliverable and tutorial (the old example PDF, which
+    named a student, deleted; TA name removed from the tutorial and
+    videos.yaml); pin reactions R_Ax, R_Ay; one grading sentence on HW1-3
+    and 7-12; withheld-clip boxes readable on dark cards (outside weeks
+    5-7 and 13). Pages deploys for #19, #33, #35 succeeded.
+  - Week 2 cold-read item still open: HW1 Problem 2 reuses the L2 spindle
+    (same crank and shaft, new force), against revision goal 2. Give it a
+    different part (figure, key, checks).
+  - **#36 open (draft)**, head `campaign-17/part-8`: the vehicle for the
+    rest of this leg. First commit: Week 4 sigma_t (hoop) and sigma_0,
+    tau_0 (nominal).
+  - 18:33: #27's run has ended (last commit 17:02) and #27 is marked
+    ready; merged-tree check of open-course + #27 running.
 
 ## Next (leg 3, in order; rewritten at the end of leg 2)
 
