@@ -1,11 +1,11 @@
 # Exam 2 practice exam
 
-Optional practice in the format of Exam 2 (the [exams page](index.md) has the
-format and the coverage); nothing is turned in. Part A has eight
-multiple-choice questions and Part B six problems, and on the exam you
+Optional practice in the format of Exam 2, which the [exams page](index.md)
+describes with its length and coverage; nothing is turned in. Part A has
+eight multiple-choice questions and Part B six problems, and on the exam you
 answer all of them. Each question and problem carries a time estimate;
-together they add up to 118 minutes of the 3 hours. The
-[key](exam-2-practice-key.md) works every answer in numbered lines.
+together they add up to 118 minutes. The [key](exam-2-practice-key.md) works
+every answer in numbered lines.
 
 You may use what the [exams page](index.md) allows, including the
 [equation sheet](equation-sheet.md). Symbols and sign conventions

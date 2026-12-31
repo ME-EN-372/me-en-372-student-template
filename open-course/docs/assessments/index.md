@@ -11,7 +11,7 @@ grade is in the [syllabus](../course/syllabus.md).
 |---|---|---|
 | Follows | the review in L13 ([Week 5](../weeks/week-05/index.md)) | the review in L32 ([Week 12](../weeks/week-12/index.md)) |
 | Where and how long | in class, 50 minutes, plus a take-home part | a testing center, 3 hours |
-| Format | in class (70 points): six multiple-choice questions and two of five problems, which you choose; take-home (30 points, 10 for each problem): the other three problems | multiple-choice questions and worked problems |
+| Format | in class (70 points): six multiple-choice questions and two of five problems, which you choose; take-home (30 points, 10 for each problem): the other three problems | multiple-choice questions and worked problems, all of which you answer |
 | Coverage | the Exam 1 rows of the table below | cumulative: every row below |
 | Practice | [practice exam](exam-1-practice.md) and [key](exam-1-practice-key.md) | [practice exam](exam-2-practice.md) and [key](exam-2-practice-key.md) |
 

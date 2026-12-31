@@ -1,13 +1,12 @@
 # Exam 1 practice exam
 
-Optional practice in the format of Exam 1 (the [exams page](index.md) has the
-format and the coverage); nothing is turned in. Part A has six
+Optional practice in the format of Exam 1, which the [exams page](index.md)
+describes with its length and coverage; nothing is turned in. Part A has six
 multiple-choice questions and Part B five problems. On the exam you answer
-every Part A question and work two Part B problems of your choice in the
-50-minute class period; the other three are the take-home part. Each
-question and problem carries a time estimate: Part A and any two problems
-add up to 30 to 36 minutes. The [key](exam-1-practice-key.md) works every answer
-in numbered lines.
+every Part A question and work two Part B problems of your choice in class;
+the other three are the take-home part. Each question and problem carries a
+time estimate: Part A and any two problems add up to 30 to 36 minutes. The
+[key](exam-1-practice-key.md) works every answer in numbered lines.
 
 You may use what the [exams page](index.md) allows, including the
 [equation sheet](equation-sheet.md). Symbols and sign conventions

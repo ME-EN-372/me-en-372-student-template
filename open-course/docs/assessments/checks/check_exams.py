@@ -223,7 +223,7 @@ total2 = sum(a2) + sum(b2)
 second("E2 eight questions and six problems", 10 * len(a2) + len(b2), 86)
 check("E2 Part A minutes", E2, "## Part A: multiple choice (about 14 minutes)", 14, sum(a2), 0)
 check("E2 Part B minutes", E2, "## Part B: problems (about 104 minutes)", 104, sum(b2), 0)
-check("E2 total minutes", E2, "together they add up to 118 minutes of the 3 hours", 118, total2, 0)
+check("E2 total minutes", E2, "together they add up to 118 minutes", 118, total2, 0)
 check("E2 total minutes, exams page", "index.md", "takes about 118 minutes of the 3", 118, total2, 0)
 second("E2 at most two thirds of the 180 minutes", float(total2 <= 180 * 2 / 3), 1.0)
 
