@@ -295,6 +295,26 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
   </div>
 </section>
 
+<section class="slide" data-menu="Rank three stress states">
+  <h2>Q: Three points in one steel part carry different stresses. Which is closest to yielding, and which is farthest?</h2>
+  <div class="body piece" data-piece="week06-l16-rank">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-forms.png"
+          alt="Two plane-stress elements: one aligned with the principal directions, carrying sigma A and sigma B; one in any directions, carrying sigma x, sigma y and tau x y"></div>
+        <p class="credit">Course figure.</p>
+        <p>With scripts on, this slide draws three stress elements set by your problem number, takes your ranking, and then shows each one's von Mises stress.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Rank the three, 1 for the closest to yielding, then check your order.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>Rank by \(\sigma' = \sqrt{\sigma_x^2 - \sigma_x \sigma_y + \sigma_y^2 + 3\tau_{xy}^2}\), not by the largest stress: shear enters as \(3\tau_{xy}^2\) under the root, and normal stresses of the same sign partly cancel.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- 8 -->
 <section class="slide" data-menu="Stresses at the bore of a cylinder">
   <h2>At the bore of a thick-walled cylinder under internal pressure, all three principal stresses are nonzero, and the radial one is <span style="white-space:nowrap">\(-p\)</span></h2>
@@ -584,7 +604,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
 <script src="../../../assets/deck/deck.js"></script>
 <script src="week06-pieces.js"></script>
 <script>
-// Slide 12: plane stress with principal stresses sigma_A and sigma_B = r sigma_A.
+// Slide 7: plane stress with principal stresses sigma_A and sigma_B = r sigma_A.
 // Shigley Eq. (5-13): sigma' / sigma_A = sqrt(1 - r + r^2). The pixel mapping comes
 // from scripts/ppt/make_l16_deck_figures.py (the "ratio mapping" line it prints).
 (function(){

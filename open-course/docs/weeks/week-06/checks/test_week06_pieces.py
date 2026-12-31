@@ -8,9 +8,11 @@ Serves open-course/docs on a local port and checks, in this order:
 1. desktop slide view, keyboard only: the L15 thrust piece answered with two
    wrong answers that get their own hints and then the right ones, its
    numbers compared with week06_pieces_ref.py for the student's problem; the
-   L16 ball piece predicted and explored; L16's ratio slider (slide 7), which
-   the deck kept from before, still working; progress kept over a reload;
-2. a phone (390 x 844, touch) in portrait and landscape: page view, both
+   L16 ranking piece ranked wrong by the largest stress, then right on the
+   next problem; the L16 ball piece predicted and explored; L16's ratio
+   slider (slide 7), which the deck kept from before, still working;
+   progress kept over a reload;
+2. a phone (390 x 844, touch) in portrait and landscape: page view, all three
    pieces and the ratio slider worked by tapping;
 3. scripts off: every slide reads as one page, answers and fallbacks shown;
 4. offline: no request leaves the local server.
@@ -36,7 +38,7 @@ SEED = 1234
 KEY = "me-en-372-open-course"
 L15 = "weeks/week-06/slides/l15-indeterminate-pre-class.html"
 L16 = "weeks/week-06/slides/l16-von-mises-pre-class.html"
-THRUST_SLIDE, BALL_SLIDE, RATIO_SLIDE = 12, 15, 7
+THRUST_SLIDE, RATIO_SLIDE, RANK_SLIDE, BALL_SLIDE = 12, 7, 8, 16
 external: list[str] = []
 
 
@@ -88,6 +90,25 @@ def tab_to(page, test: str, limit: int = 60):
     raise AssertionError(f"Tab never reached an element where {test}")
 
 
+def key_to(page, test: str):
+    """Like tab_to, but stays put if the focused element already satisfies `test`."""
+    if not page.evaluate(f"(() => {{ const e = document.activeElement; return !!(e && ({test})); }})()"):
+        tab_to(page, test)
+
+
+def rank_keys(page, ranks: dict[int, int]):
+    """Give panel i (0, 1, 2) the rank ranks[i] with the keyboard, panels in page order."""
+    for i in sorted(ranks):
+        key_to(page, f"e.parentElement && e.parentElement.getAttribute('aria-label') === 'Rank of element {'ABC'[i]}'"
+                     f" && e.textContent === '{ranks[i]}'")
+        page.keyboard.press("Enter")
+
+
+def ranks_for(order: list[int]) -> dict[int, int]:
+    """order lists the panels from closest to yielding to farthest; return each panel's rank."""
+    return {panel: k + 1 for k, panel in enumerate(order)}
+
+
 def num(x: float) -> str:
     return f"{x:.4g}"
 
@@ -101,6 +122,10 @@ def retype(page, value: str):
 
 def fmt1(x: float) -> str:
     return f"{x:.1f}".replace("-", "−")
+
+
+def fmt0(x: float) -> str:
+    return f"{x:.0f}".replace("-", "−")
 
 
 def desktop(browser, base: str, shots: Path):
@@ -149,6 +174,43 @@ def desktop(browser, base: str, shots: Path):
     expect(piece).to_contain_text("4. Springs in series")
     page.screenshot(path=str(shots / "week06-desktop-l15-thrust-solution.png"))
 
+    # Ranking (L16): first ranked by the largest stress on each element, which
+    # the generator guarantees is wrong, then the next problem ranked right.
+    page.goto(base + L16 + f"#{RANK_SLIDE}")
+    piece = page.locator('[data-piece="week06-l16-rank"]')
+    expect(piece).to_have_class(re.compile(r"\blive\b"))
+    p = problem("week06-l16-rank")
+    R = ref.rank(p)
+    expect(piece.locator(".read").first).to_contain_text(f"Problem {p}:")
+    for i, q in enumerate(R["states"]):
+        want = f"{'ABC'[i]}: σx = {fmt0(q[0])}, σy = {fmt0(q[1])}, τxy = {fmt0(q[2])} MPa"
+        expect(piece.locator(".read").nth(i + 1)).to_have_text(want)
+    check = piece.get_by_role("button", name="Check my order")
+    assert check.is_disabled(), "Check waits for three different ranks"
+    rank_keys(page, ranks_for(R["bigOrder"]))
+    key_to(page, "e.textContent === 'Check my order'")
+    page.keyboard.press("Enter")
+    fb = piece.locator(".slot[data-slot=controls] .fb")
+    expect(fb).to_contain_text("That ranks them by the largest stress")
+    for i in range(3):
+        place = R["order"].index(i)
+        expect(piece.locator(".fb").nth(i)).to_contain_text(
+            f"σ′ = {R['vm'][i]:.1f} MPa: " + ("closest to yielding", "between", "farthest")[place])
+    assert all(b.is_disabled() for b in piece.locator("[aria-label^='Rank of element'] button").all()), \
+        "ranks lock once checked"
+    assert page.evaluate("location.hash") == f"#{RANK_SLIDE}", "keys in the ranking piece turned the slide"
+    page.screenshot(path=str(shots / "week06-desktop-l16-rank.png"))
+    assert page.evaluate("document.activeElement.textContent") == "Another three", "focus moves on after Check"
+    page.keyboard.press("Enter")
+    R2 = ref.rank(problem("week06-l16-rank", rnd=1))
+    expect(piece.locator(".read").first).to_contain_text(f"Problem {R2['problem']}:")
+    rank_keys(page, ranks_for(R2["order"]))
+    key_to(page, "e.textContent === 'Check my order'")
+    page.keyboard.press("Enter")
+    expect(fb).to_contain_text("Right.")
+    expect(piece).to_contain_text("Right on the first try: 1 of 2.")
+    expect(piece.locator(".badge")).to_be_visible()
+
     # Ball (L16): the depth slider waits for a prediction; "does not yield",
     # then 11 km, then a 200 MPa pull. Keyboard only.
     page.goto(base + L16 + f"#{BALL_SLIDE}")
@@ -187,7 +249,7 @@ def desktop(browser, base: str, shots: Path):
     expect(page.locator('input[name="week06-l16-ball-pred"][value="no"]')).to_be_checked()
     expect(page.locator('[data-piece="week06-l16-ball"] .fb')).to_contain_text("pressure adds the same amount")
     page.keyboard.press("p")
-    expect(page.locator("#progress-panel")).to_contain_text("Interactive pieces done here: 1 of 1")
+    expect(page.locator("#progress-panel")).to_contain_text("Interactive pieces done here: 2 of 2")
     page.keyboard.press("Escape")
     page.goto(base + L15)
     page.keyboard.press("p")
@@ -226,8 +288,19 @@ def phone(browser, base: str, shots: Path):
         q.locator(".step-btn").tap()
         expect(answer).to_be_visible()
 
-        # Ball: tap a prediction, then tap the ends of the sliders.
+        # Ranking: tap the right ranks, then Check.
         page.goto(base + L16)
+        expect(page.locator("html")).to_have_class(re.compile(r"\bdeck-pages\b"))
+        R = ref.rank(problem("week06-l16-rank", seed=4321))
+        piece = page.locator('[data-piece="week06-l16-rank"]')
+        piece.scroll_into_view_if_needed()
+        for i, k in ranks_for(R["order"]).items():
+            piece.get_by_role("group", name=f"Rank of element {'ABC'[i]}").get_by_role("button", name=str(k), exact=True).tap()
+        piece.get_by_role("button", name="Check my order").tap()
+        expect(piece.locator(".slot[data-slot=controls] .fb")).to_contain_text("Right.")
+        page.locator(".slide").nth(RANK_SLIDE - 1).screenshot(path=str(shots / f"week06-phone-{name}-l16-rank.png"))
+
+        # Ball: tap a prediction, then tap the ends of the sliders.
         piece = page.locator('[data-piece="week06-l16-ball"]')
         piece.scroll_into_view_if_needed()
         piece.locator("label", has_text="does not yield").tap()
@@ -260,18 +333,20 @@ def no_scripts(browser, base: str, shots: Path):
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
     offline(ctx, PORT)
     page = ctx.new_page()
-    for deck, n, piece_slide in ((L15, 21, THRUST_SLIDE), (L16, 19, BALL_SLIDE)):
+    for deck, n, piece_slides in ((L15, 21, (THRUST_SLIDE,)), (L16, 20, (RANK_SLIDE, BALL_SLIDE))):
         page.goto(base + deck)
         slides = page.locator(".slide")
         assert slides.count() == n, slides.count()
         for k in range(n):
             assert slides.nth(k).is_visible(), f"{deck}: slide {k + 1} hidden with scripts off"
-        sl = slides.nth(piece_slide - 1)
-        static = sl.locator(".piece-static")
-        static.scroll_into_view_if_needed()
-        assert static.is_visible() and sl.locator(".frag.a").first.is_visible(), "fallback and answer show with scripts off"
-        assert not sl.locator(".live-only").first.is_visible(), "live parts stay hidden with scripts off"
-        sl.screenshot(path=str(shots / f"week06-noscript-{deck.split('/')[-1][:3]}.png"))
+        for piece_slide in piece_slides:
+            sl = slides.nth(piece_slide - 1)
+            static = sl.locator(".piece-static")
+            static.scroll_into_view_if_needed()
+            assert static.is_visible() and sl.locator(".frag.a").first.is_visible(), \
+                "fallback and answer show with scripts off"
+            assert not sl.locator(".live-only").first.is_visible(), "live parts stay hidden with scripts off"
+            sl.screenshot(path=str(shots / f"week06-noscript-{deck.split('/')[-1][:3]}-slide{piece_slide}.png"))
     ctx.close()
 
 

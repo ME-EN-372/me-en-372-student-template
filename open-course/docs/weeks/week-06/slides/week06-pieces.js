@@ -1,7 +1,7 @@
 /* Week 6 interactive pieces for the L15 and L16 presentations.
 
    The top half is pure arithmetic with no page access: the seeded problem
-   generator, the fixed pieces' values and the answer checks.
+   generators, the fixed piece's values and the answer checks.
    checks/check_week06.py runs it under Node for every problem number, 0 to
    9999, and compares each result with checks/week06_pieces_ref.py. The bottom
    half draws the pieces and wires them to ../../../assets/deck/deck.js, which
@@ -24,7 +24,7 @@ function mulberry32(a) {
     return (t ^ (t >>> 14)) >>> 0;
   };
 }
-var SALT = { thrust: 0x7E57 };
+var SALT = { thrust: 0x7E57, rank: 0x5A9C };
 function stream(problem, piece) { return mulberry32((problem * 2654435761 + SALT[piece]) % 4294967296); }
 function pick(r, seq) { return seq[r() % seq.length]; }
 // True when every pair differs by at least pct percent of the larger.
@@ -99,8 +99,44 @@ function ball(hkm, pull) {                       // depth in km, pull in MPa
   return { p: p, s1: s1, s2: s2, s3: s3, vm: vm, n: vm > 0 ? SY / vm : null };
 }
 
+/* Piece: rank three plane stress states by von Mises stress, Shigley
+   Eq. (5-15). Each state is a different kind, drawn in whole MPa: uniaxial,
+   pure shear, equal-sign biaxial, opposite-sign biaxial, or tension with
+   shear. A problem is kept when the three von Mises stresses differ by at
+   least 8 percent (one right order) and ranking by the largest stress
+   component gives a different order. */
+var RANK_KINDS = ["uni", "shear", "same", "opp", "tshear"];
+function rankState(kind, r) {                    // [sigma_x, sigma_y, tau_xy], MPa
+  if (kind === "uni") { var a = 10 * (6 + r() % 11); return [r() % 3 === 0 ? -a : a, 0, 0]; }
+  if (kind === "shear") return [0, 0, 10 * (4 + r() % 7)];
+  if (kind === "same") { var b = 10 * (8 + r() % 9); return [b, 10 * (4 + r() % (b / 10 - 3)), 0]; }
+  if (kind === "opp") return [10 * (4 + r() % 9), -10 * (4 + r() % 9), 0];
+  return [10 * (4 + r() % 9), 0, 10 * (2 + r() % 7)];
+}
+function vonMises(sx, sy, txy) { return Math.sqrt(sx * sx - sx * sy + sy * sy + 3 * txy * txy); }
+function sigma1(sx, sy, txy) { var h = (sx - sy) / 2; return (sx + sy) / 2 + Math.sqrt(h * h + txy * txy); }
+function orderBy(v) { return [0, 1, 2].sort(function (i, j) { return v[j] - v[i]; }); }
+function rank(p) {
+  var r = stream(p, "rank");
+  for (var tries = 1; tries < 200; tries++) {
+    var rem = RANK_KINDS.slice(), kinds = [];
+    for (var i = 0; i < 3; i++) kinds.push(rem.splice(r() % rem.length, 1)[0]);
+    var states = kinds.map(function (k) { return rankState(k, r); });
+    var vm = states.map(function (q) { return vonMises(q[0], q[1], q[2]); });
+    var big = states.map(function (q) { return Math.max(Math.abs(q[0]), Math.abs(q[1]), Math.abs(q[2])); });
+    var s1 = states.map(function (q) { return sigma1(q[0], q[1], q[2]); });
+    var bigDistinct = big[0] !== big[1] && big[0] !== big[2] && big[1] !== big[2];
+    if (separated(vm, 8) && bigDistinct && orderBy(big).join() !== orderBy(vm).join()) {
+      var s1Distinct = Math.abs(s1[0] - s1[1]) >= 1 && Math.abs(s1[0] - s1[2]) >= 1 && Math.abs(s1[1] - s1[2]) >= 1;
+      return { problem: p, tries: tries, kinds: kinds, states: states, vm: vm, big: big, s1: s1,
+               order: orderBy(vm), bigOrder: orderBy(big), s1Order: s1Distinct ? orderBy(s1) : null };
+    }
+  }
+  throw new Error("rank: no problem for " + p);
+}
+
 var W6 = { mulberry32: mulberry32, stream: stream, thrustValues: thrustValues, thrust: thrust, ball: ball,
-           ALPHA: ALPHA, E_STEEL: E_STEEL, RHO: RHO, G: G, SY: SY };
+           rank: rank, vonMises: vonMises, ALPHA: ALPHA, E_STEEL: E_STEEL, RHO: RHO, G: G, SY: SY };
 if (typeof module !== "undefined" && module.exports) module.exports = W6;
 global.W6 = W6;
 if (typeof document === "undefined" || !global.Deck) return;
@@ -441,6 +477,134 @@ Deck.piece("week06-l16-ball", function (api) {
   depth.inp.addEventListener("input", function () { st.h = parseInt(depth.inp.value, 10); api.save(); update(); });
   pull.inp.addEventListener("input", function () { st.pull = parseInt(pull.inp.value, 10); api.save(); update(); });
   unlock(); update();
+});
+
+/* A stress element with sigma_x, sigma_y and tau_xy drawn on its faces. */
+function drawElement(svg, q) {
+  clear(svg);
+  svg.setAttribute("viewBox", "0 0 180 160");
+  var x0 = 60, y0 = 50, w = 60;
+  svgEl("rect", { x: x0, y: y0, width: w, height: w, fill: "#f0f3f8", stroke: INK, "stroke-width": 2 }, svg);
+  function arrow(xa, ya, xb, yb, color) {
+    var dx = xb - xa, dy = yb - ya, L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L;
+    svgEl("line", { x1: xa, y1: ya, x2: xb - ux * 7, y2: yb - uy * 7, stroke: color, "stroke-width": 3 }, svg);
+    svgEl("path", { d: "M" + xb + " " + yb + " l" + (-ux * 10 - uy * 5) + " " + (-uy * 10 + ux * 5) + " l" + (uy * 10) + " " + (-ux * 10) + " Z", fill: color }, svg);
+  }
+  function normal(v, horizontal) {
+    if (!v) return;
+    var L = 12 + 26 * Math.abs(v) / 160, out = v > 0;
+    [-1, 1].forEach(function (sg) {
+      if (horizontal) {
+        var xf = sg > 0 ? x0 + w + 2 : x0 - 2, y = y0 + w / 2;
+        if (out) arrow(xf, y, xf + sg * L, y, RED); else arrow(xf + sg * L, y, xf, y, RED);
+      } else {
+        var yf = sg > 0 ? y0 - 2 : y0 + w + 2, x = x0 + w / 2;
+        if (out) arrow(x, yf, x, yf - sg * L, RED); else arrow(x, yf - sg * L, x, yf, RED);
+      }
+    });
+  }
+  normal(q[0], true);
+  normal(q[1], false);
+  if (q[2]) {   // positive tau_xy: up on the +x face, right on the +y face, and opposite on the others
+    var o = 7, a = 12, b = w - 12;
+    arrow(x0 + w + o, y0 + b, x0 + w + o, y0 + a, BLUE);
+    arrow(x0 - o, y0 + a, x0 - o, y0 + b, BLUE);
+    arrow(x0 + a, y0 - o, x0 + b, y0 - o, BLUE);
+    arrow(x0 + b, y0 + w + o, x0 + a, y0 + w + o, BLUE);
+  }
+}
+
+Deck.piece("week06-l16-rank", function (api) {
+  var fig = api.slot("figure"), ctl = api.slot("controls"), st = api.state;
+  var head = el("p", { "class": "read" });
+  var row = el("div", { style: "display:flex;gap:10px" });
+  fig.appendChild(head); fig.appendChild(row);
+  var check = el("button", { type: "button", "class": "primary" }, "Check my order");
+  var fb = el("p", { "class": "fb", "aria-live": "polite" });
+  var foot = el("div", { "class": "row" });
+  var again = el("button", { type: "button" }, "Another three");
+  var badge = el("span", { "class": "badge" }, "Done");
+  var count = el("span", { "class": "small" });
+  [again, badge, count].forEach(function (n) { foot.appendChild(n); });
+  [check, fb, foot].forEach(function (n) { ctl.appendChild(n); });
+  var R, panels = [], NAMES = ["A", "B", "C"];
+  for (var i = 0; i < 3; i++) (function (i) {
+    var box = el("div", { style: "flex:1 1 0;border:1.5px solid #d8dde8;border-radius:10px;padding:6px 8px;background:#fff;display:grid;gap:5px;align-content:start" });
+    var svg = svgEl("svg", { role: "img" });
+    svg.style.width = "100%"; svg.style.maxHeight = "150px"; svg.style.flex = "none";
+    var vals = el("p", { "class": "read" });
+    var pick = el("div", { "class": "choices", role: "group" });
+    var buttons = [1, 2, 3].map(function (k) {
+      var b = el("button", { type: "button", "aria-pressed": "false" }, String(k));
+      b.addEventListener("click", function () { choose(i, k); });
+      pick.appendChild(b);
+      return b;
+    });
+    var result = el("p", { "class": "fb" });
+    [svg, vals, pick, result].forEach(function (n) { box.appendChild(n); });
+    row.appendChild(box);
+    panels.push({ svg: svg, vals: vals, pick: pick, buttons: buttons, result: result });
+  })(i);
+  function choose(i, k) {
+    if (st.committed) return;
+    var j = st.ranks.indexOf(k);
+    if (j >= 0 && j !== i) st.ranks[j] = st.ranks[i];   // swap, so each rank is used once
+    st.ranks[i] = k;
+    api.save(); render();
+  }
+  function complete() { return st.ranks.slice().sort().join() === "1,2,3"; }
+  function render() {
+    panels.forEach(function (pn, i) {
+      pn.buttons.forEach(function (b, k) {
+        var on = st.ranks[i] === k + 1;
+        b.classList.toggle("picked", on); b.setAttribute("aria-pressed", String(on));
+        b.disabled = !!st.committed;
+      });
+      if (st.committed) {
+        var place = R.order.indexOf(i) + 1, ok = place === st.ranks[i];
+        pn.result.innerHTML = "σ′ = " + fmt(R.vm[i], 1) + " MPa: " + (place === 1 ? "closest to yielding" : place === 3 ? "farthest" : "between");
+        pn.result.className = "fb " + (ok ? "ok" : "no");
+      } else { pn.result.textContent = ""; pn.result.className = "fb"; }
+    });
+    check.disabled = !complete() || !!st.committed;
+    var tried = Object.keys(st.first || {}), right = tried.filter(function (k) { return st.first[k]; }).length;
+    count.textContent = tried.length ? "Right on the first try: " + right + " of " + tried.length + "." : "";
+  }
+  function setup() {
+    var p = api.problem();
+    R = rank(p);
+    if (st.problem !== p) { st.problem = p; st.ranks = [0, 0, 0]; st.committed = false; st.fb = ""; st.ok = null; api.save(); }
+    head.textContent = "Problem " + p + ": three points in the same steel. Rank them 1 (closest to yielding) to 3 (farthest).";
+    panels.forEach(function (pn, i) {
+      var q = R.states[i];
+      drawElement(pn.svg, q);
+      pn.svg.setAttribute("aria-label", "Element " + NAMES[i] + ": sigma x " + q[0] + " MPa, sigma y " + q[1] + " MPa, tau x y " + q[2] + " MPa");
+      pn.vals.innerHTML = "<b>" + NAMES[i] + "</b>: σ<sub>x</sub> = " + fmt(q[0], 0) + ", σ<sub>y</sub> = " + fmt(q[1], 0) +
+        ", τ<sub>xy</sub> = " + fmt(q[2], 0) + " MPa";
+      pn.pick.setAttribute("aria-label", "Rank of element " + NAMES[i]);
+    });
+    setFb(fb, st.committed ? st.ok : null, st.committed ? st.fb : "Rank all three, then check.");
+    render();
+  }
+  check.addEventListener("click", function () {
+    if (!complete() || st.committed) return;
+    var mine = [0, 1, 2].sort(function (a, b) { return st.ranks[a] - st.ranks[b]; }).join();
+    var right = mine === R.order.join(), t;
+    if (right) t = "Right. Each element's von Mises stress is now under it.";
+    else if (mine === R.bigOrder.join()) t = "That ranks them by the largest stress on each element. In σ′ a shear stress enters as 3τ<sub>xy</sub><sup>2</sup>, so pure shear τ gives σ′&nbsp;=&nbsp;1.73τ, and two normal stresses partly cancel when they have the same sign and add when they do not. The values are now under each element.";
+    else if (R.s1Order && mine === R.s1Order.join()) t = "That ranks them by the largest principal stress, σ<sub>1</sub>. σ′ measures the spread between the principal stresses, so shear or a compressive stress raises it. The values are now under each element.";
+    else t = "Not this order. Work σ′ for each element from its components, Eq. (5-15); the values are now under each one.";
+    st.first = st.first || {};
+    if (!(st.problem in st.first)) st.first[st.problem] = right;
+    st.committed = true; st.ok = right; st.fb = t;
+    if (right && st.first[st.problem]) api.done();
+    api.save();
+    setFb(fb, right, t);
+    render();
+    again.focus();                                   // Check is now disabled; keep the keyboard in the piece
+  });
+  again.addEventListener("click", function () { api.nextProblem(); api.save(); setup(); panels[0].buttons[0].focus(); });
+  setup();
 });
 
 })(typeof window !== "undefined" ? window : globalThis);

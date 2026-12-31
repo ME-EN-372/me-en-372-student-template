@@ -6,8 +6,12 @@ states them; for all 10,000 problem numbers of the seeded thrust piece, that
 the problem is sensible and elastic, that its answer is right a second way
 (compatibility, an independent closed form, the rigid limit), that there is
 one right answer, and that every wrong answer a hint names is clear of it;
-the ball piece at every slider position against a second formula; and the
-JavaScript (run under Node) against week06_pieces_ref.py, to the last digit.
+the ball piece at every slider position against a second formula; for all
+10,000 problems of the seeded ranking piece, each von Mises stress a second
+way (the principal stresses as eigenvalues of the stress tensor, then
+Eq. 5-12), one right order, and a ranking by the largest stress that is
+always wrong; and the JavaScript (run under Node) against
+week06_pieces_ref.py, to the last digit.
 """
 from __future__ import annotations
 
@@ -16,6 +20,8 @@ import math
 import shutil
 import subprocess
 from pathlib import Path
+
+import numpy as np
 
 import week06_pieces_ref as ref
 
@@ -124,6 +130,44 @@ def run(check, second, rows):
     second("Thrust piece: largest rigid-housing stress under 100 MPa (370 MPa yield)", float(worst_rigid_stress < 100), 1.0)
     second("Thrust piece: most redraws any problem needed is under 200", float(most_tries < 200), 1.0)
 
+    # ------------------------------------------------ the ranking piece, problems 0 to 9999
+    d16 = (WEEK / D16).read_text(encoding="utf-8")
+    eq515 = r"\sigma' = \sqrt{\sigma_x^2 - \sigma_x \sigma_y + \sigma_y^2 + 3\tau_{xy}^2}"
+    second("Ranking piece: its slide writes sigma' as the deck's Eq. (5-15) does", float(
+        d16.count(eq515) >= 2 and "Eq. (5-15)</a>" in d16 and "Eq. (5-15)" in (WEEK / PIECES).read_text(encoding="utf-8")), 1.0)
+    shape = {"uni": lambda q: q[0] != 0 and q[1] == 0 and q[2] == 0,          # one normal stress
+             "shear": lambda q: q[0] == 0 and q[1] == 0 and q[2] > 0,         # pure shear
+             "same": lambda q: q[0] >= q[1] > 0 and q[2] == 0,                # two of the same sign
+             "opp": lambda q: q[0] > 0 > q[1] and q[2] == 0,                  # two of opposite sign
+             "tshear": lambda q: q[0] > 0 and q[1] == 0 and q[2] > 0}         # a shaft's surface
+    bad, most_tries, worst = 0, 0, 0.0
+    for p in range(10000):
+        R = ref.rank(p)
+        most_tries = max(most_tries, R["tries"])
+        ok = len(set(R["kinds"])) == 3 and all(k in shape for k in R["kinds"])
+        vm2, s1_2 = [], []
+        for k, q in zip(R["kinds"], R["states"]):
+            ok = ok and k in shape and shape[k](q) and all(isinstance(v, int) and v % 10 == 0 and abs(v) <= 160 for v in q)
+            # Second way: the principal stresses as eigenvalues of the 3 x 3 stress tensor, then Eq. (5-12).
+            e3, e2, e1 = sorted(np.linalg.eigvalsh(np.array([[q[0], q[2], 0.0], [q[2], q[1], 0.0], [0.0, 0.0, 0.0]])))
+            vm2.append(math.sqrt(((e1 - e2) ** 2 + (e2 - e3) ** 2 + (e3 - e1) ** 2) / 2))
+            s1_2.append(e1)
+        worst = max(worst, max(vm2))
+        big2 = [max(abs(v) for v in q) for q in R["states"]]
+        down = lambda v: sorted(range(3), key=lambda i: -v[i])                 # noqa: E731
+        s1_apart = all(abs(s1_2[i] - s1_2[j]) >= 1 for i, j in ((0, 1), (0, 2), (1, 2)))
+        ok = (ok and all(rel(a, b) < 1e-9 for a, b in zip(R["vm"], vm2))
+              and all(abs(a - b) < 1e-9 for a, b in zip(R["s1"], s1_2))
+              and clear_of_each_other(vm2, 0.08)                                # one right order, 8 percent apart
+              and R["order"] == down(vm2)
+              and len(set(big2)) == 3 and R["big"] == big2
+              and R["bigOrder"] == down(big2) and R["bigOrder"] != R["order"]   # the largest stress misleads
+              and (R["s1Order"] == down(s1_2) if s1_apart else R["s1Order"] is None))
+        bad += not ok
+    second("Ranking piece: problems 0 to 9999 failing a check", bad, 0)
+    second("Ranking piece: largest sigma' in any problem under S_y = 370 MPa", float(worst < ref.SY), 1.0)
+    second("Ranking piece: most redraws any problem needed is under 200", float(most_tries < 200), 1.0)
+
     # ------------------------------------------------ JavaScript against Python
     node = shutil.which("node")
     if node is None:
@@ -132,10 +176,12 @@ def run(check, second, rows):
     js = json.loads(subprocess.run([node, str(WEEK / "checks" / "dump_pieces.js")], capture_output=True,
                                    text=True, check=True).stdout)
     diff_thrust = sum(not same(js["thrust"][p], ref.thrust(p)) for p in range(10000))
+    diff_rank = sum(not same(js["rank"][p], ref.rank(p)) for p in range(10000))
     diff_ball = sum(not same(js["ball"][f"{h},{u}"], ref.ball(h / 2, 10 * u)) for h in range(23) for u in range(41))
     diff_fixed = int(not same(js["example"], ref.thrust_values(40, 400, 30, 100000)))
     diff_fixed += int(not same(js["constants"], {"ALPHA": ref.ALPHA, "E_STEEL": ref.E_STEEL, "RHO": ref.RHO,
                                                   "G": ref.G, "SY": ref.SY}))
     second("Thrust piece: problems where JavaScript and Python differ", diff_thrust, 0)
+    second("Ranking piece: problems where they differ", diff_rank, 0)
     second("Ball piece: slider positions where they differ", diff_ball, 0)
     second("Week 6 pieces: constants and the Example 1 values where they differ", diff_fixed, 0)

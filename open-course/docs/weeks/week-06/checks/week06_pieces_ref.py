@@ -11,7 +11,7 @@ import math
 from itertools import combinations
 
 M32 = 0xFFFFFFFF
-SALT = {"thrust": 0x7E57}
+SALT = {"thrust": 0x7E57, "rank": 0x5A9C}
 ALPHA, E_STEEL = 12e-6, 207000          # per degree C, MPa: the values L15 states
 RHO, G, SY = 1025, 9.81, 370            # kg/m^3, m/s^2, MPa: the values L16 states
 
@@ -96,3 +96,55 @@ def ball(hkm: float, pull: float) -> dict:
     s1, s2, s3 = pull - p, -p, -p
     vm = math.sqrt(((s1 - s2) * (s1 - s2) + (s2 - s3) * (s2 - s3) + (s3 - s1) * (s3 - s1)) / 2)
     return {"p": p, "s1": s1, "s2": s2, "s3": s3, "vm": vm, "n": SY / vm if vm > 0 else None}
+
+
+RANK_KINDS = ["uni", "shear", "same", "opp", "tshear"]
+
+
+def rank_state(kind: str, r) -> list:
+    """[sigma_x, sigma_y, tau_xy] in MPa, drawn in the same order as the JavaScript."""
+    if kind == "uni":
+        a = 10 * (6 + r() % 11)
+        return [-a if r() % 3 == 0 else a, 0, 0]
+    if kind == "shear":
+        return [0, 0, 10 * (4 + r() % 7)]
+    if kind == "same":
+        b = 10 * (8 + r() % 9)
+        return [b, 10 * (4 + r() % (b // 10 - 3)), 0]
+    if kind == "opp":
+        sx = 10 * (4 + r() % 9)
+        return [sx, -10 * (4 + r() % 9), 0]
+    sx = 10 * (4 + r() % 9)
+    return [sx, 0, 10 * (2 + r() % 7)]
+
+
+def von_mises(sx, sy, txy) -> float:
+    """Shigley Eq. (5-15)."""
+    return math.sqrt(sx * sx - sx * sy + sy * sy + 3 * txy * txy)
+
+
+def sigma1(sx, sy, txy) -> float:
+    h = (sx - sy) / 2
+    return (sx + sy) / 2 + math.sqrt(h * h + txy * txy)
+
+
+def order_by(v) -> list:
+    return sorted(range(3), key=lambda i: -v[i])
+
+
+def rank(p: int) -> dict:
+    r = stream(p, "rank")
+    for tries in range(1, 200):
+        rem, kinds = RANK_KINDS[:], []
+        for _ in range(3):
+            kinds.append(rem.pop(r() % len(rem)))
+        states = [rank_state(k, r) for k in kinds]
+        vm = [von_mises(*q) for q in states]
+        big = [max(abs(q[0]), abs(q[1]), abs(q[2])) for q in states]
+        s1 = [sigma1(*q) for q in states]
+        big_distinct = big[0] != big[1] and big[0] != big[2] and big[1] != big[2]
+        if separated(vm, 8) and big_distinct and order_by(big) != order_by(vm):
+            s1_distinct = all(abs(s1[i] - s1[j]) >= 1 for i, j in ((0, 1), (0, 2), (1, 2)))
+            return {"problem": p, "tries": tries, "kinds": kinds, "states": states, "vm": vm, "big": big, "s1": s1,
+                    "order": order_by(vm), "bigOrder": order_by(big), "s1Order": order_by(s1) if s1_distinct else None}
+    raise RuntimeError(f"rank: no problem for {p}")
