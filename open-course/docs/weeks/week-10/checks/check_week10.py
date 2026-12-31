@@ -449,6 +449,116 @@ check("P4 peak fillet stress (MPa)", KEY, r"$K_f\sigma_{\max} = 249.4$ MPa", 249
 second("P4 n_f from the load line equals Goodman", sm8_lim / sm8, nf8_999, 1e-9)
 second("P4 fillet stays elastic", float(Kf8 * smax8 < Sy8), 1.0)
 
+# ---------------------------------------------- L26 presentation
+D26 = "slides/l26-reliability-pre-class.html"
+mu_clip, sd_clip = math.log10(14), 0.12
+z10 = norm.ppf(0.10)
+logN10 = mu_clip + z10 * sd_clip
+check("D26 clips: mean of log N", D26, r"\(\mu = \log_{10} 14 = 1.146\)", 1.146, mu_clip, 3)
+check("D26 z for 10 percent", D26, r"\(\Phi(z) = 0.10 \;\Rightarrow\; z = -1.282\)", -1.282, z10, 3)
+check("D26 log N at 10 percent", D26, r"\(\log_{10} N = 1.146 - 1.282(0.12) = 0.992\)", 0.992, logN10, 3)
+check("D26 N at 10 percent (cycles)", D26, r"\(N = 10^{0.992} = 9.8\)", 9.8, 10**logN10, 1)
+check("D26 carabiner z", D26, r"\(z = \dfrac{30 - 33}{1} = -3\)", -3, (30 - 33) / 1, 0)
+check("D26 carabiner p_f", D26, r"\(p_f = \Phi(-3) = 0.00135\)", 0.00135, norm.cdf(-3), 5)
+check("D26 carabiner 1 in", D26, "About 1 in 741: out of 100", 741, 1 / norm.cdf(-3), 0)
+check("D26 k_e at 99 percent", D26, r"\(= 1 - 0.08(2.326) = 0.814\)", 0.814, ke(0.99), 3)
+check("D26 99 percent cost (percent of S_e)", D26, "99 percent costs 18.6 percent", 18.6,
+      (1 - TABLE_6_4[0.99]) * 100, 1)
+check("D26 S-N limit at 99 percent (MPa)", D26, "and 166 at 99 percent", 166, TABLE_6_4[0.99] * 204, 0)
+check("D26 sign arm n_f at 99.9 percent", D26, r"\(n_f = 2.24\), down from 2.70", 2.24, nf999_2, 2)
+check("D26 sign arm n_f at 50 percent", D26, r"\(n_f = 2.24\), down from 2.70", 2.70, nf50_2, 2)
+zD, pfD = interference(400, 40, 300, 30)
+check("D26 interference margin sd (MPa)", D26, r"\sqrt{40^2 + 30^2} = 50\)", 50, math.hypot(40, 30), 0)
+check("D26 interference z", D26, r"-\dfrac{100}{50} = -2.00\)", -2.00, zD, 2)
+check("D26 interference R", D26, r"\(R = 1 - \Phi(z) = 1 - 0.023 = 0.977\)", 0.977, 1 - pfD, 3)
+check("D26 interference failures (percent)", D26, "2.3 percent of parts fail", 2.3, pfD * 100, 1)
+check("D26 slider start R", D26, r'<b id="rel-r">0.9772</b>', 0.9772, 1 - pfD, 4)
+check("D26 slider start per million", D26, r'<b id="rel-ppm">22,750</b>', 22750, pfD * 1e6, 0)
+zH, pfH = interference(400, 20, 300, 15)
+check("D26 halved spreads z", D26, r"\(z\) goes to \(-4.00\)", -4.00, zH, 2)
+check("D26 halved spreads R", D26, r"and \(R\) to 0.99997", 0.99997, 1 - pfH, 5)
+check("D26 halved spreads per million", D26, "0.99997: 32 failures per million", 32, pfH * 1e6, 0)
+check("D26 design factor at z = -2", D26, r"<p>1.33, the same ratio of means", 1.33,
+      design_factor(-2.0, 0.10, 0.10), 2)
+check("D26 design factor at R = 0.999", D26, r"\(z = -3.09\) and \(\bar n = 1.58\)", 1.58,
+      design_factor(norm.ppf(0.001), 0.10, 0.10), 2)
+check("D26 lug studs", D26, r"= 0.9999^{20} = 0.9980\)", 0.9980, 0.9999**20, 4)
+check("D26 lug studs per million cars", D26, "About 2000 cars in a million", 2000,
+      (1 - 0.9999**20) * 1e6, -1)
+check("D26 each stud needs", D26, r"\(0.9999^{1/20} = 0.999995\)", 0.999995, 0.9999**(1 / 20), 6)
+check("D26 Challenger answer, engineers (percent)", D26, "About 22 percent from the engineers", 22,
+      (1 - 0.99**25) * 100, 0)
+check("D26 Challenger answer, management (percent)", D26, "and 0.025 percent from management", 0.025,
+      (1 - (1 - 1e-5)**25) * 100, 3)
+check("D26 Challenger, engineers", D26, r"\(1 - (1 - 0.01)^{25} = 0.22\)", 0.22, 1 - 0.99**25, 2)
+check("D26 Challenger, management", D26, r"\(1 - (1 - 10^{-5})^{25} = 0.00025\)", 0.00025,
+      1 - (1 - 1e-5)**25, 5)
+check("D26 Challenger, flown", D26, "about 1 in 68 per flight", 68, 135 / 2, 0)
+
+# ---------------------------------------------- L27 presentation
+D27 = "slides/l27-pressure-vessels-pre-class.html"
+pc, dc, tc, Ea, nua = 0.30, 66.0, 0.10, 71700.0, 0.333
+stc, slc = pc * dc / (2 * tc), pc * dc / (4 * tc)
+check("D27 can hoop (MPa)", D27, r"\dfrac{0.30(66)}{2(0.10)} = 99\ \text{MPa}", 99, stc, 0)
+check("D27 can longitudinal (MPa)", D27, r"\(\sigma_l = \dfrac{p\,d_i}{4t} = 49.5\ \text{MPa}\)", 49.5, slc, 1)
+check("D27 can d_i/t", D27, r"because \(d_i/t = 660\)", 660, dc / tc, 0)
+check("D27 can pressure (psi)", D27, "(about 44 psi)", 44, pc * 145.0377, 0)
+check("D27 can hoop strain (microstrain, 3 figures)", D27, r"{71\,700} = 1150 \times 10^{-6}", 1150,
+      (stc - nua * slc) / Ea * 1e6, -1)
+check("D27 can axial strain (microstrain)", D27, r"{71\,700} = 231 \times 10^{-6}", 231,
+      (slc - nua * stc) / Ea * 1e6, 0)
+check("D27 option (c), sigma_t/E (microstrain, 3 figures)", D27, "or (c) 1380 microstrain", 1380,
+      stc / Ea * 1e6, -1)
+check("D27 strain ratio", D27, "The strain ratio is 5 to 1", 5, (stc - nua * slc) / (slc - nua * stc), 0)
+for ratio, txt, val in ((10, r"is 5.0 percent below the exact bore stress", 5.0),
+                        (20, "at 20, 2.5 percent", 2.5)):
+    exact_r = lame(1.0, 0, ratio, ratio + 1, ratio)[0]
+    check(f"D27 thin-wall error at r_i/t = {ratio} (percent)", D27, txt, val, (1 - ratio / exact_r) * 100, 1)
+check("D27 can r_i/t", D27, r"The can, at \(r_i/t = 330\)", 330, dc / 2 / tc, 0)
+check("D27 bucket cylinder bore (MPa)", D27, "Too low: 50 MPa against 61.7 MPa at the bore, 19 percent", 61.7, st_b, 1)
+check("D27 bucket cylinder gap (percent)", D27, "Too low: 50 MPa against 61.7 MPa at the bore, 19 percent", 19,
+      (1 - thin_av / st_b) * 100, 0)
+check("D27 bucket cylinder, finite element value (MPa)", D27, "reports 61.7 MPa at the bore", 61.7, st_b, 1)
+
+# ---------------------------------------------- L28 presentation
+D28 = "slides/l28-thick-walled-cylinders-pre-class.html"
+check("D28 cooker r/t", D28, r"at \(r/t \approx 37\)", 37, 110 / 3, 0)
+check("D28 cooker hoop (MPa)", D28, r"\(\sigma_t = pr/t \approx 3.7\) MPa", 3.7, 0.1 * 110 / 3, 1)
+check("D28 boom constant (MPa)", D28, r"= \dfrac{40^2(30)}{60^2 - 40^2} = 24.0\ \text{MPa}", 24.0, A3, 1)
+check("D28 boom hoop at bore (MPa)", D28, r"\(\sigma_t = 24.0(1 + 2.25) = 78.0\)", 78.0, st3, 1)
+check("D28 boom hoop outside (MPa)", D28, r"At the outside, \(\sigma_t = 48.0\) MPa", 48.0, st3o, 1)
+check("D28 boom longitudinal (MPa)", D28, r"{r_o^2 - r_i^2} = 24.0\ \text{MPa}\)</div>", 24.0, sl3, 1)
+check("D28 boom von Mises (MPa)", D28, r"(\sigma_3 - \sigma_1)^2}{2}} = 93.5\ \text{MPa}", 93.5, vm3_, 1)
+check("D28 boom n", D28, r"\dfrac{490}{93.5} = 5.2\)", 5.2, Sy3 / vm3_, 1)
+check("D28 thin hoop (MPa)", D28, r"\(= \dfrac{30(80 + 20)}{2(20)} = 75.0\ \text{MPa}\)", 75.0, st3_thin, 1)
+check("D28 thin longitudinal (MPa)", D28, r"\(\sigma_l = pd_i/(4t) = 30.0\) MPa", 30.0, sl3_thin, 1)
+check("D28 thin von Mises (MPa)", D28, "stress is 65.4 MPa, 30 percent low", 65.4, vm3_thin, 1)
+check("D28 thin n", D28, "would read 7.5 instead of 5.2", 7.5, Sy3 / vm3_thin, 1)
+st10l, sr10l = lame(1.0, 0, 10, 11, 10)
+vm10l = vm3(st10l, sr10l, sigma_l(1.0, 0, 10, 11))
+vm10t = vm2(1.0 * 21 / 2, 1.0 * 20 / 4)
+check("D28 slider r_i/t = 10, hoop (percent)", D28, "The hoop stress is within 0.2 percent", 0.2,
+      (1 - 10.5 / st10l) * 100, 1)
+check("D28 slider r_i/t = 10, von Mises (percent)", D28, "still 9 percent low", 9, (1 - vm10t / vm10l) * 100, 0)
+st_ext, _ = lame(0, 30.0, ri3, ro3, ri3)
+st_exto, _ = lame(0, 30.0, ri3, ro3, ro3)
+check("D28 external, bore (MPa)", D28, r"= -\dfrac{2(30)(60^2)}{60^2 - 40^2} = -108\ \text{MPa}", -108, st_ext, 0)
+check("D28 external, outside (MPa)", D28, r"against \(-78\) MPa", -78, st_exto, 0)
+check("D28 limit pressure for 1040 CD (MPa)", D28, "283 MPa for 1040 cold-drawn steel", 283,
+      Sy3 / math.sqrt(3), 0)
+
+
+def vm_bore_over_p(k):
+    st, sr = lame(1.0, 0, 1.0, k, 1.0)
+    return vm3(st, sr, sigma_l(1.0, 0, 1.0, k))
+
+
+check("D28 von Mises at r_o/r_i = 1.5 (times p_i)", D28, r"from \(3.12\,p_i\)", 3.12, vm_bore_over_p(1.5), 2)
+check("D28 von Mises at r_o/r_i = 3 (times p_i)", D28, r"to \(1.95\,p_i\)", 1.95, vm_bore_over_p(3.0), 2)
+check("D28 vacuum tank hoop (MPa)", D28, r"= -\dfrac{0.101(1506)}{11} = -13.8\ \text{MPa}", -13.8,
+      -0.101 * 1506 / 11, 1)
+check("D28 vacuum tank r/t", D28, r"At \(r/t \approx 137\)", 137, 1506 / 11, 0)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<38} {'written':>10} {'computed':>12}  result")

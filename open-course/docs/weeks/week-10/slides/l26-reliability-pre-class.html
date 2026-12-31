@@ -127,7 +127,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Reliability: strength and stress as distributions, not single numbers</h1>
-  <p class="sub">ME EN 372, Lecture 26, pre-class for Monday, November 2</p>
+  <p class="sub">ME EN 372, Lecture 26, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <path d="M20 160 H370" stroke="#14203f" stroke-width="3"/>
@@ -164,7 +164,7 @@ a{color:inherit}
         <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-counts-step2.png" alt="24 dots, one per clip, spread from 8 to 25 cycles">
         <img class="frag" data-step="3" src="../../../assets/figures/l26-deck-counts-step3.png" alt="The 24 counts: the shortest life 8 cycles, the longest 25">
       </div></div>
-      <p class="mini">Illustrative counts, like the class tally from Monday, October 19.</p>
+      <p class="mini">Illustrative counts for 24 clips.</p>
     </div>
     <div class="col narrow">
       <div class="media-card dark" style="flex:0 0 200px">
@@ -215,7 +215,7 @@ a{color:inherit}
       </div>
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(z = \dfrac{x - \mu}{\hat\sigma}\)</div>
-        <p class="gloss">\(z\): standard normal variable, how many standard deviations \(x\) sits from the mean. \(\Phi(z)\): the area to the left of \(z\), tabulated in Shigley Table A-10.</p>
+        <p class="gloss">\(z\): standard normal variable, how many standard deviations \(x\) sits from the mean. \(\Phi(z)\): the area to the left of \(z\), from a normal table, a spreadsheet or Python.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Shigley Section 1-12, p. 18</a></p>
       </div>
       <div class="frag card" data-step="2"><p>The clips: \(\mu = \log_{10} 14 = 1.146\) and \(\hat\sigma = 0.12\). Half the area lies left of the mean, so half the clips have failed by 14 cycles.</p></div>
@@ -301,7 +301,7 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l26-deck-sn-step1.png" alt="The S-N curve of the Lecture 24 keyseat shaft, flattening at 204 megapascals">
+        <img src="../../../assets/figures/l26-deck-sn-step1.png" alt="An S-N curve for a steel part, flattening at an endurance limit of 204 megapascals">
         <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-sn-step2.png" alt="A scatter band around the curve: half the specimens fall below it">
         <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-sn-step3.png" alt="A second curve, lower, with the reliability factor 0.814">
         <img class="frag" data-step="3" src="../../../assets/figures/l26-deck-sn-step4.png" alt="The endurance limit is 204 megapascals at 50 percent reliability and 166 at 99 percent">
@@ -313,7 +313,7 @@ a{color:inherit}
         <div class="eq">\(k_e = 1 - 0.08\,z_a\)</div>
         <div class="eq small">\(= 1 - 0.08(2.326) = 0.814\)</div>
         <p class="gloss">\(k_e\): reliability factor, the Marin factor set to 1 so far. \(z_a\): standard normal variable for the reliability asked for. 0.08: the scatter in \(S_e\), about 8 percent of its mean.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/26[data-uuid-45fb686d6e2d4f3b844e1f8b4879e98e]/12[data-uuid-54a79d56c1a845f68671acb9e2d3e920]/2[data-uuid-dc081fbb4e134e5787cc39ec62731f62]/2[data-uuid-3e7ec3410249428abe10dcce65f4b99e]/2/2/4[data-uuid-cabbb6f3fb1546c389bbea13651608b8]">Shigley Section 6-9, Eq. (6-28) and Table 6-4, p. 329</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/26[data-uuid-45fb686d6e2d4f3b844e1f8b4879e98e]/12[data-uuid-54a79d56c1a845f68671acb9e2d3e920]/2[data-uuid-dc081fbb4e134e5787cc39ec62731f62]/2[data-uuid-3e7ec3410249428abe10dcce65f4b99e]/2/2/4[data-uuid-cabbb6f3fb1546c389bbea13651608b8]">Shigley Section 6-9 and Table 6-4, p. 329</a></p>
       </div>
       <div class="frag a" data-step="3"><p>Down. The reliability factor reduces the endurance limit, trading strength for better survival odds: 99 percent costs 18.6 percent of \(S_e\).</p></div>
       <p class="frag mini" data-step="3">Table 6-4: 50%, 1.000; 90%, 0.897; 95%, 0.868; 99%, 0.814; 99.9%, 0.753.</p>
@@ -322,28 +322,28 @@ a{color:inherit}
 </section>
 
 <!-- 10 -->
-<section class="slide" data-menu="The keyseat at 99 percent">
-  <h2>At 99 percent reliability, the Lecture 24 keyseat margin falls from 1.51 to 1.30</h2>
+<section class="slide" data-menu="A sign arm at 99.9 percent">
+  <h2>At 99.9 percent reliability, a sign arm's fatigue factor of safety falls from 2.70 to 2.24</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l26-deck-goodman-step1.png" alt="Goodman line from 204 megapascals to 630 megapascals, with the keyseat stress point below it">
-        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-goodman-step2.png" alt="A lower Goodman line using the 99 percent endurance limit">
-        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-goodman-step3.png" alt="The two lines start at 204 and 166 megapascals and meet at 630">
+        <img src="../../../assets/figures/l26-deck-sign-arm.png" alt="CAD model of a street sign: a steel tube arm clamped to a pole, held up by a tie rod, with a sign hanging from it and gusting wind pushing on the sign">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-sign-goodman.png" alt="Modified Goodman diagram: the 50 percent line from 164 MPa, the 99.9 percent line from 123.5 MPa, both ending at 470 MPa, and the operating point at a midrange stress of 64.0 MPa and an alternating stress of 38.4 MPa">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="card"><p>Lecture 24's keyseat: \(\sigma_a' = 96.9\), \(\sigma_m' = 117.6\), \(S_e = 204\), \(S_{ut} = 630\), all in MPa.</p></div>
-      <div class="q"><p><b>Q:</b> Nothing about the shaft changes. Does the factor of safety?</p></div>
+      <div class="card"><p>The arm's root carries wind gusts: \(\sigma_a = 38.4\) and \(\sigma_m = 64.0\) MPa with \(K_f\) applied, \(S_e = 164\) MPa at 50 percent, \(S_{ut} = 470\) MPa.</p></div>
+      <div class="q"><p><b>Q:</b> Nothing about the arm changes. Does its factor of safety?</p></div>
       <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{\sigma_a'}{k_e S_e} + \dfrac{\sigma_m'}{S_{ut}} = \dfrac{96.9}{166} + \dfrac{117.6}{630}\)</div>
-        <div class="eq small">\(n_f = 1.30\), down from 1.51</div>
-        <p class="gloss">\(n_f\): fatigue factor of safety, modified Goodman. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, Eq. (6-41), p. 341</a></p>
+        <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{\sigma_a}{k_e S_e} + \dfrac{\sigma_m}{S_{ut}} = \dfrac{38.4}{0.753(164)} + \dfrac{64.0}{470}\)</div>
+        <div class="eq small">\(n_f = 2.24\), down from 2.70 at \(k_e = 1\)</div>
+        <p class="gloss">\(n_f\): fatigue factor of safety by the modified Goodman criterion. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4">Shigley Section 6-13, p. 345</a></p>
       </div>
-      <div class="frag a" data-step="2"><p>Yes: the question changed. 1.51 is the margin against the median strength, 1.30 against the strength 99 percent of parts exceed. Report the number with its basis.</p></div>
+      <div class="frag a" data-step="2"><p>Yes, because the question changed. 2.70 is the margin against the median endurance limit, 2.24 against the one 99.9 percent of arms exceed. Report the factor with its reliability.</p></div>
     </div>
   </div>
 </section>
+
 
 <!-- 11 -->
 <section class="slide" data-menu="Strength against stress">
@@ -360,7 +360,8 @@ a{color:inherit}
     <div class="col narrow">
       <p class="gloss">\(S\): strength, \(\mu_S = 400\), \(\hat\sigma_S = 40\). \(\sigma\): stress, \(\mu_\sigma = 300\), \(\hat\sigma_\sigma = 30\). All in MPa, both normal and independent.</p>
       <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(m = S - \sigma,\quad \mu_m = 400 - 300 = 100\)</div>
+        <div class="eq small">\(m = S - \sigma\)</div>
+        <div class="eq small">\(\mu_m = \mu_S - \mu_\sigma = 400 - 300 = 100\)</div>
         <div class="eq small">\(\hat\sigma_m = \sqrt{\hat\sigma_S^2 + \hat\sigma_\sigma^2} = \sqrt{40^2 + 30^2} = 50\)</div>
         <p class="gloss">\(m\): margin of safety. Standard deviations add as squares, not directly: 50, not 70.</p>
       </div>
@@ -408,7 +409,7 @@ a{color:inherit}
 
 <!-- 13 -->
 <section class="slide" data-menu="Design factor for a target">
-  <h2>Section 1-13 runs it backward: choose the reliability, and the spreads set the design factor</h2>
+  <h2>Choose the reliability first, and the two spreads set the design factor</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -418,15 +419,15 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="eqblock">
-        <div class="eq small">\(z = -\dfrac{\bar n_d - 1}{\sqrt{\bar n_d^2 C_S^2 + C_\sigma^2}}\)</div>
-        <p class="gloss">The interference \(z\), divided through by \(\mu_\sigma\). \(\bar n_d = \mu_S/\mu_\sigma\): design factor. \(C_S = \hat\sigma_S/\mu_S\), \(C_\sigma = \hat\sigma_\sigma/\mu_\sigma\): coefficients of variation.</p>
+        <div class="eq small">\(z = -\dfrac{\bar n - 1}{\sqrt{\bar n^2 C_S^2 + C_\sigma^2}}\)</div>
+        <p class="gloss">The interference \(z\), divided through by \(\mu_\sigma\). \(\bar n = \mu_S/\mu_\sigma\): design factor. \(C_S = \hat\sigma_S/\mu_S\), \(C_\sigma = \hat\sigma_\sigma/\mu_\sigma\): coefficients of variation.</p>
       </div>
       <div class="eqblock">
-        <div class="eq small">\(\bar n_d = \dfrac{1 + \sqrt{1 - (1 - z^2C_S^2)(1 - z^2C_\sigma^2)}}{1 - z^2C_S^2}\)</div>
-        <p class="gloss">Squared and solved for \(\bar n_d\), a quadratic. \(z\): from the target \(R\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4/2[data-uuid-d0f909ba05b74bc6a2a05f7ab61bf227]/50[data-uuid-0e1d3391322143b39a7866d9bc614a3f]/6/6[data-uuid-ded841d07b2b403581cfaad2f8ad6e70]/2[data-uuid-e31086fb86ae4fa0bf5d0d309941633d]/2[data-uuid-bd19b02fb1ab402587ea60c24c8393e0]/2/2/4[data-uuid-3b1c176e64e74f6498207c2ffc3ff665]">Shigley Section 1-13, Eq. (1-12), p. 24</a>, normal strength and stress</p>
+        <div class="eq small">\(\bar n = \dfrac{1 + \sqrt{1 - (1 - z^2C_S^2)(1 - z^2C_\sigma^2)}}{1 - z^2C_S^2}\)</div>
+        <p class="gloss">Squared and solved for \(\bar n\), a quadratic. \(z\): from the target \(R\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4">Shigley Section 1-13, p. 22</a>, normal strength and stress</p>
       </div>
       <div class="q"><p><b>Q:</b> The last example had \(C_S = 40/400\) and \(C_\sigma = 30/300\), both 0.10. What design factor does \(z = -2.00\) ask for?</p></div>
-      <div class="frag a" data-step="2"><p>1.33, the same ratio of means as before. For \(R = 0.999\), \(z = -3.09\) and \(\bar n_d = 1.58\).</p></div>
+      <div class="frag a" data-step="2"><p>1.33, the same ratio of means as before. For \(R = 0.999\), \(z = -3.09\) and \(\bar n = 1.58\).</p></div>
     </div>
   </div>
 </section>
@@ -441,8 +442,9 @@ a{color:inherit}
       <div class="q"><p><b>Q:</b> Five studs a wheel, four wheels. Each stud has \(R = 0.9999\). What fraction of cars have a failed stud?</p></div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(R = R_1 R_2 \cdots R_{20} = 0.9999^{20} = 0.9980\)</div>
-        <p class="gloss">About 2000 cars in a million. Every stud must hold, so each stud needs a far stricter target than the car. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Shigley Section 1-12, p. 18</a></p>
+        <p class="gloss">Parts in series: every stud must hold. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Shigley Section 1-12, p. 18</a></p>
       </div>
+      <div class="frag a" data-step="2"><p>About 2000 cars in a million. For the car to reach 0.9999, each stud needs \(0.9999^{1/20} = 0.999995\), a far stricter target than the car's.</p></div>
     </div>
     <div class="col">
       <div class="media-card plain"><div class="build">
@@ -465,7 +467,8 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p>"The estimates range from roughly 1 in 100 to 1 in 100,000. The higher figures come from the working engineers, and the very low figures from management."</p>
         <p class="credit">Richard Feynman, <a href="https://history.nasa.gov/rogersrep/v2appf.htm">Rogers Commission report, Volume 2, Appendix F</a>, 1986.</p></div>
-      <div class="q"><p><b>Q:</b> Challenger flew the 25th Shuttle mission, on January 28, 1986. What chance of at least one loss by then does each estimate predict?</p></div>
+      <div class="q"><p><b>Q:</b> Challenger flew the 25th Shuttle mission. What chance of at least one loss by then does each estimate predict?</p></div>
+      <div class="frag a"><p>About 22 percent from the engineers' figure, and 0.025 percent from management's. The next slide works both.</p></div>
     </div>
   </div>
 </section>
@@ -510,7 +513,7 @@ a{color:inherit}
       <div class="card reading"><b>Scatter in material properties</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/76[data-uuid-1b7286ba3db04ca091e8d596900bda9c]!/4">Section 2-2, p. 46</a>.</div>
       <div class="card green reading"><b>The reliability factor \(k_e\)</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, p. 321</a>, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/26[data-uuid-45fb686d6e2d4f3b844e1f8b4879e98e]/12[data-uuid-54a79d56c1a845f68671acb9e2d3e920]/2[data-uuid-dc081fbb4e134e5787cc39ec62731f62]/2[data-uuid-3e7ec3410249428abe10dcce65f4b99e]/2/2/4[data-uuid-cabbb6f3fb1546c389bbea13651608b8]">Eq. (6-28) and Table 6-4, p. 329</a>.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, p. 321</a>, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/26[data-uuid-45fb686d6e2d4f3b844e1f8b4879e98e]/12[data-uuid-54a79d56c1a845f68671acb9e2d3e920]/2[data-uuid-dc081fbb4e134e5787cc39ec62731f62]/2[data-uuid-3e7ec3410249428abe10dcce65f4b99e]/2/2/4[data-uuid-cabbb6f3fb1546c389bbea13651608b8]">Table 6-4, p. 329</a>.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
@@ -521,29 +524,29 @@ a{color:inherit}
   <h1>Name the distribution, then the point on it</h1>
   <div style="display:flex;gap:13px;margin-top:22px;max-width:1180px">
     <div class="card blue" style="flex:1">
-      <div class="eq">\(z = \dfrac{x - \mu}{\hat\sigma},\quad R = 1 - p_f\)</div>
-      <p class="mini">\(z\): standard deviations from the mean \(\mu\). \(R\): reliability. \(p_f\): probability of failure.</p>
+      <div class="eq">\(z = \dfrac{x - \mu}{\hat\sigma}\)</div>
+      <div class="eq small">\(R = 1 - p_f\)</div>
+      <p class="mini">Where a value sits on a normal distribution, and the fraction that survives. \(\mu\): mean. \(\hat\sigma\): standard deviation. \(p_f = \Phi(z)\): probability of failure.</p>
     </div>
-    <div class="card violet" style="flex:1">
+    <div class="card violet" style="flex:1.2">
       <div class="eq">\(z = -\dfrac{\mu_S - \mu_\sigma}{\sqrt{\hat\sigma_S^2 + \hat\sigma_\sigma^2}}\)</div>
-      <p class="mini">Normal strength \(S\) against normal stress \(\sigma\): \(R = 1 - \Phi(z)\).</p>
+      <p class="mini">Reliability \(R = 1 - \Phi(z)\) of a normal strength \(S\) against a normal, independent stress \(\sigma\), under one application of the load.</p>
+    </div>
+    <div class="card" style="flex:1.2">
+      <div class="eq small">\(\bar n = \dfrac{1 + \sqrt{1 - (1 - z^2C_S^2)(1 - z^2C_\sigma^2)}}{1 - z^2C_S^2}\)</div>
+      <p class="mini">The ratio of means \(\bar n = \mu_S/\mu_\sigma\) a target \(z\) needs. \(C = \hat\sigma/\mu\) for each.</p>
     </div>
   </div>
   <div style="display:flex;gap:13px;margin-top:13px;max-width:1180px">
     <div class="card amber" style="flex:1">
       <div class="eq">\(k_e = 1 - 0.08\,z_a\)</div>
-      <p class="mini">Reliability factor, Table 6-4: 0.814 at 99 percent.</p>
+      <p class="mini">Reliability factor for the endurance limit in fatigue: 0.814 at 99 percent, 0.753 at 99.9 percent (Table 6-4).</p>
     </div>
     <div class="card green" style="flex:1">
-      <div class="eq">\(R = R_1 R_2 \cdots R_n\)</div>
-      <p class="mini">Parts in series: all must hold.</p>
-    </div>
-    <div class="card" style="flex:1">
-      <div class="eq">\(\bar n = \mu_S/\mu_\sigma\)</div>
-      <p class="mini">A ratio of two means. It says nothing about the spreads.</p>
+      <div class="eq">\(R = R_1 R_2 \cdots R_k\)</div>
+      <p class="mini">Parts in series, when every part must hold and they fail independently.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 10 check-in, read this before Monday, November 2 at noon.</p>
 </section>
 
 <div id="prog"></div>

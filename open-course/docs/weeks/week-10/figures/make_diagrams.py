@@ -200,6 +200,17 @@ def key_p2_element():
     save(fig, "key-p2-element")
 
 
+def deck_copies():
+    """Copy the figures the presentations use into docs/assets/figures/,
+    under the deck's names. The CAD render comes from make_cad_figures.py."""
+    import shutil
+    assets = HERE.parents[2] / "assets" / "figures"
+    for src, dst in [("l26-ex2-sign-arm", "l26-deck-sign-arm"),
+                     ("l26-ex2-goodman", "l26-deck-sign-goodman")]:
+        shutil.copyfile(HERE / f"{src}.png", assets / f"{dst}.png")
+        print("copied", dst)
+
+
 if __name__ == "__main__":
     interference("l26-ex1-interference", 120, 18, 200, 12, (40, 260), (-40, 180))
     goodman("l26-ex2-goodman", 164, 0.753 * 164, "99.9%", 470, 390, 63.97, 38.38)
@@ -210,3 +221,4 @@ if __name__ == "__main__":
     goodman("key-p4-goodman", 200, 0.753 * 200, "99.9%", 630, 530, 149.61, 99.74)
     key_p3_rail()
     key_p2_element()
+    deck_copies()

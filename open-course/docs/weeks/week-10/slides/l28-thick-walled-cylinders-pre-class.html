@@ -133,7 +133,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Thick-walled cylinders: how the stress changes through the wall</h1>
-  <p class="sub">ME EN 372, Lecture 28, pre-class for Friday, November 6</p>
+  <p class="sub">ME EN 372, Lecture 28, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <circle cx="300" cy="90" r="78" fill="#c9d3e0" stroke="#14203f" stroke-width="3"/>
@@ -155,7 +155,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p><b>Hydraulic cylinders</b></p>
         <p>The oil inside an excavator's cylinders typically works near 30 MPa (300 bar). The bore carries the pressure; the outside of the barrel is open to the air.</p></div>
-      <div class="q"><p><b>Q:</b> Yes or no? Pick one before advancing.</p></div>
+      <div class="q"><p><b>Q:</b> Yes or no?</p></div>
       <div class="frag a"><p>No. Past a certain wall thickness, more steel barely lowers the stress at the bore. The Lamé equations in this deck show why, and the deck comes back to this question with numbers.</p></div>
     </div>
   </div>
@@ -247,7 +247,8 @@ a{color:inherit}
         <p class="lead">Put \(\sigma_t = 2A - \sigma_r\) into the force balance and integrate:</p>
         <div class="eq small">\(r\,\dfrac{d\sigma_r}{dr} + 2\sigma_r = 2A, \quad\text{that is}\quad \dfrac{d}{dr}\left(r^2\sigma_r\right) = 2Ar\)</div>
         <div class="eq small">\(r^2\sigma_r = Ar^2 - B\)</div>
-        <div class="eq">\(\sigma_t = A + \dfrac{B}{r^2}, \qquad \sigma_r = A - \dfrac{B}{r^2}\)</div>
+        <div class="eq">\(\sigma_t = A + \dfrac{B}{r^2}\)</div>
+        <div class="eq">\(\sigma_r = A - \dfrac{B}{r^2}\)</div>
         <p class="gloss">\(B\): the constant of integration. \(A\) and \(B\) are fixed for a given cylinder and pair of pressures.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p>
       </div>
@@ -268,11 +269,13 @@ a{color:inherit}
     <div class="col">
       <div class="eqblock">
         <p class="lead">At the two surfaces:</p>
-        <div class="eq">\(\sigma_r(r_i) = -p_i, \qquad \sigma_r(r_o) = -p_o\)</div>
+        <div class="eq">\(\sigma_r(r_i) = -p_i\)</div>
+        <div class="eq">\(\sigma_r(r_o) = -p_o\)</div>
       </div>
       <div class="frag eqblock">
         <p class="lead">Two equations in \(A\) and \(B\), solved:</p>
-        <div class="eq">\(A = \dfrac{p_i r_i^2 - p_o r_o^2}{r_o^2 - r_i^2}, \qquad B = \dfrac{r_i^2 r_o^2\,(p_i - p_o)}{r_o^2 - r_i^2}\)</div>
+        <div class="eq">\(A = \dfrac{p_i r_i^2 - p_o r_o^2}{r_o^2 - r_i^2}\)</div>
+        <div class="eq">\(B = \dfrac{r_i^2 r_o^2\,(p_i - p_o)}{r_o^2 - r_i^2}\)</div>
       </div>
       <div class="frag eqblock">
         <p class="lead">Substituted back, the stresses at any radius \(r\):</p>
@@ -458,12 +461,12 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="card"><p>A sealed tank that is steam-cleaned and then cools can end with a near vacuum inside, so the air outside pushes with 0.101 MPa. Take a rail tank car: 1.5 m radius, 11 mm wall (assumed, typical).</p></div>
-      <div class="q"><p><b>Q:</b> Estimate the hoop stress before advancing. Was the wall too weak?</p></div>
+      <div class="q"><p><b>Q:</b> Estimate the hoop stress. Was the wall too weak?</p></div>
       <div class="frag eqblock">
         <div class="eq">\(\sigma_t \approx -\dfrac{p_o r}{t} = -\dfrac{0.101(1506)}{11} = -13.8\ \text{MPa}\)</div>
         <p class="gloss">\(r\): mean radius. At \(r/t \approx 137\), thin-wall theory and Lamé agree.</p>
       </div>
-      <div class="frag a"><p>No. 13.8 MPa is far below the yield strength of any tank steel. A long, thin shell under outside pressure buckles, a loss of stability, long before it yields. Lamé gives the stress and says nothing about buckling, which is Lectures 36 to 38.</p></div>
+      <div class="frag a"><p>No. 13.8 MPa is far below the yield strength of any tank steel. A long, thin shell under outside pressure buckles, a loss of stability, long before it yields. Lamé gives the stress and says nothing about buckling, which is Week 14.</p></div>
       <p class="frag mini">At your desk: seal your lips on an empty plastic water bottle and draw out a little air. The wall folds under a pressure difference your lungs can make.</p>
     </div>
   </div>
@@ -475,13 +478,13 @@ a{color:inherit}
   <div class="body">
     <div class="col">
       <div class="card blue reading"><b>Stresses in pressurized cylinders</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Section 3-14, pp. 138 to 141</a>: the tangential and radial stresses, the closed-end longitudinal stress, and the thin-wall forms with their limit. Worked Example 3-17 is in this section.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Section 3-14, pp. 138 to 141</a>: the tangential and radial stresses, the closed-end longitudinal stress, and the thin-wall forms with their limit.</div>
       <div class="card violet reading"><b>Distortion energy</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Section 5-5, p. 261</a>: the von Mises stress from three principal stresses.</div>
       <div class="card amber reading"><b>Yield strengths</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>.</div>
       <div class="card reading"><b>Ahead: press and shrink fits</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4">Section 3-16, p. 144</a>, for Lecture 29 on Monday, November 9.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4">Section 3-16, p. 144</a>, for Lecture 29.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
     <div class="col" style="flex:0 0 360px">
@@ -496,16 +499,18 @@ a{color:inherit}
   <h1>Get the constants from the two surface pressures, then check the bore</h1>
   <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;margin-top:22px;max-width:1180px">
     <div class="card blue">
-      <div class="eq small">\(\sigma_t = A + \dfrac{B}{r^2}, \quad \sigma_r = A - \dfrac{B}{r^2}\)</div>
+      <div class="eq small">\(\sigma_t = A + \dfrac{B}{r^2}\)</div>
+      <div class="eq small">\(\sigma_r = A - \dfrac{B}{r^2}\)</div>
       <p class="mini">\(\sigma_t\), \(\sigma_r\): tangential and radial stress at radius \(r\). \(\sigma_t + \sigma_r = 2A\) at every radius.</p>
     </div>
     <div class="card violet">
-      <div class="eq small">\(A = \dfrac{p_i r_i^2 - p_o r_o^2}{r_o^2 - r_i^2}, \quad B = \dfrac{r_i^2 r_o^2 (p_i - p_o)}{r_o^2 - r_i^2}\)</div>
+      <div class="eq small">\(A = \dfrac{p_i r_i^2 - p_o r_o^2}{r_o^2 - r_i^2}\)</div>
+      <div class="eq small">\(B = \dfrac{r_i^2 r_o^2 (p_i - p_o)}{r_o^2 - r_i^2}\)</div>
       <p class="mini">From \(\sigma_r(r_i) = -p_i\) and \(\sigma_r(r_o) = -p_o\). \(r_i\), \(r_o\): inside and outside radii.</p>
     </div>
     <div class="card green">
       <div class="eq small">\(\sigma_l = \dfrac{p_i r_i^2}{r_o^2 - r_i^2}\)</div>
-      <p class="mini">Longitudinal stress, closed ends, internal pressure.</p>
+      <p class="mini">Longitudinal stress, closed ends, internal pressure only, away from the end caps.</p>
     </div>
     <div class="card amber">
       <div class="eq small">\(\sigma_t(r_i) = p_i\,\dfrac{r_o^2 + r_i^2}{r_o^2 - r_i^2}\)</div>
@@ -513,15 +518,13 @@ a{color:inherit}
     </div>
     <div class="card">
       <div class="eq small">\(\sigma' = \sqrt{\dfrac{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}{2}}\)</div>
-      <p class="mini">Von Mises at the bore from \(\sigma_t\), \(\sigma_l\), \(\sigma_r\). Thin-wall theory drops \(\sigma_r\) and reads low.</p>
+      <p class="mini">Von Mises at the bore from \(\sigma_t\), \(\sigma_l\), \(\sigma_r\). Thin-wall theory drops \(\sigma_r\) and reads low. Then \(n = S_y/\sigma'\).</p>
     </div>
     <div class="card">
       <div class="eq small">\(\sigma_t(r_i) = -\dfrac{2p_o r_o^2}{r_o^2 - r_i^2}\)</div>
       <p class="mini">External pressure: still largest at the bore. A solid shaft: \(\sigma_t = \sigma_r = -p_o\).</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">In class on Friday, November 6: more thick-wall examples, worked on the whiteboard.</p>
-  <p class="sub" style="font-size:18px;margin-top:6px">For the Week 10 check-in, read this before Monday, November 2 at noon.</p>
 </section>
 
 <div id="prog"></div>
