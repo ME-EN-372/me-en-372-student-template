@@ -78,7 +78,7 @@ screw's axis.
 How hard must you push on the handle to clamp a workpiece with 4.0 kN, and
 will the jaw stay clamped when you let go?
 
-## Problem 4: Anti-seize on a stem bolt (15 points, about 10 minutes)
+## Problem 4: Does anti-seize push a stem bolt past its proof load? (15 points, about 10 minutes)
 
 A bicycle stem clamps the handlebar with four M5 × 0.8 bolts of property class
 10.9. An M5 × 0.8 thread has a tensile-stress area $A_t = 14.2$ mm²
