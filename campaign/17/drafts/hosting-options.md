@@ -17,7 +17,7 @@ If a platform were chosen, this site would shrink to a page pointing to it. Sour
 
 ## GitHub Pages with progress saved in the browser
 
-A site may be up to 1 GB, with soft limits of 100 GB of bandwidth a month and 10 builds an hour, the last waived for a custom GitHub Actions workflow like this site's ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). The whole built site, MkDocs pages and tutorials, measured 204 MB on 2026-12-31, a fifth of the 1 GB limit, and 100 GB covers about 490 complete downloads a month. The [terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) bar online businesses, e-commerce and commercial software services. Free accounts publish from public repositories ([setup](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)), where Actions is free ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)); [Reusing and adapting the course](adapt.md) has the steps to turn the site on.
+A site may be up to 1 GB, with soft limits of 100 GB of bandwidth a month and 10 builds an hour, the last waived for a custom GitHub Actions workflow like this site's ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). The whole built site, MkDocs pages and tutorials, measured 206 MB on 2026-12-31, and 235 MB in a test build with the nine open revisions merged: under a quarter of the 1 GB limit. At that size 100 GB covers about 420 complete downloads a month. The [terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) bar online businesses, e-commerce and commercial software services. Free accounts publish from public repositories ([setup](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)), where Actions is free ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)); [Reusing and adapting the course](adapt.md) has the steps to turn the site on.
 
 The site runs no analytics, and since 2026-12-31 it uses the reader's own fonts and serves its math library itself, so a page contacts no other server unless it embeds a YouTube video. GitHub logs visitors' Internet Protocol (IP) addresses for security ([about Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages)).
 
@@ -49,11 +49,9 @@ MoodleCloud counts anyone who can log in as a user ([plans](https://support.mood
 
 Zenodo gives each GitHub release an archived copy and a new digital object identifier (DOI), as [GitHub's guide](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content) describes. It is free, takes up to 50 GB and 100 files per record ([limits](https://support.zenodo.org/help/en-gb/1-upload-deposit/80-what-are-the-size-limitations-of-zenodo)), and keeps items for the lifetime of the repository ([policies](https://about.zenodo.org/policies/)): a citable snapshot beside any host, not a place to study.
 
-## Recommendation
+## When the recommendation would change
 
-We recommend GitHub Pages with progress saved in the browser. It is free, needs no sign-up, runs the presentations unchanged, and builds from the course's own repository; every learning platform here gives up at least one of those. If Pages changed, the same files would move to another static host such as Cloudflare Pages.
-
-This would change if the course needed grades recorded on a server or certificates (Open edX fits best), if the university arranged a Coursera or edX partnership, or if students often lost progress to browser clearing and accounts became worth having.
+The recommendation at the top would change if the course needed grades recorded on a server or certificates (Open edX fits best), if the university arranged a Coursera or edX partnership, or if students often lost progress to browser clearing and accounts became worth having.
 
 ## Not confirmed
 
