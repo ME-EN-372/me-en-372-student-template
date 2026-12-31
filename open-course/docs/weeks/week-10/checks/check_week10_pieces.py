@@ -72,7 +72,7 @@ def run(check, second):
     check("Pipe piece: 1 bar = 0.1 MPa, as slide 2 converts 36 bar", D27, "A 36 bar (3.6 MPa) steam line", 3.6, 36 / 10, 1)
     check("Pipe piece: the conversion in its answer", D27, "(1 bar = 0.1 MPa)", 0.1, 3.6 / 36, 1)
     check("Pipe piece hint: the conversion", PIECES, "1 bar is 0.1 MPa, so convert", 0.1, 3.6 / 36, 1)
-    check("Pipe piece: the thin-wall rule it keeps to", D27, "use it when r/t is greater than or equal to 10", 10, 10, 0)
+    check("Pipe piece: the thin-wall rule it keeps to", D27, r"\(r_i/t \ge 10\)", 10, 10, 0)
     bad = 0
     most_tries = 0
     min_rt = 1e9

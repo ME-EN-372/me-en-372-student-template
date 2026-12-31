@@ -71,7 +71,7 @@ def run(check, second):
     sn = ref.SN
     # ---------------------------------------- fixed numbers against the slides
     check("Block piece: a (MPa) as the deck states it", DECK, r"{S_e} = 1356\ \text{MPa}\)", 1356, sn["a"], 0)
-    check("Block piece: 1/b as the deck states it", DECK, r"\quad 1/b = -7.22\)", -7.22, sn["inv"], 2)
+    check("Block piece: 1/b as the deck states it", DECK, r"\(1/b = -7.22\)", -7.22, sn["inv"], 2)
     check("Block piece: rounded b as the deck states it", DECK, r"\dfrac{fS_{ut}}{S_e} = -0.139\)", -0.139, sn["b"], 3)
     check("Block piece: S_e (MPa) as the deck states it", DECK, r"corrected \(S_e = 200\ \text{MPa}\) at the fillet",
           200, sn["Se"], 0)

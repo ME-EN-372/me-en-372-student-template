@@ -182,7 +182,7 @@ def desktop(browser, base: str, shots: Path):
         page.keyboard.press("ArrowLeft")                   # 5000 -> 2500 full-load revolutions
     expect(page.locator("#mb-D")).to_have_text(f"{ref.which(2500, 260)['D']:.3f}")
     expect(page.locator("#mb-B")).to_have_text(f"{ref.which(2500, 260)['years']:.2f}")
-    expect(which.locator(".fb")).to_contain_text("Now try the lower stress")
+    expect(which.locator(".fb")).to_contain_text("Now try the lower half-load stress")
     for _ in range(5):
         page.keyboard.press("ArrowRight")                  # back to 5000
     tab_to(page, "e.id === 'mb-s2'")
