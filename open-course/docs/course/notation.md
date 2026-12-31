@@ -90,7 +90,7 @@ counts the load levels.
 | $P$, $P_{cr}$ | the external tensile load on a bolted joint; the axial load on a column and its critical (buckling) value | N | Week 12, L33; Week 14, L36 | same ([§8-7, p. 459][S8-7]; [§4-12, p. 218][S4-12]) |
 | $q$ | load intensity: distributed load per unit length, positive upward | N/m | Week 2, L3 | same ([§3-2, p. 94][S3-2]) |
 | $m$, $g$, $W$ | mass; acceleration of gravity, 9.81 m/s²; weight, $W = mg$ | kg, m/s², N | Week 2, L4 | same |
-| $W_t$ | tangential force on a gear tooth | N | Week 4, L9 | same |
+| $F_t$, $F_r$; $r_p$ | the tangential and radial parts of a gear's force at its pitch circle; the pitch radius | N; mm | Week 4, L9 | writes the two parts $W_t$ and $W_r$ in its gear chapters, as L9 says |
 | $R_A$, $R_B$ | support reaction at point A or B | N | Week 2, L3 | numbers them $R_1$, $R_2$ in its examples |
 | $V_A$, $V_B$, $M_A$, $M_B$, $x_A$, $x_B$ | a quantity at a named point: the shear, the moment or the position at A or B; at a fixed support A, $M_A$ is the moment the support carries | as the quantity | Week 2, L3 | same in [§3-2][S3-2]; numbers a fixed end's moment $M_1$ in its examples |
 | $V$, $M$, $T$ | internal shear force; internal bending moment; torque | N; N m; N m | Week 2, L3; Week 1, L2 for $T$ | same ([Figure 3-3][F3-3]) |
@@ -110,19 +110,21 @@ counts the load levels.
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
 | $\sigma$, $\tau$ | normal stress, positive in tension; shear stress | MPa | Week 1, L2 | same |
-| $\sigma_x$, $\sigma_y$, $\tau_{xy}$ | stress components on the $x$ and $y$ faces of an element | MPa | Week 1, L2 | same ([§3-6, p. 102][S3-6]) |
+| $\sigma_x$, $\sigma_y$, $\tau_{xy}$; $\sigma_z$, $\tau_{yz}$, $\tau_{zx}$ | stress components on the $x$ and $y$ faces of an element; the components that a general (three-dimensional) state adds | MPa | Week 1, L2; Week 4, L10 | same ([§3-6, p. 102][S3-6]; [§3-7, p. 109][S3-7]) |
 | $\sigma_A$, $\sigma_B$ | the two in-plane principal stresses of plane stress, $\sigma_A \ge \sigma_B$ | MPa | Week 1, L2 | same in Chapter 5; [§3-6][S3-6] writes them $\sigma_1$, $\sigma_2$ |
 | $\sigma_1$, $\sigma_2$, $\sigma_3$ | the three principal stresses, ordered $\sigma_1 \ge \sigma_2 \ge \sigma_3$ | MPa | Week 4, L8 | same ([§3-7, p. 109][S3-7]) |
+| $I_1$, $I_2$, $I_3$ | stress invariants: the coefficients of the cubic $\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0$ whose roots are the principal stresses | MPa, MPa², MPa³ | Week 4, L10 | writes the cubic's coefficients out in full ([§3-7, p. 109][S3-7]) |
 | $\phi$, $\phi_p$ | rotation of a stress element, counterclockwise positive; the angle from $x$ to a principal direction | degrees | Week 1, L2 | same ([§3-6, p. 102][S3-6]) |
 | $C$, $R$ | center and radius of Mohr's circle | MPa | Week 1, L2 | course symbols; Shigley writes the center and radius out in full ([§3-6, p. 102][S3-6]) |
 | $\tau_{\max}$; $\tau_i$ | the largest shear stress of the case the page names: $(\sigma_1 - \sigma_3)/2$ at a point, $Tr/J$ at a shaft's surface, or the neutral-axis value in transverse shear; the torsional shear stress at a tube's inside surface | MPa | Week 1, L2 | same |
+| $\tau_V$ | the part of a shear stress that the shear force $V$ causes, added to the torsional part at a point | MPa | Week 4, L8 | course symbol |
 | $\sigma'$ | von Mises stress | MPa | Week 6, L16 | same ([§5-5, p. 261][S5-5]) |
 | $\sigma_0$, $\tau_0$ | nominal stress at a notch, as the stress-concentration chart defines it | MPa | Week 1, Lab 1; Week 3, L7 | same ([§3-13, p. 136][S3-13]) |
 | $\sigma_{\max}$, $\sigma_{\min}$ | the largest and smallest normal stress: at a notch, $\sigma_{\max} = K_t\sigma_0$; in fatigue, the extremes of a cycle | MPa | Week 3, L5 | same |
-| $\epsilon$ | normal strain | none | Week 3, L5 | same |
+| $\epsilon$; $\epsilon_t$ | normal strain; the tangential (hoop) strain of a cylinder | none | Week 3, L5; Week 10, L27 | same |
 | $E$, $G$, $\nu$ | modulus of elasticity, shear modulus, Poisson's ratio | GPa, GPa, none | Week 2, Lab 2 | same |
 | $y$, $y_{\max}$; $y_1$, $y_2$ | deflection of a beam, positive upward, and its largest value; the deflections of separate load cases, added by superposition (also named for their load, as $y_F$ and $y_q$) | mm | Week 5, L11 | same ([§4-3, p. 182][S4-3]) |
-| $\theta$ | angle of twist of a shaft | rad | Week 2, Lab 2 | same ([§3-12, p. 126][S3-12]) |
+| $\theta$; $\theta_A$ | angle of twist of a shaft; on a deflection page, the slope $dy/dx$ of a beam at point A | rad | Week 2, Lab 2; Week 5, L11 | same ([§3-12, p. 126][S3-12]; [Table A-9, p. 1047][TA-9]) |
 | $\delta$ | a change of length (the elongation of a bar, the compression of a joint's members) or the radial interference of a fit | mm | Week 6, L15 | same |
 | $\rho$ | radius of curvature of a bent beam | mm | Week 3, L5 | same |
 | $\alpha$, $\Delta T$ | coefficient of thermal expansion; change of temperature | 1/°C; °C | Week 6, L15 | same |
@@ -137,7 +139,7 @@ counts the load levels.
 | $\epsilon_f$ | true strain at fracture: at least 0.05 for a ductile material | none | Week 7, L19 | same ([§5-3, p. 259][S5-3]) |
 | $n$, $n_d$ | factor of safety; design factor | none | Week 1, L1 | same ([§1-11, p. 15][S1-11]) |
 | $n_f$, $n_y$ | fatigue factor of safety; factor of safety against yielding on the first cycle | none | Week 8, L22 | same |
-| $\mu$, $\hat\sigma$ | mean and standard deviation of a quantity, as $\mu_S$ and $\hat\sigma_S$ for a strength | as the quantity | Week 10, L26 | same ([§1-12, p. 18][S1-12]) |
+| $\mu$, $\hat\sigma$; $C_S$, $C_\sigma$; $p_f$ | mean and standard deviation of a quantity, as $\mu_S$ and $\hat\sigma_S$ for a strength; coefficient of variation $\hat\sigma/\mu$ of a strength and of a stress; probability of failure, $1 - R$ | as the quantity; none; none | Week 10, L26 | same ([§1-12, p. 18][S1-12]) |
 
 ### Stress concentration and fatigue
 
@@ -149,10 +151,13 @@ counts the load levels.
 | $\sigma_a$, $\sigma_m$; $\tau_a$, $\tau_m$ | alternating and midrange normal stress; the same for shear. They are the stresses at the point, with $K_f$ or $K_{fs}$ applied at a notch | MPa | Week 8, L20 | same ([§6-11, p. 337][S6-11]) |
 | $\sigma_a'$, $\sigma_m'$, $\sigma_{\max}'$ | von Mises alternating and midrange stresses; the von Mises stress at the peak of the cycle | MPa | Week 9, L23 | same ([§6-16, p. 359][S6-16]) |
 | $\sigma_{ar}$ | completely reversed stress amplitude, the one an S-N line takes | MPa | Week 8, L20 | same |
+| $S_a$, $S_m$ | alternating and midrange strength: where a load line meets a fatigue failure line | MPa | Week 8, Homework 7; Week 12, L34 | same ([§6-13, p. 345][S6-13]) |
+| $F_a$, $F_m$; $M_a$, $M_m$; $T_a$, $T_m$ | alternating and midrange force, bending moment and torque | N; N m; N m | Week 8, Homework 7; Week 9, L24 | same ([§6-11, p. 337][S6-11]; [§7-4, p. 392][S7-4]) |
 | $S_e'$, $S_e$ | endurance limit of the rotating-beam test specimen; endurance limit of the part, after the Marin factors | MPa | Week 8, L20; L21 | same ([§6-8, p. 316][S6-8]) |
 | $S_f$, $N$ | fatigue strength at a life of $N$ cycles; the life in cycles | MPa; cycles | Week 8, L20 | same |
 | $a$, $b$, $f$ | constants of the S-N line $S_f = aN^b$; the fraction of $S_{ut}$ reached at $10^3$ cycles | MPa, none, none | Week 8, L20 | same ([§6-8, p. 316][S6-8]) |
 | $k_a$, $k_b$, $k_c$, $k_d$, $k_e$ | Marin factors for surface, size, loading, temperature and reliability | none | Week 8, L21 | same ([§6-9, p. 321][S6-9]); its miscellaneous-effects factor $k_f$ is not used |
+| $d_e$ | effective diameter, for the size factor of a part that is not a round bar in rotating bending | mm | Week 8, L21 | same ([§6-9, p. 321][S6-9]) |
 | $S_T$, $S_{RT}$; $z_a$ | tensile strength at the operating temperature and at room temperature; the transformation variate of a reliability | MPa; none | Week 8, L21 | same |
 | $n_i$, $N_i$, $D$ | cycles run at level $i$; the life at that level; the damage $D = \sum n_i/N_i$ | cycles; none | Week 9, L25 | same ([§6-17, p. 363][S6-17]) |
 
@@ -175,12 +180,19 @@ counts the load levels.
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
 | $F_i$, $A_t$ | preload in a bolt; tensile-stress area of its thread | N; mm² | Week 11, L31 | same |
-| $S_p$ | proof strength of a bolt | MPa | Week 11, L31 | same ([§8-6, p. 455][S8-6]) |
+| $S_p$, $F_p$ | proof strength of a bolt; its proof load, $F_p = A_t S_p$ | MPa; N | Week 11, L31 | same ([§8-6, p. 455][S8-6]) |
+| $d_m$, $d_c$, $f_c$ | mean diameter of a power screw's thread; mean diameter of its thrust collar, and the collar's coefficient of friction | mm; mm; none | Week 11, L31 | same ([§8-2, p. 438][S8-2]) |
+| $T_R$, $T_L$, $T_c$ | torque to raise and to lower a load with a power screw; torque to turn its collar | N mm | Week 11, L31 | same ([§8-2, p. 438][S8-2]) |
 | $K$ | torque coefficient, in $T = K F_i d$ | none | Week 11, L31 | same ([§8-8, p. 461][S8-8]) |
 | $k_b$, $k_m$ | stiffness of the bolt and of the clamped members | N/mm | Week 12, L33 | same ([§8-4, p. 448][S8-4]; [§8-5, p. 451][S8-5]) |
+| $A_d$, $l_d$, $l_t$ | area of a bolt at its major diameter; lengths of its unthreaded and threaded parts within the grip | mm²; mm | Week 12, L33 | same ([§8-4, p. 448][S8-4]) |
+| $L$, $L_T$ | a bolt's length under its head and its threaded length; the grip is $l$ | mm | Week 12, L33 | same ([§8-4, p. 448][S8-4]) |
+| $F_b$, $F_m$ | the bolt's tension and the members' force under an external load $P$: $F_b = CP + F_i$, $F_m = (1 - C)P - F_i$ | N | Week 12, L33 | same ([§8-7, p. 459][S8-7]) |
+| $P_0$; $n_L$, $n_0$, $n_p$ | the external load at which the joint separates; the load factor against the bolt reaching its proof load, the factor against separation, and the bolt's whole tension against its proof load, $n_p = S_pA_t/(CP + F_i)$ | N; none | Week 12, L33 | same ([§8-9, p. 464][S8-9]) |
 | $C$ (joint) | joint constant, $C = k_b/(k_b + k_m)$ | none | Week 12, L33 | same ([§8-7, p. 459][S8-7]) |
 | $C$ (column) | end-condition constant of a column | none | Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
 | $l/k$ | slenderness ratio of a column | none | Week 13, Lab 13; Week 14, L36 | same |
+| $\sigma_c$ | the largest compressive stress in an eccentrically loaded column, from the secant formula | MPa | Week 14, L37 | same ([§4-14, p. 223][S4-14]) |
 
 ## Symbols that collide
 
@@ -201,9 +213,10 @@ Shigley's. The rule the course follows for each:
   size factor and the bolt stiffness, so a page that needs both writes "size
   factor $k_b$" for the Marin one.
 - **$\theta$ and $\phi$**: $\theta$ is a shaft's angle of twist; $\phi$ is
-  the rotation of a stress element. The slope of a deflected beam is written
-  $dy/dx$ (Shigley also calls it $\theta$), and $d\phi$ is the angle of a
-  curved-beam element in L30's derivation.
+  the rotation of a stress element. The slope of a deflected beam is
+  $dy/dx$; at a named point, deflection pages write it $\theta_A$, as
+  Shigley's Table A-9 does, and those pages have no angle of twist. $d\phi$
+  is the angle of a curved-beam element in L30's derivation.
 - **$y$**: the upward coordinate. In a stress formula it is the distance from
   the neutral axis; in a deflection formula, and in Table A-9, it is the
   deflection. A page that uses both says which in words.
@@ -216,8 +229,9 @@ Shigley's. The rule the course follows for each:
   defined on the page that uses them.
 - **$C$**: the center of Mohr's circle, the joint constant of a bolted joint,
   and the end-condition constant of a column, which never meet on one page;
-  $C_1$, $C_2$ are constants of integration. Points are always called "point
-  C" in the text.
+  $C_1$, $C_2$ are constants of integration, and in L26 $C_S$ and $C_\sigma$
+  are coefficients of variation. Points are always called "point C" in the
+  text.
 - **$n$ and $N$**: $n$ is a factor of safety, with a subscript for its kind
   ($n_d$, $n_f$, $n_y$). In Miner's rule $n_i$ counts cycles and always
   carries its $i$. $N$ is a life in cycles, and on bolted-joint pages
@@ -236,6 +250,15 @@ Shigley's. The rule the course follows for each:
   $D = \sum n_i/N_i$, only there.
 - **$F$ and $P$**: every force is $F$, except Shigley's $P$ for the external
   load on a bolted joint and the axial load on a column.
+- **$F_a$ and $F_m$**: in fatigue, the alternating and midrange force. On
+  bolted-joint pages $F_m$ is the members' force and $F_b$ the bolt's, as in
+  [§8-7][S8-7]; the two uses never meet on one page. An axial force is $F$,
+  never $F_a$.
+- **$L$**: a bolt's length under its head (L33). Every other length is $l$.
+- **$I$**: a second moment of area. With a subscript 1, 2 or 3 it is a
+  stress invariant (L10), only beside the cubic for the principal stresses.
+- **$m$**: a mass. In L26 $m = S - \sigma$ is the margin between a strength
+  and a stress, only there.
 - **$A$ and $B$**: $A$ is an area. In a thick-walled cylinder $A$ and $B$ are
   the two constants of the solution ([§3-14, p. 138][S3-14]), only in those
   equations. On a stress, the subscripts $A$ and $B$ name the in-plane
@@ -301,3 +324,8 @@ Shigley's. The rule the course follows for each:
 [TA-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]
 [S3-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4
 [S3-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4
+[S4-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/192[data-uuid-6ea507763ce94891a705dffc2421d40d]!/4
+[S6-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4
+[S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
+[S8-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4
+[S8-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4
