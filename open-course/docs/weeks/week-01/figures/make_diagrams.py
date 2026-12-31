@@ -175,8 +175,8 @@ def bolt_mohr():
                 (rf"$x\ ({sx:.0f},\ {txy:.0f}^{{\,\mathrm{{ccw}}}})$", (sx + 8, -txy - 12), dict(color=RED, fontsize=13, va="top")),
                 (rf"$y\ (0,\ {txy:.0f}^{{\,\mathrm{{cw}}}})$", (8, txy + 10), dict(color=BLUE, fontsize=13)),
                 (rf"$C = {C:.0f}$", (C, 12), dict(fontsize=13, ha="center")),
-                (rf"$\sigma_1 = {s1:.0f}$", (s1 + 6, 10), dict(color=VIOLET, fontsize=13)),
-                (rf"$\sigma_2 = {s2:.0f}$", (s2 - 6, 10), dict(color=VIOLET, fontsize=13, ha="right")),
+                (rf"$\sigma_A = {s1:.0f}$", (s1 + 6, 10), dict(color=VIOLET, fontsize=13)),
+                (rf"$\sigma_B = {s2:.0f}$", (s2 - 6, 10), dict(color=VIOLET, fontsize=13, ha="right")),
                 (rf"$R = {R:.0f}$", (C + 6, R + 6), dict(color=VIOLET, fontsize=13)),
             ], lim=(-110, 360, -190, 200))
             ax2.plot([s1, s2], [0, 0], "o", color=VIOLET, ms=7)
@@ -184,8 +184,8 @@ def bolt_mohr():
             ax2.text(C + 52, -28, r"$2\phi_p$", fontsize=13)
         if step >= 3:
             element(ax3, s1, s2, 0.0, [
-                (rf"$\sigma_1 = {s1:.0f}$", (1.3, 1.55), dict(color=RED, fontsize=14)),
-                (rf"$\sigma_2 = {s2:.0f}$", (-2.5, 1.85), dict(color=RED, fontsize=14)),
+                (rf"$\sigma_A = {s1:.0f}$", (1.3, 1.55), dict(color=RED, fontsize=14)),
+                (rf"$\sigma_B = {s2:.0f}$", (-2.5, 1.85), dict(color=RED, fontsize=14)),
                 (rf"$\phi_p = {phi:.1f}^\circ$", (1.55, -0.75), dict(fontsize=14)),
             ], rot=phi)
             ax3.plot([0, 2.5], [0, 0], color=GRAY, ls="--", lw=1.2)
@@ -357,8 +357,8 @@ def deck_pure_shear():
         a2.set_aspect("equal"); a2.axis("off")
         if step >= 2:
             a1.plot([tau, -tau], [0, 0], "o", color=VIOLET, ms=7)
-            a1.text(tau + 4, 8, r"$\sigma_1$", color=VIOLET, fontsize=14)
-            a1.text(-tau - 4, 8, r"$\sigma_2$", color=VIOLET, fontsize=14, ha="right")
+            a1.text(tau + 4, 8, r"$\sigma_A$", color=VIOLET, fontsize=14)
+            a1.text(-tau - 4, 8, r"$\sigma_B$", color=VIOLET, fontsize=14, ha="right")
             a1.add_patch(Arc((0, 0), 70, 70, theta1=-90, theta2=0, color=INK, lw=1.6))
             a1.text(28, -40, r"$2\phi_p$", fontsize=13)
         if step == 1 or step == 2:
@@ -368,8 +368,8 @@ def deck_pure_shear():
             a2.plot([-2.4, 2.4], [0, 0], color=GRAY, lw=1.0, ls="--", zorder=0)
         if step == 3:
             element(a2, tau, -tau, 0.0, [
-                (r"$\sigma_1 = +87$", (0.75, 1.75), dict(color=RED, fontsize=13)),
-                (r"$\sigma_2 = -87$", (-2.55, 1.75), dict(color=RED, fontsize=13)),
+                (r"$\sigma_A = +87$", (0.75, 1.75), dict(color=RED, fontsize=13)),
+                (r"$\sigma_B = -87$", (-2.55, 1.75), dict(color=RED, fontsize=13)),
             ], h=0.6, rot=45.0)
             a2.plot([-2.4, 2.4], [0, 0], color=GRAY, lw=1.0, ls="--", zorder=0)
             a2.add_patch(Arc((0, 0), 2.2, 2.2, theta1=0, theta2=45, color=INK, lw=1.3))
@@ -450,8 +450,8 @@ def deck_bolt_circle():
             a2.text(C + 8, R * 0.55, rf"$R = {R:.0f}$", color=VIOLET, fontsize=13)
         if step >= 4:
             a2.plot([s1, s2], [0, 0], "o", color=VIOLET, ms=8)
-            a2.text(s1 + 5, 10, rf"$\sigma_1 = {s1:.0f}$", color=VIOLET, fontsize=13)
-            a2.text(s2 - 5, 10, rf"$\sigma_2 = {s2:.0f}$", color=VIOLET, fontsize=13, ha="right")
+            a2.text(s1 + 5, 10, rf"$\sigma_A = {s1:.0f}$", color=VIOLET, fontsize=13)
+            a2.text(s2 - 5, 10, rf"$\sigma_B = {s2:.0f}$", color=VIOLET, fontsize=13, ha="right")
             a2.plot(C, R, "o", color=VIOLET, ms=7)
             a2.text(C, R + 9, rf"$\tau = R = {R:.0f}$", color=VIOLET, fontsize=13, ha="center")
         deck_save(fig, f"l2-deck-bolt-circle-step{step}.png")
@@ -475,8 +475,8 @@ def deck_bolt_angle():
         a2.plot([sx, 0], [-txy, txy], color=GRAY, lw=1.3)
         a2.plot([C, s1], [0, 0], color=VIOLET, lw=1.3)
         a2.plot([s1, s2], [0, 0], "o", color=VIOLET, ms=8)
-        a2.text(s1 + 5, 10, rf"$\sigma_1 = {s1:.0f}$", color=VIOLET, fontsize=13)
-        a2.text(s2 - 5, 10, rf"$\sigma_2 = {s2:.0f}$", color=VIOLET, fontsize=13, ha="right")
+        a2.text(s1 + 5, 10, rf"$\sigma_A = {s1:.0f}$", color=VIOLET, fontsize=13)
+        a2.text(s2 - 5, 10, rf"$\sigma_B = {s2:.0f}$", color=VIOLET, fontsize=13, ha="right")
         a2.add_patch(Arc((C, 0), 110, 110, theta1=-2 * phi, theta2=0, color=INK, lw=1.8))
         a2.text(C + 62, -34, rf"$2\phi_p = {2 * phi:.1f}^\circ$", fontsize=13)
         bolt_element(a1, sx, txy)
@@ -484,8 +484,8 @@ def deck_bolt_angle():
         a3.set_aspect("equal"); a3.axis("off")
         if step == 2:
             element(a3, s1, s2, 0.0, [
-                (rf"$\sigma_1 = {s1:.0f}$", (1.6, 1.0), dict(color=RED, fontsize=12)),
-                (rf"$\sigma_2 = {s2:.0f}$", (-2.55, 2.1), dict(color=RED, fontsize=12)),
+                (rf"$\sigma_A = {s1:.0f}$", (1.6, 1.0), dict(color=RED, fontsize=12)),
+                (rf"$\sigma_B = {s2:.0f}$", (-2.55, 2.1), dict(color=RED, fontsize=12)),
                 (rf"$\phi_p = {phi:.1f}^\circ$", (1.3, -0.75), dict(fontsize=12)),
             ], rot=phi)
             a3.plot([0, 2.5], [0, 0], color=GRAY, ls="--", lw=1.2)
@@ -527,7 +527,7 @@ def deck_slider_background(name, sx, sy, txy):
 
 def deck_wheel():
     """Slide 6, the half shaft's answer: the front wheel on the road. Step 1
-    is the road's normal force N; step 2 adds the friction force fN at the
+    is the road's normal force F_n; step 2 adds the friction force fF_n at the
     traction limit; step 3 adds the half shaft's torque T, which balances
     fN's moment about the axle. The three frames share one canvas, in
     pixels with y down. N and fN come from the slide's inputs: a 1500 kg
@@ -564,11 +564,11 @@ def deck_wheel():
         ax.text(820, 95, "car moving left", ha="right", va="center",
                 fontsize=12.5, color=gray)
         zarrow(ax, (cx, 760), (cx, y_road + 16), teal, lw=2.2, ms=16)
-        ax.text(535, 708, rf"$N = {N / 1000:.2f}$ kN", ha="left",
+        ax.text(535, 708, rf"$F_n = {N / 1000:.2f}$ kN", ha="left",
                 va="center", fontsize=15, color=teal)
         if step >= 2:
             zarrow(ax, (cx, y_road), (245, y_road), rust, lw=2.2, ms=16)
-            ax.text(45, 643, rf"$fN = {fN / 1000:.2f}$ kN", ha="left",
+            ax.text(45, 643, rf"$fF_n = {fN / 1000:.2f}$ kN", ha="left",
                     va="center", fontsize=15, color=rust)
         if step >= 3:
             # counterclockwise, over the top: the drive torque on the wheel

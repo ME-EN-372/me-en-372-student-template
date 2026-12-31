@@ -249,8 +249,8 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
   <div class="body">
     <div class="col">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-wheel-step1.png" alt="The front wheel on the road with the road's normal force N of 4.41 kilonewtons">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-wheel-step2.png" alt="The road pushes the tire forward with the friction force f N, 3.97 kilonewtons">
+        <img src="../../../assets/figures/l2-deck-wheel-step1.png" alt="The front wheel on the road with the road's normal force F n of 4.41 kilonewtons">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-wheel-step2.png" alt="The road pushes the tire forward with the friction force f F n, 3.97 kilonewtons">
         <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-wheel-step3.png" alt="The half shaft's torque T on the wheel balances the friction force's moment about the axle">
       </div></div>
     </div>
@@ -418,7 +418,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
         <p class="gloss">\(C\): the center, on the \(\sigma\) axis. \(R\): the radius.</p>
       </div>
       <div class="frag eqblock" data-step="3">
-        <div class="eq small">\(\sigma_1, \sigma_2 = C \pm R = 301,\ -35\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_A, \sigma_B = C \pm R = 301,\ -35\ \text{MPa}\)</div>
         <div class="eq small">\(\tau_{\max,\,\text{in-plane}} = R = 168\ \text{MPa}\)</div>
         <p class="gloss">Where the circle crosses the axis; \(R\) is the largest in-plane shear. Ranked with the free surface's zero (L8), \(-35\) MPa is \(\sigma_3\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a></p>
       </div>
@@ -432,12 +432,12 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-bolt-angle-step1.png" alt="The shank's Mohr's circle with the angle 2 phi p of 37.9 degrees running counterclockwise from the x face to sigma 1, beside the shank element">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-bolt-angle-step2.png" alt="Below the shank element, the element turned 18.9 degrees counterclockwise, carrying sigma 1 of 301 and sigma 2 of minus 35 megapascals and no shear">
+        <img src="../../../assets/figures/l2-deck-bolt-angle-step1.png" alt="The shank's Mohr's circle with the angle 2 phi p of 37.9 degrees running counterclockwise from the x face to sigma A, beside the shank element">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-bolt-angle-step2.png" alt="Below the shank element, the element turned 18.9 degrees counterclockwise, carrying sigma A of 301 and sigma B of minus 35 megapascals and no shear">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> On the circle, \(\sigma_1\) is 37.9 degrees counterclockwise from the \(x\) face. How far from \(x\), and which way, does \(\sigma_1\) act on the bolt?</p></div>
+      <div class="q"><p><b>Q:</b> On the circle, \(\sigma_A\) is 37.9 degrees counterclockwise from the \(x\) face. How far from \(x\), and which way, does \(\sigma_A\) act on the bolt?</p></div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y} = \dfrac{2(103)}{265} = 0.778\)</div>
         <div class="eq small">\(2\phi_p = 37.9^\circ\)</div>
@@ -460,10 +460,10 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A preload calculation alone sees \(\sigma_x = F/A = 265\) MPa. Slides 10 and 11 found \(\sigma_1\) with the torque's shear included.</p></div>
-      <div class="q"><p><b>Q:</b> By what percent does \(\sigma_1\) exceed \(F/A\), and on what planes does it act?</p></div>
-      <div class="frag a"><p>13 percent: \(\sigma_1 = 301\) MPa against 265 MPa, on planes 18.9 degrees from the axis, for as long as the wrench is on. The threads are worse again, with less area and a notch at each root.</p></div>
-      <div class="frag q"><p><b>Q:</b> Check: what is \(\sigma_1 + \sigma_2\), and why must it be that?</p></div>
+      <div class="card"><p>A preload calculation alone sees \(\sigma_x = F/A = 265\) MPa. Slides 10 and 11 found \(\sigma_A\) with the torque's shear included.</p></div>
+      <div class="q"><p><b>Q:</b> By what percent does \(\sigma_A\) exceed \(F/A\), and on what planes does it act?</p></div>
+      <div class="frag a"><p>13 percent: \(\sigma_A = 301\) MPa against 265 MPa, on planes 18.9 degrees from the axis, for as long as the wrench is on. The threads are worse again, with less area and a notch at each root.</p></div>
+      <div class="frag q"><p><b>Q:</b> Check: what is \(\sigma_A + \sigma_B\), and why must it be that?</p></div>
       <div class="frag a"><p>266, which is \(\sigma_x + \sigma_y = 265\) to rounding: the sum of the normal stresses on any two perpendicular faces is the same.</p></div>
     </div>
   </div>
@@ -505,8 +505,8 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
     <div class="col wide">
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l2-deck-pure-shear-step1.png" alt="Mohr's circle for pure shear: centered on the origin, radius 87, with the x face at the bottom and the y face at the top; beside it the element in pure shear">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-pure-shear-step2.png" alt="Sigma 1 and sigma 2 at plus and minus 87, 90 degrees around the circle from the x face">
-        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-pure-shear-step3.png" alt="The element turned 45 degrees: sigma 1 of plus 87 in tension on one diagonal, sigma 2 of minus 87 in compression on the other">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-pure-shear-step2.png" alt="Sigma A and sigma B at plus and minus 87, 90 degrees around the circle from the x face">
+        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-pure-shear-step3.png" alt="The element turned 45 degrees: sigma A of plus 87 in tension on one diagonal, sigma B of minus 87 in compression on the other">
         <img class="frag" data-step="3" src="../../../assets/figures/l2-deck-pure-shear-step4.png" alt="A bar seen from the side: sigma 1 at 45 degrees to its axis, and crack lines across sigma 1 winding around the bar">
       </div></div>
     </div>
@@ -514,7 +514,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       <div class="card"><p>The surface of a shaft in pure torsion, here with 87 MPa: \(\sigma_x = \sigma_y = 0\) and \(\tau_{xy} = 87\) MPa, so \(C = 0\) and \(R = 87\) MPa.</p></div>
       <div class="q"><p><b>Q:</b> Where on the part does the largest tension act: along the axis, around it, or at 45 degrees?</p></div>
       <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\sigma_1, \sigma_2 = \pm\,\tau_{xy} = \pm 87\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_A, \sigma_B = \pm\,\tau_{xy} = \pm 87\ \text{MPa}\)</div>
         <p class="gloss">\(2\phi_p = 90^\circ\) on the circle, so \(\phi_p = 45^\circ\) on the part.</p>
       </div>
       <div class="frag a" data-step="2"><p>At 45 degrees: tension on one diagonal, compression on the other, each as large as the shear.</p></div>
@@ -570,7 +570,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       <div class="piece-static">
         <div class="media-card plain"><div class="build">
           <img src="../../../assets/figures/l2-deck-can-step1.png" alt="An empty can twisted in opposite directions at its two ends">
-          <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-can-step2.png" alt="The twisted can with diagonal wrinkles, and an element turned 45 degrees: sigma 1 along the wrinkle crests, sigma 2 squeezing across them">
+          <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-can-step2.png" alt="The twisted can with diagonal wrinkles, and an element turned 45 degrees: sigma 1 along the wrinkle crests, sigma 3 squeezing across them">
         </div></div>
       </div>
     </div>
@@ -578,8 +578,8 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       <div class="card"><p>An empty can or a cardboard paper-towel tube works. Hold one end, twist the other, and look at the side before it tears.</p></div>
       <div class="q"><p><b>Q:</b> Along the axis, around it, or on a diagonal? Pick one, then try it.</p></div>
       <div class="slot live-only" data-slot="controls"></div>
-      <div class="frag a" data-step="1"><p>On a diagonal, near 45 degrees. The thin wall buckles under the compressive principal stress \(\sigma_2\), so the crests line up with \(\sigma_1\).</p></div>
-      <div class="frag card" data-step="1"><p>Chalk cracks across \(\sigma_1\); the can wrinkles across \(\sigma_2\). Both follow the 45 degree directions of pure shear.</p></div>
+      <div class="frag a" data-step="1"><p>On a diagonal, near 45 degrees. The thin wall buckles under the compressive principal stress \(\sigma_3\), so the crests line up with \(\sigma_1\).</p></div>
+      <div class="frag card" data-step="1"><p>Chalk cracks across \(\sigma_1\); the can wrinkles across \(\sigma_3\). Both follow the 45 degree directions of pure shear.</p></div>
     </div>
   </div>
 </section>
@@ -625,7 +625,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
     <div class="card violet" style="grid-column:1 / span 2">
       <div class="eq" style="font-size:20px">\(C = \dfrac{\sigma_x + \sigma_y}{2}\)</div>
       <div class="eq" style="font-size:20px">\(R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
-      <div class="eq" style="font-size:20px">\(\sigma_1, \sigma_2 = C \pm R\)</div>
+      <div class="eq" style="font-size:20px">\(\sigma_A, \sigma_B = C \pm R\)</div>
       <p class="mini">Center, radius and principal stresses, <span style="white-space:nowrap">Eq. (3-14)</span>, for any plane stress state. \(R\) is the largest in-plane shear.</p>
     </div>
     <div class="card green">
