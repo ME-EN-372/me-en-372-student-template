@@ -68,6 +68,7 @@ Symbols and sign conventions for the whole course are on the
   cantilever from very short to very long, to find how short a beam has to be
   before its shear stress matters. Clicks are in the
   [step-by-step tutorial](../../lab-03-shear-versus-bending/index.html).
+  [Key](lab-3-key.md).
 
 <!-- shigley-links -->
 [F3-18]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/28[data-uuid-2e03b7ce21b8452da29ad7847b3fa62d]/4/2[data-uuid-8ceabc0f1f054df992254166aa893e40]/4/1:21[cco%2Crdi]

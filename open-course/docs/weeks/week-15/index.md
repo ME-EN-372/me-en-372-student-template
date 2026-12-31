@@ -10,9 +10,9 @@ meetings:
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L39 and L40 presentations", required: true}
   - {day: Wed, time: "17:00", item: "Lab 13 write-up", page: ../week-13/lab-13.md, required: true}
-  - {day: Wed, time: "17:00", item: "P4a: showcase video", page: ../../project/p4-report-and-video.md#p4a-the-showcase-video, required: true}
+  - {day: Wed, time: "17:00", item: "P4a: showcase video", page: ../../project/p4-report-and-video.md, required: true}
   - {day: Thu, time: "17:00", item: "Lab 14 submission", page: ../week-14/lab-14.md, required: true}
-  - {day: Fri, time: "17:00", item: "P4: final analysis package", page: ../../project/p4-report-and-video.md#p4-the-final-analysis-package, required: true}
+  - {day: Fri, time: "17:00", item: "P4: final analysis package", page: ../../project/p4-report-and-video.md, required: true}
 ---
 
 # Week 15: Trusting a finite element result; course review
