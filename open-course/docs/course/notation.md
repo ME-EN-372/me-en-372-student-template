@@ -101,7 +101,7 @@ $i$ counts the load levels.
 | $H$, $\omega$ | power a shaft transmits; its angular speed, so $T = H/\omega$ | W; rad/s | Week 4, L9 | same |
 | $M_0$ | a concentrated couple applied to a beam, a load rather than an internal moment | N m | Week 2, L3 | course symbol; L3 describes the couple in words |
 | $A$ | cross-sectional area | mm² | Week 1, L2 | same |
-| $d$, $D$ | diameter; at a shoulder, $d$ is the smaller diameter and $D$ the larger | mm | Week 1, L2; Week 3, L7 | same ([Table A-15, p. 1060][TA-15]) |
+| $d$, $D$ | diameter; at a shoulder, $d$ is the smaller diameter and $D$ the larger | mm | Week 1, L2; Week 3, L5 | same ([Table A-15, p. 1060][TA-15]) |
 | $d_o$, $d_i$ | outside and inside diameter of a tube or a vessel | mm | Week 1, L2 | same |
 | $r$ | radius: the radial distance in a shaft, a cylinder or a curved beam; the fillet or notch radius in a stress-concentration chart | mm | Week 1, L2 | same for a cylinder, a curved beam and a chart; in torsion it writes the radial distance $\rho$ ([§3-12, p. 126][S3-12]) |
 | $b$, $h$, $t$; $b_i$, $h_i$ | width and depth of a rectangular section, $h$ in the plane of bending; thickness of a wall or plate; inside width and depth of a rectangular tube | mm | Week 3, L5 | same |
@@ -110,6 +110,9 @@ $i$ counts the load levels.
 | $I$, $J$ | second moment of area; polar second moment of area | mm⁴ | Week 3, L5; Week 1, L2 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
 | $I_x$, $I_y$; $I_{\text{net}}$; $I_{\min}$ | second moment about the x or the y axis; second moment of the section left at a hole; the smallest second moment of the case the page names (a section's weak-axis value for buckling, or the least value that meets a deflection limit) | mm⁴ | Week 13, Lab 13; Week 1, Lab 1; Week 14, L37 | a subscript names the axis in Shigley too ([§3-10, p. 114][S3-10]); $I_{\text{net}}$ and $I_{\min}$ are course symbols |
 | $Q$, $Z$ | first moment of area, for transverse shear; section modulus $I/c$ | mm³ | Week 3, L6; Week 3, L5 | same |
+| $y_1$ (cut); $A'$, $\bar{y}'$; $\bar{y}$ | the height of a cut above the neutral axis (not the deflection $y_1$ of Week 5); the area beyond the cut and the distance of its centroid from the neutral axis; the height of a section's centroid | mm; mm²; mm; mm | Week 3, L6; Week 3, L5 | same ([§3-11, p. 118][S3-11]) |
+| $f$ (shear flow) | shear force per unit length along a joint, $f = VQ/I$ | N/mm | Week 3, L6 | course symbol; Shigley writes $q$, which the course keeps for the load intensity ([§3-11, p. 118][S3-11]) |
+| $a$, $b$ (ellipse) | the half-axes of an elliptical hole, across and along the load | mm | Week 3, L7 | course symbols, after Inglis (1913) |
 | $k$ | radius of gyration of a column's section, $k = \sqrt{I/A}$ | mm | Week 13, Lab 13; Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
 
 ### Stress, strain and deflection
@@ -348,6 +351,7 @@ Shigley's. The rule the course follows for each:
 [S1-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4
 [S1-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4
 [S3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4
+[S3-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4
 [S3-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4
 [S3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4
 [S3-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4
