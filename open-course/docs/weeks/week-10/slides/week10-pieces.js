@@ -148,7 +148,7 @@ function arrow(parent, x1, y1, x2, y2, color) {
 }
 
 /* The steam line: a length of pipe in side view, its lengthwise seam and a
-   girth weld, the asked weld in red. Once solved, arrows pull that weld
+   girth weld, the weld asked about in red. Once solved, arrows pull that weld
    apart, labeled with the stress across it. */
 function drawPipe(svg, P, solved) {
   clear(svg);
@@ -163,7 +163,8 @@ function drawPipe(svg, P, solved) {
                   "stroke-dasharray": "9 5" }, svg);
   svgEl("path", { d: "M300 50 A20 55 0 0 1 300 160", fill: "none", stroke: girthOn ? RED : MUTED,
                   "stroke-width": girthOn ? 5 : 2.5, "stroke-dasharray": "9 5" }, svg);
-  svgText(svg, 300, 40, "girth weld", { "text-anchor": "middle", fill: girthOn ? RED : MUTED, "font-weight": girthOn ? 700 : 400 });
+  // Above the pipe when it is the weld asked about; below it otherwise, clear of the hoop-stress label.
+  svgText(svg, 300, girthOn ? 40 : 184, "girth weld", { "text-anchor": "middle", fill: girthOn ? RED : MUTED, "font-weight": girthOn ? 700 : 400 });
   svgText(svg, 96, 98, "lengthwise seam", { "text-anchor": "start", fill: seamOn ? RED : MUTED, "font-weight": seamOn ? 700 : 400 });
   svgText(svg, 175, 138, "p = " + P.bar + " bar", { "text-anchor": "middle", "font-size": 18 });
   svgText(svg, 70, 214, "inside diameter " + P.d + " mm, wall " + mm(P.t) + " mm", { "font-size": 16, fill: MUTED });
