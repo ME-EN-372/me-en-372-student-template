@@ -305,10 +305,10 @@ else:
 # ---------------------------------------------- printed lines (slides/week02-pieces.js)
 # Every number a piece prints in a worked line, recomputed in exact fractions
 # from the numbers printed beside it, for every problem number 0 to 9999: the
-# monitor arm's hand calculation. A printed result must be the exact one
-# rounded to the printed decimals, a tie away from zero, as a calculator
-# rounds. The lines checked are Node's when Node runs, and must then match
-# week02_pieces_ref.py's to the character.
+# monitor arm's hand calculation and the shaft's worked solution. A printed
+# result must be the exact one rounded to the printed decimals, a tie away
+# from zero, as a calculator rounds. The lines checked are Node's when Node
+# runs, and must then match week02_pieces_ref.py's to the character.
 import re
 from fractions import Fraction
 
@@ -328,6 +328,13 @@ def rounds_to(printed, exact):
 
 ARM_RIGHT = re.compile(rf"Right: M = W l = {NUM}\({NUM}\) = {NUM} N·m\. Now check the tool\.")
 ARM_SOL = re.compile(rf"W = m g = {NUM}\(9\.81\) = {NUM} N\. M = W l = {NUM}\({NUM}\) = {NUM} N·m\.")
+SHAFT_STEPS = [
+    re.compile(rf"1\. Moments about B: R_A \({NUM} mm\) = \({NUM} kN\)\({NUM} mm\) \+ \({NUM} kN\)\({NUM} mm\), "
+               rf"so R_A = {NUM} kN\. Then R_B = {NUM} − {NUM} = {NUM} kN\."),
+    re.compile(rf"2\. M under pulley 1 = R_A a = \({NUM} kN\)\({NUM} mm\) = {NUM} N·m \(kN times mm is N·m\)\."),
+    re.compile(rf"3\. M under pulley 2 = R_B \(L − b\) = \({NUM} kN\)\({NUM} mm\) = {NUM} N·m\."),
+    re.compile(rf"4\. The larger, {NUM} N·m, is under pulley ([12]): the critical section\."),
+]
 
 
 def arm_printed_ok(a, lines):
@@ -341,14 +348,37 @@ def arm_printed_ok(a, lines):
             and rounds_to(M, val(W) * val(l)))
 
 
+def shaft_printed_ok(s, lines):
+    ms = [rx.fullmatch(t) for rx, t in zip(SHAFT_STEPS, lines)]
+    if len(lines) != 4 or not all(ms):
+        return False
+    L_, F1_, La, F2_, Lb, RA, S, RA1, RB = ms[0].groups()
+    RA2, a_, M1 = ms[1].groups()
+    RB3, Lb3, M2 = ms[2].groups()
+    Mx, k = ms[3].groups()
+    L0, a0, b0 = Fraction(s["L"]), Fraction(s["a"]), Fraction(s["b"])        # mm, exact halves
+    larger = "1" if val(M1) > val(M2) else "2"
+    return (val(L_) == L0 and val(La) == L0 - a0 and val(Lb) == L0 - b0 and val(a_) == a0 and Lb3 == Lb
+            and val(F1_) == Fraction(s["F1"], 1000) and val(F2_) == Fraction(s["F2"], 1000)
+            and rounds_to(RA, (val(F1_) * val(La) + val(F2_) * val(Lb)) / val(L_))       # kN mm / mm = kN
+            and rounds_to(S, val(F1_) + val(F2_)) and RA1 == RA2 == RA and RB3 == RB
+            and rounds_to(RB, val(S) - val(RA))
+            and rounds_to(M1, val(RA2) * val(a_)) and rounds_to(M2, val(RB3) * val(Lb3))   # kN mm = N m
+            and val(Mx) == max(val(M1), val(M2)) and k == larger and (k == "1") == (s["where"] == "p1"))
+
+
 if node is not None:
-    arm_lines = js["armLines"]
+    arm_lines, shaft_lines = js["armLines"], js["shaftLines"]
     second("Printed lines: problems where JavaScript and Python print differently",
-           sum(arm_lines[p] != ref.arm_lines(ref.arm(p)) for p in range(10000)), 0)
+           sum(arm_lines[p] != ref.arm_lines(ref.arm(p)) or shaft_lines[p] != ref.shaft_lines(ref.shaft(p))
+               for p in range(10000)), 0)
 else:
     arm_lines = [ref.arm_lines(ref.arm(p)) for p in range(10000)]
+    shaft_lines = [ref.shaft_lines(ref.shaft(p)) for p in range(10000)]
 second("Monitor-arm piece: problems whose hand calculation does not reproduce",
        sum(not arm_printed_ok(ref.arm(p), arm_lines[p]) for p in range(10000)), 0)
+second("Shaft piece: problems whose worked solution does not reproduce",
+       sum(not shaft_printed_ok(ref.shaft(p), shaft_lines[p]) for p in range(10000)), 0)
 
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)

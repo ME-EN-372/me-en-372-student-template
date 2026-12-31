@@ -202,3 +202,18 @@ def arm_lines(a: dict) -> dict:
     M = f"M = W l = {W}({fixed(a['l'], 2)}) = {fixed(a['M'], 1)} N·m."
     return {"right": f"Right: {M} Now check the tool.",
             "solution": f"W = m g = {fixed(a['m'], 1)}(9.81) = {W} N. {M}"}
+
+
+def shaft_lines(s: dict) -> list[str]:
+    def mm(x):
+        return fixed(x, 1 if x % 1 else 0) + " mm"
+    RA, RB, M1, M2 = fixed(s["RA"], 3), fixed(s["RB"], 3), fixed(s["M1"], 1), fixed(s["M2"], 1)
+    p1 = s["where"] == "p1"
+    L, a, b = s["L"], s["a"], s["b"]
+    return [
+        f"1. Moments about B: R_A ({mm(L)}) = ({kN(s['F1'])})({mm(L - a)}) + ({kN(s['F2'])})({mm(L - b)}), "
+        f"so R_A = {RA} kN. Then R_B = {fixed((s['F1'] + s['F2']) / 1000, 1)} \u2212 {RA} = {RB} kN.",
+        f"2. M under pulley 1 = R_A a = ({RA} kN)({mm(a)}) = {M1} N·m (kN times mm is N·m).",
+        f"3. M under pulley 2 = R_B (L \u2212 b) = ({RB} kN)({mm(L - b)}) = {M2} N·m.",
+        f"4. The larger, {M1 if p1 else M2} N·m, is under pulley {1 if p1 else 2}: the critical section.",
+    ]

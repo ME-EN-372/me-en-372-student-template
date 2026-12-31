@@ -6,9 +6,9 @@
    its own Python version. The bottom half draws the pieces and wires them
    to ../../../assets/deck/deck.js, which saves their state in the browser.
 
-   Units: forces in N, lengths in mm inside the generators; shown in kN, m
-   and N m. Shigley's convention: loads positive upward, positive V turns a
-   slice clockwise, positive M sags the member. */
+   Units: forces in N, lengths in mm inside the generators; shown in kN, mm
+   or m, and N m. Shigley's convention: loads positive upward, positive V
+   turns a slice clockwise, positive M sags the member. */
 (function (global) {
 "use strict";
 
@@ -215,9 +215,23 @@ function armLines(A) {
            solution: "W = m g = " + fixed(A.m, 1) + "(9.81) = " + W + " N. " + M };
 }
 
+/* The shaft's worked solution, one string per step. Lengths are in mm, as in
+   the problem, so kN times mm gives N·m with no factor of 1000. */
+function shaftLines(P) {
+  function mm(x) { return fixed(x, x % 1 ? 1 : 0) + " mm"; }
+  var RA = fixed(P.RA, 3), RB = fixed(P.RB, 3), M1 = fixed(P.M1, 1), M2 = fixed(P.M2, 1);
+  return [
+    "1. Moments about B: R_A (" + mm(P.L) + ") = (" + kN(P.F1) + ")(" + mm(P.L - P.a) + ") + (" + kN(P.F2) + ")(" +
+      mm(P.L - P.b) + "), so R_A = " + RA + " kN. Then R_B = " + fixed((P.F1 + P.F2) / 1000, 1) + " − " + RA + " = " + RB + " kN.",
+    "2. M under pulley 1 = R_A a = (" + RA + " kN)(" + mm(P.a) + ") = " + M1 + " N·m (kN times mm is N·m).",
+    "3. M under pulley 2 = R_B (L − b) = (" + RB + " kN)(" + mm(P.L - P.b) + ") = " + M2 + " N·m.",
+    "4. The larger, " + (P.where === "p1" ? M1 : M2) + " N·m, is under pulley " + (P.where === "p1" ? 1 : 2) + ": the critical section."
+  ];
+}
+
 var W2 = { mulberry32: mulberry32, stream: stream, solveBeam: solveBeam, shaft: shaft, critical: critical,
            sections: sections, criticalVerdict: criticalVerdict, arm: arm, belt: belt, books: books,
-           fixed: fixed, kN: kN, armLines: armLines };
+           fixed: fixed, kN: kN, armLines: armLines, shaftLines: shaftLines };
 if (typeof module !== "undefined" && module.exports) module.exports = W2;
 global.W2 = W2;
 if (typeof document === "undefined" || !global.Deck) return;
@@ -586,13 +600,8 @@ Deck.piece("week02-l3-shaft", function (api) {
   });
   [s1, s2].forEach(function (s) { s.inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); s.btn.click(); } }); });
   showSol.addEventListener("click", function () {
-    var L = P.L / 1000, a = P.a / 1000, b = P.b / 1000, F1 = P.F1 / 1000, F2 = P.F2 / 1000;
     sol.hidden = false;
-    sol.innerHTML = rich("1. Moments about B: R_A (" + fmt(L, 3) + ") = " + fmt(F1, 1) + "(" + fmt(L - a, 3) + ") + " + fmt(F2, 1) + "(" + fmt(L - b, 3) +
-      "), so R_A = " + fmt(P.RA, 3) + " kN. Then R_B = " + fmt(F1 + F2, 1) + " − " + fmt(P.RA, 3) + " = " + fmt(P.RB, 3) + " kN. " +
-      "2. M under pulley 1 = R_A a = " + fmt(P.RA, 3) + "(" + fmt(a, 3) + ") = " + fmt(P.M1, 1) + " N·m (kN times m is kN·m; times 1000 gives N·m). " +
-      "3. M under pulley 2 = R_B (L − b) = " + fmt(P.RB, 3) + "(" + fmt(L - b, 3) + ") = " + fmt(P.M2, 1) + " N·m. " +
-      "4. The larger, " + fmt(P.Mmax, 1) + " N·m, is under pulley " + (P.where === "p1" ? 1 : 2) + ": the critical section.");
+    sol.innerHTML = shaftLines(P).map(rich).join("<br>");
   });
   again.addEventListener("click", function () { api.nextProblem(); api.save(); setup(); s1.inp.focus(); });
   setup();

@@ -6,10 +6,11 @@
 "use strict";
 const path = require("path");
 const W2 = require(path.join(__dirname, "..", "slides", "week02-pieces.js"));
-const out = { shaft: [], critical: [], arm: [], belt: {}, books: {}, armLines: [] };
+const out = { shaft: [], critical: [], arm: [], belt: {}, books: {}, shaftLines: [], armLines: [] };
 for (let p = 0; p < 10000; p++) {
   const s = W2.shaft(p);
   out.shaft.push(s);
+  out.shaftLines.push(W2.shaftLines(s));
   const c = W2.critical(p);
   c.verdicts = W2.sections(c).map((sec) => W2.criticalVerdict(c, sec));
   out.critical.push(c);

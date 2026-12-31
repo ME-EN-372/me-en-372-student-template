@@ -170,6 +170,9 @@ def desktop(browser, base: str, shots: Path):
     page.fill("#week02-l3-shaft-m", num(s["Mmax"]))
     page.keyboard.press("Enter")
     expect(piece.locator(".fb").nth(1)).to_contain_text(f"Right: {s['Mmax']:.0f} N·m")
+    piece.get_by_role("button", name="Show the worked solution").click()
+    shown = piece.locator("div.read").last.inner_text().splitlines()
+    assert shown == [t.replace("R_A", "RA").replace("R_B", "RB") for t in ref.shaft_lines(s)], shown
     page.screenshot(path=str(shots / "desktop-l3-shaft.png"))
 
     # Books: choose 2, then spread them end to end.
