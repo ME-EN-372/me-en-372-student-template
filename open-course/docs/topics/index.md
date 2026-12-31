@@ -1,16 +1,15 @@
 # By topic
 
 The course grouped by subject. Lectures are numbered in Fall 2026 order, and
-each lecture number links its week; L1 has no presentation in the open copy.
-The Thursday labs column follows the lab handouts, and the
-[By week](../weeks/index.md) page shows the week of each lab. Sections
-are in Shigley's *Mechanical Engineering Design*, with the printed page: the
-links open Brigham Young University's licensed online copy, and the section
-and page work in any copy.
+each lecture number links its week. The Thursday labs column follows the lab
+handouts, and the [By week](../weeks/index.md) page shows the week of each
+lab. Sections are in Shigley's *Mechanical Engineering Design*, with the
+printed page: the links open Brigham Young University's licensed online copy,
+and the section and page work in any copy.
 
 | Topic | Lectures | Thursday labs | Shigley |
 |---|---|---|---|
-| Design factor, and stress at a point | L1, [L2](../weeks/week-01/index.md) | Lab 1, Lab 2 | [§1-9][S1-9] to [§1-11][S1-11], p. 13 to 15; [§3-5][S3-5] to [§3-7][S3-7], p. 101 to 109; [§3-9][S3-9], p. 112; [§3-12][S3-12], p. 126 |
+| Design factor, and stress at a point | [L1, L2](../weeks/week-01/index.md) | Lab 1, Lab 2 | [§1-9][S1-9] to [§1-11][S1-11], p. 13 to 15; [§3-5][S3-5] to [§3-7][S3-7], p. 101 to 109; [§3-9][S3-9], p. 112; [§3-12][S3-12], p. 126 |
 | Internal loads, shear and moment diagrams | [L3](../weeks/week-02/index.md) | none | [§3-1][S3-1], p. 92; [§3-2][S3-2], p. 94 |
 | AI in engineering practice | [L4](../weeks/week-02/index.md) | none | [§1-4][S1-4], p. 8 (optional) |
 | Bending and transverse shear | [L5, L6](../weeks/week-03/index.md) | Lab 3 | [§3-10][S3-10], p. 114; [§3-11][S3-11], p. 118 |

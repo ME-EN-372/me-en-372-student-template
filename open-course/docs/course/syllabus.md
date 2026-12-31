@@ -26,7 +26,7 @@ lectures, the homework and the lab: [By week](../weeks/index.md). The
 | Design project (team) | a used product taken apart, and one of its components analyzed by hand and by finite elements: the [design project](../project/index.md) | 24% |
 | Oral defense of the design project | each student explains the team's analysis in a short appointment | 10% |
 | Homework | a problem set most weeks, with a key | 8% |
-| Lab writeups | writeups of the Thursday finite element [labs](../labs/index.md) | 5% |
+| Labs | the Thursday [labs](../labs/index.md): each finite element lab's [report](../labs/lab-writeup-rubric.md) or shorter deliverable, and each project lab's own submission | 5% |
 | Participation | in Fall 2026, a short question answered on Canvas at the end of each class meeting | 5% |
 | Preparation (pre-class check-ins) | a short quiz on each week's presentations, due as its week page says: [how the check-ins work](../assessments/rubrics/preparation-check-in-rubric.md) | 2% |
 

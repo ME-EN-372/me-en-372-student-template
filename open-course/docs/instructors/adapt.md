@@ -20,14 +20,14 @@ from; the course itself is kept off it.
 
 3. **Edit the markdown.** Each week is a folder under `docs/weeks/`. Pages,
    homework, keys and lab handouts are markdown with LaTeX math, so they render
-   on GitHub and on the site alike. Revised weeks keep their meeting days and
-   due items in the front matter of the week page, so a change of schedule is
-   one edit per week.
-4. **Change the logistics.** Pages still as taught describe Fall 2026 at
-   Brigham Young University (BYU): Monday, Wednesday and Friday lectures, a
-   Thursday lab, its due dates and its learning management system. Search for
-   "2026" to find them; many dates leave out the year ("Th Oct 22"), so
-   search for the month abbreviations too.
+   on GitHub and on the site alike. Each week keeps its meeting days and due
+   items in the front matter of its week page, so a change of schedule is one
+   edit per week.
+4. **Change the logistics.** The pages describe Fall 2026 at Brigham Young
+   University (BYU): Monday, Wednesday and Friday lectures, a Thursday lab,
+   its due dates and its learning management system. Search for "2026" to
+   find them; many dates in the tutorials leave out the year ("Th Sep 10"),
+   so search for the month abbreviations too.
 5. **Keep the credits.** Third-party photographs and figures carry their own
    licenses, named next to each one. Keep those lines when you copy a page.
 6. **Publish your copy.** In `open-course/mkdocs.yml`, change `site_url`,
@@ -41,7 +41,7 @@ from; the course itself is kept off it.
 
 | Part | What it needs |
 |---|---|
-| Interactive presentations | A browser. Each is one HTML file with its math library (KaTeX) beside it; its figures are in `docs/assets/figures/` |
+| Interactive presentations | A browser. Each is one HTML file with its math library (KaTeX) beside it; one with interactive pieces also loads the shared engine in `docs/assets/deck/` and its week's pieces script. Its figures are in `docs/assets/figures/` |
 | Homework and keys | Nothing. Figures are PNG files, most with the script that drew them in the same folder |
 | Thursday labs | A finite element package. Handouts are written for Ansys Workbench; keys include reference results |
 | Tutorials | GitBuilding (in `requirements.txt`). `gitbuilding build-html` in a tutorial's folder builds that tutorial, and `gitbuilding/build_site.py` builds them all into one site |

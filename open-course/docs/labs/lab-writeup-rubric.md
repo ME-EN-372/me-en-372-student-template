@@ -31,7 +31,8 @@ a part that is not one of the labs. In this order:
    material or flaws.
 6. **AI use.** One line saying what you asked an AI tool and what you used,
    or "None", as the [AI-use policy](../course/ai-use-policy.md) asks of lab
-   work. Lab 5's README ends with the same line.
+   work. [Lab 5's deliverable](../weeks/week-05/lab-5.md#deliverable-required)
+   ends with the same line.
 
 ## The percent difference
 
@@ -39,13 +40,12 @@ The hand value is the reference, so that every report's number means the same
 thing. Convert both values to the same units first.
 
 $$
-\text{percent difference} = 100\,\frac{\lvert x_\text{model} - x_\text{hand} \rvert}{\lvert x_\text{hand} \rvert}
+\text{percent difference} = 100\,\frac{\lvert \text{model value} - \text{hand value} \rvert}{\lvert \text{hand value} \rvert}
 $$
 
-where $x_\text{model}$ is the value read from the model and $x_\text{hand}$ the
-hand value. Where the direction matters (a model that reads high, or a buckling
-load below the formula's), also say which way the model differs. Where the hand
-value is zero, give the absolute difference with its units instead.
+Where the direction matters (a model that reads high, or a buckling load below
+the formula's), also say which way the model differs. Where the hand value is
+zero, give the absolute difference with its units instead.
 
 ## How reports are graded
 

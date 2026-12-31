@@ -16,7 +16,7 @@ components.
 - **Revised:** the same course, revised page by page after Fall 2026. Each
   page says at the top which edition it is in and whether a person has checked
   it. [Week 2](weeks/week-02/index.md) was the first revised week and is the
-  model for the rest.
+  model for the rest. Every week has since been revised.
 
 Several labs ran differently from their handouts in Fall 2026. From Lab 5 on,
 the finite element labs ran in a shorter form: students followed a walkthrough
@@ -38,26 +38,30 @@ and press fit. The student template keeps the
   assignments.
 - **[Course](course/index.md):** policies, notation and the schedule.
 - **[For instructors](instructors/adapt.md):** how to reuse and adapt the
-  course, how pages are checked, and how the course was made.
+  course, how pages are checked, how the course was made, the options for
+  hosting it and for a course assistant, and the demonstrations still to
+  film.
 
 ## What each item is
 
 | Item | What you will find |
 |---|---|
-| Lecture | An interactive presentation that runs in the browser (arrow keys step through it, and each question hides its answer until you click); revised weeks add a page per lecture that explains the idea before the worked examples |
+| Lecture | A page that explains the idea before the worked examples, and an interactive presentation that runs in the browser (arrow keys step through it, and each question hides its answer until you click); L1 has only its page |
 | Homework | The problem set and the key, with figures |
 | Lab | The handout, the step-by-step tutorial, and the key with the reference results |
 | Project | The product teardown project and its rubrics |
-| Rubrics and exams | How homework, pre-class check-ins and lab write-ups were graded; the [assessments page](assessments/index.md) also has the exam material the open copy holds |
+| Rubrics and exams | How homework, pre-class check-ins and lab reports were graded; the [assessments page](assessments/index.md) also has the exam material the open copy holds |
 
 ## Working through it on your own
 
 You need no account. Start at [Week 1](weeks/week-01/index.md) and go in
 order.
 
-- **Your progress stays in your browser.** Each presentation saves your
-  answers and gives you your own problem numbers, and its "Your progress"
-  panel exports, imports and resets them. Course pages offer to take you back
+- **Your progress stays in your browser.** Every week has at least one
+  presentation with interactive pieces: slides that wait for your prediction
+  or answer, with numbers set by your own problem number. Those
+  presentations save your answers, and their "Your progress" panel exports,
+  imports and resets them. Course pages offer to take you back
   to the page or presentation you opened last. Your progress is not sent
   anywhere.
 - **Do:** the lectures and their presentations, the homework (each week page

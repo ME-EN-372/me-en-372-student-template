@@ -12,6 +12,7 @@ and
 | Course content in `open-course/`: pages, homework, keys, lab handouts and keys, presentations, tutorials, original figures | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) |
 | Code in `open-course/`: figure scripts, number checks, the site hook and checker, the tutorial builder | [MIT](https://opensource.org/license/mit) |
 | The KaTeX math library copied beside each presentation | MIT, in the `LICENSE` file next to it |
+| The MathJax math library the course pages load, in `docs/assets/vendor/mathjax/` | Apache License 2.0, in the `LICENSE` file next to it |
 | The student template on the repository's `main` branch | Its own terms, in `TEMPLATE-LICENSE.md` (MIT for the scaffolding; students own their work) |
 | Third-party images and figures | Each keeps its own license, named next to it on the page where it appears. Photographs under a ShareAlike license (CC BY-SA), and the course's labeled or cropped versions of them, stay under that license |
 | The BYU name, monogram and colors | Trademarks of Brigham Young University; not licensed by anything here |
