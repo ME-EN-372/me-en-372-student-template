@@ -12,10 +12,11 @@ against the hand formulas from the [Week 3](index.md) lectures, and decide,
 with your lab section's results, how long a beam has to be before the shear
 stress can be left out.
 
-Every click is in the
+**Before the session (optional):** work H-1 to H-3 for your three lengths,
+if you have been given them; nothing is handed in until the report. Every
+click is in the
 [step-by-step tutorial](../../lab-03-shear-versus-bending/index.html); this
-page says what to do and why. We recommend working H-1 to H-3 for your three
-lengths before the session; nothing is handed in until the report.
+page says what to do and why.
 
 **Background (optional):** Shigley covers bending stress in
 [§3-10, p. 114][S3-10] and transverse shear stress in beams in
