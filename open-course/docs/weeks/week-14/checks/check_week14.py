@@ -596,6 +596,10 @@ check("L38 deck U10 plate length (ft)", D38, "1/2 in thick, about 8 ft by 6 ft",
 check("L38 deck U10 plate height (ft)", D38, "1/2 in thick, about 8 ft by 6 ft", 6, 72 / 12, 0)
 check("L38 deck U10 plan size (in)", D38, "Plate size, 100 by 72 in from the design plans", 100, 100, 0)
 
+# ------------------------------------------------ interactive pieces (slides/week14-pieces.js)
+import check_week14_pieces
+check_week14_pieces.run(check, second, lambda label: rows.append((label, "(node not found)", "-", "-", "skipped")))
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<34} {'written':>10} {'computed':>12}  result")

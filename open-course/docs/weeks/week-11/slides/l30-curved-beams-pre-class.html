@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deck="week11-l30">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -124,7 +124,16 @@ table.small{font-size:16px}table.small th{font-size:14px}table.small td{padding:
 .gloss a{color:inherit}
 /* Links take the color of the text around them; .reading keeps its blue. */
 a{color:inherit}
+/* The curvature piece: in page view the plot takes its height from its width. */
+html.deck-pages #curveplot,html:not(.deck-js) #curveplot{flex:none!important;height:auto}
 </style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
 </head>
 <body>
 <div id="stage">
@@ -348,27 +357,35 @@ a{color:inherit}
 <!-- 10 -->
 <section class="slide" data-menu="The curvature slider">
   <h2>Q: As a rectangular beam's curve gets gentler, where does its neutral axis go?</h2>
-  <div class="body">
+  <div class="body piece" data-piece="week11-l30-curve">
     <div class="col wide">
-      <div class="media-card plain" style="padding:4px 8px">
+      <div class="media-card plain live-only" style="padding:4px 8px">
         <div class="plotwrap">
           <p class="ylab">bending stress across the section,<br>divided by \(Mc/I\)</p>
-          <svg id="curveplot" viewBox="0 0 640 380" style="flex:1;min-height:0;width:100%" aria-label="Curved-beam and straight-beam stress across a rectangular section for the chosen curvature"></svg>
+          <svg id="curveplot" viewBox="0 0 640 380" style="flex:1;min-height:0;width:100%" role="img" aria-label="Curved-beam and straight-beam stress across a rectangular section for the chosen curvature, with the centroid and the neutral axis marked"></svg>
           <p class="xlab">position across the section, from the inner fiber to the outer fiber</p>
           <div class="key"><span class="item"><i class="sw" style="border-color:#7252a6"></i>curved beam</span><span class="item"><i class="sw" style="border-color:#8a8a8a;border-top-style:dashed"></i>straight beam, \(Mc/I\)</span></div>
         </div>
       </div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l30-deck-distribution-step5.png" alt="Across the hook section the curved-beam stress is hyperbolic and crosses zero at r n, a little inside the centroid, against the straight-beam line through the centroid">
+        <p>With scripts on, a slider sets \(r_c/h\) from 1.5, the hook, to 20 and redraws both stresses with the centroid and the neutral axis marked.</p>
+      </div>
     </div>
     <div class="col narrow">
-      <div class="slider-row"><span>\(r_c/h\)</span><input id="rch" type="range" min="1.5" max="20" step="0.5" value="1.5" aria-label="centroidal radius over depth"><b class="readout" id="rchv">1.5</b></div>
-      <table class="small">
-        <tbody>
-          <tr><td>\(e/h\)</td><td class="readout" id="eh"></td></tr>
-          <tr><td>inner fiber over \(Mc/I\)</td><td class="readout" id="ri"></td></tr>
-          <tr><td>outer fiber over \(Mc/I\)</td><td class="readout" id="ro"></td></tr>
-        </tbody>
-      </table>
-      <div class="q"><p><b>Q:</b> Slide until the inner fiber is within 3 percent of \(Mc/I\). What happens to \(e/h\) on the way?</p></div>
+      <div class="q"><p><b>Q:</b> Choose where the neutral axis goes, then slide until the inner fiber is within 3 percent of \(Mc/I\). What happens to \(e/h\) on the way?</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="live-only">
+        <div class="slider-row"><span>\(r_c/h\)</span><input id="rch" type="range" min="1.5" max="20" step="0.5" value="1.5" aria-label="centroidal radius over depth"><b class="readout" id="rchv">1.5</b></div>
+        <table class="small">
+          <tbody>
+            <tr><td>\(e/h\)</td><td class="readout" id="eh"></td></tr>
+            <tr><td>inner fiber over \(Mc/I\)</td><td class="readout" id="ri"></td></tr>
+            <tr><td>outer fiber over \(Mc/I\)</td><td class="readout" id="ro"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slot live-only" data-slot="feedback"></div>
       <div class="frag a"><p>It shrinks toward zero: at \(r_c/h = 11.5\) the inner fiber reads 1.030 and \(e/h\) is about 0.007. The neutral axis returns to the centroid and the curve becomes the straight line.</p></div>
     </div>
   </div>
@@ -490,132 +507,7 @@ a{color:inherit}
 </div>
 <div id="blank"></div>
 
-<script>
-(function(){
-"use strict";
-var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
-
-var slides=[].slice.call(document.querySelectorAll(".slide"));
-var si=0,fi=0;
-// Each click reveals one step. Elements that share a data-step value (a build
-// frame and the card that explains it) reveal together; without data-step,
-// fragments reveal one at a time in page order.
-function steps(n){
-  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
-  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
-  var keys=[],groups={};
-  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
-    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
-  keys.sort(function(a,b){return a-b;});
-  return keys.map(function(k){return groups[k];});
-}
-function manageVideos(){
-  // A video plays from its data-start time once it is on screen: on entering
-  // the slide, or, inside a fragment, on the click that reveals it.
-  document.querySelectorAll("video").forEach(function(v){
-    var frag=v.closest(".frag");
-    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
-    if(!visible){v.pause();v.removeAttribute("data-started");return;}
-    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
-      v.setAttribute("data-end-bound","1");
-      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
-    }
-    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
-      v.setAttribute("data-started","1");
-      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
-      var request=v.play();
-      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
-    }
-  });
-}
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
-  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
-  var done=si+(steps(si).length?fi/steps(si).length:1);
-  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
-  manageVideos();
-}
-function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
-function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
-function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
-function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
-function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
-  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
-  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
-
-addEventListener("keydown",function(e){
-  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
-  var k=e.key;
-  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
-  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
-  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
-  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
-  else if(k==="m"||k==="M"){go(0);}
-  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
-  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
-  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
-});
-document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
-
-var jm=document.getElementById("jumpmenu");
-slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
-  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
-
-slides.forEach(function(slide,i){
-  if(slide.classList.contains("title-slide"))return;
-  var nav=document.createElement("div");nav.className="nav";
-  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
-  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
-  // The slide number sits between the arrows, small and gray, without the
-  // click step (the address bar carries 4.1; the reader only needs 4).
-  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
-  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
-});
-
-// Links open in a new tab, so following one never loses the place in the deck.
-document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
-readHash();render();
-addEventListener("hashchange",function(){if(readHash())render();});
-})();
-</script>
-<script>
-(function(){
-  // The curvature activity: stress across a rectangular section (h = 1) for the
-  // r_c/h the slider sets, curved beam against Mc/I, both divided by Mc/I.
-  var svg=document.getElementById("curveplot"),inp=document.getElementById("rch");
-  if(!svg||!inp)return;
-  var NS="http://www.w3.org/2000/svg";
-  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
-  function draw(){
-    var k=parseFloat(inp.value),ri=k-0.5,ro=k+0.5,rn=1/Math.log(ro/ri),e=k-rn;
-    function curved(r){return (rn-r)/(e*r)/6;}
-    function straight(r){return 2*(k-r);}
-    document.getElementById("rchv").textContent=k.toFixed(1);
-    document.getElementById("eh").textContent=e.toFixed(4);
-    document.getElementById("ri").textContent=curved(ri).toFixed(3);
-    document.getElementById("ro").textContent=curved(ro).toFixed(3);
-    while(svg.firstChild)svg.removeChild(svg.firstChild);
-    var X0=70,X1=610,Y=function(v){return 200-130*v;};
-    el("line",{x1:X0,y1:Y(0),x2:X1,y2:Y(0),stroke:"#b9bfcc","stroke-width":1.5});
-    el("line",{x1:X0,y1:Y(1.35),x2:X0,y2:Y(-1.3),stroke:"#14203f","stroke-width":1.5});
-    [[1,"1"],[0,"0"],[-1,"−"+"1"]].forEach(function(t){
-      el("line",{x1:X0-6,y1:Y(t[0]),x2:X0,y2:Y(t[0]),stroke:"#14203f","stroke-width":1.5});
-      var tx=el("text",{x:X0-12,y:Y(t[0])+7,"text-anchor":"end","font-size":20,fill:"#14203f"});tx.textContent=t[1];});
-    var pc=[],ps=[];
-    for(var i=0;i<=80;i++){var f=i/80,r=ri+f,x=X0+f*(X1-X0);pc.push(x+","+Y(curved(r)));ps.push(x+","+Y(straight(r)));}
-    el("polyline",{points:ps.join(" "),fill:"none",stroke:"#8a8a8a","stroke-width":3,"stroke-dasharray":"9 6"});
-    el("polyline",{points:pc.join(" "),fill:"none",stroke:"#7252a6","stroke-width":4});
-    var xn=X0+(rn-ri)*(X1-X0);
-    el("line",{x1:xn,y1:Y(0)-14,x2:xn,y2:Y(0)+14,stroke:"#7252a6","stroke-width":3});
-  }
-  inp.addEventListener("input",draw);
-  // Arrow keys move the slider rather than the slides while it has focus.
-  inp.addEventListener("keydown",function(e){if(/^Arrow/.test(e.key))e.stopPropagation();});
-  draw();
-})();
-</script>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week11-pieces.js"></script>
 </body>
 </html>
