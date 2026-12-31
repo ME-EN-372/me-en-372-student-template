@@ -12,8 +12,8 @@ forward: the findings row below is the core of P4's comparison with the hand
 calculation, its diagnosis and its engineering decision (see the
 [rubric](../../project/rubric.md#p4-final-analysis-package-31-points)), and
 the screening is the audience for [P4a](../../project/p4-report-and-video.md#p4a-the-showcase-video).
-The lab meets on Thursday of Week 15. The clicks for committing and submitting
-are in the [step-by-step tutorial](../../lab-14-showcase-fea-wrap/index.html).
+The lab meets in [Week 15](../week-15/index.md). The clicks for committing and
+submitting are in the [step-by-step tutorial](../../lab-14-showcase-fea-wrap/index.html).
 
 **Before the session (required):** hand in P4a with the start time of the
 segment to screen, and bring your team's near-final P4 comparison and the
@@ -26,11 +26,11 @@ a hand check verifies a model, and only the real part validates it.
 ## What you do, and why
 
 1. **Alone, in the first five minutes, write your component's hand value and
-   model value with units, the signed difference $\Delta_\%$ (defined under the
-   [P4 rubric](../../project/rubric.md#p4-final-analysis-package-31-points)), your ranking of
-   the two most likely causes of the difference from the list below with one
-   line of evidence for the first, and the number you would stake a design
-   decision on. Commit it to `labs/lab-14/stance.md` in your own course
+   model value with units, the signed difference $\Delta_\%$ (defined under
+   the [P4 rubric](../../project/rubric.md#p4-final-analysis-package-31-points)),
+   your ranking of the two most likely causes of the difference from the list
+   below with one line of evidence for the first, and the number you would
+   stake a design decision on. Commit it to `labs/lab-14/stance.md` in your own course
    repository.** A stance written before the team talks keeps every member's
    view on the record, and a disagreement you can state is a P4 paragraph half
    written.
@@ -42,8 +42,8 @@ a hand check verifies a model, and only the real part validates it.
 3. **As a team, compare your stances and agree on the ranking, the stake and
    the findings row, recording any dissent.** P4 speaks with one voice, and a
    recorded minority view is evidence the team weighed the alternatives.
-4. **Make the matching edits to the P4 comparison now. Spot-check the frozen
-   model if you must, but start no new modeling.** A result you cannot check
+4. **Make the matching edits to the P4 comparison now. Check a number on your
+   finished model if you must, but start no new modeling.** A result you cannot check
    again before P4 is due does not belong in P4.
 5. **Read your findings row aloud in twenty seconds, then look at the whole
    section's rows: does the model read higher or lower than the hand
@@ -106,7 +106,7 @@ in every row.
   (in Fall 2026, on Canvas) with
     - the ballot: one video where the result landed, and why, in a line; and a
       vote for the team with the best explanation of a difference between hand
-      calculation and model, and one for the best everyday example;
+      calculation and model, and one for the best teardown story;
     - the exit question, answered alone: in two sentences, why your hand
       calculation and your model differ, and which number you would stake a
       design decision on; in one sentence, the habit from this course you
