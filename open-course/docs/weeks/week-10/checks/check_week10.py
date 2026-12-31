@@ -153,8 +153,10 @@ second("Ex2 n_f at 99.9 percent from the load line",
        (1 / (r2 / (ke999 * Se2) + 1 / Sut2)) / sm2, nf999_2, 1e-9)
 
 # ---------------------------------------------- L26 check yourself
-check("Q1 car of 20 studs", L26, "$R = 0.9999^{20} = 0.9980$", 0.9980, 0.9999**20, 4)
-check("Q1 each stud needs", L26, "$0.9999^{1/20} = 0.999995$", 0.999995, 0.9999**(1 / 20), 6)
+check("Q1 each bearing needs", L26, "$R_b = 0.95^{1/40} = 0.9987$", 0.9987, 0.95**(1 / 40), 4)
+check("Q1 line with 0.995 bearings", L26, "$0.995^{40} = 0.82$", 0.82, 0.995**40, 2)
+second("Ex2 midrange term is more than a third of 1/n_f at 50 percent",
+       float((sm2 / Sut2) / (sa2 / Se2 + sm2 / Sut2) > 1 / 3), 1.0)
 zq2, pfq2 = interference(mS, sS / 2, ms, ss / 2)
 check("Q2 margin sd, halved spreads (MPa)", L26, "spread halves to 10.8 MPa", 10.8,
       math.hypot(sS, ss) / 2, 1)
@@ -211,6 +213,8 @@ second("B-Ex2 boundary condition outside", sr_o, 0.0)
 second("B-Ex2 sum sigma_t + sigma_r constant", st_b + sr_b, st_o + sr_o)
 
 # ---------------------------------------------- L27 check yourself
+check("Q1 open-ended tube n", L27, "$n = 345/99.8 = 3.46$", 3.46, Sy1 / st1x, 2)
+check("Q1 open-ended tube von Mises (MPa)", L27, r"$\sigma' = \sigma_t = 99.8$ MPa", 99.8, vm2(st1x, 0.0), 1)
 pq = 4 * t1 * E1 * 300e-6 / (di1 * (2 - nu1))
 check("Q2 pressure from 300 microstrain (MPa)", L27, r"{300(2 - 0.29)} = 1.21", 1.21, pq, 2)
 check("Q2 pressure by ratio (MPa)", L27, r"$1.65 \times 300/409 = 1.21$", 1.21, p1 * 300 / et1, 2)
@@ -294,7 +298,13 @@ st50, sr50 = lame(p3, 0, ri3, ro3, 50.0)
 check("Q2 hoop at r = 50 (MPa)", L28, r"86\,400/50^2 = 58.6", 58.6, st50, 1)
 check("Q2 radial at r = 50 (MPa)", L28, "24.0 - 34.6 = -10.6", -10.6, sr50, 1)
 check("Q2 sum (MPa)", L28, "which add to 48.0 MPa", 48.0, st50 + sr50, 1)
-second("Q3 solid bar: sigma_t = -p_o at any radius", lame(0, 1.0, 1e-9, 1.0, 0.5)[0], -1.0, 1e-9)
+st30, sr30 = lame(0, 30.0, ri4, ro4, ri4)
+vm30 = vm3(st30, sr30, sigma_l(0, 30.0, ri4, ro4))
+check("Q3 housing at 30 MPa, von Mises (MPa)", L28, "$\\sigma' = 96.2(30/20) = 144.3$ MPa", 144.3, vm30, 1)
+check("Q3 housing at 30 MPa, n", L28, "$n = 276/144.3 = 1.91$", 1.91, Sy4 / vm30, 2)
+check("Q3 depth for 30 MPa (hundreds of m)", L28, "sent to about 3000 m", 30, 30e6 / (1025 * 9.81) / 100, 0)
+second("Solid bar under external pressure: sigma_t = -p_o at any radius",
+       lame(0, 1.0, 1e-9, 1.0, 0.5)[0], -1.0, 1e-9)
 
 # ---------------------------------------------- thin-wall limit of Lamé
 for ratio in (10, 100, 1000):

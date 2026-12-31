@@ -20,8 +20,8 @@ pressure?**
 Cut a closed cylinder, with inside diameter $d_i$ and wall thickness $t$,
 lengthwise through its axis. The pressure $p$ pushes the two halves apart with
 a force $p\,d_i\,l$ over a length $l$, and the two cut strips of wall, each of
-area $t\,l$, hold them together. That stress around the circumference is the
-**tangential** or **hoop stress** $\sigma_t$. Cut the cylinder across instead:
+area $t\,l$, hold them together. The stress in those strips acts around the
+circumference: it is the **tangential** or **hoop stress** $\sigma_t$. Cut the cylinder across instead:
 the pressure on the end cap, $p\,\pi d_i^2/4$, is carried by the ring of wall
 $\pi d_i t$, which gives the **longitudinal stress** $\sigma_l$. The third
 stress, the **radial stress** $\sigma_r$, runs from $-p$ at the inside surface
@@ -174,13 +174,16 @@ values. Drawn by [make_diagrams.py](figures/make_diagrams.py).*
 
 ## Check yourself
 
-**1.** An overpressurized propane cylinder or soda can splits along its
-length, not around its circumference. Why?
+**1.** The propane cylinder's shell is replaced by a tube of the same
+diameter and wall whose ends are held by a frame, so the wall carries no
+longitudinal stress. Is its factor of safety against yielding higher or lower
+than the closed cylinder's?
 
 ??? note "Answer"
-    The hoop stress is twice the longitudinal stress. A crack grows
-    perpendicular to the largest tension, and the hoop stress acts around the
-    circumference, so the crack runs along the length.
+    Lower. With $\sigma_l = 0$, $\sigma' = \sigma_t = 99.8$ MPa and
+    $n = 345/99.8 = 3.46$, against 3.99 for the closed cylinder. A second
+    tension at right angles to the first lowers the von Mises stress, so the
+    closed ends help.
 
 **2.** A hoop strain gauge on the propane cylinder of Example 1 reads 300
 microstrain. What is the pressure?

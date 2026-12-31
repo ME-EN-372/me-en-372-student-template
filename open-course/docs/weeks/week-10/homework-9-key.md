@@ -50,8 +50,7 @@ reach if their section modulus grows by **9.4 percent**.
 **Sanity check.** With the larger rails the stress has mean 150.8 MPa and
 standard deviation $0.227(150.8) = 34.3$ MPa, so
 $z = -(290 - 150.8)/\sqrt{15^2 + 34.3^2} = -3.72$, the target. The
-load spread, 37.5 MPa against 15 MPa, dominates $\hat\sigma_m$, which is why
-a stronger alloy lot would help less than a stiffer section.
+load spread, 37.5 MPa against 15 MPa, dominates $\hat\sigma_m$.
 
 | Checklist | Points |
 |---|---:|

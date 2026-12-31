@@ -19,8 +19,8 @@ radius of a thick wall, under pressure inside, outside or both, and asks:
 Take a thin ring of the wall between radii $r$ and $r + dr$. The radial
 stress pushes on its inner and outer faces, and the hoop stress pulls on its
 cut ends. Radial equilibrium of that ring, together with the condition that
-the wall deforms without gaps, gives a radial stress and a hoop stress of the
-form
+the longitudinal strain is the same at every radius (a cross section stays
+plane), gives a radial stress and a hoop stress of the form
 
 $$
 \sigma_t = A + \frac{B}{r^2}
@@ -30,18 +30,18 @@ $$
 \sigma_r = A - \frac{B}{r^2}
 $$
 
-The two constants $A$ and $B$ (stresses, not an area) come from the two
-surfaces, where the radial stress must equal the pressure acting there:
-$\sigma_r(r_i) = -p_i$ and $\sigma_r(r_o) = -p_o$. Two facts follow at once.
-The sum $\sigma_t + \sigma_r = 2A$ is the same at every radius. And both
-stresses change fastest near the bore, so the bore is where a pressurized
-cylinder yields first.
+The two constants, $A$ in MPa and $B$ in MPa mm² (here $A$ is not an area),
+come from the two surfaces, where the radial stress must equal the pressure
+acting there: $\sigma_r(r_i) = -p_i$ and $\sigma_r(r_o) = -p_o$. Two facts
+follow at once. The sum $\sigma_t + \sigma_r = 2A$ is the same at every
+radius. And the term $B/r^2$ is largest at the bore, so both stresses peak in
+magnitude there, and the bore is where a pressurized cylinder yields first.
 
 That second fact limits what thickness can buy. As $r_o$ grows without limit
 under internal pressure, $\sigma_t$ at the bore falls toward $p_i$, never
 below it, while $\sigma_r$ stays $-p_i$. The von Mises stress at the bore
 then falls toward $\sqrt{3}\,p_i$, so no wall, however thick, keeps a
-cylinder elastic when $p_i$ approaches $S_y/\sqrt{3}$. Above that, a designer
+cylinder elastic once $p_i$ reaches $S_y/\sqrt{3}$. Above that, a designer
 needs a stronger material or a prestressed cylinder: a shrink-fitted
 compound cylinder (Week 11) or an autofrettaged one, yielded once on purpose
 so that its bore is left in compression.
@@ -192,13 +192,13 @@ $r = 50$ mm, and add them. Compare the sum with the bore and the outside.
     gives $78.0 - 30.0 = 48.0$ and the outside $48.0 + 0 = 48.0$. The sum is
     $2A$ at every radius, a quick check on any Lamé calculation.
 
-**3.** A solid round bar ($r_i = 0$) has a pressure $p_o$ on its outside
-surface. What are $\sigma_t$ and $\sigma_r$ inside it?
+**3.** The housing of Example 2 is sent to about 3000 m, where
+$p_o = 30$ MPa. Is its factor of safety against yielding still above 2?
 
 ??? note "Answer"
-    $\sigma_t = \sigma_r = -p_o$ everywhere. The stress at the center must be
-    finite, so $B = 0$, and then $\sigma_r(r_o) = -p_o$ gives $A = -p_o$. A
-    shaft pressed into a hub sees this state, which is where Week 11 begins.
+    No. Every stress in the Lamé equations is proportional to the pressure,
+    so $\sigma' = 96.2(30/20) = 144.3$ MPa at the bore and
+    $n = 276/144.3 = 1.91$. The buckling check has to be redone as well.
 
 ## Equation summary
 

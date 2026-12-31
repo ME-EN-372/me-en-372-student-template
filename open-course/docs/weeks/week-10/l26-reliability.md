@@ -62,8 +62,8 @@ $$
 \hat\sigma_m = \sqrt{\hat\sigma_S^2 + \hat\sigma_\sigma^2}
 $$
 
-The part fails where $m < 0$, which is $z$ standard deviations below the mean
-margin ([§1-13, p. 22][S1-13]):
+The part fails where $m < 0$. Zero margin lies $z$ standard deviations from
+the mean margin, with $z$ negative ([§1-13, p. 22][S1-13]):
 
 $$
 z = -\frac{\mu_S - \mu_\sigma}{\sqrt{\hat\sigma_S^2 + \hat\sigma_\sigma^2}}
@@ -207,8 +207,8 @@ percent and at 99.9 percent reliability.
 7. **Result: $n_f = 2.70$ at 50 percent and 2.24 at 99.9 percent.** Both are
    correct; they answer different questions, so report the factor with its
    reliability. The reliability factor cut $S_e$ by 25 percent but $n_f$ by
-   only 17 percent, because $k_e$ touches only the alternating term and the
-   mean stress here is large.
+   only 17 percent, because $k_e$ changes only the alternating term, and the
+   midrange term is more than a third of $1/n_f$.
 
 ![Modified Goodman diagram: the 50 percent line from 164 MPa to 470 MPa, the 99.9 percent line from 123.5 MPa, the first-cycle yield line at 390 MPa, and the load line from the origin through the operating point at a midrange stress of 64.0 MPa and an alternating stress of 38.4 MPa](figures/l26-ex2-goodman.png)
 
@@ -217,16 +217,16 @@ percent and at 99.9 percent reliability.
 
 ## Check yourself
 
-**1.** A car has four wheels with five lug studs each. Each stud has
-$R = 0.9999$ over the car's life, independently of the others. What fraction
-of cars have at least one failed stud, and what must each stud reach for the
-car to reach 0.9999?
+**1.** A conveyor runs on 40 identical idler bearings, and the line stops
+when any one of them fails. The bearings fail independently. For the line to
+run a year with $R = 0.95$, what reliability over that year must each bearing
+have?
 
 ??? note "Answer"
-    The studs are in series: $R = 0.9999^{20} = 0.9980$, so about 2 cars in
-    1000 have a failed stud. For the car to reach 0.9999, each stud needs
-    $0.9999^{1/20} = 0.999995$. A system needs stricter parts than its own
-    target.
+    The bearings are in series, so $R_b^{40} = 0.95$ and
+    $R_b = 0.95^{1/40} = 0.9987$. Each bearing must be far more reliable than
+    the line: with $R_b = 0.995$, the line would reach only
+    $0.995^{40} = 0.82$.
 
 **2.** In Example 1, better process control halves both spreads, to 6 MPa and
 9 MPa, with the same means. What happens to $\bar n$ and to $p_f$?
