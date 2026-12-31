@@ -2,7 +2,7 @@
 [C-clamp]:Parts.yaml#CClamp2in
 [kitchen scale]:Parts.yaml#KitchenScale
 
-# Test 4: Fixed-Free (K = 2.0, L = 11.0 in)
+# Test 4: Fixed-Free (C = 1/4, l = 11.0 in)
 
 <p><strong>🎬 Demo video, Test 4 (fixed-free)</strong></p>
 
@@ -18,12 +18,12 @@
 at the base, free to translate at the top, match this as you load.*
 
 Theoretical $P_{\mathrm{cr}}$ ratio relative to pinned-pinned, accounting for
-both *K* and the per-test *L*: $(12 / (2.0 \cdot 11))^2 \approx \mathbf{0.30}$ (the equal-$L$
-shortcut $1/2.0^2 = 0.25$ would understate the ratio because *L* drops from 12
+both $C$ and the per-test $l$: $\tfrac{1}{4}(12/11)^2 \approx \mathbf{0.30}$ ($C = 1/4$ alone
+would understate the ratio because $l$ drops from 12
 in to 11 in here), this case still carries the **least** load of all four
 (nominally ≈ 1.4 lbf / ≈ 0.6 kg for a 12 in steel ruler, and often lower or
 noisier on a real fixture). Unsupported length
-$L$ = **11.0 in**. The top is a free cantilever tip, which means the column
+$l$ = **11.0 in**. The top is a free cantilever tip, which means the column
 wants to swing sideways rather than just bow, go gently.
 
 1. C-clamp the **bottom 1.0 in** of the [12-inch ruler]{Qty: 1, Cat: tool} as in Tests 2

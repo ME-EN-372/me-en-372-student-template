@@ -19,8 +19,8 @@
     <!-- buckled shape, S -->
     <path d="M 10 0 C 30 60, -10 160, 10 220" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
     <text x="10" y="260" text-anchor="middle" font-weight="bold">Fixed-Fixed</text>
-    <text x="10" y="280" text-anchor="middle">K = 0.5</text>
-    <text x="10" y="298" text-anchor="middle" font-style="italic" fill="#c0392b">P_cr × 4.0</text>
+    <text x="10" y="280" text-anchor="middle">C = 4</text>
+    <text x="10" y="298" text-anchor="middle" font-style="italic" fill="#c0392b">P_cr × 4</text>
   </g>
 
   <!-- Case 2: Fixed-Pinned -->
@@ -30,8 +30,8 @@
     <line x1="10" y1="0" x2="10" y2="220" stroke="#1d76b3" stroke-width="3"/>
     <path d="M 10 0 C 50 80, 10 200, 10 220" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
     <text x="10" y="260" text-anchor="middle" font-weight="bold">Fixed-Pinned</text>
-    <text x="10" y="280" text-anchor="middle">K ≈ 0.7</text>
-    <text x="10" y="298" text-anchor="middle" font-style="italic" fill="#c0392b">P_cr × 2.04</text>
+    <text x="10" y="280" text-anchor="middle">C = 2</text>
+    <text x="10" y="298" text-anchor="middle" font-style="italic" fill="#c0392b">P_cr × 2</text>
   </g>
 
   <!-- Case 3: Pinned-Pinned -->
@@ -41,8 +41,8 @@
     <line x1="10" y1="7" x2="10" y2="213" stroke="#1d76b3" stroke-width="3"/>
     <path d="M 10 7 C 50 110, -30 110, 10 213" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
     <text x="10" y="260" text-anchor="middle" font-weight="bold">Pinned-Pinned</text>
-    <text x="10" y="280" text-anchor="middle">K = 1.0</text>
-    <text x="10" y="298" text-anchor="middle" font-style="italic" fill="#c0392b">P_cr × 1.0 (ref.)</text>
+    <text x="10" y="280" text-anchor="middle">C = 1</text>
+    <text x="10" y="298" text-anchor="middle" font-style="italic" fill="#c0392b">P_cr × 1 (ref.)</text>
   </g>
 
   <!-- Case 4: Fixed-Free (cantilever) -->
@@ -58,10 +58,10 @@
       </marker>
     </defs>
     <text x="10" y="260" text-anchor="middle" font-weight="bold">Fixed-Free</text>
-    <text x="10" y="280" text-anchor="middle">K = 2.0</text>
+    <text x="10" y="280" text-anchor="middle">C = 1/4</text>
     <text x="10" y="298" text-anchor="middle" font-style="italic" fill="#c0392b">P_cr × 0.25</text>
   </g>
 
-  <text x="20" y="335" fill="#444" font-size="12">Critical load: P_cr = π² E I / (K L)².   Ratio is relative to pinned-pinned baseline.</text>
+  <text x="20" y="335" fill="#444" font-size="12">Critical load: P_cr = C π² E I / l².   Ratio is relative to pinned-pinned, at equal length.</text>
   <text x="20" y="352" fill="#444" font-size="12">Dashed red = first buckling mode shape.</text>
 </svg>
