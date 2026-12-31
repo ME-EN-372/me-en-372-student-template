@@ -1,4 +1,4 @@
-# Lab 11: A Thick-Walled Cylinder and a Press Fit
+# Lab 11: A thick-walled cylinder and a press fit, modeled against hand calculations
 
 **Lab:** 11 of 14  
 **Duration:** 50 min: about 15 min on the cylinder, 30 min on the press fit, then saving and uploading  

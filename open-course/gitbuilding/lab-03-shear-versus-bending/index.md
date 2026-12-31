@@ -1,4 +1,4 @@
-# Lab 3: Shear Versus Bending: How Short a Beam Has to Be Before Shear Matters
+# Lab 3: Shear against bending, and how short a beam has to be before shear matters
 
 **Lab:** 3 of 14  
 **Duration:** 50 min  

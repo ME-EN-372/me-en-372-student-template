@@ -1,4 +1,4 @@
-# Lab 5: Mesh Convergence: the Notched Rod, and the Corner That Never Converges
+# Lab 5: Mesh convergence at a groove and at a sharp corner
 
 **Lab:** 5 of 14  
 **Duration:** 50 min: about 35 min on the two convergence studies, then time to finish and commit  

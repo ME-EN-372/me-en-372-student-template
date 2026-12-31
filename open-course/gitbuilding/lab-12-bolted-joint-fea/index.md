@@ -1,4 +1,4 @@
-# Lab 12: Bolted-Joint Finite Element Analysis: Pretension and Contact
+# Lab 12: A bolted joint under preload, and the share of an external load the bolt carries
 
 **Lab:** 12 of 14  
 **Duration:** 50 min  
@@ -50,5 +50,6 @@ While the plates stay in contact, an external load $P$ that pulls them apart spl
 
 1. [.](01-build-the-joint-and-apply-the-preload.md){step}
 2. [.](02-pull-the-plates-apart-in-steps.md){step}
-3. [.](03-record-your-data.md){step}
-4. [.](04-what-to-hand-in.md){step}
+3. [.](03-upload-report-and-submit.md){step}
+4. [.](04-record-your-data.md){step}
+5. [.](05-what-to-hand-in.md){step}

@@ -1,4 +1,4 @@
-# Lab 1: Finite Element Onboarding: Teams, Tools, and a First Look at Stress
+# Lab 1: Finite element onboarding, a first model of a steel bracket
 
 **Duration:** 50 min  
 **Format:** computer lab; individual stations, the bracket model built in pairs; teardown teams formed in the session (within your lab section)  

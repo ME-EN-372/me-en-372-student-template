@@ -1,4 +1,4 @@
-# Lab 13: Buckling of an I-beam, an Eigenvalue Model against Euler's Formula
+# Lab 13: Buckling of an I-beam, an eigenvalue model against Euler's formula
 
 **Lab:** 13 of 14  
 **Duration:** 50 min  

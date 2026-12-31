@@ -129,7 +129,8 @@ the reasons.
 One report per pair in the [lab report format](../../labs/lab-writeup-rubric.md),
 as a PDF. Each partner uploads it with their own Workbench archive to the
 `labs/lab-12/` folder of their course repository and submits the link to that
-folder. If the folder's README asks for the Fall 2026 screenshots, this report replaces them. The report is due in the week after the lab; the day and time are
+folder. If the folder's README asks for the Fall 2026 screenshot, this report
+replaces it. The report is due in the week after the lab; the day and time are
 listed on the [Week 13 page](../week-13/index.md). The report contains:
 
 - **Hand calculations:** H-1 to H-4 typed as equations, with units.
@@ -137,6 +138,7 @@ listed on the [Week 13 page](../week-13/index.md). The report contains:
   and the shank stress against H-1), the bolt's force at each load step (at 12 kN
   against $F_b$ from H-4), and $C$ from your model against both hand values of
   H-4, with the percent differences as the lab report format defines them.
+  Under it, say why your $C$ differs from the plain rod's.
 - **The decision:** the two faces you loaded, $C$ for each, which one the hand
   value checks and why, and what it means for a real joint.
 - **Figure 1:** the contact pressure on the plate interface at load steps 1
@@ -151,9 +153,9 @@ listed on the [Week 13 page](../week-13/index.md). The report contains:
 
 | Scoring (10 points, graded for accuracy) | Points |
 |---|---:|
-| H-1 to H-4 worked with units, and Table 1 right: the preload returned, the sweep, and $C$ with its percent differences | 3 |
+| H-1 to H-4 worked with units, and Table 1 right: the preload returned, the sweep, and $C$ with its percent differences and the reason it differs from the plain rod's | 3 |
 | The decision: two load faces solved, $C$ for each, and a reason tied to the hand model and to a real joint | 3 |
-| Figure 1 readable with the clamped zone marked, and a correct explanation (the plates' clamping force drops by the rest of the load; once they separate, the bolt carries all of it) | 3 |
+| Figure 1 readable with the clamped zone marked and its threshold stated, and a correct explanation (the plates' clamping force drops by the rest of the load; once they separate, the bolt carries all of it) | 3 |
 | Conclusion | 1 |
 
 <!-- shigley-links -->

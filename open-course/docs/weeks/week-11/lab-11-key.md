@@ -9,13 +9,13 @@ $\delta = 0.05$ mm; frictional contact, $f = 0.2$.
 
 ## Reference numbers
 
-| Cylinder, 1 mm mesh, at mid-length | Hand | Ansys Workbench, Fall 2026 | CalculiX |
+| Cylinder, 1 mm mesh, at mid-length | Hand | Ansys Workbench, August 2026 draft | CalculiX |
 |---|---:|---:|---:|
 | Hoop stress at the bore | 91.3 MPa | 91.27 MPa | 91.28 MPa |
 | Hoop stress at the outside | 51.3 MPa | 51.28 MPa | 51.28 MPa |
 | Radial stress at the bore | -40.0 MPa | -39.99 MPa | -39.97 MPa |
 
-| Press fit, 0.125 mm contact mesh | Hand | Ansys Workbench, Fall 2026 (both shaft ends held) | CalculiX, both shaft ends held | CalculiX, one shaft end held (as in the handout) |
+| Press fit, 0.125 mm contact mesh | Hand | Ansys Workbench, August 2026 draft (both shaft ends held) | CalculiX, both shaft ends held | CalculiX, one shaft end held (as in the handout) |
 |---|---:|---:|---:|---:|
 | Contact pressure at mid-length | 150 MPa | 151.9 MPa | 152.2 MPa | 150.3 MPa |
 | Contact pressure 2 mm in from a hub end | | 179.4 MPa | 178.8 MPa | 167.0 MPa |
@@ -24,10 +24,10 @@ $\delta = 0.05$ mm; frictional contact, $f = 0.2$.
 | Von Mises stress at the hub bore, mid-length | 350 MPa | 370 MPa | 371 MPa | 362 MPa |
 | Peak at the hub end face, 0.25 then 0.125 mm contact mesh | | 406, 497 MPa | 646, 783 MPa | 408, 494 MPa |
 
-The Ansys values are the course's Fall 2026 reference runs of this model. The
-Fall 2026 class ran a different Lab 11, a gear pair and a slider-crank, so no
-class results exist for this one. The CalculiX
-values come from
+The Ansys values are the reference runs made for the August 2026 draft of
+this lab, recorded in the draft's model write-up. They are not class results:
+the Fall 2026 class ran a different Lab 11, a gear pair and a slider-crank. The
+CalculiX values come from
 [ccx_lab11_cylinder_pressfit.py](../../labs/checks/ccx_lab11_cylinder_pressfit.py):
 quadratic axisymmetric elements (CAX8) and surface-to-surface penalty contact
 with friction, the pressure taken from the program's contact output as the
@@ -61,7 +61,7 @@ von Mises stress is 114.2 MPa against 116.5 MPa for an open-ended cylinder.
 The hoop and radial stresses do not change, which is why Table 1 compares only
 those.
 
-**The press fit's support.** The Fall 2026 run held both end edges of the
+**The press fit's support.** The draft's run held both end edges of the
 shaft, which stops the shaft lengthening as the fit squeezes it. CalculiX shows
 the cost: a mean axial compression of 67.8 MPa across the shaft at mid-length,
 against 21.7 MPa with one end held, and a pressure 2 mm in from a hub end

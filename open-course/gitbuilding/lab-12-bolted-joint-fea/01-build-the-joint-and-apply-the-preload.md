@@ -1,4 +1,4 @@
-# Build the joint and apply the preload
+# Build the joint and apply the preload (0-15 min)
 
 Work in pairs at adjacent stations: one drives, the other checks each number
 before it is written down. Swap at the next page. The
@@ -24,13 +24,14 @@ and 9 on this model with a 10 kN preload and a fixed support; this lab uses
 6. Select the two plates, right-click, and **Hide Body**, so only the bolt shows
    (video 0:59). Right-click **Static Structural → Insert → Bolt Pretension**,
    pick the shank's cylindrical face, and **Apply**. Set **Define By = Load** and
-   **Preload = 26100** N. Right-click in the graphics window and **Show All
+   **Preload** to your $F_i$ from H-1, in newtons (**Preload = 26100** N with
+   the handout's $S_p$). Right-click in the graphics window and **Show All
    Bodies**.
 7. Right-click **Solution → Insert → Probe → Force Reaction**. Set **Location
    Method = Contact Region** and pick the plate-to-plate pair. Then right-click
    **Solution → Insert → Stress → Equivalent (von-Mises)**, and **Solve**.
 8. Click the **Force Reaction**: its total is the contact force between the
-   plates, and it should equal the 26 100 N preload. (The Bolt Pretension
+   plates, and it should equal the preload you typed in step 6. (The Bolt Pretension
    probe of the next page can read a Working Load of 0 N in load step 1, the
    load step that defines the pretension, so this contact force is the check.)
 9. Click **Equivalent Stress**, click an axis on the triad so the view lines up

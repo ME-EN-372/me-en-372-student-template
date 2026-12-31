@@ -11,23 +11,24 @@ face fixed, $E = 200$ GPa, $\nu = 0.3$, $S_{ut} = 600$ MPa.
 Peak maximum shear stress on the keyseat's floor fillets, from a result scoped
 to those faces, quadratic tetrahedra, 3 mm elements away from the keyseat:
 
-| Fillet element size | Ansys Workbench, Fall 2026 | $K_{ts}$ | CalculiX, independent check | $K_{ts}$ |
+| Fillet element size | Ansys Workbench, August 2026 draft | $K_{ts}$ | CalculiX, independent check | $K_{ts}$ |
 |---|---:|---:|---:|---:|
 | 3 mm, no refinement | 45.13 MPa (9 960 elements) | 2.31 | 41.87 MPa (14 552 elements) | 2.14 |
 | 0.30 mm | 48.48 MPa (29 040 elements) | 2.48 | 47.95 MPa (23 964 elements) | 2.45 |
 | 0.20 mm | 48.72 MPa (45 773 elements) | 2.49 | 48.71 MPa (37 212 elements) | 2.49 |
 | 0.133 mm | not run | | 47.95 MPa (73 353 elements) | 2.45 |
 
-The Ansys values are the course's Fall 2026 reference run of this model, the
-one the [course video](https://www.youtube.com/watch?v=2GMW66gFWfc) refines on
-screen. The Fall 2026 class ran a different Lab 8, an engine piston in
-fatigue, so no class results exist for this one.
+The Ansys values are the reference run made for the August 2026 draft of
+this lab, recorded in the draft's model write-up; the
+[course video](https://www.youtube.com/watch?v=2GMW66gFWfc) refines it on
+screen. They are not class results: the Fall 2026 class ran a different Lab 8,
+an engine piston in fatigue.
 
 The 3 mm rows differ by 7 percent because a 3 mm element cannot resolve a
 0.5 mm fillet, so each reading depends on where a mesher puts its nodes; once
 the fillet is refined the two solvers agree within about 1 percent.
 
-| Quantity | Hand | Ansys Workbench, Fall 2026 | CalculiX |
+| Quantity | Hand | Ansys Workbench, August 2026 draft | CalculiX |
 |---|---:|---:|---:|
 | Nominal shear stress on the 25 mm section, $\tau_0$ | 19.56 MPa | within 0.05 percent, away from the keyseat | 19.57 MPa between the step and the keyseat |
 | $K_{ts}$ | 3.0 (table) | 2.49 | 2.45 to 2.49 |

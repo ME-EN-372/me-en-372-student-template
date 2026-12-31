@@ -138,9 +138,9 @@ check("cone diameter at the interface (mm)", KEY, "| 29.9 mm (a 30 degree cone",
 check("handout: cone diameter at the interface (mm)", LAB, r"$16 + 2(12)\tan 30° = 29.9$ mm", 29.9, D_cone, 1)
 check("a 10 kN preload in the video: shank stress (MPa)", KEY, r"= 127\ \text{MPa}", 127, 10000 / A_d, 0)
 
-# ------------------------------------------------------------ Fall 2026 Ansys values quoted
+# ------------------------------------------------------------ the August 2026 draft's Ansys values quoted
 for text in ("| 0.205 |", "| 0.058 |", "| 0.011 |"):
-    present(f"Fall 2026 Ansys value {text}", KEY, text)
+    present(f"draft Ansys value {text}", KEY, text)
 check("Ansys bolt force at 12 kN from C = 0.205 (kN)", KEY, "| 28.6 kN (from 0.205) |", 28.6,
       (F_i + 0.205 * P) / 1000, 1)
 

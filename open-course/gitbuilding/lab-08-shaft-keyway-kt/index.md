@@ -1,4 +1,4 @@
-# Lab 8: A shaft keyseat, its stress-concentration factor from a model and from a chart
+# Lab 8: A shaft keyseat, its stress-concentration factor from a model and from a table
 
 **Lab:** 8 of 14  
 **Duration:** 50 min  

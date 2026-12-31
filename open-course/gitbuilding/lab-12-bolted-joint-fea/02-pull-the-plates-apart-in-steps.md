@@ -1,10 +1,10 @@
-# Pull the plates apart in steps
+# Pull the plates apart in steps (15-40 min)
 
 *(Swap driver.)*
 
 10. Select **Analysis Settings** and set **Number of Steps = 7**. Click the
     **Bolt Pretension** and, in its tabular data, set **Define By = Lock** for
-    load steps 2 to 7. Load step 1 stays at Load, 26 100 N.
+    load steps 2 to 7. Load step 1 stays at Load, at your preload.
 11. Hide the bolt (select it, right-click, **Hide Body**), so the faces under
     the head and the nut can be picked. Each plate's outer face is three faces:
     the 11 to 16 mm annulus under the head or nut (106.0 mm²), the 16 to 30 mm
@@ -33,9 +33,3 @@
     **Static Structural** system and **Duplicate** it. In the copy, change both
     Forces' **Geometry** to the face you chose (the ring, or all three faces of
     each outer face), keep the same tabular data, and **Solve**.
-18. Back on the **Project** tab, **File → Save As** into a folder you can find
-    again, then **File → Archive**, tick every box, and save the `.wbpz`.
-19. In your course repository, open `labs/lab-12/`, **Add file → Upload files**,
-    pick the `.wbpz`, and **Commit changes**. The report goes in the same folder
-    when it is written. If the folder's README asks for the Fall 2026
-    screenshot, the report replaces it.

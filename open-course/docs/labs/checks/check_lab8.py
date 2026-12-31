@@ -8,7 +8,7 @@ second way. Exits non-zero on any mismatch or any text not found.
 
 Inputs that are not hand calculations come from where the pages say they come
 from: the start file's geometry (as gmsh reads it in ccx_lab8_keyseat.py), the
-Fall 2026 Ansys Workbench run (with the K_ts its video prints), and the
+August 2026 draft's Ansys Workbench run (with the K_ts its video prints), and the
 CalculiX run printed by `python ccx_lab8_keyseat.py --corner 1.0 0.3 0.1`.
 
 Run from anywhere:  python check_lab8.py
@@ -65,7 +65,7 @@ w_key, t_key = 8.0, 4.0          # keyseat width and depth, mm
 Z_FIXED, Z_STEP, Z_FREE = 0.0, 50.0, 150.0   # the two end faces and the step (STEP file)
 Z_KEY = (84.0, 116.0)            # keyseat from end to end (STEP file)
 KTS_CHART, q = 3.0, 0.7
-ANSYS = {3.0: 45.13, 0.30: 48.48, 0.20: 48.72}             # MPa, Fall 2026 run
+ANSYS = {3.0: 45.13, 0.30: 48.48, 0.20: 48.72}             # MPa, the August 2026 draft's run
 VIDEO_KTS = {3.0: 2.3078, 0.30: 2.4789, 0.20: 2.4913}      # the same run, as the video prints it
 CCX = {3.0: 41.87, 0.30: 47.95, 0.20: 48.71, 0.133: 47.95}  # MPa, ccx_lab8_keyseat.py
 CCX_FAR, CCX_MZ = 19.569, 60000.0         # far-field surface shear (MPa), reaction moment (N mm)

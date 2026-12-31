@@ -223,7 +223,7 @@ second("T = mu p (2 pi R l) R (N mm)", mu * p * 2 * math.pi * R * l * R, T)
 # --------------------------- the model values the key quotes, and its ratios
 # As printed by ccx_lab11_cylinder_pressfit.py (cylinder at the 1 mm mesh,
 # press fit at the 0.125 mm contact mesh unless the name ends in 25, for
-# 0.25 mm), and the Fall 2026 Ansys reference runs. sz_bore, u_bore, sr_bore
+# 0.25 mm), and the August 2026 draft's Ansys reference runs. sz_bore, u_bore, sr_bore
 # and hoop_exact are the axial stress, radial displacement, radial stress and
 # hoop stress at the hub-bore node at mid-length, one shaft end held, read
 # from the CalculiX result file.

@@ -8,7 +8,7 @@ to 12 kN.
 
 ## Reference numbers
 
-| Quantity | Hand | Ansys Workbench, Fall 2026 | CalculiX, independent check |
+| Quantity | Hand | Ansys 2024 R1, August 2026 draft | CalculiX, independent check |
 |---|---:|---:|---:|
 | Contact force between the plates, load step 1 | 26.1 kN | 22.5 kN for a 22.5 kN preload | 26.2 kN |
 | Shank stress at mid-grip, load step 1 | 332 MPa | not recorded | 332 MPa |
@@ -20,11 +20,15 @@ to 12 kN.
 | Bolt force at $P = 12$ kN, annulus | 29.0 kN (plain rod), 28.6 kN (threaded bolt) | 28.6 kN (from 0.205) | 28.4 kN |
 | Outer diameter of the clamped zone, load step 1 | 29.9 mm (a 30 degree cone) | 43 to 46 mm | 37 mm |
 
-The Ansys values are the course's Fall 2026 reference runs on this start
-file (Ansys 2024 R1): the three values of $C$ from the as-taught handout, and
-the contact force and clamped-zone diameter from a preload-only run at 22.5 kN.
-The Fall 2026 class ran the preload step only, as in the teaching assistant's
-video, so no class results exist for the load sweep.
+The Ansys values are not class results: the Fall 2026 class modeled the
+preload only, at the video's 10 kN, and handed in one screenshot. They come
+from the runs made in Ansys 2024 R1 for the August 2026 draft of this lab: the
+three values of $C$ in the draft's handout, and the contact force and
+clamped-zone diameter of a preload-only run at 22.5 kN in its model write-up.
+That write-up read a sweep that returned 0.011, with the bolt's force nearly
+flat, as a pretension left on Load. With the load on the whole face a locked
+pretension also leaves the bolt's force nearly flat, as the CalculiX sweep
+shows, so the whole-face 0.011 may or may not be a locked run.
 
 **Hand values.**
 
@@ -116,8 +120,8 @@ contact pressure at load step 7 (on the annulus, about 16.4 kN of the 26.1 kN is
 left); and once the clamping force reaches zero, at $P_0$, the plates separate
 and the bolt carries every further newton. At load step 1 the
 clamped zone is wider than the 30 degree cone's 29.9 mm in both programs
-(37 mm where the CalculiX pressure ends, 43 to 46 mm in the Fall 2026 Ansys
-run); its edge depends on the pressure taken as zero and on the mesh, so a
+(37 mm where the CalculiX pressure ends, 43 to 46 mm in the draft's Ansys
+run at 22.5 kN); its edge depends on the pressure taken as zero and on the mesh, so a
 report that states its threshold earns the mark at any diameter from 30 to
 46 mm. By load step 7 the zone keeps its size with the load on the annulus, and
 shrinks to under 30 mm across with the load on the ring or the whole face.
@@ -128,8 +132,8 @@ shrinks to under 30 mm across with the load on the ring or the whole face.
   no open rim, and the plates look stiffer.
 - **The pretension left on Load in load steps 2 to 7:** the bolt's force stays at
   26.1 kN and $C$ reads 0.
-- **The Working Load read in load step 1:** it read 0 N in the Fall 2026 run, in
-  the step that defines the pretension; the contact force is the check there.
+- **The Working Load read in load step 1:** it read 0 N in the draft's preload-only
+  run, in the load step that defines the pretension; the contact force is the check there.
 - **The pretension's Adjustment read as a force:** it is the shortening, in
   mm.
 - **A fixed support on an outer face:** it carries part of the external load
