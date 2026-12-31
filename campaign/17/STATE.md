@@ -474,6 +474,32 @@ read, and its fixes merged in #36 (0a3e342, 20:40).
   - Slide overflow check (tools17/deck_overflow.py, before against after
     for the 25 decks #36 changes): no slide newly overflows.
 
+  - 20:35: activities cold read merged into part-8 (merge ec177ac; the
+    eight sheets and their tutorials: notation as the lectures write it
+    (F, l, Z, C, k, S_sy, y_max), Shigley sections corrected, the ruler
+    ratios with each test's unsupported length (fixed-fixed 5.76),
+    Tacoma Narrows out of the fatigue examples, working-alone paths,
+    prediction lines marked "do not revise later"). My follow-ups: L36's
+    notation sentence matches the notation page; notation K (column) for
+    the ruler activity; paper.md 277 of 416 pages revised (count_course
+    0 mismatches). For the instructor: sheets and tutorials run different
+    designs (paper clip, bolted joint, chalk, bracket); at 30 lbf ft with
+    anti-seize (K about 0.12) the bolted activity's 3/8-16 Grade 5 bolt
+    would pass its proof load; the bracket tutorial's K_t at a hole where
+    M is about 0; the cracker activity's quarter count; the ruler's E.
+  - 20:40: **#36 merged** (squash 0a3e342, job token, so no rebuild).
+    The merged tree (part-8 at b327d8b, open-course in it) passed:
+    checker 0 errors 0 warnings, 39 check scripts, mkdocs, 44/44
+    tutorials, links 20,409 with 0 broken, count_course 0 mismatches,
+    check_symbols 0, piece tests for all 15 weeks (desktop, phone,
+    scripts off, offline), test_resume 0 failures, no slide newly
+    overflowing, no third-party image without a credit. open-course now
+    equals b327d8b exactly.
+  - 20:45: tools copied to `campaign/17/tools/` with a README. Branch
+    `campaign-17/part-9` from open-course (0a3e342) for later work; its
+    ledger rows point at the branch until a PR exists. Helper (20:45):
+    deck credit lines (`campaign-17/credits`, from part-9).
+
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
 Credentials: the app token (`gh` default, and the token in the remote URL)
