@@ -35,9 +35,9 @@ are usually sized by stiffness.
 
 ## The integration, recapped
 
-Shigley works the integration in [§4-3, p. 182][S4-3] and worked
-[Example 4-1, p. 184][X4-1]. The box keeps the relations for reference.
-Example 1 uses them, because a roller's crown needs its whole deflected shape.
+Shigley integrates the moment in [§4-3, p. 182][S4-3]. Example 1 uses the
+relations in the box below, because a roller's crown needs its whole deflected
+shape.
 
 !!! note "Reference: moment, slope and deflection"
 
@@ -48,6 +48,8 @@ Example 1 uses them, because a roller's crown needs its whole deflected shape.
     $$
     \frac{d^2 y}{dx^2} = \frac{M}{EI} \qquad \text{(Shigley Eq. (4-12))}
     $$
+
+    Integrating once gives the slope, and again the deflection:
 
     $$
     EI\,\theta = EI\,\frac{dy}{dx} = \int M\,dx + C_1

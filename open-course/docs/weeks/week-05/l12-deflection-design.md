@@ -194,8 +194,8 @@ of acrylic, $E = 2.8$ to 3.3 GPa.
     $I = bh^3/12 = (25)(6)^3/12 = 450\ \text{mm}^4$. With $E = 3.2$ GPa,
     $|y| = F l^3/(48EI) = (10)(400)^3/[48(3200)(450)] = 9.26$ mm. Deflection
     is proportional to $1/E$, so the handbook range alone moves it from
-    8.98 mm (3.3 GPa) to 10.58 mm (2.8 GPa). Check the span and the load
-    before blaming the model.
+    8.98 mm (3.3 GPa) to 10.58 mm (2.8 GPa). Check the depth, which counts
+    cubed, the span and the load before blaming the model.
 
 ## Equation summary
 

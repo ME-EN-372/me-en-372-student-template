@@ -68,14 +68,16 @@ $$
 \theta = \frac{T l}{G J} \qquad \text{(angle of twist)}
 $$
 
-Here $c$ is the distance from the neutral axis to the point (mm), $Q$ the
-first moment about the neutral axis of the area beyond the point (mm³), $b$
-the width of the section at the point (mm), $r$ the radius to the point (mm),
-$d_o$ and $d_i$ the outside and inside diameters of a tube (mm), with
-$d_i = 0$ for a solid shaft, $G$ the shear
-modulus (MPa) and $\theta$ the angle of twist (rad). For a solid round section
-the largest transverse shear, at the neutral axis, is $4V/(3A)$; for a
-rectangle it is $3V/(2A)$. Each formula holds for linear elastic material;
+Here $M$ is the bending moment (N mm), $c$ the distance from the neutral axis
+to the point (mm), $I$ the second moment of area about the neutral axis (mm⁴),
+$V$ the shear force (N), $Q$ the first moment about the neutral axis of the
+area beyond the point (mm³), $b$ the width of the section at the point (mm),
+$T$ the torque (N mm), $r$ the radius to the point (mm), $J$ the polar second
+moment of area (mm⁴), $d_o$ and $d_i$ the outside and inside diameters of a
+tube (mm), with $d_i = 0$ for a solid shaft, $l$ the length of the shaft (mm),
+$G$ the shear modulus (MPa) and $\theta$ the angle of twist (rad). For a solid round section
+the largest transverse shear, at the neutral axis, is $4V/(3A)$, with $A$ the
+area of the section; for a rectangle it is $3V/(2A)$. Each formula holds for linear elastic material;
 $Mc/I$ and $VQ/(Ib)$ for slender beams, and $Tr/J$ for round shafts.
 
 ## Example 1: a loaded barbell resting on a rack

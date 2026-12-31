@@ -172,8 +172,8 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p><b>What you already know.</b> <a href="../../week-01/index.html">Week 1</a> drew Mohr's circle for a stress element, and <a href="../../week-04/index.html">Week 4</a> found the critical point of a part loaded several ways at once. <a href="../../week-05/l11-deflection.html">L11</a> and <a href="../../week-05/l12-deflection-design.html">L12</a> found how far a shaft deflects, overhang included.</p></div>
       <div class="frag card blue" data-step="1"><p>Draw the part with its loads and reactions once.</p></div>
-      <div class="frag card violet" data-step="2"><p>The moment and torque diagrams give the stress at every section, and one of them gives the deflection as well.</p></div>
-      <div class="q"><p><b>Q:</b> Which of the two diagrams feeds both checks?</p></div>
+      <div class="frag card violet" data-step="2"><p>The moment and torque diagrams give the stress at every section.</p></div>
+      <div class="q"><p><b>Q:</b> Which of the two diagrams also gives the shaft's sideways deflection?</p></div>
       <div class="frag a" data-step="3"><p>The bending moment. \(Mc/I\) is the bending stress, and \(M/(EI)\) is the curvature that adds up to the deflection (L11).</p></div>
     </div>
   </div>
@@ -286,7 +286,7 @@ a{color:inherit}
         <p class="gloss">\(y_C\): deflection at the end of the overhang, point C (a point on the shaft, not a circle's center). \(F\): force at C. \(E\): modulus of elasticity. \(I\): second moment of area of the shaft.</p>
       </div>
       <div class="card"><p>\(F a^3/(3EI)\) is the overhang bending as a cantilever from B. \(F a^2 l/(3EI)\) is the overhang turning with the shaft as it tilts in the bearings. Both treat the bearings as simple supports.</p></div>
-      <div class="q"><p><b>Q:</b> Moving the bearings farther apart lowers both bearing reactions. Why does the end of the overhang move more, not less?</p></div>
+      <div class="q"><p><b>Q:</b> Moving bearing A away from B, with the overhang \(a\) unchanged, lowers both bearing reactions. Why does the end of the overhang move more, not less?</p></div>
       <div class="frag a"><p>The moment at B is still \(F a\), and it now bends a longer span, so the shaft tilts more at B: the tilt part grows with \(l\). The cantilever part, \(F a^3/(3EI)\), does not change.</p></div>
     </div>
   </div>
@@ -546,7 +546,8 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="frag a" data-step="1"><p>In the longer segment, at <span style="white-space:nowrap">\(x = \sqrt{(400^2 - 100^2)/3} = 223.6\) mm</span> from the headstock center:</p>
-        <div class="eq small">\(|y_{\max}| = \dfrac{F b (l^2 - b^2)^{3/2}}{9\sqrt{3}\,EIl} = 0.0704\ \text{mm}\)</div></div>
+        <div class="eq small">\(|y_{\max}| = \dfrac{F b (l^2 - b^2)^{3/2}}{9\sqrt{3}\,EIl} = 0.0704\ \text{mm}\)</div>
+        <p class="gloss">\(F = 300\) N, \(b = 100\) mm, \(l = 400\) mm and \(EI = 3.969 \times 10^9\ \text{N mm}^2\), from the example.</p></div>
       <div class="frag a" data-step="2"><p>It does not set the diameter: the tool cuts only where it is, so only the 0.0567 mm under the tool matters.</p></div>
     </div>
   </div>

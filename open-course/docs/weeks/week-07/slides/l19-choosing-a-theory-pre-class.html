@@ -148,7 +148,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p class="mini"><b>Already known:</b> <a href="../l17-ductile-failure.html">Lecture 17</a> gave two theories for ductile parts, maximum shear stress (MSS) and distortion energy (DE), and <a href="../l18-brittle-failure.html">Lecture 18</a> two for brittle parts, brittle Coulomb-Mohr (BCM) and modified Mohr (MM). <a href="../../week-03/index.html">Week 3</a> found the stress-concentration factor \(K_t\), the ratio of the peak stress at a hole, fillet or groove to the nominal stress there.</p></div>
       <div class="q"><p><b>Q:</b> A tie bar with an open hole is made either of welded steel, \(S_y = 260\) MPa, or of cast gray iron, \(S_{ut} = 214\) MPa. The strengths are close. Are the two bars' factors of safety close too?</p></div>
-      <div class="frag a"><p>No: the steel bar's is 2.7 times the iron's. Most of the gap is \(K_t\), which this example applies to the iron bar only. Example 1 works both bars after the three questions that choose the theory.</p></div>
+      <div class="frag a"><p>No: the steel bar's is 2.7 times the iron's, and most of the gap is \(K_t\). Example 1 works both bars after the three questions that choose the theory, applying \(K_t\) to the iron bar only.</p></div>
     </div>
   </div>
 </section>
@@ -317,7 +317,7 @@ a{color:inherit}
         <div class="eq small">\(\sigma_{\max} = 2.2 \times 26.67 = 58.7\ \text{MPa}, \qquad n = \dfrac{214}{58.7} = 3.65\)</div>
         <p class="mini">Gray iron: brittle, so a fracture theory with \(K_t\) applied. The peak at the edge of the hole is a single tensile stress, for which both brittle theories give the same \(n\).</p></div></div>
       <div class="frag a" data-step="4"><p><b>Critical result:</b> \(n = 9.75\) for the steel bar and 3.65 for the cast-iron one. Leaving \(K_t\) out for the iron, as Shigley's exception for gray iron allows (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">§3-13, p. 136</a>), gives \(214/26.67 = 8.02\). The iron's margin lies between 3.65 and 8.02, and without a test of the part the lower figure is the one to design to.</p></div>
-      <div class="frag card" data-step="5"><p class="mini"><b>Sanity check:</b> the steel's \(S_y\) and the iron's \(S_{ut}\) are close, 260 and 214 MPa, yet the margins differ by a factor of 2.7: most of the gap is \(K_t\), which counts in the brittle part only.</p></div>
+      <div class="frag card" data-step="5"><p class="mini"><b>Sanity check:</b> the steel's \(S_y\) and the iron's \(S_{ut}\) are close, 260 and 214 MPa, yet the margins differ by a factor of 2.7: most of the gap is \(K_t\), which this example applies to the iron bar only.</p></div>
     </div>
   </div>
 </section>

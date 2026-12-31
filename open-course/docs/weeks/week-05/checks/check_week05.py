@@ -361,6 +361,7 @@ second("L11 deck tip deflection ratio by the formula", (1 * 2.0 ** 3 / 3) / (1 *
 check("L12 deck depth 3 percent thinner: more sag (percent)", D12, "sags about 10 percent more", 10, 100 * ((1 / 0.97) ** 3 - 1), 0)
 second("L12 deck 11.5 mm lies above the modulus range", float(11.5 > yac * 3.2 / 2.8), 1.0)
 second("L12 deck 3 percent thinner at 2.8 GPa reaches 11.5 mm", float(yac * 3.2 / 2.8 / 0.97 ** 3 > 11.5), 1.0)
+check("L12 deck 3 percent thinner at 2.8 GPa (mm)", D12, "with the low modulus that makes 11.6 mm", 11.6, yac * 3.2 / 2.8 / 0.97 ** 3, 1)
 check("L12 deck reading tested above (mm)", D12, "Suppose the gauge reads 11.5 mm, outside that range", 11.5, 11.5, 1)
 
 # ---------------------------------------------------------------- report
