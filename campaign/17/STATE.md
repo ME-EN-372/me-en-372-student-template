@@ -174,8 +174,13 @@ finished and checked.
    so the site rebuilds). After #21 and #24 merge, remove the matching lines
    from `tools/known-broken-links.txt` (the link check warns on unused ones).
 4. After a week merges, apply its staged pieces patch (if any), rerun its
-   checks and tests, and add the chalk/taffy clips to Week 1 L2 (slide 14,
-   chalk) and Week 7 L17 to L19 after #19 and #27 merge.
+   checks and tests. Clips (Part 4), after #19 and #27 merge: Week 1 L2's
+   slide "Chalk pulled apart breaks flat across; chalk twisted breaks on a
+   45 degree spiral" shows a withheld-clip box crediting our own
+   youtu.be/6IcgO29wcUk: embed it there (question first). Week 7 L17's
+   slide "Q: Twist a stick of chalk and a room-temperature Tootsie Roll
+   until each fails. Where does each one break?" is the place for both the
+   chalk and the taffy (youtu.be/JV3UbXFfEoI) clips.
 5. After #25 merges or its run ends: move the three drafts into
    `docs/instructors/` with `ledger/instructors.csv` rows and nav entries;
    assistant-options no longer mentions MathJax (checked in leg 1).
