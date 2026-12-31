@@ -134,7 +134,8 @@ stress; and $m$ is a margin, not a mass (see the
 
 ![CAD model of a section of an extension ladder: two aluminum C-channel rails and four round rungs, with a climber's foot load pressing down at the middle of one rung](figures/l26-ex1-ladder.png)
 
-*A section of an aluminum extension ladder. CAD model and render:
+*A section of an aluminum extension ladder. Computer-aided design (CAD) model
+and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l26-ex1-ladder.step)).*
 
