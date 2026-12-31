@@ -185,7 +185,7 @@ def main():
         ax.plot([ds], [ns], "o", color=POINT, ms=6)
         ax.annotate(f"{ns:.2f}", (ds, ns), xytext=(-6, 8),
                     textcoords="offset points", color=POINT, ha="right")
-    ax.text(20.2, 1.53, "$n$ = 1.5", color=YIELD, va="bottom")
+    ax.text(20.2, 1.53, "$n_d$ = 1.5", color=YIELD, va="bottom")
     ax.set_xlabel("shaft diameter at the fillet $d$ (mm)")
     ax.set_ylabel("fatigue factor of safety $n_f$")
     ax.set_xticks([20, 22, 25, 28, 30, 32])
