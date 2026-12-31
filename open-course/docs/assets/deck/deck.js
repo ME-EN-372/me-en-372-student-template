@@ -220,7 +220,13 @@ function typing(t) {
     (t.getAttribute && /^(slider|radio|spinbutton)$/.test(t.getAttribute("role") || "")));
 }
 addEventListener("keydown", function (e) {
-  if (panel && !panel.hidden) { if (e.key === "Escape") closePanel(); return; }
+  // While the progress panel is open, keys stay in it: Escape closes it, and
+  // Tab and Shift+Tab cycle through its controls.
+  if (panel && !panel.hidden) {
+    if (e.key === "Escape") { e.preventDefault(); closePanel(); }
+    else if (e.key === "Tab") { e.preventDefault(); cycleFocus(e.shiftKey ? -1 : 1); }
+    return;
+  }
   if (typing(e.target)) return;
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   var k = e.key;
@@ -364,18 +370,22 @@ function buildPanel() {
     setTimeout(function () { location.reload(); }, 600);
   });
   reset.addEventListener("click", function () {
-    if (!window.confirm("Reset all progress for this course in this browser? Export it first if you may want it back.")) return;
+    if (!window.confirm("Reset all progress for this course in this browser? You also get a new problem number in place of " +
+      store.seed + ", so the practice problems change. Export your progress first if you may want it back.")) return;
     try { window.localStorage.removeItem(KEY); window.localStorage.removeItem(KEY + "-pages"); } catch (e) {}
     store = blank(); writeStore();
-    msg.textContent = "Progress reset. The page reloads.";
+    msg.textContent = "Progress reset. Your new problem number is " + store.seed + ". The page reloads.";
     setTimeout(function () { location.href = location.pathname; }, 600);
   });
   close.addEventListener("click", closePanel);
   panel.addEventListener("click", function (e) { if (e.target === panel) closePanel(); });
 }
-function openPanel() {
+// opener: the button that opened the panel, which gets the focus back when it
+// closes (some browsers do not focus a button on click). Without one, the
+// element that had the focus gets it back.
+function openPanel(opener) {
   if (!panel) buildPanel();
-  lastFocus = document.activeElement;
+  lastFocus = opener || document.activeElement;
   panel.refresh();
   panel.hidden = false;
   panel.querySelector("button").focus();
@@ -384,6 +394,16 @@ function closePanel() {
   if (!panel) return;
   panel.hidden = true;
   if (lastFocus && lastFocus.focus) lastFocus.focus();
+  lastFocus = null;
+}
+// Moves the focus to the panel's next (step 1) or previous (step -1) control,
+// wrapping from the last to the first and back.
+function cycleFocus(step) {
+  var items = [].slice.call(panel.querySelectorAll("button, input, select, textarea, a[href], [tabindex]"))
+    .filter(function (n) { return !n.disabled && !n.hidden && n.tabIndex >= 0 && n.getClientRects().length; });
+  if (!items.length) return;
+  var i = items.indexOf(document.activeElement);
+  items[i < 0 ? (step > 0 ? 0 : items.length - 1) : (i + step + items.length) % items.length].focus();
 }
 // A progress button on the title slide, and one after the last slide in page
 // view. Neither floats over the slides, so no text is ever hidden under it.
@@ -391,7 +411,7 @@ function closePanel() {
   function tools(cls) {
     var t = el("div", { "class": cls });
     var b = el("button", { type: "button" }, "Your progress");
-    b.addEventListener("click", openPanel);
+    b.addEventListener("click", function () { openPanel(b); });
     t.appendChild(b);
     return t;
   }
