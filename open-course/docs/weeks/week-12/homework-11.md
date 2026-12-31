@@ -58,7 +58,7 @@ bolts are preloaded to $0.75F_p$.
 
 ![CAD model of a connecting rod whose cap is held to the big end by two bolts, with an arrow pulling the cap away from the rod](figures/hw11-p2-conrod.png)
 
-*Connecting rod and cap. CAD model and render:
+*Connecting rod and cap. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/hw11-p2-conrod.step)).*
 
