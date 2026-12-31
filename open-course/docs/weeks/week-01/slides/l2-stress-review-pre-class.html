@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deck="week01-l2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -126,7 +126,18 @@ a{color:inherit}
 .staterow button.on{border-color:var(--violet);background:var(--pale-violet)}
 .readout{font-size:18px;line-height:1.35}
 .readout span{font-variant-numeric:tabular-nums;font-weight:700}
+/* Page view (phones, and scripts off): the turn-the-element widget keeps its shape. */
+:is(html:not(.deck-js), html.deck-pages) .overlay{flex:none;aspect-ratio:1000/460}
+/* Interactive pieces: a long line of feedback pushes the rows below it down instead of running under them. */
+.piece .slot>:not(svg){flex-shrink:0}
 </style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
 </head>
 <body>
 <div id="stage">
@@ -267,16 +278,38 @@ a{color:inherit}
 </section>
 
 
+<section class="slide" data-menu="Work your own half shaft">
+  <h2>Q: The front tire is about to spin on your own car. How much shear stress is in its half shaft?</h2>
+  <div class="body piece" data-piece="week01-l2-halfshaft">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l2-deck-torsion-step3.png" alt="The shear stress in a round shaft rises in a straight line from zero at the axis to its largest at the surface">
+        <p>With scripts on, this slide gives you a torque and a shaft diameter of your own, numbered by your problem number, checks your shear stress, and gives a hint aimed at the step that went wrong.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A solid steel half shaft, with the torque it carries when the front tire is about to spin. Your problem number sets the torque and the diameter.</p></div>
+      <div class="q"><p><b>Q:</b> Work it on paper, then enter the largest shear stress in MPa.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>\(\tau_{\max} = 16T/(\pi d^3)\), the torsion formula at the surface, \(r = d/2\). \(T\): the torque. \(d\): the diameter. With \(T\) in N·mm and \(d\) in mm the stress comes out in N/mm², which is MPa. The worked solution uses your numbers.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- 7 -->
 <section class="slide" data-menu="A bolt shank: the stress element">
   <h2>Q: As the wrench stops, a bolt's shank carries 30 kN of tension and 35 N m of torque. What acts on an element at its surface?</h2>
-  <div class="body">
+  <div class="body piece" data-piece="week01-l2-bolt">
     <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-ex1-bolt.png" alt="CAD model of a hex bolt with a plain 12 millimeter shank clamping two flanges, cut away to show the shank, with the nut on the far side">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-ex1-bolt-element.png" alt="A square element from the shank's surface, x along the bolt: sigma x of 265 megapascals pulling on the x faces and tau x y of 103 megapascals on all four edges">
-      </div></div>
-      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <div class="media-card plain"><div class="build">
+          <img src="../../../assets/figures/l2-ex1-bolt.png" alt="CAD model of a hex bolt with a plain 12 millimeter shank clamping two flanges, cut away to show the shank, with the nut on the far side">
+          <img class="frag" data-step="1" src="../../../assets/figures/l2-ex1-bolt-element.png" alt="A square element from the shank's surface, x along the bolt: sigma x of 265 megapascals pulling on the x faces and tau x y of 103 megapascals on all four edges">
+        </div></div>
+        <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+      </div>
     </div>
     <div class="col narrow">
       <div class="card"><p>An M12 bolt with a plain shank 12.0 mm across. Take \(x\) along the axis and \(y\) around the circumference. Tension is positive, and \(\tau_{xy}\) is positive when it acts in \(+y\) on the \(+x\) face. Nothing acts on the outer face, so the element is in plane stress.</p>
@@ -497,7 +530,7 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card dark">
-        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+        <a href="https://youtu.be/6IcgO29wcUk" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:6em;color:#fff;font-size:1.1em;text-decoration:underline">&#9654;&nbsp;Play the clip on YouTube (0:00 to 0:21)</a>
       </div>
       <p class="credit">Clip: BYU Machine Design, <a href="https://youtu.be/6IcgO29wcUk">Breaking chalk under tension and torsion</a>, 0:00 to 0:21.</p>
     </div>
@@ -531,16 +564,20 @@ a{color:inherit}
 <!-- 17 -->
 <section class="slide" data-menu="At your desk: twist a can">
   <h2>Q: Twist an empty aluminum can until it wrinkles. Which way do the wrinkles run?</h2>
-  <div class="body">
+  <div class="body piece" data-piece="week01-l2-can">
     <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-can-step1.png" alt="An empty can twisted in opposite directions at its two ends">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-can-step2.png" alt="The twisted can with diagonal wrinkles, and an element turned 45 degrees: sigma 1 along the wrinkle crests, sigma 2 squeezing across them">
-      </div></div>
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <div class="media-card plain"><div class="build">
+          <img src="../../../assets/figures/l2-deck-can-step1.png" alt="An empty can twisted in opposite directions at its two ends">
+          <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-can-step2.png" alt="The twisted can with diagonal wrinkles, and an element turned 45 degrees: sigma 1 along the wrinkle crests, sigma 2 squeezing across them">
+        </div></div>
+      </div>
     </div>
     <div class="col narrow">
       <div class="card"><p>An empty can or a cardboard paper-towel tube works. Hold one end, twist the other, and look at the side before it tears.</p></div>
       <div class="q"><p><b>Q:</b> Along the axis, around it, or on a diagonal? Pick one, then try it.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
       <div class="frag a" data-step="1"><p>On a diagonal, near 45 degrees. The thin wall buckles under the compressive principal stress \(\sigma_2\), so the crests line up with \(\sigma_1\).</p></div>
       <div class="frag card" data-step="1"><p>Chalk cracks across \(\sigma_1\); the can wrinkles across \(\sigma_2\). Both follow the 45 degree directions of pure shear.</p></div>
     </div>
@@ -603,99 +640,10 @@ a{color:inherit}
 </div>
 <div id="blank"></div>
 
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week01-pieces.js"></script>
 <script>
-(function(){
-"use strict";
-var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
-
-var slides=[].slice.call(document.querySelectorAll(".slide"));
-var si=0,fi=0;
-// Each click reveals one step. Elements that share a data-step value (a build
-// frame and the card that explains it) reveal together; without data-step,
-// fragments reveal one at a time in page order.
-function steps(n){
-  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
-  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
-  var keys=[],groups={};
-  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
-    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
-  keys.sort(function(a,b){return a-b;});
-  return keys.map(function(k){return groups[k];});
-}
-function manageVideos(){
-  // A video plays from its data-start time once it is on screen: on entering
-  // the slide, or, inside a fragment, on the click that reveals it.
-  document.querySelectorAll("video").forEach(function(v){
-    var frag=v.closest(".frag");
-    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
-    if(!visible){v.pause();v.removeAttribute("data-started");return;}
-    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
-      v.setAttribute("data-end-bound","1");
-      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
-    }
-    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
-      v.setAttribute("data-started","1");
-      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
-      var request=v.play();
-      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
-    }
-  });
-}
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
-  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
-  var done=si+(steps(si).length?fi/steps(si).length:1);
-  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
-  manageVideos();
-}
-function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
-function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
-function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
-function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
-function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
-  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
-  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
-
-addEventListener("keydown",function(e){
-  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
-  var k=e.key;
-  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
-  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
-  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
-  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
-  else if(k==="m"||k==="M"){go(0);}
-  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
-  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
-  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
-});
-document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
-
-var jm=document.getElementById("jumpmenu");
-slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
-  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
-
-slides.forEach(function(slide,i){
-  if(slide.classList.contains("title-slide"))return;
-  var nav=document.createElement("div");nav.className="nav";
-  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
-  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
-  // The slide number sits between the arrows, small and gray, without the
-  // click step (the address bar carries 4.1; the reader only needs 4).
-  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
-  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
-});
-
-// Links open in a new tab, so following one never loses the place in the deck.
-document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
-readHash();render();
-addEventListener("hashchange",function(){if(readHash())render();});
-})();
-</script>
-<script>
-// Slide 11: turn the element. Shigley Section 3-6: the stresses on the face whose
+// The slide "Turn the element yourself". Shigley Section 3-6: the stresses on the face whose
 // normal is phi counterclockwise from x, drawn on the element and on Mohr's circle
 // (clockwise shear plotted up). Pixel layout matches make_l2_deck_figures.py:
 // element center (190, 235); sigma = 0 at (650, 230); 2 px per MPa.

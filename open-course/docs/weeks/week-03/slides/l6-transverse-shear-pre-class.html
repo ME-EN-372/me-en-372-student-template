@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deck="week03-l6">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -120,7 +120,21 @@ a{color:inherit}
 .sliderrow output{font-size:20px;font-weight:700;min-width:3.4em;font-variant-numeric:tabular-nums}
 .readout{font-size:19px;line-height:1.35;min-height:2.7em}
 .steps-list{padding-left:22px}.steps-list li{font-size:18px;margin-bottom:4px}
+/* Page view (phones, and scripts off): the two slider figures keep their shape. */
+:is(html:not(.deck-js), html.deck-pages) .widget svg{flex:none;height:auto}
+/* Interactive pieces: a long line of feedback pushes the rows below it down instead of running under them. */
+.piece .slot>:not(svg){flex-shrink:0}
+/* The stringer piece shows the deck's pallet picture until a choice is made. */
+.piece .slot>img.fig{flex:1 1 auto;min-height:0;width:100%;object-fit:contain}
+:is(html:not(.deck-js), html.deck-pages) .piece .slot>img.fig{flex:none;height:auto}
 </style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
 </head>
 <body>
 <div id="stage">
@@ -145,11 +159,14 @@ a{color:inherit}
 <!-- 2 -->
 <section class="slide" data-menu="A pallet stringer: the question">
   <h2>Q: A crate sits on a wooden pallet in a rack. Is the pallet's stringer limited by bending or by shear?</h2>
-  <div class="body">
+  <div class="body piece" data-piece="week03-l6-stringer">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l6-ex1-pallet.png"
-        alt="CAD model of a wooden pallet resting on the front and back beams of a pallet rack, with a crated machine on two skids that cross all three stringers near the rack beams"></div>
-      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <div class="media-card plain"><img class="media" src="../../../assets/figures/l6-ex1-pallet.png"
+          alt="CAD model of a wooden pallet resting on the front and back beams of a pallet rack, with a crated machine on two skids that cross all three stringers near the rack beams"></div>
+        <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+      </div>
     </div>
     <div class="col narrow">
       <div class="card"><p>Each of the three stringers, 45 mm wide and 95 mm deep, spans 900 mm between the rack beams. A 1200 kg crate rests on two skids, each 150 mm from a rack beam. The pallet maker allows 8.0 MPa in bending and 0.75 MPa in shear along the grain.</p></div>
@@ -520,106 +537,18 @@ a{color:inherit}
 </div>
 <div id="blank"></div>
 
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week03-pieces.js"></script>
 <script>
-(function(){
-"use strict";
-var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
-
-var slides=[].slice.call(document.querySelectorAll(".slide"));
-var si=0,fi=0;
-// Each click reveals one step. Elements that share a data-step value (a build
-// frame and the card that explains it) reveal together; without data-step,
-// fragments reveal one at a time in page order.
-function steps(n){
-  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
-  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
-  var keys=[],groups={};
-  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
-    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
-  keys.sort(function(a,b){return a-b;});
-  return keys.map(function(k){return groups[k];});
-}
-function manageVideos(){
-  // A video plays from its data-start time once it is on screen: on entering
-  // the slide, or, inside a fragment, on the click that reveals it.
-  document.querySelectorAll("video").forEach(function(v){
-    var frag=v.closest(".frag");
-    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
-    if(!visible){v.pause();v.removeAttribute("data-started");return;}
-    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
-      v.setAttribute("data-end-bound","1");
-      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
-    }
-    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
-      v.setAttribute("data-started","1");
-      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
-      var request=v.play();
-      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
-    }
-  });
-}
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
-  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
-  var done=si+(steps(si).length?fi/steps(si).length:1);
-  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
-  manageVideos();
-}
-function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
-function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
-function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
-function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
-function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
-  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
-  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
-
-addEventListener("keydown",function(e){
-  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
-  var k=e.key;
-  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
-  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
-  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
-  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
-  else if(k==="m"||k==="M"){go(0);}
-  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
-  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
-  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
-});
-document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
-
-var jm=document.getElementById("jumpmenu");
-slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
-  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
-
-slides.forEach(function(slide,i){
-  if(slide.classList.contains("title-slide"))return;
-  var nav=document.createElement("div");nav.className="nav";
-  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
-  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
-  // The slide number sits between the arrows, small and gray, without the
-  // click step (the address bar carries 4.1; the reader only needs 4).
-  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
-  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
-});
-
-// Links open in a new tab, so following one never loses the place in the deck.
-document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
-readHash();render();
-addEventListener("hashchange",function(){if(readHash())render();});
-})();
-</script>
-<script>
-// Slides 7 and 13: two small figures computed in the page. They wait for
+// The slides "Move the cut yourself" and "When shear governs: a slider":
+// two small figures computed in the page. They wait for
 // DOMContentLoaded so KaTeX (loaded with defer) can typeset their readouts.
 document.addEventListener("DOMContentLoaded",function(){
 "use strict";
 function k(tex){try{return katex.renderToString(tex);}catch(e){return tex;}}
 function keep(input){input.addEventListener("keydown",function(e){e.stopPropagation();});}
 
-// Slide 7: move the cut through a rectangle. Shigley Section 3-11, p. 120,
+// The slide "Move the cut yourself": a cut through a rectangle. Shigley Section 3-11, p. 120,
 // tau = V (c^2 - y1^2) / (2I), so tau / (V/A) = 1.5 (1 - (y1/c)^2), and
 // Q = A' ybar' = b (c^2 - y1^2) / 2, a fraction 1 - (y1/c)^2 of its value at the axis.
 (function(){
@@ -647,7 +576,7 @@ function keep(input){input.addEventListener("keydown",function(e){e.stopPropagat
   input.addEventListener("input",draw);keep(input);draw();
 })();
 
-// Slide 13: a Douglas-fir 2x12, h = 286 mm, center load on a simple span l.
+// The slide "When shear governs: a slider": a Douglas-fir 2x12, h = 286 mm, center load on a simple span l.
 // tau_max / sigma_max = h / (2l) against the clear-wood strength ratio
 // 7.8 / 85 = 0.092 (Wood Handbook, Table 5-3a).
 (function(){
