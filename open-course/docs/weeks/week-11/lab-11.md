@@ -166,6 +166,9 @@ in the week after the lab; the day and time are listed on the
   face keep growing as the mesh is refined, and what does a real hub have
   there?
 - **Conclusion:** what the agreement shows, and what it does not.
+- **AI use:** the one line the
+  [lab report format](../../labs/lab-writeup-rubric.md#what-a-report-contains)
+  asks for.
 
 | Scoring (10 points, graded for accuracy) | Points |
 |---|---:|

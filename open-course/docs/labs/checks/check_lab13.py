@@ -264,7 +264,9 @@ second("Within 1 percent: CalculiX mode 2 / mode 1 against I_x / I_y (percent)",
        abs(pct(CCX_PINNED[1] / CCX_PINNED[0], Ix / Iy)) < 1, True, 0)
 second("Within 1 percent: CalculiX fixed-free / pinned against 0.25 (percent)",
        abs(pct(CCX_FF / CCX_PINNED[0], 0.25)) < 1, True, 0)
-text("Key: any mode 1 within 1 percent", KEY, "within 1 percent of 5285 N is right.")
+text("Key: any load within 2 percent", KEY, "in Table 1 within 2 percent of its hand value is right; mode 1 lands within")
+text("Key: mode 1 within 1 percent in both programs", KEY, "1 percent of 5285 N in both programs.")
+second("Within 1 percent: Ansys walkthrough mode 1 against Euler (percent)", abs(pct(5280, Pe)) < 1, True, 0)
 
 # ------------------------------------------------------ the optional bowed beam
 def delta(P):

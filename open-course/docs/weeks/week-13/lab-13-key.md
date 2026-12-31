@@ -51,8 +51,9 @@ little: more for short waves (mode 3) and where the thin web carries the shear
 (mode 2), and hardly at all for the fixed-free beam, whose quarter-wave is the
 longest wave of all. The walkthrough's 5280 N and CalculiX's 5269 N differ by
 0.2 percent; the two programs make the pin differently (a Remote Displacement,
-against every node of the end face held) and use different meshes. Any mode 1
-within 1 percent of 5285 N is right.
+against every node of the end face held) and use different meshes. Any load
+in Table 1 within 2 percent of its hand value is right; mode 1 lands within
+1 percent of 5285 N in both programs.
 
 ## The decision: acceptable answers
 

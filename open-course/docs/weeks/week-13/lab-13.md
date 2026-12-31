@@ -137,10 +137,13 @@ listed on the [Week 15 page](../week-15/index.md). It contains:
 - **Figure 2:** the load multipliers for both pairs of supports.
 - **Conclusion:** what the agreement with Euler's formula shows, and what it
   does not.
+- **AI use:** the one line the
+  [lab report format](../../labs/lab-writeup-rubric.md#what-a-report-contains)
+  asks for.
 
 | Scoring (10 points, graded for accuracy) | Points |
 |---|---:|
-| H-1 to H-4 worked with units, and Table 1 within a few percent with the percent differences right | 3 |
+| H-1 to H-4 worked with units, and Table 1 within 2 percent of the hand values with the percent differences right | 3 |
 | The decision: the mode identified by its shape, a second mesh, and the two ratios, with a stated reason | 3 |
 | Figures 1 and 2 readable, and a correct explanation (the smaller second moment of area governs; the buckling load depends on stiffness, not strength) | 3 |
 | Conclusion | 1 |
