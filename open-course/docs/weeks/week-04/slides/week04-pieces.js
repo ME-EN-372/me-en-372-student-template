@@ -89,7 +89,7 @@ function candidates(q, E, k) {
     out.sx = [["noAxial", 0, true], ["areaR", 4 * a, false], ["areaD", a / 4, false],
               ["bendTen", a + b, false], ["bendCom", a - b, false], ["pa", a * 1000000, false]];
     out.txy = [["noV", t, true], ["torR", 8 * t + v, true], ["onlyV", v, false], ["subV", Math.abs(t - v), false],
-               ["torC", 2 * t + v, false], ["rectV", t + 9 * v / 8, false], ["avgV", t + 3 * v / 4, false],
+               ["torC", 2 * t + v, false], ["tubeV", t + 3 * v / 2, false],
                ["vAreaR", t + 4 * v, false], ["vAreaD", t + v / 4, false], ["pa", (t + v) * 1000000, false]];
   }
   var C = E.C, R = E.R;
@@ -421,8 +421,7 @@ Deck.piece("week04-l9-point", function (api) {
       H.onlyV = "That is the transverse shear alone. The torsional shear, 16T/(πd³), acts all around the surface, at the side too.";
       H.subV = "That subtracts the transverse shear. At this side the two shears point the same way and add.";
       H.torC = "Twice the torsional shear: in Tr/J, r = d/2 and J = πd⁴/32.";
-      H.rectV = "3V/(2A) is the largest transverse shear in a rectangle. In a solid round section it is 4V/(3A).";
-      H.avgV = "V/A is the average shear. On the neutral axis of a solid round section it is 4V/(3A).";
+      H.tubeV = "2V/A is the largest transverse shear in a thin-walled tube. In a solid round section it is 4V/(3A).";
       H.vAreaR = "Four times the transverse shear: A = πd²/4, or πr² with r = d/2.";
       H.vAreaD = "A quarter of the transverse shear: A = πd²/4, not πd².";
       H.pa = "That is in pascals. Give τ_xy in MPa.";

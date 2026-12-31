@@ -91,7 +91,7 @@ def described(d, s, F, T, Fa, kt, P):
     vq = V * Qs / (I * b)                                          # VQ/(Ib) on the neutral axis
     out[("side", "txy")] = {
         "noV": tor, "torR": 16 * Tn / (PI * r ** 3) + vq, "onlyV": vq, "subV": abs(tor - vq),
-        "torC": Tn * d / J + vq, "rectV": tor + 3 * V / (2 * A), "avgV": tor + V / A,
+        "torC": Tn * d / J + vq, "tubeV": tor + 2 * V / A,
         "vAreaR": tor + 4 * V / (3 * PI * r * r / 4), "vAreaD": tor + 4 * V / (3 * PI * d * d),
         "pa": (tor + vq) * 1e6,
     }

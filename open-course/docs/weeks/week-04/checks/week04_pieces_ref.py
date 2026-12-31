@@ -107,7 +107,7 @@ def candidates(q: dict, E: dict, k: int) -> dict:
         out["sx"] = [["noAxial", 0, True], ["areaR", 4 * a, False], ["areaD", a / 4, False],
                      ["bendTen", a + b, False], ["bendCom", a - b, False], ["pa", a * 1000000, False]]
         out["txy"] = [["noV", t, True], ["torR", 8 * t + v, True], ["onlyV", v, False], ["subV", abs(t - v), False],
-                      ["torC", 2 * t + v, False], ["rectV", t + 9 * v / 8, False], ["avgV", t + 3 * v / 4, False],
+                      ["torC", 2 * t + v, False], ["tubeV", t + 3 * v / 2, False],
                       ["vAreaR", t + 4 * v, False], ["vAreaD", t + v / 4, False], ["pa", (t + v) * 1000000, False]]
     C, R = E["C"], E["R"]
     out["tmax"] = [["tauOnly", abs(E["txy"]), False], ["s1", C + R, False], ["s3", R - C, False],
