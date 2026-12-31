@@ -370,12 +370,15 @@ def skin_crack():
     save_cad(parts, "l7-ex2-skin-crack")
 
     def ann(ax):
-        leader(ax, (-4, 0, 0.5), (-30, -25, 30), "crack", ha="right",
+        # the crack drawn dark between the two stop holes, and leaders that
+        # rise away from it, so neither reads as the crack running on
+        ax.plot([-9, 9], [0, 0], [0.3, 0.3], color=INK, lw=1.6, zorder=9)
+        leader(ax, (-4, 0, 0.3), (-4, 0, 40), "crack", ha="right",
                va="bottom")
-        leader(ax, (14, -2, 0.5), (40, -25, 30), "stop hole", va="bottom")
+        leader(ax, (12, -3, 0.3), (12, -3, 40), "stop hole", va="bottom")
         force(ax, (0, 66, -2), (0, 30, -2), "50 MPa")
         force(ax, (0, -66, -2), (0, -30, -2), "50 MPa", side="left")
-        return np.array([-70, -110, -8]), np.array([70, 110, 35])
+        return np.array([-70, -110, -8]), np.array([70, 110, 45])
 
     render(parts, "l7-ex2-skin-crack", elev=50, azim=-72, annotate=ann,
            size=(8, 5.0), max_edge=10.0, tol=0.2, cull=True)

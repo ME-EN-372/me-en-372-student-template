@@ -4,7 +4,7 @@ Four problems, 100 points, about one hour. Each problem asks an engineering
 question; choosing the method is part of the work. It covers Lectures 5 and 6:
 bending stress, the critical section and point of a part in bending, and
 transverse shear. Lecture 7's stress concentrations are practiced in
-Homework 3.
+[Homework 3](../week-04/homework-3.md).
 
 **What every problem must show (required).** A sketch, with a free-body diagram
 wherever there is a body to cut free; the governing equations written in
@@ -14,8 +14,8 @@ Given, Find, Sketch, Assumptions, Equations, Solve, Sanity check.
 
 Every equation you need is in Shigley [§3-10, p. 114][S3-10], and
 [§3-11, p. 118][S3-11], with the factor of safety in [§1-11, p. 15][S1-11];
-the [notation page](../../course/notation.md) lists the symbols and sign
-conventions. Grading and corrections follow the
+the [notation page](../../course/notation.md) gives the sign conventions, and
+each lecture page defines its symbols. Grading and corrections follow the
 [syllabus](../../course/syllabus.md).
 
 ## Problem 1: Will the barbell take a permanent bend? (20 points, about 10 minutes)
@@ -36,8 +36,8 @@ for twice the static weight. Leave out the weight of the bar itself.
 
 Will the bar take a permanent bend when it is racked hard with this load, and
 what is the largest plate mass per side it can be racked with while keeping a
-factor of safety of 1.5 against a permanent bend? Say where along the bar,
-and on which face, the stress is largest.
+factor of safety of 1.5 against a permanent bend? Say where along the bar
+the stress is largest, and which face is in tension there.
 
 ## Problem 2: Solid bar or tube for a roof-rack crossbar? (25 points, about 15 minutes)
 

@@ -244,7 +244,7 @@ def box_section():
     tmax = tau.max()
     t_web_top = V * 2400 * 144 / (I * 20)
     ax.text(x0 + tmax * sc + 4, 0, f"{tmax:.2f} MPa", va="center")
-    ax.text(x0 + t_web_top * sc + 4, 138, f"{t_web_top:.2f}", va="center")
+    ax.text(x0 + t_web_top * sc + 4, 138, f"{t_web_top:.2f} MPa", va="center")
     ax.text(x0, -168, r"$\tau$", ha="center", va="top")
     ax.set_xlim(-170, 330)
     ax.set_ylim(-185, 180)

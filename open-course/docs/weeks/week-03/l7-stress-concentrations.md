@@ -28,7 +28,8 @@ designer this means:
   or a fillet's radius over the shaft's diameter. It does not depend on the
   material or on the size, as long as the material stays elastic.
 - **$K_t$ multiplies a nominal stress that each chart defines**, usually on
-  the net section or the smaller diameter. Using a different nominal stress
+  the net section (the cut through the feature, less the material the
+  feature removes) or the smaller diameter. Using a different nominal stress
   with the chart's $K_t$ is the most common error.
 - **Sharper means higher.** $K_t$ grows as the root radius shrinks. A crack
   is a notch with almost no radius.
@@ -145,12 +146,13 @@ $$
 K_t = 1 + \frac{2a}{b} = 1 + 2\sqrt{\frac{a}{\rho}}
 $$
 
+Here $a$ is the half-axis of the ellipse across the load, $b$ the half-axis
+along it, and $\rho = b^2/a$ the radius at the end of the long axis.
+
 Kirsch's result is exact for linear elasticity. Heywood's is a fit to the
 exact solution for a hole in a strip; the course's CalculiX model,
 [ccx_l7_heywood.py](checks/ccx_l7_heywood.py), finds it within about
-2 percent, and slightly low, for $d/w$ up to 0.5. In Inglis's result, $a$ is
-the half-axis of the ellipse across the load, $b$ the half-axis along it, and
-$\rho = b^2/a$ the radius at the end of the long axis.
+2 percent, and slightly low, for $d/w$ up to 0.5.
 
 The sources: G. Kirsch, "Die Theorie der Elastizität und die Bedürfnisse der
 Festigkeitslehre," *Zeitschrift des Vereines deutscher Ingenieure* 42 (1898),
@@ -198,17 +200,24 @@ bar at 18 kN, from Heywood's fit. Drawn by
 4. Peak: $\sigma_{\max} = K_t \sigma_0 = (2.422)(66.67\ \text{MPa}) = 161.5\ \text{MPa}$,
    at the two edges of the hole on the line across the bar.
 5. The peak, 161.5 MPa, is below the yield strength, so the bar stays
-   elastic everywhere: at the edge of the hole $n = 250/161.5 = 1.55$. For a
-   ductile part under a steady load, Shigley's rule uses the nominal stress
-   on the net section ([§3-13, p. 137][S3-13]): $n = 250/66.7 = 3.75$. The
-   bar tolerates the local peak: were the load raised until the edge
+   elastic everywhere. For a ductile part under a steady load, Shigley's rule
+   uses the nominal stress on the net section ([§3-13, p. 137][S3-13]):
+   **$n = 250/66.7 = 3.75$, the factor of safety asked for.** The peak sets
+   only the margin to first yield at the edge of the hole,
+   $n = 250/161.5 = 1.55$. The bar tolerates the local peak: were the load raised until the edge
    yielded, the rest of the net section would take up the extra load.
 6. A smaller hole does not help much. As $d \to 0$, $K_t \to 3$ and
    $\sigma_0 \to 50.0$ MPa, so the peak approaches 150 MPa from above; a 5 mm
    hole still gives $2.770 \times 54.55 = 151.1$ MPa. **No hole of any size
-   brings the peak below 150 MPa: any hole roughly triples the stress at its
-   edge.** That peak is what matters if the load cycles or if the bar is
-   brittle.
+   brings the peak below 150 MPa, three times the 50.0 MPa the bar carries
+   away from the hole.** That peak is what matters if the load cycles or if
+   the bar is brittle.
+
+**Check it against the chart.** Shigley's chart for a bar in tension with a
+transverse hole, in [Table A-15, p. 1060][TA-15], takes $d/w$ on its
+horizontal axis. Read $K_t$ at $d/w = 0.25$, and check which area the chart's
+$\sigma_0$ uses before you multiply. If it is the net section, as here, your
+reading should land within a few percent of Heywood's 2.422.
 
 ## Example 2: stop-drilling a crack in an aircraft skin
 
@@ -242,8 +251,9 @@ drilling, and whether the drilled skin stays elastic there.
    model of a slit with a round hole at each end, and it grows rougher as
    the holes grow.
 3. $273.6 < 325$ MPa, so **the skin stays elastic at the edges of the stop
-   holes**, $n = 325/273.6 = 1.19$. Drilling took the peak from far above
-   yield to below it, which stops the crack for now. A peak of 274 MPa on a
+   holes**, $n = 325/273.6 = 1.19$. The round holes blunted the crack's tips
+   and took the peak from far above yield to below it, so the crack stops
+   growing for now. A peak of 274 MPa on a
    skin that is loaded on every flight is still high for fatigue, so stop
    drilling is usually a temporary repair until a reinforcing patch is
    fitted.

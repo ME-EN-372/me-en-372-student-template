@@ -121,8 +121,9 @@ so each of its three stringers spans 900 mm between the beams as a simply
 supported beam. A crated machine of mass 1200 kg rests on two skids that run
 across all three stringers, each skid 150 mm from a rack beam. The three
 stringers and the two skids share the load equally. Each stringer is 45 mm
-wide and 95 mm deep. The pallet maker allows 8.0 MPa in bending and 0.75 MPa
-in shear along the grain for this wood; both values already include the
+wide and 95 mm deep. The pallet maker allows $\sigma_{\text{allow}} = 8.0$ MPa
+in bending and $\tau_{\text{allow}} = 0.75$ MPa in shear along the grain for
+this wood; both values already include the
 maker's margin.
 
 **Find.** Whether the stringers are adequate, which check governs, and where
@@ -153,10 +154,11 @@ the critical point is.
    critical point is at mid-depth of each stringer, between a rack beam and
    the nearer skid**, where a wooden stringer splits along its grain.
 7. The skids sit close to the supports, so $V$ is the full skid load while
-   $M$ stays small. The two checks are equal when
+   $M$ stays small. With $e$ the distance from a support to its skid, the
+   two checks are equal when
    $\dfrac{Pe}{Z\,\sigma_{\text{allow}}} = \dfrac{3P}{2A\,\tau_{\text{allow}}}$,
    that is at $e = \dfrac{3 Z \sigma_{\text{allow}}}{2 A \tau_{\text{allow}}} = 253\ \text{mm}$
-   from the support, where $e$ is the distance from a support to its skid.
+   from the support.
    With the skids closer than that, shear governs.
 
 ## Example 2: how much force must the welds of an excavator boom carry?
@@ -203,8 +205,8 @@ the webs. Drawn by [make_diagrams.py](figures/make_diagrams.py).*
    $V/A_{\text{web}} = 40\,000/(2 \times 10 \times 276) = 7.25\ \text{MPa}$, is
    within 10 percent of it: the webs carry nearly all of the shear force. The
    weld force depends on $V$, not on $M$, so it is largest along the lengths
-   of the boom where $V$ is largest. Chapter 9 sizes a weld for a force per
-   unit length like this one.
+   of the boom where $V$ is largest. A weld is sized from a force per unit
+   length like this one.
 
 ## Check yourself
 

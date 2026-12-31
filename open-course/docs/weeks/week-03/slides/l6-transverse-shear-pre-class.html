@@ -161,7 +161,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="Planks slide unless glued">
-  <h2>Loose planks slide over each other when bent; glued planks cannot, so shear stress develops between them</h2>
+  <h2>Loose planks slide over each other when bent, and glue makes the stack bend as one beam</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card dark">
@@ -216,7 +216,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\sigma_x = -\dfrac{My}{I}\)</div>
-        <p class="gloss">The bending stress of L5. \(y\): distance from the neutral axis, up positive. \(I\): second-area moment of the whole section. The stresses on the right face are larger, because \(M\) has grown by \(dM\).</p>
+        <p class="gloss">The bending stress of L5. \(y\): distance from the neutral axis, up positive. \(I\): second moment of area of the whole section. The stresses on the right face are larger, because \(M\) has grown by \(dM\).</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
@@ -247,7 +247,7 @@ a{color:inherit}
       <div class="eqblock">
         <p class="lead">Divide by \(b\,dx\) and use \(dM/dx = V\):</p>
         <div class="eq">\(\tau = \dfrac{V}{Ib}\displaystyle\int_{y_1}^{c} y\,dA\)</div>
-        <p class="gloss">\(\tau\): transverse shear stress on the cut, and, since shear stresses on perpendicular planes are equal, on the cross section at that height. \(V\): shear force at the section. \(I\): second-area moment of the whole section about the neutral axis. \(b\): width at the cut.</p>
+        <p class="gloss">\(\tau\): transverse shear stress on the cut, and, since shear stresses on perpendicular planes are equal, on the cross section at that height. \(V\): shear force at the section. \(I\): second moment of area of the whole section about the neutral axis. \(b\): width at the cut.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Shigley Section 3-11, p. 119</a></p>
       </div>
       <div class="frag eqblock" data-step="1">
@@ -321,8 +321,8 @@ a{color:inherit}
     <div class="col" style="flex:0 0 470px">
       <div class="media-card plain" style="flex:0 0 290px"><img class="media" src="../../../assets/figures/l6-deck-sigma-tau.png"
         alt="A rectangular section beside its bending stress, linear and zero at the neutral axis, and its transverse shear stress, a parabola largest at the neutral axis"></div>
-      <div class="q"><p><b>Q:</b> An overloaded wooden beam splits along its length. At what height, and why there?</p></div>
-      <div class="frag a"><p>Near mid-depth. The transverse shear stress is largest at the neutral axis, and wood is weakest in shear along its grain, which runs the length of the beam.</p></div>
+      <div class="q"><p><b>Q:</b> An overloaded wooden beam splits along its length, near mid-depth. Why there, where the bending stress is zero?</p></div>
+      <div class="frag a"><p>The transverse shear stress is largest at the neutral axis, and wood is weakest in shear along its grain, which runs the length of the beam.</p></div>
     </div>
   </div>
 </section>

@@ -191,7 +191,7 @@ a{color:inherit}
 
 <!-- 4 -->
 <section class="slide" data-menu="Where the charts come from">
-  <h2>\(K_t\) is measured or computed once for each family of shapes, and depends only on the shape</h2>
+  <h2>\(K_t\) is the ratio of the peak stress at a feature to a nominal stress that each chart defines</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card dark">
@@ -213,15 +213,15 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card dark">
-        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+        <iframe style="width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/JPdHLSSYpQc" title="Photoelasticity: stress concentration at a notch, BYU Machine Design" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       </div>
-      <p class="credit">Clip: Elliott Slamovich, <a href="https://youtu.be/vDZ5yISiADM?t=67">Photoelastic demonstration of stress concentration</a>, 1:08 to 1:33.</p>
+      <p class="credit">Clip: BYU Machine Design, <a href="https://youtu.be/JPdHLSSYpQc">Photoelasticity: stress concentration at a notch</a>, slowed down and looped.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A clear plastic beam with a notch in its lower edge, bent between two polarizing filters. Each colored band is a line of constant \(\sigma_1 - \sigma_2\), the difference of the principal stresses. Where the bands pack close together, the stress changes quickly.</p></div>
-      <div class="q"><p><b>Q:</b> Besides the notch, where else do the bands crowd, and why there?</p></div>
-      <div class="frag a"><p>Under the four pins that load and support the beam. Each pin pushes its force into a small patch of plastic, so the stress there changes quickly too: a concentrated load raises the local stress the way a notch does.</p></div>
-      <div class="frag card violet"><p>The course's own recordings, a strip with two notches and a plate with a fillet, are on the <a href="../l7-stress-concentrations.html#photoelasticity-seeing-the-peak" target="_blank">L7 page</a>.</p></div>
+      <div class="card"><p>A clear plastic strip with a semicircular notch in each edge, loaded at its ends by a clamp, between two polarizing filters. Each colored band is a line of constant \(\sigma_1 - \sigma_2\), the difference of the principal stresses. Where the bands pack close together, the stress changes quickly.</p></div>
+      <div class="q"><p><b>Q:</b> Besides the notches, where else do the bands crowd, and why there?</p></div>
+      <div class="frag a"><p>At the clamp's jaws. Each jaw pushes its force into a small patch of plastic, so the stress there changes quickly too: a concentrated load raises the local stress the way a notch does.</p></div>
+      <div class="frag card violet"><p>The <a href="../l7-stress-concentrations.html#photoelasticity-seeing-the-peak" target="_blank">L7 page</a> has this clip and a second one, on a plate with a fillet.</p></div>
     </div>
   </div>
 </section>
@@ -274,18 +274,20 @@ a{color:inherit}
   <h2>Shrinking the hole raises \(K_t\) and lowers the nominal stress \(\sigma_0\) at the same time</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l7-ex1-peak.png"
-        alt="Peak stress at the hole against hole diameter for this bar, falling from 161.5 MPa at 15 mm toward 150 MPa as the hole shrinks to nothing, with the net-section nominal stress below it"></div>
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l7-ex1-tie-bar.png" alt="CAD model of the flat steel tie bar welded at each end to a frame bracket, with the hole drilled through the middle of its width for a cable clip">
+        <img class="frag" data-step="2" src="../../../assets/figures/l7-ex1-peak.png" alt="Peak stress at the hole against hole diameter for this bar, falling from 161.5 MPa at 15 mm toward 150 MPa as the hole shrinks to nothing, with the net-section nominal stress below it">
+      </div></div>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> The clip would fit a 5 mm hole. Does that bring the peak below 150 MPa?</p></div>
-      <div class="frag eqblock">
+      <div class="frag eqblock" data-step="1">
         <div class="eq small">\(K_t = 2 + (1 - 5/60)^3 = 2.770\)</div>
         <div class="eq small">\(\sigma_0 = 18\,000/[(60 - 5)(6)] = 54.55\ \text{MPa}\)</div>
         <div class="eq small">\(\sigma_{\max} = 2.770(54.55) = 151.1\ \text{MPa}\)</div>
       </div>
-      <div class="frag a"><p>No. As the hole shrinks, \(K_t\) climbs toward 3 while \(\sigma_0\) falls toward 50.0 MPa, so the peak approaches 150 MPa from above. Any hole roughly triples the stress at its edge.</p></div>
-      <div class="frag eqblock">
+      <div class="frag a" data-step="2"><p>No. As the hole shrinks, \(K_t\) climbs toward 3 while \(\sigma_0\) falls toward 50.0 MPa, so the peak approaches 150 MPa from above. The peak is never below three times the 50.0 MPa the bar carries away from the hole.</p></div>
+      <div class="frag eqblock" data-step="3">
         <div class="eq small">\(\sigma_{\max} = 3\sigma\)</div>
         <p class="gloss">Kirsch's exact result for a small round hole in a wide plate under a uniform tension \(\sigma\).</p>
       </div>
@@ -323,7 +325,7 @@ a{color:inherit}
 
 <!-- 10 -->
 <section class="slide" data-menu="The Comet: a load that repeats">
-  <h2>A static test is one load; the Comet's cabin was loaded again on every flight</h2>
+  <h2>The Comet's cabin held a proof test well above its working pressure, yet broke apart in service</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -416,7 +418,7 @@ a{color:inherit}
       <div class="card blue reading"><b>Required: stress concentration</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">Section 3-13, pp. 136 to 137</a>: the definition; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4/2[data-uuid-d79de405ff5c40a9ada9511c4a95eb21]/22[data-uuid-5a6841ae6b4d49a88acc478bf8d1eb76]/4/2[data-uuid-bcc43b26c8d34b9a846f2ba53ed8ab2f]/4/1:19[nsi%2Con%20]">Figure 3-34, p. 136</a>, the plate with a hole and its net section; the rule for static loading, p. 137.</div>
       <div class="card violet reading"><b>Optional: the charts and a worked example</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Table A-15, p. 1060</a>, charts of \(K_t\) for holes, grooves and shoulder fillets in tension, bending and torsion, which Homework 3 uses; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4/2[data-uuid-d79de405ff5c40a9ada9511c4a95eb21]/34[data-uuid-f06a15aa872c49218b4957c7a9be20cf]/2[data-uuid-f989d49c6fb14f17ba43aacea15e822e]/1:10[%203%E2%80%93%2C16]">Example 3-16, p. 137</a>.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Table A-15, p. 1060</a>, charts of \(K_t\) for holes, grooves and shoulder fillets in tension, bending and torsion; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4/2[data-uuid-d79de405ff5c40a9ada9511c4a95eb21]/34[data-uuid-f06a15aa872c49218b4957c7a9be20cf]/2[data-uuid-f989d49c6fb14f17ba43aacea15e822e]/1:10[%203%E2%80%93%2C16]">Example 3-16, p. 137</a>.</div>
       <div class="card amber reading"><b>Optional: the same idea from the failure side</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">Section 5-2, p. 257</a>, stress concentration in static failure; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/228[data-uuid-8c6e6ebdde694346b1e098d1b962b004]!/4">Section 5-12, p. 278</a>, the elliptical hole and the start of fracture mechanics.</div>
       <div class="card reading"><b>In your team's product</b><br>

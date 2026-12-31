@@ -59,7 +59,8 @@ Symbols and sign conventions for the whole course are on the
 ## Homework
 
 - [Homework 2](homework-2.md): four problems on bending stress and transverse
-  shear. [Key](homework-2-key.md). Lecture 7 is practiced in Homework 3.
+  shear. [Key](homework-2-key.md). Lecture 7 is practiced in
+  [Homework 3](../week-04/homework-3.md).
 
 ## Lab
 
