@@ -75,8 +75,8 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 
 Most subscripts mean the same on every symbol: $i$ and $o$ are inside and
 outside (or inner and outer), $\max$ and $\min$ the largest and smallest
-value, and a capital letter that names a point the value at that point
-($V_A$, $M_B$). Other capital subscripts abbreviate a word, as the tables
+value, and a point's letter, or a word that names a point, the value at
+that point ($V_A$, $M_B$, $y_{\text{tip}}$). Other capital subscripts abbreviate a word, as the tables
 say ($T_R$ for raising, $S_T$ for temperature, $C_S$ for strength). The
 exceptions are in the tables too: $\sigma_A$ and $\sigma_B$ are the
 in-plane principal stresses, $F_i$ is a bolt's preload, and in Miner's rule
@@ -152,7 +152,7 @@ $i$ counts the load levels.
 
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
-| $K_t$, $K_{ts}$ | stress-concentration factor in bending or axial loading, and in torsion | none | Week 3, L7 | same ([§3-13, p. 136][S3-13]) |
+| $K_t$, $K_{ts}$ | stress-concentration factor in bending or axial loading, and in torsion | none | Week 1, Lab 1; Week 3, L7 | same ([§3-13, p. 136][S3-13]) |
 | $K_f$, $K_{fs}$ | fatigue stress-concentration factor in bending or axial loading, and in torsion | none | Week 8, L21 | same ([§6-10, p. 332][S6-10]) |
 | $q$, $q_s$ | notch sensitivity in bending or axial loading, and in torsion | none | Week 8, L21 | writes $q_s$ as $q_{\text{shear}}$ |
 | $\sigma_a$, $\sigma_m$; $\tau_a$, $\tau_m$ | alternating and midrange normal stress; the same for shear. They are the stresses at the point, with $K_f$ or $K_{fs}$ applied at a notch | MPa | Week 8, L20 | same ([§6-11, p. 337][S6-11]) |
@@ -172,9 +172,9 @@ $i$ counts the load levels.
 
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
-| $p$, $p_i$, $p_o$ | pressure; pressure inside and outside a cylinder; at a fit, the interface pressure | MPa | Week 6, L16; Week 10, L27 | same ([§3-14, p. 138][S3-14]) |
-| $r_i$, $r_o$ | inside and outside radius of a cylinder, a hub or a curved beam; in a fit, $r_i$ is the shaft's bore (0 if solid) | mm | Week 6, L16; Week 10, L27 | same |
-| $\sigma_t$, $\sigma_r$, $\sigma_l$ | tangential (hoop), radial and longitudinal stress | MPa | Week 6, L16; Week 10, L27 | same |
+| $p$, $p_i$, $p_o$ | pressure; pressure inside and outside a cylinder; at a fit, the interface pressure | MPa | Week 4, L10; Week 10, L27 | same ([§3-14, p. 138][S3-14]) |
+| $r_i$, $r_o$ | inside and outside radius of a cylinder, a hub or a curved beam; in a fit, $r_i$ is the shaft's bore (0 if solid) | mm | Week 4, L10; Week 10, L27 | same |
+| $\sigma_t$, $\sigma_r$, $\sigma_l$ | tangential (hoop), radial and longitudinal stress | MPa | Week 4, L10; Week 10, L27 | same |
 | $R$ (fit) | interface radius of a press or shrink fit | mm | Week 11, L29 | same ([§3-16, p. 144][S3-16]) |
 | $\delta_o$, $\delta_i$, $\delta_d$ | growth of the hub's bore; change of the shaft's radius (negative); diametral interference $2\delta$ | mm | Week 11, L29 | same |
 | $E_o$, $\nu_o$; $E_i$, $\nu_i$ | modulus and Poisson's ratio of the outer member (the hub) and of the inner member (the shaft) of a fit | GPa, none | Week 11, L29 | same |
@@ -201,6 +201,13 @@ $i$ counts the load levels.
 | $C$ (column) | end-condition constant of a column | none | Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
 | $l/k$; $(l/k)_1$ | slenderness ratio of a column; its value where the Euler and Johnson curves meet, $(l/k)_1 = (2\pi^2 CE/S_y)^{1/2}$ | none | Week 13, Lab 13 | same ([§4-12, p. 218][S4-12]; [§4-13, p. 221][S4-13]) |
 | $\sigma_c$; $e$ (column) | the largest compressive stress in an eccentrically loaded column, from the secant formula; the eccentricity of its load | MPa; mm | Week 14, L37 | same ([§4-14, p. 223][S4-14]) |
+
+### Rolling bearings (L40)
+
+| Symbol | Meaning | Units | First used | Shigley |
+|---|---|---|---|---|
+| $C_{10}$, $L_{10}$ | a rolling bearing's catalog load rating; the rating life that goes with it, the revolutions that 90 percent of identical bearings reach | N; rev | Week 15, L40 | same ([§11-2, p. 593][S11-2]; [§11-3, p. 594][S11-3]) |
+| $F_D$, $L_D$ | the design load on a bearing; its life at that load, $L_D = (C_{10}/F_D)^a L_{10}$, with $a = 3$ for a ball bearing | N; rev | Week 15, L40 | same ([§11-3, p. 594][S11-3]) |
 
 ## Symbols that collide
 
@@ -238,8 +245,9 @@ Shigley's. The rule the course follows for each:
   defined on the page that uses it.
 - **$C$**: the center of Mohr's circle, the joint constant of a bolted joint,
   and the end-condition constant of a column, which never meet on one page;
-  $C_1$, $C_2$ are constants of integration, and in L26 $C_S$ and $C_\sigma$
-  are coefficients of variation. Points are always called "point C" in the
+  $C_1$, $C_2$ are constants of integration, in L26 $C_S$ and $C_\sigma$
+  are coefficients of variation, and in L40 $C_{10}$ is a bearing's catalog
+  rating. Points are always called "point C" in the
   text.
 - **$n$ and $N$**: $n$ is a factor of safety, with a subscript for its kind
   ($n_d$, $n_f$, $n_y$). In Miner's rule $n_i$ counts cycles and always
@@ -253,7 +261,8 @@ Shigley's. The rule the course follows for each:
   position of a load in Table A-9, and $b$ a section's width; a page that
   needs two of these says which. Neuber's constant $\sqrt{a}$ appears only
   inside the notch-sensitivity equation (L21 and the homework that uses
-  it), in the units that equation states.
+  it), in the units that equation states, and in a bearing's life equation
+  (L35, L40) $a$ is the life exponent.
 - **$f$**: the fraction of $S_{ut}$ reached at $10^3$ cycles in the S-N
   line, and the coefficient of friction in a press fit or a thread. The
   coefficient of friction is never written $\mu$, which in L26 is a mean.
@@ -266,6 +275,8 @@ Shigley's. The rule the course follows for each:
   [§8-7][S8-7]; the two uses never meet on one page. An axial force is $F$,
   never $F_a$.
 - **$L$**: a bolt's length under its head (L33). Every other length is $l$.
+  In the bearing examples of L35 and L40, $L$ is a life in revolutions, as
+  in $FL^{1/a}$ = constant ([§11-3, p. 594][S11-3]).
 - **$I$**: a second moment of area. With a subscript 1, 2 or 3 it is a
   stress invariant (L10), only beside the cubic for the principal stresses.
 - **$m$**: a mass. In L26 $m = S - \sigma$ is the margin between a strength
@@ -356,3 +367,5 @@ Shigley's. The rule the course follows for each:
 [S8-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4
 [S1-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4
 [S4-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4
+[S11-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4
+[S11-3]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4
