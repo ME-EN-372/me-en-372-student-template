@@ -86,9 +86,9 @@ life at that level.
 
 **When they apply.** The part is steel, uncracked, and each stress level lies
 between $S_e$ and $f S_{ut}$, so that $10^3 \le N_i \le 10^6$. Levels below
-$S_e$ have $N_i$ infinite and add nothing. The stresses are local: the notch
-is already counted, through $K_f$ in the stress or through $S_e$, but not
-both. Above $f S_{ut}$, yielding and low-cycle fatigue need other methods.
+$S_e$ have $N_i$ infinite and add nothing. The stresses are local: at a notch,
+$K_f$ is already in the stress, and $S_e$ is not lowered for it again
+([L21](../week-08/l21-marin-notch.md)). Above $f S_{ut}$, yielding and low-cycle fatigue need other methods.
 
 ## Example 1: the wheel axle of an overhead crane trolley
 
@@ -149,7 +149,7 @@ neck fillet $S_e = 110$ MPa with every Marin factor applied. Strain gauges on
 a link pulling a plow, converted to local stress at the fillet with $K_f$
 included, give the stresses for one hour of plowing:
 
-| Event | $\sigma_{min}$ (MPa) | $\sigma_{max}$ (MPa) | Cycles per hour |
+| Event | $\sigma_{\min}$ (MPa) | $\sigma_{\max}$ (MPa) | Cycles per hour |
 |---|---|---|---|
 | steady draft | 30 | 130 | 3,000 |
 | rock strikes | $-20$ | 280 | 20 |

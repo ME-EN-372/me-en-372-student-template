@@ -35,7 +35,7 @@ the 25 mm section 8 mm wide, 4 mm deep and 32 mm long with rounded ends. The
 fillets where the keyseat's floor meets its walls have radius $r = 0.5$ mm, so
 $r/d = 0.02$. The torque is $T = 60$ N m. The steel has $E = 200$ GPa,
 $\nu = 0.3$ and an ultimate tensile strength $S_{ut} = 600$ MPa (use 600 MPa
-for $q$, not the 460 MPa in Ansys's material library; the stresses do not
+for $q_s$, not the 460 MPa in Ansys's material library; the stresses do not
 depend on it).
 
 - **H-1.** The nominal shear stress in the 25 mm section,
@@ -47,7 +47,7 @@ depend on it).
   in torsion at $r/d = 0.02$ from the table of first estimates in
   [§7-4, p. 392][S7-4].
 - **H-3.** The fatigue stress-concentration factor
-  $K_{fs} = 1 + q(K_{ts} - 1)$ ([§6-10, p. 332][S6-10]), where $q$ is the notch
+  $K_{fs} = 1 + q_s(K_{ts} - 1)$ ([§6-10, p. 332][S6-10]), where $q_s$ is the notch
   sensitivity for torsion at $r = 0.5$ mm and $S_{ut} = 600$ MPa, from the
   chart in §6-10 (say how you read between its curves) or from the Neuber
   equation in the same section. Work it with the table's $K_{ts}$ before the

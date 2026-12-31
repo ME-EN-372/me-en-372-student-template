@@ -120,7 +120,7 @@ model and render: [make_cad_figures.py](figures/make_cad_figures.py)
 air-cleaner canister. A strain gauge on the top face of the arm, along its
 length at the root of the arm, where the bending stress is largest, reads a
 fully reversed strain amplitude
-of $300 \times 10^{-6}$ at 30 Hz, once per engine revolution. The bracket is
+$\epsilon_a = 300 \times 10^{-6}$ at 30 Hz, once per engine revolution. The bracket is
 hot-rolled AISI 1020 steel: $S_{ut} = 380$ MPa and $S_y = 210$ MPa
 ([Table A-20, p. 1074][TA-20]), $E = 207$ GPa. Its endurance limit, corrected
 for its surface and size, is $S_e = 146$ MPa, and $f = 0.9$.
@@ -132,7 +132,7 @@ bracket last then?
 **Solution.**
 
 1. The gauge sits on a face in bending, where the stress along the bracket is
-   uniaxial, so $\sigma_a = E\varepsilon_a = (207\,000\ \text{MPa})(300 \times 10^{-6}) = 62.1\ \text{MPa}$.
+   uniaxial, so $\sigma_a = E\epsilon_a = (207\,000\ \text{MPa})(300 \times 10^{-6}) = 62.1\ \text{MPa}$.
 2. $\sigma_a < S_e$, so the life is infinite in the steel model, with
    $n_f = S_e/\sigma_a = 146/62.1 = 2.35$.
 3. With the strain tripled, $\sigma_{ar} = 186.3\ \text{MPa}$: above $S_e$,
@@ -168,8 +168,8 @@ wagon rests on a bearing outboard of each wheel, 60 mm outside the wheel's
 contact with the rail. Loaded, one axle carries 6.0 kN, shared equally by its
 two bearings. The axle is machined AISI 1040 cold-drawn steel:
 $S_{ut} = 590$ MPa, $S_y = 490$ MPa ([Table A-20, p. 1074][TA-20]). Its body
-between the wheels is 20 mm in diameter, with $S_e = 203$ MPa (Lecture 21,
-Example 2, finds it) and $f = 0.871$. The wheels are 125 mm in diameter.
+between the wheels is 20 mm in diameter, with $S_e = 203$ MPa ([Lecture 21,
+Example 2](l21-marin-notch.md#example-2-the-wheel-seat-fillet-of-the-ballast-wagon-axle) finds it) and $f = 0.871$. The wheels are 125 mm in diameter.
 
 **Find.** The life of the axle body, in revolutions and in kilometers of
 loaded running.

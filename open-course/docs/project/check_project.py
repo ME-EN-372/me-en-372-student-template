@@ -177,7 +177,7 @@ def lab9() -> None:
     key = WEEKS / "week-09" / "lab-9-key.md"
     P, rpm = 120.0, 1500.0                     # W, rev/min
     T_motor = P / (rpm * 2 * math.pi / 60)     # N m
-    check("Lab 9 nameplate torque (N m)", key, r"$T = P/\omega = 0.764$", 0.764, T_motor, 3)
+    check("Lab 9 nameplate torque (N m)", key, r"$T = H/\omega = 0.764$", 0.764, T_motor, 3)
     second("Lab 9 nameplate torque, T = 9.549 P/n", 60 / (2 * math.pi) * P / rpm, T_motor)
     W = 4.2 * 9.81
     check("Lab 9 handle load (N)", key, r"$4.2 \times 9.81 = 41.2$", 41.2, W, 1)

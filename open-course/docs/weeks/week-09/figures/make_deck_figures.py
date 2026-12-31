@@ -48,12 +48,12 @@ def save(fig, stem):
 def duty_block():
     fig, ax = plt.subplots(figsize=(7.6, 4.2))
     t0 = 0.0
-    for name, s, n, color in DUTIES:
+    for i, (name, s, n, color) in enumerate(DUTIES, 1):
         cycles = {5000: 5, 50000: 9, 100000: 13}[n]
         t = np.linspace(0, cycles, 60 * cycles)
         ax.plot(t0 + t, s * np.sin(2 * np.pi * t), color=color, lw=2)
         ax.text(t0 + cycles / 2, 470, name, color=color, ha="center", va="bottom")
-        ax.text(t0 + cycles / 2, 425, f"$n = {n:,}$".replace(",", "{,}"),
+        ax.text(t0 + cycles / 2, 425, f"$n_{i} = {n:,}$".replace(",", "{,}"),
                 color=color, ha="center", va="bottom", fontsize=11)
         t0 += cycles + 0.6
     ax.axhline(0, color="#b9bfcc", lw=1)
@@ -256,8 +256,8 @@ def load_order():
     for step in (1, 2):
         fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.9))
         for ax, (title, first, second_, label, color) in zip(axes, (
-                ("high, then low", hi, lo, r"often $\sum n/N < 1$", FULL),
-                ("low, then high", lo, hi, r"often $\sum n/N > 1$", HALF))):
+                ("high, then low", hi, lo, r"often $\sum n_i/N_i < 1$", FULL),
+                ("low, then high", lo, hi, r"often $\sum n_i/N_i > 1$", HALF))):
             ax.plot(t, first * np.sin(2 * np.pi * t), color=EMPTY, lw=2)
             ax.plot(6 + t, second_ * np.sin(2 * np.pi * t), color=EMPTY, lw=2)
             ax.set_title(title, color=INK, fontsize=17, pad=10)

@@ -18,7 +18,7 @@ it can repeat indefinitely is about **303 N**.
 
 - Both stresses cycle from zero to a peak and back: "pulls down on the grip
   ... from 0 up to 350 N and back to 0." Bending and torsion come from the same
-  pull, so they are in phase and $\sigma_a = \sigma_m = \sigma_{max}/2$.
+  pull, so they are in phase and $\sigma_a = \sigma_m = \sigma_{\max}/2$.
 - No direct shear: "The direct shear from the pull is small; leave it out."
   It peaks at the neutral axis, where the bending stress is zero.
 - $S_e$ as given: "$S_e = 243$ MPa including every Marin factor, with the size
@@ -29,8 +29,8 @@ it can repeat indefinitely is about **303 N**.
 
 1. At the shoulder, $M = F(150\ \text{mm})$ and $T = F(300\ \text{mm})$. At
    $F = 350$ N: $M = 52.5$ N m and $T = 105.0$ N m.
-2. $\sigma_{max} = \dfrac{32M}{\pi d^3} = \dfrac{32(52\,500\ \text{N mm})}{\pi(16\ \text{mm})^3} = 130.6$ MPa
-   and $\tau_{max} = \dfrac{16T}{\pi d^3} = \dfrac{16(105\,000\ \text{N mm})}{\pi(16\ \text{mm})^3} = 130.6$ MPa
+2. $\sigma_{\max} = \dfrac{32M}{\pi d^3} = \dfrac{32(52\,500\ \text{N mm})}{\pi(16\ \text{mm})^3} = 130.6$ MPa
+   and $\tau_{\max} = \dfrac{16T}{\pi d^3} = \dfrac{16(105\,000\ \text{N mm})}{\pi(16\ \text{mm})^3} = 130.6$ MPa
    (equal, because $T = 2M$).
 3. Repeated loading: $\sigma_a = \sigma_m = 65.28$ MPa and
    $\tau_a = \tau_m = 65.28$ MPa.
@@ -40,7 +40,7 @@ it can repeat indefinitely is about **303 N**.
    so $n_f = 0.865$: finite life.
 6. Every stress is proportional to $F$, so the pull for $n_f = 1$ is
    $F = 0.865(350\ \text{N}) = 303$ N.
-7. First cycle at 350 N: $\sigma_{max}' = \sqrt{(1.7 \times 130.6)^2 + 3(1.5 \times 130.6)^2} = 405.4$ MPa,
+7. First cycle at 350 N: $\sigma_{\max}' = \sqrt{(1.7 \times 130.6)^2 + 3(1.5 \times 130.6)^2} = 405.4$ MPa,
    so $n_y = 530/405.4 = 1.31$. The shank does not yield; it fails by
    fatigue.
 
@@ -109,7 +109,7 @@ $n_f = 1.44$; the shoulder has $n_f = 1.89$.
    $\sigma_a' = 5.0(22.10) = 110.5$ MPa and
    $\sigma_m' = \sqrt{3}(3.0)(20.26) = 105.3$ MPa;
    $1/n_f = 110.5/209 + 105.3/630 = 0.529 + 0.167$, so $n_f = 1.44$.
-5. First cycle at the groove: $\sigma_{max}' = \sqrt{110.5^2 + 105.3^2} = 152.6$ MPa,
+5. First cycle at the groove: $\sigma_{\max}' = \sqrt{110.5^2 + 105.3^2} = 152.6$ MPa,
    so $n_y = 530/152.6 = 3.47$.
 
 ![Modified Goodman diagram for the pump shaft with two Goodman lines, from 213 MPa and from 209 MPa to 630 MPa, the shoulder's working point at 78 MPa midrange and 86 MPa alternating, and the groove's at 105 MPa midrange and 111 MPa alternating, each with its load line to its own Goodman line](figures/key-p2-goodman.png)
@@ -179,8 +179,8 @@ give $n_f = 1.16 < 1.5$, and 25 mm gives $n_f = 1.68$.
    $1/n_f = 94.9/182.0 + 51.4/690$ and $n_f = 1.68$. At 22 mm, $n_f = 1.16$,
    short of 1.5.
 7. First cycle at 25 mm: $\sigma_a = 57.4$ MPa and
-   $\tau_{max} = 16(115\,000)/[\pi(25)^3] = 37.5$ MPa, so
-   $\sigma_{max}' = \sqrt{(1.55 \times 57.4)^2 + 3(1.30 \times 37.5)^2} = 122.6$ MPa
+   $\tau_{\max} = 16(115\,000)/[\pi(25)^3] = 37.5$ MPa, so
+   $\sigma_{\max}' = \sqrt{(1.55 \times 57.4)^2 + 3(1.30 \times 37.5)^2} = 122.6$ MPa
    and $n_y = 580/122.6 = 4.73$.
 
 ![Fatigue factor of safety against shaft diameter at the fillet, rising from 0.9 at 20 mm to 3.4 at 32 mm, with the stock sizes marked: 1.16 at 22 mm, 1.68 at 25 mm, 2.33 at 28 mm, 2.85 at 30 mm and 3.44 at 32 mm, and a dashed line at 1.5](figures/key-p3-sizing.png)

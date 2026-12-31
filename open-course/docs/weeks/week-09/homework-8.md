@@ -115,7 +115,7 @@ around it, and the rider's weight bends it. A strain gauge at the axle's
 critical section, converted to local stress with $K_f$ included, records three
 kinds of stress cycle over one race weekend:
 
-| Event | $\sigma_{min}$ (MPa) | $\sigma_{max}$ (MPa) | Cycles per weekend |
+| Event | $\sigma_{\min}$ (MPa) | $\sigma_{\max}$ (MPa) | Cycles per weekend |
 |---|---|---|---|
 | landings off jumps | 60 | 470 | 150 |
 | rhythm section | 40 | 380 | 1,200 |
