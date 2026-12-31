@@ -126,12 +126,12 @@ weight acts along the vertical shaft and is left out.
    and the torque there is the full 60 N m. The critical point is on the
    shaft's surface at B, on the side the bending stretches.
 3. Stresses there:
-   $\sigma = \dfrac{32M}{\pi d^3} = \dfrac{32(90\,000)}{\pi (25)^3} = 58.7\ \text{MPa}$ and
-   $\tau = \dfrac{16T}{\pi d^3} = \dfrac{16(60\,000)}{\pi (25)^3} = 19.6\ \text{MPa}$.
-4. Mohr's circle: $C = 58.7/2 = 29.3$ MPa and
-   $R = \sqrt{29.3^2 + 19.6^2} = 35.3$ MPa, so $\sigma_1 = 64.6$ MPa,
+   $\sigma = \dfrac{32M}{\pi d^3} = \dfrac{32(90\,000)}{\pi (25)^3} = 58.67\ \text{MPa}$ and
+   $\tau = \dfrac{16T}{\pi d^3} = \dfrac{16(60\,000)}{\pi (25)^3} = 19.56\ \text{MPa}$.
+4. Mohr's circle: $C = 58.67/2 = 29.34$ MPa and
+   $R = \sqrt{29.34^2 + 19.56^2} = 35.26$ MPa, so $\sigma_1 = 64.6$ MPa,
    $\sigma_2 = 0$ and $\sigma_3 = -5.9$ MPa, with $\tau_{\max} = 35.3$ MPa.
-   $\tan 2\phi_p = 2(19.6)/58.7$ gives $\phi_p = 16.8°$: $\sigma_1$ is turned
+   $\tan 2\phi_p = 2(19.56)/58.67$ gives $\phi_p = 16.8°$: $\sigma_1$ is turned
    16.8° from the shaft axis toward the direction of the shear on the $x$
    face.
 5. Deflection, with $I = \pi d^4/64 = 19\,175\ \text{mm}^4$ and

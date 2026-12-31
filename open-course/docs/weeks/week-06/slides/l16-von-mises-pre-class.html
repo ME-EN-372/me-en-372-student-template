@@ -317,7 +317,7 @@ a{color:inherit}
         alt="Left: the stress element at the critical point, 58.7 MPa normal stress along the shaft axis and 19.6 MPa shear. Right: its Mohr's circle, center 29.3 MPa and radius 35.3 MPa, giving principal stresses of 64.6 and -5.9 MPa at 2 phi_p = 33.7 degrees from point x"></div>
       <div class="body" style="flex:0 0 auto">
         <div class="col">
-          <div class="card blue"><p><b>Given.</b> The critical point of the mixer shaft of <a href="../l14-combined-loading.html#example-1-a-mixer-shaft-that-bends-and-twists">L14, Example 1</a>, on the surface at bearing B: \(\sigma_x = 58.7\) MPa, \(\tau_{xy} = 19.6\) MPa; \(\sigma_1 = 64.6\), \(\sigma_2 = 0\), \(\sigma_3 = -5.9\) MPa. Cold-drawn AISI 1018 steel, \(S_y = 370\) MPa (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>).</p></div>
+          <div class="card blue"><p><b>Given.</b> The critical point of the mixer shaft of <a href="../l14-combined-loading.html#example-1-a-mixer-shaft-that-bends-and-twists">L14, Example 1</a>, on the surface at bearing B: \(\sigma_x = 58.67\) MPa, \(\tau_{xy} = 19.56\) MPa; \(\sigma_1 = 64.6\), \(\sigma_2 = 0\), \(\sigma_3 = -5.9\) MPa. Cold-drawn AISI 1018 steel, \(S_y = 370\) MPa (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>).</p></div>
         </div>
         <div class="col">
           <div class="card"><p><b>Find.</b> The factor of safety against yielding.</p></div>
@@ -344,13 +344,13 @@ a{color:inherit}
     </div>
     <div class="col">
       <div class="frag step"><span class="n">1</span><div>
-        <div class="eq small">\(\sigma' = \sqrt{58.7^2 + 3(19.6)^2} = 67.7\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma' = \sqrt{58.67^2 + 3(19.56)^2} = 67.75\ \text{MPa}\)</div>
         <p class="mini">From the components.</p></div></div>
       <div class="frag step"><span class="n">2</span><div>
         <div class="eq small">\(\sigma' = \sqrt{64.6^2 - (64.6)(-5.9) + (-5.9)^2} = 67.7\ \text{MPa}\)</div>
         <p class="mini">Second way, from the principal stresses, \(\sigma_A = 64.6\), \(\sigma_B = -5.9\) MPa.</p></div></div>
       <div class="frag step"><span class="n">3</span><div>
-        <div class="eq small">\(n = \dfrac{S_y}{\sigma'} = \dfrac{370}{67.7} = 5.46\)</div></div></div>
+        <div class="eq small">\(n = \dfrac{S_y}{\sigma'} = \dfrac{370}{67.75} = 5.46\)</div></div></div>
       <div class="frag card violet"><p><b>Critical result:</b> \(\sigma' = 67.7\) MPa and \(n = 5.5\). Comparing \(\sigma_1\) alone with \(S_y\) would give \(370/64.6 = 5.73\), 4.9 percent high.</p></div>
       <div class="q"><p><b>Q:</b> A factor of 5.5 on yield is large for a shaft. Is this one oversized?</p></div>
       <div class="frag a"><p>Not for its job. L14 found that deflection sets it: the paddle uses 68 percent of its clearance. The stress check passes easily; the stiffness check decides the diameter.</p></div>
@@ -426,8 +426,8 @@ a{color:inherit}
       <div class="frag step" data-step="3"><span class="n">5</span><div>
         <p class="mini">Second way: the hydrostatic part is \((\sigma_1 + \sigma_2 + \sigma_3)/3 = 44.4\) MPa.</p></div></div>
       <div class="frag eqblock" data-step="4">
-        <p class="lead">What remains is \(+69.4\), 0 and \(-69.4\) MPa, a pure shear of 69.4 MPa:</p>
-        <div class="eq small">\(\sigma' = \sqrt{3}\,(69.4) = 120.3\ \text{MPa}\)</div>
+        <p class="lead">What remains is \(+69.44\), 0 and \(-69.44\) MPa, a pure shear of 69.44 MPa:</p>
+        <div class="eq small">\(\sigma' = \sqrt{3}\,(69.44) = 120.3\ \text{MPa}\)</div>
       </div>
     </div>
   </div>

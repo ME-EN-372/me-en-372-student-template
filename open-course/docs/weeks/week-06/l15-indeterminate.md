@@ -175,11 +175,11 @@ and the tailstock center does not move.
    condition is needed.
 2. Remove the tailstock. The bar is a cantilever with $F$ at $a = 200$ mm, and
    its free end moves
-   $\dfrac{F a^2 (3l - a)}{6EI} = \dfrac{(300)(200)^2(1000)}{6(3.969 \times 10^9)} = 0.504\ \text{mm}$.
+   $\dfrac{F a^2 (3l - a)}{6EI} = \dfrac{(300)(200)^2(1000)}{6(3.969 \times 10^9)} = 0.5039\ \text{mm}$.
 3. A force $R$ at the free end moves it back by $R l^3/(3EI)$, which is
    $5.375 \times 10^{-3}$ mm per newton.
 4. Compatibility, the tailstock end does not move:
-   $R = 0.504/(5.375 \times 10^{-3}) = 93.75$ N, which is $5F/16$.
+   $R = 0.5039/(5.375 \times 10^{-3}) = 93.75$ N, which is $5F/16$.
 5. Statics finishes the reactions: the chuck carries $F - R = 206.25$ N and a
    moment $F a - R l = 60\,000 - 37\,500 = 22\,500$ N mm, or 22.5 N m.
 6. Under the tool, the cantilever moves $F a^3/(3EI) = 0.2016$ mm under $F$,

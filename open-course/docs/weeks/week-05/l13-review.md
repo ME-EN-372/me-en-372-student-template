@@ -170,9 +170,10 @@ element. Drawn by [make_diagrams.py](figures/make_diagrams.py).*
 bending stress there?
 
 ??? note "Answer"
+    The stacks weigh $(140)(9.81) = 1373.4$ N and $(100)(9.81) = 981$ N.
     Moments about A, with the left stack 250 mm left of A and the right stack
-    1470 mm right of it: $R_B = (981 \times 1470 - 1373 \times 250)/1220 = 901$ N,
-    and $R_A = 1373 + 981 - 901 = 1454$ N. The moment is $-343$ N m at A and
+    1470 mm right of it: $R_B = (981 \times 1470 - 1373.4 \times 250)/1220 = 900.6$ N,
+    and $R_A = 1373.4 + 981 - 900.6 = 1453.8$ N. The moment is $-343$ N m at A and
     $-245$ N m at B, linear between them, so the critical section is at hook
     A, with $\sigma = (343\,350)(14)/30\,172 = 159$ MPa.
 

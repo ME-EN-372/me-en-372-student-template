@@ -94,8 +94,8 @@ Lamé results, valid in the elastic range away from the ends.
 
 **Given.** The critical point of the mixer shaft of
 [L14, Example 1](l14-combined-loading.md#example-1-a-mixer-shaft-that-bends-and-twists),
-on the surface at bearing B: $\sigma_x = 58.7$ MPa from bending and
-$\tau_{xy} = 19.6$ MPa from torsion, with principal stresses
+on the surface at bearing B: $\sigma_x = 58.67$ MPa from bending and
+$\tau_{xy} = 19.56$ MPa from torsion, with principal stresses
 $\sigma_1 = 64.6$, $\sigma_2 = 0$ and $\sigma_3 = -5.9$ MPa. The shaft is
 cold-drawn AISI 1018 steel, $S_y = 370$ MPa
 ([Table A-20, p. 1074][TA-20]).
@@ -109,11 +109,11 @@ fatigue, from Week 8.
 **Solution.**
 
 1. From the components:
-   $\sigma' = \sqrt{58.7^2 + 3(19.6)^2} = 67.7$ MPa.
+   $\sigma' = \sqrt{58.67^2 + 3(19.56)^2} = 67.75$ MPa.
 2. Second way, from the principal stresses ($\sigma_A = 64.6$,
    $\sigma_B = -5.9$ MPa):
    $\sigma' = \sqrt{64.6^2 - (64.6)(-5.9) + (-5.9)^2} = 67.7$ MPa.
-3. $n = S_y/\sigma' = 370/67.7 = 5.46$.
+3. $n = S_y/\sigma' = 370/67.75 = 5.46$.
 4. **Critical result: $\sigma' = 67.7$ MPa and $n = 5.5$ against yielding.**
    Comparing $\sigma_1$ alone with $S_y$ would give $370/64.6 = 5.73$, 4.9
    percent high: the shear makes the shaft closer to yielding than its largest
@@ -159,8 +159,8 @@ from its ends. The material is ductile. The pressure is treated as steady.
 4. $n = 450/120.3 = 3.74$.
 5. Second way: the hydrostatic part is
    $(\sigma_1 + \sigma_2 + \sigma_3)/3 = 44.4$ MPa; what remains is
-   $+69.4$, $0$ and $-69.4$ MPa, a pure shear of 69.4 MPa, for which
-   $\sigma' = \sqrt{3}\,(69.4) = 120.3$ MPa.
+   $+69.44$, $0$ and $-69.44$ MPa, a pure shear of 69.44 MPa, for which
+   $\sigma' = \sqrt{3}\,(69.44) = 120.3$ MPa.
 6. Treating the wall as plane stress, with $\sigma_A = 113.9$ and
    $\sigma_B = 44.4$ MPa and the radial stress dropped, gives
    $\sigma' = \sqrt{113.9^2 - (113.9)(44.4) + 44.4^2} = 99.4$ MPa, 17 percent

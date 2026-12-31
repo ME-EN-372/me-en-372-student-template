@@ -36,10 +36,9 @@ helps the sag by one more factor of $140/38$.
    against $l/360 = 5.56$ mm: not stiff enough, by a factor of 3.4.
 5. On edge: $I = \dfrac{(38)(140)^3}{12} = 8\,689\,333\ \text{mm}^4$ and $c = 70$ mm,
    so $\sigma = 3.22$ MPa and $|y| = 1.39$ mm.
-6. Factors: $11.87/3.22 = 3.68 = 140/38$ for stress and
-   $18.93/1.395 = 13.6 = (140/38)^2$ for sag. For a rectangle
-   $\sigma = 6M/(bh^2)$ and $|y| \propto 1/(bh^3)$, so the depth counts once
-   more in the sag.
+6. Factors: for a rectangle $\sigma = 6M/(bh^2)$ and $|y| \propto 1/(bh^3)$,
+   so turning the plank on edge divides the stress by $140/38 = 3.68$ and
+   the sag by $(140/38)^2 = 13.6$: the depth counts once more in the sag.
 
 ![Loading, shear and moment diagrams of the plank: 400 N reactions, shear of +400 and -400 N, and a triangular moment diagram peaking at 400 N m at midspan](figures/key-p1-plank-vm.png)
 
@@ -195,7 +194,7 @@ $$
    $F = (6)(9.81) = 58.86$ N.
 2. Limit: $l/360 = 2.50$ mm.
 3. Setting $|y_{\text{mid}}| = 2.50$ mm with $I = bh^3/12$:
-   $h^3 = \dfrac{12}{b E\, y_{\text{allow}}}\left(\dfrac{5 |q| l^4}{384} + \dfrac{F l^3}{48}\right) = \dfrac{12\,(2.049 \times 10^9 + 0.894 \times 10^9)}{(250)(9000)(2.50)} = 6277\ \text{mm}^3$,
+   $h^3 = \dfrac{12}{b E\, y_{\text{allow}}}\left(\dfrac{5 |q| l^4}{384} + \dfrac{F l^3}{48}\right) = \dfrac{12\,(2.0486 \times 10^9 + 0.8939 \times 10^9)}{(250)(9000)(2.50)} = 6277\ \text{mm}^3$,
    so $h = 18.45$ mm. **Round up to 19 mm**, which sags 2.29 mm.
 4. The 18 mm board: $I = (250)(18)^3/12 = 121\,500\ \text{mm}^4$, so
    $|y_{\text{mid}}| = 1.87 + 0.82 = 2.69\ \text{mm} > 2.50\ \text{mm}$: it does not
