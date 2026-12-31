@@ -15,16 +15,16 @@ The one-line takeaway to write in your notes:
 > **Brittle materials fail on planes of maximum normal stress; ductile
 > materials yield and fail on planes of maximum shear.**
 
-## What this demo does: and does not, tell you
+## What this demo does, and does not, tell you
 
 A careful caution before anyone over-claims. The fracture planes you observed
 distinguish *principal-normal-stress-driven* failure from *shear-driven*
 failure. They do **not** distinguish **von Mises from Tresca**: both are
 ductile **yield** criteria predicting the *onset of yielding*, and neither
-prescribes the fracture plane you saw. Where they differ is quantitative, in
-pure torsion, Tresca predicts yield at
-$\tau = 0.50\, S_y$, while von Mises (distortion energy) predicts
-$\tau = S_y / \sqrt{3} \approx 0.577\, S_y$. A ~15 % disagreement you
+prescribes the fracture plane you saw. Where they differ is quantitative: in
+pure torsion, Tresca predicts yield at a shear stress
+$S_{sy} = 0.50\, S_y$, while von Mises (distortion energy) predicts
+$S_{sy} = S_y / \sqrt{3} \approx 0.577\, S_y$. That is a 15 % disagreement you
 resolve with instrumented tests, not with candy. Treat von Mises vs. Tresca
 as a separate, quantitative question.
 
