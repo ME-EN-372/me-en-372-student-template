@@ -1,19 +1,11 @@
-# GitHub Pages workflow for the open course (issue 547). INACTIVE.
-#
-# It lives here, not in .github/workflows/, so it does nothing until the
-# instructor lifts the hold on Pages. To turn the site on:
-#   1. move this file to .github/workflows/pages.yml on the open-course branch
-#      (a person has to do this: the agents' tokens cannot write workflows);
-#   2. Settings, Pages, Source: GitHub Actions;
-#   3. Settings, Environments, github-pages: allow deployments from open-course.
-# The site then builds on every push to open-course and is served at
-# https://me-en-372.github.io/me-en-372-student-template/
+# Builds the open course site from the open-course branch and serves it at
+# https://me-en-372.github.io/me-en-372-student-template/ on every push there.
 name: Build and deploy the open course site
 
 on:
   push:
     branches: [open-course]
-    paths: ["open-course/**"]
+    paths: ["open-course/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:

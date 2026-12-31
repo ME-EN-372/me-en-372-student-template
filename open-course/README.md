@@ -5,9 +5,9 @@ product teardown project, and exams with keys, from ME EN 372 (Mechanical
 System Design Fundamentals) at Brigham Young University. The course follows
 Shigley's *Mechanical Engineering Design*.
 
-**Status:** not published. The site will be served with GitHub Pages at
-<https://me-en-372.github.io/me-en-372-student-template/> once the instructor
-turns Pages on. Until then, build it locally (below).
+**Status:** draft, still being revised. The site is at
+<https://me-en-372.github.io/me-en-372-student-template/>. To build it
+locally, see below.
 
 ## Where this sits in the repository
 
@@ -43,7 +43,7 @@ at the top.
 | `ledger/` | The review ledger, one CSV per area: one row per page with its edition, last change, and who has checked it |
 | `hooks/`, `tools/` | The site hook that shows page status and week plans, and the checker |
 | `mkdocs.yml` | Site configuration (MkDocs Material) |
-| `pages-workflow.yml` | The Pages workflow, inactive until it is moved into `.github/workflows/` |
+| `../.github/workflows/pages.yml` | Builds and publishes the site on every push to `open-course` |
 
 ## Build it locally
 
