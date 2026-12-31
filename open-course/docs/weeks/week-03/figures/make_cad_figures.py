@@ -332,11 +332,11 @@ def tie_bar():
     save_cad(parts, "l7-ex1-tie-bar")
 
     def ann(ax):
-        leader(ax, (Lt / 2, -7.5, 6), (Lt / 2 + 30, -90, -70), "15 mm hole",
-               va="top")
+        leader(ax, (Lt / 2, -7.5, 6), (Lt / 2 - 60, -90, -45), "15 mm hole",
+               ha="right", va="top")
         force(ax, (Lt + 95, 0, 3), (80, 0, 0), "18 kN")
         force(ax, (-95, 0, 3), (-80, 0, 0), "18 kN", side="left")
-        return np.array([-330, -90, -90]), np.array([Lt + 330, 60, 100])
+        return np.array([-330, -90, -120]), np.array([Lt + 330, 60, 100])
 
     render(parts, "l7-ex1-tie-bar", elev=38, azim=-62, annotate=ann,
            size=(9, 4.0))
