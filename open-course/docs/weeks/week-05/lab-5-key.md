@@ -1,58 +1,112 @@
-# Lab 5 Key: Mesh Convergence, the Notched Rod and the Divergent Corner (Th Oct 1)
+# Lab 5 key
 
-**Student sheet:** [`../lab-05-mesh-convergence.md`](lab-5.md)
-**Deliverable:** three screenshots and two sentences in `labs/lab-05/README.md`, in
-each student's own repository; the Canvas Lab 5 submission is the link to that
-folder and nothing else. Due Wed Oct 7, 5:00 pm Mountain Time. 10 points, graded for
-accuracy; no extra credit. The last 12 min of the session are for finishing and
-committing.
+For [Lab 5](lab-5.md). Models: the notched rod, $D = 24$ mm, $d = 20$ mm,
+groove radius $r = 2$ mm, 150 mm long, $F = 10$ kN; and the perpendicular
+beams, 20 mm square, with a sharp inside corner and 1,000 N along the arm.
+Structural steel ($K_t$ does not depend on it).
 
-**Version 2.1 (instructor decisions of 2026-09-26).** The lab follows Holden's
-walkthrough, [*Lab 5 (Craig Test)*](https://youtu.be/tsPnQYCChC4): stage A is dropped,
-the deliverable is the three screenshots the video asks for plus two sentences, and
-the setup is the video's (10 kN and a Fixed Support on the rod; 1 000 N and Equivalent
-Stress on the beams' corner edges; the Convergence object at 2 %, with no manual mesh
-ladder). Version 2.0 of this key, with its four-rung ladders and a chart read of 1.75
-that three independent solves contradicted, is in git history.
+## Reference numbers
 
-## Model answers
+| Quantity | Hand | Ansys Workbench, Fall 2026 | CalculiX, independent check |
+|---|---:|---:|---:|
+| Nominal stress on the net section, $\sigma_0$ | 31.8 MPa | | |
+| Peak axial stress at the groove root | 70.0 MPa ($K_t$ of 2.2 from the chart) | 73.8 MPa, settled at 2 percent | 73.8 MPa, finest of five meshes |
+| $K_t = \sigma_{\max}/\sigma_0$ | about 2.2 (chart) | 2.32 | 2.32 |
+| Peak at the sharp corner | none: the exact stress is infinite | rises at every loop | 9.6, 11.0, 13.3, 14.0, 17.1 MPa as the element size halves from 2 to 0.125 mm |
 
-**Screenshot 1, the rod's Convergence History.** A rising history that meets the
-2 % criterion within five loops. Holden's run: **73.825 MPa** on the last loop.
+**Hand values.**
 
-**Screenshot 2, the rod's contour.** The peak sits at the groove root, the rest of the
-rod near the shank's nominal, legend readable, the whole rod in frame.
+1. $\sigma_0 = \dfrac{F}{\pi d^2/4} = \dfrac{10\,000\ \text{N}}{\pi (20\ \text{mm})^2/4} = 31.8\ \text{MPa}$
+2. $r/d = 2/20 = 0.10$ and $D/d = 24/20 = 1.2$, between the printed curves
+   for 1.15 and 1.5 in Figure A-15-13: $K_t$ of about 2.2. Accept readings
+   from 2.1 to 2.3.
+3. The chart's peak, $K_t \sigma_0 = 2.2 \times 31.8 = 70.0$ MPa.
 
-**Screenshot 3, the beams' Convergence History.** The peak rises at every loop and
-the object runs out of loops without meeting 2 %.
+**The Fall 2026 run.** A teaching assistant's recorded run of the lab's setup,
+[Lab 5 (Craig Test)](https://www.youtube.com/watch?v=tsPnQYCChC4), settled at
+73.825 MPa on its last loop: $K_t = 73.825/31.831 = 2.32$, which is 5.4
+percent above a chart reading of 2.2. Two reference solves at 30 kN gave
+2.333; $K_t$ is a ratio, so the load does not change it.
 
-**Sentence 1.** $\sigma_{nom}$ = 10 000 N / (π × (20 mm)² / 4) = **31.8 MPa** on the
-net section; $K_t$ = 73.8 / 31.8 = **2.32**, against a Figure A-15-13 read of about
-**2.2** at $r/d$ = 0.10, $D/d$ = 1.2: about 5 % high. Two independent solves at
-30 kN gave 2.333; $K_t$ is a ratio, so the load does not change it. Accept 2.2 to 2.4
-from the model and 2.1 to 2.3 from the chart.
+**The CalculiX check.** [ccx_lab5_notched_rod.py](../../labs/checks/ccx_lab5_notched_rod.py)
+models the rod as axisymmetric, with quadratic quadrilaterals (CAX8), one end
+fixed and the 10 kN as a uniform traction on the other, for five meshes from
+0.4 mm to 0.025 mm at the groove. The peak goes 73.98, 73.87, 73.83, 73.81,
+73.81 MPa, each change under 0.2 percent, and settles at $K_t = 2.32$, 0.02
+percent below the Ansys run. Checked a second way: the shank far from the
+groove reads 22.10 MPa, which is $F/(\pi D^2/4)$, and the axial force
+integrated across the net section is 9,993 N against 10,000 N. The
+axisymmetric quadrilaterals approach the peak from above and the Ansys
+tetrahedra from below; what both histories share is a change that shrinks.
 
-**Sentence 2.** A sharp inside corner has no radius, and linear elasticity predicts an
-infinite stress there, so every refinement reports a higher peak and the history
-never settles. A real part has a fillet, which makes the peak finite and lets it
-converge.
+[ccx_lab5_sharp_corner.py](../../labs/checks/ccx_lab5_sharp_corner.py) meshes
+the perpendicular beams with quadratic tetrahedra (C3D10), graded down to an
+element size $h$ along the corner edge, with the as-taught supports and load.
+The largest von Mises stress on the edge rises at every halving of $h$, by
+14, 21, 5 and 22 percent, and no change falls under 2 percent. In linear
+elasticity the stress near a sharp 90 degree inside corner grows without
+bound as the distance to the corner shrinks, roughly as that distance to the
+power $-0.46$, so every refinement finds a higher peak.
 
-## Grading guide (10 pts; accuracy, no extra credit)
+![Two plots of peak stress against element size, the size halving from left to right. Left, the groove: 73.98, 73.87, 73.83, 73.81 and 73.81 MPa as h goes from 0.4 to 0.025 mm, a flat line just above the dashed chart value of 70.0 MPa. Right, the sharp inside corner: 9.6, 11.0, 13.3, 14.0 and 17.1 MPa as h goes from 2 to 0.125 mm, higher at every step.](../../labs/figures/lab05-convergence-histories.png)
 
-| Item | Pts | Full marks |
-|---|---:|---|
-| The rod: convergence and $K_t$ | 5 | Screenshot 1 converged at 2 %; sentence 1 gives a net-section $K_t$ of 2.2 to 2.4 against the chart, with the percent difference |
-| The rod: contour | 2 | Screenshot 2 shows the peak at the groove root, legend readable |
-| The beams: the singularity | 3 | Screenshot 3 climbs at every loop; sentence 2 names the infinite exact stress at a sharp corner and a fillet as the fix |
+*Peak stress against element size in the two CalculiX checks. The groove's
+peak (left) settles; the corner's (right) rises at every halving. Drawn by
+[make_lab05_figures.py](../../labs/figures/make_lab05_figures.py).*
 
-**Common errors.** A $K_t$ near 3.3 divides by the gross section (22.1 MPa on the
-Ø24 mm shank) instead of the net. A low $K_t$ usually means the result was left on
-All Bodies or the loop stopped early. A "converged" corner means the result was not
-scoped to the corner edges, or was scoped to a face a few elements away; ask to see
-the scoping before accepting it.
+## The screenshots and sentence 1
 
-## Sources
+Screenshot 1 shows a history whose last change is under the criterion, and
+sentence 1 gives a net-section $K_t$ from 2.2 to 2.4 against a chart reading
+from 2.1 to 2.3, with the percent difference taken with the chart as the
+reference (5.4 percent for the Ansys run against 2.2). Screenshot 2 shows the
+peak at the groove root with the whole rod in frame and the legend readable.
+Screenshot 3 shows a history that rises at every loop.
 
-The recording, transcribed and mapped onto the steps:
-`../../../docs/fea/lab05-ta-test-run-transcript.md`.
-The reference solves: `../../../docs/fea/lab05-convergence-video-and-reference-solve.md`.
+## The decision: acceptable answers
+
+**Sentence 3.** Full marks need the last change in percent, the criterion and
+the scoping, and one reason they make the number a result: the changes shrank
+from loop to loop, the peak sits at the groove root where the loop refined, or
+the $K_t$ is close to the chart. Either criterion earns the row: the 2 percent
+the tutorial uses, or a tighter one with more loops, reported with how far the
+peak moved (about a percent or less). An example, with an illustrative last
+change:
+
+> The groove's peak is a result: the last loop changed it by 0.4 percent,
+> under the 2 percent criterion, the changes shrank at every loop, and the
+> result was scoped to the groove face, where Screenshot 2 puts the peak.
+
+"Ansys said it converged", with no number and no scoping, earns at most 1 of
+the 2 points. A peak read from a result on the whole body earns none.
+
+For discussion after the lab: a coarse mesh reads 120 MPa and a refined one
+158 MPa. Which do you believe? Neither yet: refine once more, and accept the
+value when the change from the previous mesh falls under a stated threshold.
+Closeness to a number you already expect is not a stopping rule, and neither
+is averaging two meshes.
+
+**Sentence 2.** A sharp inside corner has no radius, linear elasticity gives an
+infinite stress there, and so every refinement reports a higher peak. A real
+part has a radius at that corner, a fillet or at least the edge left by the
+cutting tool. To get a number, model the real radius (the optional start file
+[`lab05-tee-fillet.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab05-tee-fillet.step)
+has the same kind of corner with a 3 mm fillet), or take the nominal stress
+and a chart $K_t$ for that radius.
+
+## Common errors
+
+- **$K_t$ near 3.3:** the peak divided by the gross-section stress,
+  $F/(\pi D^2/4) = 22.1$ MPa, instead of the net section: $73.8/22.1 = 3.34$.
+- **$K_t$ well below 2.2:** the result left on all bodies, or a loop stopped
+  after the default mesh, which reads far below the settled peak.
+- **A corner that "converges":** the result was not scoped to the corner edge,
+  or was scoped to a face a few elements away. Ask to see the scoping.
+- **The force typed as 10 instead of 10 000 N:** every stress a thousand
+  times too small, so the peak is near 0.07 MPa, and dividing it by the hand
+  value of 31.8 MPa gives a $K_t$ near 0.002, which catches it.
+- **Refining the corner until the number looks right.** Any peak from that
+  history is set by the last mesh, not by the part.
+
+Scoping a result away from a sharp edge comes back in
+[Lab 8](../week-08/lab-8.md), at the keyseat.
