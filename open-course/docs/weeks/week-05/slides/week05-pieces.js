@@ -187,7 +187,9 @@ function lock(node, on) {
 }
 // Feedback is built only from this file's own text and numbers, never from
 // what a student typed, so it may carry markup.
-function setFb(node, ok, html) { node.innerHTML = html; node.className = "fb " + (ok === null ? "" : ok ? "ok" : "no"); }
+// Running text with each one-letter symbol marked $x$, set with sym().
+function syms(t) { return String(t).replace(/\$([A-Za-z])\$/g, function (m, c) { return sym(c); }); }
+function setFb(node, ok, html) { node.innerHTML = syms(html); node.className = "fb " + (ok === null ? "" : ok ? "ok" : "no"); }
 function hideStep(node, on) { lock(node, on); node.hidden = !!on; }
 function fbEl() { return el("p", { "class": "fb", "aria-live": "polite" }); }
 /* Deck.parseNumber stops at an "e", so "2.44e-9" would read as 2.44. Read
@@ -469,27 +471,27 @@ Deck.piece("week05-l12-gauge", function (api) {
   [foot, sol].forEach(function (n) { ctl.appendChild(n); });
   var P;
   var I_HINT = {
-    swap: "b and h are swapped. The depth h, the side the load bends the beam across, is the one cubed.",
-    modulus: "That is the section modulus b h²/6, which gives stress. Deflection needs the second moment of area."
+    swap: "$b$ and $h$ are swapped. The depth $h$, the side the load bends the beam across, is the one cubed.",
+    modulus: "That is the section modulus $b$ $h$²/6, which gives stress. Deflection needs the second moment of area."
   };
   var Y_HINT = {
     cantilever: "That uses a cantilever's coefficient, 1/3. This beam sits on two simple supports with the force at midspan.",
     uniform: "That is the uniform-load case, 5/384. The gauge's beam carries one force, at midspan.",
-    swap: "That uses I with b and h swapped. Use the I you checked above.",
-    meters: "The span went in meters with the section in mm. Put every length in mm, with E in N/mm².",
-    pascals: "E went in as pascals with the lengths in mm. In N and mm, E = 3.2 GPa = 3200 N/mm²."
+    swap: "That uses $I$ with $b$ and $h$ swapped. Use the $I$ you checked above.",
+    meters: "The span went in meters with the section in mm. Put every length in mm, with $E$ in N/mm².",
+    pascals: "$E$ went in as pascals with the lengths in mm. In N and mm, $E$ = 3.2 GPa = 3200 N/mm²."
   };
   function setup() {
     var p = api.problem();
     P = gauge(p);
     if (st.problem !== p) { st.problem = p; st.i = null; st.y = null; st.verdict = null; st.verdictFb = ""; st.shown = false; api.save(); }
-    head.textContent = "Problem " + p + ": an acrylic beam " + P.b + " mm wide and " + P.h + " mm deep, on simple supports " +
-      P.l + " mm apart, carries " + P.F + " N at midspan. Use E = 3.2 GPa.";
+    head.innerHTML = syms("Problem " + p + ": an acrylic beam " + P.b + " mm wide and " + P.h + " mm deep, on simple supports " +
+      P.l + " mm apart, carries " + P.F + " N at midspan. Use $E$ = 3.2 GPa.");
     drawGauge(svg, P);
     s1.inp.value = st.i ? st.i.text : ""; s2.inp.value = st.y ? st.y.text : "";
     setFb(fb1, st.i ? st.i.ok : null, st.i ? st.i.fb : "");
     setFb(fb2, st.y ? st.y.ok : null, st.y ? st.y.fb : "");
-    says.textContent = "On the bench the gauge reads " + fmt(P.reading, 2) + " mm. Is that inside the band that E = 2.8 to 3.3 GPa allows?";
+    says.innerHTML = syms("On the bench the gauge reads " + fmt(P.reading, 2) + " mm. Is that inside the band that $E$ = 2.8 to 3.3 GPa allows?");
     setChoice(verdict, st.verdict);
     setFb(fb3, st.verdict ? st.verdictOk : null, st.verdict ? st.verdictFb : "");
     lock(step2, !(st.i && st.i.ok) && !st.shown);
@@ -499,11 +501,11 @@ Deck.piece("week05-l12-gauge", function (api) {
   }
   s1.btn.addEventListener("click", function () {
     var r = Deck.classify(readNumber(s1.inp.value), P.I, mistakes(P.mistakesI, I_HINT), {
-      units: "Off by a factor of 1000: give I in mm⁴, with b and h in mm.",
-      sign: "I is positive.",
-      generic: "For a rectangle, I = b h³/12, with h the depth in the direction of the load."
+      units: "Off by a factor of 1000: give $I$ in mm⁴, with $b$ and $h$ in mm.",
+      sign: "$I$ is positive.",
+      generic: "For a rectangle, $I$ = $b$ $h$³/12, with $h$ the depth in the direction of the load."
     });
-    var text = r.ok ? "Right: I = " + fmtI(P.I) + " mm⁴." : r.hint;
+    var text = r.ok ? "Right: $I$ = " + fmtI(P.I) + " mm⁴." : r.hint;
     st.i = { text: s1.inp.value, ok: r.ok, fb: text }; api.save();
     setFb(fb1, r.ok, text);
     lock(step2, !r.ok && !st.shown);
@@ -511,9 +513,9 @@ Deck.piece("week05-l12-gauge", function (api) {
   });
   s2.btn.addEventListener("click", function () {
     var r = Deck.classify(readNumber(s2.inp.value), P.y, mistakes(P.mistakesY, Y_HINT), {
-      units: "Off by a factor of 1000: E = 3.2 GPa is 3200 N/mm², and the reading is in mm.",
+      units: "Off by a factor of 1000: $E$ = 3.2 GPa is 3200 N/mm², and the reading is in mm.",
       sign: "The gauge reads the size of the deflection: enter it as a positive number.",
-      generic: "Simple supports with the force at midspan: |y| = F l³/(48EI), every length in mm and E in N/mm²."
+      generic: "Simple supports with the force at midspan: |$y$| = $F$ $l$³/(48$E$$I$), every length in mm and $E$ in N/mm²."
     });
     var text = r.ok ? "Right: the gauge should read " + fmt(P.y, 2) + " mm." : r.hint;
     st.y = { text: s2.inp.value, ok: r.ok, fb: text }; api.save();
@@ -524,7 +526,7 @@ Deck.piece("week05-l12-gauge", function (api) {
   function judge(v) {
     st.verdict = v;
     var right = (v === "in") === P.inside;
-    var band = "E from 3.3 to 2.8 GPa puts the reading between " + fmt(P.lo, 2) + " and " + fmt(P.hi, 2) + " mm, so " +
+    var band = "$E$ from 3.3 to 2.8 GPa puts the reading between " + fmt(P.lo, 2) + " and " + fmt(P.hi, 2) + " mm, so " +
       fmt(P.reading, 2) + " mm is " + (P.inside ? "inside the band: the model need not be wrong." :
       "outside it. Check the span, the load and the supports before trusting the model.");
     var text = (right ? "Right. " : "Not this time. ") + band;
@@ -537,11 +539,11 @@ Deck.piece("week05-l12-gauge", function (api) {
   showSol.addEventListener("click", function () {
     st.shown = true; api.save();
     sol.hidden = false;
-    sol.innerHTML = "1. I = b h<sup>3</sup>/12 = (" + P.b + ")(" + P.h + ")<sup>3</sup>/12 = " + fmtI(P.I) +
-      " mm<sup>4</sup>, with h, the depth, in the direction of the load.<br>2. |y| = F l<sup>3</sup>/(48EI) = (" + P.F + ")(" + P.l +
-      ")<sup>3</sup>/[48(3200)(" + fmtI(P.I) + ")] = " + fmt(P.y, 2) + " mm, with E = 3.2 GPa = 3200 N/mm<sup>2</sup>.<br>" +
-      "3. |y| goes as 1/E: " + fmt(P.lo, 2) + " mm at 3.3 GPa and " + fmt(P.hi, 2) + " mm at 2.8 GPa, so a reading of " +
-      fmt(P.reading, 2) + " mm is " + (P.inside ? "inside" : "outside") + " that band.";
+    sol.innerHTML = syms("1. $I$ = $b$ $h$<sup>3</sup>/12 = (" + P.b + ")(" + P.h + ")<sup>3</sup>/12 = " + fmtI(P.I) +
+      " mm<sup>4</sup>, with $h$, the depth, in the direction of the load.<br>2. |$y$| = $F$ $l$<sup>3</sup>/(48$E$$I$) = (" + P.F + ")(" + P.l +
+      ")<sup>3</sup>/[48(3200)(" + fmtI(P.I) + ")] = " + fmt(P.y, 2) + " mm, with $E$ = 3.2 GPa = 3200 N/mm<sup>2</sup>.<br>" +
+      "3. |$y$| goes as 1/$E$: " + fmt(P.lo, 2) + " mm at 3.3 GPa and " + fmt(P.hi, 2) + " mm at 2.8 GPa, so a reading of " +
+      fmt(P.reading, 2) + " mm is " + (P.inside ? "inside" : "outside") + " that band.");
     lock(step2, false); hideStep(step3, false);
   });
   again.addEventListener("click", function () { api.nextProblem(); api.save(); setup(); s1.inp.focus(); });

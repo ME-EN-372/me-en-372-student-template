@@ -82,9 +82,9 @@ def run(check, second, rows):
     check("Gauge piece: band on the slide's beam, 3.3 GPa (mm)", DECK, "8.98 mm (3.3 GPa)", 8.98, yd * 32 / 33, 2)
     check("Gauge piece: band on the slide's beam, 2.8 GPa (mm)", DECK, "10.58 mm (2.8 GPa)", 10.58, yd * 32 / 28, 2)
     check("Gauge piece slide: the band's E (GPa)", DECK, r"so \(E\) from 3.3 to 2.8 GPa sets a band", 3.3, 33 / 10, 1)
-    check("Gauge piece text: E (GPa)", PIECES, "Use E = 3.2 GPa.", 3.2, ref.ACRYLIC_E / 1000, 1)
-    check("Gauge piece text: E (N/mm^2)", PIECES, "E = 3.2 GPa = 3200 N/mm", 3200, ref.ACRYLIC_E, 0)
-    check("Gauge piece text: band (GPa)", PIECES, "Is that inside the band that E = 2.8 to 3.3 GPa allows?", 2.8, 28 / 10, 1)
+    check("Gauge piece text: E (GPa)", PIECES, "Use $E$ = 3.2 GPa.", 3.2, ref.ACRYLIC_E / 1000, 1)
+    check("Gauge piece text: E (N/mm^2)", PIECES, "$E$ = 3.2 GPa = 3200 N/mm", 3200, ref.ACRYLIC_E, 0)
+    check("Gauge piece text: band (GPa)", PIECES, "Is that inside the band that $E$ = 2.8 to 3.3 GPa allows?", 2.8, 28 / 10, 1)
 
     # ------------------------------------------------ 2. overhang piece, every slider stop
     EI, F = ref.pump_ei(), P["F"]
