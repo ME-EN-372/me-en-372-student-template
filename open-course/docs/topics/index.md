@@ -15,17 +15,17 @@ and the section and page work in any copy.
 | Bending and transverse shear | [L5, L6](../weeks/week-03/index.md) | Lab 3 | [§3-10][S3-10], p. 114; [§3-11][S3-11], p. 118 |
 | Stress concentration | [L7](../weeks/week-03/index.md) | Lab 5, Lab 8 | [§3-13][S3-13], p. 136; [§5-2][S5-2], p. 257; [§6-10][S6-10], p. 332 |
 | Combined loading and three-dimensional stress | [L8, L9, L10](../weeks/week-04/index.md) | none | [§3-7][S3-7], p. 109; [§3-9][S3-9] to [§3-13][S3-13], p. 112 to 136 |
-| Deflection and statically indeterminate members | [L11, L12](../weeks/week-05/index.md), [L14, L15](../weeks/week-06/index.md) | none | [§4-1][S4-1] to [§4-5][S4-5], p. 180 to 187; [§4-10][S4-10], p. 212 |
+| Deflection and statically indeterminate members | [L11, L12](../weeks/week-05/index.md), [L14, L15](../weeks/week-06/index.md) | none | [§3-17][S3-17], p. 145; [§4-1][S4-1] to [§4-5][S4-5], p. 180 to 187; [§4-10][S4-10], p. 212 |
 | Static failure | [L16](../weeks/week-06/index.md), [L17, L18, L19](../weeks/week-07/index.md) | none | [§5-1][S5-1] to [§5-11][S5-11], p. 256 to 278 |
 | Fatigue | [L20, L21, L22](../weeks/week-08/index.md), [L23, L25](../weeks/week-09/index.md) | none | [§6-1][S6-1], p. 298; [§6-7][S6-7] to [§6-13][S6-13], p. 314 to 345; [§6-16][S6-16], p. 359; [§6-17][S6-17], p. 363 |
 | Shaft design | [L24](../weeks/week-09/index.md) | Lab 8 | [§7-4][S7-4], p. 392 |
 | Reliability and statistics in design | [L26](../weeks/week-10/index.md) | none | [§1-12][S1-12], p. 18; [§1-13][S1-13], p. 22; [§2-2][S2-2], p. 46 |
-| Pressure vessels, thick-walled cylinders and press fits | [L27, L28](../weeks/week-10/index.md), [L29](../weeks/week-11/index.md) | Lab 11 | [§3-14][S3-14], p. 138; [§3-16][S3-16], p. 144 |
+| Pressure vessels, thick-walled cylinders and press fits | [L27, L28](../weeks/week-10/index.md), [L29](../weeks/week-11/index.md) | Lab 11 | [§3-14][S3-14], p. 138; [§3-16][S3-16], p. 144; [§7-8][S7-8], p. 418 |
 | Curved beams | [L30](../weeks/week-11/index.md) | none | [§3-18][S3-18], p. 146 |
-| Threads, preload and bolted joints | [L31](../weeks/week-11/index.md), [L33, L34](../weeks/week-12/index.md) | Lab 12 | [§8-1][S8-1], p. 434; [§8-4][S8-4] to [§8-12][S8-12], p. 448 to 475 |
+| Threads, preload and bolted joints | [L31](../weeks/week-11/index.md), [L33, L34](../weeks/week-12/index.md) | Lab 12 | [§8-1][S8-1], p. 434; [§8-2][S8-2], p. 438; [§8-4][S8-4] to [§8-12][S8-12], p. 448 to 475 |
 | Columns and buckling | [L36, L37, L38](../weeks/week-14/index.md) | Lab 13 | [§4-11][S4-11] to [§4-16][S4-16], p. 218 to 228 |
 | Finite element analysis and its credibility | [L39](../weeks/week-15/index.md) | Lab 1, Lab 5, Lab 10, Lab 14 | [§19-1][S19-1], p. 976; [§19-4][S19-4], p. 982; [§19-6][S19-6], p. 985; [§19-7][S19-7], p. 986 |
-| Reviews and the design project | [L13](../weeks/week-05/index.md), [L32](../weeks/week-12/index.md), [L35](../weeks/week-13/index.md), [L40](../weeks/week-15/index.md) | Lab 4, Lab 7, Lab 9, Lab 10, Lab 14 | L35 and L40 (gears and rolling bearings among them): the reading lists on the [Week 13](../weeks/week-13/index.md#read-before-class) and [Week 15](../weeks/week-15/index.md#read-before-class) pages |
+| Reviews and the design project | [L13](../weeks/week-05/index.md), [L32](../weeks/week-12/index.md), [L35](../weeks/week-13/index.md), [L40](../weeks/week-15/index.md) | Lab 4, Lab 7, Lab 9, Lab 10, Lab 14 | [§1-17][S1-17], p. 30; [§7-7][S7-7], p. 412; [§11-1][S11-1], p. 591; [§14-1][S14-1], p. 758; optional reading on bearing life in [Week 13](../weeks/week-13/index.md#read-before-class) and [Week 15](../weeks/week-15/index.md#read-before-class) |
 
 <!-- shigley-links -->
 [S1-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/40[data-uuid-02be862b1f82472b8ca9a9811285478b]!/4
@@ -33,6 +33,7 @@ and the section and page work in any copy.
 [S1-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4
 [S1-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4
 [S1-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4
+[S1-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/66[data-uuid-dad5838a8380414784fb2e6609bc94c8]!/4
 [S2-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/76[data-uuid-1b7286ba3db04ca091e8d596900bda9c]!/4
 [S3-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4
 [S3-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4
@@ -45,6 +46,7 @@ and the section and page work in any copy.
 [S3-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4
 [S3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4
 [S3-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4
+[S3-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/154[data-uuid-5718136b54104776b4bd39fb8114bae2]!/4
 [S3-18]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4
 [S4-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/166[data-uuid-721353a9321c4ceca3abd01d2955cc20]!/4
 [S4-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4
@@ -61,9 +63,14 @@ and the section and page work in any copy.
 [S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
 [S6-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
+[S7-7]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4
+[S7-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/294[data-uuid-88c9b7e37db740cda7e5699f1bbcafba]!/4
 [S8-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4
+[S8-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4
 [S8-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/306[data-uuid-1e41c714a81b48f8b511f205c8c0b2ec]!/4
 [S8-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/322[data-uuid-1d9effdcd4394434b0f3ee194a205060]!/4
+[S11-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/384[data-uuid-fabc2997fd18481390a931d5e250933d]!/4
+[S14-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/484[data-uuid-b979f3e631bf4c8e985301754e894ea3]!/4
 [S19-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/622[data-uuid-320ba27ce8ad4f548ad4022ed77f0b0d]!/4
 [S19-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/628[data-uuid-654e61a9c91943fe89c43ff5335b1315]!/4
 [S19-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/632[data-uuid-22cf9d5c07394cc2bb6604ae9918a5cc]!/4/2[data-uuid-04035d2df3d6491dbd01a039424f016d]/6[data-uuid-94c7ab2c4c2449d2abc912415c8875c6]/1:783[upp%2Cort]
