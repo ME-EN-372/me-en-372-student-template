@@ -1,117 +1,107 @@
-# Lab 10 Key: FEA Studio, Project Lab 3 (Th Nov 5)
+# Lab 10 key
 
-Instructor/TA answer key for `./lab-10-fea-studio.md`.
-Project studio on the teams' own teardown components.
+For [Lab 10](lab-10.md). Every team models its own component, so there is no
+common answer and no benchmark number to steer a team toward. A team's own
+numbers are checked against its Lab 9 scope (`labs/lab-09/scope.md` in the team
+repository). This key gives what full marks need, the acceptable answers to the
+decision, an example checkpoint from a real run, common errors, and the running
+order.
 
-**There is no benchmark model in this key, and that is deliberate rather than an
-omission.** Every team analyses a different component, whose geometry, loads, boundary
-conditions and material were fixed and posted back in Lab 9. There is therefore no
-common stress, no common deflection and no expected FEA range to check anyone against,
-and inventing one would tell a TA to steer teams toward a number that does not apply to
-their part. What this key gives instead is what "done" looks like, the three legal trend
-calls, and how to triage a singularity from a concentration. **The per-team numerical
-audit trail is the team's own Lab 9 scope worksheet** (component, load case with
-justification, BCs, critical dimensions, hand-calc stress and factor of safety), which is
-where a TA who wants to check a team's numbers should look, and which is on the desk in
-front of them all session.
+## What full marks need
 
-The deliverable is a **committed convergence checkpoint** plus the first
-FEA-vs-hand-calc reconciliation row, feeding P3 (Fri Nov 13) and P4.
+| Row | Full marks | Half | Nothing |
+|---|---|---|---|
+| Prediction (2) | A marked image, a band (more than 25 percent above, within 25 percent, more than 25 percent below) with a physical reason, committed before the first solve, and the sentences on how it turned out | No reason, or no image | Committed after the first solve |
+| Setup (2) | $E$, $\nu$ and strength with sources; the load and supports matching the scope, or each deviation with its reason; all three checks recorded | A deviation with no reason, or a check missing | No setup table |
+| Convergence (4) | Three meshes, each a systematic refinement, with element size, element count, the quantity and each change; a trend call with its plan or fix | Two meshes, or a call with no plan or fix | "Looks converged", or no table |
+| Comparison (2) | The same quantity at the same location on both sides, the signed $\Delta_\%$, and a cause named beyond about 25 percent | $\Delta_\%$ between two different quantities | No comparison |
 
----
+"Singular at the shoulder corner; fix: model the measured 0.5 mm fillet"
+earns the same four points as "converging". The work matures in P3 and P4.
 
-## 1 · Expected outcomes & facilitation checklist
+## The decision: acceptable answers
 
-A section has succeeded when, by :33, **every team** has:
+**The quantity.** Acceptable: a stress over a named region at least one wall
+thickness from any sharp inside corner, point load or fixed edge; a stress at a
+modeled fillet whose radius is measured or stated with a range; a displacement
+at a named point; a reaction at a support. Not acceptable: "the maximum von
+Mises stress" with no location, which almost always sits on a support or a
+load.
 
-- [ ] A **running model of the posted idealization** (not a portrait of the part):
-      material logged (E, S_y), load and BCs matching the Lab 9 scope worksheet, any
-      deviation logged in the setup table and named in the commit message.
-- [ ] The **sanity sweep** checked honestly: deformed shape animates plausibly, reaction
-      forces balance the applied load, displacement magnitude believable. Calibration:
-      a hand-loaded plastic bracket deflects **millimeters**; steel parts under design
-      loads deflect **tens of microns to ~1 mm**. Nanometers or meters = unit slip
-      and it will sail through convergence undetected if this sweep is skipped.
-      **List the conversions separately when diagnosing; they do not share a signature.**
-      1 lbf = 4.44822 N is a factor of 4.4, easily mistaken for a real modeling
-      difference; 1 m = 1000 mm and 1 MPa = 10⁶ Pa are factors of 10³ and 10⁶. So a gap
-      of about 4 points at a force-unit slip and a gap of 10³ or 10⁶ points at a length
-      or pressure slip. Diagnose from the reaction total, the displacement, the stress
-      and the applied load together, never from one of them.
-- [ ] A **convergence checkpoint** with ≥ 3 runs tabulated (value + element count) and
-      one of the three legal trend calls, committed:
-      1. **Converging**, last change ≤ ~5%; mesh to be frozen for P4 stated.
-      2. **Still moving**, plus a specific written refinement plan (e.g., "local
-         sizing 0.3 mm at fillet").
-      3. **Singular**, value climbing without bound at a named sharp feature, plus a
-         *geometric* fix (real fillet radius from calipers, or move the probe), 
-         "more mesh" is not a fix.
-      Not a pass: < 3 runs, missing element counts, or "looks converged."
-- [ ] The **first reconciliation row**: Lab 9 hand-calc value vs. best FEA value, using
-      the sheet's definition Δ% = 100 × (Q_FEA − Q_hand)/|Q_hand|, positive meaning the
-      FEA magnitude is higher, and undefined when Q_hand is zero or near zero (report the
-      absolute difference instead). **Check the two sides are the same quantity before
-      accepting a percentage:** a nominal beam stress, a Kt-corrected surface stress, an
-      averaged nodal stress and a nodal maximum are four different quantities, and a Kt
-      applied in the hand calc *and* resolved by a modeled fillet is counted twice. Then
-      the %
-      difference, and (if > ~25%) one front-runner cause named, not resolved. Expect
-      roughly **half the room outside ±25% on the first try**, that is normal and is
-      the Lab 14 story, not a failure. Common legitimate causes: BC mismatch with the
-      hand calc, Kt in the hand calc but fillet defeatured in FEA (FEA reads low),
-      sharp corner in FEA where the hand calc used Kt (FEA singular/high), load
-      distributed vs. point, unit error.
-- [ ] Pooled-table row entered (component, checkpoint quantity, converged?/singular,
-      FEA-vs-hand %).
+**The call.** Converging, still moving and singular are all acceptable when
+the table supports them. A real stress concentration settles toward a value as
+the mesh is refined; a singularity climbs at every refinement while the rest of
+the part settles. Location alone is not evidence: a fillet modeled as a sharp
+corner is singular at the same place a real fillet concentrates stress.
 
-Singularity vs. concentration triage (TA version): a **real
-concentration** converges to a plateau as the fillet is refined; a **singularity** at a
-zero-radius corner or point constraint grows without bound run-over-run while the rest
-of the field settles. The convergence table is the evidence either way.
+**The comparison.** Expect about half the teams outside 25 percent on the first
+try. The usual causes, in order: supports that differ from the hand
+calculation's, $K_t$ applied in one model and not the other (or in both), a
+load spread differently, a singularity, a unit slip. Naming one is enough
+here; P4 tests it.
 
----
+## An example checkpoint that passes
 
-## 2 · Setup gotchas & common failure modes
+A team chose the steel crank arm of a hand-crank pencil sharpener, the arm the
+partner team asked about in the [Lab 9 key](../week-09/lab-9-key.md#an-example-scope-that-passes):
+a bar 8 mm wide in the plane of rotation and 3 mm thick, pressed onto the shaft
+at its root, with the knob's measured 60 N acting 40 mm from the root. The
+team modeled it as a cantilever, the root face fixed and the 60 N spread
+over the end face at the knob's force line, in steel with $E = 200$ GPa and
+$\nu = 0.3$. The numbers below are from
+[ccx_lab10_crank_arm.py](../../project/ccx_lab10_crank_arm.py), a CalculiX run
+of that model on quadratic hexahedral elements; an Ansys run of the same model
+should agree to within a few percent.
 
-| Symptom | Cause | TA response |
-|---|---|---|
-| Team has no CAD from Lab 9 | Stalled | Fast path: rebuild the idealization as primitives in SpaceClaim/DesignModeler, a posted idealization is a ~10-min solid. Do not let them fight a broken STEP for 30 min |
-| "Huge stress" at a corner, growing every refinement | Sharp-corner singularity | Geometric fix: model the real fillet (measure it, calipers are out in this session) or probe a small distance away. Repeat "more mesh won't converge a singularity" until it sticks |
-| FEA vs. hand calc off by 10³ or 10⁶ but "converged" | Length or pressure unit mix (mm/m, MPa/Pa) | Ask for the sanity-sweep checkboxes before the checkpoint counts |
-| FEA vs. hand calc off by about 4.4 | Force-unit mix (lbf entered as N or the reverse) | 1 lbf = 4.44822 N. This one hides in plain sight because a factor of 4 looks like a plausible modeling difference; check the reaction total against the stated applied load |
-| Δ% quoted between two different quantities | Nominal versus Kt-corrected versus averaged versus peak nodal stress, or a Kt counted in both models | Make them name the quantity and the location on both sides before the row counts |
-| BCs quietly different from the posted scope | Model drift | The setup log's "matches Lab 9? Y/N" boxes; a deviation needs a logged reason |
-| Team meshing to 10⁶ elements while queue backs up | Gold-plating past convergence | Freeze-and-log, move on |
-| Model portrait-faithful: every rib, draft, logo | Over-faithful geometry | "Your team posted an idealization, build that." Features can be added back later as a P4 experiment |
-| Point load / point constraint hot-spot | Idealized load introduction | Spread over a small face or use a remote load; or accept and probe away from it, stated in the log |
-| Reaction ≠ applied load | Partial BC, load on wrong face, weak springs on | Fix before anything else is believed |
+**The quantity.** The hand calculation's critical section is the root, where
+$\sigma = Mc/I = 75.0$ MPa, but the model's root is a fixed face, and the edge
+of a fixed face is singular. The team read the bending stress $\sigma_x$ on the
+tension face at $x = 8$ mm instead, one section depth from the root, where the
+hand value is $\sigma = 60.0$ MPa, and kept the root's largest von Mises stress
+beside it to show why.
 
-Queue management: TAs sweep table-by-table from :20 (do not wait for flags), ≤ 2 min
-per table; a committed "still moving + plan" is a pass. Teams not at checkpoint by
-:30 get the TA anyway, an empty table is the only failing outcome.
+| Mesh | Element size | Elements | $\sigma_x$ at $x = 8$ mm | Change | Largest von Mises, at the root edge | Change |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2 mm | 160 | 60.0 MPa | | 76.9 MPa | |
+| 2 | 1 mm | 1280 | 60.0 MPa | 0.03 % | 91.4 MPa | 16 % |
+| 3 | 0.5 mm | 10 240 | 60.0 MPa | 0.00 % | 117.5 MPa | 22 % |
 
----
+**The trend call.** Converging at $x = 8$ mm; singular at the root edge, where
+the peak climbs at every halving and never settles. The fix is not a finer
+mesh: the real root is a pressed joint with some give, so P3 reads the stress
+away from the root and states the root as a modeling limit.
 
-## 3 · Grading guide (10 pts: one item on Canvas)
+**The checks.** The reactions are 60.0 N and 2400 N mm, equal and opposite to
+the knob's force and its moment about the root. The end of the arm
+moves 0.0511 mm, against $FL^3/(3EI) = 0.0500$ mm from beam bending plus 0.0016 mm
+from shear: tens of micrometers, plausible for steel under a hand load.
 
-The Canvas submission (quiz 644771, due Thu Nov 5, 5:00 pm) is one graded item, a
-link to the team's committed work, worth all 10 points, plus an optional ungraded
-feedback box. Grade from what the link shows: a convergence checkpoint with any of
-the 3 legal outcomes, the setup log with its sanity and matches-scope boxes, and a
-first reconciliation row, with the hot-spot predictions beside them. Completion-oriented: "singular, with a named
-fix" earns the same checkpoint points as "converged", the content matures in P3/P4.
+**The comparison.** $\Delta_\% = 0.0$ percent at $x = 8$ mm. A prismatic bar
+away from its ends is the case beam theory describes exactly, so this is the
+agreement to expect; a real component with a fillet, a hole or a softer
+support will not agree this closely, and P4 asks why.
 
----
+## Common errors
 
-## 4 · Timing plan (50 min of project work)
+- **A unit slip that converges.** Lengths in meters against millimeters, or
+  pascals against megapascals, move a stress by $10^3$ or $10^6$; pounds-force
+  entered as newtons moves it by 4.45, which can pass for a modeling
+  difference. The reactions against the applied load catch all three.
+- **$K_t$ counted twice.** A hand value with $K_t$ compared with a model that
+  resolves the fillet, then multiplied by $K_t$ again.
+- **The load or a support on a point or an edge,** which makes its own peak.
+- **The portrait model:** every rib, draft angle and logo kept, which costs the
+  session in meshing. Model the posted idealization; a feature can be added
+  back in P4 to see whether it matters.
+- **Supports that quietly differ from the scope.** The setup table asks for
+  each deviation and its reason.
+
+## Running the session
 
 | Time | Phase | If running late |
 |---|---|---|
-| 0-18 | Model build: idealized geometry, material, loads/BCs per the posted scope, first solve + sanity sweep | Fast-path stalled teams to primitive geometry immediately |
-| 18-30 | Convergence checkpoint; TAs sweep from :20, ≤ 2 min per team | Accept "still moving + plan" liberally, it is a legal outcome by design |
-| 30-35 | Pooled rows + 2-min snapshot (teaser only, full debrief is Lab 14) | Snapshot shrinks to reading the % column aloud, 60 s |
-| 35-50 | Project work continues: fourth runs, local sizing, geometry fixes; TAs circulate | Commit what exists before leaving |
-
-Cut order when behind: (1) pooled snapshot commentary, (2) fourth convergence run,
-(3) reconciliation-cause discussion (log the front-runner, move on). Never cut: the
-sanity sweep or the committed checkpoint.
+| 0 to 5 min | Predictions, alone, committed | Never cut |
+| 5 to 18 min | Geometry, material, load and supports from the scope, first solve and the three checks | A team with no geometry builds the idealization from simple solids in the first two minutes |
+| 18 to 30 min | Three meshes and the trend call; teaching assistants go table to table from minute 20, two minutes each | Accept "still moving" with a plan |
+| 30 to 35 min | The comparison row; ask each team for its $\Delta_\%$ and cause, a snapshot only | Read the $\Delta_\%$ column aloud in a minute |
+| 35 to 50 min | Further refinement, local sizing or the geometry fix; commit | Never cut the commit |

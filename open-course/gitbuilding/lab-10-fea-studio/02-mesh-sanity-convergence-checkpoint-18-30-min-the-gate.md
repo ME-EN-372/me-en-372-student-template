@@ -1,6 +1,0 @@
-# Mesh-sanity / convergence checkpoint (18-30 min): the gate
-
-5. Pick the **checkpoint quantity**: max von Mises stress at your predicted critical feature (or tip deflection if your hand calc was deflection-based). Record the default-mesh value and element count in the Section 6 table.
-6. **Refine at least twice** (global size reduction and/or local sizing at the critical feature). Tabulate value vs. element count; compute the % change between the last two runs.
-7. Classify the trend, Lab 5 style: **converging** (last change ≤ ~5%), **still moving** (refine again or add local sizing), or **diverging at a sharp feature** (singularity, fix the geometry or move the probe; "more mesh" is the wrong answer). Write the classification and your one-sentence justification in the log.
-8. **Commit the checkpoint**: the table, the trend call, and where the hot-spot sits vs. your P-1 prediction, into your team repository. Then say the trend call out loud to a teaching assistant (TA) as they come past, which is a conversation rather than a queue. *Teams that don't reach the checkpoint by :30 get the TA anyway. A committed "still moving, plan: local sizing at fillet" is an acceptable outcome; an empty table is not.*

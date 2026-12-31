@@ -1,86 +1,92 @@
-# Lab 10: Finite Element Analysis Studio (Project Lab 3)
+# Lab 10: Finite element studio, build your component's model
 
-**Lab:** 10 of 14 (Th Nov 5)  
-**Duration:** 50 min (computer lab)  
-**Format:** teardown teams at workstations  
-**What this lab certifies:** you can build a finite element model you can defend, and know when to trust it; compute the stresses in a part and its life under static and fatigue loads; and work a problem with the structured method this course grades. It also builds the ability to take the analysis to a real product and write it up.  
-**Shigley:** [Ch. 19, Finite-Element Analysis](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/620[data-uuid-c200e8902a4e40838387c8476957a02d]!/4); Ch. 3 [§3-13](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4) (stress concentration) as it appears in your model  
-**Deliverable:** convergence checkpoint log + first FEA-vs-hand-calc comparison → feeds **P3 (due Fri Nov 13, 5 pm)** and the P4 reconciliation
+The purpose, the decision you make, the checkpoint file and the deliverable,
+with its points, are in the <a href="/weeks/week-10/lab-10.html">Lab 10 handout</a>.
+This page has the clicks: your prediction, the geometry out of Onshape, the
+model in Ansys Workbench, the meshes, the commit and the submission.
 
-> *Project lab 3 of 4 for the Deseret Industries (DI) teardown project. You arrive with the component scope your team posted at Lab 9 and a started computer-aided design (CAD) model; you leave with a running Ansys model whose mesh you can defend. The same Lab 5 discipline, now on hardware you own. Bring your component (the physical part) for BC reality-checks.*
+## Commit your prediction (each student, first five minutes)
 
-Read this page before your section meets. Nothing is due before the session.
+1. Take a screenshot of the Lab 7 model in Onshape, or a photograph of the
+   part, and mark the spot where you expect the largest stress (any image
+   editor, or a pen on a printout, photographed).
+2. In your own course repository on GitHub, **Add file**, then **Create new
+   file**. Name it `labs/lab-10/prediction.md` and write the band and the
+   reason. **Commit changes**, then **Commit directly to the main branch**.
+3. Open the `labs/lab-10` folder, **Add file**, then **Upload files**, drag the
+   marked image in, and **Commit changes**.
 
+## Export the geometry from Onshape (one member)
 
-## Materials & Safety
+1. In the team's Onshape document, right-click the Part Studio's tab at the
+   bottom of the window, then **Export**.
+2. Set **Format** to **STEP** and click **Export**. The file downloads.
 
-### Per-team materials
+## Build the model
 
-| Item | Qty | Notes |
-|---|---:|---|
-| Ansys workstation + course network share | all | Same project directory as Labs 1-8; save there, not locally |
-| Started CAD model from Lab 9 (+ the posted scope worksheet) | 1 | The scope worksheet is your model specification, have it out |
-| Physical component + calipers | 1 | For BC reality-checks and any missing dimension |
-| Checkpoint log (Section 6 tables) | 1 | Committed to the repository before you leave |
+1. In Workbench, drag **Static Structural** from the **Toolbox** onto the
+   **Project Schematic**. Right-click **Geometry**, then **Import Geometry**,
+   then **Browse**, and open the STEP file.
+2. To remove a feature the scope removes, right-click **Geometry**, then
+   **Edit Geometry in SpaceClaim**. Select the feature's faces and press
+   **Delete**; SpaceClaim closes the gap. Close SpaceClaim when done.
+3. For a material other than structural steel, double-click **Engineering
+   Data**, click the empty row at the bottom of the **Outline** table and type
+   a name. From the **Toolbox**, drag **Linear Elastic**, then **Isotropic
+   Elasticity**, onto it, and **Strength**, then **Tensile Yield Strength**.
+   Type the values from the scope in the **Properties** table, then **Return
+   to Project**.
+4. Double-click **Model**. Set **Units** to **Metric (mm, kg, N, s, mV, mA)**
+   first. Expand **Geometry**, click the part, and under **Details**, **Material**,
+   set **Assignment** to your material.
+5. Supports: right-click **Static Structural**, then **Insert**, then
+   **Fixed Support** (or **Cylindrical Support** for a shaft in a bushing, with
+   **Radial** fixed and **Axial** and **Tangential** free where the scope
+   allows the part to slide and turn). Switch to face selection (Ctrl+F),
+   click the faces, and **Apply**.
+6. Load: right-click **Static Structural**, then **Insert**, then **Force**.
+   Select the loaded faces, **Apply**, set **Define By** to **Components**, and
+   type the components in newtons. For a load whose line of action is off the
+   part, use **Remote Force** instead, type its location, and leave
+   **Behavior** on **Deformable**.
+7. Right-click **Mesh**, then **Generate Mesh**. Click **Mesh**: the element
+   and node counts are under **Details**, **Statistics**.
+8. Right-click **Solution**, then **Insert**: **Deformation**, then **Total**;
+   **Stress**, then **Equivalent (von-Mises)**; and **Probe**, then **Force
+   Reaction**, with **Boundary Condition** set to your support. Add one Force
+   Reaction for each support. **Solve**.
+9. The three checks: click **Total Deformation** and press the play button in
+   the **Graph** pane to animate it; compare the **Force Reaction** totals with
+   the applied load; read the largest displacement against the part's size.
 
-### Safety
+## Read the quantity and refine
 
-- Standard computer-lab session: no food/drink at workstations; parts on paper towels, sharp-edge awareness; nothing gets re-energized (nameplate data only).
-- Save early and often to the network share. A model lost in this session costs you the weekend before P3.
+1. To read a stress over one region, right-click **Solution**, then **Insert**,
+   then **Stress**, then the stress you compare (**Normal Stress** with its
+   **Orientation**, or **Equivalent (von-Mises)**). In **Geometry**, select the
+   region's faces and **Apply**. The value is under **Details**, **Results**.
+2. To read along a line, right-click **Model**, then **Insert**, then
+   **Construction Geometry**; right-click it, **Insert**, then **Path**, and
+   type the start and end points. Set a stress result's **Scoping Method** to
+   **Path**.
+3. Refine: right-click **Mesh**, then **Insert**, then **Sizing**. Select the
+   body (everywhere) or the faces where you read (local), **Apply**, and set
+   **Element Size** to half the size before. **Solve** again, and write the
+   element size, the element count from **Statistics** and the quantity in the
+   checkpoint file. Repeat at least once more.
 
----
+## Save, commit and submit
 
-## Learning Objectives
-
-By the end of this session you should be able to:
-
-1. Turn your posted component idealization into a working **Ansys model**: cleaned/defeatured geometry, material assignment, load application, and boundary conditions that match the scope contract.
-2. Run a **mesh-sanity and convergence checkpoint** on a model you built yourself, refine at least twice, tabulate the result quantity vs. element count, and state whether it is converging (Lab 5 habits, unsupervised hardware).
-3. Distinguish a **real stress concentration** from a **singularity** at an idealized corner or point constraint, and say which one your hot-spot is.
-4. Make the first quantitative **FEA vs. hand-calc comparison** for your component and log it. The seed of the P4 reconciliation.
-
----
-
-## Background
-
-_Read before the session._
-
-In Labs 3-8 the geometry was handed to you and the answer was known. In this lab neither is true: the geometry is your idealization of a real part, the loads are your justified estimates, and nobody knows the answer, which is exactly why the *credibility habits* matter more, not less. A converged mesh on the wrong BCs is still wrong; an unconverged mesh on the right BCs is not evidence of anything.
-
-Three predictable traps for teardown-component models:
-
-- **Singularities at idealized features.** A perfectly sharp re-entrant corner or a point load produces stress that grows without bound as the mesh refines. That is a modeling artifact, not physics. If your convergence table diverges at a sharp corner, the fix is geometric (add the real fillet, or evaluate stress a small distance away), not "more mesh."
-- **Over-faithful geometry.** Every rib, boss, and draft angle you kept from the CAD scan costs mesh, run time, and clarity. Model the *idealization your team posted*, not the part's portrait. You can always add one feature back later and see if it matters. That's a modeling experiment, and a good P4 paragraph.
-- **BCs that don't match the hand calc.** Your Lab 9 hand calc assumed something (cantilever fixed at the boss; pin in double shear). If the FEA constrains something different, the comparison in Section 6 is meaningless. Match first; explore alternatives second.
-
-The deliverable logic: P3 (due Fri Nov 13) needs your analysis plan and hand calcs *plus evidence the FEA model exists and is sane*; P4 needs the full reconciliation. The checkpoint numbers you record here are the first row of that story.
-
-**Prerequisite reading:** your team's Lab 9 scope worksheet; Lab 5 handout (mesh-convergence procedure); Shigley Ch. 19, Finite-Element Analysis. (There is no separate FEA appendix; Ch. 19 is the finite-element chapter and the appendices are tables.)
-
-**Related web tutorial:** [3D-Printed FEA Validation Mini-Project](/fea-validation-project/), free, public step-by-step version of the same build-a-credible-model workflow.
-
----
-
-## Your hot-spot prediction
-
-_Individual: committed in the first five minutes._
-
-Nothing is due before the session. Do these three **individually** in the opening minutes and commit them to `labs/lab-10/hotspot-<netid>.md` in your own repository before the model runs. These are committed predictions, no revising after the model runs; Section 7 reconciles them.
-
-**P-1.** On an image of your team's component (a photograph, or a screenshot of the CAD), **mark the location where you predict the maximum von Mises stress** will appear in the FEA, and state the driving feature (fillet, hole, section change, load point). Commit the marked image beside your prediction file.
-
-**P-2.** Predict the converged FEA maximum stress relative to your team's Lab 9 hand-calc value: circle one, *FEA higher by >25% / within ±25% / lower by >25%*. And give a one-sentence physical reason (e.g., "hand calc used Kt at the fillet but FEA geometry has no fillet, so FEA should read lower… unless it's singular").
-
-**P-3.** Name the **one modeling choice** in your team's plan (a BC, a defeatured rib, a load distribution) that you personally think is most likely to be challenged in the P4 reconciliation, and why. Two sentences.
-
----
-
-## Steps in this lab
-
-1. [.](01-model-build.md){step}
-2. [.](02-mesh-sanity-convergence-checkpoint-18-30-min-the-gate.md){step}
-3. [.](03-log-the-comparison.md){step}
-4. [.](04-keep-building.md){step}
-5. [.](05-record-your-data.md){step}
-6. [.](06-what-to-hand-in.md){step}
-
+1. On the Workbench **Project** tab, **File**, then **Save As** into a folder
+   the team can reach, then **File**, then **Archive**, ticking every box. The
+   `.wbpz` file holds the geometry, mesh and results.
+2. In the team repository, **Add file**, then **Create new file**. Name it
+   `labs/lab-10/checkpoint.md`, paste the tables from the handout, fill them in,
+   and **Commit changes**. Upload screenshots beside it with **Add file**, then
+   **Upload files**.
+3. Under your prediction in `labs/lab-10/prediction.md` in your own
+   repository, click the pencil icon (**Edit this file**), add your sentences
+   on how it turned out, and **Commit changes**.
+4. Open the team's `labs/lab-10/checkpoint.md`, copy its address from the
+   browser bar, and paste it on the Lab 10 submission (in Fall 2026, on
+   Canvas). **Submit**.

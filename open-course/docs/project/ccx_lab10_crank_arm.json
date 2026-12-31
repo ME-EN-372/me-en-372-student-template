@@ -1,0 +1,120 @@
+{
+ "model": {
+  "L_mm": 40.0,
+  "w_mm": 8.0,
+  "t_mm": 3.0,
+  "F_N": 60.0,
+  "E_MPa": 200000.0,
+  "nu": 0.3,
+  "x_read_mm": 8.0
+ },
+ "hand": {
+  "I_mm4": 128.0,
+  "sigma_read_MPa": 60.0,
+  "sigma_root_MPa": 75.0,
+  "tip_bending_mm": 0.05,
+  "tip_shear_mm": 0.00156
+ },
+ "meshes": [
+  {
+   "elements_xyz": [
+    20,
+    4,
+    2
+   ],
+   "elements": 160,
+   "nodes": 1077,
+   "size_mm": 2.0,
+   "sigma_xx_read_MPa": 60.0146,
+   "read_at_mm": [
+    8.0,
+    -4.0,
+    0.0
+   ],
+   "vm_peak_MPa": 76.8607545762166,
+   "vm_peak_at_mm": [
+    2.0,
+    -4.0,
+    0.0
+   ],
+   "peak_on_root_face": false,
+   "reaction_N": [
+    8.661516e-12,
+    -60.0,
+    1.503953e-11
+   ],
+   "reaction_moment_z_Nmm": -2399.99928,
+   "tip_uy_mm": 0.0510507,
+   "seconds": 0.2,
+   "fixed_nodes": 37
+  },
+  {
+   "elements_xyz": [
+    40,
+    8,
+    4
+   ],
+   "elements": 1280,
+   "nodes": 6761,
+   "size_mm": 1.0,
+   "sigma_xx_read_MPa": 59.9955,
+   "read_at_mm": [
+    8.0,
+    -4.0,
+    0.0
+   ],
+   "vm_peak_MPa": 91.40014471320461,
+   "vm_peak_at_mm": [
+    0.0,
+    -4.0,
+    -1.5
+   ],
+   "peak_on_root_face": true,
+   "reaction_N": [
+    -7.765211e-11,
+    -60.0,
+    -5.061396e-11
+   ],
+   "reaction_moment_z_Nmm": -2400.0007,
+   "tip_uy_mm": 0.0511107,
+   "seconds": 1.0,
+   "fixed_nodes": 121,
+   "change_read_pct": 0.03183572101241205,
+   "change_peak_pct": 15.907403847783508
+  },
+  {
+   "elements_xyz": [
+    80,
+    16,
+    8
+   ],
+   "elements": 10240,
+   "nodes": 47313,
+   "size_mm": 0.5,
+   "sigma_xx_read_MPa": 59.9954,
+   "read_at_mm": [
+    8.0,
+    -4.0,
+    0.0
+   ],
+   "vm_peak_MPa": 117.48430423992264,
+   "vm_peak_at_mm": [
+    0.0,
+    -4.0,
+    -1.5
+   ],
+   "peak_on_root_face": true,
+   "reaction_N": [
+    3.223422e-12,
+    -60.0,
+    -2.197303e-11
+   ],
+   "reaction_moment_z_Nmm": -2400.0002345000007,
+   "tip_uy_mm": 0.0511381,
+   "seconds": 20.8,
+   "fixed_nodes": 433,
+   "change_read_pct": 0.00016667944542968238,
+   "change_peak_pct": 22.202250501011438
+  }
+ ]
+}

@@ -224,7 +224,62 @@ def lab9() -> None:
     second("Lab 9 crank arm stress, Mc/I", M_arm * (w / 2) / (t * w ** 3 / 12), M_arm / Z)
 
 
-LAB_CHECKS = [lab9]  # one function per lab key with numbers
+def lab10() -> None:
+    """Lab 10 key: the crank-arm checkpoint, against the CalculiX results that
+    ccx_lab10_crank_arm.py wrote, and against beam theory."""
+    import json
+    key = WEEKS / "week-10" / "lab-10-key.md"
+    run = json.loads(read(HERE / "ccx_lab10_crank_arm.json"))
+    F, L, w, t, x = 60.0, 40.0, 8.0, 3.0, 8.0          # N, mm
+    E, nu = 200_000.0, 0.3                               # MPa
+    I, Z = t * w ** 3 / 12, t * w ** 2 / 6
+    check("Lab 10 hand stress at the root (MPa)", key, r"$\sigma = Mc/I = 75.0$ MPa", 75.0, F * L / Z, 1)
+    second("Lab 10 root stress agrees with the Lab 9 key's 75.0 MPa", F * L * (w / 2) / I, 75.0)
+    s_hand = F * (L - x) * (w / 2) / I
+    check("Lab 10 hand stress at x = 8 mm (MPa)", key, r"hand value is $\sigma = 60.0$ MPa", 60.0, s_hand, 1)
+    second("Lab 10 stress at x = 8 mm, M/Z", F * (L - x) / Z, s_hand)
+    meshes = run["meshes"]
+    labels = {160: "| 1 | 2 mm | 160 |", 1280: "| 2 | 1 mm | 1280 |", 10240: "| 3 | 0.5 mm | 10 240 |"}
+    for m in meshes:
+        tag = labels.get(m["elements"])
+        if tag is None:
+            continue
+        line = next((ln for ln in read(key).splitlines() if ln.startswith(tag)), "")
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 7:
+            fail(f"Lab 10 key: no table row for the {m['elements']}-element mesh")
+            continue
+        check(f"Lab 10 sigma_x at x = 8 mm, {m['elements']} elements (MPa)", key, tag,
+              float(cells[3].split()[0]), m["sigma_xx_read_MPa"], 1)
+        check(f"Lab 10 peak von Mises, {m['elements']} elements (MPa)", key, tag,
+              float(cells[5].split()[0]), m["vm_peak_MPa"], 1)
+        if "change_read_pct" in m:
+            check(f"Lab 10 change at x = 8 mm, {m['elements']} elements (%)", key, tag,
+                  float(cells[4].split()[0]), m["change_read_pct"], 2)
+            check(f"Lab 10 change of the peak, {m['elements']} elements (%)", key, tag,
+                  float(cells[6].split()[0]), m["change_peak_pct"], 0)
+        second(f"Lab 10 CalculiX against beam theory at x = 8 mm, {m['elements']} elements (within 0.1 %)",
+               float(abs(m["sigma_xx_read_MPa"] - s_hand) / s_hand < 1e-3), 1.0)
+        second(f"Lab 10 reaction balances the 60 N, {m['elements']} elements", -m["reaction_N"][1], F, 1e-6)
+        second(f"Lab 10 reaction moment balances F L, {m['elements']} elements", -m["reaction_moment_z_Nmm"], F * L, 1e-5)
+    peaks = [m["vm_peak_MPa"] for m in meshes]
+    second("Lab 10 the root peak climbs at every refinement (1 if so)",
+           float(all(b > a for a, b in zip(peaks, peaks[1:]))), 1.0)
+    fine = [m for m in meshes if m["elements"] == 10240][0]
+    check("Lab 10 reaction force (N)", key, r"The reactions are 60.0 N and 2400 N mm", 60.0, -fine["reaction_N"][1], 1)
+    check("Lab 10 reaction moment (N mm)", key, r"The reactions are 60.0 N and 2400 N mm", 2400, -fine["reaction_moment_z_Nmm"], 0)
+    check("Lab 10 tip displacement, CalculiX (mm)", key, r"moves 0.0511 mm", 0.0511, fine["tip_uy_mm"], 4)
+    tb = F * L ** 3 / (3 * E * I)
+    ts = F * L / (5 / 6 * E / (2 * (1 + nu)) * w * t)
+    check("Lab 10 tip displacement, bending (mm)", key, r"$FL^3/(3EI) = 0.0500$ mm", 0.0500, tb, 4)
+    check("Lab 10 tip displacement, shear (mm)", key, r"plus 0.0016 mm", 0.0016, ts, 4)
+    second("Lab 10 CalculiX tip within 2 % of beam bending plus shear",
+           float(abs(fine["tip_uy_mm"] - (tb + ts)) / (tb + ts) < 0.02), 1.0)
+    d = (abs(fine["sigma_xx_read_MPa"]) - s_hand) / s_hand * 100
+    check("Lab 10 Delta_% at x = 8 mm", key, r"$\Delta_\% = 0.0$ percent", 0.0, d, 1)
+
+
+LAB_CHECKS = [lab9, lab10]  # one function per lab key with numbers
 for fn in LAB_CHECKS:
     fn()
 
