@@ -792,6 +792,10 @@ s_tie = math.sqrt((tx + tV) ** 2 - tx ** 2) * pi * d ** 3 / (16 * F)
 check("D10 Ex2 tie overhang (mm)", D10, "gives an overhang of 25.5 mm", 25.5, s_tie, 1)
 second("D10 Ex2 tau_V/sigma_x = d/(6s)", tV / sx, d / (6 * s), 1e-12)
 
+# ---------------------------------------------- interactive piece (check_week04_pieces.py)
+import check_week04_pieces
+check_week04_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<40} {'written':>10} {'computed':>12}  result")
