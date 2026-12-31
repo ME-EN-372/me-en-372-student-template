@@ -328,7 +328,7 @@ a{color:inherit}
     <div class="col" style="flex:0 0 600px">
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l8-deck-mohr-step1.png" alt="Mohr's circle axes, clockwise shear plotted up, with point x at 97.8 and 32.6 counterclockwise, below the axis">
-        <img class="frag" data-step="1" src="../../../assets/figures/l8-deck-mohr-step2.png" alt="Point y at 0 and 32.6 clockwise, above the axis; the center C halfway between">
+        <img class="frag" data-step="1" src="../../../assets/figures/l8-deck-mohr-step2.png" alt="Point y at 0 and 32.6 clockwise, above the axis, and the diameter from x to y with the center C on the sigma axis">
         <img class="frag" data-step="2" src="../../../assets/figures/l8-deck-mohr-step3.png" alt="The circle through x and y">
         <img class="frag" data-step="3" src="../../../assets/figures/l8-deck-mohr-step4.png" alt="The circle crosses the axis at sigma A equal to 107.7 and sigma B equal to minus 9.9 megapascals">
         <img class="frag" data-step="4" src="../../../assets/figures/l8-deck-mohr-step5.png" alt="The top of the circle, R equal to 58.8 megapascals, and the angle 2 phi p from x to sigma A">
@@ -338,16 +338,16 @@ a{color:inherit}
       <p class="gloss" style="border-top:none">Shigley plots a shear that turns the element clockwise above the axis, so the \(x\) face plots below (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>).</p>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(C = \dfrac{\sigma_x + \sigma_y}{2} = \dfrac{97.8 + 0}{2} = 48.9\ \text{MPa}\)</div>
-        <p class="gloss">\(C\): the center of the circle, on the \(\sigma\) axis.</p>
+        <p class="gloss">\(C\): the center of the circle, on the \(\sigma\) axis halfway between \(x\) and \(y\).</p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
         <div class="eq small">\(\phantom{R} = \sqrt{48.9^2 + 32.6^2} = 58.8\ \text{MPa}\)</div>
-        <p class="gloss">\(R\): the radius, also the largest in-plane shear stress.</p>
+        <p class="gloss">\(R\): the radius, from \(C\) to \(x\) and to \(y\), and also the largest in-plane shear stress.</p>
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq small">\(\sigma_A,\ \sigma_B = C \pm R = 48.9 \pm 58.8 = 107.7,\ -9.9\ \text{MPa}\)</div>
-        <p class="gloss">\(\sigma_A \ge \sigma_B\): the in-plane principal stresses. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a> calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked. The subscripts name the two stresses, not the points A and B.</p>
+        <p class="gloss">\(\sigma_A \ge \sigma_B\): the in-plane principal stresses, where the circle crosses the \(\sigma\) axis and the shear is zero. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a> calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked. The subscripts name the two stresses, not the points A and B.</p>
       </div>
       <div class="frag eqblock" data-step="4">
         <div class="eq small">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y} = \dfrac{2(32.6)}{97.8 - 0}\)</div>

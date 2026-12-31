@@ -201,8 +201,10 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col narrow">
+      <p class="gloss" style="border-top:none">The section at the housing face, seen from the free end.</p>
       <div class="q"><p><b>Q:</b> Bending is as large at the bottom as at the top. Why does the top win?</p></div>
       <div class="frag a" data-step="1"><p>At the top the axial tension adds to the bending tension: 192.4 MPa. At the bottom it takes away from the bending compression: 169.8 MPa.</p></div>
+      <div class="frag card" data-step="2"><p>The torsional shear is largest all round the surface. The transverse shear from \(V\) is largest on the neutral axis and zero at the top and bottom.</p></div>
       <div class="frag card" data-step="3"><p><b>A</b>, the top: largest bending stress plus the axial stress, with the torsional shear. The transverse shear is zero there.</p></div>
       <div class="frag card" data-step="3"><p><b>B</b>, the side on the neutral axis: no bending stress, but the transverse shear is largest there and adds to the torsional shear.</p></div>
     </div>
@@ -221,6 +223,7 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col">
+      <p class="gloss" style="border-top:none">At A, \(x\) runs along the shaft and \(y\) around it, and the face in view is the shaft's surface.</p>
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(\sigma_x = \dfrac{F_a}{A} + \dfrac{32|M|}{\pi d^3} = 11.3 + 181.1 = 192.4\ \text{MPa}\)</div>
         <p class="gloss">\(A = \pi d^2/4 = 706.9\ \text{mm}^2\). The bending term is \(|M|c/I\), with \(c = d/2\) and \(I = \pi d^4/64\). Both terms are tension at the top, so they add.</p>
@@ -276,6 +279,7 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col narrow">
+      <p class="gloss" style="border-top:none">Shigley plots a shear that turns the element clockwise above the axis, so the \(x\) face plots below (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>).</p>
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(\sigma_A, \sigma_B = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
         <div class="eq small">\(= 96.2 \pm \sqrt{96.2^2 + 28.3^2} = 96.2 \pm 100.3\)</div>
@@ -302,7 +306,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\sigma_1 = 196.5,\quad \sigma_2 = 0,\quad \sigma_3 = -4.1\ \text{MPa}\)</div>
-        <p class="gloss">\(\sigma_1 \ge \sigma_2 \ge \sigma_3\): the three principal stresses, ranked. Each pair draws its own circle.</p>
+        <p class="gloss">\(\sigma_1 \ge \sigma_2 \ge \sigma_3\): the three principal stresses, ranked. Each pair draws its own circle; the one on 0 and \(-4.1\) is nearly a point.</p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq">\(\begin{aligned}\tau_{1/3} &= \dfrac{\sigma_1 - \sigma_3}{2}\\[6pt] &= \dfrac{196.5 + 4.1}{2} = 100.3\ \text{MPa}\end{aligned}\)</div>
@@ -492,6 +496,7 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col">
+      <p class="gloss" style="border-top:none">At point A only \(\sigma_x\) and \(\tau_{xy}\) act, and the \(z\) face carries no stress.</p>
       <div class="frag card" data-step="1"><p>A general state of stress has six components: \(\sigma_x\), \(\sigma_y\), \(\sigma_z\), \(\tau_{xy}\), \(\tau_{yz}\), \(\tau_{zx}\). With \(\tau_{yz}\) or \(\tau_{zx}\) present, the cubic in general has no root at zero, and there is no Mohr's circle shortcut.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a></p></div>
       <div class="frag q" data-step="2"><p><b>Q:</b> A finite element model reports all six components at a node. What are the principal stresses there?</p></div>

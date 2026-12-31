@@ -226,6 +226,8 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Which point is critical: the top, where the bending stress peaks, or the side, point B, where the transverse shear peaks?</p></div>
+      <div class="frag card" data-step="1"><p>The torsional shear is zero at the axis and largest at the surface.</p></div>
+      <div class="frag card" data-step="2"><p>The transverse shear from \(V\) is largest at the neutral axis and zero at the top and the bottom.</p></div>
       <div class="frag a" data-step="3"><p>The top, point A. The bending stress peaks there, the torsional shear is as large there as anywhere on the surface, and the transverse shear is exactly zero. The bottom is the same in compression; the top is taken for its tension.</p></div>
       <div class="frag eqblock" data-step="3">
         <p class="lead">At B, on the neutral axis, the transverse shear is largest:</p>
@@ -249,6 +251,7 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col">
+      <p class="gloss" style="border-top:none">At A, \(x\) runs along the shaft, and the face in view is the shaft's surface.</p>
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(\sigma_x = \dfrac{Mc}{I} = \dfrac{32M}{\pi d^3} = \dfrac{32(9.0)}{\pi(0.010)^3} = 91.7\ \text{MPa}\)</div>
         <p class="gloss">\(c = d/2\): distance from the neutral axis to the surface. \(I = \pi d^4/64\): second-area moment of the round section.</p>
@@ -271,20 +274,21 @@ a{color:inherit}
     <div class="col wide">
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l9-deck-mohr-step1.png" alt="Mohr's circle axes, clockwise shear plotted up, with point x at 91.7 and 30.6 counterclockwise">
-        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-mohr-step2.png" alt="Point y at 0 and 30.6 clockwise; the center C halfway between">
+        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-mohr-step2.png" alt="Point y at 0 and 30.6 clockwise, and the diameter from x to y with the center C on the sigma axis">
         <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-mohr-step3.png" alt="The circle through x and y">
         <img class="frag" data-step="3" src="../../../assets/figures/l9-deck-mohr-step4.png" alt="Principal stresses 100.9 and minus 9.3 megapascals; radius 55.1">
       </div></div>
     </div>
     <div class="col narrow">
+      <p class="gloss" style="border-top:none">Shigley plots a shear that turns the element clockwise above the axis, so the \(x\) face plots below (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>).</p>
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(C = \dfrac{\sigma_x + \sigma_y}{2} = \dfrac{91.7 + 0}{2} = 45.8\ \text{MPa}\)</div>
-        <p class="gloss">\(C\): the center of the circle, on the \(\sigma\) axis.</p>
+        <p class="gloss">\(C\): the center of the circle, on the \(\sigma\) axis halfway between \(x\) and \(y\).</p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq">\(R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
         <div class="eq small">\(= \sqrt{45.8^2 + 30.6^2} = 55.1\ \text{MPa}\)</div>
-        <p class="gloss">\(R\): the radius, which is also the largest in-plane shear stress.</p>
+        <p class="gloss">\(R\): the radius, from \(C\) to \(x\) and to \(y\), which is also the largest in-plane shear stress.</p>
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq">\(\sigma_A, \sigma_B = C \pm R = 100.9,\ -9.3\ \text{MPa}\)</div>

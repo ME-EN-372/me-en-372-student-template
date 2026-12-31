@@ -752,6 +752,7 @@ check("D10 C (MPa)", D10, r"= 96.2 \pm \sqrt{96.2^2 + 28.3^2} = 96.2 \pm 100.3",
 check("D10 R (MPa)", D10, r"= 96.2 \pm \sqrt{96.2^2 + 28.3^2} = 96.2 \pm 100.3", 100.3, R, 1)
 check("D10 sigma_A (MPa)", D10, r"\(= 196.5,\ -4.1\ \text{MPa}\)", 196.5, C + R, 1)
 check("D10 sigma_B (MPa)", D10, r"\(= 196.5,\ -4.1\ \text{MPa}\)", -4.1, C - R, 1)
+check("D10 small third circle (MPa)", D10, r"the one on 0 and \(-4.1\) is nearly a point", -4.1, C - R, 1)
 check("D10 tau_max at A (MPa)", D10, r"\dfrac{196.5 + 4.1}{2} = 100.3\ \text{MPa}", 100.3, (s1 - s3) / 2, 1)
 check("D10 trap tau_max (MPa)", D10, r"\(\tau_{\max} = (80 - 0)/2 = 40\) MPa", 40, 40, 0)
 check("D10 trap in-plane (MPa)", D10, "40 MPa, not 25. Ranked", 25, (80 - 30) / 2, 0)
