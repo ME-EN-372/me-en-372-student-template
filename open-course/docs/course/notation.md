@@ -4,8 +4,9 @@ Every page, presentation, homework set, key and exam in this course uses the
 symbols on this page, and they follow Shigley. Each symbol has one meaning in
 the course. Where Shigley uses one letter for two things, or the course adds a
 symbol of its own, [Symbols that collide](#symbols-that-collide) gives the
-course's choice. Units are SI: lengths in mm (or m for spans), forces in N,
-and stresses in MPa, which is N/mm².
+course's choice. Most pages use SI units: lengths in mm (or m for spans),
+forces in N, and stresses in MPa, which is N/mm². A page that works in US
+customary units says so.
 
 ## Sign conventions
 
@@ -74,10 +75,12 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 
 Most subscripts mean the same on every symbol: $i$ and $o$ are inside and
 outside (or inner and outer), $\max$ and $\min$ the largest and smallest
-value, and a point's letter the value at that point ($V_A$, $M_B$). The
-exceptions are in the tables: $\sigma_A$ and $\sigma_B$ are the in-plane
-principal stresses, $F_i$ is a bolt's preload, and in Miner's rule $i$
-counts the load levels.
+value, and a capital letter that names a point the value at that point
+($V_A$, $M_B$). Other capital subscripts abbreviate a word, as the tables
+say ($T_R$ for raising, $S_T$ for temperature, $C_S$ for strength). The
+exceptions are in the tables too: $\sigma_A$ and $\sigma_B$ are the
+in-plane principal stresses, $F_i$ is a bolt's preload, and in Miner's rule
+$i$ counts the load levels.
 
 ### Loads, geometry and sections
 
@@ -89,19 +92,21 @@ counts the load levels.
 | $F$ | a point force, the axial force in a bar, or the normal force on a curved beam's section | N | Week 1, L2 | same |
 | $P$, $P_{cr}$ | the external tensile load on a bolted joint; the axial load on a column and its critical (buckling) value | N | Week 12, L33; Week 14, L36 | same ([§8-7, p. 459][S8-7]; [§4-12, p. 218][S4-12]) |
 | $q$ | load intensity: distributed load per unit length, positive upward | N/m | Week 2, L3 | same ([§3-2, p. 94][S3-2]) |
-| $m$, $g$, $W$ | mass; acceleration of gravity, 9.81 m/s²; weight, $W = mg$ | kg, m/s², N | Week 2, L4 | same |
+| $m$, $g$, $W$ | mass; acceleration of gravity, 9.81 m/s²; weight, $W = mg$ | kg, m/s², N | Week 1, L1 | same |
 | $F_t$, $F_r$; $r_p$ | the tangential and radial parts of a gear's force at its pitch circle; the pitch radius | N; mm | Week 4, L9 | writes the two parts $W_t$ and $W_r$ in its gear chapters, as L9 says |
 | $R_A$, $R_B$ | support reaction at point A or B | N | Week 2, L3 | numbers them $R_1$, $R_2$ in its examples |
 | $V_A$, $V_B$, $M_A$, $M_B$, $x_A$, $x_B$ | a quantity at a named point: the shear, the moment or the position at A or B; at a fixed support A, $M_A$ is the moment the support carries | as the quantity | Week 2, L3 | same in [§3-2][S3-2]; numbers a fixed end's moment $M_1$ in its examples |
 | $V$, $M$, $T$ | internal shear force; internal bending moment; torque | N; N m; N m | Week 2, L3; Week 1, L2 for $T$ | same ([Figure 3-3][F3-3]) |
+| $H$, $\omega$ | power a shaft transmits; its angular speed, so $T = H/\omega$ | W; rad/s | Week 4, L9 | same |
 | $M_0$ | a concentrated couple applied to a beam, a load rather than an internal moment | N m | Week 2, L3 | course symbol; L3 describes the couple in words |
 | $A$ | cross-sectional area | mm² | Week 1, L2 | same |
 | $d$, $D$ | diameter; at a shoulder, $d$ is the smaller diameter and $D$ the larger | mm | Week 1, L2; Week 3, L7 | same ([Table A-15, p. 1060][TA-15]) |
 | $d_o$, $d_i$ | outside and inside diameter of a tube or a vessel | mm | Week 1, L2 | same |
-| $r$ | radius: the radial distance in a shaft, a cylinder or a curved beam; the fillet or notch radius in a stress-concentration chart | mm | Week 1, L2 | same |
+| $r$ | radius: the radial distance in a shaft, a cylinder or a curved beam; the fillet or notch radius in a stress-concentration chart | mm | Week 1, L2 | same for a cylinder, a curved beam and a chart; in torsion it writes the radial distance $\rho$ ([§3-12, p. 126][S3-12]) |
 | $b$, $h$, $t$; $b_i$, $h_i$ | width and depth of a rectangular section, $h$ in the plane of bending; thickness of a wall or plate; inside width and depth of a rectangular tube | mm | Week 3, L5 | same |
+| $w$ | width of a plate in a stress-concentration chart, as in $d/w$ | mm | Week 3, L7 | same ([Table A-15, p. 1060][TA-15]) |
 | $c$ | distance from the neutral axis to the outer fiber | mm | Week 3, L5 | same ([§3-10, p. 114][S3-10]) |
-| $I$, $J$; $I_{\min}$ | second moment of area; polar second moment of area; the smallest $I$ that meets a limit | mm⁴ | Week 3, L5; Week 1, L2 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
+| $I$, $J$; $I_{\min}$ | second moment of area; polar second moment of area; the smallest $I$ of the case the page names (a section's weak-axis value for buckling, or the least value that meets a deflection limit) | mm⁴ | Week 3, L5; Week 1, L2; Week 14, L37 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
 | $Q$, $Z$ | first moment of area, for transverse shear; section modulus $I/c$ | mm³ | Week 3, L6; Week 3, L5 | same |
 | $k$ | radius of gyration of a column's section, $k = \sqrt{I/A}$ | mm | Week 13, Lab 13; Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
 
@@ -122,10 +127,10 @@ counts the load levels.
 | $\sigma_0$, $\tau_0$ | nominal stress at a notch, as the stress-concentration chart defines it | MPa | Week 1, Lab 1; Week 3, L7 | same ([§3-13, p. 136][S3-13]) |
 | $\sigma_{\max}$, $\sigma_{\min}$ | the largest and smallest normal stress: at a notch, $\sigma_{\max} = K_t\sigma_0$; in fatigue, the extremes of a cycle | MPa | Week 3, L5 | same |
 | $\epsilon$; $\epsilon_t$ | normal strain; the tangential (hoop) strain of a cylinder | none | Week 3, L5; Week 10, L27 | same |
-| $E$, $G$, $\nu$ | modulus of elasticity, shear modulus, Poisson's ratio | GPa, GPa, none | Week 2, Lab 2 | same |
+| $E$, $G$, $\nu$ | modulus of elasticity, shear modulus, Poisson's ratio | GPa, GPa, none | Week 1, Lab 1; Week 2, Lab 2 for $G$ | same |
 | $y$, $y_{\max}$; $y_1$, $y_2$ | deflection of a beam, positive upward, and its largest value; the deflections of separate load cases, added by superposition (also named for their load, as $y_F$ and $y_q$) | mm | Week 5, L11 | same ([§4-3, p. 182][S4-3]) |
-| $\theta$; $\theta_A$ | angle of twist of a shaft; on a deflection page, the slope $dy/dx$ of a beam at point A | rad | Week 2, Lab 2; Week 5, L11 | same ([§3-12, p. 126][S3-12]; [Table A-9, p. 1047][TA-9]) |
-| $\delta$ | a change of length (the elongation of a bar, the compression of a joint's members) or the radial interference of a fit | mm | Week 6, L15 | same |
+| $\theta$; $\theta_A$ | angle of twist of a shaft; on a deflection page, the slope $dy/dx$ of a beam, and $\theta_A$ its value at point A | rad | Week 2, Lab 2; Week 5, L11 | same ([§3-12, p. 126][S3-12]; [§4-3, p. 182][S4-3]) |
+| $\delta$ | a change of length (the elongation of a bar, the compression of a joint's members) or the radial interference of a fit | mm | Week 5, L11 | same |
 | $\rho$ | radius of curvature of a bent beam | mm | Week 3, L5 | same |
 | $\alpha$, $\Delta T$ | coefficient of thermal expansion; change of temperature | 1/°C; °C | Week 6, L15 | same |
 
@@ -133,13 +138,15 @@ counts the load levels.
 
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
-| $S_y$ | yield strength | MPa | Week 1, L2 | same ([Table A-20][TA-20]) |
+| $S_y$ | yield strength | MPa | Week 1, L2 | same ([Table A-20, p. 1074][TA-20]) |
 | $S_{ut}$, $S_{uc}$ | ultimate strength in tension and in compression, $S_{uc}$ written as a positive number | MPa | Week 7, L17; L18 | same |
 | $S_{sy}$ | shear yield strength | MPa | Week 6, L16 | same |
 | $\epsilon_f$ | true strain at fracture: at least 0.05 for a ductile material | none | Week 7, L19 | same ([§5-3, p. 259][S5-3]) |
 | $n$, $n_d$ | factor of safety; design factor | none | Week 1, L1 | same ([§1-11, p. 15][S1-11]) |
 | $n_f$, $n_y$ | fatigue factor of safety; factor of safety against yielding on the first cycle | none | Week 8, L22 | same |
-| $\mu$, $\hat\sigma$; $C_S$, $C_\sigma$; $p_f$ | mean and standard deviation of a quantity, as $\mu_S$ and $\hat\sigma_S$ for a strength; coefficient of variation $\hat\sigma/\mu$ of a strength and of a stress; probability of failure, $1 - R$ | as the quantity; none; none | Week 10, L26 | same ([§1-12, p. 18][S1-12]) |
+| $\mu$, $\hat\sigma$; $z$, $\Phi(z)$ | mean and standard deviation of a quantity, as $\mu_S$ and $\hat\sigma_S$ for a strength; the standard normal variable and the probability below it | as the quantity; none | Week 10, L26 | same ([§1-12, p. 18][S1-12]) |
+| $R$, $p_f$ (reliability) | reliability, and probability of failure $p_f = 1 - R$ | none | Week 10, L26 | same ([§1-12, p. 18][S1-12]) |
+| $C_S$, $C_\sigma$; $\bar n$; $m$ (margin) | coefficients of variation $\hat\sigma/\mu$ of a strength and of a stress; the design factor of the means, $\mu_S/\mu_\sigma$; the margin $m = S - \sigma$ | none; none; MPa | Week 10, L26 | same ([§1-13, p. 22][S1-13]) |
 
 ### Stress concentration and fatigue
 
@@ -183,6 +190,7 @@ counts the load levels.
 | $S_p$, $F_p$ | proof strength of a bolt; its proof load, $F_p = A_t S_p$ | MPa; N | Week 11, L31 | same ([§8-6, p. 455][S8-6]) |
 | $d_m$, $d_c$, $f_c$ | mean diameter of a power screw's thread; mean diameter of its thrust collar, and the collar's coefficient of friction | mm; mm; none | Week 11, L31 | same ([§8-2, p. 438][S8-2]) |
 | $T_R$, $T_L$, $T_c$ | torque to raise and to lower a load with a power screw; torque to turn its collar | N mm | Week 11, L31 | same ([§8-2, p. 438][S8-2]) |
+| $l$ (screw), $\lambda$ | lead of a power screw, the distance its nut advances in one turn; its lead angle, $\tan\lambda = l/(\pi d_m)$ | mm; degrees | Week 11, L31 | same ([§8-2, p. 438][S8-2]) |
 | $K$ | torque coefficient, in $T = K F_i d$ | none | Week 11, L31 | same ([§8-8, p. 461][S8-8]) |
 | $k_b$, $k_m$ | stiffness of the bolt and of the clamped members | N/mm | Week 12, L33 | same ([§8-4, p. 448][S8-4]; [§8-5, p. 451][S8-5]) |
 | $A_d$, $l_d$, $l_t$ | area of a bolt at its major diameter; lengths of its unthreaded and threaded parts within the grip | mm²; mm | Week 12, L33 | same ([§8-4, p. 448][S8-4]) |
@@ -191,8 +199,8 @@ counts the load levels.
 | $P_0$; $n_L$, $n_0$, $n_p$ | the external load at which the joint separates; the load factor against the bolt reaching its proof load, the factor against separation, and the bolt's whole tension against its proof load, $n_p = S_pA_t/(CP + F_i)$ | N; none | Week 12, L33 | same ([§8-9, p. 464][S8-9]) |
 | $C$ (joint) | joint constant, $C = k_b/(k_b + k_m)$ | none | Week 12, L33 | same ([§8-7, p. 459][S8-7]) |
 | $C$ (column) | end-condition constant of a column | none | Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
-| $l/k$ | slenderness ratio of a column | none | Week 13, Lab 13; Week 14, L36 | same |
-| $\sigma_c$ | the largest compressive stress in an eccentrically loaded column, from the secant formula | MPa | Week 14, L37 | same ([§4-14, p. 223][S4-14]) |
+| $l/k$; $(l/k)_1$ | slenderness ratio of a column; its value where the Euler and Johnson curves meet, $(l/k)_1 = (2\pi^2 CE/S_y)^{1/2}$ | none | Week 13, Lab 13 | same ([§4-12, p. 218][S4-12]; [§4-13, p. 221][S4-13]) |
+| $\sigma_c$; $e$ (column) | the largest compressive stress in an eccentrically loaded column, from the secant formula; the eccentricity of its load | MPa; mm | Week 14, L37 | same ([§4-14, p. 223][S4-14]) |
 
 ## Symbols that collide
 
@@ -212,21 +220,22 @@ Shigley's. The rule the course follows for each:
   is a column's radius of gyration. Shigley writes $k_b$ for both the Marin
   size factor and the bolt stiffness, so a page that needs both writes "size
   factor $k_b$" for the Marin one.
-- **$\theta$ and $\phi$**: $\theta$ is a shaft's angle of twist; $\phi$ is
-  the rotation of a stress element. The slope of a deflected beam is
-  $dy/dx$; at a named point, deflection pages write it $\theta_A$, as
-  Shigley's Table A-9 does, and those pages have no angle of twist. $d\phi$
-  is the angle of a curved-beam element in L30's derivation.
+- **$\theta$ and $\phi$**: $\theta$ is a shaft's angle of twist, and on a
+  deflection page the slope $dy/dx$ of a beam, as Shigley writes it
+  ([§4-3, p. 182][S4-3]). A page that has both, as L13 does, writes each
+  slope with its point ($\theta_A$) and names the twist in words. $\phi$ is
+  the rotation of a stress element; in L30's derivation it is the angle a
+  curved-beam element spans, and $d\phi$ the rotation of its end face.
 - **$y$**: the upward coordinate. In a stress formula it is the distance from
   the neutral axis; in a deflection formula, and in Table A-9, it is the
   deflection. A page that uses both says which in words.
 - **$\delta$ and $y$**: $\delta$ is a change of length or the interference of
   a fit, never the deflection of a beam, which is $y$.
-- **$R$ and $R_A$**: $R$ alone is the radius of Mohr's circle, and in a press
-  fit the interface radius (Shigley's letter in §3-16); a support reaction
-  always carries the point's subscript. In fatigue, Shigley's stress ratio
-  $R = \sigma_{\min}/\sigma_{\max}$ and the reliability $R$ of L26 are
-  defined on the page that uses them.
+- **$R$ and $R_A$**: $R$ alone is the radius of Mohr's circle, in a press
+  fit the interface radius (Shigley's letter in §3-16), and in L26 the
+  reliability. A support reaction always carries the point's subscript. In
+  fatigue, Shigley's stress ratio $R = \sigma_{\min}/\sigma_{\max}$ is
+  defined on the page that uses it.
 - **$C$**: the center of Mohr's circle, the joint constant of a bolted joint,
   and the end-condition constant of a column, which never meet on one page;
   $C_1$, $C_2$ are constants of integration, and in L26 $C_S$ and $C_\sigma$
@@ -235,14 +244,16 @@ Shigley's. The rule the course follows for each:
 - **$n$ and $N$**: $n$ is a factor of safety, with a subscript for its kind
   ($n_d$, $n_f$, $n_y$). In Miner's rule $n_i$ counts cycles and always
   carries its $i$. $N$ is a life in cycles, and on bolted-joint pages
-  Shigley's number of bolts. Rotational speed is written in words with its
-  units (rev/min), and so are a thread's number of starts and a buckling
-  mode's number.
+  Shigley's number of bolts. Rotational speed is $\omega$ in rad/s, or words
+  with units (rev/min), and a thread's number of starts and a buckling mode's
+  number are written in words.
 - **$a$ and $b$**: the constants of the S-N line. The surface factor's
   constants, also $a$ and $b$ in Shigley, appear only inside
   $k_a = aS_{ut}^{\,b}$ and are given with the finish. $a$ is also the
   position of a load in Table A-9, and $b$ a section's width; a page that
-  needs two of these says which.
+  needs two of these says which. Neuber's constant $\sqrt{a}$ appears only
+  inside the notch-sensitivity equation (L21 and the homework that uses
+  it), in the units that equation states.
 - **$f$**: the fraction of $S_{ut}$ reached at $10^3$ cycles in the S-N
   line, and the coefficient of friction in a press fit or a thread. The
   coefficient of friction is never written $\mu$, which in L26 is a mean.
@@ -266,7 +277,7 @@ Shigley's. The rule the course follows for each:
   words ("$\sigma_x$ at point A"). On a reaction, a shear, a moment or a
   position, a point's letter names the point ($R_A$, $V_A$, $M_B$, $x_B$).
 - **$e$**: $r_c - r_n$ in a curved beam, and the eccentricity of the load on
-  a column.
+  a column; the two never meet on one page.
 - **$\sigma_i$**: the stress at a curved beam's inner fiber. A bolt's preload
   stress is written $F_i/A_t$.
 - **$p$**: a pressure. A thread's pitch, also $p$ in Shigley, appears only in
@@ -285,6 +296,20 @@ Shigley's. The rule the course follows for each:
 - **$q$**: load intensity in Chapter 3, and notch sensitivity in Chapter 6.
   Notch sensitivity only ever appears beside $K_t$ and $K_f$; anywhere else,
   $q$ is a load per unit length.
+- **$\sigma_l$ and $\sigma_1$; $\sigma_0$ and $\sigma_o$**: in print the
+  longitudinal stress $\sigma_l$ (a letter) looks like the largest principal
+  stress $\sigma_1$ (a digit), and the nominal stress $\sigma_0$ (zero) like
+  the outer-fiber stress $\sigma_o$ (a letter). A page that uses both of a
+  pair names each in words beside it.
+- **$\rho$**: the radius of curvature of a bent beam. Shigley also writes a
+  shaft's radial distance as $\rho$ in torsion; the course writes it $r$. A
+  notch's root radius is $r$, and a density is named in words.
+- **$\lambda$**: the unknown of the cubic for the principal stresses (L10),
+  the lead angle of a screw (L31), the load multiplier of a buckling analysis
+  (Lab 13), and the exponent of a sharp corner's stress field (L39). Each
+  page uses one of them and says which.
+- **$l$**: a length; on power-screw pages (L31), Shigley's lead of a thread,
+  only there.
 - **$w$**: Shigley draws some downward distributed loads as $w$ (so
   $w = -q$), and $w$ is also a width. The course writes every distributed load
   as $q$ with its sign, and keeps $w$ for widths.
@@ -329,3 +354,5 @@ Shigley's. The rule the course follows for each:
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
 [S8-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4
 [S8-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4
+[S1-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4
+[S4-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4
