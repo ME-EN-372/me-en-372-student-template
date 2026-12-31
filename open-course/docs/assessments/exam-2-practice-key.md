@@ -55,7 +55,7 @@ $e = r_c - r_n$ from the centroid, toward the center of curvature
 **A8: (c).** The interface pressure $p$ is proportional to the radial
 interference $\delta$, and the torque the fit carries,
 $T = (\pi/2) f p l d^2$, is proportional to $p$
-([§3-16, p. 144][S3-16]).
+([§3-16, p. 144][S3-16]; [§7-8, p. 418][S7-8]).
 
 ## B1. Sign post
 
@@ -293,7 +293,7 @@ MPa, $\sigma_r = -65.2$ MPa and $\sigma' = 135.0$ MPa, a factor of
    $\delta = 0.030/2 = 0.015$ mm.
 2. Interface pressure ([§3-16, p. 144][S3-16]):
    $p = \dfrac{E\delta}{2R^3}\left[\dfrac{(r_o^2 - R^2)(R^2 - r_i^2)}{r_o^2 - r_i^2}\right] = \dfrac{207\,000(0.015)}{2(20)^3}\left[\dfrac{(50^2 - 20^2)(20^2)}{50^2}\right] = 65.2\ \text{MPa}$.
-3. Torque capacity:
+3. Torque capacity ([§7-8, p. 418][S7-8]):
    $T = \dfrac{\pi}{2} f p\, l\, d^2 = \dfrac{\pi}{2}(0.12)(65.2)(45)(40)^2 = 8.85 \times 10^5\ \text{N mm} = 885\ \text{N m}$.
 4. Against slipping: $n = 885/400 = 2.21$.
 5. Hub bore ([§3-14, p. 138][S3-14]):
@@ -303,7 +303,7 @@ MPa, $\sigma_r = -65.2$ MPa and $\sigma' = 135.0$ MPa, a factor of
 7. $n = S_y/\sigma' = 420/135.0 = 3.11$.
 8. The solid shaft has $\sigma_t = \sigma_r = -p = -65.2$ MPa throughout,
    so its $\sigma'$ is 65.2 MPa: the hub bore governs.
-9. Heating the hub to remove the interference:
+9. Heating the hub to remove the interference ([§3-17, p. 145][S3-17]):
    $\Delta T = \dfrac{\delta_d}{\alpha d} = \dfrac{0.030\ \text{mm}}{(11.7 \times 10^{-6}/°\text{C})(40\ \text{mm})} = 64\ °\text{C}$.
 
 **Sanity check.** Pressing the hub on instead would take
@@ -374,3 +374,5 @@ $e = 0.70$ mm and the bending part of $\sigma_i$ 3 percent low.
 [S6-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4
 [S6-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
+[S3-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/154[data-uuid-5718136b54104776b4bd39fb8114bae2]!/4
+[S7-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/294[data-uuid-88c9b7e37db740cda7e5699f1bbcafba]!/4

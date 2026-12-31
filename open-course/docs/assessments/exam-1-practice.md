@@ -9,8 +9,8 @@ question and problem carries a time estimate: Part A and any two problems
 add up to 30 to 36 minutes. The [key](exam-1-practice-key.md) works every answer
 in numbered lines.
 
-You may use what the exam allows: a calculator, one page of your own notes,
-and the [equation sheet](equation-sheet.md). Symbols and sign conventions
+You may use what the [exams page](index.md) allows, including the
+[equation sheet](equation-sheet.md). Symbols and sign conventions
 are those of the [notation page](../course/notation.md). Every value a
 problem needs is given in it.
 

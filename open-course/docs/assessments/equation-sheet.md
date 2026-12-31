@@ -19,10 +19,10 @@ each one in the lecture pages.
 | Name | Equation | Applies when | Shigley |
 |---|---|---|---|
 | Equilibrium | $\sum F = 0$, $\sum M = 0$ | the part, or any piece cut from it, is at rest | [§3-1, p. 92][S3-1] |
-| Load and shear | $q = \dfrac{dV}{dx}$ | between point forces; a point force steps $V$ by its size, in its direction | [§3-2, p. 96][S3-2] |
-| Shear and moment | $V = \dfrac{dM}{dx}$ | between concentrated couples; a clockwise couple steps $M$ up | [§3-2, p. 96][S3-2] |
-| Change in shear | $V_B - V_A = \displaystyle\int_{x_A}^{x_B} q\,dx$ | add each point force as a step | [§3-2, p. 96][S3-2] |
-| Change in moment | $M_B - M_A = \displaystyle\int_{x_A}^{x_B} V\,dx$ | add each concentrated couple as a step | [§3-2, p. 96][S3-2] |
+| Load and shear | $q = \dfrac{dV}{dx}$ | between point forces; a point force steps $V$ by its size, in its direction | [§3-2, p. 94][S3-2] |
+| Shear and moment | $V = \dfrac{dM}{dx}$ | between concentrated couples; a clockwise couple steps $M$ up | [§3-2, p. 94][S3-2] |
+| Change in shear | $V_B - V_A = \displaystyle\int_{x_A}^{x_B} q\,dx$ | add each point force as a step | [§3-2, p. 94][S3-2] |
+| Change in moment | $M_B - M_A = \displaystyle\int_{x_A}^{x_B} V\,dx$ | add each concentrated couple as a step | [§3-2, p. 94][S3-2] |
 
 Signs follow Shigley [Figure 3-3, p. 96][F3-3]: positive $V$ turns a slice
 clockwise, positive $M$ sags the member, and $q$ is positive upward.
@@ -32,21 +32,21 @@ clockwise, positive $M$ sags the member, and $q$ is positive upward.
 | Name | Equation | Applies when | Shigley |
 |---|---|---|---|
 | Axial stress | $\sigma = \dfrac{F}{A}$ | a straight bar with $F$ through the centroid of the section, away from the ends and from changes of section | [§3-9, p. 112][S3-9] |
-| Torsional shear stress | $\tau = \dfrac{T r}{J}$ | a round shaft, solid or hollow, elastic; largest at the outside surface, $r = d/2$ | [§3-12, p. 127][S3-12] |
-| Polar second moment of area | $J = \dfrac{\pi d^4}{32}$, and $J = \dfrac{\pi (d_o^4 - d_i^4)}{32}$ for a tube | round sections | [§3-12, p. 127][S3-12] |
-| Largest torsional shear, solid shaft | $\tau_{\max} = \dfrac{16 T}{\pi d^3}$ | a solid round shaft | [§3-12, p. 127][S3-12] |
+| Torsional shear stress | $\tau = \dfrac{T r}{J}$ | a round shaft, solid or hollow, elastic; largest at the outside surface, $r = d/2$ | [§3-12, p. 126][S3-12] |
+| Polar second moment of area | $J = \dfrac{\pi d^4}{32}$, and $J = \dfrac{\pi (d_o^4 - d_i^4)}{32}$ for a tube | round sections | [§3-12, p. 126][S3-12] |
+| Largest torsional shear, solid shaft | $\tau_{\max} = \dfrac{16 T}{\pi d^3}$ | a solid round shaft | [§3-12, p. 126][S3-12] |
 | Angle of twist | $\theta = \dfrac{T l}{G J}$ | a round shaft with constant $T$, $G$ and $J$ over the length $l$; $\theta$ in radians | [§3-12, p. 126][S3-12] |
 
 ## 4. Stress at a point: plane stress and Mohr's circle
 
 | Name | Equation | Applies when | Shigley |
 |---|---|---|---|
-| Normal stress on a plane at $\phi$ | $\sigma = \dfrac{\sigma_x + \sigma_y}{2} + \dfrac{\sigma_x - \sigma_y}{2}\cos 2\phi + \tau_{xy}\sin 2\phi$ | plane stress; $\phi$ is the angle from $x$ to the normal of the plane, counterclockwise positive | [§3-6, p. 103][S3-6] |
-| Shear stress on a plane at $\phi$ | $\tau = -\dfrac{\sigma_x - \sigma_y}{2}\sin 2\phi + \tau_{xy}\cos 2\phi$ | the same plane | [§3-6, p. 103][S3-6] |
-| Principal directions | $\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}$ | gives two directions $90°$ apart; check which one carries $\sigma_1$ with the first equation of this group | [§3-6, p. 104][S3-6] |
-| Center and radius of Mohr's circle | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ | plane stress | [§3-6, p. 104][S3-6] |
-| In-plane principal stresses | $\sigma_A, \sigma_B = C \pm R$ | plane stress, $\sigma_A \ge \sigma_B$; with the zero normal stress of a free surface, the three ordered principal stresses $\sigma_1 \ge \sigma_2 \ge \sigma_3$ are $\sigma_A$, $\sigma_B$ and 0 in order of size (group 7) | [§3-6, p. 104][S3-6] |
-| Largest in-plane shear stress | $\tau_{\max} = R$ | in the plane of the element; it acts at $45°$ to the principal directions | [§3-6, p. 104][S3-6] |
+| Normal stress on a plane at $\phi$ | $\sigma = \dfrac{\sigma_x + \sigma_y}{2} + \dfrac{\sigma_x - \sigma_y}{2}\cos 2\phi + \tau_{xy}\sin 2\phi$ | plane stress; $\phi$ is the angle from $x$ to the normal of the plane, counterclockwise positive | [§3-6, p. 102][S3-6] |
+| Shear stress on a plane at $\phi$ | $\tau = -\dfrac{\sigma_x - \sigma_y}{2}\sin 2\phi + \tau_{xy}\cos 2\phi$ | the same plane | [§3-6, p. 102][S3-6] |
+| Principal directions | $\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}$ | gives two directions $90°$ apart; put one into the first equation of this group to see whether it carries $\sigma_A$ or $\sigma_B$ | [§3-6, p. 102][S3-6] |
+| Center and radius of Mohr's circle | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ | plane stress | [§3-6, p. 102][S3-6] |
+| In-plane principal stresses | $\sigma_A, \sigma_B = C \pm R$ | plane stress, $\sigma_A \ge \sigma_B$; with the zero normal stress of a free surface, the three ordered principal stresses $\sigma_1 \ge \sigma_2 \ge \sigma_3$ are $\sigma_A$, $\sigma_B$ and 0 in order of size (group 7) | [§3-6, p. 102][S3-6] |
+| Largest in-plane shear stress | $\tau_{\max} = R$ | in the plane of the element; it acts at $45°$ to the principal directions | [§3-6, p. 102][S3-6] |
 
 Mohr's circle convention ([§3-6, p. 102][S3-6]): shear that turns the
 element clockwise is plotted above the $\sigma$ axis, and turning the
@@ -103,7 +103,7 @@ direction.
 | Endurance limit of the test specimen | $S_e' = 0.5\,S_{ut}$ | steel with $S_{ut} \le 1400$ MPa; above that, $S_e' = 700$ MPa | [§6-8, p. 316][S6-8] |
 | Endurance limit of the part | $S_e = k_a\,k_b\,k_c\,k_d\,k_e\,S_e'$ | the Marin factors below; a factor not given is 1 | [§6-9, p. 321][S6-9] |
 | Surface factor | $k_a = a\,S_{ut}^{\,b}$ | $a$ and $b$ for the finish are given with the problem (Shigley's Table 6-2), $S_{ut}$ in MPa | [§6-9, p. 321][S6-9] |
-| Size factor | $k_b = (d/7.62)^{-0.107}$ | rotating bending or torsion, $d$ in mm, $7.62 \le d \le 51$ mm; $k_b = 1.51\,d^{-0.157}$ for $51 < d \le 254$ mm; $k_b = 1$ under axial loading | [§6-9, p. 321][S6-9] |
+| Size factor | $k_b = (d/7.62)^{-0.107}$ | rotating bending or torsion, $d$ in mm, $2.79 \le d \le 51$ mm, with $k_b$ above 1 for $d$ below 7.62 mm; $k_b = 1.51\,d^{-0.157}$ for $51 < d \le 254$ mm; $k_b = 1$ under axial loading | [§6-9, p. 321][S6-9] |
 | Load factor | $k_c = 1\ \text{bending},\ 0.85\ \text{axial},\ 0.59\ \text{torsion}$ | one kind of loading; with the von Mises stresses of combined loading, $k_c = 1$ | [§6-9, p. 321][S6-9] |
 | Temperature and reliability factors | $k_d = \dfrac{S_T}{S_{RT}}$, $k_e = 1 - 0.08\,z_a$ | $S_T$ and $S_{RT}$: tensile strength at the operating and at room temperature; $z_a$ for the reliability is given with the problem | [§6-9, p. 321][S6-9] |
 | Fatigue stress-concentration factors | $K_f = 1 + q(K_t - 1)$, $K_{fs} = 1 + q_s(K_{ts} - 1)$ | $q$ and $q_s$: notch sensitivity in bending or axial loading and in torsion, given with the problem | [§6-10, p. 332][S6-10] |
@@ -129,8 +129,8 @@ direction.
 | Interface pressure, one material | $p = \dfrac{E\delta}{2R^3}\left[\dfrac{(r_o^2 - R^2)(R^2 - r_i^2)}{r_o^2 - r_i^2}\right]$ | hub and shaft of the same material; $R$: interface radius; $r_o$: hub's outside radius; $r_i$: shaft's bore, 0 for a solid shaft | [§3-16, p. 144][S3-16] |
 | Interface pressure, two materials | $p = \dfrac{\delta}{\dfrac{R}{E_o}\left(\dfrac{r_o^2 + R^2}{r_o^2 - R^2} + \nu_o\right) + \dfrac{R}{E_i}\left(\dfrac{R^2 + r_i^2}{R^2 - r_i^2} - \nu_i\right)}$ | subscript $o$ for the hub, $i$ for the shaft | [§3-16, p. 144][S3-16] |
 | Stresses at the interface | $\sigma_t = p\,\dfrac{r_o^2 + R^2}{r_o^2 - R^2}$ and $\sigma_r = -p$ at the hub's bore; $\sigma_t = \sigma_r = -p$ in a solid shaft | elastic | [§3-16, p. 144][S3-16] |
-| Torque and axial force the fit carries | $T = \dfrac{\pi}{2} f p\, l\, d^2$, $F = \pi f p\, l\, d$ | $f$: coefficient of friction; $l$: length of the fit; $d = 2R$ | [§3-16, p. 144][S3-16] |
-| Shrink fit | $\Delta T = \dfrac{\delta_d}{\alpha d}$ | temperature rise of the hub to remove the interference; $\delta_d = 2\delta$, plus any assembly clearance; $\alpha$: coefficient of thermal expansion | [§3-16, p. 144][S3-16] |
+| Torque and axial force the fit carries | $T = \dfrac{\pi}{2} f p\, l\, d^2$, $F = \pi f p\, l\, d$ | $f$: coefficient of friction; $l$: length of the fit; $d = 2R$ | [§7-8, p. 418][S7-8] |
+| Shrink fit | $\Delta T = \dfrac{\delta_d}{\alpha d}$ | temperature rise of the hub to remove the interference; $\delta_d = 2\delta$, plus any assembly clearance; $\alpha$: coefficient of thermal expansion | [§3-17, p. 145][S3-17] |
 | Curved beam: neutral axis | $r_n = \dfrac{A}{\displaystyle\int \dfrac{dA}{r}}$, $r_n = \dfrac{h}{\ln(r_o/r_i)}$ (rectangle), $e = r_c - r_n$ | radii from the center of curvature; $r_c$: radius of the centroid; keep four or five figures in $r_n$, because $e$ is a small difference | [§3-18, p. 146][S3-18] |
 | Curved beam: stress | $\sigma = \dfrac{M(r_n - r)}{Ae\,r}$ | $M$ taken about the centroidal axis of the section, positive when it opens the curve | [§3-18, p. 146][S3-18] |
 | Curved beam: inner and outer fibers | $\sigma_i = \dfrac{Mc_i}{Ae\,r_i} + \dfrac{F}{A}$, $\sigma_o = -\dfrac{Mc_o}{Ae\,r_o} + \dfrac{F}{A}$ | $c_i = r_n - r_i$ and $c_o = r_o - r_n$; $F$: normal force on the section, positive in tension, zero when there is none | [§3-18, p. 146][S3-18] |
@@ -166,3 +166,5 @@ direction.
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
 [T3-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]
 [TA-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]
+[S3-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/154[data-uuid-5718136b54104776b4bd39fb8114bae2]!/4
+[S7-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/294[data-uuid-88c9b7e37db740cda7e5699f1bbcafba]!/4
