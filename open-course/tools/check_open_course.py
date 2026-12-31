@@ -139,10 +139,12 @@ def link_problems(path: Path, text: str) -> list[str]:
         if dest.exists():
             continue
         # A tutorial is linked at its built address (/<slug>/...html); accept it
-        # when the GitBuilding source folder exists.
+        # when the GitBuilding source folder exists. The everyday-examples guide
+        # is built by gitbuilding/build_site.py from the folder of that name.
+        # tools/check_links.py checks the built site itself.
         parts = Path(rel).parts
         slug = next((p for p in parts if p not in ("..", ".")), "")
-        if (SITE / "gitbuilding" / slug).is_dir():
+        if (SITE / "gitbuilding" / slug).is_dir() or (slug == "everyday-examples" and (SITE / slug).is_dir()):
             continue
         found.append(f"link to {target} points at nothing")
     return found

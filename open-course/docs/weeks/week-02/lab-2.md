@@ -2,13 +2,31 @@
 
 ## Purpose
 
-Chalk twisted until it breaks fails on a 45 degree spiral, not straight across.
-In this lab you build that chalk stick as a finite element model in Ansys
-Workbench, check its surface shear stress against the hand value, and make the
-software show the 45 degree direction of the largest tension. Finite element
+Chalk twisted until it breaks does not break straight across. In this lab you
+build that chalk stick as a finite element model in Ansys Workbench, check its
+surface shear stress against the hand value, and make the software show the
+direction of the largest tension. Finite element
 analysis (FEA) splits a part into small elements and solves for the stress in
 each; the hand value tells you whether the model is right, and the model shows
 you what the hand value cannot.
+
+**The demonstration from class.** A stick of chalk is pulled until it breaks,
+and another is twisted until it breaks. Which way does each crack run,
+compared with the stick's axis?
+
+<details class="demo-video" markdown>
+<summary>Play the video: Breaking chalk under tension and torsion (BYU Machine Design, on YouTube)</summary>
+<iframe src="https://www.youtube-nocookie.com/embed/6IcgO29wcUk" title="Breaking chalk under tension and torsion" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;max-width:640px;aspect-ratio:16/9;border:0"></iframe>
+
+[Open it on YouTube](https://youtu.be/6IcgO29wcUk).
+</details>
+
+??? note "Answer"
+    Pulled, the chalk breaks straight across, perpendicular to the axis, which
+    is the direction of the largest tension. Twisted, it breaks along a
+    45 degree spiral: the surface is in pure shear, and the largest tension
+    acts at 45 degrees to the axis (H-2 below finds it). Chalk is brittle, so
+    in both cases it breaks across the largest tension.
 
 **Before the session (required):** watch the
 [walkthrough video](https://www.youtube.com/watch?v=HzHSXQVIxHg) (16:50,

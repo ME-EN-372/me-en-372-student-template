@@ -38,7 +38,7 @@ standard classroom, no lab equipment needed.
 - Practical Engineering, *"Why Do Columns Buckle?"*
 
 A quantitative small-group companion to this demo is the sibling tutorial
-[Ruler Column Buckling, Four Euler End Conditions](/ruler-buckling/), which
+<a href="/ruler-buckling/">Ruler Column Buckling, Four Euler End Conditions</a>, which
 measures all four standard end conditions at desk scale.
 
 

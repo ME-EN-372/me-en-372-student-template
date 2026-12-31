@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Runtime test: plain JavaScript</title></head>
+<body>
+<p id="out">Loading.</p>
+<!-- The course's own file, unchanged: the same arithmetic the deck runs. -->
+<script src="/docs/weeks/week-02/slides/week02-pieces.js"></script>
+<script>
+var s = W2.shaft(1234);
+document.getElementById("out").textContent = "R_A = " + s.RA.toFixed(3) + " kN, largest M = " + s.Mmax.toFixed(1) + " N m";
+window.__ready = performance.now();
+</script>
+</body></html>
