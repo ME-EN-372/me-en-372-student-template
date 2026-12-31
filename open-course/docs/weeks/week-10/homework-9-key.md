@@ -286,7 +286,7 @@ $n_y = 2.68$.
 8. First-cycle yield:
    $n_y = \dfrac{S_y}{\sigma_a + \sigma_m} = \dfrac{750}{280.1} = 2.68$.
 
-![Modified Goodman diagram for the tie bar: the 50 percent line from 265 MPa, the 98.8 percent line from 217.3 MPa, the 99.9 percent line from 199.5 MPa, all to 900 MPa, the first-cycle yield line at 750 MPa, and the load line at 45 degrees through the operating point at 140.1 MPa for 4000 kN and the point at 130.6 MPa for 3730 kN, each with the point 1.25 times farther out along the load line, on the 98.8 and 99.9 percent lines](figures/key-p4-goodman.png)
+![Modified Goodman diagram for the tie bar: the 50 percent line from 265 MPa, the 98.8 percent line from 217.3 MPa, the 99.9 percent line from 199.5 MPa, all to 900 MPa, the first-cycle yield line at 750 MPa, and the load line, on which the alternating and midrange stresses are equal, through the operating point at 140.1 MPa for 4000 kN and the point at 130.6 MPa for 3730 kN, each with the point 1.25 times farther out along the load line, on the 98.8 and 99.9 percent lines](figures/key-p4-goodman.png)
 
 *Goodman lines at three reliabilities, with the bar's operating points.
 Drawn by [make_diagrams.py](figures/make_diagrams.py).*
