@@ -7,6 +7,7 @@ pages, the lectures/ folders and every slides/*.html) and reports one of:
 
   same      a lecture page states it with the same symbols (after spacing,
             \\dfrac against \\frac, braces and \\left/\\right are evened out,
+            a root written as \\sqrt{X} or (X)^{1/2} counts as one form,
             and either side may sit in a longer chain a = b = c);
   symbols   a lecture page states the same relation with other symbols
             (for example P L^3/(3EI) for F l^3/(3EI)); the page and its
@@ -69,6 +70,29 @@ def frac_to_slash(t):
         t = t[:i] + "(" + groups[0] + ")/(" + groups[1] + ")" + t[j:]
 
 
+def half_power_to_sqrt(t):
+    """Rewrite (X)^{1/2}, [X]^{1/2} and {X}^{1/2} as \\sqrt{X}, so that a root
+    written either way is the same equation."""
+    pairs = {")": "(", "]": "[", "}": "{"}
+    power = re.compile(r"([)\]}])\^\{(?:1/2|0\.5|\\frac\{1\}\{2\}|\\frac12)\}")
+    while True:
+        m = power.search(t)
+        if not m:
+            return t
+        close, depth, k = m.group(1), 0, m.start(1)
+        while k >= 0:
+            if t[k] == close:
+                depth += 1
+            elif t[k] == pairs[close]:
+                depth -= 1
+                if depth == 0:
+                    break
+            k -= 1
+        if k < 0:
+            return t
+        t = t[:k] + r"\sqrt{" + t[k + 1:m.start(1)] + "}" + t[m.end():]
+
+
 def normalize(tex):
     t = html.unescape(tex)
     t = re.sub(r"\\(?:text|mathrm|textrm)\{[^{}]*(?:Eq|Shigley|eq\.)[^{}]*\}", "", t)
@@ -79,6 +103,7 @@ def normalize(tex):
     t = t.replace(r"\cdot", "").replace(r"\times", "").replace("~", "")
     t = re.sub(r"\\[lr]vert|\\[lr]Vert|\|", "", t)
     t = re.sub(r"\s+", "", t)
+    t = half_power_to_sqrt(t)
     for _ in range(3):
         t = re.sub(r"([_^])\{(\\?[A-Za-z0-9]+|\\[A-Za-z]+)\}", r"\1\2", t)
     t = frac_to_slash(t)
