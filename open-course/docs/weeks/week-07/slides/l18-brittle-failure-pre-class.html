@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L18 pre-class: static failure of brittle parts</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Brittle parts fracture without yielding, so their theories treat tension and compression differently</h1>
+  <p class="sub">ME EN 372, Lecture 18, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M240 8 V172 M90 60 H300" stroke="#14203f" stroke-width="2"/>
+    <path d="M262 60 L262 38 L240 38 L110 60 L110 165 L240 165 Z" fill="none" stroke="#7252a6" stroke-width="5"/>
+    <path d="M262 60 L262 82 L240 165" fill="none" stroke="#b84f32" stroke-width="5"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A tanker breaks: the question">
+  <h2>Q: A new welded tanker broke in two at its pier, in calm water. What broke it?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l18-schenectady-hull.png"
+        alt="The tanker Schenectady at its fitting-out pier, cracked through the deck and sides amidships and sagging at both ends"></div>
+      <p class="credit">Photo: United States government, <a href="https://commons.wikimedia.org/wiki/File:TankerSchenectady.jpg">TankerSchenectady.jpg</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>The <i>Schenectady</i></b>, a welded tanker of the Second World War</p>
+        <p class="mini">Brand new and moored at the fitting-out pier of its shipyard in Portland, Oregon, in calm weather, it cracked through its deck and sides and broke in two.</p></div>
+      <div class="q"><p><b>Q:</b> Pick a suspect: rushed welding, bad steel, a bad design detail, or the cold.</p></div>
+      <div class="frag a"><p>All four, acting together. A notch at a design detail or a weld defect concentrated an ordinary stress, the steel was too cold to yield and blunt the crack, and the welded hull gave the crack one continuous path. The case comes back after the two examples.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="A broken mug">
+  <h2>A broken mug fits back together because nothing yielded before it fractured</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l18-deck-broken-step1.png" alt="A brittle bar broken on a flat, jagged face whose two halves fit back together">
+  <img class="frag" data-step="1" src="../../../assets/figures/l18-deck-broken-step2.png" alt="Beside it, a ductile bar that stretched and necked before it broke; its halves, a cup and a cone, no longer fit">
+</div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini" style="font-size:16px"><b>Already known:</b> <a href="../l17-ductile-failure.html">Lecture 17</a> predicted yielding of ductile parts from the largest shear stress or the distortion energy, both measured against one strength, \(S_y\), the same in tension and compression.</p></div>
+      <div class="q"><p><b>Q:</b> The pieces of a dropped ceramic mug fit back together exactly. What does that tell you about how it failed?</p></div>
+      <div class="frag a" data-step="1"><p>Nothing yielded, so there was no permanent deformation before it fractured. A ductile part necks and stretches first, and its halves no longer fit.</p></div>
+      <div class="frag card" data-step="2"><p>Brittle: under about 5 percent elongation at fracture, as in gray cast iron, chalk, glass and many ceramics. Failure is fracture, so what matters is \(S_{ut}\) and a much larger \(S_{uc}\).</p>
+        <p class="gloss">\(S_{ut}\), \(S_{uc}\): ultimate strengths in tension and compression, both positive.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Gray cast iron">
+  <h2>Graphite flakes open in tension and close in compression, so gray iron is 3.5 times stronger in compression</h2>
+  <div class="body">
+    <div class="col wide" style="gap:6px">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l18-deck-flakes-step1.png" alt="A square of gray cast iron with dark graphite flakes scattered through it">
+  <img class="frag" data-step="1" src="../../../assets/figures/l18-deck-flakes-step2.png" alt="The same iron pulled in tension, its flakes opened into voids, and pushed in compression, its flakes pressed shut">
+</div></div>
+      <div class="media-card plain" style="flex:0 0 120px"><img class="media" src="../../../assets/figures/l18-deck-iron-strengths.png"
+        alt="Bars comparing the strengths of class 30 gray iron: S_ut = 214 MPa in tension and S_uc = 752 MPa in compression"></div>
+      <p class="credit">Course figures, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <p class="src">Class 30 gray cast iron: \(S_{ut} = 214\) MPa and \(S_{uc} = 752\) MPa (Shigley Table A-24; no link available), so \(752/214 = 3.5\).</p>
+      <div class="q"><p><b>Q:</b> Why would graphite flakes weaken the iron in tension but hardly at all in compression?</p></div>
+      <div class="frag a" data-step="1"><p>Each flake acts like a small internal crack. Tension opens the flakes, and a crack runs from the worst one; compression presses them shut, and the iron has to be crushed or sheared instead.</p></div>
+      <div class="frag callout" data-step="2"><p>\(\sigma'\) is the same for \(+\sigma\) and \(-\sigma\), so the ductile theories cannot describe a material this lopsided. A theory for brittle parts must treat tension and compression differently.</p></div>
+      <p class="frag src" data-step="2">Optional: casting materials, Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/108[data-uuid-60288314b6cf4da98d75081eccbf2e4c]!/4">§2-18, p. 71</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Try it: which way up?">
+  <h2>Q: A gray-iron T-beam sags under load. Should its flange be on the tension side or the compression side?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l18-deck-tbeam-step1.png" alt="The T-section two ways up, flange at the bottom and stem at the bottom, with the neutral axis 18.6 millimeters from the flange face">
+  <img class="frag" data-step="1" src="../../../assets/figures/l18-deck-tbeam-step2.png" alt="Flange at the bottom: the tension face reaches the tensile strength at a moment of 4.07 kilonewton meters">
+  <img class="frag" data-step="2" src="../../../assets/figures/l18-deck-tbeam-step3.png" alt="Stem at the bottom: the tension face reaches the tensile strength at only 1.83 kilonewton meters">
+</div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini" style="font-size:16px">Flange 60 by 10 mm, stem 10 by 50 mm: \(I = 3.55 \times 10^5\ \text{mm}^4\), neutral axis 18.6 mm from the flange face. Class 30 iron: \(S_{ut} = 214\) MPa, \(S_{uc} = 752\) MPa.</p></div>
+      <div class="q"><p><b>Q:</b> Choose a side, then check the moment that brings the tension face to \(S_{ut}\) each way up.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(M = \dfrac{S_{ut}\, I}{c}\)</div>
+        <p class="gloss">\(M\): moment at which the tension face reaches \(S_{ut}\). \(I\): second moment of area. \(c\): distance from the neutral axis to that face.</p>
+        <p>Flange down, \(c = 18.6\) mm: \(M = 4.07\) kN m.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p>Stem down, \(c = 41.4\) mm: \(M = 1.83\) kN m.</p>
+      </div>
+      <div class="frag a" data-step="2"><p>Flange on the tension side, for 2.2 times the capacity. The compression face stays far below \(S_{uc}\) either way, at most 475 MPa. Check the tension side: a brittle part nearly always breaks where the stress is tensile.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Coulomb-Mohr on Mohr's circle">
+  <h2>Coulomb-Mohr: a stress state fractures when its largest circle touches the line tangent to the two test circles</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-cm-mohr-step4.png"
+        alt="Mohr's circle of a tension test at fracture, from 0 to S_ut, and the much larger circle of a compression test at fracture, from minus S_uc to 0, with the two straight lines tangent to both"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini"><b>Maximum normal stress:</b> fracture when \(\sigma_1\) reaches \(S_{ut}\) or \(\sigma_3\) reaches \(-S_{uc}\). It is not safe when one principal stress is tensile and the other compressive, and is not used for design (Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/220[data-uuid-9d503cb763314b82989f68b3fc9b0e5c]!/4">§5-8, p. 274</a>).</p></div>
+      <div class="card"><p class="mini"><b>The Coulomb-Mohr theory (BCM)</b> draws the Mohr's circles of a tension test at fracture and a compression test at fracture, and joins them with straight tangent lines. A stress state whose largest circle touches a line fractures.</p></div>
+      <div class="q"><p><b>Q:</b> The tangent line rises toward the compression circle. What does that allow on a plane whose normal stress is compressive?</p></div>
+      <div class="frag a"><p>More shear before fracture. Compression presses the flaws shut, so a plane that is squeezed carries more shear before a crack runs.</p></div>
+      <p class="frag src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/222[data-uuid-c54510c89e70451280a6b7aa659df7aa]!/4">§5-9, p. 275</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="The Coulomb-Mohr envelope">
+  <h2>On the \(\sigma_A\), \(\sigma_B\) axes, Coulomb-Mohr joins \(S_{ut}\) and \(-S_{uc}\) with a straight line</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-cm-envelope-step4.png"
+        alt="The Coulomb-Mohr envelope on the sigma A, sigma B axes: square sides at S_ut where both stresses are tensile and at minus S_uc where both are compressive, joined by straight lines where their signs are opposite"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col" style="flex:0 0 540px">
+      <table style="font-size:16px">
+        <thead><tr><th>Stress state</th><th>Coulomb-Mohr (BCM) factor of safety</th></tr></thead>
+        <tbody>
+          <tr><td>\(\sigma_A \ge \sigma_B \ge 0\)</td><td>\(n = S_{ut}/\sigma_A\)</td></tr>
+          <tr><td>\(\sigma_A \ge 0 \ge \sigma_B\)</td><td>\(\dfrac{1}{n} = \dfrac{\sigma_A}{S_{ut}} - \dfrac{\sigma_B}{S_{uc}}\)</td></tr>
+          <tr><td>\(0 \ge \sigma_A \ge \sigma_B\)</td><td>\(n = -S_{uc}/\sigma_B\)</td></tr>
+        </tbody>
+      </table>
+      <p class="gloss" style="border-top:none">\(\sigma_A \ge \sigma_B\): the two in-plane principal stresses, the third zero. \(n\): factor of safety against fracture.</p>
+      <div class="q"><p><b>Q:</b> Why is the boundary a straight line where \(\sigma_A\) and \(\sigma_B\) have opposite signs?</p></div>
+      <div class="frag a"><p>With opposite signs the largest circle runs from \(\sigma_B\) to \(\sigma_A\). Its center and radius are linear in the two stresses, and touching a fixed straight tangent line is a linear condition on them, so the boundary is a straight line through \(S_{ut}\) and \(-S_{uc}\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Modified Mohr">
+  <h2>Modified Mohr holds the tensile strength out to pure shear and then follows the Coulomb-Mohr line</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l18-deck-mm-step1.png" alt="The Coulomb-Mohr envelope for class 30 gray iron, drawn to scale, with the pure-shear line sigma B equal to minus sigma A crossing it in the fourth quadrant">
+  <img class="frag" data-step="1" src="../../../assets/figures/l18-deck-mm-step2.png" alt="The modified-Mohr boundary added: it keeps sigma A equal to S_ut down to the pure-shear line, then runs straight to minus S_uc, outside Coulomb-Mohr where the signs are opposite">
+</div></div>
+      <p class="credit">Course figure, make_deck_figures.py; drawn to scale for class 30 gray iron.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini"><b>The modified-Mohr theory (MM)</b> follows the maximum-normal-stress theory while the compressive principal stress is no larger than the tensile one, \(\sigma_B \ge -\sigma_A\), and the Coulomb-Mohr line beyond that.</p></div>
+      <div class="q"><p><b>Q:</b> In pure shear, \(\sigma_A = \tau\) and \(\sigma_B = -\tau\). At what \(\tau\) does each theory predict fracture?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">BCM: \(\tau = \dfrac{S_{ut}\, S_{uc}}{S_{ut} + S_{uc}}\)</div>
+        <div class="eq small">MM: \(\tau = S_{ut}\)</div>
+        <p class="gloss">Pure shear is where the two differ most. Tests on gray iron with one tensile and one compressive principal stress fall closer to MM; BCM is the conservative choice.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">MM where \(\sigma_A \ge 0 \ge \sigma_B\): \(n = S_{ut}/\sigma_A\) if \(\sigma_B \ge -\sigma_A\); otherwise</p>
+        <div class="eq small">\(\dfrac{1}{n} = \dfrac{(S_{uc} - S_{ut})\,\sigma_A}{S_{uc}\, S_{ut}} - \dfrac{\sigma_B}{S_{uc}}\)</div>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/222[data-uuid-c54510c89e70451280a6b7aa659df7aa]!/4">§5-9, p. 275</a>. Neither theory says anything about yielding: there is none.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Example 1: the question">
+  <h2>Q: Does a cast-iron coupling hub survive the stall torque when its conveyor jams?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-coupling-cad.png"
+        alt="CAD model of a rigid flange coupling: two gray-iron halves, each with a hub 60 mm in outside diameter bored for a 40 mm shaft with a keyway, bolted together through their flanges"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A rigid flange coupling joins a gearmotor to a conveyor's drive shaft. Each half is class 30 gray iron, \(S_{ut} = 214\) MPa and \(S_{uc} = 752\) MPa. Each hub has a 40 mm bore and a 60 mm outside diameter. At a jam, the motor's stall torque through the gearbox reaches \(T = 1500\) N m.</p>
+        <p class="mini">Assumptions: a hollow round section in pure torsion. The keyway is left out; Lecture 19 takes up when a stress concentration counts, and in a brittle hub it does. The jam is treated as a steady overload; a sudden jam, with the motor's inertia behind it, would raise the torque further.</p></div>
+      <div class="q"><p><b>Q:</b> What stress state does the hub's outer surface carry, and where does it sit on the brittle boundaries?</p></div>
+      <div class="frag a"><p>Pure shear, \(\sigma_A = \tau\) and \(\sigma_B = -\tau\): on the line \(\sigma_B = -\sigma_A\), the edge of the region where MM's tensile stress alone decides, and where BCM and MM are farthest apart.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Example 1: the hub's stress">
+  <h2>The hub's outer surface is in pure shear at 44.1 MPa, well below the steel shaft's 119 MPa</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-coupling-cad.png"
+        alt="CAD model of a rigid flange coupling: two gray-iron halves, each with a hub 60 mm in outside diameter bored for a 40 mm shaft with a keyway, bolted together through their flanges"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow" style="gap:10px">
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <div class="eq small">\(J = \dfrac{\pi\,(60^4 - 40^4)}{32} = 1.021 \times 10^6\ \text{mm}^4\)</div>
+        <div class="eq small">\(\tau = \dfrac{T r_o}{J} = \dfrac{(1.5 \times 10^6)(30)}{1.021 \times 10^6} = 44.07\ \text{MPa}\)</div>
+        <p class="mini">\(J\): polar second moment of area of the hollow hub. \(r_o\): its outer radius, 30 mm. \(T\) in N mm.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <p>Pure shear: \(\sigma_A = 44.07\) MPa and \(\sigma_B = -44.07\) MPa, one tensile and one compressive, with \(\sigma_B = -\sigma_A\).</p></div></div>
+      <div class="frag card" data-step="3"><p class="mini"><b>Sanity check:</b> the steel shaft in the coupling carries \(16T/(\pi d^3) = 16(1.5 \times 10^6)/[\pi (40)^3] = 119\) MPa at the jam. The hub's stress is lower because its section is larger, which is how a cast-iron hub is made to work with a steel shaft.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Example 1: both theories">
+  <h2>The hub has \(n = 3.78\) by BCM and 4.86 by MM, the largest gap the two theories have</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 560px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-coupling-envelopes.png"
+        alt="The Coulomb-Mohr and modified-Mohr boundaries for class 30 gray iron in the sigma_A, sigma_B plane, with S_ut = 214 MPa and S_uc = 752 MPa, and the hub's pure-shear state at (44.1, -44.1) MPa with its load line reaching BCM at n = 3.78 and MM at n = 4.86"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="frag step" data-step="1"><span class="n">3</span><div>
+        <div class="eq small">\(\dfrac{1}{n} = \dfrac{44.07}{214} + \dfrac{44.07}{752}, \qquad n = 3.78\)</div>
+        <p class="mini">BCM, one tensile and one compressive principal stress.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">4</span><div>
+        <div class="eq small">\(n = \dfrac{214}{44.07} = 4.86\)</div>
+        <p class="mini">MM: \(\sigma_B = -\sigma_A\) is the edge of the region where the tensile stress alone decides.</p></div></div>
+      <div class="frag a" data-step="3"><p><b>Critical result:</b> \(n = 3.78\) by BCM and 4.86 by MM. MM's factor is 28 percent higher, the largest gap the two theories have: in pure shear BCM predicts fracture at \(\tau = (214)(752)/(214 + 752) = 167\) MPa, MM at 214 MPa. The hub survives the jam by either theory, before the keyway's stress concentration is counted.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Example 2: the question">
+  <h2>Q: Which edge of an arbor press's cast-iron frame decides its factor of safety?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-press-cad.png"
+        alt="CAD model of a hand arbor press: a gray-iron C-frame on a base, a vertical ram with a rack worked by a long handle, and the throat of the frame 150 mm from the ram's axis"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A hand arbor press pushes a bearing onto a shaft with \(F = 10\) kN. Its C-frame is class 30 gray iron. At the throat, the section is a rectangle \(b = 40\) mm thick and \(h = 80\) mm deep, and the ram's line of action is \(e = 150\) mm from the section's centroid.</p>
+        <p class="mini">Assumptions: the section is in the straight part of the throat, where the straight-beam formula applies. At the curved corners above and below it, curvature raises the inner-edge stress (Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4">§3-18, p. 146</a>), which this estimate does not cover. Each edge carries a single normal stress. The load is steady.</p></div>
+      <div class="q"><p><b>Q:</b> Cut the frame through the throat. What holds the upper part in equilibrium, and which edge is in tension?</p></div>
+      <div class="frag a"><p>An axial pull \(F\) and a moment \(M = Fe\) that opens the throat. Both put the inner edge, nearest the ram, in tension; at the outer edge the moment's compression outweighs the pull.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Example 2: the edge stresses">
+  <h2>The throat carries 38.3 MPa of tension at its inner edge and 32.0 MPa of compression at its outer edge</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 560px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-press-section.png"
+        alt="Stress across the throat section from the inner edge, plus 38.3 MPa in tension, to the outer edge, minus 32.0 MPa in compression, with the zero-stress line shifted 3.6 mm toward the outer edge by the axial pull"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <div class="eq small">\(M = F e = (10\,000)(150) = 1.5 \times 10^6\ \text{N mm}\)</div>
+        <p class="mini">With the axial pull \(F = 10\) kN, it holds the part above the cut in equilibrium.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <div class="eq small">\(A = (40)(80) = 3200\ \text{mm}^2, \qquad \dfrac{F}{A} = 3.125\ \text{MPa}\)</div>
+        <div class="eq small">\(\dfrac{Mc}{I} = \dfrac{6M}{bh^2} = \dfrac{6(1.5 \times 10^6)}{(40)(80)^2} = 35.16\ \text{MPa}\)</div>
+        <p class="mini">Axial force and bending together: \(\sigma = F/A \pm Mc/I\) at each edge, a distance \(c\) from the neutral axis. For a rectangle \(b\) wide and \(h\) deep, \(Mc/I = 6M/(bh^2)\).</p></div></div>
+      <div class="frag step" data-step="3"><span class="n">3</span><div>
+        <p>Inner edge, nearest the ram: \(\sigma = 3.125 + 35.16 = 38.3\) MPa, tension.</p>
+        <p>Outer edge: \(\sigma = 3.125 - 35.16 = -32.0\) MPa, compression.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Example 2: the tension edge decides">
+  <h2>The inner edge decides: \(n = 5.6\) in tension, against 23.5 at the outer edge in compression</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 560px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-press-section.png"
+        alt="Stress across the throat section from the inner edge, plus 38.3 MPa in tension, to the outer edge, minus 32.0 MPa in compression, with the zero-stress line shifted 3.6 mm toward the outer edge by the axial pull"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="frag step" data-step="1"><span class="n">4</span><div>
+        <div class="eq small">\(n_{\text{inner}} = \dfrac{214}{38.3} = 5.59, \qquad n_{\text{outer}} = \dfrac{752}{32.0} = 23.5\)</div>
+        <p class="mini">Each edge is uniaxial, so all three brittle theories give the same result.</p></div></div>
+      <div class="frag a" data-step="2"><p><b>Critical result:</b> \(n = 5.6\), at the inner edge, in tension. The outer edge carries nearly as large a stress, but in compression, with 4.2 times the margin. That is why press frames are cast as T or I sections with the heavier flange on the inner edge: it moves the neutral axis toward the tension side and puts the material where the tensile stress is.</p></div>
+      <div class="frag card" data-step="3"><p class="mini"><b>Sanity check:</b> bending adds as much stress at one edge as it takes away at the other, so the average of the two edge stresses is the axial part alone: \((38.3 - 32.0)/2 = 3.15\) MPa, which is \(F/A = 3.125\) MPa to the rounding of the edge stresses.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="The tanker: what was found">
+  <h2>The welded ships' fractures started at notches, in steel too cold to yield, and ran along an all-welded hull</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-hatch-crack.png"
+        alt="Plan view of a welded deck with a square hatch opening; a crack runs from one square corner across a welded seam to the edge of the deck"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The tanker's steel plate met its tensile specification. Which property did that specification never test?</p></div>
+      <div class="frag a"><p>Notch toughness at the service temperature. The ship steel of the time turned brittle below a transition temperature, and cold water put the hulls near or below it.</p></div>
+      <div class="frag card"><p class="mini">Fractures began at notches: square hatch corners, other abrupt details and weld defects. At a notch the cold steel could not yield to blunt a crack, so a crack started by an ordinary stress kept running, and the welded hull gave it one continuous path.</p>
+        <p class="src">Final Report of a Board of Investigation, <a href="https://archive.org/details/DTIC_AD0636332">The Design and Methods of Construction of Welded Steel Merchant Vessels</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="The Charpy test">
+  <h2>A Charpy test measures the energy a notched bar absorbs in one blow, and a steel's drops steeply when it is cold</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-charpy.png"
+        alt="Sketch of Charpy impact energy against temperature for a steel: a low, brittle shelf when cold, a steep transition, and a high, ductile shelf when warm, with a band marking cold water across the lower transition"></div>
+      <p class="credit">Course figure, make_deck_figures.py; a sketch, not to scale.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini">A heavy pendulum breaks a notched bar in one blow. How much lower it swings afterward gives the energy the bar absorbed.</p></div>
+      <div class="q"><p><b>Q:</b> Same steel, same notch, colder: why does the bar absorb so much less energy?</p></div>
+      <div class="frag a"><p>Below its transition temperature the steel cannot yield at the tip of the notch, so it fractures in a brittle way, with little energy. Above it the notch yields and blunts, and the bar bends before it breaks.</p></div>
+      <div class="frag callout"><p>Whether a steel behaves as brittle depends on its temperature, its notches and how fast it is loaded, not on the material alone. So Lecture 19 asks whether a material is ductile or brittle as it is used.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="The fixes">
+  <h2>Rounded corners, tougher steel and crack arrestors answered the three findings</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-hatch-fixes.png"
+        alt="The same deck with the hatch corners rounded and a riveted strap across the deck; a crack running in from the deck edge stops at the strap"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini">Rounding the corners lowers the stress concentration. Steel specified by its Charpy energy at the service temperature stays tough. Riveted straps, called crack arrestors, stop a crack that does start.</p></div>
+      <div class="q"><p><b>Q:</b> A riveted hull is built of separate plates. Why does that stop a crack that would run across a welded deck?</p></div>
+      <div class="frag a"><p>A crack cannot jump from one plate to the next: it stops at the plate's edge. Welding made the deck one continuous piece, and the riveted arrestors put a break back into it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-menu="Check yourself 1: a gray-iron part">
+  <h2>Q: A gray-iron part has \((\sigma_A, \sigma_B) = (30, -90)\) MPa at its critical point. What is its factor of safety by each brittle theory?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-mm-step2.png"
+        alt="The Coulomb-Mohr and modified-Mohr boundaries for class 30 gray iron, with the pure-shear line"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Class 30 gray iron: \(S_{ut} = 214\) MPa and \(S_{uc} = 752\) MPa. The third principal stress is zero.</p></div>
+      <div class="frag a"><p>One tensile and one compressive principal stress, with \(\sigma_B &lt; -\sigma_A\). BCM: \(1/n = 30/214 + 90/752\), so \(n = 3.85\). MM: \(1/n = (752 - 214)(30)/[(752)(214)] + 90/752\), so \(n = 4.55\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-menu="Check yourself 2: a T-section frame">
+  <h2>Q: Why would a T-section, with its flange at the inner edge, serve the press frame of Example 2 better than a rectangle of the same area?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-press-cad.png"
+        alt="CAD model of a hand arbor press: a gray-iron C-frame on a base, a vertical ram with a rack worked by a long handle, and the throat of the frame 150 mm from the ram's axis"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Example 2: the rectangular throat carries 38.3 MPa of tension at its inner edge and 32.0 MPa of compression at its outer edge, for \(n = 5.6\) and 23.5.</p></div>
+      <div class="frag a"><p>The flange pulls the neutral axis toward the inner edge, so the tensile edge sits closer to it than the compressive edge, and the tensile stress falls while the compressive stress rises. Gray iron is 3.5 times stronger in compression, so trading tensile stress for compressive stress raises the factor of safety of the weaker side.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-menu="Check yourself 3: a base in compression">
+  <h2>Q: A gray-iron machine base is in equal compression of 300 MPa in two directions, with the third principal stress zero. Does it fracture?</h2>
+  <div class="body">
+    <div class="col wide" style="justify-content:center">
+      <div class="media-card plain" style="flex:0 0 220px"><img class="media" src="../../../assets/figures/l18-deck-iron-strengths.png"
+        alt="Bars comparing the strengths of class 30 gray iron: S_ut = 214 MPa in tension and S_uc = 752 MPa in compression"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Class 30 gray iron: \(S_{ut} = 214\) MPa and \(S_{uc} = 752\) MPa.</p></div>
+      <div class="frag a"><p>No. Both principal stresses are compressive, so every theory gives \(n = S_{uc}/300 = 752/300 = 2.51\). The same stresses in tension would break it at once: \(214/300 = 0.71\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-menu="Equation summary">
+  <h2>Compare a brittle part with \(S_{ut}\) and \(S_{uc}\), and check the tension side first</h2>
+  <table style="font-size:15px;max-width:1184px">
+    <thead><tr><th style="padding:5px 9px">Name</th><th style="padding:5px 9px">Equation</th><th style="padding:5px 9px">Used for</th><th style="padding:5px 9px">Applies when</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:4px 9px">Coulomb-Mohr (BCM), mixed signs</td><td style="padding:4px 9px">\(\dfrac{1}{n} = \dfrac{\sigma_A}{S_{ut}} - \dfrac{\sigma_B}{S_{uc}}\)</td><td style="padding:4px 9px">factor of safety against fracture, conservative</td><td style="padding:4px 9px">brittle, \(\sigma_A \ge 0 \ge \sigma_B\)</td></tr>
+      <tr><td style="padding:4px 9px">Modified Mohr (MM), mixed signs</td><td style="padding:4px 9px">\(n = \dfrac{S_{ut}}{\sigma_A}\) if \(\sigma_B \ge -\sigma_A\), else \(\dfrac{1}{n} = \dfrac{(S_{uc} - S_{ut})\,\sigma_A}{S_{uc} S_{ut}} - \dfrac{\sigma_B}{S_{uc}}\)</td><td style="padding:4px 9px">factor of safety against fracture, best estimate</td><td style="padding:4px 9px">brittle, \(\sigma_A \ge 0 \ge \sigma_B\)</td></tr>
+      <tr><td style="padding:4px 9px">Both tensile</td><td style="padding:4px 9px">\(n = \dfrac{S_{ut}}{\sigma_A}\)</td><td style="padding:4px 9px">fracture in tension</td><td style="padding:4px 9px">brittle, \(\sigma_A \ge \sigma_B \ge 0\)</td></tr>
+      <tr><td style="padding:4px 9px">Both compressive</td><td style="padding:4px 9px">\(n = -\dfrac{S_{uc}}{\sigma_B}\)</td><td style="padding:4px 9px">fracture in compression</td><td style="padding:4px 9px">brittle, \(0 \ge \sigma_A \ge \sigma_B\)</td></tr>
+      <tr><td style="padding:4px 9px">Axial force and bending</td><td style="padding:4px 9px">\(\sigma = \dfrac{F}{A} \pm \dfrac{Mc}{I}\)</td><td style="padding:4px 9px">stress at each edge of a section</td><td style="padding:4px 9px">elastic, straight member</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:12px;max-width:1184px">\(n\): factor of safety against fracture. \(\sigma_A \ge \sigma_B\): the two in-plane principal stresses (MPa), the third zero. \(S_{ut}\), \(S_{uc}\): ultimate strengths in tension and compression (MPa), both positive. \(F\): axial force (N). \(A\): area (mm²). \(M\): bending moment (N mm). \(c\): distance from the neutral axis to the edge (mm). \(I\): second moment of area (mm⁴).</p>
+  <p class="mini" style="margin-top:8px;max-width:1184px">Both brittle theories apply to brittle materials, with an elongation at fracture under about 5 percent, under steady loads.</p>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-menu="Lecture page and reading">
+  <h2>The Lecture 18 page has both examples in full, and Shigley §5-9 and §5-10 set out the brittle theories</h2>
+  <div class="body">
+    <div class="col narrow" style="flex:0 0 330px">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a diagram on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3">
+          <path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M58 190 H176"/><path d="M58 223 H176"/>
+        </g>
+        <path d="M322 150 V330 M232 200 H372" stroke="#14203f" stroke-width="2"/>
+        <path d="M352 200 L352 180 L322 180 L240 200 L240 310 L322 310 Z" fill="none" stroke="#7252a6" stroke-width="4"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card green reading"><b>Lecture page</b><br>
+        <a href="../l18-brittle-failure.html">Lecture 18: static failure of brittle parts</a>, with both examples written out, the check-yourself answers and the equation summary.</div>
+      <div class="card reading"><b>Week page</b><br>
+        <a href="../index.html">Week 7</a>, with the reading for each lecture, the homework and the lab.</div>
+      <div class="card blue reading"><b>Required reading</b><br>
+        Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/222[data-uuid-c54510c89e70451280a6b7aa659df7aa]!/4">§5-9, p. 275</a>, the modifications of the Mohr theory, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/224[data-uuid-b23f1b20c2714e8b888c9212265a085b]!/4">§5-10, p. 277</a>, the summary for brittle materials.</div>
+      <div class="card amber reading"><b>Also cited</b><br>
+        Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/220[data-uuid-9d503cb763314b82989f68b3fc9b0e5c]!/4">§5-8, p. 274</a>, the maximum-normal-stress theory; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/108[data-uuid-60288314b6cf4da98d75081eccbf2e4c]!/4">§2-18, p. 71</a>, casting materials; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4">§3-18, p. 146</a>, curved beams in bending, for the corners of the press frame.</div>
+      <p class="mini">The Shigley links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>
