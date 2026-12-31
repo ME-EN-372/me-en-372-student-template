@@ -22,8 +22,8 @@ Structural steel ($K_t$ does not depend on it).
    from 2.1 to 2.3.
 3. The chart's peak, $K_t \sigma_0 = 2.2 \times 31.8 = 70.0$ MPa.
 
-**The Fall 2026 run.** A teaching assistant's recorded run of the lab's setup,
-[Lab 5 (Craig Test)](https://www.youtube.com/watch?v=tsPnQYCChC4), settled at
+**The Fall 2026 run.** A teaching assistant's
+[recorded test run](https://www.youtube.com/watch?v=tsPnQYCChC4) of the lab's setup settled at
 73.825 MPa on its last loop: $K_t = 73.825/31.831 = 2.32$, which is 5.4
 percent above a chart reading of 2.2. Two reference solves at 30 kN gave
 2.333; $K_t$ is a ratio, so the load does not change it.

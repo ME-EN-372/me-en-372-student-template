@@ -19,7 +19,7 @@ Read this page before your section meets. Nothing is due before the session.
 
 *[Lab05 Walkthrough](https://www.youtube.com/watch?v=cFa10VvEJyw). BYU Machine Design.* The walkthrough the Fall 2026 lab followed, alongside the steps on these pages. The optional extra credit starts at 16:41.
 
-An earlier run of the same steps, recorded by a teaching assistant, is [Lab 5 (Craig Test)](https://www.youtube.com/watch?v=tsPnQYCChC4).
+A teaching assistant also [recorded an earlier run of the same steps](https://www.youtube.com/watch?v=tsPnQYCChC4).
 
 *All the lab videos, in lab order: the [ME EN 372 Lab Tutorials playlist](https://www.youtube.com/playlist?list=PLNDp5WSKURZQ).*
 
