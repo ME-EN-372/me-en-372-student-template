@@ -35,13 +35,9 @@ are usually sized by stiffness.
 
 ## The integration, recapped
 
-Mechanics of materials found a beam's deflection by integrating its bending
-moment twice, and Shigley does the same in [§4-3, p. 182][S4-3] and worked
-[Example 4-1, p. 184][X4-1]. The moment sets the curvature at each section,
-one integral gives the slope, a second gives the deflection, and the supports
-fix the two constants of integration. The box keeps the relations for
-reference. Example 1 uses them, because a roller's crown needs its whole
-deflected shape.
+Shigley works the integration in [§4-3, p. 182][S4-3] and worked
+[Example 4-1, p. 184][X4-1]. The box keeps the relations for reference.
+Example 1 uses them, because a roller's crown needs its whole deflected shape.
 
 !!! note "Reference: moment, slope and deflection"
 
@@ -70,7 +66,7 @@ deflected shape.
     the angle of twist of a shaft; the subscript names the point, as in
     $\theta_A$.
 
-    **Boundary conditions.** Each support stops a motion:
+    **Boundary conditions fix the constants.** Each support stops a motion:
 
     - a fixed end has $y = 0$ and $\theta = 0$;
     - a pin or a roller has $y = 0$;
