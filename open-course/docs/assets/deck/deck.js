@@ -124,7 +124,13 @@ function manageVideos() {
   });
 }
 function remember() {
-  store.decks[deckId] = { slide: si, step: fi, updated: today() };
+  var ps = piecesHere();
+  store.decks[deckId] = {
+    slide: si, step: fi, slides: slides.length, updated: today(), at: Date.now(),
+    title: document.title, path: location.pathname,
+    pieces: ps.length,
+    done: ps.filter(function (p) { var s = store.pieces[p.getAttribute("data-piece")]; return s && s.done; }).length
+  };
   writeStore();
 }
 function render() {
@@ -431,7 +437,7 @@ function makeApi(el, id) {
     el: el,
     state: state,
     save: function () { state.updated = today(); writeStore(); },
-    done: function () { state.done = true; state.updated = today(); writeStore(); el.classList.add("piece-done"); },
+    done: function () { state.done = true; state.updated = today(); el.classList.add("piece-done"); remember(); },
     // Each seeded piece draws problem numbers 0 to 9999 from the student's
     // saved number; "round" moves on to another problem.
     problem: function () { state.seeded = true; return (store.seed + 1009 * hashId(id) + 7919 * (state.round || 0)) % 10000; },
