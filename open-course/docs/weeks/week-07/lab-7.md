@@ -4,8 +4,9 @@
 
 Your team chooses the one component it will analyze for the rest of the
 project, and starts that component's geometry from your own measurements. Every
-later piece of the project (the idealization at Lab 9, the model at Lab 10, P3
-and P4) is about this one part, so the choice is worth the first ten minutes.
+later piece of the project (the idealization at [Lab 9](../week-09/lab-9.md),
+the model at [Lab 10](../week-10/lab-10.md), P3 and P4) is about this one
+part, so the choice is worth the first ten minutes.
 
 The lab moves [P3, the analysis plan](../../project/p3-analysis.md) forward: it
 fixes the component and its operating state, which the brief requires to sit on
@@ -54,7 +55,9 @@ these criteria:
   you chose: a shaft, lever, bracket, pin or housing rib, not a cover or a
   label plate.
 - **A load you can bound.** You can get its magnitude from a measurement, a
-  nameplate or a stated hand force, not a guess.
+  nameplate or a stated hand force (the table in
+  [Lab 9](../week-09/lab-9.md#the-decisions-you-make-the-load-and-the-supports)),
+  not a guess.
 - **Measurable.** Calipers reach the dimensions that set its stress.
 - **Analyzable by hand and by the course's finite element tools.** It idealizes
   to a beam, shaft, plate, pin, column or bracket, and it is not a battery cell,

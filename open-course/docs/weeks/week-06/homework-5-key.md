@@ -26,8 +26,8 @@ takes two thirds of the load.
 **Solution.**
 
 1. Free body: the ceiling pulls up with $R_t$, the floor pushes up with $R_b$,
-   and statics gives only $R_t + R_b = 12$ kN. One compatibility condition is
-   needed.
+   and statics gives only $R_t + R_b = F$, the bracket's $F = 12$ kN. One
+   compatibility condition is needed.
 2. Compatibility: the bracket moves down by $\delta$. The upper part
    ($a = 0.8$ m) stretches by $\delta$ and the lower part ($b = 1.6$ m)
    shortens by $\delta$:
