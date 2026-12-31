@@ -18,9 +18,9 @@ a part that is not one of the labs. In this order:
    symbol defined, and the numbers substituted with their units.
 2. **Table 1.** The hand value, the model's value, where in the model it was
    read, and the percent difference, all with units.
-3. **The decision.** Every handout names one decision you make about the model
-   (where to read a result, how fine the mesh must be, how to apply a load or a
-   support). State what you chose, show the evidence the handout asks for, and
+3. **The decision.** Every handout names at least one decision you make about
+   the model (where to read a result, how fine the mesh must be, how to apply
+   a load or a support). State what you chose, show the evidence the handout asks for, and
    say why it makes the number in Table 1 trustworthy.
 4. **Figure 1**, and any other figure the handout asks for: the result plot
    cropped to the part, the legend readable, the quantity and its value marked
