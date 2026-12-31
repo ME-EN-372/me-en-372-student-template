@@ -3,70 +3,84 @@
 For [Homework 2](homework-2.md). Grade your work against the checklist under
 each problem, as the [syllabus](../../course/syllabus.md) describes. Each
 assumption below quotes the sentence of the problem that allows it. Small
-differences from rounding (255.8 against 256 MPa) earn full credit. A factor
-of 8 usually points to a radius used for a diameter in $\pi d^3/32$, a factor
-near 4 for Problem 2's solid bar to its width and depth swapped in $bh^2/6$,
-and a factor of 1000 to a unit left in mm.
+differences from rounding (105.9 against 106 MPa) earn full credit. A factor
+of 2 in Problem 1 usually points to the weight not shared between the two
+arms, or to $c$ taken as the whole 50 mm, a factor near 4 for Problem 2's
+solid bar to its width and depth swapped in $bh^2/6$, and a factor of 1000
+to a unit left in mm.
 
 ## Problem 1 (20 points)
 
-**Answer:** $\sigma = 255.8$ MPa and $n = 2.03$, so the bar does not take a
-permanent bend. It can be racked hard with up to **135.5 kg of plates per
-side** at $n = 1.5$. The stress is the same at every section between the
-hooks, in tension on the top face and in compression on the bottom face.
+**Answer:** $\sigma = 105.9$ MPa and $n = 2.08$, so the arm does not take a
+permanent bend. The arms can catch a loaded bar of up to **249.4 kg** at
+$n = 1.5$. The stress is largest where the arm meets its sleeve, in tension
+on the top face and in compression on the bottom face.
 
 **Assumptions.**
 
-- Symmetric load, so each hook carries one side: "the weight of the plates on
-  each side acts 0.20 m outside the nearer hook" and "100 kg of plates on each
-  side".
-- The design force: "Racking it hard can momentarily double the force on the
-  bar, so design for twice the static weight."
-- No self-weight: "Leave out the weight of the bar itself."
+- Each arm carries half the weight: "The bar comes down on both arms, which
+  share its weight equally".
+- The bar against the stops is the worst case, since the moment at the sleeve
+  grows with the bar's distance from it: "can land anywhere along them out to
+  a stop at each arm's end; against the stops, its center is 500 mm from the
+  sleeves."
+- A cantilever: "treat it as a cantilever fixed at the sleeve's front face."
+- The design force: "A failed lift sets the bar down on the arms suddenly,
+  which can momentarily double the force on them, so design for twice the
+  static weight."
+- No self-weight: "Leave out the weight of the arms themselves."
 - A permanent bend starts when the outer fiber yields, and the factor of
   safety is $n = S_y/\sigma$ ([§1-11, p. 15][S1-11]): "a factor of safety of
-  1.5 against a permanent bend" and "its maker gives the steel's yield
-  strength as 520 MPa".
+  1.5 against a permanent bend" and "$S_y = 220$ MPa".
 
 **Solution.**
 
-1. Design force on each end: $F = 2(100\ \text{kg})(9.81\ \text{m/s}^2) = 1962\ \text{N}$.
-   By symmetry each hook pushes up with 1962 N.
-2. Between the hooks $V = 0$ and the moment is constant:
-   $M = -(1962\ \text{N})(200\ \text{mm}) = -392\,400\ \text{N mm}$. It is
-   negative (hogging), so the top face is in tension. Outside the hooks $|M|$
-   falls to zero at the plates.
-3. $Z = \dfrac{\pi d^3}{32} = \dfrac{\pi (25\ \text{mm})^3}{32} = 1534\ \text{mm}^3$
-4. $\sigma = \dfrac{|M|}{Z} = \dfrac{392\,400\ \text{N mm}}{1534\ \text{mm}^3} = 255.8\ \text{MPa}$
-5. $n = \dfrac{S_y}{\sigma} = \dfrac{520}{255.8} = 2.03$, above 1: **no
+1. Design force on each arm, with the bar against the stop at
+   $a = 500$ mm from the sleeve:
+   $F = 2\left(\dfrac{180\ \text{kg}}{2}\right)(9.81\ \text{m/s}^2) = 1765.8\ \text{N}$.
+2. Reactions at the sleeve's face: a force of 1765.8 N up, and a moment
+   $Fa = (1765.8\ \text{N})(500\ \text{mm}) = 882\,900\ \text{N mm}$,
+   counterclockwise for the arm drawn reaching to the right.
+3. $V = 1765.8$ N from the sleeve to the bar, and $M = -F(a - x)$, with $x$
+   measured from the sleeve, so $|M|$ is largest at the sleeve:
+   $M = -882\,900\ \text{N mm}$. It is negative (hogging), so the top face is
+   in tension.
+4. $I = \dfrac{b^4 - (b - 2t)^4}{12} = \dfrac{50^4 - 44^4}{12} = 208\,492\ \text{mm}^4$,
+   with $b = 50$ mm the outside width and $t = 3$ mm the wall, and
+   $c = 25$ mm, so $Z = \dfrac{I}{c} = 8340\ \text{mm}^3$.
+5. $\sigma = \dfrac{|M|}{Z} = \dfrac{882\,900\ \text{N mm}}{8340\ \text{mm}^3} = 105.9\ \text{MPa}$
+6. $n = \dfrac{S_y}{\sigma} = \dfrac{220}{105.9} = 2.08$, above 1: **no
    permanent bend**.
-6. At $n = 1.5$: $|M|_{\text{allow}} = \dfrac{S_y Z}{n} = \dfrac{(520)(1534)}{1.5} = 531\,800\ \text{N mm}$,
-   so $F = 531\,800/200 = 2659$ N racked hard. That is twice the static
-   weight, so the plate mass is $m = 2659/(2 \times 9.81) = 135.5$ kg per
-   side.
-7. The moment, and so the stress, is the same at every section between the
-   hooks: the bar bends into an even arc, and its top face (tension) and
-   bottom face (compression) are equally critical, since the steel yields at
-   the same stress either way.
+7. At $n = 1.5$: $|M|_{\text{allow}} = \dfrac{S_y Z}{n} = \dfrac{(220)(8340)}{1.5} = 1\,223\,200\ \text{N mm}$.
+   Each arm's design force, twice half the bar's weight, is the whole static
+   weight $mg$, acting at $a = 500$ mm, so the loaded bar is
+   $m = \dfrac{|M|_{\text{allow}}}{g a} = \dfrac{1\,223\,200}{(9.81)(500)} = 249.4\ \text{kg}$.
+8. The moment, and so the stress, is largest at the sleeve's face, the fixed
+   end of the cantilever. There the top face (tension) and the bottom face
+   (compression) are equally critical, since the steel yields at the same
+   stress either way.
 
-![Loading, shear and moment diagrams of the barbell: 1962 N down at each end, 1962 N up at each hook, the shear zero between the hooks, and the moment constant at -392.4 N m between the hooks](figures/key-p1-vm.png)
+![Loading, shear and moment diagrams of one safety arm: 1766 N down at 0.50 m from the sleeve, 1766 N up and an 882.9 N m moment at the sleeve, the shear constant at 1766 N, and the moment rising from -882.9 N m at the sleeve to zero under the bar](figures/key-p1-vm.png)
 
-*Loading, shear and moment diagrams for the barbell racked hard. Drawn by
-[make_hw2_figures.py](figures/make_hw2_figures.py).*
+*Loading, shear and moment diagrams for one arm, with the bar set down hard
+against the stop. Drawn by [make_hw2_figures.py](figures/make_hw2_figures.py).*
 
-**Sanity check.** A second way to the stress: $I = \pi d^4/64 = 19\,175$
-mm⁴ and $c = 12.5$ mm give $\sigma = Mc/I = (392\,400)(12.5)/19\,175 = 255.8$
-MPa, the same. The stress is linear in the load, so the plate mass
-at $n = 1.5$ is $100 \times 2.033/1.5 = 135.5$ kg, the same number.
+**Sanity check.** A second way to $I$, by the parallel-axis theorem, with the
+top and bottom walls 50 by 3 mm and the side walls 44 mm tall:
+$2\left[\dfrac{50(3)^3}{12} + 150(23.5)^2\right] + 2\left[\dfrac{3(44)^3}{12}\right] = 208\,492\ \text{mm}^4$,
+the same. The stress is linear in the load, so the loaded bar at $n = 1.5$ is
+$180 \times 2.078/1.5 = 249.4$ kg, the same number. The shear stress in the
+side walls is about $V/A_{\text{web}} = 1765.8/(2 \times 3 \times 44) = 6.7$
+MPa, small beside the bending stress.
 
 | Checklist | Points |
 |---|---:|
-| Free-body diagram with the load at each end and a reaction at each hook | 4 |
-| $M = 392.4$ N m, constant between the hooks, hogging | 4 |
-| $Z = \pi d^3/32$ in symbols, then $\sigma = 255.8$ MPa | 4 |
-| $n = 2.03$ and the verdict, no permanent bend | 3 |
-| 135.5 kg of plates per side at $n = 1.5$ | 3 |
-| Every section between the hooks; top face in tension, bottom in compression | 2 |
+| Free-body diagram of one arm: the bar against the stop, and a force and a moment at the sleeve | 4 |
+| $M = 882.9$ N m at the sleeve, hogging | 4 |
+| $I = 208\,492$ mm⁴ and $Z = 8340$ mm³, then $\sigma = 105.9$ MPa | 4 |
+| $n = 2.08$ and the verdict, no permanent bend | 3 |
+| A 249.4 kg loaded bar at $n = 1.5$ | 3 |
+| At the sleeve's face; top face in tension, bottom in compression | 2 |
 
 ## Problem 2 (25 points)
 

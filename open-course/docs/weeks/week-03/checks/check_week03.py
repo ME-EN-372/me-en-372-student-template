@@ -280,41 +280,84 @@ for k, block in enumerate((WEEK / KEY).read_text().split("## Problem ")[1:], 1):
     head = int(re.match(r"\d \((\d+) points\)", block).group(1))
     second(f"Key P{k} checklist adds to its points", sum(int(p) for p in pts), head)
 
-# ================================================== Key Problem 1, barbell
-d_b, Sy_b, a_b, m_b, k_b, n_req = 25.0, 520.0, 200.0, 100.0, 2.0, 1.5
-W_b = k_b * m_b * G
-M_b = -W_b * a_b
-Z_b = math.pi * d_b ** 3 / 32
-I_b1 = math.pi * d_b ** 4 / 64
-s_b = abs(M_b) / Z_b
-n_b = Sy_b / s_b
-M_all = Sy_b * Z_b / n_req
-W_all = M_all / a_b
-m_all = W_all / (k_b * G)
-check("P1 design force (N)", KEY, r"(9.81\ \text{m/s}^2) = 1962\ \text{N}$.", 1962, W_b, 0)
-check("P1 moment between the hooks (N mm)", KEY, r"= -392\,400\ \text{N mm}$", -392400, M_b, 0)
-check("P1 Z (mm^3)", KEY, r"= 1534\ \text{mm}^3$", 1534, Z_b, 0)
-check("P1 stress (MPa)", KEY, r"{1534\ \text{mm}^3} = 255.8\ \text{MPa}$", 255.8, s_b, 1)
-check("P1 n", KEY, r"\dfrac{520}{255.8} = 2.03$", 2.03, n_b, 2)
-check("P1 allowable moment (N mm)", KEY, r"= 531\,800\ \text{N mm}$,", 531800, M_all, -2)
-check("P1 allowable force racked hard (N)", KEY, r"$F = 531\,800/200 = 2659$ N", 2659, W_all, 0)
-check("P1 plate mass per side (kg)", KEY, r"$m = 2659/(2 \times 9.81) = 135.5$ kg", 135.5, m_all, 1)
-check("P1 I (mm^4)", KEY, r"$I = \pi d^4/64 = 19\,175$", 19175, I_b1, 0)
-check("P1 stress from Mc/I (MPa)", KEY, r"/19\,175 = 255.8$", 255.8, abs(M_b) * 12.5 / I_b1, 1)
-check("P1 plate mass by scaling (kg)", KEY, r"$100 \times 2.033/1.5 = 135.5$ kg", 135.5,
-      m_b * n_b / n_req, 1)
-check("P1 n quoted for scaling", KEY, r"$100 \times 2.033/1.5", 2.033, n_b, 3)
-check("P1 answer: stress (MPa)", KEY, r"**Answer:** $\sigma = 255.8$ MPa", 255.8, s_b, 1)
-check("P1 answer: n", KEY, "MPa and $n = 2.03$, so the bar", 2.03, n_b, 2)
-check("P1 answer: plate mass (kg)", KEY, "up to **135.5 kg of plates per", 135.5, m_all, 1)
-check("P1 alt: end load (N)", KEY, "1962 N down at each end", 1962, W_b, 0)
-check("P1 alt: moment (N m)", KEY, "constant at -392.4 N m", -392.4, M_b / 1000, 1)
-check("P1 checklist: M (N m)", KEY, "| $M = 392.4$ N m, constant", 392.4, abs(M_b) / 1000, 1)
-check("P1 checklist: stress (MPa)", KEY, r"then $\sigma = 255.8$ MPa |", 255.8, s_b, 1)
-check("P1 checklist: n", KEY, "| $n = 2.03$ and the verdict", 2.03, n_b, 2)
-check("P1 checklist: plate mass (kg)", KEY, "| 135.5 kg of plates per side", 135.5, m_all, 1)
-second("P1 hooks carry the load: reactions balance", 2 * W_b - 2 * W_b, 0.0)
-second("P1 area under V from the plates to a hook = M (N mm)", -W_b * a_b, M_b)
+# =============================================== Key Problem 1, safety arm
+# square tube b wide with walls t, a cantilever from the sleeve; the bar's
+# center a from the sleeve; m the loaded bar, shared by two arms; k the
+# factor for a load set down suddenly; nreq_p1 the factor of safety asked for
+b_p1, t_p1, a_p1, m_p1, k_p1, Sy_p1, nreq_p1 = 50.0, 3.0, 500.0, 180.0, 2.0, 220.0, 1.5
+F_p1 = k_p1 * (m_p1 / 2) * G                 # N on one arm
+M_p1 = -F_p1 * a_p1                          # N mm at the sleeve, hogging
+I_p1 = (b_p1 ** 4 - (b_p1 - 2 * t_p1) ** 4) / 12
+c_p1 = b_p1 / 2
+Z_p1 = I_p1 / c_p1
+s_p1 = abs(M_p1) / Z_p1
+n_p1 = Sy_p1 / s_p1
+Mall_p1 = Sy_p1 * Z_p1 / nreq_p1
+mall_p1 = Mall_p1 / (G * a_p1)                 # each arm's design force is m g
+I2_p1 = (2 * (b_p1 * t_p1 ** 3 / 12 + b_p1 * t_p1 * (b_p1 / 2 - t_p1 / 2) ** 2)
+        + 2 * (t_p1 * (b_p1 - 2 * t_p1) ** 3 / 12))
+tau_p1 = F_p1 / (2 * t_p1 * (b_p1 - 2 * t_p1))
+# the page states the inputs
+check("P1 page: tube width (mm)", HW, "50 mm on a side with 3 mm walls", 50, b_p1, 0)
+check("P1 page: wall (mm)", HW, "on a side with 3 mm walls, of AISI 1018", 3, t_p1, 0)
+check("P1 page: S_y (MPa)", HW, "$S_y = 220$ MPa ([Shigley Table A-20, p. 1074][TA-20])", 220, Sy_p1, 0)
+check("P1 page: bar's center from the sleeves (mm)", HW, "stops, its center is 500 mm from the sleeves", 500, a_p1, 0)
+check("P1 page: loaded bar (kg)", HW, "The lifter squats 180 kg, bar", 180, m_p1, 0)
+check("P1 page: caption, 500 mm (mm)", HW, "its center 500 mm from", 500, a_p1, 0)
+check("P1 page: question, 180 kg (kg)", HW, "permanent bend when the 180 kg bar", 180, m_p1, 0)
+check("P1 page: factor of safety asked for", HW, "catch while keeping a factor of safety of 1.5 against", 1.5, nreq_p1, 1)
+# the key
+check("P1 intro: rounding example (MPa)", KEY, "(105.9 against 106 MPa)", 105.9, s_p1, 1)
+check("P1 intro: rounding example rounded (MPa)", KEY, "(105.9 against 106 MPa)", 106, s_p1, 0)
+check("P1 intro: c taken as the whole depth (mm)", KEY, "$c$ taken as the whole 50 mm", 50, b_p1, 0)
+check("P1 answer: stress (MPa)", KEY, r"**Answer:** $\sigma = 105.9$ MPa", 105.9, s_p1, 1)
+check("P1 answer: n", KEY, "MPa and $n = 2.08$, so the arm", 2.08, n_p1, 2)
+check("P1 answer: loaded bar (kg)", KEY, "up to **249.4 kg** at", 249.4, mall_p1, 1)
+check("P1 assumption: 500 mm (mm)", KEY, "a stop at each arm's end; against the stops, its center is 500 mm from the", 500, a_p1, 0)
+check("P1 assumption: S_y (MPa)", KEY, '1.5 against a permanent bend" and "$S_y = 220$ MPa".', 220, Sy_p1, 0)
+check("P1 design force (N)", KEY, r"(9.81\ \text{m/s}^2) = 1765.8\ \text{N}$.", 1765.8, F_p1, 1)
+check("P1 design force inputs: m/2 (kg)", KEY, r"2\left(\dfrac{180\ \text{kg}}{2}\right)", 180, m_p1, 0)
+check("P1 a in step 1 (mm)", KEY, "$a = 500$ mm from the sleeve:", 500, a_p1, 0)
+check("P1 reaction force (N)", KEY, "a force of 1765.8 N up, and a moment", 1765.8, F_p1, 1)
+check("P1 reaction moment (N mm)", KEY, r"(1765.8\ \text{N})(500\ \text{mm}) = 882\,900\ \text{N mm}$,", 882900, -M_p1, 0)
+check("P1 shear (N)", KEY, "$V = 1765.8$ N from the sleeve to the bar", 1765.8, F_p1, 1)
+check("P1 moment at the sleeve (N mm)", KEY, r"$M = -882\,900\ \text{N mm}$. It is negative", -882900, M_p1, 0)
+check("P1 I (mm^4)", KEY, r"\dfrac{50^4 - 44^4}{12} = 208\,492\ \text{mm}^4$,", 208492, I_p1, 0)
+check("P1 inside width in I (mm)", KEY, r"\dfrac{50^4 - 44^4}{12}", 44, b_p1 - 2 * t_p1, 0)
+check("P1 c (mm)", KEY, r"$c = 25$ mm, so $Z = \dfrac{I}{c} = 8340\ \text{mm}^3$", 25, c_p1, 0)
+check("P1 Z (mm^3)", KEY, r"$Z = \dfrac{I}{c} = 8340\ \text{mm}^3$", 8340, Z_p1, 0)
+check("P1 stress (MPa)", KEY, r"{8340\ \text{mm}^3} = 105.9\ \text{MPa}$", 105.9, s_p1, 1)
+check("P1 n", KEY, r"\dfrac{220}{105.9} = 2.08$", 2.08, n_p1, 2)
+check("P1 allowable moment (N mm)", KEY, r"\dfrac{(220)(8340)}{1.5} = 1\,223\,200\ \text{N mm}$.", 1223200, Mall_p1, -2)
+check("P1 loaded bar at n = 1.5 (kg)", KEY, r"\dfrac{1\,223\,200}{(9.81)(500)} = 249.4\ \text{kg}$.", 249.4, mall_p1, 1)
+check("P1 loaded bar from the rounded moment (kg)", KEY, r"\dfrac{1\,223\,200}{(9.81)(500)} = 249.4", 249.4, 1223200 / (G * a_p1), 1)
+check("P1 parallel-axis I (mm^4)", KEY, r"\right] = 208\,492\ \text{mm}^4$,", 208492, I2_p1, 0)
+check("P1 parallel-axis wall area (mm^2)", KEY, r"+ 150(23.5)^2\right]", 150, b_p1 * t_p1, 0)
+check("P1 parallel-axis wall offset (mm)", KEY, r"+ 150(23.5)^2\right]", 23.5, b_p1 / 2 - t_p1 / 2, 1)
+check("P1 loaded bar by scaling (kg)", KEY, "$180 \\times 2.078/1.5 = 249.4$ kg", 249.4, m_p1 * n_p1 / nreq_p1, 1)
+check("P1 n quoted for scaling", KEY, "$180 \\times 2.078/1.5", 2.078, n_p1, 3)
+check("P1 shear stress in the side walls (MPa)", KEY, r"1765.8/(2 \times 3 \times 44) = 6.7$", 6.7, tau_p1, 1)
+check("P1 alt: design force (N)", KEY, "1766 N down at 0.50 m from the sleeve", 1766, F_p1, 0)
+check("P1 alt: a (m)", KEY, "1766 N down at 0.50 m from the sleeve", 0.50, a_p1 / 1000, 2)
+check("P1 alt: reaction (N)", KEY, "1766 N up and an 882.9 N m moment", 1766, F_p1, 0)
+check("P1 alt: reaction moment (N m)", KEY, "1766 N up and an 882.9 N m moment", 882.9, -M_p1 / 1000, 1)
+check("P1 alt: shear (N)", KEY, "the shear constant at 1766 N", 1766, F_p1, 0)
+check("P1 alt: moment at the sleeve (N m)", KEY, "rising from -882.9 N m at the sleeve", -882.9, M_p1 / 1000, 1)
+check("P1 checklist: M (N m)", KEY, "| $M = 882.9$ N m at the sleeve, hogging", 882.9, -M_p1 / 1000, 1)
+check("P1 checklist: I (mm^4)", KEY, r"| $I = 208\,492$ mm⁴ and $Z = 8340$ mm³", 208492, I_p1, 0)
+check("P1 checklist: Z (mm^3)", KEY, r"and $Z = 8340$ mm³, then", 8340, Z_p1, 0)
+check("P1 checklist: stress (MPa)", KEY, r"then $\sigma = 105.9$ MPa |", 105.9, s_p1, 1)
+check("P1 checklist: n", KEY, "| $n = 2.08$ and the verdict", 2.08, n_p1, 2)
+check("P1 checklist: loaded bar (kg)", KEY, "| A 249.4 kg loaded bar at", 249.4, mall_p1, 1)
+second("P1 equilibrium: the sleeve's force balances the bar's", F_p1 - F_p1, 0.0)
+second("P1 equilibrium: the sleeve's moment balances F a (N mm)", F_p1 * a_p1 + M_p1, 0.0, 1e-6)
+second("P1 area under V from the sleeve to the bar = -M at the sleeve (N mm)",
+       F_p1 * a_p1, -M_p1, 1e-6)
+second("P1 I two ways (mm^4)", I2_p1, I_p1, 1e-6)
+second("P1 at the allowable load the stress is S_y/1.5 (MPa)",
+       (k_p1 * (mall_p1 / 2) * G * a_p1) / Z_p1, Sy_p1 / nreq_p1, 1e-9)
+second("P1 plausible: 1 < n < 10 and the stress is below S_y", float(1 < n_p1 < 10 and s_p1 < Sy_p1), 1.0)
+second("P1 shear stress small beside bending (under 10 percent)", float(tau_p1 < 0.1 * s_p1), 1.0)
 
 # =============================================== Key Problem 2, crossbar
 m_t, x_c1, x_c2, L_c, Sy_al = 300.0, 200.0, 650.0, 1000.0, 215.0

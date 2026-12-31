@@ -384,46 +384,56 @@ def skin_crack():
            size=(8, 5.0), max_edge=10.0, tol=0.2, cull=True)
 
 
-# ------------------------------------------------ Homework 2 Problem 1, barbell
-def barbell():
-    """A 25 mm bar, 1800 mm long, on two J-hooks at x = +-550; on each side a
-    stack of plates from 650 to 850 mm from the middle, so their weight acts
-    200 mm outside the nearer hook."""
-    bar = cyl_x(12.5, -900, 900)
-    parts = [(bar, STEEL, 1.0)]
-    radii = [225, 225, 225, 160, 160]
+# -------------------------------------------- Homework 2 Problem 1, safety arm
+def safety_arm():
+    """Two uprights (50 mm square tube) at x = +-575; on each a sleeve
+    (62 mm square, front face at y = -31) carries a safety arm, a 50 mm
+    square tube with 3 mm walls, top face at z = 0, reaching to y = -555,
+    with a stop 10 mm thick at its end. The bar (28 mm) rests on both arms
+    against the stops, its center 500 mm in front of the sleeves (y = -531);
+    plates sit on the bar's sleeves outside the uprights."""
+    yb = -31 - 500                        # the bar's center
+    parts = []
     for s in (-1, 1):
-        x = 650
-        for r in radii:
-            t = 40
-            x0, x1 = (x, x + t) if s > 0 else (-x - t, -x)
-            disc = cyl_x(r, x0, x1).cut(cyl_x(13, x0 - 1, x1 + 1))
-            parts.append((disc, "#30343a", 1.0))
+        xu = s * 575
+        upright = box(xu - 25, xu + 25, -25, 25, -650, 300).cut(
+            box(xu - 22, xu + 22, -22, 22, -660, 310))
+        foot = box(xu - 30, xu + 30, -350, 350, -700, -650)
+        sleeve = box(xu - 31, xu + 31, -31, 31, -110, 40).cut(
+            box(xu - 25, xu + 25, -25, 25, -120, 50))
+        pin = cyl_x(6, xu - 42, xu + 42, z=15)
+        arm = box(xu - 25, xu + 25, -555, -31, -50, 0).cut(
+            box(xu - 22, xu + 22, -560, -30, -47, -3))
+        stop = box(xu - 25, xu + 25, -555, -545, 0, 40)
+        parts += [(upright, "#2f5d8a", 1.0), (foot, "#2f5d8a", 1.0),
+                  (sleeve, "#c0392b", 1.0), (pin, STEEL, 1.0),
+                  (arm, "#c0392b", 1.0), (stop, "#c0392b", 1.0)]
+        x0, x1 = sorted((s * 660, s * 1100))
+        parts.append((cyl_x(25, x0, x1, y=yb, z=14), STEEL, 1.0))
+        x = 680
+        for r, t in ((225, 50), (225, 50), (225, 50), (160, 30)):
+            a, b = (x, x + t) if s > 0 else (-x - t, -x)
+            parts.append((cyl_x(r, a, b, y=yb, z=14).cut(
+                cyl_x(26, a - 1, b + 1, y=yb, z=14)), "#30343a", 1.0))
             x += t
-        collar = cyl_x(22, *((850, 870) if s > 0 else (-870, -850)))
-        parts.append((collar.cut(cyl_x(12.6, -1000, 1000)), DARK, 1.0))
-        upright = box(s * 550 - 38, s * 550 + 38, 40, 116, -900, 260)
-        seat = box(s * 550 - 30, s * 550 + 30, -30, 40, -32, -12.5)
-        lip = box(s * 550 - 30, s * 550 + 30, -30, -18, -32, 22)
-        back = box(s * 550 - 30, s * 550 + 30, 28, 40, -32, 60)
-        parts += [(upright, "#2f5d8a", 1.0), (seat, "#c0392b", 1.0),
-                  (lip, "#c0392b", 1.0), (back, "#c0392b", 1.0)]
-    save_cad(parts, "hw2-p1-barbell")
+    bar = cyl_x(14, -660, 660, y=yb, z=14)
+    parts.append((bar, STEEL, 1.0))
+    save_cad(parts, "hw2-p1-safety-arm")
 
     def ann(ax):
-        leader(ax, (-550, -30, 10), (-470, -120, 340), "J-hook", va="bottom")
-        dim(ax, (-550, -40, -40), (550, -40, -40), "1.10 m", (0, 0, -300))
-        dim(ax, (550, -40, -360), (750, -40, -360), "", (0, 0, -200))
-        ax.text(770, -40, -560, "0.20 m", color=INK, ha="left", va="center",
-                zorder=11)
-        return np.array([-920, -240, -920]), np.array([920, 120, 360])
+        leader(ax, (575, -250, 0), (575, -170, 300), "safety arm",
+               va="bottom")
+        leader(ax, (575, -550, 40), (575, -720, 470), "stop", va="bottom")
+        leader(ax, (575, -31, 40), (575, 60, 420), "sleeve", va="bottom")
+        dim(ax, (550, -31, -50), (550, yb, -50), "500 mm", (0, 0, -250))
+        return np.array([-1110, -780, -720]), np.array([1110, 360, 520])
 
-    render(parts, "hw2-p1-barbell", elev=12, azim=-80, annotate=ann,
-           size=(9, 4.6), max_edge=60.0, tol=1.0)
+    render(parts, "hw2-p1-safety-arm", elev=16, azim=-150, annotate=ann,
+           size=(9, 5.0), max_edge=60.0, tol=1.0)
 
 
 MODELS = [pump_handle, hand_truck_axle, pallet, boom, tie_bar, skin_crack,
-          barbell]
+          safety_arm]
 
 if __name__ == "__main__":
     wanted = sys.argv[1:]

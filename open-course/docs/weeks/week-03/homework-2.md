@@ -22,26 +22,32 @@ rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
 checklist is scored; corrections to graded work are each instructor's policy,
 as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
-## Problem 1: Will the barbell take a permanent bend? (20 points, about 10 minutes)
+## Problem 1: Will the safety arm take a permanent bend? (20 points, about 10 minutes)
 
-A budget barbell is a solid steel bar 25 mm in diameter; its maker gives the
-steel's yield strength as 520 MPa. On a squat rack the bar rests on two
-J-hooks 1.10 m apart, and the weight of the plates on each side acts 0.20 m
-outside the nearer hook. A lifter racks the bar with 100 kg of plates on each
-side. Racking it hard can momentarily double the force on the bar, so design
-for twice the static weight. Leave out the weight of the bar itself.
+A garage-gym squat stand has a safety arm on each of its two uprights, to
+catch the bar when a lifter fails a squat. Each arm is a square steel tube
+50 mm on a side with 3 mm walls, of AISI 1018 hot-rolled steel,
+$S_y = 220$ MPa ([Shigley Table A-20, p. 1074][TA-20]). It is welded to a
+sleeve pinned to the upright; treat it as a cantilever fixed at the sleeve's
+front face. The bar comes down on both arms, which share its weight equally,
+and can land anywhere along them out to a stop at each arm's end; against the
+stops, its center is 500 mm from the sleeves. The lifter squats 180 kg, bar
+and plates together. A failed lift sets the bar down on the arms suddenly,
+which can momentarily double the force on them, so design for twice the
+static weight. Leave out the weight of the arms themselves.
 
-![CAD model of a barbell resting on the two J-hooks of a squat rack, with a stack of plates on each end outside the hooks](figures/hw2-p1-barbell.png)
+![CAD model of a squat stand's two uprights, each with a square-tube safety arm reaching forward from a sleeve, and a loaded bar resting across both arms against the stops at their ends](figures/hw2-p1-safety-arm.png)
 
-*The barbell on the rack's J-hooks: hooks 1.10 m apart, the plates' weight
-0.20 m outside each hook. Computer-aided design (CAD) model and render:
+*The safety arms with the bar against their stops, its center 500 mm from
+the sleeves. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
-([STEP file](figures/hw2-p1-barbell.step)).*
+([STEP file](figures/hw2-p1-safety-arm.step)).*
 
-Will the bar take a permanent bend when it is racked hard with this load, and
-what is the largest plate mass per side it can be racked with while keeping a
-factor of safety of 1.5 against a permanent bend? Say where along the bar
-the stress is largest, and which face is in tension there.
+Will an arm take a permanent bend when the 180 kg bar comes down on the arms,
+and what is the heaviest loaded bar, bar and plates together, the arms can
+catch while keeping a factor of safety of 1.5 against a permanent bend? Say
+where along the arm the stress is largest, and which face is in tension
+there.
 
 ## Problem 2: Solid bar or tube for a roof-rack crossbar? (25 points, about 15 minutes)
 
@@ -127,6 +133,7 @@ stress), and [Example 3-9, p. 123][X3-9], and [Example 3-10, p. 124][X3-10]
 [S1-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4
 [S3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4
 [S3-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4
+[TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]
 [X3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/110[data-uuid-07e81c93d4cd4a358e0c525278303dd4]/2[data-uuid-87885e8b445944efb93b353dedf2b952]/1:10[%203%E2%80%93%2C10]
 [X3-7]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/42[data-uuid-bc96f85f165e4767aae599bcf7b98691]/2[data-uuid-84603d68c9354afaa27c4b5aa8fc0b39]/1:9[e%203%2C%E2%80%937]
 [X3-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/44[data-uuid-4354706c12a7446a9202e2f9fef3caa5]/16[data-uuid-47e954709ee34be58e12560b34000c30]/2[data-uuid-82cf05c33c67470d99b5a5bae1c85b01]/1:9[e%203%2C%E2%80%938]
