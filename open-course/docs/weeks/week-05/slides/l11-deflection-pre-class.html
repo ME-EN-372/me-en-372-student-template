@@ -190,8 +190,8 @@ svg{display:block}
         <p class="gloss">\(y\): deflection (mm), positive upward, so a sag is negative. \(x\): position along the beam (mm). \(M\): bending moment (N mm), positive when it sags the beam, as on the <a href="../../../course/notation.html">notation page</a>. \(E\): modulus of elasticity (MPa). \(I\): second moment of area of the section about its neutral axis (mm⁴). \(EI\): flexural rigidity (N mm²).</p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4/2[data-uuid-c0fe2eb5cd614bbfaaa4beab1f4d3154]/6[data-uuid-7da25ef874677b75fd5ffaf5728386f7]/38[data-uuid-641d9ef651f44116b8e0ffae45b9796d]/2[data-uuid-bdb9ee0a5eeb4ba6b2c5a94add010600]/2[data-uuid-9dec9177152a437b99a8816098e5127f]/2/6/4[data-uuid-2d1c800f0ba845e4a0ce706291bd92d4]">Eq. (4-12)</a>, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4">Section 4-3, p. 182</a></p>
       </div>
-      <div class="q"><p><b>Q:</b> Where \(M\) is positive, which way does the beam curve? And where \(M = 0\)?</p></div>
-      <div class="frag a"><p>Concave up: \(d^2y/dx^2\) has the sign of \(M\), so the beam sags there. Where \(M = 0\) it does not curve at all, and that stretch of beam is straight.</p></div>
+      <div class="q"><p><b>Q:</b> Along a beam, \(M\) changes sign at one section. What does the beam's shape do there? And along a stretch where \(M = 0\)?</p></div>
+      <div class="frag a"><p>The curvature reverses, from sagging to hogging: an inflection point, where the beam stays smooth but bends the other way. Where \(M = 0\), \(d^2y/dx^2 = 0\), so that stretch is straight.</p></div>
     </div>
   </div>
 </section>
@@ -301,9 +301,9 @@ svg{display:block}
       <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a></p>
     </div>
     <div class="col narrow">
-      <p class="gloss">\(F\): size of a downward point force (N). \(q\): load intensity (N/mm), negative downward; Table A-9 writes a downward uniform load as \(w = -q\). \(l\): length or span (mm). \(\theta_A\): slope at support A. Subscripts tip and mid: at the free end and at midspan.</p>
-      <div class="q"><p><b>Q:</b> The two uniform-load cases carry no minus sign. Why do they still give a sag for a downward load?</p></div>
-      <div class="frag a"><p>For a downward load \(q\) is negative, so \(q l^4/(8EI)\) is negative too. Written with Table A-9's \(w = -q\), the same case reads \(-w l^4/(8EI)\).</p></div>
+      <p class="gloss">\(F\): size of a downward point force (N). \(q\): load intensity (N/mm), negative downward; Table A-9 writes a downward uniform load as \(w = -q\). \(l\): length or span (mm). \(y_{\max}\): largest deflection, at the free end or at midspan. \(\theta_{\text{tip}}\): slope at the free end. \(\theta_A\): slope at support A.</p>
+      <div class="q"><p><b>Q:</b> The force cases carry \(l^3\), but the uniform-load cases carry \(l^4\). Why the extra power of \(l\)?</p></div>
+      <div class="frag a"><p>\(q\) is a force per length, so \(q l\) is the total load, and \(q l^4 = (q l)\,l^3\) has the same form as \(F l^3\). Both are in N mm³; dividing by \(EI\) in N mm² leaves mm.</p></div>
     </div>
   </div>
 </section>

@@ -226,16 +226,17 @@ def include_zero():
 def broken_halves():
     fig, ax = canvas(6.4, 4.4)
     w = 0.7
-    # Brittle: the halves fit along one jagged, flat face.
-    xc = 1.75
-    zig_x = np.linspace(xc - w / 2, xc + w / 2, 9)
+    # Brittle: the halves fit along one jagged, flat face. The first frame
+    # leaves it unnamed, because the slide asks what the fit tells you.
+    xb = 1.75
+    zig_x = np.linspace(xb - w / 2, xb + w / 2, 9)
     zig_y = 2.3 + np.array([0, .07, -.05, .06, -.07, .05, -.04, .06, 0])
-    top = list(zip(zig_x, zig_y + 0.09)) + [(xc + w / 2, 3.95), (xc - w / 2, 3.95)]
-    bot = list(zip(zig_x, zig_y - 0.09)) + [(xc + w / 2, 0.75), (xc - w / 2, 0.75)]
+    top = list(zip(zig_x, zig_y + 0.09)) + [(xb + w / 2, 3.95), (xb - w / 2, 3.95)]
+    bot = list(zip(zig_x, zig_y - 0.09)) + [(xb + w / 2, 0.75), (xb - w / 2, 0.75)]
     for pts in (top, bot):
         ax.add_patch(Polygon(pts, closed=True, fc=PART, ec=INK, lw=1.8))
-    ax.text(xc, 0.45, "brittle", ha="center", va="top", fontsize=16)
     save(fig, "l18-deck-broken-step1.png")
+    ax.text(xb, 0.45, "brittle", ha="center", va="top", fontsize=16)
     # Ductile: the bar stretched and necked, so its halves no longer fit.
     xc = 4.65
     yy = np.linspace(0, 1, 40)
