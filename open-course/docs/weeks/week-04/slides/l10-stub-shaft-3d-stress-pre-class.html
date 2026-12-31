@@ -196,7 +196,7 @@ a{color:inherit}
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l10-deck-section-step1.png" alt="The round section at the housing face seen from the free end, with its neutral axis dashed">
         <img class="frag" data-step="1" src="../../../assets/figures/l10-deck-section-step2.png" alt="The normal stress through the height: 192.4 megapascals of tension at the top and 169.8 of compression at the bottom">
-        <img class="frag" data-step="2" src="../../../assets/figures/l10-deck-section-step3.png" alt="Torsional shear of 28.3 megapascals all round the surface, and transverse shear from V that is zero at top and bottom and 7.5 on the neutral axis">
+        <img class="frag" data-step="2" src="../../../assets/figures/l10-deck-section-step3.png" alt="Torsional shear of 28.3 megapascals all around the surface, and transverse shear from V that is zero at top and bottom and 7.5 on the neutral axis">
         <img class="frag" data-step="3" src="../../../assets/figures/l10-deck-section-step4.png" alt="Point A at the top of the section and point B at the side, on the neutral axis">
       </div></div>
     </div>
@@ -204,7 +204,7 @@ a{color:inherit}
       <p class="gloss" style="border-top:none">The section at the housing face, seen from the free end.</p>
       <div class="q"><p><b>Q:</b> Bending is as large at the bottom as at the top. Why does the top win?</p></div>
       <div class="frag a" data-step="1"><p>At the top the axial tension adds to the bending tension: 192.4 MPa. At the bottom it takes away from the bending compression: 169.8 MPa.</p></div>
-      <div class="frag card" data-step="2"><p>The torsional shear is largest all round the surface. The transverse shear from \(V\) is largest on the neutral axis and zero at the top and bottom.</p></div>
+      <div class="frag card" data-step="2"><p>The torsional shear is largest all around the surface. The transverse shear from \(V\) is largest on the neutral axis and zero at the top and bottom.</p></div>
       <div class="frag card" data-step="3"><p><b>A</b>, the top: largest bending stress plus the axial stress, with the torsional shear. The transverse shear is zero there.</p></div>
       <div class="frag card" data-step="3"><p><b>B</b>, the side on the neutral axis: no bending stress, but the transverse shear is largest there and adds to the torsional shear.</p></div>
     </div>
@@ -255,7 +255,7 @@ a{color:inherit}
       <div class="frag eqblock" data-step="2">
         <p class="lead">The principal stresses \(\lambda\) are the three roots of a cubic:</p>
         <div class="eq">\(\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0\)</div>
-        <p class="gloss">\(I_1 = \sigma_x + \sigma_y + \sigma_z\), \(I_2 = \sigma_x\sigma_y + \sigma_y\sigma_z + \sigma_z\sigma_x - \tau_{xy}^2 - \tau_{yz}^2 - \tau_{zx}^2\) and \(I_3\), the determinant of the stress tensor: the stress invariants, the same whichever axes are chosen. The roots are the eigenvalues of the stress tensor, the 3 by 3 matrix of the six stress components. At A the matrix has \(\sigma_x = 192.4\) and \(\tau_{xy} = 28.3\) MPa and zeros elsewhere.</p>
+        <p class="gloss">The stress tensor is the 3 by 3 matrix of the six stress components, and the roots are its eigenvalues. \(I_1 = \sigma_x + \sigma_y + \sigma_z\), \(I_2 = \sigma_x\sigma_y + \sigma_y\sigma_z + \sigma_z\sigma_x - \tau_{xy}^2 - \tau_{yz}^2 - \tau_{zx}^2\) and \(I_3\), its determinant, are the stress invariants: they are the same whichever axes are chosen. At A the matrix has \(\sigma_x = 192.4\) and \(\tau_{xy} = 28.3\) MPa and zeros elsewhere.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a></p>
       </div>
       <div class="frag eqblock" data-step="3">
@@ -348,12 +348,12 @@ a{color:inherit}
       <p class="credit">Computer-aided design (CAD) model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>At A the wall carries \(\sigma_x = 39.9\) MPa along the barrel, \(\sigma_y = 100.9\) MPa around it and \(\tau_{xy} = 25.0\) MPa from the torque. In that plane, \(C \pm R\) gives 109.8 and 31.0 MPa.</p></div>
+      <div class="card"><p>On this barrel, point A is on the bore. There the wall carries \(\sigma_x = 39.9\) MPa along the barrel, \(\sigma_y = 100.9\) MPa around it and \(\tau_{xy} = 25.0\) MPa from the torque. In that plane, \(C \pm R\) gives 109.8 and 31.0 MPa.</p></div>
       <div class="q"><p><b>Q:</b> The oil at A is at 21 MPa. What is the third principal stress there, and does it change the largest shear?</p></div>
       <div class="frag a" data-step="1"><p>\(-21.0\) MPa: the oil pushes on the surface and puts no shear on it. That is the smallest of the three, so the largest circle runs from it to 109.8 MPa.</p></div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\tau_{\max} = \dfrac{109.8 - (-21.0)}{2} = 65.4\ \text{MPa}\)</div>
-        <p class="gloss">Taking the bore as a free surface would give \(109.8/2 = 54.9\) MPa, 16 percent low. The L10 page works this barrel in full as its Example 1.</p>
+        <p class="gloss">Taking the bore as a free surface would give \(109.8/2 = 54.9\) MPa, 16 percent low. The <a href="../l10-three-dimensional-stress.html#example-1-the-barrel-of-a-hydraulic-rotary-actuator" target="_blank">L10 page</a> works this barrel in full as its Example 1.</p>
       </div>
     </div>
   </div>
@@ -496,7 +496,7 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col">
-      <p class="gloss" style="border-top:none">At point A only \(\sigma_x\) and \(\tau_{xy}\) act, and the \(z\) face carries no stress.</p>
+      <p class="gloss" style="border-top:none">At the stub shaft's point A only \(\sigma_x\) and \(\tau_{xy}\) act, and the \(z\) face carries no stress.</p>
       <div class="frag card" data-step="1"><p>A general state of stress has six components: \(\sigma_x\), \(\sigma_y\), \(\sigma_z\), \(\tau_{xy}\), \(\tau_{yz}\), \(\tau_{zx}\). With \(\tau_{yz}\) or \(\tau_{zx}\) present, the cubic in general has no root at zero, and there is no Mohr's circle shortcut.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a></p></div>
       <div class="frag q" data-step="2"><p><b>Q:</b> A finite element model reports all six components at a node. What are the principal stresses there?</p></div>
@@ -534,7 +534,7 @@ a{color:inherit}
     </div>
     <div class="card violet">
       <div class="eq" style="font-size:21px">\(\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0\)</div>
-      <p class="mini">The cubic of Section 3-7, with the invariants \(I_1\), \(I_2\), \(I_3\). When the third face carries no shear, its normal stress is a root: zero at a free surface, \(-p\) at a bore under pressure \(p\); the other two come from Eq. (3-14). With shear on the third face, solve the full cubic, for example with <code>numpy.linalg.eigvalsh</code>.</p>
+      <p class="mini">The cubic of Section 3-7: its roots \(\lambda\) are the principal stresses, and \(I_1\), \(I_2\), \(I_3\) are the stress invariants. When the third face carries no shear, its normal stress is a root: zero at a free surface, \(-p\) at a bore under pressure \(p\); the other two come from Eq. (3-14). With shear on the third face, solve the full cubic, for example with <code>numpy.linalg.eigvalsh</code>.</p>
     </div>
     <div class="card green">
       <div class="eq" style="font-size:21px">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>

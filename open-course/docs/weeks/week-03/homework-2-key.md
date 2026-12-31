@@ -76,9 +76,10 @@ $n = 2.44$. The solid bar of the same mass would reach 621.8 MPa and yield
 
 **Assumptions.**
 
-- Equal clamp forces: "shared equally by the two crossbars" and "its weight
-  is shared equally by its two clamps on each bar", so each clamp carries a
-  quarter of the weight.
+- Equal clamp forces: "shared equally by the two crossbars" and "On each
+  crossbar it is held by two clamps, 200 mm and 650 mm from the left rack
+  foot, which share its weight equally", so each clamp carries a quarter of
+  the weight.
 - Static load: "the car is parked, so treat the load as static."
 - Simple supports: "The feet are 1000 mm apart and act as simple supports."
 - The depth in $bh^2/6$ is vertical: "The load is vertical, so the bars bend
@@ -100,7 +101,7 @@ $n = 2.44$. The solid bar of the same mass would reach 621.8 MPa and yield
    $M$ is largest there:
    $M = R_R(350\ \text{mm}) = (625.39\ \text{N})(350\ \text{mm}) = 218\,886\ \text{N mm}$,
    bottom face in tension. Under the first clamp
-   $M = R_L(200\ \text{mm}) = 169.2$ N m, smaller.
+   $M = R_L(200\ \text{mm}) = 169\,222\ \text{N mm}$, smaller.
 4. Same mass: solid $A = 33 \times 8 = 264\ \text{mm}^2$; tube
    $A = 40 \times 30 - 36 \times 26 = 264\ \text{mm}^2$.
 5. Solid bar, $h = 8$ mm: $Z = \dfrac{bh^2}{6} = \dfrac{33(8)^2}{6} = 352\ \text{mm}^3$,

@@ -34,7 +34,7 @@ circle: exactly the Lecture 8 procedure, and Example 2 below is such a point.
 At a surface under pressure (the bore of Example 1) the third normal stress is
 not zero, but that direction still carries no shear, so its normal stress is a
 principal stress and the in-plane circle gives the other two. Inside a part
-every direction can carry shear, and then only the cubic below gives them
+all three coordinate faces can carry shear, and then only the cubic below gives them
 (Check yourself 3 and Homework 3 Problem 4).
 
 ## The equations
@@ -304,8 +304,9 @@ $\tau_{yz} = 20$ MPa, with $\tau_{zx} = 0$. Find the principal stresses and
 $\tau_{\max}$.
 
 ??? note "Answer"
-    No direction is free of shear, so the cubic does not factor. The
-    invariants are $I_1 = 80 + 20 - 40 = 60$ MPa,
+    Each of the $x$, $y$ and $z$ faces carries shear, so none of
+    $\sigma_x$, $\sigma_y$, $\sigma_z$ is a principal stress and the cubic does
+    not factor. The invariants are $I_1 = 80 + 20 - 40 = 60$ MPa,
     $I_2 = (80)(20) + (20)(-40) + (-40)(80) - 30^2 - 20^2 = -3700$ MPa² and
     $I_3 = \det \boldsymbol{\sigma} = -60\,000$ MPa³. The roots of
     $\lambda^3 - 60\lambda^2 - 3700\lambda + 60\,000 = 0$, found as the

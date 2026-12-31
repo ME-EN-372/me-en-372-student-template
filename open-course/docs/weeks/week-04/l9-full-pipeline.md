@@ -55,11 +55,11 @@ $$
 
 Forces at a spur-gear mesh ([§13-14, p. 727][S13-14]). The teeth push on
 each other along a line tilted from the tangent to the pitch circle by the
-**pressure angle**, 20° for the gear on the mixer shaft that the
+**pressure angle**, so the push has a tangential part $F_t$ and a radial part
+$F_r$. The mixer shaft's gear in the
 [L9 presentation](slides/l9-combined-loading-worked-pre-class.html){target=_blank}
-works through, so the push has a
-tangential part $F_t$ and a radial part $F_r$. Shigley writes them $W_t$ and
-$W_r$; this course keeps $F$ for every force.
+has a 20° pressure angle. Shigley writes the two parts $W_t$ and $W_r$; this
+course keeps $F$ for every force.
 
 $$
 F_t = \frac{T}{r_p}

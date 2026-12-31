@@ -609,7 +609,7 @@ D8 = "slides/l8-combined-loading-critical-point-pre-class.html"
 D9 = "slides/l9-combined-loading-worked-pre-class.html"
 D10 = "slides/l10-stub-shaft-3d-stress-pre-class.html"
 # the pressurized-bore slide, from the L10 page's Example 1
-check("D10 bore sigma_x (MPa)", D10, r"At A the wall carries \(\sigma_x = 39.9\) MPa", 39.9, ACT["sx"], 1)
+check("D10 bore sigma_x (MPa)", D10, r"There the wall carries \(\sigma_x = 39.9\) MPa", 39.9, ACT["sx"], 1)
 check("D10 bore sigma_y (MPa)", D10, r"\(\sigma_y = 100.9\) MPa around it", 100.9, ACT["sy"], 1)
 check("D10 bore tau_xy (MPa)", D10, r"\(\tau_{xy} = 25.0\) MPa from the torque", 25.0, ACT["tb"], 1)
 check("D10 bore C + R (MPa)", D10, r"\(C \pm R\) gives 109.8 and 31.0 MPa", 109.8, ACT["C"] + ACT["R"], 1)

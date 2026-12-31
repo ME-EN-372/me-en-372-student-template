@@ -155,7 +155,7 @@ a{color:inherit}
       <p class="credit">Computer-aided design (CAD) model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>The output shaft of a stand mixer's gearbox runs in two bearings, with the drive gear overhung past bearing 2. The mating gear meshes at the side of the gear and pushes its teeth down with 300 N at full load.</p></div>
+      <div class="card"><p>The output shaft of a stand mixer's gearbox runs in two bearings, with the drive gear overhung past bearing 2. The mating gear meshes at the side of the gear and pushes the drive gear's teeth down with 300 N at full load.</p></div>
       <div class="q"><p><b>Q:</b> 300 N is about the weight of a 30 kg bag. In a 10 mm steel shaft, is the largest stress well under 100 MPa, about 100 MPa, or well over? Pick one before advancing.</p></div>
       <div class="frag a"><p>About 100 MPa: 100.9 MPa, with the gear 30 mm past bearing 2. The one force bends the thin shaft over the overhang and twists it at the gear's radius, both at once. The slides that follow work it out step by step.</p></div>
     </div>
@@ -254,12 +254,12 @@ a{color:inherit}
       <p class="gloss" style="border-top:none">At A, \(x\) runs along the shaft, and the face in view is the shaft's surface.</p>
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(\sigma_x = \dfrac{Mc}{I} = \dfrac{32M}{\pi d^3} = \dfrac{32(9.0)}{\pi(0.010)^3} = 91.7\ \text{MPa}\)</div>
-        <p class="gloss">\(c = d/2\): distance from the neutral axis to the surface. \(I = \pi d^4/64\): second-area moment of the round section.</p>
+        <p class="gloss">\(c = d/2\): distance from the neutral axis to the surface. \(I = \pi d^4/64\): second moment of area of the round section.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq">\(\tau_{xy} = \dfrac{Tr}{J} = \dfrac{16T}{\pi d^3} = \dfrac{16(6.0)}{\pi(0.010)^3} = 30.6\ \text{MPa}\)</div>
-        <p class="gloss">Here \(r = d/2\), the shaft's radius. \(J = \pi d^4/32\): polar second-area moment.</p>
+        <p class="gloss">Here \(r = d/2\), the shaft's radius. \(J = \pi d^4/32\): polar second moment of area.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/26[data-uuid-4a93923b499949a09fc8af8c222f2574]/2[data-uuid-1d3937441fe24ff3a62358ccd036a098]/2[data-uuid-c97fffca52624b56b1d92c99dca74c63]/2/2/4[data-uuid-b0f9e091ab1b4c55a241d923db3a7036]">Shigley Eq. (3-37), p. 127</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/42[data-uuid-cd586822889c4b1eb0b95ee1016b10a7]/6[data-uuid-4c96ef1deb9744e58f3e6dc30919d618]/2[data-uuid-fde9eb1d7dcc4b42a1ba1e93a98ef34e]/2[data-uuid-46ccba9a0fb8498ab0e39f958e35d135]/2/2/4[data-uuid-ea62141ff2494e2381758c5f53db4af0]">Eq. (3-40)</a></p>
       </div>
       <div class="frag card" data-step="2"><p>\(\sigma_y = 0\): nothing presses on the shaft across its axis. From here on the element is all you need; the gear, the bearing and the 300 N are done with.</p></div>

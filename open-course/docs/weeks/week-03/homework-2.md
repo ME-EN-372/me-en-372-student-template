@@ -44,10 +44,9 @@ the stress is largest, and which face is in tension there.
 A roof-rack maker is choosing the section of an aluminum crossbar that will
 carry a rooftop tent. The tent and its two sleepers have a mass of 300 kg,
 shared equally by the two crossbars, and the car is parked, so treat the load
-as static. The tent sits toward one side of the car, so that its ladder reaches
-the ground: on each crossbar it is held by two clamps, 200 mm and 650 mm from
-the left rack foot, and its weight is shared equally by its two clamps on each
-bar. The feet are 1000 mm apart and act as simple supports. The load is vertical, so the bars bend about their horizontal axis.
+as static. The tent sits toward the left side of the car so that its ladder
+reaches the ground. On each crossbar it is held by two clamps, 200 mm and
+650 mm from the left rack foot, which share its weight equally. The feet are 1000 mm apart and act as simple supports. The load is vertical, so the bars bend about their horizontal axis.
 Neglect the bar's own weight.
 
 Two sections of the same area, and so the same mass, are on the table: a

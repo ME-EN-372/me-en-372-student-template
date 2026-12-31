@@ -57,9 +57,7 @@ colored bands, called fringes, wherever it carries stress. Along each band the
 difference between the two in-plane principal stresses is constant, and each
 further band marks a larger difference, so where the bands crowd together the
 stress rises quickly. At an edge with no load on it, one principal stress is
-zero, so there the bands measure the stress along the edge itself. The bands
-at the clamp's jaws in both clips come from the jaws, which press on a small
-patch; they fade within about one width of the plate.
+zero, so there the bands measure the stress along the edge itself.
 
 **A notch.** A clear strip with a semicircular notch in each edge is loaded at
 its ends by a clamp. Before you play the clip, predict where the bands will
@@ -72,7 +70,8 @@ BYU Machine Design. The clip is slowed down and plays in a loop.*
 
 ??? note "Answer"
     At the root of each notch. The stress flows around the notches and crowds
-    at their edges, as it does at the hole in Example 1.
+    at their edges, as it does at the hole in
+    [Example 1](#example-1-a-drilled-hole-in-a-tie-bar).
 
 **A fillet.** A plate that steps from a wide section to a narrow one is loaded
 the same way. Before you play the clip, predict whether the highest stress is
@@ -88,6 +87,9 @@ Machine Design. Parts of the clip are silent on purpose.*
     Away from the step the narrow section carries its nominal stress; at the
     fillet the peak is $K_t$ times that nominal stress, and a smaller fillet
     radius makes it larger.
+
+In both clips the bands also crowd at the clamp's jaws, which press on a small
+patch of the plate. They fade within about one plate width of the jaws.
 
 ## The equations
 
@@ -207,10 +209,10 @@ bar at 18 kN, from Heywood's fit. Drawn by
    $n = 250/161.5 = 1.55$. The bar tolerates the local peak: were the load raised until the edge
    yielded, the rest of the net section would take up the extra load.
 6. A smaller hole does not help much. As $d \to 0$, $K_t \to 3$ and
-   $\sigma_0 \to 50.0$ MPa, so the peak approaches 150 MPa from above; a 5 mm
-   hole still gives $2.770 \times 54.55 = 151.1$ MPa. **No hole of any size
-   brings the peak below 150 MPa, three times the 50.0 MPa the bar carries
-   away from the hole.** That peak is what matters if the load cycles or if
+   $\sigma_0 \to 50.0$ MPa, the stress away from the hole, so
+   $\sigma_{\max} \to 3 \times 50.0 = 150$ MPa; a 5 mm hole still gives
+   $2.770 \times 54.55 = 151.1$ MPa. **No hole of any size brings the peak
+   below 150 MPa.** That peak is what matters if the load cycles or if
    the bar is brittle.
 
 **Check it against the chart.** Shigley's chart for a bar in tension with a
