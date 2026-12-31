@@ -89,7 +89,7 @@ surface, the largest shear stress on any plane is:
 - (c) 60 MPa
 - (d) 80 MPa
 
-*Taught in L10 ([Week 4](../weeks/week-04/index.md)) and L27
+*Taught in L8 ([Week 4](../weeks/week-04/index.md)) and L27
 ([Week 10](../weeks/week-10/index.md)); practiced in Homework 9.*
 
 **A7** (about 1 minute). In a curved beam in bending, compared with a

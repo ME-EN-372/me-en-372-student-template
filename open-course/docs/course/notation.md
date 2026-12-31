@@ -88,7 +88,7 @@ $i$ counts the load levels.
 |---|---|---|---|---|
 | $x$, $y$ | position along a member from its left end; the upward coordinate, and in $\sigma_x = -My/I$ the distance from the neutral axis | mm or m | Week 2, L3 | same |
 | $l$ | length: of a span, a shaft, a fit or a column | mm or m | Week 1, L2 | same |
-| $a$ | distance from a support or an end to a load | mm or m | Week 1, L2 | same ([Table A-9][TA-9]) |
+| $a$; $b$; $s$ | distance from a support or an end to a load; a second such distance where a page needs two (L9 Example 1's pulley overhang); an overhang from a support or a section to an end force (L10, Homework 3 Problem 1) | mm or m | Week 1, L2; Week 4, L9; Week 4, L10 | same for $a$ and $b$ ([Table A-9][TA-9]); $s$ is a course symbol |
 | $F$ | a point force, the axial force in a bar, or the normal force on a curved beam's section | N | Week 1, L2 | same |
 | $F_a$ (Week 4) | the axial force on a shaft that also carries a transverse force $F$ | N | Week 4, L8 | course symbol |
 | $P$, $P_{cr}$ | the external tensile load on a bolted joint; the axial load on a column and its critical (buckling) value | N | Week 12, L33; Week 14, L36 | same ([§8-7, p. 459][S8-7]; [§4-12, p. 218][S4-12]) |
@@ -286,7 +286,8 @@ Shigley's. The rule the course follows for each:
   transmitted load (L9's $F_t$), $F$ the face width, $m$ the module, $N$ the
   number of teeth, $Y$ the form factor, $K_v$ the velocity factor, $V$ the
   pitch-line velocity and $n$ the speed in rev/min. L35 names each where it
-  appears.
+  appears. A belt's two pulls are $F_1$ on the tight side and $F_2$ on the
+  slack side (L9).
 - **$F_a$ and $F_m$**: in fatigue, the alternating and midrange force. On
   bolted-joint pages $F_m$ is the members' force and $F_b$ the bolt's, as in
   [§8-7][S8-7]. An axial force is $F$, except in Week 4's combined loading,
