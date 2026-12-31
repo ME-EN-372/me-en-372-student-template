@@ -6,7 +6,7 @@ meetings:
   - {day: Mon, item: "L35: teardown showcase, part 1", page: l35-teardown-showcase.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L35 presentation", required: true}
-  - {day: Tue, time: "17:00", item: "Lab 12 write-up", page: ../week-12/lab-12.md, required: true}
+  - {day: Tue, time: "17:00", item: "Lab 12 report", page: ../week-12/lab-12.md, required: true}
 ---
 
 # Week 13: Teardown showcase, part 1
@@ -55,7 +55,7 @@ Week 13 has no homework.
 
 ## Lab
 
-No lab meets this week. Lab 13 is on the [Week 14 page](../week-14/index.md).
+No lab meets in Week 13. Lab 13 is on the [Week 14 page](../week-14/index.md).
 
 <!-- shigley-links -->
 [S3-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4

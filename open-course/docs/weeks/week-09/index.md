@@ -9,7 +9,7 @@ meetings:
   - {day: Fri, item: "L25: cumulative damage and Miner's rule", page: l25-miners-rule.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L23, L24 and L25 presentations", required: true}
-  - {day: Wed, time: "17:00", item: "Lab 8 writeup", page: ../week-08/lab-8.md, required: true}
+  - {day: Wed, time: "17:00", item: "Lab 8 report", page: ../week-08/lab-8.md, required: true}
   - {day: Fri, time: "20:00", item: "Homework 8", page: homework-8.md, required: true}
 ---
 

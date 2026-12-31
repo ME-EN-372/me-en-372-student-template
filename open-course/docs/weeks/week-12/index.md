@@ -10,7 +10,7 @@ meetings:
   - {day: Fri, item: "L34: bolt fatigue and bolt patterns", page: l34-bolt-fatigue-and-patterns.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L32 to L34 presentations", required: true}
-  - {day: Wed, time: "17:00", item: "Lab 11 write-up", page: ../week-11/lab-11.md, required: true}
+  - {day: Wed, time: "17:00", item: "Lab 11 report", page: ../week-11/lab-11.md, required: true}
   - {day: Fri, time: "17:00", item: "Homework 11", page: homework-11.md, required: true}
 ---
 

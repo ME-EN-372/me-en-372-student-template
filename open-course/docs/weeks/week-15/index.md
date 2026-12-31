@@ -9,7 +9,7 @@ meetings:
   - {day: Thu, item: "Lab 14: showcase, part 2, and the finite element wrap-up", page: ../week-14/lab-14.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L39 and L40 presentations", required: true}
-  - {day: Wed, time: "17:00", item: "Lab 13 write-up", page: ../week-13/lab-13.md, required: true}
+  - {day: Wed, time: "17:00", item: "Lab 13 report", page: ../week-13/lab-13.md, required: true}
   - {day: Wed, time: "17:00", item: "P4a: showcase video", page: ../../project/p4-report-and-video.md, required: true}
   - {day: Thu, time: "17:00", item: "Lab 14 submission", page: ../week-14/lab-14.md, required: true}
   - {day: Fri, time: "17:00", item: "P4: final analysis package", page: ../../project/p4-report-and-video.md, required: true}
@@ -53,7 +53,7 @@ Symbols and sign conventions for the whole course are on the
 
 ## Homework
 
-No homework this week.
+Week 15 has no homework.
 
 ## Lab
 
@@ -62,8 +62,8 @@ No homework this week.
   the showcase videos. Clicks are in the
   [step-by-step tutorial](../../lab-14-showcase-fea-wrap/index.html).
   [Key](../week-14/lab-14-key.md).
-- The [Lab 13](../week-13/lab-13.md) write-up, from Week 14, is due this
-  week.
+- The [Lab 13](../week-13/lab-13.md) report, from Week 14, is due on
+  Wednesday.
 
 ## Project
 
