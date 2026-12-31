@@ -32,12 +32,15 @@ The model is the start file
 two steel plates 100 by 60 by 12 mm with 11 mm clearance holes, so the grip is
 $l = 24$ mm, and an M10 × 1.5 bolt of property class 8.8, drawn as a plain rod
 of diameter $d = 10$ mm with a cylindrical head and nut 16 mm across and 8 mm
-thick, and no threads. All steel, $E = 207$ GPa.
+thick, and no threads. All steel, $E = 207$ GPa in the hand calculations;
+Ansys's Structural Steel (200 GPa) gives the same $C$, because every part is
+the same steel.
 
 - **H-1.** The preload, 75 percent of the bolt's proof load:
   $F_i = 0.75\,F_p$ with $F_p = A_t S_p$, where $A_t = 58.0$ mm² is the
   tensile-stress area of an M10 × 1.5 thread ([§8-1, p. 434][S8-1]) and
-  $S_p = 600$ MPa the proof strength of class 8.8 ([§8-6, p. 455][S8-6]). Then
+  $S_p = 600$ MPa the proof strength this lab takes for class 8.8 (the
+  metric property classes are in [§8-6, p. 455][S8-6]). Then
   the stress this preload puts in the model's shank, $\sigma = F_i/A_d$, where
   $A_d = \pi d^2/4$ is the area of the 10 mm rod.
 - **H-2.** The bolt's stiffness two ways. The model's bolt is a plain rod,
@@ -130,6 +133,9 @@ listed on the [Week 13 page](../week-13/index.md). The report contains:
   the part of the external load that does not reach the bolt goes, and what
   changes once the plates separate.
 - **Conclusion:** what the agreement shows, and what it does not.
+- **AI use:** the one line the
+  [lab report format](../../labs/lab-writeup-rubric.md#what-a-report-contains)
+  asks for.
 
 | Scoring (10 points, graded for accuracy) | Points |
 |---|---:|

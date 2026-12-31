@@ -27,7 +27,9 @@ clamped-zone diameter from a preload-only run at 22.5 kN.
 **Hand values.**
 
 1. $F_p = A_t S_p = (58.0\ \text{mm}^2)(600\ \text{MPa}) = 34\,800\ \text{N}$, and
-   $F_i = 0.75\,F_p = 26.1\ \text{kN}$.
+   $F_i = 0.75\,F_p = 26.1\ \text{kN}$. The handout gives $S_p = 600$ MPa.
+   ISO 898-1 lists 580 MPa for class 8.8 up to M16, which gives
+   $F_i = 25.2$ kN; a report that uses it and names the source is right too.
 2. $A_d = \dfrac{\pi d^2}{4} = 78.54\ \text{mm}^2$, and
    $\sigma = \dfrac{F_i}{A_d} = \dfrac{26\,100}{78.54} = 332\ \text{MPa}$.
 3. Plain rod: $k_b = \dfrac{A_d E}{l} = \dfrac{(78.54)(207\,000)}{24} = 677\ \text{kN/mm}$.
