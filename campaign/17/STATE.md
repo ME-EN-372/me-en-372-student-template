@@ -251,6 +251,30 @@ finished and checked.
   - **#32 open (draft)**, head `campaign-17/part-5`: the vehicle for the
     rest of this leg (the job token cannot open a PR). First commit drops
     four known-broken lines that match nothing.
+  - 17:58: #20's run ended; **#20 merged** (merge commit 265901c, 18:00)
+    after a check of open-course + #20 (0 errors, 0 broken). A new project
+    run for #24 started about 17:40 (issue 13) and is pushing.
+  - **#32 merged** (squash e026fc2, 18:03): pieces for Weeks 8, 9, 10. One
+    conflict (L25 title: the run renamed lifts to revolutions); the L25
+    piece's labels and feedback now say revolutions; two piece checks
+    updated to the decks' new wording (L25 `\(1/b = -7.22\)`, L27
+    `\(r_i/t \ge 10\)`). check_week08/09/10 0 mismatches, browser tests pass.
+  - **#33 open (draft)**, head `campaign-17/part-6`: the vehicle for the
+    rest of this leg (first commit drops the Week 8 known-broken line).
+  - Trial merge of open-course + #19 + #27 + #20 heads (17:58): no
+    conflicts, every check passes, 0 broken; all temporary known-broken
+    lines then match nothing (delete them). Piece branches on that tree:
+    weeks 05-06 and week 07 merge clean; weeks 01-03 conflicts in the L7
+    deck (the run rewrote the photoelasticity slide for the course's own
+    clip); clips-week-07 conflicts in ledger/week-07.csv only.
+  - #19 now embeds both photoelasticity clips itself on the L7 page, each
+    after a question, with the captions sgbaird asked for, and an iframe in
+    the L7 deck. `campaign-17/clips-week-03` is superseded: drop it. After
+    #19 merges, put the page's two players inside closed
+    `<details class="demo-video">` blocks as PATTERN.md says.
+  - Helpers running (18:00): Week 13 pieces (branch
+    `campaign-17/pieces-week-13`, from open-course) and a cold read of
+    Week 2 (report only; the cold-read run's Week 2 findings were lost).
   - Tools for this leg (outside the repo, rebuilt each leg):
     venv /home/runner/venv17 (mkdocs-material, gitbuilding, playwright +
     chromium, numpy, scipy, matplotlib); /home/runner/tools17/check_tree.sh
