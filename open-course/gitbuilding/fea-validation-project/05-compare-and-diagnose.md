@@ -33,7 +33,7 @@ is a hypothesis with an order-of-magnitude estimate attached, not a guess:
    gap? (*h*³ sensitivity: quantify it.)
 2. **Material:** what *E* / strength did you commit, and what fraction of
    bulk does the measurement imply? (Deflection error ∝ 1/*E* directly, 
-   your measured δ is, in effect, a *modulus measurement* of your print.)
+   your measured *y* is, in effect, a *modulus measurement* of your print.)
 3. **Boundary conditions:** compare the measured gap against the BC
    uncertainty band you recorded in the prediction step (full-tab vs.
    clamp-line fixture). Did reality fall inside your band?

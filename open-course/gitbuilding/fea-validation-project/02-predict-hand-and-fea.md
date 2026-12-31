@@ -14,7 +14,7 @@ Using your nominal dimensions and PLA properties (*E* ≈ 2.5-3.5 GPa,
 as-printed parts typically achieve ~60-90 % of bulk strength depending on
 orientation and infill):
 
-- **H-1. Service deflection:** δ = *F L*³/(3 *E I*) at *F* = 19.6 N, using
+- **H-1. Service deflection:** *y* = *F l*³/(3 *E I*) at *F* = 19.6 N, using
   the section at the tab root. If your arm is tapered or cut out, bound it:
   compute with the largest and smallest *I*.
 - **H-2. Peak stress at service load:** σ = *M c* / *I* at the root,
@@ -42,9 +42,9 @@ orientation and infill):
    peak stresses go on the worksheet; converged means < ~5 % change. *An
    unconverged prediction may not be committed.*
 5. **Required BC check:** re-run once with the fixture on the *entire* tab.
-   Record how much δ and peak σ move, that spread is your
+   Record how much *y* and peak σ move, that spread is your
    boundary-condition uncertainty band, brought to test day.
-6. Record: **δ<sub>FEA</sub>** at 19.6 N, **σ<sub>peak,FEA</sub>** and its
+6. Record: **<em>y</em><sub>FEA</sub>** at 19.6 N, **σ<sub>peak,FEA</sub>** and its
    **location** (screenshot), and **F<sub>fail,FEA</sub>** = load scaling
    the peak to your strength value (linear scaling, justified because you
    verified linearity in Activity 7.2).

@@ -11,7 +11,7 @@
 
 With the [digital caliper]{Qty: 1, Cat: tool}, measure and record: arm width,
 arm thickness (three places, FDM thickness wanders), hole diameter, and
-hole-to-tab distance. Recompute your hand δ and σ with the **as-printed**
+hole-to-tab distance. Recompute your hand *y* and σ with the **as-printed**
 dimensions; note thickness enters *I* as *h*³, so a 0.2 mm thin print on a
 6 mm arm is already a ~10 % stiffness error. This corrected hand value rides
 next to the committed one, the commitment does not get edited.

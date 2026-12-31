@@ -11,7 +11,7 @@ in**, and C-4 is committed to your repository, so it cannot be revised after the
 
 1. From the C-1 critical section, predict the bracket's **stiffness** (load
    per unit tip deflection, N/mm) and its **failure load**
-   *P*<sub>fail,hand</sub>.
+   *F*<sub>fail,hand</sub>.
 2. Show the failure criterion you used and *why it applies* to this material
    and mode. Pick the criterion that matches the mode you predicted; a
    mismatched criterion is the most common C-2 error. Each of the three below
@@ -53,7 +53,7 @@ in**, and C-4 is committed to your repository, so it cannot be revised after the
 2. Show your **boundary-condition choice** at the attachment plate with one
    sentence on how well it matches the real screw-clamp grip (fully fixed?
    compliant? contact only on the clamped patch?).
-3. Record *P*<sub>fail,FEA</sub> from the converged model.
+3. Record *F*<sub>fail,FEA</sub> from the converged model.
 
 ## Fabrication
 
@@ -82,8 +82,8 @@ the debrief's best discussion points.
 | Checkpoint | Who | Sealed? |
 |---|---|---|
 | C-1, FBD, load path, critical section, expected mode | each member | no |
-| C-2, hand stiffness + *P*<sub>fail,hand</sub> with justified criterion | team | no |
-| C-3, FEA mesh-refinement + boundary-condition screenshots, *P*<sub>fail,FEA</sub> | team | no |
+| C-2, hand stiffness + *F*<sub>fail,hand</sub> with justified criterion | team | no |
+| C-3, FEA mesh-refinement + boundary-condition screenshots, *F*<sub>fail,FEA</sub> | team | no |
 | C-4, signed failure load / location / mode | each member | **yes** |
 
 ## What this shows

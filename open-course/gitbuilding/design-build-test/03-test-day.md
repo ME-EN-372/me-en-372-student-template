@@ -34,10 +34,10 @@ teams clear in 20-25 minutes.
 
 | Quantity | Value |
 |---|---|
-| *P*<sub>fail,meas</sub> (N) | |
+| *F*<sub>fail,meas</sub> (N) | |
 | Failure location (mark on sketch) | |
 | Failure mode observed | |
-| Strength-to-weight *P*<sub>fail,meas</sub> / *m* (N/g) | |
+| Strength-to-weight *F*<sub>fail,meas</sub> / *m* (N/g) | |
 
 7. Bag and label the broken specimen, the fracture surfaces are evidence
    for the diagnosis step.
@@ -51,7 +51,7 @@ than in silence.
 
 ## What this shows
 
-A load test is a one-sample experiment, and *P*<sub>fail,meas</sub> is a
+A load test is a one-sample experiment, and *F*<sub>fail,meas</sub> is a
 single number containing at least four things that a single test cannot pull
 apart:
 
