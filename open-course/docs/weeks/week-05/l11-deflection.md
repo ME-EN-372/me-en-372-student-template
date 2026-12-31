@@ -91,10 +91,10 @@ downward uniform load as $w = -q$):
 
 | Beam and load | Deflection | Slope |
 |---|---|---|
-| Cantilever, force $F$ at the free end | $y_{\text{tip}} = -\dfrac{F l^3}{3EI}$ | $\theta_{\text{tip}} = -\dfrac{F l^2}{2EI}$ |
-| Cantilever, uniform $q$ | $y_{\text{tip}} = \dfrac{q l^4}{8EI}$ | $\theta_{\text{tip}} = \dfrac{q l^3}{6EI}$ |
-| Simple supports, uniform $q$ | $y_{\text{mid}} = \dfrac{5 q l^4}{384 EI}$ | $\theta_A = \dfrac{q l^3}{24EI}$ |
-| Simple supports, force $F$ at midspan | $y_{\text{mid}} = -\dfrac{F l^3}{48EI}$ | $\theta_A = -\dfrac{F l^2}{16EI}$ |
+| Cantilever, force $F$ at the free end | $y_{\max} = -\dfrac{F l^3}{3EI}$ | $\theta_{\text{tip}} = -\dfrac{F l^2}{2EI}$ |
+| Cantilever, uniform $q$ | $y_{\max} = \dfrac{q l^4}{8EI}$ | $\theta_{\text{tip}} = \dfrac{q l^3}{6EI}$ |
+| Simple supports, uniform $q$ | $y_{\max} = \dfrac{5 q l^4}{384 EI}$ | $\theta_A = \dfrac{q l^3}{24EI}$ |
+| Simple supports, force $F$ at midspan | $y_{\max} = -\dfrac{F l^3}{48EI}$ | $\theta_A = -\dfrac{F l^2}{16EI}$ |
 
 **Choosing the method.** Integrate when you need the whole curve $y(x)$ or
 when no table case matches the load. Superpose when the table cases build the
@@ -144,7 +144,7 @@ follow the deflected shape.
 5. $I = \dfrac{\pi d^4}{64} = \dfrac{\pi (40\ \text{mm})^4}{64} = 125\,664\ \text{mm}^4$,
    and $EI = (207\,000\ \text{MPa})(125\,664\ \text{mm}^4) = 2.601 \times 10^{10}\ \text{N mm}^2$.
 6. At midspan, $x = l/2$:
-   $y_{\text{mid}} = \dfrac{5 q l^4}{384 EI} = \dfrac{5(-4.0)(500)^4}{384\,(2.601 \times 10^{10})} = -0.125\ \text{mm}$.
+   $y_{\max} = \dfrac{5 q l^4}{384 EI} = \dfrac{5(-4.0)(500)^4}{384\,(2.601 \times 10^{10})} = -0.125\ \text{mm}$.
 7. At bearing A, $x = 0$:
    $\theta_A = \dfrac{C_1}{EI} = \dfrac{q l^3}{24 EI} = \dfrac{(-4.0)(500)^3}{24\,(2.601 \times 10^{10})} = -8.01 \times 10^{-4}\ \text{rad}$,
    and $+8.01 \times 10^{-4}$ rad at B.
@@ -231,10 +231,10 @@ for a beam on simple supports? Why does $M = 0$ at a pin not help?
 | Moment-curvature, Eq. (4-12) | $\dfrac{d^2y}{dx^2} = \dfrac{M}{EI}$ | deflection from $M(x)$ by integrating twice | linear elastic, small slopes, slender beam |
 | Slope | $\theta = \dfrac{dy}{dx}$ | tilt at a bearing or gear | same |
 | Superposition, §4-5 | $y = y_1 + y_2 + \cdots$ | adding Table A-9 cases | same, with the same supports in every case |
-| Cantilever, end force | $y_{\text{tip}} = -\dfrac{F l^3}{3EI}$ | tip deflection | Table A-9; $F$ downward |
-| Cantilever, uniform load | $y_{\text{tip}} = \dfrac{q l^4}{8EI}$ | tip deflection | Table A-9; $q < 0$ downward |
-| Simple supports, uniform load | $y_{\text{mid}} = \dfrac{5 q l^4}{384 EI}$, $\theta_A = \dfrac{q l^3}{24EI}$ | sag and end slope | Table A-9; $q < 0$ downward |
-| Simple supports, center force | $y_{\text{mid}} = -\dfrac{F l^3}{48EI}$ | sag at midspan | Table A-9; $F$ downward |
+| Cantilever, end force | $y_{\max} = -\dfrac{F l^3}{3EI}$ | tip deflection | Table A-9; $F$ downward |
+| Cantilever, uniform load | $y_{\max} = \dfrac{q l^4}{8EI}$ | tip deflection | Table A-9; $q < 0$ downward |
+| Simple supports, uniform load | $y_{\max} = \dfrac{5 q l^4}{384 EI}$, $\theta_A = \dfrac{q l^3}{24EI}$ | sag and end slope | Table A-9; $q < 0$ downward |
+| Simple supports, center force | $y_{\max} = -\dfrac{F l^3}{48EI}$ | sag at midspan | Table A-9; $F$ downward |
 
 Symbols: $y$ deflection (mm, positive up), $\theta$ slope (rad), $M$ bending
 moment (N mm), $E$ modulus of elasticity (MPa), $I$ second moment of area

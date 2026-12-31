@@ -65,7 +65,7 @@ $\sigma' = \sqrt{\sigma_A^2 - \sigma_A\sigma_B + \sigma_B^2}$ in plane stress
 ([Eq. (5-13)][E5-13], p. 263).
 
 **Yield in shear.** In pure shear, $\sigma_1 = \tau$ and $\sigma_3 = -\tau$.
-MSS predicts yielding at $S_{sy} = 0.5\,S_y$, DE at
+MSS predicts yielding at $S_{sy} = 0.500\,S_y$, DE at
 $S_{sy} = 0.577\,S_y$ ([Eq. (5-21)][E5-21], p. 264); their ratio,
 $2/\sqrt{3} = 1.155$, is the largest disagreement between the theories.
 
@@ -208,7 +208,7 @@ the 3.59 that DE gives for 12 mm?
 |---|---|---|---|
 | Maximum shear stress | $n = \dfrac{S_y}{\sigma_1 - \sigma_3}$ | factor of safety against yielding, conservative | ductile, principal stresses ordered, zero included |
 | Distortion energy | $n = \dfrac{S_y}{\sigma'}$, $\sigma' = \sqrt{\sigma_A^2 - \sigma_A\sigma_B + \sigma_B^2}$ | factor of safety against yielding, best estimate | ductile, plane stress for this form |
-| Shear yield strength | $S_{sy} = 0.5\,S_y$ (MSS), $0.577\,S_y$ (DE) | yield in pure shear | ductile |
+| Shear yield strength | $S_{sy} = 0.500\,S_y$ (MSS), $0.577\,S_y$ (DE) | yield in pure shear | ductile |
 | Thin-walled cylinder | $\sigma_t = \dfrac{p\, d_i}{2t}$, $\sigma_l = \dfrac{p\, d_i}{4t}$ | wall stresses from internal pressure | wall thin compared with the radius, closed ends for $\sigma_l$ |
 
 <!-- shigley-links -->
