@@ -226,6 +226,36 @@ finished and checked.
     #20); L15's ruler widget script is dead code; Week 5 wrote its own
     number reader (engine now reads "2.44e-9", 267c71b).
 
+- Leg 3 (2026-12-31, from 17:38 UTC, ends 22:53 UTC; the action counts
+  it as leg 1 of 28 because sgbaird restarted the campaign after legs 1 and
+  2 used up the seat's 5-hour limit). Steering at 17:37: at most two helper
+  agents at a time; push STATE.md after each finished piece; #22 (draft) is
+  to be reviewed as ready; leave #24 alone until marked ready; check that a
+  run has ended before merging its branch.
+  - Runs at 17:40: #21, #22, #23, #26 ended (success); #19, #20, #27 still
+    running (started 13:02); #24's restarted run failed at 15:51.
+  - Merged-tree check (open-course + #21 + #22 + #23 + #26 + part-3):
+    checker 0 errors, every check script passes, full build 0 broken.
+    Merging #21 alone breaks 14 links: the as-taught week pages (1, 3, 5,
+    8, 11, 12, 13) link `lab/index.md` and `lab-N-model-writeup.md`, which
+    #21 replaces with `lab-N.md`. Three wildcard lines in
+    known-broken-links.txt (added in #30) cover them until #19, #27 and #20
+    merge; delete them then (the build warns).
+  - **#30 merged** (squash bdfb1d6, 17:46): engine fixes, resume note,
+    test_resume.py, the three temporary known-broken lines.
+  - **#21, #22, #23, #26 merged** (merge commits 2ef3b6a, 375813b, 22cd4cb,
+    60b4c5d, 17:47) with the app token at the heads checked.
+  - **#31 merged** (squash f983178, 17:50): pieces for Weeks 11, 12, 14, 15
+    from the leg-2 staging branches (merged clean); check_week11/12/14/15
+    0 mismatches, test_week11/12/14/15_pieces.py all pass, build 0 broken.
+  - **#32 open (draft)**, head `campaign-17/part-5`: the vehicle for the
+    rest of this leg (the job token cannot open a PR). First commit drops
+    four known-broken lines that match nothing.
+  - Tools for this leg (outside the repo, rebuilt each leg):
+    venv /home/runner/venv17 (mkdocs-material, gitbuilding, playwright +
+    chromium, numpy, scipy, matplotlib); /home/runner/tools17/check_tree.sh
+    <worktree> runs the checker, every check_*.py and the full build.
+
 ## Next (leg 3, in order; rewritten at the end of leg 2)
 
 Credentials: the app token (`gh` default, and the token in the remote URL)
