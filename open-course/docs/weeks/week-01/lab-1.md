@@ -66,16 +66,20 @@ moment at the section and $c = t/2 = 3$ mm (symbols as on the
   $M = 9000$ N mm and the net section is $b - 12 = 28$ mm wide, with
   $I_\text{net} = 504$ mm⁴, so the nominal stress is
 
-  $$\sigma_\text{nom} = \frac{Mc}{I_\text{net}} = \frac{(9000\ \text{N mm})(3\ \text{mm})}{504\ \text{mm}^4} = 53.6\ \text{MPa}$$
+  $$\sigma_0 = \frac{Mc}{I_\text{net}} = \frac{(9000\ \text{N mm})(3\ \text{mm})}{504\ \text{mm}^4} = 53.6\ \text{MPa}$$
 
   The hole raises the stress at its edge above this by the stress
   concentration factor $K_t$ ([Shigley §3-13, p. 136][S3-13]). The model
-  measures it: $K_t$ is the stress at point 1 divided by 53.6 MPa.
+  measures it: $K_t$ is the stress at point 1 divided by 53.6 MPa. Shigley
+  charts $K_t$ for this part, a rectangular bar with a transverse hole in
+  bending, against the same net-section stress, in
+  [Table A-15, p. 1060][TA-15]; reading it is optional, and it gives point 1
+  a check that does not come from the model.
 
-- **Point 3**, the deflection of the loaded end of a plain cantilever (no
-  hole):
+- **Point 3**, the deflection $y$ of the loaded end of a plain cantilever (no
+  hole); it is downward, so $y$ is negative:
 
-  $$\delta = \frac{Fl^3}{3EI} = \frac{(100\ \text{N})(120\ \text{mm})^3}{3(200\,000\ \text{MPa})(720\ \text{mm}^4)} = 0.400\ \text{mm}$$
+  $$y = -\frac{Fl^3}{3EI} = -\frac{(100\ \text{N})(120\ \text{mm})^3}{3(200\,000\ \text{MPa})(720\ \text{mm}^4)} = -0.400\ \text{mm}$$
 
 - **The support.** The section at the wall carries $M = Fl = 12\,000$ N mm,
   a nominal bending stress of 50.0 MPa.
@@ -141,7 +145,8 @@ criteria:
   rigid wall at a perfectly sharp corner, where a real bracket has a weld or
   a radius, and it spreads the load evenly over the end face. The hole is
   modeled as it would be made.
-- **Independent of the mesh, if your pair ran step 10.** A number that keeps
+- **Independent of the mesh, if your pair ran the optional refinement (step 10
+  here, step 18 in the tutorial).** A number that keeps
   growing as the elements get smaller belongs to the mesh; say which of point 1
   and the plot's largest stress settled.
 
@@ -149,17 +154,20 @@ The points are for the place you choose and the reasons you give.
 
 ## Deliverable (required)
 
-Each student hands in their own, due the day of the lab; the time is listed
-in the [course schedule](../../course/course-schedule.md#week-1). There is no
+Each student hands in their own, due the day of the lab at the time listed
+on the [Week 1 page](index.md). There is no
 report for Lab 1: reports start with [Lab 2](../week-02/lab-2.md), in the
 [lab report format](../../labs/lab-writeup-rubric.md).
 
-- **`labs/lab-01/results-<netid>.md`** in your own course repository,
+- **`labs/lab-01/results-<netid>.md`** in your own course repository (if the
+  folder's README says nothing has to go there, this page replaces it),
   committed in the session, with: the stress at point 1 and where you read
   it, the stress at point 2 and the deflection at point 3, each with its
   unit; the largest stress on the plot and where it sits; and your sentences
   on the decision. If you ran step 10, add what point 1 and the largest
-  stress read on the refined mesh (optional).
+  stress read on the refined mesh (optional). End with one line on AI use:
+  what you asked an AI tool and what you used, or "None", as the
+  [AI-use policy](../../course/ai-use-policy.md) asks of lab work.
 - **The Lab 1 submission**, where the course collects assignments (Canvas at
   BYU): the link to your course repository, and the same numbers and
   sentences.
@@ -175,3 +183,4 @@ report for Lab 1: reports start with [Lab 2](../week-02/lab-2.md), in the
 [S3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4
 [S3-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4
 [TA-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]
+[TA-15]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]

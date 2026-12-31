@@ -128,7 +128,7 @@ the reasons.
 One report per pair in the [lab report format](../../labs/lab-writeup-rubric.md),
 as a PDF. Each partner uploads it with their own Workbench archive to the
 `labs/lab-12/` folder of their course repository and submits the link to that
-folder. The report is due in the week after the lab; the day and time are
+folder. If the folder's README asks for the Fall 2026 screenshots, this report replaces them. The report is due in the week after the lab; the day and time are
 listed on the [Week 13 page](../week-13/index.md). The report contains:
 
 - **Hand calculations:** H-1 to H-4 typed as equations, with units.

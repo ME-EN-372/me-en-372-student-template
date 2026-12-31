@@ -175,7 +175,7 @@ second("the corner climbs at every refinement", all(a < b for a, b in zip(corner
 tau_32 = 16 * T / (math.pi * D**3)
 check("32 mm section (MPa)", KEY, "section carries only 9.33 MPa", 9.33, tau_32, 2)
 second("32 mm section by the cube of the diameter ratio", tau_nom * (d / D) ** 3, tau_32)
-check("torque typed as 60 (MPa)", KEY, r"$\tau_\text{nom} = 0.0196$ MPa", 0.0196, 16 * 60 / (math.pi * d**3), 4)
+check("torque typed as 60 (MPa)", KEY, r"$\tau_0 = 0.0196$ MPa", 0.0196, 16 * 60 / (math.pi * d**3), 4)
 check("3 mm low against converged (%)", KEY, "2.31 in Ansys, low by 7 percent", -7, pct(ANSYS[3.0], ANSYS[0.20]), 0)
 
 

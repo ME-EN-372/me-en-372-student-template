@@ -39,11 +39,11 @@ for $q$, not the 460 MPa in Ansys's material library; the stresses do not
 depend on it).
 
 - **H-1.** The nominal shear stress in the 25 mm section,
-  $\tau_\text{nom} = 16T/(\pi d^3)$ ([Shigley §3-12, p. 126][S3-12]), worked on
+  $\tau_0 = 16T/(\pi d^3)$ ([Shigley §3-12, p. 126][S3-12]), worked on
   the full section as if the keyseat were not there. The table's factor is
   defined against this nominal.
 - **H-2.** The table's prediction of the peak at the fillet,
-  $\tau_\max = K_{ts}\,\tau_\text{nom}$, with $K_{ts}$ for an end-milled keyseat
+  $\tau_\max = K_{ts}\,\tau_0$, with $K_{ts}$ for an end-milled keyseat
   in torsion at $r/d = 0.02$ from the table of first estimates in
   [§7-4, p. 392][S7-4].
 - **H-3.** The fatigue stress-concentration factor
@@ -79,7 +79,7 @@ depend on it).
    0.20 and 0.133 mm, a ratio of 1.5), and record the scoped peak, where it sits
    and the element count each time.** A peak at a fillet climbs as the mesh is
    refined, and a constant ratio makes the successive changes comparable.
-7. **Compute $K_{ts} = \tau_\max / \tau_\text{nom}$ from the finest mesh's peak
+7. **Compute $K_{ts} = \tau_\max / \tau_0$ from the finest mesh's peak
    and your H-1 nominal.** The table divides by the gross-section nominal, so
    any other nominal makes your number incomparable with it.
 8. **Make the decision below and record it.** A factor read from a model is
@@ -122,12 +122,12 @@ assistant at the start of the session.
 One report per pair, written together in the
 [lab report format](../../labs/lab-writeup-rubric.md), as a PDF. Each partner
 uploads it with their own Workbench archive to the `labs/lab-08/` folder of
-their course repository and submits the link to that folder. The report is due
-in the week after the lab; the day and time are listed on the
+their course repository and submits the link to that folder. If the folder's README asks for the Fall 2026 screenshots, this report replaces them. The
+report is due in the week after the lab; the day and time are listed on the
 [Week 9 page](../week-09/index.md). The report contains:
 
 - **Hand calculations:** H-1 to H-3 typed as equations, with units.
-- **Table 1:** $\tau_\text{nom}$, the table's peak (H-2) and the model's scoped
+- **Table 1:** $\tau_0$, the table's peak (H-2) and the model's scoped
   peak on the finest mesh, the $K_{ts}$ from each, and the percent difference
   with the table's value as the reference. Table 1 and Figure 1 may come from
   either partner's model.

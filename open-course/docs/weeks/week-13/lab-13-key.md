@@ -121,8 +121,8 @@ readable, and an explanation that says:
 ## The optional bowed beam, for reference
 
 For a pinned beam with a half-sine bow $a_0 = 2$ mm, the added sideways
-deflection at mid-length is close to
-$\delta = a_0 \dfrac{P/P_\text{cr}}{1 - P/P_\text{cr}}$: 0.47 mm at 1000 N,
+deflection at mid-length (in $x$) is close to
+$a_0 \dfrac{P/P_\text{cr}}{1 - P/P_\text{cr}}$: 0.47 mm at 1000 N,
 2.63 mm at 3000 N and 11.5 mm at 4500 N with $P_\text{cr} = 5285$ N. It
 passes 10 mm at $P/P_\text{cr} = 5/6$, about 4400 N, and grows without limit as
 $P$ approaches $P_\text{cr}$. CalculiX with large deflection on (the script's

@@ -58,16 +58,15 @@ $$
 
 **H-3.** The von Mises stress at the hub bore, with $\sigma_r = -p$ there
 ([§5-5, p. 261][S5-5]), and the factor of safety $n = S_y/\sigma'$ against a
-yield strength $S_y = 420$ MPa, a stated value for a quenched and tempered
-alloy steel:
+yield strength $S_y = 420$ MPa, a value stated for this lab:
 
 $$
 \sigma' = \sqrt{\sigma_t^2 - \sigma_t \sigma_r + \sigma_r^2}
 $$
 
 **H-4 (optional).** The torque the fit can carry before it slips, if the
-pressure were uniform, with a friction coefficient $\mu = 0.2$:
-$T = \mu F_n R$.
+pressure were uniform, with a friction coefficient $f = 0.2$:
+$T = f F_n R$.
 
 ## What you do, and why
 
@@ -96,7 +95,7 @@ The press fit (about 30 minutes):
    long, and a hub from radius 25.00 to 50 mm, 40 mm long, centered on it.**
    The 0.05 mm overlap of the two bodies is the interference. The contact
    solution pushes them apart, and the pressure that takes is the fit's.
-5. **Make the shaft-to-hub contact frictional, $\mu = 0.2$, and keep the
+5. **Make the shaft-to-hub contact frictional, $f = 0.2$, and keep the
    drawn overlap (never "adjust to touch").** Adjusting to touch moves the
    surfaces until they just meet, which deletes the interference and gives a
    pressure near zero. Friction lets the interface slip where the real one
@@ -147,8 +146,9 @@ give.
 One report per pair, written together in the
 [lab report format](../../labs/lab-writeup-rubric.md), as a PDF. Each partner
 uploads it with their own Workbench archive to the `labs/lab-11/` folder of
-their course repository and submits the link to that folder. The report is due
-in the week after the lab; the day and time are listed on the
+their course repository and submits the link to that folder. If the folder's
+README describes the Fall 2026 gear-pair lab, this report replaces it. The
+report is due in the week after the lab; the day and time are listed on the
 [Week 12 page](../week-12/index.md). The report contains:
 
 - **Hand calculations:** H-1 to H-3 typed as equations, with units.

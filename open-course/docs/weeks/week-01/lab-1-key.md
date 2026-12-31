@@ -10,7 +10,7 @@ $E = 200$ GPa, $\nu = 0.30$.
 | Quantity | Hand | Accept | CalculiX, independent check |
 |---|---:|---:|---:|
 | Point 2: von Mises stress, top face, 75 mm from the support | 18.8 MPa | 17.5 to 20.0 MPa | 18.8 MPa |
-| Point 1: von Mises stress at the flank of the hole, top face | 53.6 MPa nominal, times $K_t$ | 70 to 90 MPa | 80.7 MPa ($K_t = 1.51$) |
+| Point 1: von Mises stress at the flank of the hole, top face | 53.6 MPa nominal, times $K_t$ | 60 to 90 MPa | 80.7 MPa ($K_t = 1.51$) |
 | Point 3: deflection of the loaded end | 0.400 mm (0.421 mm with the hole) | 0.40 to 0.43 mm | 0.426 mm |
 | Largest stress on the fixed end face | no finite value (nominal 50.0 MPa) | not graded as a number; it rises with every refinement | 39.0 to 86.9 MPa, climbing |
 
@@ -35,8 +35,8 @@ passes point 1.
    $\sigma = \dfrac{(4500)(3)}{720} = 18.8\ \text{MPa}$.
 3. Point 1: $M = (100)(90) = 9000\ \text{N mm}$ on the net section,
    $I_\text{net} = \dfrac{(28)(6)^3}{12} = 504\ \text{mm}^4$, so
-   $\sigma_\text{nom} = \dfrac{(9000)(3)}{504} = 53.6\ \text{MPa}$.
-4. Point 3: $\delta = \dfrac{(100)(120)^3}{3(200\,000)(720)} = 0.400\ \text{mm}$.
+   $\sigma_0 = \dfrac{(9000)(3)}{504} = 53.6\ \text{MPa}$.
+4. Point 3: $y = -\dfrac{(100)(120)^3}{3(200\,000)(720)} = -0.400\ \text{mm}$, downward.
    Beam theory with the hole's narrower section over its 12 mm gives
    0.421 mm, and transverse shear adds 0.0008 mm.
 5. Support: $M = (100)(120) = 12\,000\ \text{N mm}$ and
@@ -47,7 +47,13 @@ stress concentration factor of 1.7 to 1.9 for a hole in a wide plate in bending
 and applied it to the net-section stress. Here the hole is three tenths of the
 plate's width, and a finite width lowers $K_t$ measured against the net
 section. CalculiX converges to 80.7 MPa, $K_t = 1.51$, and its
-coarsest mesh reads 72.0 MPa. Grade point 1 against **70 to 90 MPa**.
+coarsest mesh reads 72.0 MPa. Grade point 1 against **60 to 90 MPa**: no
+Ansys run was recorded, so the floor leaves room below CalculiX's coarsest
+reading for a default Ansys mesh with fewer elements around the hole, while
+the errors below (the side facing the support, a load in the plate's plane,
+a unit slip) all read far outside it. Shigley's chart for a rectangular bar
+with a transverse hole in bending ([Table A-15, p. 1060][TA-15]) uses the
+same net-section stress; this key has not read a value off it.
 
 **Why point 3 reads 7 percent high.** The hand formula is for a plain plate.
 The hole removes 30 percent of the section over 12 mm where the moment is
@@ -90,11 +96,11 @@ the fixed end reported as the bracket's stress.
 
 ## Grading notes
 
-- In Fall 2026 the instructor graded Lab 1 for completion: the results file
-  anywhere in the repository plus the submission earned full credit. The
-  handout's scoring table grades accuracy against the ranges above, which
-  catches a model set up wrongly before Lab 2 depends on it; either is
-  reasonable for a first lab.
+- Grade for accuracy against the ranges above, as the handout says: it
+  catches a model set up wrongly before Lab 2 depends on it. In Fall 2026 the
+  instructor graded Lab 1 for completion (the results file anywhere in the
+  repository plus the submission earned full credit); an instructor who keeps
+  that should say so to the class.
 - A student who misses the session works through the
   [tutorial](../../lab-01-fea-onboarding/index.html) alone and submits; Fall
   2026 allowed a week.
@@ -123,3 +129,6 @@ the fixed end reported as the bracket's stress.
   local drive, which is wiped; save to the network home directory.
 - **The start file will not import.** The browser saved it as text; download
   it again with the raw-file button.
+
+<!-- shigley-links -->
+[TA-15]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]

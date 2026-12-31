@@ -37,4 +37,5 @@
     again, then **File → Archive**, tick every box, and save the `.wbpz`.
 19. In your course repository, open `labs/lab-12/`, **Add file → Upload files**,
     pick the `.wbpz`, and **Commit changes**. The report goes in the same folder
-    when it is written.
+    when it is written. If the folder's README asks for the Fall 2026
+    screenshot, the report replaces it.

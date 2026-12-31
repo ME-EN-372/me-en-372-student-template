@@ -105,7 +105,7 @@ check("hub length l (mm)", LAB, r"length $l = 40$ mm", 40, l, 0)
 check("interface radius R (mm)", LAB, r"interface radius $R = 25$ mm", 25, R, 0)
 check("radial interference (mm)", LAB, r"interference $\delta = 0.05$ mm", 0.05, delta, 2)
 check("yield strength (MPa)", LAB, r"$S_y = 420$ MPa", 420, Sy, 0)
-check("friction coefficient", LAB, r"coefficient $\mu = 0.2$", 0.2, mu, 1)
+check("friction coefficient", LAB, r"coefficient $f = 0.2$", 0.2, mu, 1)
 check("pressure in step 2 (MPa)", LAB, "Apply 40 MPa to the bore edge", 40, pi_, 0)
 check("cylinder wall in step 1 (mm)", LAB, "a 30 by 50 mm rectangle", 30, ro_c - ri, 0)
 check("drawn shaft radius in step 4 (mm)", LAB, "a shaft drawn at radius 25.05 mm",
@@ -241,6 +241,17 @@ ANSYS = dict(mid=151.9, at2=179.4, F=1020, hoop=274, vm=370, peak25=406, peak125
 one, ends, midr, cyl1 = CCX["oneend"], CCX["ends"], CCX["mid25"], CCX["cyl1"]
 pct = lambda a, b: (a / b - 1) * 100
 GRADED = ("mid", "at2", "F", "hoop", "vm")
+
+# The key's note on the end-face peak, both programs held the same way
+for v, k in ((646, "peak25"), (783, "peak125")):
+    check(f"note: CalculiX both ends, {k} (MPa)", KEY, "with both shaft ends held, CalculiX reads about 1.6 times Ansys (646 and", v, ends[k], 0) if v == 646 else \
+    check(f"note: CalculiX both ends, {k} (MPa)", KEY, "783 MPa against 406 and 497 MPa", v, ends[k], 0)
+check("note: Ansys peak at 0.25 mm (MPa)", KEY, "783 MPa against 406 and 497 MPa", 406, ANSYS["peak25"], 0)
+check("note: Ansys peak at 0.125 mm (MPa)", KEY, "783 MPa against 406 and 497 MPa", 497, ANSYS["peak125"], 0)
+check("note: the ratio, about 1.6", KEY, "with both shaft ends held, CalculiX reads about 1.6 times Ansys", 1.6,
+      0.5 * (ends["peak25"] / ANSYS["peak25"] + ends["peak125"] / ANSYS["peak125"]), 1)
+check("note: CalculiX one end, 0.25 mm (MPa)", KEY, "reads 408 and 494 MPa", 408, one["peak25"], 0)
+check("note: CalculiX one end, 0.125 mm (MPa)", KEY, "reads 408 and 494 MPa", 494, one["peak125"], 0)
 
 # The tables, cell by cell.
 for name, hand, k, dec in [("Hoop stress at the bore", "91.3", "hoop_i", 2),

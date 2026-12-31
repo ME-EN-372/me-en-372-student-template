@@ -24,14 +24,14 @@ the fillet is refined the two solvers agree within about 1 percent.
 
 | Quantity | Hand | Ansys Workbench, Fall 2026 | CalculiX |
 |---|---:|---:|---:|
-| Nominal shear stress on the 25 mm section, $\tau_\text{nom}$ | 19.56 MPa | within 0.05 percent, away from the keyseat | 19.57 MPa between the step and the keyseat |
+| Nominal shear stress on the 25 mm section, $\tau_0$ | 19.56 MPa | within 0.05 percent, away from the keyseat | 19.57 MPa between the step and the keyseat |
 | $K_{ts}$ | 3.0 (table) | 2.49 | 2.45 to 2.49 |
 | Peak at the fillet | 58.7 MPa (table) | 48.72 MPa | 47.95 to 48.71 MPa |
 | $K_{fs}$ with $q = 0.7$ | 2.40 (table) | 2.04 | 2.02 to 2.04 |
 
 **Hand values.**
 
-1. $\tau_\text{nom} = \dfrac{16T}{\pi d^3} = \dfrac{16(60\,000\ \text{N mm})}{\pi (25\ \text{mm})^3} = 19.56\ \text{MPa}$
+1. $\tau_0 = \dfrac{16T}{\pi d^3} = \dfrac{16(60\,000\ \text{N mm})}{\pi (25\ \text{mm})^3} = 19.56\ \text{MPa}$
 2. Table of first estimates (§7-4): $K_{ts} = 3.0$ for an end-milled keyseat in torsion at
    $r/d = 0.02$, so $\tau_\max = 3.0(19.56) = 58.7$ MPa.
 3. Notch sensitivity in shear from the chart in §6-10 at $r = 0.5$ mm and
@@ -119,7 +119,7 @@ the table (above).
   [Lab 5](../week-05/lab-5.md) did not. The supports are quiet (the 32 mm
   section carries only 9.33 MPa), but they are not the comparison either.
 - **The torque typed as 60 instead of 60 000 N mm:** every stress a thousand
-  times too small, $\tau_\text{nom} = 0.0196$ MPa.
+  times too small, $\tau_0 = 0.0196$ MPa.
 - **Stopping at the 3 mm mesh:** 2.31 in Ansys, low by 7 percent, and the peak
   may not even be on the fillet.
 - **Treating agreement with the table as the goal.** A converged model is the

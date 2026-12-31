@@ -5,7 +5,7 @@ $E = 200$ GPa and $\nu = 0.3$. The cylinder: $r_i = 50$ mm, $r_o = 80$ mm,
 50 mm long, $p_i = 40$ MPa on the bore, both end edges held axially. The press
 fit: a solid shaft drawn at radius 25.05 mm and 60 mm long, in a hub from
 radius 25.00 mm to $r_o = 50$ mm and $l = 40$ mm long, so $R = 25$ mm and
-$\delta = 0.05$ mm; frictional contact, $\mu = 0.2$.
+$\delta = 0.05$ mm; frictional contact, $f = 0.2$.
 
 ## Reference numbers
 
@@ -24,14 +24,18 @@ $\delta = 0.05$ mm; frictional contact, $\mu = 0.2$.
 | Von Mises stress at the hub bore, mid-length | 350 MPa | 370 MPa | 371 MPa | 362 MPa |
 | Peak at the hub end face, 0.25 then 0.125 mm contact mesh | | 406, 497 MPa | 646, 783 MPa | 408, 494 MPa |
 
-The Ansys values are the course's Fall 2026 reference runs. The CalculiX
+The Ansys values are the course's Fall 2026 reference runs of this model. The
+Fall 2026 class ran a different Lab 11, a gear pair and a slider-crank, so no
+class results exist for this one. The CalculiX
 values come from
 [ccx_lab11_cylinder_pressfit.py](../../labs/checks/ccx_lab11_cylinder_pressfit.py):
 quadratic axisymmetric elements (CAX8) and surface-to-surface penalty contact
 with friction, the pressure taken from the program's contact output as the
 Ansys contact tool reports it. Held the same way, the two programs agree within
-1 percent on every press-fit value except the peak at the end face. There
-CalculiX reads about 1.6 times Ansys, and in both programs the peak grows by
+1 percent on every press-fit value except the peak at the end face. There,
+with both shaft ends held, CalculiX reads about 1.6 times Ansys (646 and
+783 MPa against 406 and 497 MPa); held at one end, as the handout asks, it
+reads 408 and 494 MPa. In both programs the peak grows by
 21 to 22 percent from the 0.25 to the 0.125 mm mesh: at a sharp corner the
 peak belongs to the contact formulation and the mesh, not to the fit.
 [check_lab11.py](../../labs/checks/check_lab11.py) recomputes every hand value

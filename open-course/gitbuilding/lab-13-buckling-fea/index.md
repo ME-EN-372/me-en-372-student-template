@@ -58,7 +58,7 @@ _Drag to rotate, scroll to zoom. For Ansys, use the STEP file, not the preview m
 
 1. [.](01-pinned-at-both-ends.md){step}
 2. [.](02-fixed-free-and-the-mesh-check.md){step}
-3. [.](03-upload-report-and-submit.md){step}
-4. [.](04-optional-the-beam-with-a-bow.md){step}
+3. [.](03-optional-the-beam-with-a-bow.md){step}
+4. [.](04-upload-report-and-submit.md){step}
 5. [.](05-record-your-data.md){step}
 6. [.](06-what-to-hand-in.md){step}

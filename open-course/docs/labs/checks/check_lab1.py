@@ -77,7 +77,7 @@ check("net width (mm)", LAB, r"$b - 12 = 28$ mm wide", 28, b - d_hole, 0)
 check("I_net (mm^4)", LAB, r"$I_\text{net} = 504$ mm⁴", 504, I_net, 0)
 check("sigma_nom at point 1 (MPa)", LAB, r"{504\ \text{mm}^4} = 53.6\ \text{MPa}$$", 53.6, sig_nom, 1)
 check("K_t divisor (MPa)", LAB, "is the stress at point 1 divided by 53.6 MPa", 53.6, sig_nom, 1)
-check("delta at point 3 (mm)", LAB, r"(720\ \text{mm}^4)} = 0.400\ \text{mm}$$", 0.400, delta, 3)
+check("y at point 3 (mm, downward)", LAB, r"(720\ \text{mm}^4)} = -0.400\ \text{mm}$$", 0.400, delta, 3)
 check("M at the support (N mm)", LAB, r"$M = Fl = 12\,000$ N mm", 12000, M0, 0)
 check("sigma at the support (MPa)", LAB, "a nominal bending stress of 50.0 MPa", 50.0, sig0, 1)
 
@@ -92,7 +92,7 @@ check("key 2: sigma at point 2 (MPa)", KEY, r"{720} = 18.8\ \text{MPa}$", 18.8, 
 check("key 3: M at point 1 (N mm)", KEY, r"$M = (100)(90) = 9000\ \text{N mm}$", 9000, M1, 0)
 check("key 3: I_net (mm^4)", KEY, r"{12} = 504\ \text{mm}^4$", 504, I_net, 0)
 check("key 3: sigma_nom (MPa)", KEY, r"{504} = 53.6\ \text{MPa}$", 53.6, sig_nom, 1)
-check("key 4: delta (mm)", KEY, r"{3(200\,000)(720)} = 0.400\ \text{mm}$", 0.400, delta, 3)
+check("key 4: y (mm, downward)", KEY, r"{3(200\,000)(720)} = -0.400\ \text{mm}$", 0.400, delta, 3)
 check("key 5: M at the support (N mm)", KEY, r"= 12\,000\ \text{N mm}$ and", 12000, M0, 0)
 check("key 5: sigma at the support (MPa)", KEY, r"{720} = 50.0\ \text{MPa}$", 50.0, sig0, 1)
 check("key decision: nominal at the hole (MPa)", KEY, "net-section stress, 53.6 MPa", 53.6, sig_nom, 1)
@@ -117,6 +117,7 @@ check("key: hole as a fraction of width (tenths)", KEY, "the hole is three tenth
 for text in ("a point 2 reading outside 17.5 to", "point 2 from 17.5 to 20.0 MPa, point 3 from 0.40 to 0.43 mm"):
     check(f"handout prints the range: {text[:34]}", LAB, text, 1, 1, 0)
 second("point 2 range holds the hand value", float(17.5 <= sig2 <= 20.0), 1.0)
+check("key: point 1 range in the table", KEY, "| 53.6 MPa nominal, times $K_t$ | 60 to 90 MPa |", 1, 1, 0)
 second("point 3 range holds the hand values, plain and with the hole",
        float(0.40 <= round(delta, 3) <= 0.43 and 0.40 <= delta_hole <= 0.43), 1.0)
 
@@ -129,6 +130,8 @@ CCX_SIDE_FINE = 11.26                      # MPa, the side facing the support
 CCX_NODES = [2233, 194600]                 # coarsest and finest meshes
 CCX_RIM_ANGLE = [90.0, 96.4, 92.8, 91.4]   # deg from the axis, largest stress on the hole's top edge
 ccx_p1, ccx_p3 = CCX_P1[-1], 0.4262
+second("point 1 range holds CalculiX on every mesh", float(60 <= min(CCX_P1) and max(CCX_P1) <= 90), 1.0)
+second("point 1 range excludes the side facing the support", float(CCX_SIDE_FINE < 60), 1.0)
 check("key: step 10, fixed face from (MPa)", KEY, "70.9 to 86.9 MPa, 23 percent, and passes point 1", 70.9, CCX_WALL[2], 1)
 check("key: step 10, fixed face to (MPa)", KEY, "70.9 to 86.9 MPa, 23 percent, and passes point 1", 86.9, CCX_WALL[3], 1)
 check("key: step 10, fixed face rise (percent)", KEY, "70.9 to 86.9 MPa, 23 percent", 23,
