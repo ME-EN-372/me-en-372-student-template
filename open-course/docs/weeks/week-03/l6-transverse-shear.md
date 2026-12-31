@@ -136,8 +136,8 @@ the critical point is.
 
 **Solution.**
 
-1. Each skid puts a point force $P$ on each stringer:
-   $P = \dfrac{(1200\ \text{kg})(9.81\ \text{m/s}^2)}{6} = 1962\ \text{N}$,
+1. Each skid puts a point force $F$ on each stringer:
+   $F = \dfrac{(1200\ \text{kg})(9.81\ \text{m/s}^2)}{6} = 1962\ \text{N}$,
    and each rack beam pushes up with 1962 N.
 2. $V = 1962$ N from each support to the nearer skid and zero between the
    skids. $M$ rises to $(1962\ \text{N})(150\ \text{mm}) = 294\,300\ \text{N mm}$
@@ -156,7 +156,7 @@ the critical point is.
 7. The skids sit close to the supports, so $V$ is the full skid load while
    $M$ stays small. With $e$ the distance from a support to its skid, the
    two checks are equal when
-   $\dfrac{Pe}{Z\,\sigma_{\text{allow}}} = \dfrac{3P}{2A\,\tau_{\text{allow}}}$,
+   $\dfrac{Fe}{Z\,\sigma_{\text{allow}}} = \dfrac{3F}{2A\,\tau_{\text{allow}}}$,
    that is at $e = \dfrac{3 Z \sigma_{\text{allow}}}{2 A \tau_{\text{allow}}} = 253\ \text{mm}$
    from the support.
    With the skids closer than that, shear governs.

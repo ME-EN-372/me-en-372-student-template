@@ -30,7 +30,7 @@ hooks, in tension on the top face and in compression on the bottom face.
 
 **Solution.**
 
-1. Design force on each end: $P = 2(100\ \text{kg})(9.81\ \text{m/s}^2) = 1962\ \text{N}$.
+1. Design force on each end: $F = 2(100\ \text{kg})(9.81\ \text{m/s}^2) = 1962\ \text{N}$.
    By symmetry each hook pushes up with 1962 N.
 2. Between the hooks $V = 0$ and the moment is constant:
    $M = -(1962\ \text{N})(200\ \text{mm}) = -392\,400\ \text{N mm}$. It is
@@ -41,7 +41,7 @@ hooks, in tension on the top face and in compression on the bottom face.
 5. $n = \dfrac{S_y}{\sigma} = \dfrac{520}{255.8} = 2.03$, above 1: **no
    permanent bend**.
 6. At $n = 1.5$: $|M|_{\text{allow}} = \dfrac{S_y Z}{n} = \dfrac{(520)(1534)}{1.5} = 531\,800\ \text{N mm}$,
-   so $P = 531\,800/200 = 2659$ N racked hard. That is twice the static
+   so $F = 531\,800/200 = 2659$ N racked hard. That is twice the static
    weight, so the plate mass is $m = 2659/(2 \times 9.81) = 135.5$ kg per
    side.
 7. The moment, and so the stress, is the same at every section between the
@@ -89,11 +89,11 @@ $n = 2.44$. The solid bar of the same mass would reach 621.8 MPa and yield
 
 **Solution.**
 
-1. Each clamp: $P = \dfrac{(300\ \text{kg})(9.81\ \text{m/s}^2)}{4} = 735.75\ \text{N}$,
+1. Each clamp: $F = \dfrac{(300\ \text{kg})(9.81\ \text{m/s}^2)}{4} = 735.75\ \text{N}$,
    at 200 mm and 650 mm from the left foot.
 2. Reactions, from moments about each foot:
-   $R_L = \dfrac{P(800 + 350)}{1000} = 846.11\ \text{N}$ and
-   $R_R = 2P - R_L = 625.39\ \text{N}$.
+   $R_L = \dfrac{F(800 + 350)}{1000} = 846.11\ \text{N}$ and
+   $R_R = 2F - R_L = 625.39\ \text{N}$.
 3. $V = 846.11$ N from the left foot to the first clamp,
    $846.11 - 735.75 = 110.36$ N between the clamps, and $-625.39$ N from the
    second clamp to the right foot. $V$ changes sign at the second clamp, so
