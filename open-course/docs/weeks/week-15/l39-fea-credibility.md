@@ -17,9 +17,8 @@ deserves the same trust as those.
 
 ## The idea: a contour plot carries no sign that it is wrong
 
-A finite element program always returns an answer, and a wrong answer looks
-exactly as polished as a right one. Trust has to come from checks outside the
-picture, of two kinds:
+A finite element program always returns an answer. Trust in it has to come
+from checks outside the picture, of two kinds:
 
 - **Verification** asks whether the equations were solved right. Does the
   answer stop changing as the mesh is refined? Do the reactions balance the
@@ -85,7 +84,7 @@ $K_t\sigma_{\text{nom}}$ at a fillet or hole, Table A-9 for a deflection, Euler
 or Johnson for a buckling load. A hand check verifies. How the part is held
 is a validation question, and it often matters more than the mesh
 ([§19-6, p. 985][S19-6]): a model held harder than the real part is too stiff.
-To validate a model yourself, the
+The optional
 [printed-bracket activity](../../activities/fea-validation-bracket-lab.md)
 sets a hand calculation and a finite element model against a load test.
 
@@ -133,8 +132,7 @@ show has converged.
     | 4096 | 324.8 | 2.436 | 0.02 % |
     | 16 384 | 324.8 | 2.436 | under 0.01 % |
 
-3. The 2 percent rule is first met at 256 elements, the third mesh. A study
-   that stopped at two meshes would have seen 4.45 percent and had to go on.
+3. The 2 percent rule is first met at 256 elements, the third mesh.
 4. Check by a second method: Heywood's formula for a central hole in a plate
    of finite width (a result outside Shigley),
    $K_t = 2 + (1 - d/w)^3 = 2 + (0.75)^3 = 2.42$, is 0.6 percent below the
@@ -222,14 +220,14 @@ Halving the element size raises it to 410 MPa. What do you report?
     converges, such as the force or moment through a section, and apply
     $K_t$ by hand.
 
-**2.** In Example 1, suppose the study had stopped at the 64-element mesh.
-What $K_t$ would it have reported, and would the 2 percent rule have allowed
-stopping there?
+**2.** In Example 1, would a looser rule, a 5 percent change, have stopped
+the study sooner? How far off would its answer have been?
 
 ??? note "Answer"
-    $K_t = 2.465$, a peak of 328.7 MPa, 1.2 percent above the converged
-    324.8 MPa. The rule would not have allowed it: the change from the
-    16-element mesh was 4.45 percent, so a third mesh was needed.
+    Yes, at the 64-element mesh, where the change was 4.45 percent. It would
+    have reported $K_t = 2.465$, a peak of 328.7 MPa, which is
+    1.2 percent above the converged 324.8 MPa. The 2 percent rule stopped at
+    256 elements, 0.2 percent above it.
 
 **3.** The real bracket of Example 2 is loaded to 1000 N in a test and its
 tip moves 0.46 mm. The converged model says 0.414 mm. What is wrong, and

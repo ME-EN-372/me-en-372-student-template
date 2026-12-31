@@ -101,7 +101,6 @@ check("Ex1 last change under 0.01 %", P39, "| 16 384 | 324.8 | 2.436 | under 0.0
       1, float(pct(kt[4], kt[5]) < 0.01), 0)
 first = next(i for i in range(1, 6) if pct(kt[i - 1], kt[i]) < 2)
 check("Ex1 rule first met on mesh number", P39, "first met at 256 elements, the third mesh", 3, first + 1, 0)
-check("Ex1 two-mesh change (%)", P39, "would have seen 4.45 percent", 4.45, pct(kt[0], kt[1]), 2)
 check("Ex1 Heywood K_t", P39, r"= 2 + (0.75)^3 = 2.42$", 2.42, heywood, 2)
 check("Ex1 Heywood below converged (%)", P39, "is 0.6 percent below the", 0.6, (kt[5] - heywood) / kt[5] * 100, 1)
 check("Ex1 converged K_t", P39, "converged 2.436.", 2.436, kt[5], 3)
@@ -178,11 +177,17 @@ second("Ex2 sigma_x through the depth on the Mc/I line (largest gap, MPa)",
 # ------------------------------------------------- L39 check yourself
 check("CY1 ratio", P39, "The ratio $410/300 = 1.37$", 1.37, 410 / 300, 2)
 check("CY1 next halving (MPa)", P39, "another halving would give about 560 MPa", 560, 410 * grow, -1)
-check("CY2 K_t at 64 elements", P39, "$K_t = 2.465$, a peak of 328.7 MPa", 2.465, kt[1], 3)
-check("CY2 peak at 64 elements", P39, "$K_t = 2.465$, a peak of 328.7 MPa", 328.7, smax[1], 1)
-check("CY2 above converged (%)", P39, "1.2 percent above the converged", 1.2, (smax[1] / smax[5] - 1) * 100, 1)
-check("CY2 converged peak (MPa)", P39, "324.8 MPa. The rule would not", 324.8, smax[5], 1)
-check("CY2 change from 16 elements (%)", P39, "16-element mesh was 4.45 percent", 4.45, pct(kt[0], kt[1]), 2)
+check("CY2 change that a 5 percent rule accepts (%)", P39, "where the change was 4.45 percent", 4.45, pct(kt[0], kt[1]), 2)
+second("CY2 a 5 percent rule stops at the 64-element mesh",
+       next(i for i in range(1, 6) if pct(kt[i - 1], kt[i]) < 5), 1)
+check("CY2 K_t at 64 elements", P39, "have reported $K_t = 2.465$, a peak of 328.7 MPa", 2.465, kt[1], 3)
+check("CY2 peak at 64 elements", P39, "have reported $K_t = 2.465$, a peak of 328.7 MPa", 328.7, smax[1], 1)
+check("CY2 64 elements above converged (%)", P39, "1.2 percent above the converged 324.8 MPa", 1.2,
+      (smax[1] / smax[5] - 1) * 100, 1)
+check("CY2 converged peak (MPa)", P39, "1.2 percent above the converged 324.8 MPa", 324.8, smax[5], 1)
+second("CY2 peak = K_t x net-section stress, 64 elements", kt[1] * 20000 / (30 * 5), smax[1], 1e-6)
+check("CY2 256 elements above converged (%)", P39, "256 elements, 0.2 percent above it", 0.2,
+      (smax[2] / smax[5] - 1) * 100, 1)
 check("CY3 test more flexible (%)", P39, "the real bracket is 11 percent more flexible", 11, (0.46 / tip[2] - 1) * 100, 0)
 check("CY3 screwed model (mm)", P39, "the model gives 0.444 mm", 0.444, s05, 3)
 check("L39 summary lambda", P39, r"$\sigma \propto r^{\lambda - 1}$, $\lambda = 0.544$", 0.544, lam, 3)
