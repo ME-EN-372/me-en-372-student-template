@@ -1,13 +1,13 @@
-# Lab 1: FEA Onboarding: Teams, Tools, and a First Look at Stress
+# Lab 1: Finite Element Onboarding: Teams, Tools, and a First Look at Stress
 
 **Duration:** 50 min  
-**Format:** computer lab; individual stations, demo explored in pairs; teardown teams formed in-session (within your lab section)  
-**What this lab certifies:** you can launch the tools, open your course repository, and build and read a first finite element model.  
-**Shigley:** [Ch. 1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/32[data-uuid-c7add5e4cc504d288381dabb8d5baa65]!/4) (skim, the design process); the finite element analysis (FEA) overview chapter (skim the first section only)
+**Format:** computer lab; individual stations, the bracket model built in pairs; teardown teams formed in the session (within your lab section)  
+**Shigley:** [Chapter 1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/32[data-uuid-c7add5e4cc504d288381dabb8d5baa65]!/4) (p. 3, skim, the design process); [§19-1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/622[data-uuid-320ba27ce8ad4f548ad4022ed77f0b0d]!/4) (the finite element method, p. 976, skim)  
+**Handout:** the hand values, what you hand in, the open decision and the scoring are on the [Lab 1 handout](https://me-en-372.github.io/me-en-372-student-template/weeks/week-01/lab-1.html); this tutorial has the clicks.
 
-> *First of ten FEA-instruction labs in the Thursday computer-lab track (plus four teardown-project labs). This session (Thu Sep 3) is setup and orientation, and it runs simpler than the labs that follow: the first fifteen minutes make sure GitHub is set up for every student, and the rest of the session is a guided Ansys walkthrough in which you load a supplied computer-aided design (CAD) file and run basic stress and deformation tests on it. Teardown teams are formed at the end of the session.*
+> *The first of the Thursday computer labs. It is setup and orientation, and it runs simpler than the labs that follow: the first fifteen minutes make sure GitHub is set up for every student, and the rest of the session is a guided Ansys walkthrough in which you load a supplied computer-aided design (CAD) file and run basic stress and deformation tests on it. Teardown teams are formed at the end of the session.*
 
-Read this page before your section meets. Nothing is due before the session.
+Read this page before your section meets. Nothing for this lab is due before the session.
 
 
 ## Watch first
@@ -16,17 +16,17 @@ Read this page before your section meets. Nothing is due before the session.
 <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube-nocookie.com/embed/gONKzxTlIh8" title="ME EN 372 Lab 1 - FEA Onboarding: Cantilever Bracket in Ansys Mechanical [Human-narrated]" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-*[ME EN 372 Lab 1 - FEA Onboarding: Cantilever Bracket in Ansys Mechanical [Human-narrated]](https://www.youtube.com/watch?v=gONKzxTlIh8). BYU Machine Design.* A teaching assistant doing the whole session live, in the order you will do it: log in at a lab station, pull the start file out of your own course repository, build and solve the bracket, probe the stress at 75 mm and the tip deflection, then halve the element size and watch the number move.
+*[ME EN 372 Lab 1 - FEA Onboarding: Cantilever Bracket in Ansys Mechanical [Human-narrated]](https://www.youtube.com/watch?v=gONKzxTlIh8). BYU Machine Design.* A teaching assistant doing the whole session live, in the order you will do it: log in at a lab station, pull the start file out of your own course repository, build and solve the bracket, probe the stress at 75 mm and the tip deflection, then halve the element size and watch the number move. Step 18 refines the fixed end face only, twice, instead of halving the element size everywhere.
 
 *All the lab videos, in lab order: the [ME EN 372 Lab Tutorials playlist](https://www.youtube.com/playlist?list=PLNDp5WSKURZQ).*
 
 
 ## Materials & Safety
 
-**Software / accounts needed at your station:** Ansys Workbench (Mechanical), SolidWorks, a browser for GitHub and Canvas, your CAEDM login, your GitHub login. Start file: [`labs/geometry/lab01-onboarding-bracket.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab01-onboarding-bracket.step), already in your course repository under `labs/geometry/`; step 5 says how to fetch it.
+**Software and accounts needed at your station:** Ansys Workbench (Mechanical), SolidWorks, a browser for GitHub and Canvas, your CAEDM login, your GitHub login. Start file: [`labs/geometry/lab01-onboarding-bracket.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab01-onboarding-bracket.step), already in your course repository under `labs/geometry/`; step 5 says how to fetch it.
 
 - No food or drink at the workstations.
-- Save work to your network home directory or a personal USB/cloud folder, **not** the local `C:` drive, which is wiped between logins.
+- Save work to your network home directory or a personal USB or cloud folder, **not** the local `C:` drive, which is wiped between logins.
 
 ---
 
@@ -35,20 +35,20 @@ Read this page before your section meets. Nothing is due before the session.
 By the end of this session you can:
 
 1. Launch Ansys and SolidWorks with working licenses.
-2. Say what a finite-element model is.
+2. Say what a finite element model is.
 3. Build, solve, and read a stress model.
-4. Open your course repository, commit a file to it, and ping `@claude`.
+4. Open your course repository, commit a file to it, and ask `@claude` a first question.
 5. Know your teardown team and its first deadline.
 
 ---
 
 ## Background
 
-_Read **before** lab._
+_Read before lab._
 
-Finite-element analysis chops a part into many small, simple pieces (elements), writes the stiffness equations for each, assembles and solves them, and reports fields, stress and deflection, everywhere in the part. What comes out of it depends on four choices the analyst makes: the geometry idealization, the mesh, the material data, and the boundary conditions. From Lab 2 onward each finite element analysis (FEA) lab pairs the software result with a hand calculation; this session is software only.
+Finite element analysis (FEA) chops a part into many small, simple pieces (elements), writes the stiffness equations for each, assembles and solves them, and reports fields, stress and deflection, everywhere in the part. What comes out of it depends on four choices the analyst makes: the geometry idealization, the mesh, the material data, and the boundary conditions. From Lab 2 on, each finite element lab pairs the software result with a hand calculation you work yourself. In this session the hand values are worked for you on the [Lab 1 handout](https://me-en-372.github.io/me-en-372-student-template/weeks/week-01/lab-1.html), so that you can check your model against them.
 
-**The demo model.** A supplied STEP file ([`labs/geometry/lab01-onboarding-bracket.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab01-onboarding-bracket.step) in your course repository) of a flat cantilever bracket plate:
+**The bracket model.** A supplied STEP file ([`labs/geometry/lab01-onboarding-bracket.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab01-onboarding-bracket.step) in your course repository) of a flat cantilever bracket plate:
 
 | Property | Value |
 |---|---|
@@ -64,11 +64,7 @@ _Drag to rotate, scroll to zoom. For Ansys, use the STEP file linked above, not 
 
 ![The bracket plate, with regions A to D and probe points 1 to 3](figures/lab01-bracket-regions-probes.png)
 
-*Course figure, generated by scripts/make_lab_figures.py.*
-
-*The bracket in top view. Regions **A** to **D** name places on the plate this sheet refers to; points **1**, **2**, **3** are where Table 6-1's numbers are probed (step 16).*
-
-**Why Table 6-1 records three probe values.** The model's fixed support pins the material to a rigid wall along a line of zero radius, and linear elasticity has no finite stress at such a line: refine the mesh and the reported peak rises, refine again and it rises again. A real bracket has a weld fillet or a machined radius there, and that is what sets the real stress. So Table 6-1 records three numbers that do converge, the stress probes at points 1 and 2 and the deflection at point 3, and the global maximum is recorded only as evidence of where the biggest number on the screen sits (step 17).
+*The bracket in top view, dimensions in mm. Regions **A** to **D** name places on the plate that the steps refer to; points **1**, **2**, **3** are where you probe the model (step 16). Point 1 is on the top face at the edge of the hole, at the place you choose (the handout's decision). The load points into the page, downward. Course figure, drawn by [make_lab01_figures.py](https://me-en-372.github.io/me-en-372-student-template/labs/figures/make_lab01_figures.py).*
 
 **Optional video support** (legacy BYU ME 372 channel):
 
@@ -80,15 +76,13 @@ _Drag to rotate, scroll to zoom. For Ansys, use the STEP file linked above, not 
 
 ## Before you come
 
-_Optional; nothing is handed in for this lab._
+_Optional; none of this is handed in._
 
-**P-1.** Your GitHub username reaches us through the Week 1 homework item **A0 Part 1**, due **Wed Sep 2, 5:00 pm**, the day before this lab. If you don't have an account, create one first (free). Your organization invite and your course repository are built from that username overnight, and this lab opens that repository first. If you miss it, submit as soon as you can and tell a teaching assistant (TA) at the start of lab; there is a catch-up path in step 2.
+**P-1.** Your GitHub username reaches the course through Assignment 0, Part 1, due the day before this lab (the [Week 1 page](https://me-en-372.github.io/me-en-372-student-template/weeks/week-01/index.html) lists when). If you don't have an account, create one first (free). Your organization invite and your course repository are built from that username overnight, and this lab opens that repository first. If you miss it, submit as soon as you can and tell a teaching assistant at the start of lab; step 2 has a catch-up path.
 
-**P-2.** Confirm you can log in to a CAEDM account at [caedm.et.byu.edu](https://caedm.et.byu.edu/). If you have never had an account, create one there. Optional, and worth doing at home: a login that fails in the session costs you most of it. **You do not need to bring a laptop:** Ansys, SolidWorks, and the demo model are all on the lab machines.
+**P-2.** Confirm you can log in to a CAEDM account at [caedm.et.byu.edu](https://caedm.et.byu.edu/). If you have never had an account, create one there. Optional, and worth doing at home: a login that fails in the session costs you most of it. **You do not need to bring a laptop:** Ansys, SolidWorks, and the bracket model are all on the lab machines.
 
-**P-3.** *(Optional.)* Read the lab-policies page of the syllabus, so you know when lab writeups are due and how they are submitted. The videos in §3 are the best preview of what you will do in the session.
-
-Nothing here is graded for this lab.
+**P-3.** Read the [Lab 1 handout](https://me-en-372.github.io/me-en-372-student-template/weeks/week-01/lab-1.html): it has the hand values your model should reproduce and the decision you make at the end. The videos above are the best preview of the session.
 
 ---
 
@@ -101,4 +95,3 @@ Nothing here is graded for this lab.
 5. [.](05-teardown-teams-then-wrap-up.md){step}
 6. [.](06-record-your-data.md){step}
 7. [.](07-what-to-hand-in.md){step}
-
