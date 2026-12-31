@@ -18,8 +18,10 @@ and in the lecture pages ([L36](l36-euler-columns.md),
 [L37](l37-intermediate-columns.md), [L38](l38-buckling-design.md)). The
 [notation page](../../course/notation.md) lists the course's symbols; this set
 uses Shigley's column symbols, defined in L36: $C$ the end-condition constant
-and $k$ the radius of gyration. Grading and corrections follow the
-[syllabus](../../course/syllabus.md).
+and $k$ the radius of gyration. The [homework grading
+rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
+checklist is scored; corrections to graded work are each instructor's policy,
+as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: What will the scale read when the pipe bows? (20 points, about 10 minutes)
 

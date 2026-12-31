@@ -50,6 +50,27 @@ and press fit. The student template keeps the
 | Project | The product teardown project and its rubrics |
 | Rubrics and exams | How homework, pre-class check-ins and lab write-ups were graded; the [assessments page](assessments/index.md) also has the exam material the open copy holds |
 
+## Working through it on your own
+
+You need no account. Start at [Week 1](weeks/week-01/index.md) and go in
+order.
+
+- **Your progress stays in your browser.** Each presentation saves your
+  answers and gives you your own problem numbers, and its "Your progress"
+  panel exports, imports and resets them. Course pages offer to take you back
+  to the page or presentation you opened last. Your progress is not sent
+  anywhere.
+- **Do:** the lectures and their presentations, the homework (each week page
+  links the key; check your work against it after you have done it), and the
+  labs if you have Ansys Workbench (each tutorial shows every click).
+- **Skip or adapt:** the pre-class check-ins, Assignment 0, the course
+  repository and its AI assistant, and the submission links and due times.
+  They belonged to the class enrolled in Fall 2026. Where a page asks you to
+  hand something in, keep it for yourself and compare it with the key.
+- **The textbook links** open the publisher's reader through BYU and need a
+  BYU login. Each one also gives the section and page, so you can find the
+  same place in any copy of Shigley.
+
 ## Build it or adapt it
 
 The site is built from markdown files in a public repository. To build it on

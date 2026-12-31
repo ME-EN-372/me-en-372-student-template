@@ -14,13 +14,14 @@ the full structured format:** Given, Find, Sketch, Assumptions, Equations,
 Solve, Sanity check.
 
 Every equation you need is on the [L26](l26-reliability.md),
-[L27](l27-pressure-vessels.md) and [L28](l28-thick-walled-cylinders.md)
-pages, with the modified Goodman line from [L22](../week-08/l22-goodman.md),
-from Shigley [§1-13, p. 22][S1-13], [§3-14, p. 138][S3-14],
-[§5-5, p. 261][S5-5], [§6-9, p. 321][S6-9] and [§6-13, p. 345][S6-13]; the
-[notation page](../../course/notation.md) lists the symbols. Each problem's
-points are in its heading; corrections to graded work are each instructor's
-policy, as the [syllabus](../../course/syllabus.md) says.
+[L27](l27-pressure-vessels.md) and [L28](l28-thick-walled-cylinders.md) pages,
+with the modified Goodman line from [L22](../week-08/l22-goodman.md), from
+Shigley [§1-13, p. 22][S1-13], [§3-14, p. 138][S3-14], [§5-5, p. 261][S5-5],
+[§6-9, p. 321][S6-9] and [§6-13, p. 345][S6-13]; the [notation
+page](../../course/notation.md) lists the symbols. The [homework grading
+rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
+checklist is scored; corrections to graded work are each instructor's policy,
+as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: Will the shear bolt break before the gearbox? (20 points, about 15 minutes)
 

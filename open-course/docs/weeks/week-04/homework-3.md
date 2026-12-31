@@ -18,8 +18,10 @@ check.
 
 Every equation you need is in Shigley Chapter 3 and Lectures 7 to 10; the
 [notation page](../../course/notation.md) lists the symbols and sign
-conventions. Grading and corrections follow the
-[syllabus](../../course/syllabus.md).
+conventions. The [homework grading
+rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
+checklist is scored; corrections to graded work are each instructor's policy,
+as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: One hand or two on a lug wrench (25 points, about 15 minutes)
 
