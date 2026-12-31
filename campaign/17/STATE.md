@@ -190,6 +190,41 @@ finished and checked.
     `check_weekNN.py`. Ledger rows for changed decks: revised, #18.
     Merge the run PRs with a merge commit (not squash) so the staging
     branches, which contain the runs' commits, merge cleanly after them.
+  - Run status (15:20 UTC): the project run (#13, PR #24) stopped at 14:17
+    and sgbaird restarted it at 15:16 (new run in issue 13): leave #24's
+    files alone until it is marked ready. The paper run (#25) stopped at
+    14:56; sgbaird said review it as ready. The cold-read run (#16) stopped
+    at 14:41 and will not post its summary: the campaign covers the weeks it
+    did not reach (3, 4, 6, 7, 9, 10, 12, and Week 2 itself; Labs 10 and 14
+    once written).
+  - **#25 merged** (merge commit 4d648e9, 15:18) after a full read of the
+    diff, checker 0 errors, full build 0 broken links.
+  - **#29 merged** (squash 3315ee4, 15:21): instructor pages (hosting,
+    assistant, demos to film) with nav and ledger rows, Week 2 shelf photo
+    (CC0) and Assignment 0 part 2 row, paper recount (447 pages, 39
+    revised; ledger agrees), two Week 2 feedback lines capitalized. Pages
+    runs for both succeeded; the live instructor pages and Week 2 decks
+    load with no errors. A merge with the app token DOES start the Pages
+    workflow; one made with GH_JOB_TOKEN does not.
+  - Photoelasticity clips posted by sgbaird 15:15 (notch JPdHLSSYpQc, slowed
+    and looped; fillet vhfmSxrq-pg, silent in parts). Staged on
+    `campaign-17/clips-week-03` (from revise/weeks-01-03-04): a
+    "Seeing the peak: photoelasticity" section on the L7 page, question
+    first, answers in note blocks. Chalk and taffy staged on
+    `campaign-17/clips-week-07` (from revise/weeks-05-07) on the L17 page.
+    YouTube blocks this runner (bot check), so the clips were judged from
+    their thumbnails: a strip with two opposed semicircular notches; a
+    stepped strip with a fillet. The deck slides (Week 1 L2, Week 3 L7,
+    Week 7 L17) still show withheld boxes or a third-party credit: plan is a
+    plain link card, no iframe, after the piece branches merge.
+  - Cold reads for weeks 3, 4 (#19), 6, 7 (#27), 9, 10 (#20), 12 (#23) by
+    four sub-agents, posted on those PRs (as github-actions) by 17:00 so the
+    runs can fix before about 19:05. Week 2's findings come back to us.
+  - Piece agents finished: weeks 5-6 (f7c53e5, 6 pieces), 8-10 (9db661a, 6),
+    11-12 (b43267a, 6), 14-15 (9291a03, 5). Weeks 1-3 still running.
+    Their notes: L22 slider uses S_e = 212.6 vs 213 on the card (posted on
+    #20); L15's ruler widget script is dead code; Week 5 wrote its own
+    number reader (engine now reads "2.44e-9", 267c71b).
 
 ## Next (leg 2, in order)
 
