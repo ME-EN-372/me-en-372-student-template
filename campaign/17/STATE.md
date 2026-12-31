@@ -327,6 +327,24 @@ finished and checked.
     **Not read yet: Weeks 3-10, 12, 13, 15; Labs 1, 2, 11, 12, 13.**
   - Helpers (18:40): Week 4 piece (branch `campaign-17/pieces-week-04`
     from part-8) and Week 2 piece fixes (`campaign-17/week02-pieces-fix`).
+  - Also on #36 since: Lab 3 and Lab 7 keys linked from their weeks (every
+    homework and lab key now linked: keys_check.py 0 missing); week pages
+    name each lab as its handout does; L32 belt pull F, HW10 hand force F_h;
+    paper counts refreshed (count_course.py: project labs from the labs
+    index, facts' new homes; 0 mismatches); demos-to-film lists the
+    photoelasticity clips as filmed; Week 15 cold read (L40 builds on L35's
+    bearings and L24's shafts; L39's 2 percent rule is Lab 5's; F/A);
+    Week 13 cold read (L35 -> L9 for the pressure angle; notation page
+    records L35's Shigley gear symbols W^t, F face width, m, N, Y, K_v, V,
+    n); Week 2 piece fixes merged (arm W to two decimals, shaft lengths in
+    mm, V labels, panel focus trap and reset warning).
+  - 18:56: part-8 at 5c2e33c passed everything: checker 0/0, every check
+    script, 44/44 tutorials, links 0 broken / 0 known, test_resume 0
+    failures. HW13 (final exam review) is withheld with the final exam: no
+    instructor question needed.
+  - Helpers (18:50): Week 4 piece; cold read of Weeks 3 and 5 (branch
+    `campaign-17/coldread-weeks-03-05`, brief in tools17/coldread-brief.md,
+    not in the repo). Still unread: Weeks 4, 6-10, 12; Labs 1, 2, 11, 12.
 
 ## Next (leg 3, in order; rewritten at the end of leg 2)
 
