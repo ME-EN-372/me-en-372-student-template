@@ -9,17 +9,17 @@ data are worthless; predictions committed to the repository before testing are t
 
 ## 1. Hand predictions (every team member computes independently, then reconcile)
 
-Using your nominal dimensions and PLA properties (*E* ≈ 2.5-3.5 GPa,
-σ<sub>ult</sub> ≈ 40-60 MPa bulk. Record which values you picked and why;
-as-printed parts typically achieve ~60-90 % of bulk strength depending on
+Using your nominal dimensions and PLA properties (*E* ≈ 2.5 to 3.5 GPa,
+*S*<sub>ut</sub> ≈ 40 to 60 MPa bulk. Record which values you picked and why;
+as-printed parts typically achieve ~60 to 90 % of bulk strength depending on
 orientation and infill):
 
 - **H-1. Service deflection:** *y* = *F l*³/(3 *E I*) at *F* = 19.6 N, using
   the section at the tab root. If your arm is tapered or cut out, bound it:
   compute with the largest and smallest *I*.
 - **H-2. Peak stress at service load:** σ = *M c* / *I* at the root,
-  × *K*<sub>t</sub> for your fillet/hole (Shigley Fig. A-15 charts; a 5 mm
-  hole in a 20 mm arm has *d*/*b* = 0.25 → *K*<sub>t</sub> ≈ 2.4 on net
+  × *K*<sub>t</sub> for your fillet/hole (Shigley [Table A-15](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]), p. 1060; a 5 mm
+  hole in a 20 mm arm has *d*/*w* = 0.25 → *K*<sub>t</sub> ≈ 2.4 on net
   section. Check whether hole or root governs).
 - **H-3. Failure load:** the *F* at which your governing σ reaches your
   chosen strength. State the failure **location** you expect, in words.
@@ -46,8 +46,8 @@ orientation and infill):
    boundary-condition uncertainty band, brought to test day.
 6. Record: **<em>y</em><sub>FEA</sub>** at 19.6 N, **σ<sub>peak,FEA</sub>** and its
    **location** (screenshot), and **F<sub>fail,FEA</sub>** = load scaling
-   the peak to your strength value (linear scaling, justified because you
-   verified linearity in Activity 7.2).
+   the peak to your strength value (linear scaling, justified because in a
+   linear model stress is proportional to load).
 
 ## 3. The committed prediction (sign it)
 

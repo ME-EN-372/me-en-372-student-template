@@ -83,22 +83,16 @@ load. The 45° line is truth. Read the pattern, not the points:
 
 ## Going further
 
-- **Shigley [Ch. 19](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/620[data-uuid-c200e8902a4e40838387c8476957a02d]!/4)**, FEA in the design process; §5 (static failure
+- **Shigley [Ch. 19](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/620[data-uuid-c200e8902a4e40838387c8476957a02d]!/4)**, FEA in the design process; [Chapter 5](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/204[data-uuid-7394f3027cab4fec84ec887bfdff6d2e]!/4), p. 253 (static failure
   theories) for choosing the failure criterion your prediction implied.
-- Bailey (2015) and Paudel et al. (2015), the evidence that this
-  build-and-break loop measurably improves FEA judgment.
 - Iterations for the semester-project version: second print cycle on the
   one-change revision; FDM vs. SLA comparison; a CNC-machined aluminum
   bracket as the class's material-effects demo (BYU Prototyping Lab).
 
 ## Cross-references
 
-- Activity 7.3 and Cross-Cutting Activity 3 in `hands-on-activities.md`.
-- Activity 7.3 cost lines in
-  `hands-on-activities-bill-of-materials.md` (Overture PLA ~\$40/semester;
-  caliper and luggage scale shared from Tier 2).
 - Companion activity: <a href="/solidworks-model-exploration/">
   SolidWorks Model Exploration</a> (7.2).
 - The fixture-as-boundary-condition lesson echoes the
-  <a href="/ruler-buckling/">Ruler Column Buckling</a> lab's *K*-factor
+  <a href="/ruler-buckling/">Ruler Column Buckling</a> lab's end-condition (*C*)
   measurements.

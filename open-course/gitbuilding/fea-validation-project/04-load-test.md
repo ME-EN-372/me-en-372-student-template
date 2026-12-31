@@ -100,7 +100,7 @@ next to the committed one, the commitment does not get edited.
 > **What this shows:** the fixture *is* a boundary condition made of steel
 > and plywood. If the clamps allow the tab to lift even slightly, your
 > "fixed" support is partially pinned and measured deflection runs high, 
-> the same *K*-factor lesson as the ruler-buckling lab, now in the FEA
+> the same end-condition (*C*) lesson as the ruler-buckling lab, now in the FEA
 > validation context. And the three-cycle repeat with mean ± spread is the
 > difference between a measurement and an anecdote: you cannot diagnose a
 > 15 % model error with a ±30 % measurement.
