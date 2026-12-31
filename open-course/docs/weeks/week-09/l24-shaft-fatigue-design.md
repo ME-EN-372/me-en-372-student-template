@@ -31,16 +31,17 @@ the peak moment. The check therefore runs over a list of features
    $n_f$. The smallest $n_f$ governs.
 4. Check first-cycle yield at the governing feature.
 
-To **size** a new shaft the diameters, fillet radii and so $K_t$ and $k_b$
-are not known yet. Start from first-pass factors for typical features
+To **size** a new shaft, the diameters and fillet radii are not known yet,
+and so neither are $K_t$ and $k_b$. Start from first-pass factors for typical features
 ([Table 7-1, p. 398][T7-1]), take $q = 1$, which is conservative, and guess
 $k_b$. Solve for $d$, recompute $k_b$ at that diameter, and repeat; then
 choose a stock size and check it with the real factors.
 
 ## The equations
 
-For a rotating solid round shaft with no axial load, the L23 equations with
-$\sigma = 32M/(\pi d^3)$ and $\tau = 16T/(\pi d^3)$ collapse into one line,
+For a solid round shaft with no axial load, rotating or not, the L23
+equations with $\sigma = 32M/(\pi d^3)$ and $\tau = 16T/(\pi d^3)$ collapse
+into one line,
 the distortion-energy Goodman criterion ([§7-4, p. 392][S7-4]):
 
 $$
@@ -58,11 +59,13 @@ $T_a$ and $T_m$ the alternating and midrange torques at the feature, in
 N mm; $K_f$ and $K_{fs}$ are its fatigue stress-concentration factors; $S_e$
 and $S_{ut}$ are in MPa, so $d$ comes out in mm. The size factor for a
 rotating round shaft is $k_b = (d/7.62)^{-0.107}$ for
-$2.79 \le d \le 51$ mm ([§6-9, p. 321][S6-9]).
+$2.79 \le d \le 51$ mm ([§6-9, p. 321][S6-9]); a shaft that does not rotate
+uses $d_e = 0.370d$ in place of $d$.
 
-**When they apply.** The shaft is solid and round, turns, and carries no
-significant axial load; bending and torsion are in phase. A rotating shaft
-under a moment fixed in space has $M_m = 0$. Because $S_e$ depends on $d$
+**When they apply.** The shaft is solid and round, rotating or not, and
+carries no significant axial load; the bending and torsional stresses rise and
+fall in phase, at the same frequency. A rotating shaft under a moment fixed in
+space has $M_m = 0$. Because $S_e$ depends on $d$
 through $k_b$, the sizing equation needs a guess of $k_b$ and one or two
 repeats.
 
@@ -156,20 +159,24 @@ must have $n_f = 2.0$ at 50 percent reliability. The bar stock comes in 40,
    First cycle: $\sigma_a' = 58.8$ MPa, $\sigma_m' = 107.2$ MPa,
    $\sigma_{max}' = 122.3$ MPa and $n_y = 490/122.3 = 4.01$.
 7. **Result: 42 mm at the keyseat**, with $n_f = 2.02$. With a real keyseat
-   drawing, $K_f$ comes from its own fillet radius, and the bearing seats on
-   either side can step down to 40 mm.
+   drawing, $K_f$ comes from its own fillet radius.
 
 ## Check yourself
 
-**1.** In Example 1, a retaining-ring groove ($K_f = 5.0$, $K_{fs} = 3.0$)
-must go somewhere on the same 30 mm diameter. What is the largest bending
-moment at the groove for which it does not become the weakest feature?
+**1.** In Example 1, a retaining ring holds the gear against its shoulder.
+Its groove ($K_f = 5.0$, $K_{fs} = 3.0$) is cut in the 30 mm diameter on the
+gear's other side, between the gear and the left bearing. The torque enters
+the shaft at the gear and leaves at the pinion, so none passes the groove.
+What is the largest bending moment at the groove for which it does not become
+the weakest feature?
 
 ??? note "Answer"
-    The groove carries the same torque with the same $K_{fs}$ as the keyseat,
-    so $\sigma_m'$ is the same. It must not have a larger $\sigma_a'$:
-    $5.0\,M \le 2.14(120\ \text{N m})$, so $M \le 51.4$ N m. Put the groove near a
-    bearing, where the moment is small.
+    With no torque the groove has $\sigma_m' = 0$, and the Goodman line gives
+    $n_f = S_e/\sigma_a'$. To stay at or above the keyseat's $n_f = 1.51$ it
+    needs $\sigma_a' \le 204/1.51 = 135$ MPa, a nominal bending stress of at
+    most $135/5.0 = 27.0$ MPa, so
+    $M \le \pi(30\ \text{mm})^3(27.0\ \text{MPa})/32 = 71.6$ N m. The moment
+    falls to zero at the bearing, so a groove close to it is safe.
 
 **2.** In Example 2, the elevator reverses often, so the torque swings
 between $+300$ and $-300$ N m with no steady part. Does the shaft get larger
@@ -179,7 +186,10 @@ or smaller?
     Larger. The torque moves from the midrange term, divided by $S_{ut}$, to
     the alternating term, divided by $S_e$, which is about a third of
     $S_{ut}$. Repeating the sizing gives $d = 46.1$ mm, so the next stock
-    size, 48 mm.
+    size, 48 mm. This treats the torque as if it reversed in phase with the
+    bending on every turn. It actually reverses with the elevator, far less
+    often than the shaft turns, so 48 mm is on the safe side; Miner's rule
+    ([L25](l25-miners-rule.md)) can count the few reversals more closely.
 
 **3.** Why does the sizing equation need a guess and a repeat, and why does it
 settle so fast?
@@ -195,7 +205,7 @@ settle so fast?
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
 | Resultant moment | $M = \sqrt{M_{xy}^2 + M_{xz}^2}$ | the moment at a section with loads in two planes | round shaft |
-| Distortion-energy Goodman check | $\dfrac{1}{n_f} = \dfrac{16}{\pi d^3}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}$ | $n_f$ at each feature | solid rotating shaft, no axial load, in phase |
+| Distortion-energy Goodman check | $\dfrac{1}{n_f} = \dfrac{16}{\pi d^3}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}$ | $n_f$ at each feature | solid round shaft, no axial load, in phase |
 | Diameter for a factor of safety | $d = \left(\dfrac{16 n}{\pi}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}\right)^{1/3}$ | sizing a shaft | same; iterate on $k_b$ |
 | Fatigue stress-concentration factors | $K_f = 1 + q(K_t - 1)$, $K_{fs} = 1 + q_s(K_{ts} - 1)$ | each feature | $q = 1$ for a first pass |
 | Size factor | $k_b = (d/7.62)^{-0.107}$ | $S_e$ at diameter $d$ in mm | rotating, $2.79 \le d \le 51$ mm |

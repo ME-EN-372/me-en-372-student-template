@@ -176,12 +176,13 @@ a{color:inherit}
     <div class="col wide" style="flex:1.5">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l24-deck-spindle.png"
         alt="A mixer spindle drawn with a threaded end, a retaining-ring groove, a bearing, a shoulder fillet, a keyseat and a press-fit hub"></div>
+      <p class="credit">Drawn by <a href="../figures/make_deck_figures.py">make_deck_figures.py</a>.</p>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Which of these six features could start a fatigue crack?</p></div>
       <div class="frag a"><p>Every one. Each is a stress concentration with its own \(K_t\), so the fatigue check is run at each feature, not once at the largest moment.</p></div>
       <div class="frag card green"><span class="tag try">try it</span>
-        <p>Find a shaft at home: a fan, a mixer beater, a bicycle hub axle. Sketch it and mark every stress raiser, including the first engaged thread.</p></div>
+        <p>Optional: find a shaft at home, such as a fan, a mixer beater or a bicycle hub axle, sketch it, and mark every stress raiser, including the first engaged thread.</p></div>
     </div>
   </div>
 </section>
@@ -197,7 +198,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p>The intermediate shaft of a spur-gear reducer, rotating, with a steady torque \(T = 120\ \text{N}\cdot\text{m}\) through both features. Bending moment fixed in space: \(M = 150\ \text{N}\cdot\text{m}\) at the shoulder, \(120\ \text{N}\cdot\text{m}\) at the keyseat.</p>
         <p>Machined AISI 1045 cold drawn: \(S_{ut} = 630\), \(S_y = 530\ \text{MPa}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>).</p></div>
-      <div class="q"><p><b>Q:</b> Pick one before advancing.</p></div>
+      <div class="q"><p><b>Q:</b> Shoulder or keyseat? Pick one, and guess how far apart their factors of safety are.</p></div>
       <div class="frag card"><p>Four steps at each feature: \(S_e\) from the Marin factors; \(K_f\) and \(K_{fs}\) from \(K_t\) and \(q\); \(\sigma_a'\) and \(\sigma_m'\) by von Mises; \(n\) by Goodman.</p></div>
     </div>
   </div>
@@ -264,14 +265,14 @@ a{color:inherit}
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Shigley Section 6-10, p. 332</a></p>
       </div>
       <div class="frag q" data-step="3"><p><b>Q:</b> Why take \(q = 1\) at the keyseat?</p></div>
-      <div class="frag a" data-step="4"><p>No corner radius is given, and \(q\) rises toward 1 as the radius shrinks: \(K_f = K_t\) is the conservative choice.</p></div>
+      <div class="frag a" data-step="4"><p>No corner radius is given. Since \(q \le 1\), taking \(q = 1\), so that \(K_f = K_t\), is the conservative choice.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 7 -->
 <section class="slide" data-menu="Step 3: two von Mises stresses">
-  <h2>With less moment, the keyseat still carries the larger von Mises stresses</h2>
+  <h2>Q: The keyseat has 20 percent less moment. Does it still carry the larger von Mises stresses?</h2>
   <div class="body">
     <div class="col">
       <table class="num">
@@ -288,7 +289,8 @@ a{color:inherit}
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Which feature has the larger alternating stress? The larger midrange stress?</p></div>
       <div class="eqblock">
-        <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}, \qquad \sigma_m' = \sqrt{3}\,K_{fs}\dfrac{16T}{\pi d^3}\)</div>
+        <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}\)</div>
+        <div class="eq small">\(\sigma_m' = \sqrt{3}\,K_{fs}\dfrac{16T}{\pi d^3}\)</div>
         <p class="gloss">Rotating shaft only: the bending moment \(M\) is fixed in space, so it alternates; the torque \(T\) is steady, so it is midrange. \(d = 30\ \text{mm}\) at both features.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a></p>
       </div>
@@ -315,9 +317,11 @@ a{color:inherit}
       </div>
       <div class="frag eqblock" data-step="3">
         <p class="lead">Shoulder:</p>
-        <div class="eq small">\(\dfrac{86.0}{204} + \dfrac{51.0}{630} = 0.422 + 0.081, \quad n = 1.99\)</div>
+        <div class="eq small">\(\dfrac{1}{n} = \dfrac{86.0}{204} + \dfrac{51.0}{630} = 0.422 + 0.081\)</div>
+        <div class="eq small">\(n = 1.99\)</div>
         <p class="lead">Keyseat:</p>
-        <div class="eq small">\(\dfrac{96.9}{204} + \dfrac{117.6}{630} = 0.475 + 0.187, \quad n = 1.51\)</div>
+        <div class="eq small">\(\dfrac{1}{n} = \dfrac{96.9}{204} + \dfrac{117.6}{630} = 0.475 + 0.187\)</div>
+        <div class="eq small">\(n = 1.51\)</div>
       </div>
       <div class="frag callout" data-step="4"><p>Run the method at every feature and believe the smallest factor of safety. The governing feature need not sit at the largest moment.</p></div>
     </div>
@@ -355,19 +359,19 @@ a{color:inherit}
     </div>
     <div class="col narrow" style="flex:0 0 480px">
       <div class="card"><p>First-pass factors, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4/2[data-uuid-a6e988fe7a39420e9e4941e3ecff63f0]/8[data-uuid-c95c6a41d85446cda0cdfad764471f38]/26[data-uuid-c6d586a3282b4b838e7c85e0bc07ab8d]/2[data-uuid-e3b4241f4f934700a15ed4c2e174a153]">Shigley Table 7-1</a>, in <span class="nw">Section 7-4, p. 398</span>: retaining-ring groove \(K_t = 5.0\); well-rounded shoulder \(K_t = 1.7\). At one diameter, peak stress goes as \(K_tM\); each bar is \(K_tM/M_{\max}\), with \(M_{\max}\) the peak moment, at the shoulder.</p></div>
-      <div class="slider-row"><label for="gr-x">moment at the groove, percent of peak</label><input id="gr-x" type="range" min="0" max="100" step="1" value="40"><span class="val" id="gr-xv">40</span></div>
-      <div class="bars">
+      <div class="slider-row frag" data-step="1"><label for="gr-x">moment at the groove, percent of peak</label><input id="gr-x" type="range" min="0" max="100" step="1" value="40"><span class="val" id="gr-xv">40</span></div>
+      <div class="bars frag" data-step="1">
         <div class="bar"><span>groove</span><div class="track"><div class="fill" id="gr-b1" style="background:#b84f32"></div></div><span class="v" id="gr-v1">2.00</span></div>
         <div class="bar"><span>shoulder</span><div class="track"><div class="fill" id="gr-b2" style="background:#166487"></div></div><span class="v" id="gr-v2">1.70</span></div>
       </div>
-      <div class="frag a"><p>Yes. At 40 percent, \(5.0(0.40) = 2.0\) against \(1.7\): the groove's peak stress is 18 percent higher. They break even at \(1.7/5.0 = 34\) percent of the peak moment.</p></div>
+      <div class="frag a" data-step="2"><p>Yes. At 40 percent, \(5.0(0.40) = 2.0\) against \(1.7\): the groove's peak stress is 18 percent higher. They break even at \(1.7/5.0 = 34\) percent of the peak moment.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 11 -->
 <section class="slide" data-menu="Sizing a new shaft">
-  <h2>To size a new shaft, solve the same criterion for \(d\), then repeat once with the new size factor</h2>
+  <h2>Q: Which stock size gives the elevator head shaft n = 2.0 at its keyseat?</h2>
   <div class="body">
     <div class="col wide" style="flex:1.3">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l24-elevator-head-shaft.png"

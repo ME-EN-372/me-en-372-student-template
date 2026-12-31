@@ -53,8 +53,11 @@ $$
 Yield on the first cycle, from the largest von Mises stress:
 
 $$
-\sigma_{max}' = \sqrt{\left[K_f(\sigma_a + \sigma_m)\right]^2 + 3\left[K_{fs}(\tau_a + \tau_m)\right]^2},
-\qquad n_y = \frac{S_y}{\sigma_{max}'}
+\sigma_{max}' = \sqrt{\left[K_f(\sigma_a + \sigma_m)\right]^2 + 3\left[K_{fs}(\tau_a + \tau_m)\right]^2}
+$$
+
+$$
+n_y = \frac{S_y}{\sigma_{max}'}
 $$
 
 A quick check that never overestimates the margin is $n_y \ge S_y/(\sigma_a' + \sigma_m')$
@@ -127,8 +130,9 @@ from the origin is $n_f$. Drawn by [make_diagrams.py](figures/make_diagrams.py).
    $n_y = 580/188 = 3.08$. The quick check gives $580/(129 + 137) = 2.18$;
    both are well above $n_f$.
 7. **Result: $n_f = 1.29$ at the fillet**, infinite life with a modest margin.
-   Fatigue governs, not yielding. The steady torque costs about a quarter of
-   the margin: the midrange term is 0.199 of the 0.776 total.
+   Fatigue governs, not yielding. Without the steady torque the Goodman sum
+   would be 0.577 alone and $n_f = 1/0.577 = 1.73$; the torque brings it down
+   to 1.29.
 
 ## Example 2: a car's front stabilizer bar
 
@@ -190,7 +194,7 @@ $T = 180$ N m. What is $n_f$?
     finite life: the alternating stress is the expensive one.
 
 **3.** Why is an axial alternating stress divided by 0.85 before it enters
-$\sigma_a'$, while a torsional one is not multiplied by the torsion load
+$\sigma_a'$, while a torsional one is not divided by the torsion load
 factor 0.59?
 
 ??? note "Answer"

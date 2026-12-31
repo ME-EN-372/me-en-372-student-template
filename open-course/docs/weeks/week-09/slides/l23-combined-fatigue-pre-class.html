@@ -172,7 +172,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="Beach marks up close">
-  <h2>Each beach mark records a stretch of crack growth, many cycles long</h2>
+  <h2>Q: Does each beach mark on a fatigue fracture record one load cycle?</h2>
   <div class="body">
     <div class="col wide" style="flex:1.6">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-pedal-step2.png"
@@ -180,7 +180,7 @@ a{color:inherit}
       <p class="credit">Photo: Lokilech, <a href="https://commons.wikimedia.org/wiki/File:Pedalarm_Bruch.jpg">Pedalarm Bruch</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Does one beach mark equal one load cycle?</p></div>
+      <div class="q"><p><b>Q:</b> One band per load cycle, or many cycles per band? Pick one.</p></div>
       <div class="frag a"><p>No. A band marks a stretch of many cycles, often where the loading changed or paused. The marks left by single cycles, striations, need a microscope to see.</p></div>
       <div class="frag card amber"><p>In the L23 class meeting, failed shafts from the course specimen set are passed around: mark the origin, the beach marks and the final overload on each.</p></div>
     </div>
@@ -254,9 +254,10 @@ a{color:inherit}
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> The load \(F\) never changes. Why does the bending stress at A reverse?</p></div>
       <div class="frag a" data-step="1"><p>The load stands still while the shaft turns through it. A passes the bottom (tension) and the top (compression) once per revolution: \(\sigma_m = 0\).</p></div>
-      <div class="frag a" data-step="2"><p>The torque turns with the shaft, so the shear at A stays constant: \(\tau_a = 0\).</p></div>
+      <div class="frag a" data-step="2"><p>The torque is steady, and it stresses every point on the surface alike, so the shear at A stays constant as A goes round: \(\tau_a = 0\).</p></div>
       <div class="frag eqblock" data-step="3">
-        <div class="eq small">\(\sigma = \dfrac{32M}{\pi d^3}, \qquad \tau = \dfrac{16T}{\pi d^3}\)</div>
+        <div class="eq small">\(\sigma = \dfrac{32M}{\pi d^3}\)</div>
+        <div class="eq small">\(\tau = \dfrac{16T}{\pi d^3}\)</div>
         <p class="gloss">\(M\): bending moment at the section. \(T\): torque. \(d\): shaft diameter. Here \(M = 120\ \text{N}\cdot\text{m}\), \(T = 180\ \text{N}\cdot\text{m}\), \(d = 25\ \text{mm}\).</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a></p>
       </div>
@@ -278,7 +279,8 @@ a{color:inherit}
         </tbody>
       </table>
       <div class="frag eqblock" data-step="2" style="margin-top:14px">
-        <div class="eq">\(\sigma_a' = \sqrt{\sigma_a^2 + 3\tau_a^2}, \qquad \sigma_m' = \sqrt{\sigma_m^2 + 3\tau_m^2}\)</div>
+        <div class="eq">\(\sigma_a' = \sqrt{\sigma_a^2 + 3\tau_a^2}\)</div>
+        <div class="eq">\(\sigma_m' = \sqrt{\sigma_m^2 + 3\tau_m^2}\)</div>
         <p class="gloss">\(\sigma_a'\), \(\sigma_m'\): alternating and midrange von Mises stresses. Each is the distortion-energy stress \(\sqrt{\sigma^2 + 3\tau^2}\) of a shaft surface (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Shigley Section 5-5, p. 261</a>). So von Mises runs twice: once on the alternating components, once on the midrange components.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4">Shigley Section 6-16, p. 359</a></p>
       </div>
@@ -293,14 +295,14 @@ a{color:inherit}
 
 <!-- 8 -->
 <section class="slide" data-menu="Where the notch factors go">
-  <h2>Each notch factor multiplies the stress it concentrates, before the von Mises step</h2>
+  <h2>Q: Does a notch factor lower the endurance limit, or raise the stress it concentrates?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-shaft-setup.png"
         alt="A stepped shaft on two bearings with a shoulder fillet, a pulley at the right end pulled down by F, and a torque T"></div>
     </div>
     <div class="col narrow" style="flex:0 0 480px">
-      <div class="q"><p><b>Q:</b> Does \(K_f\) reduce \(S_e\), or multiply the stress?</p></div>
+      <div class="q"><p><b>Q:</b> At the shoulder fillet, does \(K_f\) reduce \(S_e\), or multiply a stress? And \(K_{fs}\)?</p></div>
       <div class="frag a"><p>It multiplies the stress: the bending factor \(K_f\) on the bending stress, the torsional factor \(K_{fs}\) on the shear stress.</p></div>
       <div class="frag eqblock">
         <div class="eq small">\(\sigma_a' = \sqrt{(K_f\sigma_a)^2 + 3(K_{fs}\tau_a)^2}\)</div>
@@ -476,7 +478,8 @@ a{color:inherit}
     </div>
     <div class="card violet" style="flex:1">
       <p class="mini"><b>Rotating shaft</b></p>
-      <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}, \quad \sigma_m' = \sqrt{3}K_{fs}\dfrac{16T}{\pi d^3}\)</div>
+      <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}\)</div>
+      <div class="eq small">\(\sigma_m' = \sqrt{3}K_{fs}\dfrac{16T}{\pi d^3}\)</div>
       <p class="mini">For: a solid round shaft. Applies when: the bending moment \(M\) is fixed in space and the torque \(T\) is steady; \(d\), diameter.</p>
     </div>
     <div class="card green" style="flex:0.9">

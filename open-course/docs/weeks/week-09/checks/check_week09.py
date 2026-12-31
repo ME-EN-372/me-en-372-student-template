@@ -124,6 +124,8 @@ check("L23 Ex1 n_f", L23, r"so $n_f = 1.29$.", 1.29, n1, 2)
 check("L23 Ex1 sigma'_max (MPa)", L23, r"$\sigma_{max}' = \sqrt{129^2 + 137^2} = 188$ MPa", 188, smax1, 0)
 check("L23 Ex1 n_y", L23, r"$n_y = 580/188 = 3.08$", 3.08, Sy / smax1, 2)
 check("L23 Ex1 quick n_y", L23, r"$580/(129 + 137) = 2.18$", 2.18, Sy / (sa1 + sm1), 2)
+check("L23 Ex1 n_f without the torque", L23, r"$n_f = 1/0.577 = 1.73$", 1.73, 1 / (sa1 / Se1), 2)
+second("L23 Ex1 n_f without the torque, as S_e/sigma'_a", Se1 / sa1, goodman_n(sa1, 0.0, Se1, Sut), 1e-9)
 second("L23 Ex1 one-line criterion = von Mises route",
        de_goodman_n(d, M, 0, 0, T, Kf, Kfs, Se1, Sut), n1)
 check("L23 Q1 n_f, torque doubled", L23, r"$n_f = 1.03$: on the edge", 1.03,
@@ -188,9 +190,14 @@ check("L24 Ex1 S_e at 99 percent (MPa)", L24, r"$S_e = 166$ MPa and the keyseat"
 check("L24 Ex1 keyseat n_f at 99 percent", L24, "drops to 1.30", 1.30, goodman_n(sa_ks, sm_ks, Se3_99, Sut), 2)
 second("L24 Ex1 keyseat one-line criterion = von Mises route",
        de_goodman_n(d, 120, 0, 0, T, 2.14, 3.0, Se3, Sut), n_ks, 1e-9)
-check("L24 Q1 largest groove moment (N m)", L24, r"so $M \le 51.4$ N m", 51.4, 2.14 * 120 / 5.0, 1)
-second("L24 Q1 groove at 51.4 N m matches keyseat n_f",
-       goodman_n(5.0 * sig(2.14 * 120 / 5.0, d), sm_ks, Se3, Sut), n_ks, 1e-9)
+# Q1: the groove sits between the gear and the left bearing, where T = 0.
+check("L24 Q1 groove sigma'_a limit (MPa)", L24, r"$\sigma_a' \le 204/1.51 = 135$ MPa", 135, 204 / 1.51, 0)
+check("L24 Q1 groove nominal limit (MPa)", L24, r"most $135/5.0 = 27.0$ MPa", 27.0, 135 / 5.0, 1)
+M_gr_lim = Se3 / n_ks / 5.0 * math.pi * d ** 3 / 32 / 1e3
+check("L24 Q1 largest groove moment (N m)", L24, r"(27.0\ \text{MPa})/32 = 71.6$ N m", 71.6, M_gr_lim, 1)
+second("L24 Q1 groove moment from the printed 27.0 MPa (N m)", math.pi * d ** 3 * 27.0 / 32 / 1e3, 71.6, 0.05)
+second("L24 Q1 groove at the limit, no torque, matches keyseat n_f",
+       goodman_n(5.0 * sig(M_gr_lim, d), 0.0, Se3, Sut), n_ks, 1e-9)
 
 # ------------------------------------------- L24 Example 2, elevator head shaft
 M, T, Kf, Kfs, Sut, Sy, nd = 200, 300, 2.14, 3.0, 590, 490, 2.0
@@ -526,8 +533,12 @@ check("D24 shoulder sigma'_a", D24, "1.52(56.6) = 86.0", 86.0, sa_sh, 1)
 check("D24 keyseat sigma'_a", D24, "2.14(45.3) = 96.9", 96.9, sa_ks, 1)
 check("D24 shoulder sigma'_m", D24, "(1.30)(22.6) = 51.0", 51.0, sm_sh, 1)
 check("D24 keyseat sigma'_m", D24, "(3.0)(22.6) = 117.6", 117.6, sm_ks, 1)
-check("D24 shoulder terms and n", D24, r"= 0.422 + 0.081, \quad n = 1.99\)", 1.99, n_sh, 2)
-check("D24 keyseat terms and n", D24, r"= 0.475 + 0.187, \quad n = 1.51\)", 1.51, n_ks, 2)
+check("D24 shoulder terms", D24, r"{630} = 0.422 + 0.081\)", 0.081, sm_sh / 630, 3)
+check("D24 shoulder n", D24, r'<div class="eq small">\(n = 1.99\)</div>', 1.99, n_sh, 2)
+check("D24 keyseat terms", D24, r"{630} = 0.475 + 0.187\)", 0.187, sm_ks / 630, 3)
+check("D24 keyseat n", D24, r'<div class="eq small">\(n = 1.51\)</div>', 1.51, n_ks, 2)
+second("D24 shoulder n from its two printed terms", 1 / (0.422 + 0.081), 1.99, 0.005)
+second("D24 keyseat n from its two printed terms", 1 / (0.475 + 0.187), 1.51, 0.005)
 check("D24 keyseat n_y", D24, r"\dfrac{530}{152.4} = 3.48\)", 3.48, 530 / smax_ks, 2)
 check("D24 keyseat quick n_y", D24, "gives 2.47. Fatigue governs.", 2.47, 530 / (sa_ks + sm_ks), 2)
 check("D24 S_e at 99 percent (MPa)", D24, r"\(S_e = 166\ \text{MPa}\), and the keyseat", 166, Se3_99, 0)
@@ -548,20 +559,15 @@ check("D24 slider groove and shoulder factors", D24, "g=5.0*x, sh=1.7, top=5.0",
 check("D25 cycles per flight hour", D25, r"\(89{,}680/35{,}496 = 2.5\)", 2.5, 89680 / 35496, 1)
 check("D25 a (MPa)", D25, r"{S_e} = 1356\ \text{MPa}\)", 1356, a5, 0)
 check("D25 b", D25, r"\dfrac{fS_{ut}}{S_e} = -0.139\)", -0.139, b5, 3)
-check("D25 1/b", D25, r"\quad 1/b = -7.22\)", -7.22, 1 / b5, 2)
+check("D25 1/b", D25, r"\(1/b = -7.22\)", -7.22, 1 / b5, 2)
 check("D25 life at 300 MPa (1e4)", D25, r"\(N = (300/1356)^{-7.22} = 5.4 \times 10^4\)", 5.4, life(300, a5, b5) / 1e4, 1)
-check("D25 N_1", D25, r"\right)^{-7.22} = 17{,}600, \quad N_2", 17600, N1, -2)
+check("D25 N_1", D25, r"\right)^{-7.22} = 17{,}600\)", 17600, N1, -2)
 check("D25 N_2", D25, r"\right)^{-7.22} = 151{,}000\)", 151000, N2, -3)
 check("D25 damage sum", D25, r"= 0.284 + 0.332 + 0 = 0.616\)", 0.616, D5, 3)
 check("D25 life (years)", D25, r"\(\text{life} = \dfrac{1}{0.616} = 1.62\ \text{years}\)", 1.62, 1 / D5, 2)
 check("D25 61.6 percent", D25, "uses 61.6 percent of the life", 61.6, D5 * 100, 1)
-after2 = D5 + 5000 / N1
-frac = (1 - after2) / (50000 / N2)
-check("D25 sum after year 2 full load", D25, "bring it to 0.900", 0.900, after2, 3)
-check("D25 fraction of half-load cycles", D25, "reach 1 after 30 percent", 30, frac * 100, 0)
-check("D25 cycles in all", D25, "about 175,000 cycles in all", 175000, 155000 + 5000 + frac * 50000, -3)
-check("D25 half the full-load lifts: damage", D25, "damage 0.474 per year, 2.11 years", 0.474, 2500 / N1 + 50000 / N2, 3)
-check("D25 half the full-load lifts: life", D25, "damage 0.474 per year, 2.11 years", 2.11, 1 / (2500 / N1 + 50000 / N2), 2)
+check("D25 half the full-load revolutions: damage", D25, "damage 0.474 per year, 2.11 years", 0.474, 2500 / N1 + 50000 / N2, 3)
+check("D25 half the full-load revolutions: life", D25, "damage 0.474 per year, 2.11 years", 2.11, 1 / (2500 / N1 + 50000 / N2), 2)
 check("D25 230 MPa: N", D25, r"\(N = 365{,}000\), damage 0.421", 365000, N230, -3)
 check("D25 230 MPa: damage", D25, "damage 0.421 per year, 2.38 years", 0.421, 5000 / N1 + 50000 / N230, 3)
 check("D25 230 MPa: life", D25, "damage 0.421 per year, 2.38 years", 2.38, 1 / (5000 / N1 + 50000 / N230), 2)
