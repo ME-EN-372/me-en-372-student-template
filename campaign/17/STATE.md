@@ -161,7 +161,9 @@ finished and checked.
    claude/issue-17-20261231-1303 && git rm -rq campaign/17 && git commit -m
    "..." && git push -f origin campaign-17/part-1`, rerun the checks listed
    above on that tree, `gh pr create --base open-course --head
-   campaign-17/part-1`, merge it (squash), watch the Pages run (`gh run list
+   campaign-17/part-1 --body-file <copy of campaign/17/drafts/part-1-pr-body.md>`
+   (copy it out before the `git rm`; update it if more has landed), merge it
+   (squash), watch the Pages run (`gh run list
    --workflow pages.yml`), open the live Week 2 L3 deck, then merge
    `origin/open-course` back into the campaign branch so #18's diff shrinks.
    (`campaign-17/part-1` from leg 1 is stale; recreate it as above.)
@@ -176,5 +178,4 @@ finished and checked.
    chalk) and Week 7 L17 to L19 after #19 and #27 merge.
 5. After #25 merges or its run ends: move the three drafts into
    `docs/instructors/` with `ledger/instructors.csv` rows and nav entries;
-   in assistant-options, drop the sentence saying pages load MathJax from a
-   third-party server (they no longer do).
+   assistant-options no longer mentions MathJax (checked in leg 1).
