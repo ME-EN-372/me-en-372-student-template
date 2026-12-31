@@ -14,8 +14,9 @@ Given, Find, Sketch, Assumptions, Equations, Solve, Sanity check.
 Every equation you need is in Shigley [§6-7 to §6-13][S6-7] and on the lecture
 pages for [L20](l20-fatigue-sn-curves.md), [L21](l21-marin-notch.md) and
 [L22](l22-goodman.md); the [notation page](../../course/notation.md) lists the
-symbols. Grading and corrections follow the
-[syllabus](../../course/syllabus.md).
+symbols. Each problem's points are in its heading; corrections to graded
+work are each instructor's policy, as the [syllabus](../../course/syllabus.md)
+says.
 
 ## Problem 1: Why do the feeder springs crack? (30 points, about 20 minutes)
 
@@ -74,7 +75,8 @@ steel, $S_{ut} = 590$ MPa and $S_y = 490$ MPa
 ([Table A-20, p. 1074][TA-20]). Where it meets the steering knuckle, the
 spindle steps from $D = 30$ mm to $d = 25$ mm through a fillet of radius
 $r = 2.5$ mm; for $D/d = 1.2$ and $r/d = 0.10$, the chart for a round shaft
-with a shoulder fillet in bending ([Table A-15, p. 1060][TA-15]) gives
+with a shoulder fillet in bending (Figure A-15-9 in
+[Table A-15, p. 1060][TA-15]) gives
 $K_t = 1.63$. The wheel load acts on the spindle 60 mm from the shoulder,
 midway between the bearings. On rough lawns the wheel load varies between
 0.4 kN and 2.8 kN, about once per meter of travel, and the tractor is built

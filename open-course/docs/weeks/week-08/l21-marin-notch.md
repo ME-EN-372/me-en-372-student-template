@@ -4,14 +4,19 @@
 [L21 presentation](slides/l21-marin-notch-pre-class.html){target=_blank} and read
 Shigley [§6-9, p. 321][S6-9] and [§6-10, p. 332][S6-10].
 
+**In class:** a nicked paper clip is bent to failure beside a plain one, as in
+the [paper-clip fatigue activity](../../activities/paper-clip-fatigue-lab.md)
+of Lecture 20.
+
 ## What you already know
 
 [Lecture 20](l20-fatigue-sn-curves.md) gave the endurance limit of a polished
 specimen, $S_e' = 0.5\,S_{ut}$, and used a part's endurance limit $S_e$ as a
 given. From [Week 3](../week-03/index.md) you know the stress-concentration
 factor $K_t$ of a hole, fillet or groove ([Shigley §3-13, p. 136][S3-13], with
-the charts in [Table A-15, p. 1060][TA-15]), and from Week 6 that a ductile
-part under one static load can ignore it, because the metal at the notch
+the charts in [Table A-15, p. 1060][TA-15]), and from
+[Lecture 19](../week-07/index.md) in Week 7 that a ductile part under one
+static load can ignore it, because the metal at the notch
 yields and passes the load to its neighbors ([§5-2, p. 257][S5-2]). This
 lecture finds $S_e$ for a real part, and shows that in fatigue the notch
 counts again.
@@ -37,7 +42,7 @@ so.
 
 A designer needs both, because the endurance limit of a real part is often
 less than half of $S_e'$, and fatigue cracks start at notches: a fillet, a
-keyway, a groove or a hole.
+keyseat, a groove or a hole.
 
 ## The equations
 
@@ -58,7 +63,7 @@ $$
 ([§6-9][S6-9], p. 324):
 
 $$
-k_b = \left(\frac{d}{7.62}\right)^{-0.107} \quad (7.62 \le d \le 51\ \text{mm}), \qquad k_b = 1.51\,d^{-0.157} \quad (51 < d \le 254\ \text{mm})
+k_b = \left(\frac{d}{7.62}\right)^{-0.107} \quad (2.79 \le d \le 51\ \text{mm}), \qquad k_b = 1.51\,d^{-0.157} \quad (51 < d \le 254\ \text{mm})
 $$
 
 A round section that does not rotate uses the equivalent diameter
@@ -222,7 +227,7 @@ $K_f$. What happens to the factor of safety?
 |---|---|---|---|
 | Marin equation | $S_e = k_a k_b k_c k_d k_e S_e'$ | the endurance limit of the part | steels; each factor 1 when the part matches the specimen |
 | Surface factor | $k_a = 3.04\,S_{ut}^{-0.217}$ (machined), others above | finish | $S_{ut}$ in MPa, Table 6-2 |
-| Size factor | $k_b = (d/7.62)^{-0.107}$ or $1.51\,d^{-0.157}$ | section size | round, rotating bending or torsion; $d_e = 0.370d$ if not rotating; 1 in axial |
+| Size factor | $k_b = (d/7.62)^{-0.107}$ or $1.51\,d^{-0.157}$ | section size | round, rotating bending or torsion; first form for $2.79 \le d \le 51$ mm, second for $51 < d \le 254$ mm; $d_e = 0.370d$ if not rotating; 1 in axial |
 | Loading factor | $k_c = 1$, 0.85, 0.59 | bending, axial, torsion | torsion value for torsion alone |
 | Reliability factor | $k_e = 1 - 0.08\,z_a$ | surviving more often than half the time | Table 6-4 values |
 | Fatigue concentration | $K_f = 1 + q(K_t - 1)$, $\sigma_{\max} = K_f\sigma_0$ | the stress at a notch in fatigue | apply to the stress, once |

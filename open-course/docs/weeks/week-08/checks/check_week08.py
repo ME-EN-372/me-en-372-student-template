@@ -87,6 +87,7 @@ def ka_hot_rolled(sut):
 
 
 def kb(d):
+    assert 2.79 <= d <= 254
     return (d / 7.62) ** -0.107 if d <= 51 else 1.51 * d ** -0.157
 
 

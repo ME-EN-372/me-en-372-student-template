@@ -63,7 +63,7 @@ Symbols and sign conventions for the whole course are on the
 - [Lab 9: Analysis studio (project lab 2)](lab-9.md): the team idealizes its
   project component for hand analysis. Clicks are in the
   [step-by-step tutorial](../../lab-09-analysis-studio/index.html).
-  [Key](lab-9-key.md) and [model writeup](lab-9-model-writeup.md).
+  [Key](lab-9-key.md).
 
 <!-- shigley-links -->
 [S6-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4

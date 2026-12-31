@@ -12,8 +12,9 @@ must be worked in the full structured format:** Given, Find, Sketch,
 Assumptions, Equations, Solve, Sanity check.
 
 Every equation you need is in Shigley Chapters 1, 3, 5 and 6; the
-[notation page](../../course/notation.md) lists the symbols. Grading and
-corrections follow the [syllabus](../../course/syllabus.md).
+[notation page](../../course/notation.md) lists the symbols. Each problem's
+points are in its heading; corrections to graded work are each instructor's
+policy, as the [syllabus](../../course/syllabus.md) says.
 
 ## Problem 1: How often will the ramp bend? (20 points, about 12 minutes)
 

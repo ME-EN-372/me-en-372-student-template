@@ -1,7 +1,8 @@
 # Homework 7 key
 
 For [Homework 7](homework-7.md). Grade your work against the checklist under
-each problem, as the [syllabus](../../course/syllabus.md) describes. Each
+each problem: score each row you earned; partial credit within a row is the
+grader's call. Each
 assumption below quotes the sentence of the problem that allows it. Small
 differences from rounding earn full credit. Fatigue lives are sensitive to
 rounding, because $1/b$ is near $-8$: a life within 10 percent of the key's,

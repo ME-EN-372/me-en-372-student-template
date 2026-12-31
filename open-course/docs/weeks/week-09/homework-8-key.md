@@ -1,7 +1,8 @@
 # Homework 8 key
 
 For [Homework 8](homework-8.md). Grade your work against the checklist under
-each problem, as the [syllabus](../../course/syllabus.md) describes. Each
+each problem: score each row you earned; partial credit within a row is the
+grader's call. Each
 assumption below quotes the sentence of the problem that allows it. Small
 differences from rounding (1.89 against 1.90) earn full credit; a factor of 2
 in a stress usually means the alternating and midrange parts were not split,
@@ -54,11 +55,11 @@ for both $\sigma_a'$ and $\sigma_m'$, the same numbers. A tool that fails in
 fatigue at a pull of 300 N is plausible: a strong technician can exceed that,
 which is one reason such bars are usually made of heat-treated alloy steel.
 The verdict is close, and it rests on the given $S_e$, whose size factor is
-taken at the full 16 mm, as for a rotating shaft. The equivalent diameter of
-a round that does not rotate, $d_e = 0.370(16) = 5.92$ mm, is smaller than
-the 7.62 mm test specimen, so $k_b$ would be at least 1, $S_e$ at least
-236 MPa and $n_f$ at least 0.99: either way the shank sits at the edge of
-infinite life.
+taken at the full 16 mm, as for a rotating shaft. A round that does not
+rotate uses the equivalent diameter $d_e = 0.370(16) = 5.92$ mm, which is
+inside the 2.79 to 51 mm range of the size factor, so
+$k_b = (5.92/7.62)^{-0.107} = 1.027$, $S_e = 243$ MPa and $n_f = 1.01$:
+either way the shank sits at the edge of infinite life.
 
 | Checklist | Points |
 |---|---:|

@@ -15,8 +15,9 @@ Find, Sketch, Assumptions, Equations, Solve, Sanity check.
 Every equation you need is in Shigley Chapters 6 and 7 and on the
 [L23](l23-combined-fatigue.md), [L24](l24-shaft-fatigue-design.md) and
 [L25](l25-miners-rule.md) pages; the [notation page](../../course/notation.md)
-lists the symbols. Grading and corrections follow the
-[syllabus](../../course/syllabus.md).
+lists the symbols. Each problem's points are in its heading; corrections to
+graded work are each instructor's policy, as the
+[syllabus](../../course/syllabus.md) says.
 
 ## Problem 1: Will the breaker bar's shank crack? (25 points, about 15 minutes)
 

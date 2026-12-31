@@ -6,6 +6,9 @@ Shigley [§6-1, p. 298][S6-1], [§6-7, p. 314][S6-7] and [§6-8, p. 316][S6-8].
 Sections 6-5 and 6-6 (the fracture-mechanics and strain-life methods) are not
 used in this course.
 
+**In class:** the [paper-clip fatigue activity](../../activities/paper-clip-fatigue-lab.md),
+in which pairs bend paper clips to failure and pool the counts.
+
 ## What you already know
 
 The static failure theories of Weeks 6 and 7, such as distortion energy

@@ -58,7 +58,7 @@ $T_a$ and $T_m$ the alternating and midrange torques at the feature, in
 N mm; $K_f$ and $K_{fs}$ are its fatigue stress-concentration factors; $S_e$
 and $S_{ut}$ are in MPa, so $d$ comes out in mm. The size factor for a
 rotating round shaft is $k_b = (d/7.62)^{-0.107}$ for
-$7.62 \le d \le 51$ mm ([§6-9, p. 321][S6-9]).
+$2.79 \le d \le 51$ mm ([§6-9, p. 321][S6-9]).
 
 **When they apply.** The shaft is solid and round, turns, and carries no
 significant axial load; bending and torsion are in phase. A rotating shaft
@@ -198,7 +198,7 @@ settle so fast?
 | Distortion-energy Goodman check | $\dfrac{1}{n_f} = \dfrac{16}{\pi d^3}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}$ | $n_f$ at each feature | solid rotating shaft, no axial load, in phase |
 | Diameter for a factor of safety | $d = \left(\dfrac{16 n}{\pi}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}\right)^{1/3}$ | sizing a shaft | same; iterate on $k_b$ |
 | Fatigue stress-concentration factors | $K_f = 1 + q(K_t - 1)$, $K_{fs} = 1 + q_s(K_{ts} - 1)$ | each feature | $q = 1$ for a first pass |
-| Size factor | $k_b = (d/7.62)^{-0.107}$ | $S_e$ at diameter $d$ in mm | rotating, $7.62 \le d \le 51$ mm |
+| Size factor | $k_b = (d/7.62)^{-0.107}$ | $S_e$ at diameter $d$ in mm | rotating, $2.79 \le d \le 51$ mm |
 
 Symbols: $M_a$, $M_m$ alternating and midrange bending moments and $T_a$,
 $T_m$ alternating and midrange torques (N mm); $K_t$, $K_{ts}$ geometric and

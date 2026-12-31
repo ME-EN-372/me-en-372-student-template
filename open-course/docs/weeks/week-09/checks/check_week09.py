@@ -9,7 +9,7 @@ parts. Exits non-zero on any mismatch or any text not found.
 
 Conventions (Shigley, 2024 release): machined or cold-drawn surface
 k_a = 3.04 S_ut^-0.217 (S_ut in MPa); rotating size factor
-k_b = (d/7.62)^-0.107 for 7.62 <= d <= 51 mm; S_e' = 0.5 S_ut; f from S_ut in
+k_b = (d/7.62)^-0.107 for 2.79 <= d <= 51 mm; S_e' = 0.5 S_ut; f from S_ut in
 kpsi, f = 1.06 - 2.8e-3 S + 6.9e-6 S^2; reliability 99 percent k_e = 0.814.
 
 Run from anywhere:  python check_week09.py
@@ -56,7 +56,7 @@ def ka_machined(sut):
 
 
 def kb(d):
-    assert 7.62 <= d <= 51
+    assert 2.79 <= d <= 51
     return (d / 7.62) ** -0.107
 
 
@@ -327,13 +327,15 @@ second("HW P1 at 280 N the factor of safety is 1", n_p1 * F / (F * n_p1), 1.0)
 check("HW P1 given S_e is the rotating-shaft value at 16 mm (MPa)", HW, r"$S_e = 218$ MPa including every", 218,
       ka_machined(Sut) * kb(16) * 0.5 * Sut, 0)
 de1 = 0.370 * d
-Se_nr = ka_machined(Sut) * 1.0 * 0.5 * Sut          # k_b = 1 at d_e < 7.62 mm, the lower bound
+kb_nr = kb(de1)                                      # d_e = 5.92 mm is inside 2.79 to 51 mm
+Se_nr = ka_machined(Sut) * kb_nr * 0.5 * Sut
 check("HW P1 d_e (mm)", KEY, r"$d_e = 0.370(16) = 5.92$ mm", 5.92, de1, 2)
-second("HW P1 d_e below the 7.62 mm specimen", de1 < 7.62, True)
-check("HW P1 S_e with k_b = 1 (MPa)", KEY, r"$S_e$ at least", 236, Se_nr, 0)
-check("HW P1 n_f with k_b = 1", KEY, r"$n_f$ at least 0.99", 0.99, goodman_n(va, va, Se_nr, Sut), 2)
-second("HW P1 the formula below 7.62 mm would raise n_f further",
-       goodman_n(va, va, ka_machined(Sut) * (de1 / 7.62) ** -0.107 * 0.5 * Sut, Sut) > goodman_n(va, va, Se_nr, Sut), True)
+check("HW P1 k_b at d_e", KEY, r"$k_b = (5.92/7.62)^{-0.107} = 1.027$", 1.027, kb_nr, 3)
+check("HW P1 S_e at d_e (MPa)", KEY, r"$S_e = 243$ MPa and $n_f = 1.01$", 243, Se_nr, 0)
+check("HW P1 n_f at d_e", KEY, r"$S_e = 243$ MPa and $n_f = 1.01$", 1.01, goodman_n(va, va, Se_nr, Sut), 2)
+second("HW P1 k_b above 1 below the 7.62 mm specimen", kb_nr > 1, True)
+second("HW P1 n_f at d_e, from the two Goodman terms", 1 / (va / Se_nr + va / Sut), goodman_n(va, va, Se_nr, Sut))
+second("HW P1 S_e at d_e, scaled from the given 218 MPa", 218 * kb_nr / kb(16), Se_nr, 1.0)
 
 # ------------------------------------------- Homework 8, Problem 2, pump shaft
 T, Se20, Se24, Sut, Sy = 55, 213, 209, 630, 530

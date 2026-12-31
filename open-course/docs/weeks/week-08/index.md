@@ -5,7 +5,7 @@ as_taught: Mon Oct 19 to Fri Oct 23, 2026
 meetings:
   - {day: Mon, item: "L20: fatigue, S-N curves and the endurance limit", page: l20-fatigue-sn-curves.md}
   - {day: Wed, item: "L21: Marin factors and notch sensitivity", page: l21-marin-notch.md}
-  - {day: Thu, item: "Lab 8: shaft with a keyway, the stress-concentration factor from finite element analysis", page: lab-8.md}
+  - {day: Thu, item: "Lab 8: shaft with a keyseat, the stress-concentration factor from finite element analysis", page: lab-8.md}
   - {day: Fri, item: "L22: fluctuating stresses and the Goodman diagram", page: l22-goodman.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L20, L21 and L22 presentations", required: true}
@@ -64,10 +64,10 @@ Symbols for the whole course are on the
 
 ## Lab
 
-- [Lab 8: Shaft with a keyway](lab-8.md): the stress-concentration factor of
-  a keyway from a finite element model, against the chart value. Clicks are in
+- [Lab 8: Shaft with a keyseat](lab-8.md): the stress-concentration factor of
+  a keyseat from a finite element model, against the chart value. Clicks are in
   the [step-by-step tutorial](../../lab-08-shaft-keyway-kt/index.html).
-  [Key](lab-8-key.md) and [model writeup](lab-8-model-writeup.md).
+  [Key](lab-8-key.md).
 
 <!-- shigley-links -->
 [S6-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/236[data-uuid-193b2aed98154eeea0a8bd7b9498eb22]!/4

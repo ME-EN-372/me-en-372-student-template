@@ -1,7 +1,8 @@
 # Homework 9 key
 
 For [Homework 9](homework-9.md). Grade your work against the checklist under
-each problem, as the [syllabus](../../course/syllabus.md) describes. Each
+each problem: score each row you earned; partial credit within a row is the
+grader's call. Each
 assumption below quotes the sentence of the problem that allows it. Small
 differences from rounding (1.76 against 1.77) earn full credit; so does a
 normal-table value read to the table's precision.
