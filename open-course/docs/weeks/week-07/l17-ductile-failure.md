@@ -2,8 +2,11 @@
 
 **Pre-class (required):** step through the
 [L17 presentation](slides/l17-ductile-failure-pre-class.html){target=_blank}
-and read Shigley [§5-4, p. 259][S5-4], the maximum-shear-stress theory, and
-[§5-7, p. 270][S5-7], the summary for ductile materials.
+and read Shigley [§5-1, p. 256][S5-1], static strength;
+[§5-3, p. 259][S5-3], failure theories; [§5-4, p. 259][S5-4], the
+maximum-shear-stress theory; [§5-5, p. 261][S5-5] again, distortion energy;
+and [§5-7, p. 270][S5-7], the summary for ductile materials, with its worked
+Examples 5-3 and 5-4 (no link available).
 
 ## What you already know
 
@@ -37,9 +40,10 @@ MSS a quick, conservative check.
 
 **Include the zero.** The largest shear stress is $(\sigma_1 - \sigma_3)/2$,
 with all three principal stresses ordered, and at a free surface one of the
-three is zero. When the two stresses in the plane of the element have the
-same sign, the zero is $\sigma_3$, and the largest shear stress acts on planes
-tilted out of the element's plane. A Mohr's circle drawn for the plane alone
+three is zero. When the two stresses in the plane of the element are both
+tensile, the zero is $\sigma_3$; when both are compressive, it is $\sigma_1$.
+Either way the largest shear stress acts on planes tilted out of the
+element's plane. A Mohr's circle drawn for the plane alone
 misses it.
 
 ## The equations
@@ -197,7 +201,7 @@ $(\sigma_A, \sigma_B) = (100, 100)$ MPa and for $(100, -100)$ MPa.
 the 3.59 that DE gives for 12 mm?
 
 ??? note "Answer"
-    $\tau$ must fall by $\sqrt{3}/2$, and $\tau \propto 1/d^3$, so
+    $\tau$ must fall to $\sqrt{3}/2$ of its value, and $\tau \propto 1/d^3$, so
     $d = 12\,(2/\sqrt{3})^{1/3} = 12.6$ mm. The theory changes a diameter
     by at most 5 percent, because the diameter goes as the cube root of the
     stress.
@@ -215,5 +219,8 @@ the 3.59 that DE gives for 12 mm?
 [E5-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/56[data-uuid-e8fdeee7fb96409b8212fa662a16f22c]/2[data-uuid-0a3281a38ea8458c8a958d2c59a8a5ee]/2[data-uuid-fab14112bd444da1beeff177a10945a9]/2/2/4[data-uuid-c4387cfd1f304e94a2e1f035f26ccbaf]
 [E5-21]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/112[data-uuid-8288f8ffd5b0400d9dbf194a8634d8f6]/2[data-uuid-a60b3427a3f040b793f369ced5132e7a]/2[data-uuid-cffa4e6e093a4c78828c94686279f37a]/2/2/4[data-uuid-d0629302f1fb433d908c01472b23f84d]
 [S3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4
+[S5-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/206[data-uuid-f4a6501ef42a4f0ea5081a5f8d81c9c3]!/4
+[S5-3]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/210[data-uuid-157c0bf43d7d4b0aa6468fd8ec9f1008]!/4
 [S5-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/212[data-uuid-c997405c33cf4b8b92b26e4966fe604e]!/4
+[S5-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4
 [S5-7]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/218[data-uuid-85c248449c274d00aef2eabad05163b5]!/4

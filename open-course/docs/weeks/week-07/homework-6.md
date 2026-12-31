@@ -4,7 +4,7 @@ Four problems, 100 points, about one hour. Each problem asks an engineering
 question; choosing the method is part of the work. It covers Lectures 17 to
 19: yielding of ductile parts by the maximum-shear-stress (MSS) and
 distortion-energy (DE) theories, fracture of brittle parts by the
-Coulomb-Mohr (BCM) and modified-Mohr (MM) theories, and choosing between them.
+brittle Coulomb-Mohr (BCM) and modified-Mohr (MM) theories, and choosing between them.
 
 **What every problem must show (required).** A sketch, with a free-body diagram
 wherever there is a body to cut free; the governing equations written in

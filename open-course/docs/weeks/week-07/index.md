@@ -9,7 +9,7 @@ meetings:
   - {day: Fri, item: "L19: choosing a failure theory", page: l19-choosing-a-theory.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L17 to L19 presentations", required: true}
-  - {day: Wed, time: "17:00", item: "P2: teardown package", page: ../../project/index.md, required: true}
+  - {day: Wed, time: "17:00", item: "P2: teardown package, one per team, 20 points: element inventory, teardown video, load-path free-body diagrams, photographs and safety record", page: ../../project/index.md, required: true}
   - {day: Fri, time: "17:00", item: "Homework 6", page: homework-6.md, required: true}
 ---
 

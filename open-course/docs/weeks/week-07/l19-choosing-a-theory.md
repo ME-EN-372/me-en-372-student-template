@@ -9,8 +9,9 @@ and read Shigley [§5-11, p. 278][S5-11], selection of failure criteria, and
 
 [L17](l17-ductile-failure.md) gave two theories for ductile parts, maximum
 shear stress (MSS) and distortion energy (DE), and
-[L18](l18-brittle-failure.md) two for brittle parts, Coulomb-Mohr (BCM) and
-modified Mohr (MM). Week 3 found the stress-concentration factor $K_t$, the ratio
+[L18](l18-brittle-failure.md) two for brittle parts, brittle Coulomb-Mohr
+(BCM) and modified Mohr (MM). [Week 3](../week-03/index.md) found the
+stress-concentration factor $K_t$, the ratio
 of the peak stress at a hole, fillet or groove to the nominal stress there.
 This lecture puts the choices in order.
 

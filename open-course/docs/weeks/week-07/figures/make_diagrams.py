@@ -343,7 +343,7 @@ def press_section():
     ax.plot([x_na], [0], "o", color=INK, ms=5, zorder=5)
     ax.text(h / 2 - 0.8, 43.5, "centroid", ha="right", va="top", color=INK)
     ax.plot([x_na, 50], [0, 11], color=DIM, lw=0.8)
-    ax.text(50.4, 11.5, "neutral axis", ha="left", va="bottom", color=INK)
+    ax.text(50.4, 11.5, "zero stress", ha="left", va="bottom", color=INK)
     ax.add_patch(FancyArrowPatch((h / 2, -27), (x_na, -27), arrowstyle="<|-|>",
                                  mutation_scale=8, lw=0.9, color=DIM,
                                  shrinkA=0, shrinkB=0))

@@ -158,7 +158,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="A bent coat hanger">
-  <h2>A bent coat hanger has failed as a part, although it never cracked</h2>
+  <h2>A bent coat hanger shows what failure means for a ductile part</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -178,7 +178,7 @@ a{color:inherit}
 
 <!-- 4 -->
 <section class="slide" data-menu="Chalk and a Tootsie Roll">
-  <h2>Twisted to failure, a ductile bar shears straight across and a brittle one breaks on a 45° helix</h2>
+  <h2>Twisted to failure, a brittle bar and a ductile bar break on different planes, and each plane names the stress that broke it</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -198,7 +198,7 @@ a{color:inherit}
 
 <!-- 5 -->
 <section class="slide" data-menu="Why the planes differ">
-  <h2>In torsion the largest tension acts at 45° to the axis, and the largest shear acts straight across it</h2>
+  <h2>The element of a twisted bar, turned through 45°, explains both breaks</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -218,7 +218,7 @@ a{color:inherit}
 
 <!-- 6 -->
 <section class="slide" data-menu="Maximum shear stress theory">
-  <h2>Maximum shear stress: a part yields when its largest shear stress reaches \(S_y/2\), its value in a tension test at yield</h2>
+  <h2>Maximum shear stress: a part yields when its largest shear stress reaches the value it has in a tension test at yield</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -247,7 +247,7 @@ a{color:inherit}
 
 <!-- 7 -->
 <section class="slide" data-menu="Include the zero">
-  <h2>Include the zero: in equal biaxial tension the largest shear stress acts on planes tilted out of the wall</h2>
+  <h2>Q: Equal biaxial tension of 100 MPa puts Mohr's circle for the wall at a single point. Is the largest shear stress zero?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -259,9 +259,9 @@ a{color:inherit}
     <div class="col narrow">
       <div class="card"><p>A thin wall stretched equally both ways: \(\sigma_A = \sigma_B = 100\) MPa. Its free surface carries no stress.</p></div>
       <p class="gloss">\(\sigma_A \ge \sigma_B\): the two principal stresses in the plane of the element.</p>
-      <div class="q"><p><b>Q:</b> The Mohr's circle drawn for the plane of the wall is a single point. Is the largest shear stress zero?</p></div>
+      <div class="q"><p><b>Q:</b> List all three principal stresses, the zero included. Which circle is the largest, and what is its radius?</p></div>
       <div class="frag a" data-step="1"><p>No. The principal stresses are 100, 100 and 0 MPa, so \(\tau_{\max} = (100 - 0)/2 = 50\) MPa, on planes tilted 45° out of the wall.</p></div>
-      <div class="frag callout" data-step="1"><p>When the two in-plane stresses have the same sign, the zero is \(\sigma_3\). A circle drawn for the plane alone misses the largest shear stress.</p></div>
+      <div class="frag callout" data-step="1"><p>When the two in-plane stresses are both tensile, the zero is \(\sigma_3\); when both are compressive, it is \(\sigma_1\). A circle drawn for the plane alone misses the largest shear stress.</p></div>
     </div>
   </div>
 </section>
@@ -294,7 +294,7 @@ a{color:inherit}
 
 <!-- 9 -->
 <section class="slide" data-menu="Distortion energy theory">
-  <h2>Distortion energy: a part yields when its von Mises stress reaches \(S_y\), and the hexagon lies inside its ellipse</h2>
+  <h2>Distortion energy: a part yields when its von Mises stress reaches \(S_y\), which draws an ellipse on the same axes</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-ellipse-step0.png"
@@ -308,8 +308,8 @@ a{color:inherit}
         <p class="gloss">\(\sigma'\): von Mises stress, in plane stress. A part yields when the energy of shape change reaches its value in a tension specimen at yield.</p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/56[data-uuid-e8fdeee7fb96409b8212fa662a16f22c]/2[data-uuid-0a3281a38ea8458c8a958d2c59a8a5ee]/2[data-uuid-fab14112bd444da1beeff177a10945a9]/2/2/4[data-uuid-c4387cfd1f304e94a2e1f035f26ccbaf]">Eq. (5-13), p. 263</a></p>
       </div>
-      <div class="q"><p><b>Q:</b> Where do the ellipse and the hexagon touch, and which one is inside?</p></div>
-      <div class="frag a"><p>They touch at six points: a single tensile or compressive stress, and equal stresses of the same sign in two directions. Everywhere else the hexagon is inside, so MSS is never the less conservative of the two.</p></div>
+      <div class="q"><p><b>Q:</b> Which stress states are the six marked points, and which theory gives the lower factor of safety elsewhere?</p></div>
+      <div class="frag a"><p>A single tensile or compressive stress, on the axes, and equal stresses of the same sign, at \((S_y, S_y)\) and \((-S_y, -S_y)\). Elsewhere the hexagon is inside, so MSS always gives the lower factor of safety.</p></div>
       <div class="frag card violet"><p>Tests on ductile metals fall between the two, closer to DE. DE is the theory for analysis, and MSS a quick, conservative check.</p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/218[data-uuid-85c248449c274d00aef2eabad05163b5]!/4">§5-7, p. 270</a></p></div>
     </div>
@@ -318,11 +318,14 @@ a{color:inherit}
 
 <!-- 10 -->
 <section class="slide" data-menu="Where they differ most">
-  <h2>The theories differ most in pure shear and where one in-plane stress is half the other: by 15 percent</h2>
+  <h2>Where do the two theories differ most, and by how much?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l17-deck-ellipse-step6.png"
-        alt="The hexagon inside the ellipse with two load lines: along the pure-shear line the hexagon allows tau equal to 0.500 S_y and the ellipse 0.577 S_y; along the line where sigma B is half of sigma A, the hexagon allows sigma A equal to S_y and the ellipse 1.155 S_y"></div>
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l17-deck-ellipse-step0.png" alt="The maximum-shear-stress hexagon inside the distortion-energy ellipse on the sigma A, sigma B axes">
+  <img class="frag" data-step="1" src="../../../assets/figures/l17-deck-ellipse-step4.png" alt="The pure-shear line, sigma B equal to minus sigma A: the hexagon allows tau equal to 0.500 S_y and the ellipse 0.577 S_y">
+  <img class="frag" data-step="2" src="../../../assets/figures/l17-deck-ellipse-step6.png" alt="A second line, where sigma B is half of sigma A: the hexagon allows sigma A equal to S_y and the ellipse 1.155 S_y">
+</div></div>
       <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
@@ -532,7 +535,7 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="card"><p>Example 2: at \(d = 12\) mm the bar has \(n = 3.11\) by MSS and 3.59 by DE.</p></div>
-      <div class="frag a"><p>\(\tau\) must fall by \(\sqrt{3}/2\), and \(\tau \propto 1/d^3\), so \(d = 12\,(2/\sqrt{3})^{1/3} = 12.6\) mm. The theory changes a diameter by at most 5 percent, because the diameter goes as the cube root of the stress.</p></div>
+      <div class="frag a"><p>\(\tau\) must fall to \(\sqrt{3}/2\) of its value, and \(\tau \propto 1/d^3\), so \(d = 12\,(2/\sqrt{3})^{1/3} = 12.6\) mm. The theory changes a diameter by at most 5 percent, because the diameter goes as the cube root of the stress.</p></div>
     </div>
   </div>
 </section>

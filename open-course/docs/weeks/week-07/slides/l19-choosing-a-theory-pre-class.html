@@ -146,7 +146,7 @@ a{color:inherit}
       <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p class="mini"><b>Already known:</b> <a href="../l17-ductile-failure.html">Lecture 17</a> gave two theories for ductile parts, maximum shear stress (MSS) and distortion energy (DE), and <a href="../l18-brittle-failure.html">Lecture 18</a> two for brittle parts, Coulomb-Mohr (BCM) and modified Mohr (MM). <a href="../../week-03/index.html">Week 3</a> found the stress-concentration factor \(K_t\), the ratio of the peak stress at a hole, fillet or groove to the nominal stress there.</p></div>
+      <div class="card"><p class="mini"><b>Already known:</b> <a href="../l17-ductile-failure.html">Lecture 17</a> gave two theories for ductile parts, maximum shear stress (MSS) and distortion energy (DE), and <a href="../l18-brittle-failure.html">Lecture 18</a> two for brittle parts, brittle Coulomb-Mohr (BCM) and modified Mohr (MM). <a href="../../week-03/index.html">Week 3</a> found the stress-concentration factor \(K_t\), the ratio of the peak stress at a hole, fillet or groove to the nominal stress there.</p></div>
       <div class="q"><p><b>Q:</b> A tie bar with an open hole is made either of welded steel, \(S_y = 260\) MPa, or of cast gray iron, \(S_{ut} = 214\) MPa. The strengths are close. Are the two bars' factors of safety close too?</p></div>
       <div class="frag a"><p>No: the steel bar's is 2.7 times the iron's. Most of the gap is \(K_t\), which counts in the brittle bar only. Example 1 works both bars after the three questions that choose the theory.</p></div>
     </div>
@@ -155,7 +155,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="A plastic fork">
-  <h2>A plastic fork whitens and stays bent before it snaps: it warns you first</h2>
+  <h2>A plastic fork bent until it snaps shows the warning a ductile material gives</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -176,7 +176,7 @@ a{color:inherit}
 
 <!-- 4 -->
 <section class="slide" data-menu="The first question">
-  <h2>First question: does the material stretch at least about 5 percent before it breaks?</h2>
+  <h2>First question: is the material ductile or brittle?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -215,7 +215,7 @@ a{color:inherit}
 
 <!-- 6 -->
 <section class="slide" data-menu="The third question">
-  <h2>Third question: under one steady load, a ductile part yields past the peak at a notch and a brittle part cracks from it</h2>
+  <h2>Third question: does the stress-concentration factor \(K_t\) count?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -239,7 +239,7 @@ a{color:inherit}
 
 <!-- 7 -->
 <section class="slide" data-menu="Gray cast iron, the exception">
-  <h2>Gray cast iron is the exception Shigley names: its graphite flakes are notches already, so \(K_t\) need not be applied</h2>
+  <h2>Gray cast iron is the brittle material for which Shigley lets a designer leave \(K_t\) out</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-flakes-step1.png"

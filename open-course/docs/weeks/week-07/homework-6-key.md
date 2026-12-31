@@ -7,8 +7,8 @@ differences from rounding earn full credit. A factor of safety from a theory
 of the wrong family (a yield theory for a brittle part, or a fracture theory
 with $S_{ut}$ for a ductile one) earns no credit for that step, even when the
 number happens to be close. The theories are abbreviated as in the problem
-set: maximum shear stress (MSS), distortion energy (DE), Coulomb-Mohr (BCM)
-and modified Mohr (MM).
+set: maximum shear stress (MSS), distortion energy (DE), brittle Coulomb-Mohr
+(BCM) and modified Mohr (MM).
 
 ## Problem 1 (20 points)
 
@@ -151,7 +151,7 @@ material first is what decides whether the notch counts.
 |---|---:|
 | Each material classified from its elongation | 6 |
 | Steel: $K_t$ left out, $n = 9.25$ | 5 |
-| Gray iron: $K_t$ applied, $n = 2.82$ | 5 |
+| Gray iron: $K_t$ applied, $n = 2.82$ (or $K_t$ left out, citing Shigley's exception for gray iron, $n = 5.35$) | 5 |
 | Acrylic: $K_t$ applied, $n = 0.92$, does not survive | 7 |
 | A sanity check | 2 |
 
@@ -183,7 +183,8 @@ two bearing forces.
 - Ductile steel and steady loads: "The steel is ductile, with $S_y = 390$ MPa
   (supplied value)", and "All loads are steady."
 
-**Equations.** The largest moment is at the upper bearing, $M = F a$; with
+**Equations.** The largest moment is at the upper bearing, $M = F a$, with
+$a = 40$ mm the pulley's overhang above it; with
 $\sigma = 32M/(\pi d^3)$ and $\tau = 16T/(\pi d^3)$ in each theory:
 
 $$

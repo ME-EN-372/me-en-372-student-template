@@ -150,7 +150,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="A broken mug">
-  <h2>A broken mug fits back together because nothing yielded before it fractured</h2>
+  <h2>The pieces of a broken part record how it failed</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -171,7 +171,7 @@ a{color:inherit}
 
 <!-- 4 -->
 <section class="slide" data-menu="Gray cast iron">
-  <h2>Graphite flakes open in tension and close in compression, so gray iron is 3.5 times stronger in compression</h2>
+  <h2>Gray iron is 3.5 times stronger in compression than in tension, and its graphite flakes are the reason</h2>
   <div class="body">
     <div class="col wide" style="gap:6px">
       <div class="media-card plain"><div class="build">
@@ -231,7 +231,7 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="card"><p class="mini"><b>Maximum normal stress:</b> fracture when \(\sigma_1\) reaches \(S_{ut}\) or \(\sigma_3\) reaches \(-S_{uc}\). It is not safe when one principal stress is tensile and the other compressive, and is not used for design (Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/220[data-uuid-9d503cb763314b82989f68b3fc9b0e5c]!/4">§5-8, p. 274</a>).</p></div>
-      <div class="card"><p class="mini"><b>The Coulomb-Mohr theory (BCM)</b> draws the Mohr's circles of a tension test at fracture and a compression test at fracture, and joins them with straight tangent lines. A stress state whose largest circle touches a line fractures.</p></div>
+      <div class="card"><p class="mini"><b>The brittle Coulomb-Mohr theory (BCM)</b> draws the Mohr's circles of a tension test at fracture and a compression test at fracture, and joins them with straight tangent lines. A stress state whose largest circle touches a line fractures.</p></div>
       <div class="q"><p><b>Q:</b> The tangent line rises toward the compression circle. What does that allow on a plane whose normal stress is compressive?</p></div>
       <div class="frag a"><p>More shear before fracture. Compression presses the flaws shut, so a plane that is squeezed carries more shear before a crack runs.</p></div>
       <p class="frag src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/222[data-uuid-c54510c89e70451280a6b7aa659df7aa]!/4">§5-9, p. 275</a></p>
@@ -266,7 +266,7 @@ a{color:inherit}
 
 <!-- 8 -->
 <section class="slide" data-menu="Modified Mohr">
-  <h2>Modified Mohr holds the tensile strength out to pure shear and then follows the Coulomb-Mohr line</h2>
+  <h2>Modified Mohr moves the boundary outward where the two principal stresses have opposite signs</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -276,7 +276,7 @@ a{color:inherit}
       <p class="credit">Course figure, make_deck_figures.py; drawn to scale for class 30 gray iron.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p class="mini"><b>The modified-Mohr theory (MM)</b> follows the maximum-normal-stress theory while the compressive principal stress is no larger than the tensile one, \(\sigma_B \ge -\sigma_A\), and the Coulomb-Mohr line beyond that.</p></div>
+      <div class="card"><p class="mini"><b>The modified-Mohr theory (MM)</b> follows the maximum-normal-stress theory while the compressive principal stress is no larger than the tensile one, \(\sigma_B \ge -\sigma_A\), and beyond that a straight line from \((S_{ut}, -S_{ut})\) to \((0, -S_{uc})\), outside the Coulomb-Mohr line.</p></div>
       <div class="q"><p><b>Q:</b> In pure shear, \(\sigma_A = \tau\) and \(\sigma_B = -\tau\). At what \(\tau\) does each theory predict fracture?</p></div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">BCM: \(\tau = \dfrac{S_{ut}\, S_{uc}}{S_{ut} + S_{uc}}\)</div>
@@ -415,7 +415,7 @@ a{color:inherit}
 
 <!-- 15 -->
 <section class="slide" data-menu="The tanker: what was found">
-  <h2>The welded ships' fractures started at notches, in steel too cold to yield, and ran along an all-welded hull</h2>
+  <h2>The welded ships' fractures started at notches and ran along an all-welded hull</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-hatch-crack.png"

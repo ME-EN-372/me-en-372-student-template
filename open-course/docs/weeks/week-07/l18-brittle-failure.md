@@ -2,8 +2,10 @@
 
 **Pre-class (required):** step through the
 [L18 presentation](slides/l18-brittle-failure-pre-class.html){target=_blank}
-and read Shigley [§5-9, p. 275][S5-9], the modifications of the Mohr theory,
-and [§5-10, p. 277][S5-10], the summary for brittle materials.
+and read Shigley [§5-8, p. 274][S5-8], the maximum-normal-stress theory;
+[§5-9, p. 275][S5-9], the modifications of the Mohr theory, with its worked
+Example 5-5 (no link available); and [§5-10, p. 277][S5-10], the summary for
+brittle materials.
 
 ## What you already know
 
@@ -27,12 +29,14 @@ must therefore treat tension and compression differently.
 **Three theories, in increasing realism.** The maximum-normal-stress theory
 says fracture happens when $\sigma_1$ reaches $S_{ut}$ or $\sigma_3$ reaches
 $-S_{uc}$. It is not safe when one principal stress is tensile and the other
-compressive, and is not used for design. The **Coulomb-Mohr theory (BCM)**
+compressive, and is not used for design. The **brittle Coulomb-Mohr theory
+(BCM)**
 draws the Mohr's circles of a tension test at fracture and a compression test
 at fracture and joins them with a straight tangent line: a stress state whose
 circle touches that line fractures. The **modified-Mohr theory (MM)** follows
 the maximum-normal-stress theory while the compressive principal stress is no
-larger than the tensile one, and the Coulomb-Mohr line beyond that. Tests on
+larger than the tensile one, and beyond that a straight line from
+$(S_{ut}, -S_{ut})$ to $(0, -S_{uc})$, outside the Coulomb-Mohr line. Tests on
 gray iron with one tensile and one compressive principal stress fall closer to
 MM; BCM is the conservative choice.
 
@@ -208,4 +212,5 @@ directions, with the third principal stress zero. Does it fracture?
 <!-- shigley-links -->
 [S3-18]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/156[data-uuid-b0b9bd272f2247ba9e583e87ff54bb67]!/4
 [S5-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/224[data-uuid-b23f1b20c2714e8b888c9212265a085b]!/4
+[S5-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/220[data-uuid-9d503cb763314b82989f68b3fc9b0e5c]!/4
 [S5-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/222[data-uuid-c54510c89e70451280a6b7aa659df7aa]!/4

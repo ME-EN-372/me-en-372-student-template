@@ -349,9 +349,9 @@ D18 = "slides/l18-brittle-failure-pre-class.html"
 check("Deck L17 equal biaxial 100 MPa: tau_max (MPa)", D17,
       "and its radius, the largest shear stress, is 50 MPa", 50, (100 - 0) / 2, 0)
 check("Deck L17 pure shear: MSS allows tau/S_y", D17,
-      "along the pure-shear line the hexagon allows tau equal to 0.500 S_y", 0.500, 0.5, 3)
+      "sigma B equal to minus sigma A: the hexagon allows tau equal to 0.500 S_y", 0.500, 0.5, 3)
 check("Deck L17 pure shear: DE allows tau/S_y", D17,
-      "and the ellipse 0.577 S_y; along the line", 0.577, 1 / math.sqrt(3), 3)
+      "the hexagon allows tau equal to 0.500 S_y and the ellipse 0.577 S_y\"", 0.577, 1 / math.sqrt(3), 3)
 check("Deck L17 sigma_B = sigma_A/2: DE allows sigma_A/S_y", D17,
       "the hexagon allows sigma A equal to S_y and the ellipse 1.155 S_y", 1.155,
       1 / math.sqrt(1 - 0.5 + 0.25), 3)
