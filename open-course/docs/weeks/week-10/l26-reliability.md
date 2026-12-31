@@ -32,8 +32,8 @@ A designer needs $R$ for two reasons. Requirements are often written as a
 reliability ("no more than one rung in a million bends"), and a factor of
 safety cannot answer them, because it is a ratio of two means and ignores both
 spreads. And a strength from a handbook is one point on a distribution: the
-endurance limits of Chapter 6 are 50 percent values, so half of all parts are
-weaker than the number you designed with.
+endurance limits of Chapter 6 ([§6-7, p. 314][S6-7]) are 50 percent values,
+so half of all parts are weaker than the number you designed with.
 
 ## The equations
 
@@ -47,7 +47,10 @@ $$
 
 and $\Phi(z)$ is the fraction of the population below $x$. Read $\Phi$ from a
 normal table, from a spreadsheet (`NORM.S.DIST(z, TRUE)`) or from Python
-(`scipy.stats.norm.cdf(z)`). Shigley writes a standard deviation with a hat,
+(`scipy.stats.norm.cdf(z)`). The inverse, the $z$ below which a given fraction
+$p$ lies, is `NORM.S.INV(p)` or `scipy.stats.norm.ppf(p)`; without SciPy,
+`statistics.NormalDist().cdf(z)` and `statistics.NormalDist().inv_cdf(p)`
+do the same. Shigley writes a standard deviation with a hat,
 $\hat\sigma$, so that it is never mistaken for a stress $\sigma$
 ([§1-12, p. 18][S1-12]).
 
@@ -162,7 +165,10 @@ design factor that would make it one in a million.
    $C_S = 12/200 = 0.06$ and $C_\sigma = 18/120 = 0.15$, the design-factor
    equation gives $\bar n = 1.89$.
 6. **Result: $R = 0.99989$ now; one in a million needs $\bar n = 1.89$**, a
-   mean strength of $1.89(120) = 227$ MPa, or a larger section modulus that
+   mean strength of $1.89(120) = 227$ MPa if the strength's spread grows with
+   its mean ($C_S$ stays 0.06, so $\hat\sigma_S = 13.6$ MPa; with the spread
+   held at 12 MPa, 227 MPa gives about 4 failures in 10 million, better than
+   the target), or a larger section modulus that
    lowers the mean stress to $200/1.89 = 106$ MPa (a larger section modulus
    scales the mean and the spread of the stress together, so $C_\sigma$ stays
    0.15). The stress
@@ -276,6 +282,7 @@ normal variable of the reliability asked for, $k_e$ reliability factor. Shigley
 [S1-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4
 [S1-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4
 [S2-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/76[data-uuid-1b7286ba3db04ca091e8d596900bda9c]!/4
+[S6-7]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4
 [S6-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4
 [S6-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/256[data-uuid-1d7b185dd4c242aba29c6642e38325a7]!/4
 [S6-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4

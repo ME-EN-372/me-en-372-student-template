@@ -143,6 +143,15 @@ check("Ex1 C_sigma", L26, r"$C_\sigma = 18/120 = 0.15$", 0.15, Cs1, 2)
 check("Ex1 design factor for 1e-6", L26, r"gives $\bar n = 1.89$", 1.89, n_t, 2)
 check("Ex1 mean strength needed (MPa)", L26, "$1.89(120) = 227$ MPa", 227, n_t * ms, 0)
 check("Ex1 mean stress allowed (MPa)", L26, "$200/1.89 = 106$ MPa", 106, mS / n_t, 0)
+check("Ex1 strength spread that grows with the mean (MPa)", L26, r"so $\hat\sigma_S = 13.6$ MPa", 13.6, CS1 * n_t * ms, 1)
+for mu_try in (227.0, 1.89 * 120):
+    pf_fixed = norm.cdf(-(mu_try - ms) / math.hypot(sS, ss))
+    check(f"Ex1 at {mu_try:.1f} MPa with the spread held at 12 MPa (per 10 million)", L26,
+          "227 MPa gives about 4 failures in 10 million", 4, pf_fixed * 1e7, 0)
+second("Ex1 C_S fixed: the exact mean strength gives exactly one in a million",
+       norm.cdf(-(n_t * ms - ms) / math.hypot(CS1 * n_t * ms, ss)), 1e-6, 1e-12)
+second("Ex1 spread held at 12 MPa: better than one in a million",
+       norm.cdf(-(n_t * ms - ms) / math.hypot(sS, ss)) < 1e-6, True)
 second("Ex1 n-bar back in the interference equation gives z",
        -(n_t - 1) / math.sqrt(n_t**2 * CS1**2 + Cs1**2), z_t, 1e-9)
 second("Ex1 mean strength 227 MPa in the interference equation gives z",
@@ -231,6 +240,12 @@ check("P-Ex1 hoop, average (MPa)", L27, r"\dfrac{(1.65)(300)}{2(2.5)} = 99.0", 9
 check("P-Ex1 hoop, mean diameter (MPa)", L27, r"\dfrac{(1.65)(300 + 2.5)}{2(2.5)} = 99.8", 99.8, st1x, 1)
 check("P-Ex1 longitudinal (MPa)", L27, r"\dfrac{(1.65)(300)}{4(2.5)} = 49.5", 49.5, sl1, 1)
 second("P-Ex1 radial stress under 2 percent of hoop", float(p1 / st1 < 0.02), 1.0)
+st1_out = lame(p1, 0, di1 / 2, di1 / 2 + t1, di1 / 2 + t1)[0]
+check("P-Ex1 Lame hoop at the outside, where the gauge is (MPa)", L27, "equations above give 98.2 MPa there", 98.2, st1_out, 1)
+second("P-Ex1 the average hoop stress is closer to the outside value than the peak is",
+       abs(st1 - st1_out) < abs(st1x - st1_out), True)
+second("P-Ex1 the mean-diameter value equals Lame at the bore to 0.1 MPa",
+       abs(st1x - lame(p1, 0, di1 / 2, di1 / 2 + t1, di1 / 2)[0]) < 0.1, True)
 check("P-Ex1 von Mises (MPa)", L27, r"(99.8)(49.5) + 49.5^2} = 86.5", 86.5, vm1, 1)
 check("P-Ex1 n", L27, "$n = S_y/\\sigma' = 345/86.5 = 3.99$", 3.99, Sy1 / vm1, 2)
 check("P-Ex1 hoop strain (microstrain)", L27, r"{207\,000} = 409 \times 10^{-6}", 409, et1, 0)
@@ -501,14 +516,15 @@ check("HW P3 answer sigma_r", KEY, "$\\sigma_t = 145.3$ MPa, $\\sigma_r = -26.2$
 check("HW P3 answer von Mises", KEY, "$\\sigma' = 160.0$ MPa and $n = 3.00$", 160.0, vm3(h_st, h_sr, 0), 1)
 check("HW P3 answer n", KEY, "$\\sigma' = 160.0$ MPa and $n = 3.00$", 3.00, h_Sy / vm3(h_st, h_sr, 0), 2)
 check("HW P3 answer rod force", KEY, "each tie rod carries **51.4 kN**", 51.4, h_F / 4000, 1)
-check("HW P3 sanity A (MPa)", KEY, r"$A = p_i r_i^2/(r_o^2 - r_i^2) = 59.5$ MPa", 59.5, h_A, 1)
-check("HW P3 sanity B (MPa mm^2)", KEY, r"$B = A\,r_o^2 = 214\,400\ \text{MPa mm}^2$", 214400, h_B, -2)
-check("HW P3 sanity sigma_t from A, B", KEY, "$\\sigma_t = A + B/r_i^2 = 145.3$ MPa", 145.3, h_A + h_B / h_ri**2, 1)
-check("HW P3 sanity sigma_r from A, B", KEY, "$\\sigma_r = A - B/r_i^2 = -26.2$ MPa", -26.2, h_A - h_B / h_ri**2, 1)
+check("HW P3 sanity first Lame constant (MPa)", KEY, r"$p_i r_i^2/(r_o^2 - r_i^2) = 59.5$ MPa and the second", 59.5, h_A, 1)
+check("HW P3 sanity second Lame constant (MPa mm^2)", KEY, r"$59.5\,r_o^2 = 214\,400\ \text{MPa mm}^2$", 214400, h_B, -2)
+check("HW P3 sanity sigma_t from the constants", KEY, "$\\sigma_t = 59.5 + 214\\,400/r_i^2 = 145.3$ MPa", 145.3, h_A + h_B / h_ri**2, 1)
+check("HW P3 sanity sigma_r from the constants", KEY, "$\\sigma_r = 59.5 - 214\\,400/r_i^2 = -26.2$ MPa", -26.2, h_A - h_B / h_ri**2, 1)
+check("HW P3 closed-end sigma_l is the first constant (MPa)", KEY, "would equal the first constant, 59.5 MPa", 59.5, h_A, 1)
 check("HW P3 sanity von Mises, two-stress form", KEY, r"\sigma_r + \sigma_r^2} = 160.0$ MPa", 160.0,
       vm2(h_A + h_B / h_ri**2, h_A - h_B / h_ri**2), 1)
 check("HW P3 wall area (mm^2)", KEY, r"$\pi(60^2 - 50^2) = 3456$ mm²", 3456, math.pi * (h_ro**2 - h_ri**2), 0)
-check("HW P3 closed-end force (kN)", KEY, "205.8 kN. Had the barrel", 205.8, h_A * math.pi * (h_ro**2 - h_ri**2) / 1000, 1)
+check("HW P3 closed-end force (kN)", KEY, "that is 205.8 kN. Had the barrel", 205.8, h_A * math.pi * (h_ro**2 - h_ri**2) / 1000, 1)
 h_vmc = vm3(h_kt, -1.0, h_ri**2 / (h_ro**2 - h_ri**2))
 check("HW P3 closed-end von Mises per unit p", KEY, r"(\sigma_t - \sigma_r) = 5.669\,p_i$", 5.669, h_vmc, 3)
 check("HW P3 closed-end rating (MPa)", KEY, "and the rating 28.2 MPa", 28.2, h_Sy / h_n / h_vmc, 1)

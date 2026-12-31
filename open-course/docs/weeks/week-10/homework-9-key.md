@@ -216,14 +216,17 @@ $F_{rod} = p_i\pi r_i^2/4$.
 *Stresses through the barrel wall at the rated pressure. Drawn by
 [make_diagrams.py](figures/make_diagrams.py).*
 
-**Sanity check.** A second way, through the Lamé constants at 26.2 MPa:
-$A = p_i r_i^2/(r_o^2 - r_i^2) = 59.5$ MPa and
-$B = A\,r_o^2 = 214\,400\ \text{MPa mm}^2$, so
-$\sigma_t = A + B/r_i^2 = 145.3$ MPa, $\sigma_r = A - B/r_i^2 = -26.2$ MPa
+**Sanity check.** A second way, through the two Lamé constants of
+[L28](l28-thick-walled-cylinders.md) at 26.2 MPa (L28 calls them $A$ and
+$B$; this key keeps $A$ for an area, as in Problem 4): the first is
+$p_i r_i^2/(r_o^2 - r_i^2) = 59.5$ MPa and the second is
+$59.5\,r_o^2 = 214\,400\ \text{MPa mm}^2$, so
+$\sigma_t = 59.5 + 214\,400/r_i^2 = 145.3$ MPa,
+$\sigma_r = 59.5 - 214\,400/r_i^2 = -26.2$ MPa
 and $\sigma' = \sqrt{\sigma_t^2 - \sigma_t\sigma_r + \sigma_r^2} = 160.0$ MPa,
-the limit. The rods carry what a closed-end barrel would carry itself:
-$\sigma_l = A = 59.5$ MPa over the wall's $\pi(60^2 - 50^2) = 3456$ mm² is
-205.8 kN. Had the barrel carried it, $\sigma_l$ would be
+the limit. The rods carry what a closed-end barrel would carry itself: its
+$\sigma_l$ would equal the first constant, 59.5 MPa, and over the wall's
+$\pi(60^2 - 50^2) = 3456$ mm² that is 205.8 kN. Had the barrel carried it, $\sigma_l$ would be
 $(\sigma_t + \sigma_r)/2$, $\sigma'$ would be
 $(\sqrt{3}/2)(\sigma_t - \sigma_r) = 5.669\,p_i$, and the rating 28.2 MPa:
 the open ends cost about 7 percent. A thin-wall estimate,

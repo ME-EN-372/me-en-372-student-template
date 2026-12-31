@@ -128,8 +128,12 @@ read.
 4. The radial stress is at most $1.65$ MPa, under 2 percent of $\sigma_t$, so
    the wall is in plane stress with $\sigma_1 = 99.8$ and $\sigma_2 = 49.5$ MPa.
 5. $\sigma' = \sqrt{\sigma_t^2 - \sigma_t\sigma_l + \sigma_l^2} = \sqrt{99.8^2 - (99.8)(49.5) + 49.5^2} = 86.5\ \text{MPa}$,
-   so $n = S_y/\sigma' = 345/86.5 = 3.99$.
-6. $\epsilon_t = \dfrac{\sigma_t - \nu\,\sigma_l}{E} = \dfrac{99.0 - 0.29(49.5)}{207\,000} = 409 \times 10^{-6}$,
+   so $n = S_y/\sigma' = 345/86.5 = 3.99$. Yielding starts where the stress
+   is largest, so this check uses the peak hoop stress, at the bore.
+6. The gauge is on the outside, where the hoop stress is smallest: the
+   thick-wall equations above give 98.2 MPa there, so the average, 99.0 MPa,
+   is the closer thin-wall value.
+   $\epsilon_t = \dfrac{\sigma_t - \nu\,\sigma_l}{E} = \dfrac{99.0 - 0.29(49.5)}{207\,000} = 409 \times 10^{-6}$,
    that is 409 microstrain.
 7. **Result: $n = 3.99$ against yielding; the girth weld carries
    $\sigma_l = 49.5$ MPa, half the hoop stress; a hoop gauge reads 409
