@@ -319,6 +319,12 @@ check("torque from the model's force (N mm, x 10^6)", KEY,
 check("that torque above H-4 (percent)", KEY, "3.9 percent above H-4", 3.9,
       pct(mu * one["F"] * 1000 * R, T), 1)
 check("2 mm station over mid-length", KEY, "2 mm in reads about", 1.11, one["at2"] / one["mid"], 2)
+check("H-3 factor of safety carried to the 2 mm station", KEY, "about 1.08; scaling the model", 1.08,
+      n / (one["at2"] / one["mid"]), 2)
+check("model von Mises at mid-length, one end held (MPa)", KEY, "von Mises stress (362 MPa)", 362, one["vm"], 0)
+check("factor of safety from the model's von Mises at the 2 mm station", KEY, "gives about 1.04, also accepted",
+      1.04, Sy / (one["vm"] * one["at2"] / one["mid"]), 2)
+check("shaft overhang past each hub end (mm)", KEY, "the shaft runs 10 mm past each end", 10, (60 - l) / 2, 0)
 check("mesh check: mid-length at 0.25 mm (MPa)", KEY, "pressure from 150.2 to 150.3 MPa",
       150.2, one["mid25"], 1)
 check("mesh check: mid-length at 0.125 mm (MPa)", KEY, "pressure from 150.2 to 150.3 MPa",

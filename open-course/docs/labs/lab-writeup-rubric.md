@@ -64,7 +64,8 @@ value is zero, give the absolute difference with its units instead.
 
 Each partner uploads the same PDF, with their own Workbench archive (`.wbpz`)
 beside it, to the lab's folder in their own course repository (`labs/lab-NN/`,
-for example `labs/lab-03/`), and submits the link to that folder. Everything
+for example `labs/lab-03/`), and submits the link to that folder. The model values in the report can come
+from either partner's run. Everything
 is graded from what is at that link. A report is due in the week after its lab;
 the week page lists the day and time.
 

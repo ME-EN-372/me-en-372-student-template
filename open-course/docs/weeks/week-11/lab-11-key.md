@@ -68,8 +68,9 @@ holds both ends and says so still earns the table row; its numbers will sit
 near the Ansys column.
 
 **Why the press fit differs from H-2.** The hand formula assumes a uniform
-pressure on a hub of infinite length. This 40 mm hub is loaded more heavily
-near its ends, so the total force reads 3.9 percent above $F_n$ while the
+pressure, with the shaft and the hub the same length and free at their ends.
+Here the shaft runs 10 mm past each end of the 40 mm hub, and the hub is loaded
+more heavily near its ends, so the total force reads 3.9 percent above $F_n$ while the
 mid-length pressure lands on H-2. The hoop stress at the hub bore reads
 7 percent above H-2 for another reason. The hand formula takes the axial stress
 as zero, and in the model the hub bore at mid-length carries about 60 MPa of
@@ -87,9 +88,12 @@ $T = (0.2)(979\,000)(25) = 4.9 \times 10^6$ N mm, or 4.9 kN m,
 row when the report calls it the lower, conservative choice.
 
 **For yielding and fretting at the hub face.** A pressure read a stated
-distance in from the end face, where the two meshes agree within a few
-percent: 1 to 3 mm in is usual, and 2 mm in reads about 1.11 times the
-mid-length pressure. The peak at the end face answers neither use, because it
+distance in from the end face, where the two meshes agree within 2 percent:
+1 to 3 mm in is usual, and 2 mm in reads about 1.11 times the mid-length
+pressure. Carried through H-3, that lowers the factor of safety from 1.20 to
+about 1.08; scaling the model's mid-length von Mises stress (362 MPa) instead
+gives about 1.04, also accepted. Both are estimates, because the formulas of
+H-2 and H-3 hold only away from the ends. The peak at the end face answers neither use, because it
 has no converged value (see the mesh check), and a report that gives it as "the
 pressure at the hub end" does not earn the row.
 
@@ -108,7 +112,8 @@ explanation that says:
 
 - the shaft runs on past each end of the hub, and the unloaded shaft beyond
   stiffens the shaft's surface near the hub end against being squeezed, so the
-  pressure rises there; the hand formula's hub has no ends;
+  pressure rises there; the hand formula treats the shaft as ending where
+  the hub does;
 - the end face meets the bore at a sharp corner, where the peak has no finite
   value, so it keeps growing with refinement;
 - a real hub has a chamfer or an edge radius at the bore, and modeling one is
