@@ -148,9 +148,10 @@ $$
 7. $P_0 = \dfrac{22.78}{1 - 0.2029} = 28.58\ \text{kN}$, so
    $n_0 = 28.58/8.0 = 3.57$: the cap stays clamped at the peak.
 
-![Goodman diagram for the cap bolts: the load line rises at 45 degrees from the preload stress of 622.5 MPa through the stress point (644.7, 22.2) MPa to the Goodman line at an alternating strength of 56.3 MPa](figures/key-p2-goodman.png)
+![Goodman diagram for the cap bolts: the load line rises at 45 degrees in stress units, drawn steeper because the alternating axis is stretched, from the preload stress of 622.5 MPa through the stress point (644.7, 22.2) MPa to the Goodman line at an alternating strength of 56.3 MPa](figures/key-p2-goodman.png)
 
-*Goodman diagram for the cap bolts. Drawn by
+*Goodman diagram for the cap bolts. The load line rises at 45° in stress
+units and looks steeper because the alternating axis is stretched. Drawn by
 [make_diagrams.py](figures/make_diagrams.py).*
 
 **Sanity check.** The strength point lies on the Goodman line:

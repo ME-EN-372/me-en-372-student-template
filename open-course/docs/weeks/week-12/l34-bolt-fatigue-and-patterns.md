@@ -56,7 +56,7 @@ Here $\sigma_a$ is the alternating stress, $\sigma_i$ the stress from preload
 and $\sigma_m$ the midrange stress, all on the tensile-stress area $A_t$.
 Because $\sigma_m - \sigma_a = \sigma_i$ whatever the size of $P$, the load
 line on the Goodman diagram starts at $\sigma_i$ on the midrange axis and
-rises at 45°. It meets the Goodman line at the strength $S_a$, and the
+rises at 45° in stress units. It meets the Goodman line at the strength $S_a$, and the
 fatigue factor of safety is the ratio of the two:
 
 $$
@@ -154,10 +154,12 @@ safety; then the same check with no preload.
    stress by only $\pm 11.2$ MPa. Preload more than doubles the fatigue
    factor of safety, from 2.35 to 5.01, and keeps the seal closed.
 
-![Goodman diagram with the Goodman line from 162 MPa on the alternating axis to 1040 MPa on the midrange axis, the load line rising at 45 degrees from the preload stress of 622.5 MPa, the stress point at (633.7, 11.2) MPa and the strength point at an alternating stress of 56.3 MPa](figures/l34-ex1-goodman.png)
+![Goodman diagram with the Goodman line from 162 MPa on the alternating axis to 1040 MPa on the midrange axis, the load line rising at 45 degrees in stress units, drawn steeper because the alternating axis is stretched, from the preload stress of 622.5 MPa, the stress point at (633.7, 11.2) MPa and the strength point at an alternating stress of 56.3 MPa](figures/l34-ex1-goodman.png)
 
 *Goodman diagram for the cap bolts. The load line starts at the preload
-stress $\sigma_i$. Drawn by [make_diagrams.py](figures/make_diagrams.py).*
+stress $\sigma_i$ and rises at 45° in stress units; it looks steeper because
+the alternating axis is stretched. Drawn by
+[make_diagrams.py](figures/make_diagrams.py).*
 
 ## Example 2: the bolts that hold a bicycle's disc brake rotor
 

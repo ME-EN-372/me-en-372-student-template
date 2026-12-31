@@ -8,9 +8,11 @@ left of bearing A, the belt pulley overhung on the right of bearing B, and a
 shoulder with a 1.6 mm fillet where the 24 mm body steps down to the 20 mm
 seat of bearing B, 10 mm inboard of that bearing's center.
 
-The script also draws the four frames of the Mohr's circle build in the L32
-presentation (docs/assets/figures/l32-deck-mohr-a-step1.png to step4.png),
-for point A of its pedal spindle, with matplotlib.
+The script also draws, with matplotlib, two builds in the L32 presentation
+for point A of its crank spindle: the four frames of the Mohr's circle
+(docs/assets/figures/l32-deck-mohr-a-step1.png to step4.png) and the three
+frames of the Coulomb-Mohr check for the gray cast iron companion
+(l32-deck-coulomb-mohr-step1.png to step3.png).
 
 Each model is saved as STEP and STL beside its PNG and rendered with
 matplotlib from the tessellated solids, as in
@@ -18,6 +20,7 @@ docs/weeks/week-02/figures/make_cad_figures.py, whose helpers are copied here.
 Labels are short names on leader lines; no sentences are drawn into images.
 
 Run:  python make_l32_figures.py
+      python make_l32_figures.py deck   (the presentation frames only)
 """
 from pathlib import Path
 
@@ -223,7 +226,7 @@ def arbor():
 
 # ------------------------------------------------- presentation: Mohr's circle
 def mohr_deck():
-    """Mohr's circle for point A of the pedal spindle in the L32 presentation
+    """Mohr's circle for point A of the crank spindle in the L32 presentation
     (sigma_x = 97.8 MPa, tau_xy = 32.6 MPa, sigma_y = 0), drawn as a build of
     four frames with the same framing: the two faces, the circle, the
     principal stresses, then the labels. The in-plane principal stresses are
@@ -272,7 +275,56 @@ def mohr_deck():
         print("wrote", out.name)
 
 
+def coulomb_mohr_deck():
+    """The gray cast iron companion on the L32 presentation's eighth slide:
+    the same stresses at point A in ASTM 40 gray cast iron, S_ut = 293 and
+    S_uc = 965 MPa as the slide gives them from Shigley Table A-24. Three
+    frames on one canvas: point A on the axes of the two in-plane principal
+    stresses, then the brittle Coulomb-Mohr envelope, then the line from the
+    origin through A to the envelope, which it meets at n times the stresses
+    at A (the slide gives n beside the frame). These replace the earlier shared frames, whose first one had a
+    sentence drawn into it that answered the slide's question."""
+    M, T, d = 150.0, 100.0, 0.025
+    sx = 32 * M / (np.pi * d ** 3) / 1e6
+    txy = 16 * T / (np.pi * d ** 3) / 1e6
+    c = sx / 2
+    r = np.hypot(sx / 2, txy)
+    sA, sB = c + r, c - r
+    Sut, Suc = 293.0, 965.0
+    n = 1 / (sA / Sut - sB / Suc)
+    violet, ink, red, grey = "#7252a6", "#14203f", "#b0533a", "#888888"
+    fs = 22
+    env = np.array([(Sut, Sut), (Sut, 0), (0, -Suc), (-Suc, -Suc), (-Suc, 0), (0, Sut), (Sut, Sut)])
+    for step in (1, 2, 3):
+        fig, ax = plt.subplots(figsize=(10.24, 8.74))
+        ax.axhline(0, color=ink, lw=2)
+        ax.axvline(0, color=ink, lw=2)
+        ax.text(330, 25, r"$\sigma_A$ (MPa)", color=ink, fontsize=fs)
+        ax.text(20, 345, r"$\sigma_B$ (MPa)", color=ink, fontsize=fs)
+        if step >= 2:
+            ax.plot(env[:, 0], env[:, 1], color=violet, lw=4)
+            ax.text(Sut + 20, -20, f"{Sut:.0f}", color=ink, fontsize=fs, va="top")
+            ax.text(25, -Suc + 10, f"{-Suc:.0f}".replace("-", "\u2212"), color=ink, fontsize=fs)
+        if step >= 3:
+            ax.plot([0, n * sA], [0, n * sB], color=grey, lw=2, ls="--")
+            ax.plot([n * sA], [n * sB], "o", color=violet, ms=13, mfc="white", mew=3)
+        ax.plot([sA], [sB], "o", color=red, ms=13)
+        ax.text(sA - 10, sB + 35, "A", color=red, fontsize=fs, ha="right")
+        ax.set_xlim(-1010, 470)
+        ax.set_ylim(-1040, 400)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        out = HERE.parents[2] / "assets" / "figures" / f"l32-deck-coulomb-mohr-step{step}.png"
+        # A fixed canvas (no tight bounding box) keeps the three frames aligned.
+        fig.savefig(out, dpi=100, facecolor="white")
+        plt.close(fig)
+        print("wrote", out.name, f"(n = {n:.3f})")
+
+
 if __name__ == "__main__":
-    outboard()
-    arbor()
+    import sys
+    if sys.argv[1:] != ["deck"]:
+        outboard()
+        arbor()
     mohr_deck()
+    coulomb_mohr_deck()

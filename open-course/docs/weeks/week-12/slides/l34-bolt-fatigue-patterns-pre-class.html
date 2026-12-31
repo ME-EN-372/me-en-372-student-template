@@ -233,7 +233,7 @@ a{color:inherit}
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l34-deck-loadline-step1.png" alt="The Goodman line from S_e equals 162 to S_ut equals 1040 megapascals">
         <img class="frag" data-step="1" src="../../../assets/figures/l34-deck-loadline-step2.png" alt="The preload alone puts the bolt at 622.5 megapascals midrange and no alternating stress">
-        <img class="frag" data-step="2" src="../../../assets/figures/l34-deck-loadline-step3.png" alt="The load line leaves the preload point at 45 degrees and meets the Goodman line">
+        <img class="frag" data-step="2" src="../../../assets/figures/l34-deck-loadline-step3.png" alt="The load line leaves the preload point at 45 degrees in stress units, drawn steeper because the alternating axis is stretched, and meets the Goodman line">
       </div></div>
       <p class="credit">Course figure, make_deck_figures_w12.py.</p>
     </div>
@@ -241,7 +241,7 @@ a{color:inherit}
       <p class="gloss" style="border-top:none">\(S_e\): fully corrected endurance strength, given as 162 MPa for class 10.9 with rolled threads in Table 8-17, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Section 8-11, p. 468</a>. \(S_{ut}\): ultimate strength, given as 1040 MPa in Table 8-11, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4">Section 8-6, p. 455</a>.</p>
       <div class="frag eqblock" data-step="1"><p class="gloss">\(\sigma_i = F_i/A_t = 52\,480/84.3 = 622.5\) MPa, which is \(0.75S_p\).</p></div>
       <div class="frag eqblock" data-step="2">
-        <p class="gloss">A load adds as much to \(\sigma_m\) as to \(\sigma_a\), because \(\sigma_m - \sigma_a = \sigma_i\). The load line meets the Goodman line at the alternating strength \(S_a\):</p>
+        <p class="gloss">A load adds as much to \(\sigma_m\) as to \(\sigma_a\), because \(\sigma_m - \sigma_a = \sigma_i\): 45° in stress units, drawn steeper on the stretched alternating axis. The load line meets the Goodman line at the alternating strength \(S_a\):</p>
         <div class="eq small">\(S_a = \dfrac{S_e(S_{ut} - \sigma_i)}{S_{ut} + S_e}, \qquad n_f = \dfrac{S_a}{\sigma_a}\)</div>
         <p class="gloss">\(n_f\): fatigue factor of safety, measured along the load line from the preload point.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Shigley Section 8-11, p. 468</a>; the Goodman line of Lecture 22, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4">Section 6-13, p. 345</a></p>
@@ -536,7 +536,7 @@ a{color:inherit}
     <div class="card violet">
       <p class="mini"><b>Goodman strength on the load line</b></p>
       <div class="eq small">\(S_a = \dfrac{S_e(S_{ut} - \sigma_i)}{S_{ut} + S_e}\)</div>
-      <p class="mini">The load line starts at \(\sigma_i\) and climbs at 45°. \(S_e\) from Table 8-17, rolled threads.</p>
+      <p class="mini">The load line starts at \(\sigma_i\) and climbs at 45° in stress units. \(S_e\) from Table 8-17, rolled threads.</p>
     </div>
     <div class="card green">
       <p class="mini"><b>Fatigue factor of safety</b></p>

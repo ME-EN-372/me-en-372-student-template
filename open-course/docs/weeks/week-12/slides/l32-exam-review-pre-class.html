@@ -126,7 +126,7 @@ a{color:inherit}
 
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
-  <h1>Review: one pedal spindle, from its stress state to its fatigue life</h1>
+  <h1>Review: one crank spindle, from its stress state to its fatigue life</h1>
   <p class="sub">ME EN 372, Lecture 32, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
@@ -139,14 +139,14 @@ a{color:inherit}
 
 <!-- 2 -->
 <section class="slide" data-menu="A broken crank arm: the question">
-  <h2>Q: The pedal spindle has a static factor of safety of 5.1. Is it still 5.1 after ten million pedal strokes?</h2>
+  <h2>Q: The crank spindle has a static factor of safety of 5.1. Is it still 5.1 after ten million pedal strokes?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card dark"><img class="media" src="../../../assets/figures/l32-deck-crank-fracture-photo.jpg" alt="The fracture surface of a broken aluminum bicycle crank arm: a dark, smooth fatigue zone with beach marks and a bright final fracture"></div>
       <p class="credit">Photo: Lokilech, <a href="https://commons.wikimedia.org/wiki/File:Pedalarm_Bruch.jpg">Pedalarm Bruch</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>This crank arm, the part next to a pedal spindle, broke after years of riding. The dark zone is a fatigue crack that grew stroke by stroke; the bright zone broke in a single push.</p></div>
+      <div class="card"><p>This crank arm, which carries the rider's push from the pedal to the crank spindle, broke after years of riding. The dark zone is a fatigue crack that grew stroke by stroke; the bright zone broke in a single push.</p></div>
       <div class="q"><p><b>Q:</b> Higher than 5.1, about the same, or much lower? Commit to a guess.</p></div>
       <div class="frag a"><p>Much lower. This presentation follows the spindle through every step from its stress state to its fatigue life and lands on 1.95 at its shoulder.</p></div>
     </div>
@@ -155,7 +155,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="The spindle and point A">
-  <h2>Bending and torsion both peak on the surface, so point A at the top of the section is checked first</h2>
+  <h2>Q: Bending and torsion both load the spindle's checked section. Which point of the section is checked first?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -167,7 +167,7 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Why not the neutral axis, where transverse shear is largest?</p></div>
-      <div class="frag a" data-step="1"><p>At the surface the bending stress is largest and so is the torsional shear. Transverse shear is zero there, and far smaller than either anywhere.</p></div>
+      <div class="frag a" data-step="1"><p>Point A, on the surface at the top of the section. There the bending stress is largest and so is the torsional shear. Transverse shear is zero there, and far smaller than either anywhere.</p></div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(\sigma_x = \dfrac{32M}{\pi d^3} = \dfrac{32(150)}{\pi(0.025)^3} = 97.8\ \text{MPa}\)</div>
         <div class="eq small">\(\tau_{xy} = \dfrac{16T}{\pi d^3} = \dfrac{16(100)}{\pi(0.025)^3} = 32.6\ \text{MPa}\)</div>
@@ -180,7 +180,7 @@ a{color:inherit}
 
 <!-- 4 -->
 <section class="slide" data-menu="Mohr's circle at A">
-  <h2>Mohr's circle turns the element at A into principal stresses of 107.7 and &minus;9.9 MPa</h2>
+  <h2>Q: What principal stresses does Mohr's circle give for the element at A?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -268,7 +268,7 @@ a{color:inherit}
 
 <!-- 7 -->
 <section class="slide" data-menu="Static: a ductile steel">
-  <h2>The spindle is ductile steel, so distortion energy gives n = 5.1 against yield</h2>
+  <h2>Q: The spindle is a ductile steel. What factors of safety against yield do distortion energy and maximum shear stress give?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -281,7 +281,7 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="card"><p>AISI 1050 cold-drawn: \(S_y = 580\), \(S_{ut} = 690\) MPa (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>).</p></div>
-      <div class="q"><p><b>Q:</b> Which theory, and what factor of safety?</p></div>
+      <div class="q"><p><b>Q:</b> Work both before advancing. Which one would you report, and why?</p></div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\sigma' = \sqrt{\sigma_x^2 + 3\tau_{xy}^2}\)</div>
         <div class="eq small">\(\phantom{\sigma'} = \sqrt{97.8^2 + 3(32.6)^2} = 112.9\ \text{MPa}\)</div>
@@ -303,15 +303,15 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l32-deck-brittle-step1.png" alt="The Coulomb-Mohr envelope for gray cast iron: 293 megapascals in tension, 965 in compression">
-        <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-brittle-step2.png" alt="Point A in the fourth quadrant, inside the envelope">
-        <img class="frag" data-step="3" src="../../../assets/figures/l32-deck-brittle-step3.png" alt="Point A and the Coulomb-Mohr envelope">
+        <img src="../../../assets/figures/l32-deck-coulomb-mohr-step1.png" alt="Point A at 107.7 and minus 9.9 megapascals, on axes of the two in-plane principal stresses">
+        <img class="frag" data-step="1" src="../../../assets/figures/l32-deck-coulomb-mohr-step2.png" alt="The brittle Coulomb-Mohr envelope for gray cast iron, crossing the axes at 293 megapascals in tension and minus 965 in compression, with point A well inside it">
+        <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-coulomb-mohr-step3.png" alt="A line from the origin through point A, meeting the envelope at 2.65 times the stresses at A">
       </div></div>
-      <p class="credit">Course figure.</p>
+      <p class="credit">Course figure, make_l32_figures.py.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>ASTM 40 gray cast iron: \(S_{ut} = 293\), \(S_{uc} = 965\) MPa (Shigley Table A-24).</p></div>
-      <div class="frag a" data-step="1"><p>A brittle material, so brittle Coulomb-Mohr. It needs the compressive strength \(S_{uc}\) as well as \(S_{ut}\).</p></div>
+      <div class="card"><p>ASTM 40 gray cast iron: \(S_{ut} = 293\) MPa (Shigley Table A-24, in Appendix A; no link is available).</p></div>
+      <div class="frag a" data-step="1"><p>A brittle material, so brittle Coulomb-Mohr. It needs the compressive strength as well: \(S_{uc} = 965\) MPa for this iron, from the same table.</p></div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(\dfrac{1}{n} = \dfrac{\sigma_A}{S_{ut}} - \dfrac{\sigma_B}{S_{uc}} = \dfrac{107.7}{293} - \dfrac{-9.9}{965}\)</div>
         <div class="eq small">\(n = 2.65\)</div>
@@ -324,7 +324,7 @@ a{color:inherit}
 
 <!-- 9 -->
 <section class="slide" data-menu="Kt, q, then Kf">
-  <h2>At the 2 mm shoulder fillet, notch sensitivity turns \(K_t = 1.72\) into \(K_f = 1.59\)</h2>
+  <h2>Q: At the 2 mm shoulder fillet, \(K_t = 1.72\). What is \(K_f\)?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -386,7 +386,7 @@ a{color:inherit}
 
 <!-- 11 -->
 <section class="slide" data-menu="The stroke: zero to peak">
-  <h2>Each stroke loads the spindle from zero to peak, so the alternating and midrange stresses are each half the peak</h2>
+  <h2>Q: Each stroke loads the spindle from zero to peak and back. What are its alternating and midrange stresses?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -429,7 +429,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="eqblock">
         <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
-        <p class="gloss">\(n_f\): fatigue factor of safety, modified Goodman. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, p. 339</a></p>
+        <p class="gloss">\(n_f\): fatigue factor of safety, modified Goodman. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4">Shigley Section 6-13, p. 345</a></p>
       </div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">Plain surface: \(\dfrac{1}{n_f} = \dfrac{56.5}{224} + \dfrac{56.5}{690}\), \(n_f = 2.99\)</div>
@@ -490,7 +490,7 @@ a{color:inherit}
 
 <!-- 15 -->
 <section class="slide" data-menu="Five slips to check">
-  <h2>Five slips to check before any answer is final</h2>
+  <h2>Five slips spoil a right method; check for each one before an answer is final</h2>
   <div class="body">
     <div class="col wide">
       <table style="flex:0 0 auto">
@@ -516,7 +516,7 @@ a{color:inherit}
 
 <!-- 16 -->
 <section class="slide" data-menu="Shigley reading">
-  <h2>The Shigley sections behind each step of the spindle</h2>
+  <h2>Shigley Chapters 3, 5 and 6 hold every step of the spindle's chain</h2>
   <div class="body">
     <div class="col">
       <div class="card blue reading"><b>Stress state</b><br>
@@ -524,7 +524,7 @@ a{color:inherit}
       <div class="card violet reading"><b>Static failure</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/212[data-uuid-c997405c33cf4b8b92b26e4966fe604e]!/4">Section 5-4, p. 259</a>, maximum shear stress; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">5-5, p. 261</a>, distortion energy; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/222[data-uuid-c54510c89e70451280a6b7aa659df7aa]!/4">5-9, p. 275</a>, brittle Coulomb-Mohr; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/226[data-uuid-69a26e135e2a405ebc278589a2e40d86]!/4/2[data-uuid-d66ca7131eeb45cb883a4fbdb3eb3a83]/8[data-uuid-735b3e816ce54b51840be4fd5cd55f37]/3:106[ail%2Cure]">5-11, p. 278</a>, choosing a criterion.</div>
       <div class="card amber reading"><b>Fatigue</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Section 6-8, p. 316</a>, the S-N line; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">6-9, p. 321</a>, Marin factors; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">6-10, p. 332</a>, \(K_f\); <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">6-12, p. 339</a>, Goodman; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4">6-16, p. 359</a>, combined loading; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">6-17, p. 363</a>, Miner's rule.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Section 6-8, p. 316</a>, the S-N line; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">6-9, p. 321</a>, Marin factors; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">6-10, p. 332</a>, \(K_f\); <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4">6-13, p. 345</a>, Goodman; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4">6-16, p. 359</a>, combined loading; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">6-17, p. 363</a>, Miner's rule.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
@@ -532,10 +532,10 @@ a{color:inherit}
 
 <!-- 17 -->
 <section class="slide title-slide" data-menu="Summary">
-  <h1>Point, stress state, theory, then fatigue</h1>
+  <h1>Every check runs the same chain: the point, its stress state, a theory, then fatigue</h1>
   <div style="display:flex;gap:13px;margin-top:22px;max-width:1180px">
     <div class="card blue" style="flex:1">
-      <div class="eq small">\(\sigma_{1,2} = C \pm R,\ \ \tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>
+      <div class="eq small">\(\sigma_A, \sigma_B = C \pm R,\ \ \tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>
       <p class="mini">Rank all three principal stresses, the free surface's zero included.</p>
     </div>
     <div class="card violet" style="flex:1">

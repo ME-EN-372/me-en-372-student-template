@@ -28,6 +28,19 @@ def neuber_sqrt_a(sut_kpsi, torsion=False):
     return 0.246 - 3.08e-3 * sut_kpsi + 1.51e-5 * sut_kpsi ** 2 - 2.67e-8 * sut_kpsi ** 3
 
 
+def n_on_edge(a, b, sut, suc):
+    """Scale factor at which the ray from the origin through (a, b) meets the
+    straight edge from (sut, 0) to (0, -suc), found by intersecting the two
+    lines with numpy rather than from the Coulomb-Mohr formula."""
+    import numpy as np
+    # ray: t (a, b); edge: (sut, 0) + u ((0, -suc) - (sut, 0))
+    A = np.array([[a, sut], [b, suc]])
+    rhs = np.array([sut, 0.0])
+    t, u = np.linalg.solve(A, rhs)
+    assert 0 <= u <= 1
+    return t
+
+
 def principal(sx, sy, txy):
     c = (sx + sy) / 2
     r = math.hypot((sx - sy) / 2, txy)
@@ -184,6 +197,14 @@ def run(check, second):
     check("Deck n, maximum shear stress", DECK, r"\dfrac{580}{107.7 + 9.9} = 4.9\)", 4.9, 580 / (sAd - sBd), 1)
     ncm = 1 / (sAd / 293 - sBd / 965)
     check("Deck n, Coulomb-Mohr", DECK, r"\(n = 2.65\)", 2.65, ncm, 2)
+    check("Deck Coulomb-Mohr frame: sigma_A (MPa)", DECK, "Point A at 107.7 and minus 9.9 megapascals, on axes",
+          107.7, sAd, 1)
+    check("Deck Coulomb-Mohr frame: sigma_B (MPa)", DECK, "Point A at 107.7 and minus 9.9 megapascals, on axes",
+          -9.9, sBd, 1)
+    check("Deck Coulomb-Mohr frame: load line meets the envelope", DECK,
+          "meeting the envelope at 2.65 times the stresses at A", 2.65, ncm, 2)
+    # The envelope's fourth-quadrant edge runs from (S_ut, 0) to (0, -S_uc); n times A lies on it.
+    second("Deck Coulomb-Mohr: n times A on the envelope", n_on_edge(sAd, sBd, 293, 965), ncm, 1e-9)
     second("Deck von Mises from sigma_A and sigma_B", math.sqrt(sAd ** 2 - sAd * sBd + sBd ** 2), vmd)
     # notch at the shoulder, 690 MPa steel, r = 2 mm
     sut_d = 690 / kpsi
