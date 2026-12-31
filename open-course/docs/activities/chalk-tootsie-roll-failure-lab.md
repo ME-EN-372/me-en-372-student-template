@@ -10,6 +10,39 @@
 
 A public web version of this activity lives at <../chalk-tootsie-failure/>.
 
+**The demonstrations on video.** Answer each question before playing its clip.
+
+Chalk is pulled until it breaks, then twisted until it breaks. Which way does
+each crack run, compared with the stick's axis?
+
+<details class="demo-video" markdown>
+<summary>Play the video: Breaking chalk under tension and torsion (BYU Machine Design, on YouTube)</summary>
+<iframe src="https://www.youtube-nocookie.com/embed/6IcgO29wcUk" title="Breaking chalk under tension and torsion" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;max-width:640px;aspect-ratio:16/9;border:0"></iframe>
+
+[Open it on YouTube](https://youtu.be/6IcgO29wcUk).
+</details>
+
+??? note "Answer"
+    Pulled, straight across the axis. Twisted, along a 45 degree spiral. Chalk
+    is brittle and breaks across the largest tension, which in torsion acts at
+    45 degrees to the axis.
+
+A piece of taffy, a ductile candy like the Tootsie Roll in this activity, is
+pulled and then twisted. Does the twisted piece break on a spiral like the
+chalk, or straight across?
+
+<details class="demo-video" markdown>
+<summary>Play the video: A Mamba Taffy breaks flat whether in tension or in torsion (BYU Machine Design, on YouTube)</summary>
+<iframe src="https://www.youtube-nocookie.com/embed/JV3UbXFfEoI" title="A Mamba Taffy breaks flat whether in tension or in torsion" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;max-width:640px;aspect-ratio:16/9;border:0"></iframe>
+
+[Open it on YouTube](https://youtu.be/JV3UbXFfEoI).
+</details>
+
+??? note "Answer"
+    Straight across, in tension and in torsion alike. A ductile material
+    yields and separates on the plane of largest shear, and in torsion that is
+    the plane across the axis.
+
 ---
 
 ## 1 · Learning Objectives
