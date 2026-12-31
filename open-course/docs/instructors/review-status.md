@@ -12,9 +12,13 @@ students saw it. Each page therefore says at the top what is known about it:
   note names the person, the date, and links their review.
 
 The record behind these notes is the review ledger, the CSV files in the
-repository's `open-course/ledger/` folder, with one row per page. A person's check is
-recorded only with a link to that person's own review or comment saying they
-checked the page. A page changed after its check goes back to unchecked.
+repository's
+[`open-course/ledger/`](https://github.com/ME-EN-372/me-en-372-student-template/tree/open-course/open-course/ledger)
+folder, with one row per page. A person's check is recorded only with a link
+to that person's own review or comment saying they checked the page. A page
+changed after its check goes back to unchecked. An AI agent never records a
+check, even when it has reviewed the page.
 
-If you find an error on any page, open an issue on the repository with the
-page and what is wrong.
+If you find an error on any page, open an
+[issue](https://github.com/ME-EN-372/me-en-372-student-template/issues) on
+the repository with the page and what is wrong.
