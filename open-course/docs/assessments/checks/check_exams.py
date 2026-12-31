@@ -102,7 +102,7 @@ second("E1 A3 ratio at l = 2.5h from the two stress formulas",
        (3 / (2 * h_)) / (6 * l_ / h_ ** 2), 0.10)
 second("E1 A5 tip deflection ratio", 2 ** 3 / 2 ** 4, 0.5)
 
-# ======================================================= Exam 1, B1 roof rail
+# ================================================== Exam 1, B1 solar-panel rail
 q, L, xB = -0.9, 2.0, 1.5                     # kN/m, m, m
 W = -q * L
 RB = W * (L / 2) / xB
@@ -194,7 +194,7 @@ defl = np.concatenate([[0], np.cumsum((slope[1:] + slope[:-1]) / 2 * np.diff(x))
 defl -= defl[-1] * x / l4                     # y(0) = 0 and y(l) = 0
 second("B4 midspan deflection by integrating M/EI (mm)", float(defl[len(x) // 2]), yF + yq, 1e-5)
 
-# ======================================================= Exam 1, B5 propeller shaft
+# =================================================== Exam 1, B5 auger extension shaft
 do, di, T5, l5, G5, Ssy = 30.0, 24.0, 250e3, 1500.0, 79000.0, 200.0
 J5 = math.pi * (do ** 4 - di ** 4) / 32
 tau5 = T5 * (do / 2) / J5
@@ -288,7 +288,7 @@ def fit_pressure(E, delta, R, ro, ri):
 second("E2 A8 torque ratio for twice the interference",
        fit_pressure(207e3, 0.02, 20, 50, 0) / fit_pressure(207e3, 0.01, 20, 50, 0), 2.0)
 
-# ------------------------------------------------------- Exam 2, B1 sign post
+# ------------------------------------------------ Exam 2, B1 solar-panel post
 d, F, H, a, Sy = 60.0, 1500.0, 2000.0, 600.0, 250.0
 M, T = F * H, F * a
 sx = 32 * M / (pi * d ** 3)

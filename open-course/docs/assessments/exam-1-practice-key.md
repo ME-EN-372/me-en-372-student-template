@@ -38,7 +38,7 @@ $y = 0$ at both supports, $x = 0$ and $x = a$ ([§4-3, p. 182][S4-3]). The
 free end at $x = l$ deflects, and it lies outside the span being
 integrated.
 
-## B1. Roof rail
+## B1. Solar-panel rail
 
 **Answer:** the critical section is $x = 0.667$ m from A, where $V = 0$ and
 $M = 200$ N m (sagging, bottom in tension). At hook B, $M = -112.5$ N m
@@ -186,11 +186,11 @@ $3.34 \times 10^4\ \text{mm}^4$.
 The ratio of the two terms is $(5|q|l/384)/(F/48) = 0.30$, and
 $0.257/0.857 = 0.30$.
 
-## B5. Propeller shaft
+## B5. Auger extension shaft
 
 **Answer:** $\tau_{\max} = 79.9$ MPa at the outside surface and 63.9 MPa at
-the inside surface; $n = 2.50$ against yielding; the propeller end twists
-$0.101$ rad, which is $5.79°$, relative to the coupling.
+the inside surface; $n = 2.50$ against yielding; the auger end twists
+$0.101$ rad, which is $5.79°$, relative to the powerhead end.
 
 **Assumptions.**
 

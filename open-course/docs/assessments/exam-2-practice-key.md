@@ -57,7 +57,7 @@ interference $\delta$, and the torque the fit carries,
 $T = (\pi/2) f p l d^2$, is proportional to $p$
 ([§3-16, p. 144][S3-16]; [§7-8, p. 418][S7-8]).
 
-## B1. Sign post
+## B1. Solar-panel post
 
 **Answer:** the critical points are on the surface at the base, on the
 faces toward and away from the wind. At the tension point
@@ -70,16 +70,16 @@ $\sigma_2 = 0$ and $\sigma_3 = -3.1$ MPa, and the largest shear stress is
 **Assumptions.**
 
 - Support: "treat the post as fixed at its base".
-- Load: "the wind pushes on the sign with a resultant force of 1.5 kN,
-  horizontal and perpendicular to the face of the sign", acting "2.0 m
+- Load: "the wind pushes on the panel with a resultant force of 1.5 kN,
+  horizontal and perpendicular to the face of the panel", acting "2.0 m
   above the base and 0.6 m to the side of the post's axis".
-- No weights: "Leave out the weights of the sign and the post."
+- No weights: "Leave out the weights of the panel and the post."
 - Ductile, one static load, no notch given, so no stress-concentration
   factor: "For the steel, $S_y = 250$ MPa."
 
 **Solution.**
 
-1. Loads at the base, from a free body of the post and sign above it:
+1. Loads at the base, from a free body of the post and panel above it:
    shear force $V = 1.5$ kN, bending moment
    $M = (1.5\ \text{kN})(2.0\ \text{m}) = 3.0\ \text{kN m}$, and torque
    $T = (1.5\ \text{kN})(0.6\ \text{m}) = 0.90\ \text{kN m}$.

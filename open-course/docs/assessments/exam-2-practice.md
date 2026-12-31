@@ -121,19 +121,19 @@ Work each problem in the course format: a sketch or free-body diagram,
 your assumptions, the equations in symbols before numbers, the result with
 units, and a one-line sanity check.
 
-### B1. Will the sign post yield in a gust? (about 20 minutes)
+### B1. Will the solar-panel post yield in a gust? (about 20 minutes)
 
-A street sign hangs from a short arm at the top of a solid steel post,
-60 mm in diameter, which is welded to a base plate; treat the post as fixed
-at its base. The sign's center of pressure is 2.0 m above the base and
-0.6 m to the side of the post's axis. In a design gust the wind pushes on
-the sign with a resultant force of 1.5 kN, horizontal and perpendicular to
-the face of the sign. For the steel, $S_y = 250$ MPa. Leave out the weights
-of the sign and the post.
+A solid steel post, 60 mm in diameter, holds an upright solar panel to one
+side on a short arm at its top. The post is welded to a base plate; treat
+the post as fixed at its base. The panel's center of pressure is 2.0 m
+above the base and 0.6 m to the side of the post's axis. In a design gust
+the wind pushes on the panel with a resultant force of 1.5 kN, horizontal
+and perpendicular to the face of the panel. For the steel, $S_y = 250$ MPa.
+Leave out the weights of the panel and the post.
 
-![Two views of the sign post. Front view: a vertical post fixed at its base, with the center of the sign 2.0 m above the base and 0.6 m to the side of the post's axis, and the 1.5 kN wind force pointing into the page at that center. Top view, with the front at the bottom: the post's 60 mm circular section, the arm and the sign 0.6 m to the side, and the 1.5 kN force pushing on the front of the sign, away from the viewer of the front view](figures/e2-b1-sign-post.png)
+![Two views of the post and the solar panel. Front view: a vertical post fixed at its base, with the center of the panel 2.0 m above the base and 0.6 m to the side of the post's axis, and the 1.5 kN wind force pointing into the page at that center. Top view, with the front at the bottom: the post's 60 mm circular section, the arm and the panel 0.6 m to the side, and the 1.5 kN force pushing on the front of the panel, away from the viewer of the front view](figures/e2-b1-panel-post.png)
 
-*The post, the sign and the wind force in two views. Drawn by
+*The post, the panel and the wind force in two views. Drawn by
 [make_exam_figures.py](figures/make_exam_figures.py).*
 
 Find the critical point at the base of the post and the stresses on it.

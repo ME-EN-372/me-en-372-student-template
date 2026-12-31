@@ -324,10 +324,13 @@ def stepped_shaft(ax, d, D, r, xl, xr):
 # ------------------------------------------------------------ Exam 2, B1
 def e2_b1():
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 4.2), gridspec_kw={"width_ratios": [1.15, 1]})
-    # front view: the viewer faces the sign, and the wind blows away from the viewer
+    # front view: the viewer faces the panel, and the wind blows away from the viewer
     a1.add_patch(Rectangle((-0.04, 0), 0.08, 2.2, fc=FILL, ec=INK, lw=1.3, zorder=3))
     a1.add_patch(Rectangle((0.04, 2.13), 0.30, 0.05, fc=FILL, ec=INK, lw=1.1, zorder=3))
     a1.add_patch(Rectangle((0.30, 1.78), 0.60, 0.44, fc="white", ec=INK, lw=1.5, zorder=4))
+    for xc in (0.45, 0.60, 0.75):  # the panel's cells
+        a1.plot([xc, xc], [1.78, 2.22], color=INK, lw=0.5, zorder=5)
+    a1.plot([0.30, 0.90], [2.0, 2.0], color=INK, lw=0.5, zorder=5)
     hatch(a1, -0.30, 0.30, 0.0, n=6)
     a1.add_patch(Circle((0.6, 2.0), 0.05, fc="white", ec=LOAD, lw=1.8, zorder=6))
     a1.plot([0.565, 0.635], [1.965, 2.035], color=LOAD, lw=1.6, zorder=7)
@@ -352,13 +355,13 @@ def e2_b1():
     dim_h(a2, 0.0, 0.6, 0.34, "", ext=0.08)
     a2.text(0.3, 0.38, "0.6 m", ha="center", va="bottom", fontsize=10)
     a2.text(-0.09, -0.08, "post, d = 60 mm", ha="right", va="top", fontsize=10)
-    a2.text(0.94, -0.03, "sign", ha="left", va="center", fontsize=10)
+    a2.text(0.94, -0.03, "panel", ha="left", va="center", fontsize=10)
     a2.text(0.3, -0.74, "front", ha="center", va="center", fontsize=10, color=DIM)
     a2.set_title("top view", fontsize=11)
     a2.set_xlim(-0.75, 1.2)
     a2.set_ylim(-0.82, 0.6)
     clean(a2)
-    save(fig, "e2-b1-sign-post.png")
+    save(fig, "e2-b1-panel-post.png")
 
 
 # ------------------------------------------------------------ Exam 2, B2

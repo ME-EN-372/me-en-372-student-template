@@ -101,7 +101,7 @@ Work each problem in the course format: a sketch or free-body diagram,
 your assumptions, the equations in symbols before numbers, the result with
 units, and a one-line sanity check.
 
-### B1. Where is the roof rail most heavily loaded? (about 12 minutes)
+### B1. Where is the solar-panel rail most heavily loaded? (about 12 minutes)
 
 An aluminum rail that carries solar panels is 2.0 m long. It is bolted to a
 roof hook at its left end A, which acts as a pin, and rests on a second hook
@@ -183,12 +183,12 @@ area that meets the limit, with the same weight and camera?
 *Taught in L11 and L12 ([Week 5](../weeks/week-05/index.md)); practiced in
 Homework 4.*
 
-### B5. How hard is the boat's propeller shaft working? (about 9 minutes)
+### B5. How hard is the auger's extension shaft working? (about 9 minutes)
 
-The propeller shaft of a small boat is a steel tube, outside diameter
+The extension shaft of a post-hole auger is a steel tube, outside diameter
 $d_o = 30$ mm and inside diameter $d_i = 24$ mm, 1.5 m long between the
-gearbox coupling and the propeller. At full power it carries a steady
-torque of 250 N m. For the steel, $G = 79$ GPa and the shear yield strength
+powerhead's output and the auger. Digging at full power, it carries a
+steady torque of 250 N m. For the steel, $G = 79$ GPa and the shear yield strength
 is $S_{sy} = 200$ MPa. Leave out the thrust and any bending.
 
 ![Tube 1.5 m long with equal and opposite 250 N m torques at its two ends, drawn as double-headed vectors, and its cross section with outside diameter 30 mm and inside diameter 24 mm](figures/e1-b5-hollow-shaft.png)
@@ -197,8 +197,8 @@ is $S_{sy} = 200$ MPa. Leave out the thrust and any bending.
 [make_exam_figures.py](figures/make_exam_figures.py).*
 
 Find the largest shear stress, the shear stress at the inside surface, the
-factor of safety against yielding, and the angle by which the propeller end
-twists relative to the coupling end, in degrees.
+factor of safety against yielding, and the angle by which the auger end
+twists relative to the powerhead end, in degrees.
 
 *Taught in L2 ([Week 1](../weeks/week-01/index.md)) and Lab 2
 ([Week 2](../weeks/week-02/lab-2.md)); practiced in Homework 1 and Homework 2.*
