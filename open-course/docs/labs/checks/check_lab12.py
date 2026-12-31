@@ -183,9 +183,13 @@ present("key quotes CalculiX C, ring", KEY, "| 0.058 | 0.047 |")
 present("key quotes CalculiX C, face", KEY, "| 0.011 | 0.030 |")
 check("CalculiX below Ansys on the annulus (percent)", KEY, "reads $C$ 5 percent below Ansys", 5,
       100 * (1 - cal["annulus"] / ans["annulus"]), 0)
-check("CalculiX below Ansys on the ring", KEY, "0.01 on the ring, but higher", 0.01, ans["ring"] - cal["ring"], 2)
+check("CalculiX below Ansys on the ring", KEY, "CalculiX is lower by about 0.01", 0.01,
+      ans["ring"] - cal["ring"], 2)
 check("CalculiX above Ansys on the face", KEY, "higher by about 0.02 on the whole face", 0.02,
       cal["face"] - ans["face"], 2)
+present("mesh check quoted", KEY, "gives $C = 0.1938$ there against 0.1942")
+second("mesh check: the finer mesh moves C by under 1 percent", abs(0.1938 / 0.1942 - 1) < 0.01, True)
+second("mesh check: C at both meshes rounds to the table's 0.194", round(0.1938, 3) == round(0.1942, 3) == cal["annulus"], True)
 second("ring and face: C under a third of the annulus value, both programs",
        max(c[k] / c["annulus"] for c in (ans, cal) for k in ("ring", "face")) < 1 / 3, True)
 second("ring and face: bolt force changes by less than 1 kN over the sweep",
@@ -216,6 +220,8 @@ for case, text in (("annulus", "| 0.205 | "), ("ring", "| 0.058 | "), ("face", "
         check("CalculiX k_b (kN/mm)", KEY, "| 506 kN/mm |", 506, res["kb"] / 1000, 0)
         check("CalculiX k_m (kN/mm)", KEY, "| 2035 kN/mm |", 2035, res["km"] / 1000, 0)
         check("CalculiX bolt force at 12 kN (kN)", KEY, "| 28.4 kN |", 28.4, res["fb"][-1] / 1000, 1)
+        check("CalculiX C, annulus, to four places (run on this machine)", KEY, "there against 0.1942", 0.1942,
+              slope, 4)
         check("CalculiX clamped-zone diameter, step 1 (mm)", KEY, "| 43 to 46 mm | 37 mm |", 37,
               res["diam"][1]["closed"], 0)
         second("annulus: the clamped zone keeps its size by step 7 (within 1.5 mm)",
@@ -224,7 +230,7 @@ for case, text in (("annulus", "| 0.205 | "), ("ring", "| 0.058 | "), ("face", "
         present(f"{case}: clamped zone at step 7", KEY, "shrinks to under 30 mm across")
         second(f"{case}: clamped zone at step 7 under 30 mm", res["diam"][7]["closed"] < 30, True)
     if case == "face":
-        check("face: dip of the bolt force up to P = 4 kN (N)", KEY, "it dips by 65 N up to $P = 4$ kN", 65,
+        check("face: dip of the bolt force up to P = 4 kN (N)", KEY, "by 65 N up to $P = 4$ kN", 65,
               res["fb"][0] - min(res["fb"][1:3]), 0)
 
 w = max(len(r[0]) for r in rows)

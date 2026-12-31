@@ -29,7 +29,9 @@ multiplied by 4.
 
 Mesh: gmsh (pip install gmsh) builds the quarter geometry from the dimensions
 and meshes it with quadratic tetrahedra (C3D10): 2 mm out to 18 mm from the
-bolt's axis, growing to 6 mm from 38 mm out (--h-fine, --h-coarse).
+bolt's axis, growing to 6 mm from 38 mm out (--h-fine, --h-coarse), 7668
+elements. The key's mesh check is --case annulus --h-fine 1.5 --h-coarse 5
+(15 404 elements, about 22 minutes): C = 0.1938 against 0.1942.
 
 Results printed against the hand values, for each load case: the bolt force
 at each step (4 times the axial force across the cut, from *SECTION PRINT;
@@ -474,7 +476,7 @@ def main():
         print("  bolt force (kN):       " + "  ".join(f"{v / 1000:6.2f}" for v in fb))
         print("  contact force (kN):    " + "  ".join(f"{v / 1000:6.2f}" for v in fc))
         print("  bolt - P - contact (N): " + "  ".join(f"{b - p - c:6.0f}" for b, p, c in zip(fb, [0.0] + P_STEPS, fc)))
-        print(f"  C_FEA (slope, steps 2 to 7) = {slope:.4f}")
+        print(f"  C_FEA (slope, steps 2 to 7) = {slope:.5f}")
         print(f"  shank axial stress at preload, 2 to 10 mm from mid-grip: mean {res['shank'][0]:.1f} MPa "
               f"(nodes {res['shank'][1]:.0f} to {res['shank'][2]:.0f})")
         print(f"  model k_b = {res['kb']:.0f} N/mm, k_m = {res['km']:.0f} N/mm, "

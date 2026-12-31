@@ -47,21 +47,21 @@ The cone diameter is the head's 16 mm plus a 30 degree spread through one
 The CalculiX run is [ccx_lab12_bolted_joint.py](../../labs/checks/ccx_lab12_bolted_joint.py),
 and [check_lab12.py](../../labs/checks/check_lab12.py) recomputes every hand
 value on this page and the handout. The CalculiX model is a quarter of the
-joint, cut on its two planes of symmetry, in 7668 quadratic tetrahedra, 2 mm
-near the bolt. The preload goes across a cut through the shank in step 1 and
-is held there in steps 2 to 7, as the Load and the Lock do in Ansys. At step
-1, $k_m$ is the preload over the plates' shortening under the head and nut,
-and $k_b$ the preload over the bolt's stretch (the shortening put in at the
-cut, less the plates'). The contact force comes from the stresses on the
-interface, within half a percent of the bolt force. Each load case takes 11
-to 16 minutes on one core.
+joint in 7668 quadratic tetrahedra, 2 mm near the bolt, with the preload put
+across a cut through the shank in step 1 and held in steps 2 to 7, as the Load
+and the Lock do in Ansys. Its $k_m$ and $k_b$ are the preload over the plates'
+shortening and over the bolt's stretch at step 1; its contact force, from the
+stresses on the interface, is within half a percent of the bolt force. Each
+load case takes 11 to 16 minutes on one core.
 
-CalculiX reads $C$ 5 percent below Ansys on the annulus, and lower by about
-0.01 on the ring, but higher by about 0.02 on the whole face. On the ring and
-the face the bolt's force changes by less than 1 kN over the whole sweep, so a
-small difference in how the two programs carry the load near the head is a
-large fraction of $C$; both agree that $C$ falls to under a third of its
-annulus value.
+CalculiX reads $C$ 5 percent below Ansys on the annulus. A finer mesh, 1.5 mm
+near the bolt (15 404 elements), gives $C = 0.1938$ there against 0.1942, so
+the gap is not the CalculiX mesh; the likely cause is the Ansys run's contact
+and bonding settings, which were not recorded. CalculiX is lower by about 0.01
+on the ring, but higher by about 0.02 on the whole face. On those two faces
+the bolt's force changes by less than 1 kN over the sweep, so small
+differences in how the programs carry the load near the head are a large
+fraction of $C$; both put $C$ under a third of its annulus value.
 
 ## Why the model reads close to the threaded bolt's 0.208
 
@@ -73,9 +73,9 @@ the bolt behaves like a plain rod about 32 mm long instead of 24 mm. The two
 stiffnesses give $C = 0.199$, close to the slope of the sweep. The agreement
 with 0.208 is therefore two differences cancelling: the missing threads make
 the model's bolt stiffer than a real one, and the head and nut make it softer.
-A report that compares with 0.208 and says only that the two agree has not
-explained the number; one that compares with 0.242 and names the head and nut,
-or the members' stiffness, as the cause of a lower reading earns the row.
+Full marks for that row compare with 0.242 and name the head and nut, or the
+members' stiffness, as the cause of the lower reading; agreement with 0.208
+alone explains nothing.
 
 ## The decision: acceptable answers
 
@@ -85,39 +85,38 @@ between the planes of the head and the nut, with the external load applied at
 those planes; the annulus under the head and nut is where the model puts it.
 
 **The second face.** Loading the 16 to 30 mm ring or the whole outer face
-drops $C$ sharply (0.058 and 0.011 in Ansys, 0.047 and 0.030 in CalculiX). The load no longer pulls on the head and the nut: it enters the
-plates beside them and reaches the interface through the plates, where it
-mostly relieves the contact pressure. The clamping force falls by nearly all
-of $P$, the head and the nut barely move apart, and the bolt barely stretches.
-On the whole face the bolt's force is not even a straight line in $P$: in
-CalculiX it dips by 65 N up to $P = 4$ kN, as the bent plates press
-together near the hole, then rises as the clamped zone shrinks. A report that
-fits a line through such points and says so is right.
+drops $C$ sharply (0.058 and 0.011 in Ansys, 0.047 and 0.030 in CalculiX).
+The load no longer pulls on the head and the nut: it enters the plates beside
+them and reaches the interface through the plates, where it mostly relieves
+the contact pressure. The clamping force falls by nearly all of $P$, the head
+and the nut barely move apart, and the bolt barely stretches. On the whole
+face the bolt's force is not even a straight line in $P$: in CalculiX it dips
+by 65 N up to $P = 4$ kN, as the bent plates press together near the hole,
+then rises as the clamped zone shrinks. A report that fits a line through such
+points and notes that they curve is right.
 
 **What it means for a real joint.** Full marks need a stated direction and a
 reason. Acceptable: the hand $C$ overstates the bolt's share when the load
-enters away from the bolt, so it is on the safe side for the bolt's own load
-and its fatigue; but the plates lose their clamping force faster, so they
-separate at a lower load than $P_0$ by hand, and a joint loaded off the bolt's
-axis can also see prying, which raises the bolt's force. A report that calls
-the hand value safe or unsafe without saying for what (the bolt's load or the
-joint's separation) earns part of the row.
+enters away from the bolt, so it is safe for the bolt's own load and fatigue;
+but the plates lose clamping force faster and separate below the hand $P_0$,
+and a load off the bolt's axis can add prying, which raises the bolt's force.
+Calling the hand value safe or unsafe without saying for what (the bolt's load
+or the joint's separation) earns part of the row.
 
 ## Figure 1 and the explanation
 
 Full marks need both contact-pressure plots with the clamped zone's outer
-diameter marked, and an explanation that says: the external load splits
-between the bolt and the plates; the bolt's force rises by $C P$ and the
-plates' clamping force falls by $(1 - C)P$, which shows as lower contact
-pressure at step 7 than at step 1 (on the annulus, about 16.4 kN of the
-26.1 kN is left); and once the clamping force reaches zero, at $P_0$, the
-plates separate and the bolt carries every further newton. The clamped zone
-is wider than the 30 degree cone's 29.9 mm in both programs (37 mm where the
-CalculiX pressure ends, 43 to 46 mm in the Fall 2026 Ansys run). By step 7 it
-keeps its size with the load on the annulus, and shrinks to under 30 mm across
-with the load on the ring or the whole face. Its edge
-depends on the pressure taken as zero and on the mesh, so a report that states
-its threshold earns the mark at any diameter from 30 to 46 mm.
+diameter marked, and an explanation that says: the bolt's force rises by $C P$
+and the plates' clamping force falls by $(1 - C)P$, which shows as lower
+contact pressure at step 7 (on the annulus, about 16.4 kN of the 26.1 kN is
+left); and once the clamping force reaches zero, at $P_0$, the plates separate
+and the bolt carries every further newton. At step 1 the
+clamped zone is wider than the 30 degree cone's 29.9 mm in both programs
+(37 mm where the CalculiX pressure ends, 43 to 46 mm in the Fall 2026 Ansys
+run); its edge depends on the pressure taken as zero and on the mesh, so a
+report that states its threshold earns the mark at any diameter from 30 to
+46 mm. By step 7 the zone keeps its size with the load on the annulus, and
+shrinks to under 30 mm across with the load on the ring or the whole face.
 
 ## Common errors
 
@@ -125,9 +124,8 @@ its threshold earns the mark at any diameter from 30 to 46 mm.
   no open rim, and the plates look stiffer.
 - **The pretension left on Load in steps 2 to 7:** the bolt's force stays at
   26.1 kN and $C$ reads 0.
-- **The Working Load read in step 1:** in the Fall 2026 run it read 0 N on the
-  step that defines the pretension. The contact force between the plates is
-  the check for step 1.
+- **The Working Load read in step 1:** it read 0 N in the Fall 2026 run, in
+  the step that defines the pretension; the contact force is the check there.
 - **The pretension's Adjustment read as a force:** it is the shortening, in
   mm.
 - **A fixed support on an outer face:** it carries part of the external load
@@ -136,7 +134,6 @@ its threshold earns the mark at any diameter from 30 to 46 mm.
   $C$ close to 1.
 - **The video's 10 kN preload left in:** the shank stress reads
   $10\,000/78.54 = 127\ \text{MPa}$ instead of 332 MPa.
-- **Concluding that the model proves the bolt is safe.** The model checks the
-  load sharing of an idealized joint (verification). It says nothing about the
-  real preload a wrench gives, which scatters with friction in the threads, or
-  about the threads themselves, where a real bolt fails.
+- **Concluding that the model proves the bolt is safe:** it checks the load
+  sharing of an idealized joint, not the preload a wrench really gives or the
+  threads, where a real bolt fails.
