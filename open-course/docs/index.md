@@ -72,7 +72,11 @@ order.
   anywhere.
 - **Do:** the lectures and their presentations, the homework (each week page
   links the key; check your work against it after you have done it), and the
-  labs if you have Ansys Workbench (each tutorial shows every click).
+  labs if you have Ansys Workbench (each tutorial shows every click). Its
+  free version, Ansys Student, runs on Windows, limits a structural model to
+  128K nodes or elements, and now goes only to verified students and
+  educators ([Ansys Student](https://ansys.synopsys.com/academic/students/ansys-student),
+  read 31 December 2026).
 - **Skip or adapt:** the pre-class check-ins, Assignment 0, the course
   repository and its AI assistant, the oral defense, and the submission links
   and due times. They belonged to the class enrolled in Fall 2026. Where a
