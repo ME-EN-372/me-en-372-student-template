@@ -283,9 +283,78 @@ def tie_bar_peak():
     return s15
 
 
+def paperback_frames():
+    """L6 deck, the paperback at your desk: a stack of pages held at the
+    spine, flat with a straight pen line across the page edges (step 1),
+    then bent (step 2). Each page keeps its length L on its own mid-surface
+    radius, so a page farther from the center of curvature sweeps a smaller
+    angle and ends short of the one below it: the pen line breaks into
+    steps. Both frames share one canvas so the second covers the first."""
+    assets = HERE.parents[2] / "assets" / "figures"
+    n, h, L, x0, Rb = 9, 0.30, 6.4, 0.35, 5.5
+    page_fc, pen, spine_fc, lead = "#faf6ec", "#b04a32", "#556b8a", "#888888"
+
+    def canvas():
+        fig, ax = plt.subplots(figsize=(6.0, 3.7), dpi=200)
+        ax.set_xlim(-0.7, 10.2)
+        ax.set_ylim(-3.75, 3.0)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        fig.subplots_adjust(0, 0, 1, 1)
+        ax.add_patch(Rectangle((0, -0.05), x0, n * h + 0.1, fc=spine_fc,
+                               ec="#14203f", lw=1.6, zorder=3))
+        ax.plot([0.15, 0.05], [-0.1, -0.55], color=lead, lw=1.0)
+        ax.text(0.05, -0.62, "spine", ha="center", va="top", fontsize=15,
+                color="#14203f")
+        return fig, ax
+
+    # step 1: flat pages and a straight pen line
+    fig, ax = canvas()
+    for i in range(n):
+        ax.add_patch(Rectangle((x0, i * h), L, h, fc=page_fc, ec="#1f2d3d",
+                               lw=1.0, zorder=2))
+    ax.plot([x0 + L, x0 + L], [0, n * h], color=pen, lw=3.2, zorder=4)
+    ax.plot([x0 + L + 0.08, x0 + L + 0.75], [2.0, 2.25], color=lead, lw=1.0)
+    ax.text(x0 + L + 0.8, 2.25, "pen line", ha="left", va="center",
+            fontsize=15, color=pen)
+    with plt.rc_context({"savefig.bbox": "standard"}):
+        fig.savefig(assets / "l6-deck-book-step1.png")
+    plt.close(fig)
+
+    # step 2: the same pages bent about a center below the spine
+    fig, ax = canvas()
+    xc, yc = x0, -Rb
+    ends = []
+    for i in range(n):
+        r_in, r_out = Rb + i * h, Rb + (i + 1) * h
+        theta = L / (Rb + (i + 0.5) * h)
+        phi = np.linspace(0.0, theta, 120)
+        xs = np.concatenate([xc + r_in * np.sin(phi), xc + r_out * np.sin(phi[::-1])])
+        ys = np.concatenate([yc + r_in * np.cos(phi), yc + r_out * np.cos(phi[::-1])])
+        ax.add_patch(Polygon(np.column_stack([xs, ys]), closed=True, fc=page_fc,
+                             ec="#1f2d3d", lw=1.0, zorder=2))
+        e_in = (xc + r_in * np.sin(theta), yc + r_in * np.cos(theta))
+        e_out = (xc + r_out * np.sin(theta), yc + r_out * np.cos(theta))
+        ax.plot([e_in[0], e_out[0]], [e_in[1], e_out[1]], color=pen, lw=3.2,
+                zorder=4, solid_capstyle="butt")
+        ends.append(e_out)
+    tip = ends[4]
+    ax.plot([tip[0] + 0.08, tip[0] + 1.0], [tip[1] - 0.05, tip[1] - 0.8],
+            color=lead, lw=1.0)
+    ax.text(tip[0] + 1.05, tip[1] - 0.85, "pen line,\nin steps",
+            ha="left", va="top", fontsize=15, color=pen, linespacing=1.15)
+    with plt.rc_context({"savefig.bbox": "standard"}):
+        fig.savefig(assets / "l6-deck-book-step2.png")
+    plt.close(fig)
+    # the outermost page sweeps the smallest angle (degrees, inner and outer)
+    return (round(float(np.degrees(L / (Rb + 0.5 * h))), 1),
+            round(float(np.degrees(L / (Rb + (n - 0.5) * h))), 1))
+
+
 if __name__ == "__main__":
     print("pump section:", pump_section())
     print("axle M_step, s_step, s_mid:", axle_stress())
     print("stringer P, M:", stringer_vm())
     print("box I, tau_max, tau at web top:", box_section())
     print("tie bar peak at 15 mm:", tie_bar_peak())
+    print("paperback angles, bottom and top page:", paperback_frames())
