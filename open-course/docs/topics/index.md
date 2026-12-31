@@ -25,7 +25,7 @@ and the section and page work in any copy.
 | Threads, preload and bolted joints | [L31](../weeks/week-11/index.md), [L33, L34](../weeks/week-12/index.md) | Lab 12 | [§8-1][S8-1], p. 434; [§8-4][S8-4] to [§8-12][S8-12], p. 448 to 475 |
 | Columns and buckling | [L36, L37, L38](../weeks/week-14/index.md) | Lab 13 | [§4-11][S4-11] to [§4-16][S4-16], p. 218 to 228 |
 | Finite element analysis and its credibility | [L39](../weeks/week-15/index.md) | Lab 1, Lab 5, Lab 10, Lab 14 | [§19-1][S19-1], p. 976; [§19-4][S19-4], p. 982; [§19-6][S19-6], p. 985; [§19-7][S19-7], p. 986 |
-| Reviews and the design project | [L13](../weeks/week-05/index.md), [L32](../weeks/week-12/index.md), [L35](../weeks/week-13/index.md), [L40](../weeks/week-15/index.md) | Lab 4, Lab 7, Lab 9, Lab 10, Lab 14 | none |
+| Reviews and the design project | [L13](../weeks/week-05/index.md), [L32](../weeks/week-12/index.md), [L35](../weeks/week-13/index.md), [L40](../weeks/week-15/index.md) | Lab 4, Lab 7, Lab 9, Lab 10, Lab 14 | L35 and L40 (gears and rolling bearings among them): the reading lists on the [Week 13](../weeks/week-13/index.md#read-before-class) and [Week 15](../weeks/week-15/index.md#read-before-class) pages |
 
 <!-- shigley-links -->
 [S1-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/40[data-uuid-02be862b1f82472b8ca9a9811285478b]!/4
