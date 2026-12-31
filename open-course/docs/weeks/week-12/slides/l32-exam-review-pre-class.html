@@ -127,7 +127,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Review: one pedal spindle, from its stress state to its fatigue life</h1>
-  <p class="sub">ME EN 372, Lecture 32, pre-class for Monday, November 16</p>
+  <p class="sub">ME EN 372, Lecture 32, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <rect x="20" y="70" width="200" height="44" fill="#c9d3e0" stroke="#14203f" stroke-width="4"/>
@@ -146,9 +146,9 @@ a{color:inherit}
       <p class="credit">Photo: Lokilech, <a href="https://commons.wikimedia.org/wiki/File:Pedalarm_Bruch.jpg">Pedalarm Bruch</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>This crank arm from Lectures 20 and 23, the part next to the spindle, broke after years of riding. The dark zone is a fatigue crack that grew stroke by stroke; the bright zone broke in a single push.</p></div>
+      <div class="card"><p>This crank arm, the part next to a pedal spindle, broke after years of riding. The dark zone is a fatigue crack that grew stroke by stroke; the bright zone broke in a single push.</p></div>
       <div class="q"><p><b>Q:</b> Higher than 5.1, about the same, or much lower? Commit to a guess.</p></div>
-      <div class="frag a"><p>Much lower. The deck follows the spindle through every step from Lecture 8 to Lecture 25 and lands on 1.95 at its shoulder.</p></div>
+      <div class="frag a"><p>Much lower. This presentation follows the spindle through every step from its stress state to its fatigue life and lands on 1.95 at its shoulder.</p></div>
     </div>
   </div>
 </section>
@@ -163,6 +163,7 @@ a{color:inherit}
         <img class="frag" data-step="1" src="../../../assets/figures/l32-deck-spindle-step2.png" alt="Point A at the top of the section">
         <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-spindle-step3.png" alt="The stress element at A: a normal stress sigma x and a shear stress tau xy">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Why not the neutral axis, where transverse shear is largest?</p></div>
@@ -183,11 +184,12 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l32-deck-mohr-step1.png" alt="The x face at 97.8 and 32.6 counterclockwise, and the y face at 0 and 32.6 clockwise">
-        <img class="frag" data-step="1" src="../../../assets/figures/l32-deck-mohr-step2.png" alt="The circle through both points, center 48.9, radius 58.8">
-        <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-mohr-step3.png" alt="The principal stresses where the circle crosses the sigma axis">
-        <img class="frag" data-step="3" src="../../../assets/figures/l32-deck-mohr-step4.png" alt="Sigma 1 equals 107.7, sigma 2 equals minus 9.9, and the largest in-plane shear 58.8 megapascals">
+        <img src="../../../assets/figures/l32-deck-mohr-a-step1.png" alt="The x face at 97.8 and 32.6 counterclockwise, and the y face at 0 and 32.6 clockwise">
+        <img class="frag" data-step="1" src="../../../assets/figures/l32-deck-mohr-a-step2.png" alt="The circle through both points, center 48.9, radius 58.8">
+        <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-mohr-a-step3.png" alt="The principal stresses where the circle crosses the sigma axis">
+        <img class="frag" data-step="3" src="../../../assets/figures/l32-deck-mohr-a-step4.png" alt="Sigma A equals 107.7, sigma B equals minus 9.9, and the largest in-plane shear 58.8 megapascals">
       </div></div>
+      <p class="credit">Course figure, make_l32_figures.py.</p>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Work the circle before advancing: center, radius, and the two principal stresses.</p></div>
@@ -198,9 +200,10 @@ a{color:inherit}
         <p class="gloss">\(C\): center. \(R\): radius. Clockwise shear is plotted up, as in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/12[data-uuid-bef9b2a4466b416390c07346dc980d75]/2[data-uuid-3732cbbf128a4c9682e899af332aae6b]/2[data-uuid-43c0ca97ae7b465e9fad08ce94f8fb3f]/2/3:31[%20%20%20%2C%20%20]">Shigley Section 3-6, p. 106</a>.</p>
       </div>
       <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\sigma_1, \sigma_2 = C \pm R = 107.7,\ -9.9\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_A, \sigma_B = C \pm R = 107.7,\ -9.9\ \text{MPa}\)</div>
+        <p class="gloss">In-plane principal stresses. With the surface's zero: \(\sigma_1 = 107.7\), \(\sigma_2 = 0\), \(\sigma_3 = -9.9\) MPa.</p>
       </div>
-      <div class="frag a" data-step="3"><p>Check: \(\sigma_1 + \sigma_2 = \sigma_x + \sigma_y = 97.8\). The largest in-plane shear is \(R = 58.8\) MPa.</p>
+      <div class="frag a" data-step="3"><p>Check: \(\sigma_A + \sigma_B = \sigma_x + \sigma_y = 97.8\). The largest in-plane shear is \(R = 58.8\) MPa.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Shigley Section 3-6, p. 102</a></p></div>
     </div>
   </div>
@@ -216,6 +219,7 @@ a{color:inherit}
         <img class="frag" data-step="1" src="../../../assets/figures/l32-deck-circles-step2.png" alt="Adding the free surface's zero stress: two more circles">
         <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-circles-step3.png" alt="The largest circle runs from 0 to 60: largest shear 30 megapascals">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="frag a" data-step="1"><p>No. A free surface carries a third principal stress of zero. Rank all three: \(\sigma_1 = 60\), \(\sigma_2 = 20\), \(\sigma_3 = 0\).</p></div>
@@ -273,6 +277,7 @@ a{color:inherit}
         <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-ductile-step3.png" alt="Point A at 107.7 and minus 9.9, well inside both envelopes">
         <img class="frag" data-step="3" src="../../../assets/figures/l32-deck-ductile-step4.png" alt="Point A and the two envelopes">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="card"><p>AISI 1050 cold-drawn: \(S_y = 580\), \(S_{ut} = 690\) MPa (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>).</p></div>
@@ -302,6 +307,7 @@ a{color:inherit}
         <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-brittle-step2.png" alt="Point A in the fourth quadrant, inside the envelope">
         <img class="frag" data-step="3" src="../../../assets/figures/l32-deck-brittle-step3.png" alt="Point A and the Coulomb-Mohr envelope">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="card"><p>ASTM 40 gray cast iron: \(S_{ut} = 293\), \(S_{uc} = 965\) MPa (Shigley Table A-24).</p></div>
@@ -326,6 +332,7 @@ a{color:inherit}
         <img class="frag" data-step="1" src="../../../assets/figures/l32-deck-notch-step2.png" alt="The torsion curve, slightly higher">
         <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-notch-step3.png" alt="At a 2 millimeter radius, q is 0.82 in bending and 0.86 in torsion">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="card"><p>Beside the checked section, the spindle steps up from \(d = 25\) to \(D = 30\) mm with a fillet \(r = 2\) mm, under the same \(M\) and \(T\): \(D/d = 1.2\), \(r/d = 0.08\). \(K_t = 1.72\) from <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Figure A-15-9</a>, between its \(D/d = 1.10\) and 1.5 curves; \(K_{ts} = 1.41\) from <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Figure A-15-8</a>, its \(D/d = 1.20\) curve (Table A-15, from p. 1060).</p></div>
@@ -356,11 +363,12 @@ a{color:inherit}
         <img class="frag" data-step="1" src="../../../assets/figures/l32-deck-marin-step2.png" alt="Times the surface factor 0.736: 254 megapascals">
         <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-marin-step3.png" alt="Times the size factor 0.881: 224 megapascals">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="eqblock">
-        <div class="eq small">\(S_e = k_a k_b k_c k_d k_e\, S_e'\), \(\quad S_e' = 0.5\,S_{ut} = 345\)</div>
-        <p class="gloss">\(S_e'\): rotating-beam specimen endurance limit. \(S_e\): the part's. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/12[data-uuid-9a08dd8b78194bc5b9e160cd88e7869d]/2[data-uuid-7c0e599948a549a29556beda98f58802]/2[data-uuid-0cdf840c3c8e4cbea257f81e481165c7]/2/2/4[data-uuid-b4bbfa19ebe945d896766da92e512848]">Shigley Eq. (6-17), p. 321</a>: five Marin factors.</p>
+        <div class="eq small">\(S_e = k_a k_b k_c k_d k_e k_f\, S_e'\), \(\quad S_e' = 0.5\,S_{ut} = 345\)</div>
+        <p class="gloss">\(S_e'\): rotating-beam specimen endurance limit. \(S_e\): the part's. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 321</a>: six Marin factors.</p>
       </div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(k_a = a S_{ut}^{\,b} = 3.04(690)^{-0.217} = 0.736\)</div>
@@ -369,7 +377,7 @@ a{color:inherit}
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(k_b = (d/7.62)^{-0.107}\)</div>
         <div class="eq small">\(\phantom{k_b} = (25/7.62)^{-0.107} = 0.881\)</div>
-        <p class="gloss">\(k_c = 1\): von Mises stresses carry the torsion. \(k_d = k_e = 1\): room temperature, 50 percent reliability.</p>
+        <p class="gloss">\(k_c = 1\): von Mises stresses carry the torsion. \(k_d = k_e = k_f = 1\): room temperature, 50 percent reliability, no other effects.</p>
       </div>
       <div class="frag a" data-step="2"><p>\(S_e = 0.736(0.881)(345) = 224\) MPa.</p></div>
     </div>
@@ -386,6 +394,7 @@ a{color:inherit}
         <img class="frag" data-step="1" src="../../../assets/figures/l32-deck-stroke-step2.png" alt="The midrange stress, half the peak">
         <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-stroke-step3.png" alt="The alternating stress, from the midrange to the peak">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> What are \(\sigma_a\) and \(\sigma_m\) for a stress that runs from 0 to 97.8 MPa?</p></div>
@@ -415,11 +424,12 @@ a{color:inherit}
         <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-goodman-step3.png" alt="The shoulder, with the fatigue stress-concentration factors, closer to the line">
         <img class="frag" data-step="3" src="../../../assets/figures/l32-deck-goodman-step4.png" alt="Factors of safety 2.99 at the plain surface and 1.95 at the shoulder">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="eqblock">
         <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
-        <p class="gloss">\(n_f\): fatigue factor of safety, modified Goodman. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, Eq. (6-41), p. 341</a></p>
+        <p class="gloss">\(n_f\): fatigue factor of safety, modified Goodman. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, p. 339</a></p>
       </div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">Plain surface: \(\dfrac{1}{n_f} = \dfrac{56.5}{224} + \dfrac{56.5}{690}\), \(n_f = 2.99\)</div>
@@ -442,6 +452,7 @@ a{color:inherit}
         <img class="frag" data-step="1" src="../../../assets/figures/l32-deck-sn-step2.png" alt="Two fully reversed amplitudes and their lives on the line">
         <img class="frag" data-step="2" src="../../../assets/figures/l32-deck-sn-step3.png" alt="300 megapascals lasts 124,300 cycles; 260 megapascals lasts 348,000">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="card"><p>The same steel as a rotating axle: 20,000 cycles at 300 MPa, then 100,000 at 260 MPa, fully reversed. \(f = 0.849\) at 100 kpsi.</p></div>
@@ -449,7 +460,7 @@ a{color:inherit}
         <div class="eq small">\(a = \dfrac{(f S_{ut})^2}{S_e} = \dfrac{(0.849 \cdot 690)^2}{224} = 1532\ \text{MPa}\)</div>
         <div class="eq small">\(b = -\dfrac{1}{3}\log\dfrac{f S_{ut}}{S_e} = -0.139\)</div>
         <div class="eq small">\(N = \left(\dfrac{\sigma_a}{a}\right)^{1/b}\)</div>
-        <p class="gloss">\(f\): fatigue strength fraction, \(f = 1.06 - 2.8(10^{-3})S_{ut} + 6.9(10^{-6})S_{ut}^2\) with \(S_{ut}\) in kpsi. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4/2[data-uuid-0867af5a922b4ff1b3baf6e3af17aa1c]/16[data-uuid-b160b633fb0c43e0aa9bef0b780bff18]/6[data-uuid-f2123f55ae2c4b3cbd15d864b45636a6]/2[data-uuid-5f23a28f11a14a3d8e68a0b238ba48fa]/2[data-uuid-9114ba18548d4e4d934754e8e1d3aed0]/2/2/4[data-uuid-b8f1feca89424310bf3212cc2389cb2e]">Shigley Section 6-8, Eq. (6-11), p. 318</a></p>
+        <p class="gloss">\(f\): fatigue strength fraction, \(f = 1.06 - 2.8(10^{-3})S_{ut} + 6.9(10^{-6})S_{ut}^2\) with \(S_{ut}\) in kpsi. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8, p. 316</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(D = \sum \dfrac{n_i}{N_i} = \dfrac{20\,000}{124\,300} + \dfrac{100\,000}{348\,000} = 0.45\)</div>
@@ -494,10 +505,11 @@ a{color:inherit}
       </table>
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l32-deck-slips-mohr.png"
         alt="Mohr's circle for point A through the x face at 97.8 and 32.6 counterclockwise and the y face at 0 and 32.6 clockwise, crossing the sigma axis at 107.7 and minus 9.9"></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> A classmate reports \(\sigma_1 = 107.7\) and \(\sigma_2 = -19.8\) at A. What quick check catches it?</p></div>
-      <div class="frag a"><p>\(\sigma_1 + \sigma_2\) must equal \(\sigma_x + \sigma_y = 97.8\); here it is 87.9, so one of the two is wrong.</p></div>
+      <div class="q"><p><b>Q:</b> A classmate reports \(\sigma_A = 107.7\) and \(\sigma_B = -19.8\) at A. What quick check catches it?</p></div>
+      <div class="frag a"><p>\(\sigma_A + \sigma_B\) must equal \(\sigma_x + \sigma_y = 97.8\); here it is 87.9, so one of the two is wrong.</p></div>
     </div>
   </div>
 </section>
@@ -545,7 +557,7 @@ a{color:inherit}
       <p class="mini">Miner's rule: failure predicted at \(D = 1\).</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 12 check-in, read this before Monday, November 16 at noon.</p>
+  <p class="sub" style="font-size:18px">Rank all three principal stresses, apply \(K_f\) once, and keep \(b\) negative.</p>
 </section>
 
 <div id="prog"></div>
