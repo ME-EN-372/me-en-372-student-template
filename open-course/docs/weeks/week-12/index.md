@@ -68,7 +68,7 @@ Symbols and sign conventions for the whole course are on the
   element model of a preloaded bolted joint checked against the hand values.
   Clicks are in the
   [step-by-step tutorial](../../lab-12-bolted-joint-fea/index.html).
-  [Key](lab-12-key.md) and [model write-up](lab-12-model-writeup.md).
+  [Key](lab-12-key.md).
 
 <!-- shigley-links -->
 [S8-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/306[data-uuid-1e41c714a81b48f8b511f205c8c0b2ec]!/4

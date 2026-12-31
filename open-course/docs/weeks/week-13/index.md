@@ -53,10 +53,11 @@ Week 13 has no homework.
 
 Lab 13 meets in Week 14. Its materials are kept here:
 
-- [Lab 13: Buckling finite element analysis](lab-13.md): an eigenvalue and a
-  nonlinear buckling model of a slender column. Clicks are in the
+- [Lab 13: Buckling finite element analysis](lab-13.md): a buckling model of
+  an I-beam column under two end conditions, checked against Euler's formula.
+  Clicks are in the
   [step-by-step tutorial](../../lab-13-buckling-fea/index.html).
-  [Key](lab-13-key.md) and [model write-up](lab-13-model-writeup.md).
+  [Key](lab-13-key.md).
 
 <!-- shigley-links -->
 [S3-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4

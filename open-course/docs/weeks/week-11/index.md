@@ -5,7 +5,7 @@ as_taught: Mon Nov 9 to Fri Nov 13, 2026
 meetings:
   - {day: Mon, item: "L29: press and shrink fits", page: l29-press-and-shrink-fits.md}
   - {day: Wed, item: "L30: curved beams", page: l30-curved-beams.md}
-  - {day: Thu, item: "Lab 11: pressure-vessel shell and press-fit models", page: lab-11.md}
+  - {day: Thu, item: "Lab 11: thick-walled cylinder and press-fit models", page: lab-11.md}
   - {day: Fri, item: "L31: threads, torque and preload", page: l31-threads-torque-preload.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L29 to L31 presentations", required: true}
@@ -69,11 +69,11 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 11: Pressure-vessel shell and press-fit models](lab-11.md): finite
+- [Lab 11: Thick-walled cylinder and press-fit models](lab-11.md): finite
   element models of a thick cylinder and a press fit, checked against the
   hand values. Clicks are in the
   [step-by-step tutorial](../../lab-11-pressure-vessel-press-fit/index.html).
-  [Key](lab-11-key.md) and [model write-up](lab-11-model-writeup.md).
+  [Key](lab-11-key.md).
 
 <!-- shigley-links -->
 [S3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4
