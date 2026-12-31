@@ -1,8 +1,16 @@
 STATUS: PROPOSED. This file takes effect when the instructor confirms that
-BYU allows the course code to be licensed this way.
+Brigham Young University (BYU) allows the course code to be licensed this
+way.
 
-The code in this folder (open-course/): the figure scripts, the number checks,
-hooks/, tools/ and the tutorial builder, is licensed under the MIT License:
+The code in this folder (open-course/), such as the figure scripts, the number
+checks, hooks/, tools/, the tutorial builder and paper/count_course.py, is
+licensed under the MIT License below. Course content is covered by
+LICENSE-CONTENT.md.
+
+Third-party code keeps its own license: the KaTeX math library copied beside
+each presentation (slides/vendor/katex/) is under the MIT License in the
+LICENSE file next to it.
+
 
 MIT License
 

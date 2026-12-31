@@ -13,6 +13,7 @@ hooks:
 - hooks/page_status.py
 theme:
   name: material
+  font: false
   features:
   - navigation.tabs
   - navigation.sections
@@ -37,7 +38,8 @@ markdown_extensions:
 - pymdownx.details
 extra_javascript:
 - javascripts/mathjax.js
-- https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+- javascripts/progress.js
+- assets/vendor/mathjax/tex-mml-chtml.js
 plugins:
 - search
 nav:
@@ -70,3 +72,6 @@ nav:
   - How this was made: instructors/how-this-was-made.md
   - License: instructors/license.md
   - Review status: instructors/review-status.md
+  - Hosting options: instructors/hosting-options.md
+  - Course assistant options: instructors/assistant-options.md
+  - Demonstrations to film: instructors/demos-to-film.md

@@ -132,9 +132,9 @@ PushBoard:
       PartNo: S-6615 (Pressboard Clipboard, letter size, $3 each in 12-pack min)
       Link: https://www.uline.com/Product/Detail/S-6615/Office-Supplies/Hardboard-Clipboards-Letter-Size
 Worksheet:
-  Name: Worksheet file (committed markdown, laid out like the PDF)
+  Name: Worksheet file (committed markdown, laid out like the worksheet page)
   Description: 'The pair''s data file, `scratch/ruler-buckling.md` in one partner''s repository,
-    with the tables the PDF below lays out: the warm-up questions, ruler geometry, the three
+    with the tables the worksheet page below lays out: the warm-up questions, ruler geometry, the three
     measured *P*<sub>cr</sub> trials per end condition (with mean ± standard deviation), and
     the A-1-A-5 analysis. Nothing is printed or handed in; the file is committed before the
     end of class.
@@ -142,8 +142,8 @@ Worksheet:
     '
   Suppliers:
     Download:
-      PartNo: ruler-buckling-worksheet.pdf (the layout to reproduce)
-      Link: /ruler-buckling-worksheet.pdf
+      PartNo: ruler-buckling-worksheet.html (the layout to reproduce)
+      Link: ../worksheet/ruler-buckling-worksheet.html
 MaskingTape:
   Name: Masking tape (1 in × 60 yd)
   Description: 'A small piece of masking / painter''s tape is used to (a) tape down the kitchen-scale
