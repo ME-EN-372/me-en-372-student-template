@@ -1,16 +1,15 @@
 # By topic
 
 The course grouped by subject. Lectures are numbered in Fall 2026 order, and
-each lecture number links its week; L1 has no presentation in the open copy.
-The Thursday labs column follows the lab handouts, and the
-[By week](../weeks/index.md) page shows the week of each lab. Sections
-are in Shigley's *Mechanical Engineering Design*, with the printed page: the
-links open Brigham Young University's licensed online copy, and the section
-and page work in any copy.
+each lecture number links its week. The Thursday labs column follows the lab
+handouts, and the [By week](../weeks/index.md) page shows the week of each
+lab. Sections are in Shigley's *Mechanical Engineering Design*, with the
+printed page: the links open Brigham Young University's licensed online copy,
+and the section and page work in any copy.
 
 | Topic | Lectures | Thursday labs | Shigley |
 |---|---|---|---|
-| Design factor, and stress at a point | L1, [L2](../weeks/week-01/index.md) | Lab 1, Lab 2 | [§1-9][S1-9] to [§1-11][S1-11], p. 13 to 15; [§3-5][S3-5] to [§3-7][S3-7], p. 101 to 109; [§3-9][S3-9], p. 112; [§3-12][S3-12], p. 126 |
+| Design factor, and stress at a point | [L1, L2](../weeks/week-01/index.md) | Lab 1, Lab 2 | [§1-9][S1-9] to [§1-11][S1-11], p. 13 to 15; [§3-5][S3-5] to [§3-7][S3-7], p. 101 to 109; [§3-9][S3-9], p. 112; [§3-12][S3-12], p. 126 |
 | Internal loads, shear and moment diagrams | [L3](../weeks/week-02/index.md) | none | [§3-1][S3-1], p. 92; [§3-2][S3-2], p. 94 |
 | AI in engineering practice | [L4](../weeks/week-02/index.md) | none | [§1-4][S1-4], p. 8 (optional) |
 | Bending and transverse shear | [L5, L6](../weeks/week-03/index.md) | Lab 3 | [§3-10][S3-10], p. 114; [§3-11][S3-11], p. 118 |
@@ -26,7 +25,7 @@ and page work in any copy.
 | Threads, preload and bolted joints | [L31](../weeks/week-11/index.md), [L33, L34](../weeks/week-12/index.md) | Lab 12 | [§8-1][S8-1], p. 434; [§8-4][S8-4] to [§8-12][S8-12], p. 448 to 475 |
 | Columns and buckling | [L36, L37, L38](../weeks/week-14/index.md) | Lab 13 | [§4-11][S4-11] to [§4-16][S4-16], p. 218 to 228 |
 | Finite element analysis and its credibility | [L39](../weeks/week-15/index.md) | Lab 1, Lab 5, Lab 10, Lab 14 | [§19-1][S19-1], p. 976; [§19-4][S19-4], p. 982; [§19-6][S19-6], p. 985; [§19-7][S19-7], p. 986 |
-| Reviews and the design project | [L13](../weeks/week-05/index.md), [L32](../weeks/week-12/index.md), [L35](../weeks/week-13/index.md), [L40](../weeks/week-15/index.md) | Lab 4, Lab 7, Lab 9, Lab 10, Lab 14 | none |
+| Reviews and the design project | [L13](../weeks/week-05/index.md), [L32](../weeks/week-12/index.md), [L35](../weeks/week-13/index.md), [L40](../weeks/week-15/index.md) | Lab 4, Lab 7, Lab 9, Lab 10, Lab 14 | L35 and L40 (gears and rolling bearings among them): the reading lists on the [Week 13](../weeks/week-13/index.md#read-before-class) and [Week 15](../weeks/week-15/index.md#read-before-class) pages |
 
 <!-- shigley-links -->
 [S1-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/40[data-uuid-02be862b1f82472b8ca9a9811285478b]!/4

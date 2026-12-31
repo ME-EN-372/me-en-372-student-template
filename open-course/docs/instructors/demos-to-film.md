@@ -29,21 +29,21 @@ Foam is not linear elastic; caption any change in the middle line's length.
 
 ## 2. Plastic ruler cantilever: deflection against the hand calculation
 
-**Teaches:** the end-load cantilever row of Shigley [Table A-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]), p. 1047, checked by measurement. **Appears on:** [Week 5](../weeks/week-05/index.md), Lecture 12, at its section on predicting a measured deflection.
+**Teaches:** the end-load cantilever row of Shigley [Table A-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]), p. 1047, checked by measurement. **Appears on:** [Week 5](../weeks/week-05/index.md), Lecture 12, beside its question on a dial gauge under an acrylic beam (check-yourself question 3 on the lecture page, and in the presentation).
 
 **Have ready:** a plastic ruler clamped under a block flush with the table edge; a light mass on a thread loop; a kitchen scale, calipers, a tape; a steel rule upright beside the thread; a card. Camera level with the thread, a meter back, zoomed in.
 
-**Measure on camera:** the free length $l$, table edge to thread; the width $w$ and thickness $h$, three caliper readings each ($h$ is cubed); the mass $m$, so $F = mg$. Look up the modulus $E$ for the ruler's plastic and give it as a sourced range.
+**Measure on camera:** the free length $l$, table edge to thread; the width $b$ and thickness $h$, three caliper readings each ($h$ is cubed); the mass $m$, so $F = mg$. Look up the modulus $E$ for the ruler's plastic and give it as a sourced range.
 
 Deflection under an end load:
 
-$$\delta = \frac{F l^3}{3 E I}$$
+$$|y| = \frac{F l^3}{3 E I}$$
 
 Second moment of area:
 
-$$I = \frac{w h^3}{12}$$
+$$I = \frac{b h^3}{12}$$
 
-$\delta$: downward deflection at the thread.
+$|y|$: size of the downward deflection at the thread ($y$ is positive upward).
 
 **Question:** with the measured values under the video and $E$ as a range, what deflection does Table A-9 give at the thread?
 

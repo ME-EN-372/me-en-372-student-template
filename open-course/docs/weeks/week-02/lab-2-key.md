@@ -24,6 +24,8 @@ $T = 1$ N m, $E = 10$ GPa, $\nu = 0.24$.
 The CalculiX run is [ccx_lab2_torsion.py](checks/ccx_lab2_torsion.py): quadratic
 hexahedral elements (C3D20R), 8192 elements and 35 169 nodes, the loaded face
 tied to a rigid body carrying the 1000 N mm moment.
+[check_week02.py](checks/check_week02.py) recomputes every hand value and
+percentage on this page and the handout.
 
 ## The decision: acceptable answers
 

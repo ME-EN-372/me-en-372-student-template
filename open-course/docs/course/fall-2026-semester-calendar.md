@@ -11,8 +11,9 @@ week's meetings and due items are on its week page and in the
   together: 40 meetings, one of them the discussion of AI in engineering
   (Week 2, L4).
 - **Labs:** Thursdays, two sections, 2:00 to 2:50 pm and 3:00 to 3:50 pm: 14
-  per section. The first lab falls on the second day of the semester, and
-  there is no lab in Week 13 (Thanksgiving).
+  Thursdays per section, which held 13 labs and, in Week 6, Exam 1. The first
+  lab falls on the second day of the semester, and there is no lab in Week 13
+  (Thanksgiving).
 
 ## Key dates
 
@@ -42,7 +43,7 @@ Numbering weeks Monday-Friday, with Week 1 = the week containing the first day o
 
 - **15 instructional weeks** (Week 1 is partial, classes begin Wednesday Sep 2; Week 15 ends with the last day of classes Thu Dec 10 and exam prep Fri Dec 11).
 - **The exam period spans Sat Dec 12 to Thu Dec 17.** Under the Monday-Friday numbering, Saturday Dec 12 falls on the weekend between Weeks 15 and 16, and Mon Dec 14 to Thu Dec 17 make up **Week 16**, so the semester spans **16 weeks** end to end.
-- **68 total class days**: 13 Mondays, 14 Tuesdays, 14 Wednesdays, 14 Thursdays, 13 Fridays. A Monday, Wednesday and Friday course meets **40 times** (13 + 14 + 13); ME EN 372 also had **14 Thursday labs** per section.
+- **68 total class days**: 13 Mondays, 14 Tuesdays, 14 Wednesdays, 14 Thursdays, 13 Fridays. A Monday, Wednesday and Friday course meets **40 times** (13 + 14 + 13); ME EN 372 also met on **14 Thursdays** per section, 13 labs and Exam 1.
 - The 1st-term/2nd-term split lands in Week 8 (1st term ends Tue Oct 20; 2nd term begins Wed Oct 21).
 
 ## Week-by-week schedule
@@ -54,19 +55,19 @@ Numbering weeks Monday-Friday, with Week 1 = the week containing the first day o
 | 3 | Sep 14-Sep 18 | 5 | 3 | Yes | |
 | 4 | Sep 21-Sep 25 | 5 | 3 | Yes | |
 | 5 | Sep 28-Oct 2 | 5 | 3 | Yes | |
-| 6 | Oct 5-Oct 9 | 5 | 3 | Yes | 1st term withdraw deadline Wed Oct 7 |
+| 6 | Oct 5-Oct 9 | 5 | 3 | No (Exam 1) | 1st term withdraw deadline Wed Oct 7 |
 | 7 | Oct 12-Oct 16 | 5 | 3 | Yes | |
 | 8 | Oct 19-Oct 23 | 5 | 3 | Yes | 1st term ends Tue Oct 20; 2nd term begins Wed Oct 21 |
 | 9 | Oct 26-Oct 30 | 5 | 3 | Yes | 2nd term add/drop deadline Wed Oct 28 |
 | 10 | Nov 2-Nov 6 | 5 | 3 | Yes | |
 | 11 | Nov 9-Nov 13 | 5 | 3 | Yes | |
 | 12 | Nov 16-Nov 20 | 5 | 3 | Yes | |
-| 13 | Nov 23-Nov 27 | 2 (M-T) | 1 (M) | No | Mon Nov 23 is the only class day (the project showcase); withdraw deadline Tue Nov 24; no classes Wed Nov 25; Thanksgiving Thu-Fri |
+| 13 | Nov 23-Nov 27 | 2 (M-T) | 1 (M) | No | Mon Nov 23 is the course's only meeting (L35, the project showcase); withdraw deadline Tue Nov 24; no classes Wed Nov 25; Thanksgiving Thu-Fri |
 | 14 | Nov 30-Dec 4 | 5 | 3 | Yes | |
 | 15 | Dec 7-Dec 11 | 4 (M-Th) | 2 (M, W) | Yes (Dec 10) | Last day of classes Thu Dec 10 (final lab); exam prep Fri Dec 11 |
 | 16 | Dec 14-Dec 17 | 0 (exam period) | 0 | No | End-of-semester exam period, Mon Dec 14-Thu Dec 17 (plus Sat Dec 12, on the weekend before Week 16) |
 
-Lectures: 40 meetings (39 for course content and 1 discussion of AI in engineering). Labs: 14 Thursdays per section.
+Lectures: 40 meetings (39 for course content and 1 discussion of AI in engineering). Thursdays: 14 per section, 13 labs and Exam 1.
 
 ## Sources
 
