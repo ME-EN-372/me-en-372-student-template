@@ -65,7 +65,7 @@ order.
 
 - **Your progress stays in your browser.** Every week has at least one
   presentation with interactive pieces: slides that wait for your prediction
-  or answer, with numbers set by your own problem number. Those
+  or answer, some with numbers set by your own problem number. Those
   presentations save your answers, and their "Your progress" panel exports,
   imports and resets them. Course pages offer to take you back
   to the page or presentation you opened last. Your progress is not sent
