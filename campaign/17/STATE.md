@@ -638,6 +638,20 @@ at c7369d7 and needs a PR.
       are class 10.9 at 0.75 F_p; HW7 P2 and HW8 P2 to P4 use new parts.
     - Lab 12's S_p = 600 MPa: the handout says why (one preload for every
       pair) and the key accepts ISO 898-1's 580 MPa with its source. Settled.
+  - 21:49: **#39 opened** (draft, app token) on the helper's first push.
+    Helper finished 21:59 (head df6f035): HW2 P1 is a squat stand's safety
+    arm, a 50 x 50 x 3 mm square tube cantilevered from its sleeve, 180 kg
+    bar against a stop 500 mm out, twice the static weight; 1018 HR
+    S_y = 220 MPa cited as HW1 and HW12 cite it (Table A-20, p. 1074);
+    sigma = 105.9 MPa, n = 2.08, 249.4 kg at n = 1.5; key, CAD figure, key
+    V-M figure, check_week03.py 397 checks 0 mismatches; barbell files
+    deleted; "barbell" now only in Week 5. I reviewed the whole diff,
+    recomputed I, Z, sigma, n, the 249.4 kg and the parallel-axis check by
+    hand, looked at both figures (wall moment counterclockwise), checked the
+    TA-20 link against the links file, and ran full_check.sh on df6f035 in
+    a clean worktree: everything passed.
+  - 22:03: **#39 merged** (squash 762bfb4, app token): Pages run
+    53045424952 started.
 
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
