@@ -8,9 +8,11 @@ throughout, as the lectures do.
 
 **What every problem must show (required).** A sketch of the part with the
 loads at the section you check; the governing equations written in symbols
-before numbers go in; the answer boxed, with units; and a one-line sanity
-check. **Problem 4 must be worked in the full structured format:** Given,
-Find, Sketch, Assumptions, Equations, Solve, Sanity check.
+before numbers go in; the answer boxed, with units; a one-line sanity check;
+and a last line saying what you asked an AI tool and what you used from its
+answer, or "None." ([AI-use policy](../../course/ai-use-policy.md)). **Problem
+4 must be worked in the full structured format:** Given, Find, Sketch,
+Assumptions, Equations, Solve, Sanity check.
 
 Every equation you need is in Shigley [Chapter 6][C6] (p. 297) and
 Chapter 7 (p. 385) and on the

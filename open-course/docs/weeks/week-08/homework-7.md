@@ -5,11 +5,13 @@ question; choosing the method is part of the work. It covers Lectures 20 to
 22: the S-N diagram and fatigue life, the Marin factors and notch sensitivity,
 and fluctuating stresses with the Goodman diagram.
 
-**What every problem must show (required).** A sketch, with a free-body
-diagram wherever there is a body to cut free; the governing equations written
-in symbols before numbers go in; the answer boxed, with units; and a one-line
-sanity check. **Problem 3 must be worked in the full structured format:**
-Given, Find, Sketch, Assumptions, Equations, Solve, Sanity check.
+**What every problem must show (required).** A sketch, with a free-body diagram
+wherever there is a body to cut free; the governing equations written in
+symbols before numbers go in; the answer boxed, with units; a one-line sanity
+check; and a last line saying what you asked an AI tool and what you used from
+its answer, or "None." ([AI-use policy](../../course/ai-use-policy.md)).
+**Problem 3 must be worked in the full structured format:** Given, Find,
+Sketch, Assumptions, Equations, Solve, Sanity check.
 
 Every equation you need is in Shigley [§6-7 to §6-13][S6-7] and on the lecture
 pages for [L20](l20-fatigue-sn-curves.md), [L21](l21-marin-notch.md) and

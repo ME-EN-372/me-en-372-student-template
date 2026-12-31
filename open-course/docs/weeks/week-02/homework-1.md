@@ -7,9 +7,11 @@ Mohr's circle, and shear and moment diagrams.
 
 **What every problem must show (required).** A sketch, with a free-body diagram
 wherever there is a body to cut free; the governing equations written in
-symbols before numbers go in; the answer boxed, with units; and a one-line
-sanity check. **Problem 4 must be worked in the full structured format:**
-Given, Find, Sketch, Assumptions, Equations, Solve, Sanity check.
+symbols before numbers go in; the answer boxed, with units; a one-line sanity
+check; and a last line saying what you asked an AI tool and what you used from
+its answer, or "None." ([AI-use policy](../../course/ai-use-policy.md)).
+**Problem 4 must be worked in the full structured format:** Given, Find,
+Sketch, Assumptions, Equations, Solve, Sanity check.
 
 Every equation you need is in Shigley Chapters 1 and 3; the
 [notation page](../../course/notation.md) lists the symbols and sign
