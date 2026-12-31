@@ -188,8 +188,11 @@ $a = 40$ mm the pulley's overhang above it; with
 $\sigma = 32M/(\pi d^3)$ and $\tau = 16T/(\pi d^3)$ in each theory:
 
 $$
-d_{DE} = \left(\frac{32\, n_d}{\pi S_y}\sqrt{M^2 + \tfrac{3}{4}T^2}\right)^{1/3}, \qquad
-d_{MSS} = \left(\frac{32\, n_d}{\pi S_y}\sqrt{M^2 + T^2}\right)^{1/3}.
+d_{DE} = \left(\frac{32\, n_d}{\pi S_y}\sqrt{M^2 + \tfrac{3}{4}T^2}\right)^{1/3}
+$$
+
+$$
+d_{MSS} = \left(\frac{32\, n_d}{\pi S_y}\sqrt{M^2 + T^2}\right)^{1/3}
 $$
 
 **Solve.**

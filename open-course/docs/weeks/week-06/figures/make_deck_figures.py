@@ -302,6 +302,7 @@ def l14_overhang(numeric):
         tip = x0 + k * d[0]
         arrow(ax, (tip - 120, 0), (tip - 9, 0), LOAD, lw=3, ms=20)
         label(ax, tip - 95, 30, "$F$", color=LOAD, fs=18, box=False)
+        label(ax, tip + 36, 22, "C", fs=16, weight="bold", box=False)
         dim(ax, (x0, -48), (tip, -48), HILITE if kind == "total" else INK)
     label(ax, x0s["tilt"] - 46, yA, "A", fs=16, weight="bold", box=False)
     label(ax, x0s["tilt"] - 46, yB, "B", fs=16, weight="bold", box=False)
@@ -459,7 +460,9 @@ def l15_chuck_release():
         arrow(ax, (a, cy + 88), (a, cy + 7), LOAD, lw=3.2, ms=20)
         label(ax, a + 10, cy + 72, "$F$", color=LOAD, fs=19, ha="left", box=False)
         arrow(ax, (l, cy - 130), (l, cy - 45), REACT, lw=3.2, ms=20)
-        label(ax, l + 14, cy - 100, "$R$", color=REACT, fs=19, ha="left", box=False)
+        label(ax, l + 14, cy - 100, "$R_B$", color=REACT, fs=19, ha="left", box=False)
+        label(ax, -40, cy + 62, "A", fs=16, weight="bold", box=False)
+        label(ax, l + 30, cy + 34, "B", fs=16, weight="bold", box=False)
         dim(ax, (0, cy + 50), (a - 8, cy + 50))
         label(ax, a / 2, cy + 50, "$a$", fs=17)
         dim(ax, (0, cy + 112), (l, cy + 112))
@@ -483,9 +486,9 @@ def l15_chuck_release():
             yy = np.array([y_R(x) for x in xs]) * k
             ax.plot(xs, cy + yy, color=INK, lw=6, zorder=4)
             arrow(ax, (l, cy - 95), (l, cy + yy[-1] - 6), REACT, lw=3.2, ms=20)
-            label(ax, l - 14, cy - 80, "$R$", color=REACT, fs=19, ha="right", box=False)
+            label(ax, l - 14, cy - 80, "$R_B$", color=REACT, fs=19, ha="right", box=False)
             dim(ax, (l + 28, cy), (l + 28, cy + yy[-1]), REACT)
-            label(ax, l + 44, cy + yy[-1] / 2, r"$\frac{R\,l^3}{3EI}$", color=REACT, fs=24, ha="left")
+            label(ax, l + 44, cy + yy[-1] / 2, r"$\frac{R_B\,l^3}{3EI}$", color=REACT, fs=24, ha="left")
         save(fig, f"l15-deck-chuck-release-step{step}.png")
 
 

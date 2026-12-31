@@ -67,9 +67,11 @@ $\sigma = 32M/(\pi d^3)$ and $\tau = 16T/(\pi d^3)$ into each ductile theory
 and solving for $d$:
 
 $$
-\text{DE: } d = \left(\frac{32\, n_d}{\pi S_y}\sqrt{M^2 + \tfrac{3}{4}T^2}\right)^{1/3},
-\qquad
-\text{MSS: } d = \left(\frac{32\, n_d}{\pi S_y}\sqrt{M^2 + T^2}\right)^{1/3}.
+\text{DE: } d = \left(\frac{32\, n_d}{\pi S_y}\sqrt{M^2 + \tfrac{3}{4}T^2}\right)^{1/3}
+$$
+
+$$
+\text{MSS: } d = \left(\frac{32\, n_d}{\pi S_y}\sqrt{M^2 + T^2}\right)^{1/3}
 $$
 
 Both apply to a ductile shaft under steady loads, at a section away from

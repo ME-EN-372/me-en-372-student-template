@@ -185,7 +185,11 @@ span and the speaker's force at midspan, as in the problem's figure.
 ([Table A-9, p. 1047][TA-9]), superposed ([§4-5, p. 187][S4-5]):
 
 $$
-y_{\text{mid}} = \frac{5 q l^4}{384 E I} - \frac{F l^3}{48 E I}, \qquad I = \frac{b h^3}{12}
+y_{\text{mid}} = \frac{5 q l^4}{384 E I} - \frac{F l^3}{48 E I}
+$$
+
+$$
+I = \frac{b h^3}{12}
 $$
 
 **Solve.**

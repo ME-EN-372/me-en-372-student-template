@@ -138,11 +138,12 @@ from 29.3 to 7.33 MPa.
 2. Before: $M_{\max} = |q|\,l^2/8 = (0.1)(1200)^2/8 = 18\,000$ N mm, so
    $\sigma = (18\,000)(12.5)/7676 = 29.3$ MPa.
 3. With the middle bracket there are three unknown forces and two equations.
-   Remove the middle bracket: the rod sags at midspan by
-   $\dfrac{5|q|\,l^4}{384EI}$ (1.70 mm). The bracket force $R$ pushes midspan
-   up by $\dfrac{R\, l^3}{48EI}$. Compatibility, midspan does not move:
-   $R = \dfrac{5|q|\,l^4/384}{l^3/48} = \dfrac{5}{8}|q|\,l = 75$ N.
-4. End brackets: $(120 - 75)/2 = 22.5$ N each.
+   Call the end brackets A and C and the middle bracket B. Remove bracket B:
+   the rod sags at midspan by
+   $\dfrac{5|q|\,l^4}{384EI}$ (1.70 mm). The bracket force $R_B$ pushes midspan
+   up by $\dfrac{R_B\, l^3}{48EI}$. Compatibility, midspan does not move:
+   $R_B = \dfrac{5|q|\,l^4/384}{l^3/48} = \dfrac{5}{8}|q|\,l = 75$ N.
+4. End brackets: $R_A = R_C = (120 - 75)/2 = 22.5$ N.
 5. Moments: over the middle bracket,
    $M = (22.5)(600) - (0.1)(600)^2/2 = -4500$ N mm $= -4.50$ N m; in each
    span the moment peaks where the shear is zero, $22.5/0.1 = 225$ mm from the
@@ -163,7 +164,7 @@ the span is what to expect.
 |---|---:|
 | Before: $M = 18.0$ N m, $\sigma = 29.3$ MPa | 4 |
 | The count, and a compatibility condition at the middle bracket | 5 |
-| $R = 75$ N, end brackets 22.5 N | 6 |
+| $R_B = 75$ N, end brackets 22.5 N | 6 |
 | $M = -4.50$ N m over the middle bracket identified as the largest | 5 |
 | $\sigma = 7.33$ MPa, factor 4.0 | 3 |
 | A sanity check | 2 |
@@ -182,9 +183,10 @@ $E = 11$ GPa; allowable bending stress 12 MPa.
 **Find.** The largest bending stress with the post and without it, against
 12 MPa.
 
-**Sketch.** The joist built in at the left (trunk), on a post at the right,
-with the uniform load, as in the problem's figure; the free body with the
-trunk's force and moment and the post's force.
+**Sketch.** The joist built in at the left, end A at the trunk, on a post at
+the right, end B, with the uniform load, as in the problem's figure; the free
+body with the trunk's force $R_A$ and moment $M_A$ and the post's force
+$R_B$.
 
 **Assumptions.**
 
@@ -196,20 +198,27 @@ trunk's force and moment and the post's force.
   on edge" and "Take $E = 11$ GPa".
 
 **Equations.** Released at the post, the cantilever's tip under the uniform
-load and under the post force $R$ ([Table A-9, p. 1047][TA-9]),
+load and under the post force $R_B$ ([Table A-9, p. 1047][TA-9]),
 compatibility at the post, and the bending stress:
 
 $$
-\frac{|q|\, l^4}{8EI} = \frac{R\, l^3}{3EI}, \qquad
-\sigma = \frac{M c}{I}, \qquad I = \frac{b h^3}{12}.
+\frac{|q|\, l^4}{8EI} = \frac{R_B\, l^3}{3EI}
+$$
+
+$$
+\sigma = \frac{M c}{I}
+$$
+
+$$
+I = \frac{b h^3}{12}
 $$
 
 **Solve.**
 
-1. Compatibility: $R = \dfrac{3}{8}|q|\,l = \dfrac{3}{8}(1.5)(1600) = 900$ N at
+1. Compatibility: $R_B = \dfrac{3}{8}|q|\,l = \dfrac{3}{8}(1.5)(1600) = 900$ N at
    the post.
-2. Statics: the trunk carries $(1.5)(1600) - 900 = 1500$ N and a moment
-   $M_w = R\, l - |q|\,l^2/2 = (900)(1600) - (1.5)(1600)^2/2 = -480\,000$ N mm
+2. Statics: the trunk carries $R_A = (1.5)(1600) - 900 = 1500$ N and a moment
+   $M_A = R_B\, l - |q|\,l^2/2 = (900)(1600) - (1.5)(1600)^2/2 = -480\,000$ N mm
    $= -480$ N m.
 3. In the span the moment peaks where the shear is zero, $900/1.5 = 600$ mm
    from the post: $M = (900)(600) - (1.5)(600)^2/2 = +270$ N m, smaller than
@@ -234,7 +243,7 @@ $|q|\, l^4/(8EI) = 12.9$ mm, while the propped joist sags at most 0.56 mm,
 |---|---:|
 | All seven parts of the structured format present | 5 |
 | Free body and the count: one compatibility condition | 4 |
-| $R = 900$ N by compatibility, trunk 1500 N and $-480$ N m | 7 |
+| $R_B = 900$ N by compatibility, trunk 1500 N and $-480$ N m | 7 |
 | Largest moment identified at the trunk, span moment 270 N m | 4 |
 | $\sigma = 3.87$ MPa, within the allowable | 4 |
 | Without the post: 15.5 MPa, over the allowable | 4 |

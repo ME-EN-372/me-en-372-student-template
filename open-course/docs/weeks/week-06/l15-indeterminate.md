@@ -68,29 +68,27 @@ series: the free growth is shared between squeezing the shaft back and
 stretching the supports, so
 
 $$
-\delta = \alpha\, \Delta T\, l = \frac{F}{k_s} + \frac{F}{k_h}, \qquad
-F = \frac{\alpha\, \Delta T\, l}{1/k_s + 1/k_h},
+\delta = \alpha\, \Delta T\, l = \frac{F}{k_s} + \frac{F}{k_h}
+$$
+
+$$
+F = \frac{\alpha\, \Delta T\, l}{1/k_s + 1/k_h}
 $$
 
 with $k_s = AE/l$ for the shaft and $k_h$ for whatever holds its ends.
 
-**Beams.** For a beam built in at one end and supported at the other, under a
-force $F$ at midspan, removing the end support and writing compatibility
-gives the support force
+**Beams.** For a beam built in at end A and supported at end B, under a force
+$F$ at midspan, removing the support at B and writing compatibility gives the
+force there
 
 $$
-R = \frac{5F}{16},
+R_B = \frac{5F}{16},
 $$
 
 whatever $E$, $I$ and $l$ are, as long as the beam is uniform. Table A-9 lists
 this case and the uniform-load one under fixed and simple supports, and the
 beam built in at both ends under fixed supports; use them to check a
 compatibility solution, not to replace it.
-
-A propped-cantilever ruler, clamped at one end and resting on a support at
-the other, shows what the redundant support does to the deflected shape; the
-rig is in the [ruler buckling tutorial](../../ruler-buckling/index.html)
-(optional).
 
 ## Example 1: a shaft held axially at both bearings
 
@@ -157,9 +155,9 @@ one bearing only removes the question.
 ([STEP file](figures/l15-ex2-chuck.step)).*
 
 **Given.** The bar of L14, Example 2 ($d = 25$ mm, steel,
-$EI = 3.969 \times 10^9\ \text{N mm}^2$) is now gripped in a three-jaw chuck,
-which acts as a built-in end, and supported $l = 400$ mm away by a tailstock
-center, a simple support. The tool is at midspan, $a = 200$ mm from the chuck,
+$EI = 3.969 \times 10^9\ \text{N mm}^2$) is now gripped in a three-jaw chuck
+at end A, which acts as a built-in end, and supported $l = 400$ mm away by a
+tailstock center at end B, a simple support. The tool is at midspan, $a = 200$ mm from the chuck,
 and pushes the bar away with $F = 300$ N.
 
 **Find.** The force on the tailstock center, and how far the bar moves under
@@ -176,15 +174,16 @@ and the tailstock center does not move.
 2. Remove the tailstock. The bar is a cantilever with $F$ at $a = 200$ mm, and
    its free end moves
    $\dfrac{F a^2 (3l - a)}{6EI} = \dfrac{(300)(200)^2(1000)}{6(3.969 \times 10^9)} = 0.5039\ \text{mm}$.
-3. A force $R$ at the free end moves it back by $R l^3/(3EI)$, which is
+3. A force $R_B$ at the free end B moves it back by $R_B l^3/(3EI)$, which is
    $5.375 \times 10^{-3}$ mm per newton.
 4. Compatibility, the tailstock end does not move:
-   $R = 0.5039/(5.375 \times 10^{-3}) = 93.75$ N, which is $5F/16$.
-5. Statics finishes the reactions: the chuck carries $F - R = 206.25$ N and a
-   moment $F a - R l = 60\,000 - 37\,500 = 22\,500$ N mm, or 22.5 N m.
+   $R_B = 0.5039/(5.375 \times 10^{-3}) = 93.75$ N, which is $5F/16$.
+5. Statics finishes the reactions: the chuck carries
+   $R_A = F - R_B = 206.25$ N and a moment
+   $M_A = F a - R_B l = 60\,000 - 37\,500 = 22\,500$ N mm, or 22.5 N m.
 6. Under the tool, the cantilever moves $F a^3/(3EI) = 0.2016$ mm under $F$,
-   and $R$ pulls that point back by
-   $R a^2 (3l - a)/(6EI) = 0.1575$ mm, so the net movement is
+   and $R_B$ pulls that point back by
+   $R_B a^2 (3l - a)/(6EI) = 0.1575$ mm, so the net movement is
    $0.2016 - 0.1575 = 0.0441$ mm.
 7. **Critical result: the tailstock center carries 93.75 N, and the bar moves
    0.044 mm under the tool, 0.44 times the 0.101 mm between centers and less
@@ -244,7 +243,7 @@ statics give, and what is the extra condition?
 | Fully restrained thermal stress | $\sigma = -E \alpha\, \Delta T$ | stress when growth is prevented | rigid supports, elastic |
 | Springs in series | $F = \dfrac{\alpha\, \Delta T\, l}{1/k_s + 1/k_h}$ | force when the supports give | shaft and supports elastic |
 | Compatibility | $y_{\text{loads}} + y_{\text{redundant}} = y_{\text{support}}$ | the extra equation | one redundant support |
-| Propped cantilever, midspan force | $R = \dfrac{5F}{16}$ | force on the propped end | uniform beam, built-in other end |
+| Propped cantilever, midspan force | $R_B = \dfrac{5F}{16}$ | force on the propped end B | uniform beam, built in at end A |
 
 <!-- shigley-links -->
 [S3-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/154[data-uuid-5718136b54104776b4bd39fb8114bae2]!/4

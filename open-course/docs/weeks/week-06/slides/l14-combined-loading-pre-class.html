@@ -159,7 +159,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="The idea: one free body">
-  <h2>One free body serves both checks: its moment and torque give the stress, and the same moment, through <span style="white-space:nowrap">\(EI\)</span>, gives the deflection</h2>
+  <h2>One free body serves both checks, the stress and the deflection</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -170,7 +170,7 @@ a{color:inherit}
       <p class="credit">Course figure, make_deck_figures.py.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p><b>What you already know.</b> Week 1 drew Mohr's circle for a stress element, and Week 4 found the critical point of a part loaded several ways at once. <a href="../../week-05/l11-deflection.html">L11</a> and <a href="../../week-05/l12-deflection-design.html">L12</a> found how far a shaft deflects, overhang included.</p></div>
+      <div class="card"><p><b>What you already know.</b> <a href="../../week-01/index.html">Week 1</a> drew Mohr's circle for a stress element, and <a href="../../week-04/index.html">Week 4</a> found the critical point of a part loaded several ways at once. <a href="../../week-05/l11-deflection.html">L11</a> and <a href="../../week-05/l12-deflection-design.html">L12</a> found how far a shaft deflects, overhang included.</p></div>
       <div class="frag card blue" data-step="1"><p>Draw the part with its loads and reactions once.</p></div>
       <div class="frag card violet" data-step="2"><p>The moment and torque diagrams give the stress at every section; the same moment, through \(EI\), gives the deflection.</p></div>
       <div class="q"><p><b>Q:</b> Which of the two diagrams feeds both checks?</p></div>
@@ -181,7 +181,7 @@ a{color:inherit}
 
 <!-- 4 -->
 <section class="slide" data-menu="The critical point for stress">
-  <h2>The critical point for stress is where the loads add: on the surface at the section of largest moment, on the tension side</h2>
+  <h2>The critical point for stress is where the stresses from the separate loads add</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -235,7 +235,7 @@ a{color:inherit}
       <div class="eqblock">
         <div class="eq">\(\tau = \dfrac{Tr}{J} = \dfrac{16 T}{\pi d^3}\)</div>
         <p class="src">Torsional shear at the surface: Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a></p>
-        <p class="gloss">\(M\): bending moment and \(T\): torque at the section. \(d\): diameter. \(c = r = d/2\), \(I = \pi d^4/64\), \(J = \pi d^4/32\). Both hold for a solid round section in the elastic range, away from shoulders, keyways and holes, which raise the stress (Week 3).</p>
+        <p class="gloss">\(M\): bending moment and \(T\): torque at the section. \(d\): diameter. \(c = r = d/2\), \(I = \pi d^4/64\), \(J = \pi d^4/32\). Both hold for a solid round section in the elastic range, away from shoulders, keyways and holes, which raise the stress (<a href="../../week-03/index.html">Week 3</a>).</p>
       </div>
       <div class="card"><p>With \(x\) along the shaft axis: \(\sigma_x = \sigma\), \(\sigma_y = 0\) and \(\tau_{xy} = \pm\tau\), the sign following the direction of the torque.</p></div>
       <div class="q"><p><b>Q:</b> Double the diameter and keep \(M\) and \(T\). By what factor do both stresses fall?</p></div>
@@ -256,7 +256,7 @@ a{color:inherit}
     <div class="col">
       <div class="eqblock">
         <div class="eq">\(C = \dfrac{\sigma_x + \sigma_y}{2}, \qquad R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
-        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Eq. (3-14)</a>, Section 3-6</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Eq. (3-14)</a>, Section 3-6, p. 104</p>
       </div>
       <div class="card"><p>The in-plane principal stresses are \(C \pm R\), and the free surface supplies a third, zero. Here \(C - R\) is negative, so \(\sigma_1 = C + R\), \(\sigma_2 = 0\), \(\sigma_3 = C - R\), and \(\tau_{\max} = (\sigma_1 - \sigma_3)/2 = R\).</p></div>
       <div class="eqblock">
@@ -283,7 +283,7 @@ a{color:inherit}
       <div class="eqblock">
         <p class="lead">End of an overhang \(a\) beyond bearing B, with the bearings \(l\) apart (from <a href="../../week-05/l12-deflection-design.html">L12</a>):</p>
         <div class="eq">\(y_C = -\dfrac{F a^2 (l + a)}{3EI}\)</div>
-        <p class="gloss">\(F\): force at the end of the overhang. \(E\): modulus of elasticity. \(I\): second moment of area of the shaft.</p>
+        <p class="gloss">\(y_C\): deflection at the end of the overhang, point C (a point on the shaft, not a circle's center). \(F\): force at C. \(E\): modulus of elasticity. \(I\): second moment of area of the shaft.</p>
       </div>
       <div class="card"><p>\(F a^3/(3EI)\) is the overhang bending as a cantilever from B. \(F a^2 l/(3EI)\) is the overhang turning with the shaft as it tilts in the bearings. Both treat the bearings as simple supports.</p></div>
       <div class="q"><p><b>Q:</b> The bearings are moved farther apart. Which part of the deflection grows?</p></div>
@@ -376,8 +376,8 @@ a{color:inherit}
         <div class="eq small" style="margin-top:8px">\(\tau = \dfrac{16T}{\pi d^3} = \dfrac{16(60\,000)}{\pi (25)^3} = 19.56\ \text{MPa}\)</div>
         <p class="mini">\(M\) and \(T\) in N mm, \(d\) in mm, so the stresses come out in MPa.</p></div></div>
       <div class="frag card"><p>On the element: \(\sigma_x = 58.7\) MPa, \(\sigma_y = 0\), and \(\tau_{xy} = 19.6\) MPa in size, with its sign set by the direction of the torque.</p></div>
-      <div class="q"><p><b>Q:</b> Bending stress or torsional shear: which dominates here, and roughly by how much?</p></div>
-      <div class="frag a"><p>Bending: 58.7 MPa against 19.6 MPa, three times as large. The long overhang makes a large moment out of a modest side force.</p></div>
+      <div class="q"><p><b>Q:</b> The side force is only 150 N, yet the bending stress is three times the torsional shear. Why?</p></div>
+      <div class="frag a"><p>The long overhang makes a large moment out of a modest force: \(M = 90\) N m against \(T = 60\) N m. And for equal moments the bending stress is twice the torsional shear, because \(J = 2I\) for a round section: \(2(90)/60 = 3\).</p></div>
     </div>
   </div>
 </section>
@@ -575,8 +575,8 @@ a{color:inherit}
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/32[data-uuid-fe39aedd869749f2bd84000a848c1a7e]/2[data-uuid-76624eabb9334c899f48777524fe3dde]/1:9[e%203%2C%E2%80%934]">Example 3-4, p. 104</a>: the circle's construction and its sign convention for shear.</div>
       <div class="card blue reading"><b>Required: torsion</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>: the shear stress in a round shaft, \(\tau = Tr/J\).</div>
-      <div class="card amber reading"><b>Deflection cases</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a>: the simple-supports cases with an intermediate load and an overhanging load.</div>
+      <div class="card amber reading"><b>Required: superposition, again</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4">Section 4-5, p. 187</a>, for the overhang case, with the beam cases of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9, p. 1047</a>: the simple-supports cases with an intermediate load and an overhanging load.</div>
       <p class="mini">The Shigley links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>

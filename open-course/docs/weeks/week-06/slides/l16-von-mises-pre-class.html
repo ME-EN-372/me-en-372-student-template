@@ -161,7 +161,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="One number for any stress state">
-  <h2>A tensile test gives one number for one stress state; a failure theory says which single number reaches that limit in any state</h2>
+  <h2>A tensile test gives one number, for one stress state, and a part may carry any other</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -173,7 +173,7 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="card"><p><b>What you already know.</b> <a href="../l14-combined-loading.html">L14</a> reduced the stress element at a shaft's critical point to its principal stresses \(\sigma_1 \ge \sigma_2 \ge \sigma_3\). A tensile test gives the yield strength \(S_y\), for one stress state only: a single tensile stress.</p></div>
-      <div class="frag card" data-step="1"><p>A shaft's surface has a normal and a shear stress, a cylinder's bore has three normal stresses, and the combinations are endless.</p></div>
+      <div class="frag card" data-step="1"><p>A shaft's surface has a normal and a shear stress, and a cylinder's bore has three normal stresses.</p></div>
       <div class="q"><p><b>Q:</b> Why not test the material in every stress state a part might see?</p></div>
       <div class="frag a" data-step="2"><p>The combinations are endless. A failure theory names the single number, computed from the stress state, that reaches a material limit when the part yields, so one tensile test serves every part.</p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/210[data-uuid-157c0bf43d7d4b0aa6468fd8ec9f1008]!/4">Section 5-3, p. 259</a></p></div>
@@ -183,7 +183,7 @@ a{color:inherit}
 
 <!-- 4 -->
 <section class="slide" data-menu="Volume change and shape change">
-  <h2>Any stress state splits into a hydrostatic part, which changes only the volume, and what remains, which changes the shape</h2>
+  <h2>Q: Equal normal stresses in all three directions, and no shear: can that start a ductile metal yielding?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-volume-shape.png"
@@ -192,18 +192,17 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="card blue"><p><b>Hydrostatic part:</b> an equal pressure or tension in every direction, the average of the three principal stresses. It changes only the volume.</p></div>
-      <div class="card violet"><p><b>What remains</b> changes the shape. Metals that yield do so by slip, a change of shape.</p></div>
-      <div class="card"><p>So the distortion-energy theory (von Mises) ignores the hydrostatic part: yielding begins when the energy of shape change reaches its value in a tensile test at yield.</p>
+      <div class="frag card violet" data-step="1"><p><b>What remains</b> changes the shape. Metals that yield do so by slip, a change of shape.</p></div>
+      <div class="frag card" data-step="2"><p>So the distortion-energy theory (von Mises) ignores the hydrostatic part: yielding begins when the energy of shape change reaches its value in a tensile test at yield.</p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Section 5-5, p. 261</a></p></div>
-      <div class="q"><p><b>Q:</b> Equal normal stresses in all three directions, and no shear: can that start a ductile metal yielding?</p></div>
-      <div class="frag a"><p>Not by this theory. The state is all hydrostatic part: it changes the volume and not the shape.</p></div>
+      <div class="frag a" data-step="3"><p>Not by this theory. The state is all hydrostatic part: it changes the volume and not the shape.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 5 -->
 <section class="slide" data-menu="The von Mises stress">
-  <h2>The von Mises stress <span style="white-space:nowrap">\(\sigma'\)</span> is the single tensile stress that stores the same energy of shape change as the actual state</h2>
+  <h2>The von Mises stress <span style="white-space:nowrap">\(\sigma'\)</span> measures the energy of shape change in any stress state</h2>
   <div class="body">
     <div class="col" style="flex:0 0 330px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-equal-energy.png"
@@ -255,7 +254,7 @@ a{color:inherit}
 
 <!-- 7 -->
 <section class="slide" data-menu="Pure shear and the stress ratio">
-  <h2>Pure shear is the worst plane-stress ratio: <span style="white-space:nowrap">\(\sigma' = \sqrt{3}\,\tau\)</span>, so the theory predicts yielding in shear at <span style="white-space:nowrap">\(0.577\,S_y\)</span></h2>
+  <h2>For the same largest principal stress, the ratio of the two in-plane stresses sets how close a state is to yielding</h2>
   <div class="body">
     <div class="col wide">
       <div class="card widget">
@@ -277,8 +276,8 @@ a{color:inherit}
       <p class="credit">Course figure; the slider evaluates Eq. (5-13) with \(\sigma_B = r\,\sigma_A\): \(\sigma'/\sigma_A = \sqrt{1 - r + r^2}\).</p>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> At a ratio of \(-1\), pure shear with \(\sigma_A = \tau\) and \(\sigma_B = -\tau\), is \(\sigma'\) larger or smaller than \(\tau\)? Answer before sliding.</p></div>
-      <div class="frag a"><p>Larger: \(\sigma' = \sqrt{3}\,\tau\). Yielding comes at \(\tau = S_y/\sqrt{3}\), so the predicted shear yield strength is <span style="white-space:nowrap">\(S_{sy} = 0.577\,S_y\).</span></p>
+      <div class="q"><p><b>Q:</b> At a ratio of \(-1\), pure shear with \(\sigma_A = \tau\) and \(\sigma_B = -\tau\): find \(\sigma'\) in terms of \(\tau\), then the shear stress at which the theory predicts yielding.</p></div>
+      <div class="frag a"><p>\(\sigma' = \sqrt{\tau^2 + \tau^2 + \tau^2} = \sqrt{3}\,\tau\), so yielding comes at <span style="white-space:nowrap">\(\tau = S_y/\sqrt{3}\):</span> the predicted shear yield strength is <span style="white-space:nowrap">\(S_{sy} = 0.577\,S_y\).</span></p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/112[data-uuid-8288f8ffd5b0400d9dbf194a8634d8f6]/2[data-uuid-a60b3427a3f040b793f369ced5132e7a]/2[data-uuid-cffa4e6e093a4c78828c94686279f37a]/2/2/4[data-uuid-d0629302f1fb433d908c01472b23f84d]">Eq. (5-21)</a>, p. 264</p></div>
       <div class="frag card"><p>A closed thin-walled can, with twice the stress around its wall as along it, sits at a ratio of 0.5, the curve's lowest point.</p></div>
       <p class="frag mini">All of this applies to ductile materials, which yield before they break; L17 to L19 treat the other theories and brittle materials.</p>
@@ -302,8 +301,8 @@ a{color:inherit}
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Section 3-14, p. 138</a></p>
         <p class="gloss">Tangential, radial and longitudinal, at the bore. \(r_i\), \(r_o\): inner and outer radius. \(p\): internal pressure. \(\sigma_l\) applies when the ends are closed and the cylinder carries the pressure on them. These are the Lamé results, valid in the elastic range away from the ends.</p>
       </div>
-      <div class="q"><p><b>Q:</b> Why can neither plane-stress form be used at the bore?</p></div>
-      <div class="frag a"><p>The pressure itself presses on the bore, so <span style="white-space:nowrap">\(\sigma_r = -p\),</span> not zero: all three principal stresses are nonzero. Use Eq. (5-12).</p></div>
+      <div class="q"><p><b>Q:</b> What is the radial stress at the outside surface, and why is it different at the bore?</p></div>
+      <div class="frag a"><p>Zero: nothing presses on the outside surface. At the bore the fluid presses on the surface with \(p\), so <span style="white-space:nowrap">\(\sigma_r = -p\),</span> and the bore carries three nonzero principal stresses: neither plane-stress form applies there. Use Eq. (5-12).</p></div>
     </div>
   </div>
 </section>

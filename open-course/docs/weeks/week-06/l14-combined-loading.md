@@ -3,12 +3,14 @@
 **Pre-class (required):** step through the
 [L14 presentation](slides/l14-combined-loading-pre-class.html){target=_blank}
 and read Shigley [§3-6, p. 102][S3-6], Mohr's circle for plane stress, with
-worked [Example 3-4, p. 104][X3-4], and [§3-12, p. 126][S3-12], torsion.
+worked [Example 3-4, p. 104][X3-4]; [§3-12, p. 126][S3-12], torsion; and
+[§4-5, p. 187][S4-5] again, for the overhang case.
 
 ## What you already know
 
-Week 1 drew Mohr's circle for a stress element, and Week 4
-found the critical point of a part loaded several ways at once.
+[Week 1](../week-01/index.md) drew Mohr's circle for a stress element, and
+[Week 4](../week-04/index.md) found the critical point of a part loaded
+several ways at once.
 [L11](../week-05/l11-deflection.md) and
 [L12](../week-05/l12-deflection-design.md) found how far a beam or shaft
 deflects, including a shaft that overhangs its bearing. This lecture puts the
@@ -42,22 +44,28 @@ stress at the surface ([§3-10, p. 114][S3-10]) and the torsional shear stress
 at the surface ([§3-12, p. 126][S3-12]) are
 
 $$
-\sigma = \frac{Mc}{I} = \frac{32 M}{\pi d^3}, \qquad
-\tau = \frac{Tr}{J} = \frac{16 T}{\pi d^3}.
+\sigma = \frac{Mc}{I} = \frac{32 M}{\pi d^3}
+$$
+
+$$
+\tau = \frac{Tr}{J} = \frac{16 T}{\pi d^3}
 $$
 
 Here $c = r = d/2$, $I = \pi d^4/64$ and $J = \pi d^4/32$. Both apply to a
 solid round section in the elastic range, away from shoulders, keyways and
-holes, which raise the stress (Week 3).
+holes, which raise the stress ([Week 3](../week-03/index.md)).
 
 **Mohr's circle for that element.** With $x$ along the shaft axis,
 $\sigma_x = \sigma$, $\sigma_y = 0$ and $\tau_{xy} = \pm\tau$ (the sign
 follows the direction of the torque). The center and radius of the circle
-([Eq. (3-14)][E3-14]) are
+([Eq. (3-14), p. 104][E3-14]) are
 
 $$
-C = \frac{\sigma_x + \sigma_y}{2}, \qquad
-R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2},
+C = \frac{\sigma_x + \sigma_y}{2}
+$$
+
+$$
+R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}
 $$
 
 and the two principal stresses in the plane of the element are $C + R$ and
@@ -70,8 +78,9 @@ $\tan 2\phi_p = 2\tau_{xy}/(\sigma_x - \sigma_y)$
 ([Eq. (3-13), p. 104][E3-13]).
 
 **Deflection of an overhang.** A shaft in bearings A and B, $l$ apart, with a
-force $F$ on an overhang $a$ beyond B, deflects at the end of the overhang by
-(from [L12](../week-05/l12-deflection-design.md))
+force $F$ on an overhang $a$ beyond B, deflects at the end of the overhang,
+point C (a point on the shaft, not the circle's center), by (from
+[L12](../week-05/l12-deflection-design.md))
 
 $$
 y_C = -\frac{F a^2 (l + a)}{3EI}.
@@ -134,7 +143,8 @@ weight acts along the vertical shaft and is left out.
    $\tan 2\phi_p = 2(19.56)/58.67$ gives $\phi_p = 16.8°$: $\sigma_1$ is turned
    16.8° from the shaft axis toward the direction of the shear on the $x$
    face.
-5. Deflection, with $I = \pi d^4/64 = 19\,175\ \text{mm}^4$ and
+5. Deflection at the paddle, point C at the end of the overhang, with
+   $I = \pi d^4/64 = 19\,175\ \text{mm}^4$ and
    $EI = 3.969 \times 10^9\ \text{N mm}^2$:
    $|y_C| = \dfrac{F a^2 (l + a)}{3EI} = \dfrac{(150)(600)^2(750)}{3(3.969 \times 10^9)} = 3.40\ \text{mm}$,
    of which 2.72 mm is the overhang bending and 0.68 mm (20 percent) is the
@@ -224,8 +234,10 @@ same. Find the new $\sigma_1$ and the paddle's deflection.
 the bar's largest deflection, and does it matter for the cut?
 
 ??? note "Answer"
-    In the longer segment, at
-    $x = \sqrt{(400^2 - 100^2)/3} = 223.6$ mm from the headstock center:
+    In the longer segment, where the slope of the simple-supports,
+    intermediate-load case of [Table A-9, p. 1047][TA-9] is zero: at
+    $x = \sqrt{(400^2 - 100^2)/3} = 223.6$ mm from the headstock center, and
+    putting that $x$ back into the case gives
     $|y_{\max}| = F b (l^2 - b^2)^{3/2}/(9\sqrt{3}\,EIl) = 0.0704$ mm. It does
     not set the diameter: the tool cuts only where it is, so only the
     0.0567 mm under the tool matters.
@@ -236,10 +248,11 @@ the bar's largest deflection, and does it matter for the cut?
 |---|---|---|---|
 | Bending stress, solid round shaft | $\sigma = \dfrac{32M}{\pi d^3}$ | normal stress at the surface | elastic, away from stress raisers |
 | Torsional shear, solid round shaft | $\tau = \dfrac{16T}{\pi d^3}$ | shear stress at the surface | same |
-| Mohr's circle | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ | in-plane principal stresses $C \pm R$ | plane stress |
+| Center of Mohr's circle | $C = \dfrac{\sigma_x + \sigma_y}{2}$ | in-plane principal stresses $C \pm R$ | plane stress |
+| Radius of Mohr's circle | $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ | in-plane principal stresses $C \pm R$ | plane stress |
 | Principal direction | $\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}$ | angle from $x$ to a principal direction | plane stress |
 | Largest shear stress | $\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | shear on the critical plane | any stress state, principal stresses ordered |
-| Overhang deflection | $y_C = -\dfrac{F a^2 (l + a)}{3EI}$ | movement of an overhung paddle, impeller or gear | simple supports, force at the overhang's end |
+| Overhang deflection | $y_C = -\dfrac{F a^2 (l + a)}{3EI}$ | movement of the overhang's end C: a paddle, impeller or gear | simple supports, force at the overhang's end |
 | Deflection under an off-center force | $y = -\dfrac{F a^2 b^2}{3EIl}$ | movement at the point of the force | simple supports, $a + b = l$ |
 
 <!-- shigley-links -->
@@ -248,5 +261,6 @@ the bar's largest deflection, and does it matter for the cut?
 [S3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4
 [S3-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4
 [S3-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4
+[S4-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4
 [TA-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]
 [X3-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/32[data-uuid-fe39aedd869749f2bd84000a848c1a7e]/2[data-uuid-76624eabb9334c899f48777524fe3dde]/1:9[e%203%2C%E2%80%934]

@@ -187,7 +187,7 @@ a{color:inherit}
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l15-deck-chuck-release-step1.png" alt="A beam built in at one end and supported at the other, a distance l away, with a force F at a distance a from the built-in end and the support force R">
         <img class="frag" data-step="1" src="../../../assets/figures/l15-deck-chuck-release-step2.png" alt="The support removed: the cantilever bends under F, and its free end moves F a squared times 3 l minus a, over 6 E I">
-        <img class="frag" data-step="2" src="../../../assets/figures/l15-deck-chuck-release-step3.png" alt="The cantilever under R alone at its free end, which moves back by R l cubed over 3 E I">
+        <img class="frag" data-step="2" src="../../../assets/figures/l15-deck-chuck-release-step3.png" alt="The cantilever under R_B alone at its free end B, which moves back by R_B l cubed over 3 E I">
       </div></div>
       <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
     </div>
@@ -206,7 +206,7 @@ a{color:inherit}
 
 <!-- 5 -->
 <section class="slide" data-menu="A bar held at both ends">
-  <h2>A bar held rigidly at both ends cannot grow, and its thermal stress <span style="white-space:nowrap">\(-E\alpha\,\Delta T\)</span> does not depend on its length or area</h2>
+  <h2>A bar held rigidly at both ends cannot grow, so warming it puts it in compression</h2>
   <div class="body">
     <div class="col" style="flex:0 0 500px">
       <div class="media-card plain"><div class="build">
@@ -268,19 +268,18 @@ a{color:inherit}
   <div class="body">
     <div class="col" style="flex:0 0 540px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-chuck-release-step3.png"
-        alt="A propped cantilever split into two cantilevers: one under the force F, whose free end moves F a squared times 3 l minus a, over 6 E I, and one under the prop force R, whose free end moves back R l cubed over 3 E I"></div>
+        alt="A propped cantilever split into two cantilevers: one under the force F, whose free end moves F a squared times 3 l minus a, over 6 E I, and one under the prop force R_B, whose free end moves back R_B l cubed over 3 E I"></div>
       <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
     </div>
     <div class="col">
       <div class="eqblock">
-        <p class="lead">Remove the prop and write compatibility, with \(F\) at midspan:</p>
-        <div class="eq">\(R = \dfrac{5F}{16}\)</div>
+        <p class="lead">Built in at A and propped at B: remove the prop and write compatibility, with \(F\) at midspan:</p>
+        <div class="eq">\(R_B = \dfrac{5F}{16}\)</div>
         <p class="gloss">Any uniform beam. Table A-9 lists this case and the uniform-load one under fixed and simple supports, and the beam built in at both ends under fixed supports: use them to check a compatibility solution, not to replace it.</p>
       </div>
       <div class="card"><p>A third bearing shares a shaft's load, but it also fights any misalignment; two bearings that both hold a shaft axially fight its thermal growth.</p></div>
       <div class="q"><p><b>Q:</b> The prop is as far from the force as the built-in end is, yet it carries less than half. Why?</p></div>
       <div class="frag a"><p>The built-in end also holds the slope, so it is the stiffer support and takes the larger share.</p></div>
-      <p class="mini">A propped-cantilever ruler shows what the redundant support does to the deflected shape: the <a href="../../../ruler-buckling/index.html">ruler buckling tutorial</a> (optional).</p>
     </div>
   </div>
 </section>
@@ -395,7 +394,7 @@ a{color:inherit}
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l15-deck-chuck-release-step1.png" alt="The bar as a beam built in at the chuck, supported by the tailstock center 400 mm away, with the cutting force F at a from the chuck and the tailstock force R">
         <img class="frag" data-step="1" src="../../../assets/figures/l15-deck-chuck-release-step2.png" alt="The tailstock removed: the bar bends as a cantilever under F, and its free end moves">
-        <img class="frag" data-step="2" src="../../../assets/figures/l15-deck-chuck-release-step3.png" alt="The cantilever under R alone, whose free end moves back by R l cubed over 3 E I">
+        <img class="frag" data-step="2" src="../../../assets/figures/l15-deck-chuck-release-step3.png" alt="The cantilever under R_B alone, whose free end B moves back by R_B l cubed over 3 E I">
       </div></div>
       <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
     </div>
@@ -404,18 +403,18 @@ a{color:inherit}
         <p class="mini">Remove the tailstock: a cantilever with \(F\) at \(a = 200\) mm. Its free end moves</p>
         <div class="eq small">\(\dfrac{F a^2 (3l - a)}{6EI} = \dfrac{(300)(200)^2(1000)}{6(3.969 \times 10^9)} = 0.5039\ \text{mm}\)</div></div></div>
       <div class="frag step" data-step="2"><span class="n">3</span><div>
-        <p class="mini">A force \(R\) at the free end moves it back by \(R l^3/(3EI)\), which is</p>
+        <p class="mini">A force \(R_B\) at the free end B moves it back by \(R_B l^3/(3EI)\), which is</p>
         <div class="eq small">\(5.375 \times 10^{-3}\ \text{mm per newton}\)</div></div></div>
       <div class="frag step" data-step="3"><span class="n">4</span><div>
         <p class="mini">Compatibility: the tailstock end does not move.</p>
-        <div class="eq small">\(R = \dfrac{0.5039}{5.375 \times 10^{-3}} = 93.75\ \text{N} = \dfrac{5F}{16}\)</div></div></div>
+        <div class="eq small">\(R_B = \dfrac{0.5039}{5.375 \times 10^{-3}} = 93.75\ \text{N} = \dfrac{5F}{16}\)</div></div></div>
     </div>
   </div>
 </section>
 
 <!-- 14 -->
 <section class="slide" data-menu="The chuck's share and the movement">
-  <h2>The chuck carries 206.25 N and 22.5 N m, and the bar moves only 0.0441 mm under the tool</h2>
+  <h2>The chuck carries a force and a moment, and the bar moves only 0.0441 mm under the tool</h2>
   <div class="body">
     <div class="col" style="flex:0 0 540px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-chuck-release-step1.png"
@@ -425,10 +424,10 @@ a{color:inherit}
     <div class="col">
       <div class="frag step"><span class="n">5</span><div>
         <p class="mini">Statics finishes the reactions. The chuck carries</p>
-        <div class="eq small">\(F - R = 206.25\ \text{N}\)</div>
-        <div class="eq small" style="margin-top:8px">\(F a - R l = 60\,000 - 37\,500 = 22\,500\ \text{N mm} = 22.5\ \text{N m}\)</div></div></div>
+        <div class="eq small">\(R_A = F - R_B = 206.25\ \text{N}\)</div>
+        <div class="eq small" style="margin-top:8px">\(M_A = F a - R_B l = 60\,000 - 37\,500 = 22\,500\ \text{N mm} = 22.5\ \text{N m}\)</div></div></div>
       <div class="frag step"><span class="n">6</span><div>
-        <p class="mini">Under the tool, the cantilever moves \(F a^3/(3EI) = 0.2016\) mm under \(F\), and \(R\) pulls that point back by \(R a^2 (3l - a)/(6EI) = 0.1575\) mm:</p>
+        <p class="mini">Under the tool, the cantilever moves \(F a^3/(3EI) = 0.2016\) mm under \(F\), and \(R_B\) pulls that point back by \(R_B a^2 (3l - a)/(6EI) = 0.1575\) mm:</p>
         <div class="eq small">\(0.2016 - 0.1575 = 0.0441\ \text{mm}\)</div></div></div>
       <div class="q"><p><b>Q:</b> Should the chuck carry more or less than the tailstock center?</p></div>
       <div class="frag a"><p>More: it holds the slope as well as the position, so it is the stiffer support. 206.25 N against 93.75 N.</p></div>
@@ -477,7 +476,7 @@ a{color:inherit}
   <div class="body">
     <div class="col" style="flex:0 0 540px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-chuck-release-step3.png"
-        alt="The two cantilever deflections in the compatibility equation: F a squared times 3 l minus a, over 6 E I, and R l cubed over 3 E I"></div>
+        alt="The two cantilever deflections in the compatibility equation: F a squared times 3 l minus a, over 6 E I, and R_B l cubed over 3 E I"></div>
       <p class="credit">Course figure, make_deck_figures.py; deflections exaggerated.</p>
     </div>
     <div class="col">
@@ -545,7 +544,7 @@ a{color:inherit}
       <tr><td style="padding:4px 9px">Fully restrained thermal stress</td><td style="padding:4px 9px;white-space:nowrap">\(\sigma = -E\alpha\,\Delta T\)</td><td style="padding:4px 9px">stress when growth is prevented</td><td style="padding:4px 9px">rigid supports, elastic</td></tr>
       <tr><td style="padding:4px 9px">Springs in series</td><td style="padding:4px 9px;white-space:nowrap">\(F = \dfrac{\alpha\,\Delta T\,l}{1/k_s + 1/k_h}\)</td><td style="padding:4px 9px">force when the supports give</td><td style="padding:4px 9px">shaft and supports elastic</td></tr>
       <tr><td style="padding:4px 9px">Compatibility</td><td style="padding:4px 9px;white-space:nowrap">\(y_{\text{loads}} + y_{\text{redundant}} = y_{\text{support}}\)</td><td style="padding:4px 9px">the extra equation</td><td style="padding:4px 9px">one redundant support</td></tr>
-      <tr><td style="padding:4px 9px">Propped cantilever, midspan force</td><td style="padding:4px 9px;white-space:nowrap">\(R = \dfrac{5F}{16}\)</td><td style="padding:4px 9px">force on the propped end</td><td style="padding:4px 9px">uniform beam, built-in other end</td></tr>
+      <tr><td style="padding:4px 9px">Propped cantilever, midspan force</td><td style="padding:4px 9px;white-space:nowrap">\(R_B = \dfrac{5F}{16}\)</td><td style="padding:4px 9px">force on the propped end B</td><td style="padding:4px 9px">uniform beam, built in at end A</td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:10px;max-width:1184px">\(A\): cross-sectional area. \(E\): modulus of elasticity. \(l\): length or span. \(\alpha\): coefficient of thermal expansion. \(\Delta T\): temperature rise. \(k_s\), \(k_h\): stiffness of the shaft and of what holds its ends. \(y\): deflection at the released support. \(F\): force. Full examples on the <a href="../l15-indeterminate.html">lecture page</a>; the rest of the week on the <a href="../index.html">week page</a>.</p>

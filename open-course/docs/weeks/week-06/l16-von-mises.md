@@ -81,9 +81,15 @@ radius $r_i$ and outer radius $r_o$ under internal pressure $p$ has, at the
 bore ([§3-14, p. 138][S3-14]),
 
 $$
-\sigma_t = p\,\frac{r_o^2 + r_i^2}{r_o^2 - r_i^2}, \qquad
-\sigma_r = -p, \qquad
-\sigma_l = p\,\frac{r_i^2}{r_o^2 - r_i^2},
+\sigma_t = p\,\frac{r_o^2 + r_i^2}{r_o^2 - r_i^2}
+$$
+
+$$
+\sigma_r = -p
+$$
+
+$$
+\sigma_l = p\,\frac{r_i^2}{r_o^2 - r_i^2}
 $$
 
 tangential, radial and longitudinal; the longitudinal stress applies when the

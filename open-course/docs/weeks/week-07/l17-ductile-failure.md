@@ -81,7 +81,11 @@ inside diameter $d_i$, wall $t$, pressure $p$, closed ends, away from the ends
 ([§3-14, p. 138][S3-14]):
 
 $$
-\sigma_t = \frac{p\, d_i}{2t}, \qquad \sigma_l = \frac{p\, d_i}{4t},
+\sigma_t = \frac{p\, d_i}{2t}
+$$
+
+$$
+\sigma_l = \frac{p\, d_i}{4t}
 $$
 
 with the radial stress, between $-p$ inside and zero outside, neglected. These
