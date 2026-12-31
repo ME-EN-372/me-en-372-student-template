@@ -37,7 +37,7 @@ cell's bottom edge is on the neutral axis and keeps its length. Torsion puts
 shear stress τ along all four faces and the cell skews. Turn the same element
 45 degrees and the shear becomes tension along the diagonal that got longer
 and compression along the one that got shorter, which is why chalk in torsion
-breaks on a 45 degree spiral ([Lab 2](/lab-02-chalk-torsion/)).
+breaks on a 45 degree spiral (<a href="/lab-02-chalk-torsion/">Lab 2</a>).
 Bending plus torsion puts σ and τ on the same element, the state Mohr's circle
 takes apart.
 
