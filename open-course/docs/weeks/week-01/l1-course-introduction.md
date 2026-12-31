@@ -91,12 +91,13 @@ winch strap hooked to the bow eye. CAD model and render:
 **Given.** A 900 kg boat is winched up a trailer whose bunks slope 10 degrees
 on the launch ramp. A load cell in the strap reads a steady pull of
 $F = 2.4$ kN while the boat slides on the wet bunks. The strap's tag gives a
-minimum breaking strength of 16 kN. If the strap goes slack for a moment and
-the boat's weight comes back onto it suddenly, the peak force is at least
-twice the steady pull: an elastic strap loaded suddenly from rest stretches
-twice as far as under the same load applied slowly, and further still if the
-boat has started to roll back ([§4-17, p. 229][S4-17], shock and impact).
-The owner wants $n_d = 4$ on the largest load the strap will see.
+minimum breaking strength of 16 kN. If the operator keeps cranking while the
+strap hangs slack, the strap snaps tight and the full pull comes on at once.
+An elastic strap loaded suddenly stretches twice as far as under the same
+load applied slowly, so the peak force is twice the steady pull, and more if
+the boat has rolled back and the strap must stop it
+([§4-17, p. 229][S4-17], shock and impact). The owner wants $n_d = 4$ on the
+largest load the strap will see.
 
 **Find.** The factor of safety of the strap for the steady pull and for the
 peak, and whether the strap meets the design factor.
@@ -106,13 +107,13 @@ peak, and whether the strap meets the design factor.
 1. The strap stops working when it breaks, at $F_{\text{loss}} = 16$ kN, so
    use the load form.
 2. Steady pull: $n = \dfrac{F_{\text{loss}}}{F} = \dfrac{16\ \text{kN}}{2.4\ \text{kN}} = 6.7$.
-3. Peak force after a slack moment: $F_{\text{peak}} = 2(2.4\ \text{kN}) = 4.8\ \text{kN}$, and
-   $n = \dfrac{16\ \text{kN}}{4.8\ \text{kN}} = 3.3$, or less if the boat rolls
-   back before the strap catches it.
+3. Peak force when the strap snaps tight: $F_{\text{peak}} = 2(2.4\ \text{kN}) = 4.8\ \text{kN}$, and
+   $n = \dfrac{16\ \text{kN}}{4.8\ \text{kN}} = 3.3$, or less if the boat has
+   rolled back and the strap must stop it.
 4. The design factor applies to the largest load, so the strap fails the
    requirement: $3.3 < 4$. It needs a breaking strength of at least
-   $n_d F_{\text{peak}} = 4(4.8\ \text{kN}) = 19.2$ kN, or a winch that keeps
-   the strap from going slack.
+   $n_d F_{\text{peak}} = 4(4.8\ \text{kN}) = 19.2$ kN, or an operator who takes
+   up the slack slowly before pulling.
 5. **Sanity check.** The weight's component along the bunks is
    $mg\sin 10^\circ = (900\ \text{kg})(9.81\ \text{m/s}^2)(0.174) = 1.53\ \text{kN}$,
    where $m$ is the boat's mass and $g$ the acceleration of gravity.
@@ -121,7 +122,7 @@ peak, and whether the strap meets the design factor.
    Together that is 2.40 kN, which matches the load cell.
 
 **The critical result:** the same strap has a factor of safety of 6.7 on the
-steady pull and at most 3.3 after a slack moment. Most of the work in
+steady pull and at most 3.3 when it snaps tight. Most of the work in
 choosing $n_d$ is deciding what the largest load really is.
 
 ## Example 2: sizing the post of a jack stand
@@ -221,6 +222,16 @@ ball bearing, and the press fit holding them on the shaft. Photo: Daniel
 Garcia, [Gear from cordless drill](https://commons.wikimedia.org/wiki/File:Gear_from_cordless_drill_(49325577397).jpg),
 CC BY-SA 2.0, Wikimedia Commons; labels by the course.*
 
+## In class: chalk, pulled and twisted
+
+In class we will pull one piece of chalk apart and twist another until it
+breaks. Before then, predict what each broken surface will look like and why.
+The same demonstration is recorded in
+[Breaking chalk under tension and torsion](https://youtu.be/6IcgO29wcUk)
+(BYU Machine Design), and the
+[L2 presentation](slides/l2-stress-review-pre-class.html) explains both
+surfaces with Mohr's circle.
+
 ## Check yourself
 
 **1.** A bracket has $n = 1.8$ against yielding, computed with the handbook
@@ -250,8 +261,8 @@ not to the steady pull that was measured?
 
 ??? note "Answer"
     The design factor covers what is *not* known about the load, the
-    strength and the model. A peak that you can predict (the strap going
-    slack and catching the boat) is part of the load, not an unknown, so it
+    strength and the model. A peak that you can predict (the strap snapping
+    tight after it went slack) is part of the load, not an unknown, so it
     goes into $F$ first. Applying $n_d$ to the steady pull would spend most of
     the margin on a load you already knew about.
 

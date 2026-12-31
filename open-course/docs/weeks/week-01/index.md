@@ -68,13 +68,15 @@ Symbols and sign conventions for the whole course are on the
 - [Lab 1: FEA onboarding](lab-1.md): the software, your team, your course
   repository and a first finite element model. Clicks are in the
   [step-by-step tutorial](../../lab-01-fea-onboarding/index.html).
-  [Key](lab-1-key.md). [Model submission](lab-1-model-writeup.md).
+  [Key](lab-1-key.md). [Example submission](lab-1-model-writeup.md).
 
 ## Getting set up
 
-- **Assignment 0, part 1 (required, 2 points).** Submit your GitHub username.
-  Pick one someone can match to a person, such as `first-last`, and put your
-  real name and a photo on your GitHub profile. The course builds your
+- **Assignment 0, part 1 (required, 2 points).** Submit your GitHub username
+  on the course's Assignment 0 item in the learning management system. Pick
+  one someone can match to a person, such as `first-last`, and put your real
+  name and a photo on your GitHub profile, or tell your instructor which
+  username is yours. The course builds your
   repository, `me-en-372-<username>`, from it before Lab 1, so a late
   username means no repository in the lab. Part 2, opening the repository
   and asking its AI assistant a first question, is due in Week 2.

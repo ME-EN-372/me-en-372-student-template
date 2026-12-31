@@ -81,7 +81,7 @@ check("Ex1 weight along the bunks (kN)", L1, r"(0.174) = 1.53\ \text{kN}$", 1.53
 check("Ex1 friction on the bunks (kN)", L1, r"(0.985) = 0.87\ \text{kN}$", 0.87, fric, 2)
 check("Ex1 weight plus friction (kN)", L1, "Together that is 2.40 kN", 2.40, along + fric, 2)
 check("Ex1 critical result, steady n", L1, "factor of safety of 6.7 on the", 6.7, n_steady, 1)
-check("Ex1 critical result, peak n", L1, "steady pull and at most 3.3 after", 3.3, n_peak, 1)
+check("Ex1 critical result, peak n", L1, "steady pull and at most 3.3 when", 3.3, n_peak, 1)
 second("Ex1 peak n is half the steady n", n_peak, n_steady / 2)
 second("Ex1 the load cell agrees with weight plus friction (kN)", along + fric, F, 0.05)
 
