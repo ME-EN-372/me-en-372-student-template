@@ -3,15 +3,16 @@ week: 15
 title: Trusting a finite element result; course review
 as_taught: Mon Dec 7 to Fri Dec 11, 2026
 meetings:
+  - {day: "Mon to Thu", item: "Oral defense appointments, by sign-up", page: ../../project/oral-defense-rubric.md}
   - {day: Mon, item: "L39: trusting a finite element result", page: l39-fea-credibility.md}
   - {day: Wed, item: "L40: course review and what comes next", page: l40-course-review.md}
   - {day: Thu, item: "Lab 14: project showcase, part 2, and the finite element wrap-up", page: ../week-14/lab-14.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L39 and L40 presentations", required: true}
   - {day: Wed, time: "17:00", item: "Lab 13 write-up", page: ../week-13/lab-13.md, required: true}
-  - {day: Wed, time: "17:00", item: "P4a: showcase video", page: ../../project/index.md, required: true}
+  - {day: Wed, time: "17:00", item: "P4a: showcase video", page: ../../project/p4-report-and-video.md#p4a-the-showcase-video, required: true}
   - {day: Thu, time: "17:00", item: "Lab 14 submission", page: ../week-14/lab-14.md, required: true}
-  - {day: Fri, time: "17:00", item: "P4: final analysis package", page: ../../project/index.md, required: true}
+  - {day: Fri, time: "17:00", item: "P4: final analysis package", page: ../../project/p4-report-and-video.md#p4-the-final-analysis-package, required: true}
 ---
 
 # Week 15: Trusting a finite element result; course review
@@ -67,7 +68,8 @@ No homework this week.
 ## Project
 
 - P4a, the showcase video, and P4, the final analysis package, are due this
-  week. See the [design project](../../project/index.md).
+  week: see [P4a and P4](../../project/p4-report-and-video.md) and the
+  [design project](../../project/index.md).
 - The [oral defense](../../project/oral-defense-rubric.md) is a short
   appointment for each student, scheduled separately. Its sign-up is
   announced at least two weeks before the first appointment.

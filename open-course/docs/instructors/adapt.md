@@ -45,7 +45,7 @@ from; the course itself is kept off it.
 | Homework and keys | Nothing. Figures are PNG files, most with the script that drew them in the same folder |
 | Thursday labs | A finite element package. Handouts are written for Ansys Workbench; keys include reference results |
 | Tutorials | GitBuilding (in `requirements.txt`). `gitbuilding build-html` in a tutorial's folder builds that tutorial, and `gitbuilding/build_site.py` builds them all into one site |
-| Design project | A used product students can take apart, basic hand tools and eye protection |
+| Design project | A used product students can take apart, basic hand tools and eye protection; two examiners per oral defense, with [notes for examiners](../project/oral-defense-examiners.md) |
 
 The [assessments page](../assessments/index.md) has the exam material the
 open copy holds; the course's third exam is not part of the open course.
