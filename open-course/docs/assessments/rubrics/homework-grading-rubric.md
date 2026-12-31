@@ -5,16 +5,17 @@ the exams and the project grade it. Each problem in a key ends with a
 checklist of points, as in the
 [Homework 1 key](../../weeks/week-02/homework-1-key.md). This page explains
 what the rows of a checklist reward and how close a number has to be. Late
-work and corrections are set by the instructor who teaches the course
-([syllabus](../../course/syllabus.md)).
+work and corrections are
+[set by the instructor](../../course/syllabus.md#policies-each-instructor-sets)
+who teaches the course.
 
 ## What the rows reward
 
 A checklist has one row for each thing a grader looks for, and each row
 prints its points; the printed points are what count. Most of a problem's
-points are for the process, and every row is one of these kinds:
+points are for the process, and the rows reward these five things:
 
-| Kind of row | What earns it |
+| What a row rewards | What earns it |
 |---|---|
 | Setup | what is known and what is asked, and every assumption written down before it is used |
 | Sketch or free-body diagram | a labeled drawing of the part and its loads, before any algebra |
@@ -23,7 +24,7 @@ points are for the process, and every row is one of these kinds:
 | Sanity check | an order of magnitude, a factor of safety judged against 1, or a comparison with what you expected |
 
 - **The rows are independent.** A correct final number with no visible setup
-  earns the result row and nothing else.
+  earns only the rows that ask for that number.
 - **A wrong number carried forward costs once.** A later part that uses an
   earlier part's wrong result with the right method earns all of its rows.
 - **Nothing to draw, no sketch row.** When a problem has no physical
