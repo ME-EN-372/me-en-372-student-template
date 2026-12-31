@@ -34,8 +34,14 @@ and press fit. The student template keeps the
   with the key and its lab with the tutorial and the key.
 - **[By topic](topics/index.md):** the same material grouped by subject, with
   the Shigley sections each topic follows.
+- **[Thursday labs](labs/index.md):** every lab's handout, the finite element
+  labs' keys and tutorials, and the format of a lab report.
+- **[Hands-on activities](activities/index.md):** short experiments with cheap
+  materials, each with a prediction to write down before the test.
 - **[Design project](project/index.md):** the product teardown project and its
   assignments.
+- **[Assessments](assessments/index.md):** the exams' format and coverage, the
+  practice exams with keys, the equation sheet and the rubrics.
 - **[Course](course/index.md):** policies, notation and the schedule.
 - **[For instructors](instructors/adapt.md):** how to reuse and adapt the
   course, how pages are checked, how the course was made, the options for
@@ -68,9 +74,11 @@ order.
   links the key; check your work against it after you have done it), and the
   labs if you have Ansys Workbench (each tutorial shows every click).
 - **Skip or adapt:** the pre-class check-ins, Assignment 0, the course
-  repository and its AI assistant, and the submission links and due times.
-  They belonged to the class enrolled in Fall 2026. Where a page asks you to
-  hand something in, keep it for yourself and compare it with the key.
+  repository and its AI assistant, the oral defense, and the submission links
+  and due times. They belonged to the class enrolled in Fall 2026. Where a
+  page asks you to hand something in, keep it for yourself and compare it
+  with the key. The design project, written for a team, can be done alone
+  and checked against its [rubric](project/rubric.md).
 - **The textbook links** open the publisher's reader through BYU and need a
   BYU login. Each one also gives the section and page, so you can find the
   same place in any copy of Shigley.

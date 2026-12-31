@@ -62,7 +62,7 @@ Numbering weeks Monday-Friday, with Week 1 = the week containing the first day o
 | 10 | Nov 2-Nov 6 | 5 | 3 | Yes | |
 | 11 | Nov 9-Nov 13 | 5 | 3 | Yes | |
 | 12 | Nov 16-Nov 20 | 5 | 3 | Yes | |
-| 13 | Nov 23-Nov 27 | 2 (M-T) | 1 (M) | No | Mon Nov 23 is the only class day (the project showcase); withdraw deadline Tue Nov 24; no classes Wed Nov 25; Thanksgiving Thu-Fri |
+| 13 | Nov 23-Nov 27 | 2 (M-T) | 1 (M) | No | Mon Nov 23 is the course's only meeting (L35, the project showcase); withdraw deadline Tue Nov 24; no classes Wed Nov 25; Thanksgiving Thu-Fri |
 | 14 | Nov 30-Dec 4 | 5 | 3 | Yes | |
 | 15 | Dec 7-Dec 11 | 4 (M-Th) | 2 (M, W) | Yes (Dec 10) | Last day of classes Thu Dec 10 (final lab); exam prep Fri Dec 11 |
 | 16 | Dec 14-Dec 17 | 0 (exam period) | 0 | No | End-of-semester exam period, Mon Dec 14-Thu Dec 17 (plus Sat Dec 12, on the weekend before Week 16) |
