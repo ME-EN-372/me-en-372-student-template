@@ -26,7 +26,8 @@ a hand check verifies a model, and only the real part validates it.
 ## What you do, and why
 
 1. **Alone, in the first five minutes, write your component's hand value and
-   model value with units, the signed difference $\Delta_\%$, your ranking of
+   model value with units, the signed difference $\Delta_\%$ (defined under the
+   [P4 rubric](../../project/rubric.md#p4-final-analysis-package-31-points)), your ranking of
    the two most likely causes of the difference from the list below with one
    line of evidence for the first, and the number you would stake a design
    decision on. Commit it to `labs/lab-14/stance.md` in your own course
@@ -57,7 +58,7 @@ compared:
 | | Cause |
 |---|---|
 | a | The supports idealized differently in the two models |
-| b | $K_t$ handled differently: applied in one and not the other, or in both |
+| b | The stress-concentration factor $K_t$ handled differently: applied in one and not the other, or in both |
 | c | The load's magnitude or how it is spread |
 | d | Geometry removed from the model |
 | e | Material properties |

@@ -8,16 +8,16 @@ until the quantity you care about settles or shows that it never will, and
 compares that quantity with your Lab 9 hand value for the first time.
 
 The lab moves [P3, the analysis plan](../../project/p3-analysis.md) forward:
-the model, its quantity of interest and the first-pass value are P3's
-preliminary model, and the comparison is the first row of the one P4 finishes
+the model, its quantity of interest and its first-pass value become P3's
+preliminary model, and the comparison is a first draft of the one P4 completes
 (see [how the deliverables connect](../../project/index.md#how-the-deliverables-connect)).
 Every click is in the [step-by-step tutorial](../../lab-10-fea-studio/index.html);
 this page says what to do and why.
 
 **Before the session (required):** your team's Lab 9 scope
-(`labs/lab-09/scope.md` in the team repository), the Lab 7 geometry exported
-as a STEP file, and the component with calipers, to check the model against
-the real part.
+(`labs/lab-09/scope.md` in the team repository), the Lab 7 geometry in the
+team's Onshape document, and the component with calipers, to check the model
+against the real part.
 
 **Background (optional):** the mesh convergence method from
 [Lab 5](../week-05/lab-5.md), and Shigley on mesh generation
@@ -39,9 +39,9 @@ modeling techniques ([§19-7, p. 986][S19-7]).
    is what the comparison is about, and a sharp corner in place of its fillet
    makes a stress that grows without limit. A radius the calipers cannot reach
    is an assumed value with a range: model the small end.
-3. **Assign the material with $E$, $\nu$ and the strength from the scope, each
-   with its source.** A three-dimensional elastic model needs Poisson's ratio
-   as well as the modulus, and the factor of safety needs the strength.
+3. **Assign the material's modulus $E$, Poisson's ratio $\nu$ and strength
+   from the scope, each with its source.** A three-dimensional elastic model
+   needs $\nu$ as well as $E$, and the factor of safety needs the strength.
 4. **Apply the load and the supports as the scope states them, on faces, never
    on a point or a single edge.** The comparison is fair only if both models
    carry the same load on the same supports, and a point load or a point
@@ -76,8 +76,9 @@ choose the quantity you converge and where you read it, and you make the call
 from your table. Use these criteria:
 
 - **The same quantity as the hand value.** The same stress, at the same
-  place, in the same units. A nominal stress, a stress with $K_t$ applied and
-  the peak at a modeled fillet are three different numbers; a modeled fillet
+  place, in the same units. A nominal stress, a stress with the
+  stress-concentration factor $K_t$ applied and the peak at a modeled fillet
+  are three different numbers; a modeled fillet
   already contains the concentration, so do not apply $K_t$ to the model's
   value again.
 - **Something a mesh can converge.** A stress over a named region at least one
