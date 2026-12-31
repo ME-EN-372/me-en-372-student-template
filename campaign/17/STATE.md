@@ -171,6 +171,26 @@ finished and checked.
   open a pull request, and pushes or merges made with it do not start the
   Pages workflow, so the site does not rebuild. Merge in a leg's first hour.
 
+- Leg 2 (2026-12-31, from 14:45 UTC, ends 20:00 UTC):
+  - Leg 1's checks rerun on a clean tree without campaign/17: checker 0
+    errors, check_week02 80/80, Playwright all pass, full build 0 broken
+    (46 known).
+  - **#28 merged** (squash, 14:49 UTC, e9eba3e): everything finished on
+    #18 so far, without campaign/17. Pages run 52984856520 succeeded; the
+    live Week 2 L3 and L4 decks run 4 and 2 pieces with no errors and no
+    requests to other hosts. open-course merged back into the campaign
+    branch (5568d75), so #18's diff is campaign/17 only.
+  - Piece staging branches, one sub-agent each, built from the run's
+    branch head plus a merge of open-course (pushed as they go):
+    `campaign-17/pieces-weeks-01-03` (from revise/weeks-01-03-04),
+    `-weeks-05-06` (revise/weeks-05-07), `-weeks-08-10`, `-weeks-11-12`
+    (revise/weeks-11-13), `-weeks-14-15`. Brief: /home/runner/brief-common.md
+    (not kept; the rules are PATTERN.md's). Piece checks live in
+    `checks/check_weekNN_pieces.py`, called from a few lines at the end of
+    `check_weekNN.py`. Ledger rows for changed decks: revised, #18.
+    Merge the run PRs with a merge commit (not squash) so the staging
+    branches, which contain the runs' commits, merge cleanly after them.
+
 ## Next (leg 2, in order)
 
 1. First hour, with the app token (`gh` default): push the branch; then
