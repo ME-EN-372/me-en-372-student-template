@@ -33,7 +33,12 @@ one end face; 4 mm elements.
    $\left[2\pi^2 (1/4)(200\,000)/250\right]^{1/2} = 62.8$ fixed-free, both
    below $l/k = 204.5$. Put another way, the critical stress is
    $5285/112 = 47.2$ MPa pinned and 11.8 MPa fixed-free, both below
-   $S_y/2 = 125$ MPa. Euler's formula applies to both.
+   $S_y/2 = 125$ MPa. Euler's formula applies to both. The load that bends
+   the beam the other way sits at the transition: $k_x = \sqrt{I_x/A} = 8.01$ mm,
+   $l/k_x = 124.8$, just under 125.7, and $14\,191/112 = 126.7$ MPa, just
+   over $S_y/2$. Strictly the parabola of §4-13 applies there; it gives
+   126.68 MPa against Euler's 126.71 MPa, 0.02 percent apart, so Table 1 can
+   compare that mode with Euler. A report that notices this has read H-4 well.
 
 The CalculiX run is [ccx_lab13_buckling.py](../../labs/checks/ccx_lab13_buckling.py),
 and [check_lab13.py](../../labs/checks/check_lab13.py) recomputes every hand

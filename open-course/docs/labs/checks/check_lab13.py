@@ -77,6 +77,7 @@ A0 = 2.0                                    # mm, bow of the optional part
 text("Handout: geometry", LAB, "a steel I-beam $l = 1000$ mm long, 20 mm wide and 20 mm deep, with flanges and")
 text("Handout: material", LAB, "$\\nu = 0.3$ and a yield strength $S_y = 250$ MPa.")
 text("Handout: 1 N force", LAB, "4. **Apply a 1 N force on the loaded end face, pushing along the beam ($z$")
+text("Handout: loaded end at z = 1000 mm", LAB, "$z = 1000$ mm, hold $x$ and $y$ and leave $z$ and all three rotations free;")
 text("Handout: 2 mm bow", LAB, "is the same beam with a 2 mm bow at mid-length in the $x$ direction. Loaded in")
 text("Key: geometry", KEY, "For [Lab 13](lab-13.md). Model: steel I-beam, $l = 1000$ mm long, 20 mm wide")
 text("Key: material", KEY, "Steel, $E = 200$ GPa, $\\nu = 0.3$, $S_y = 250$ MPa; a 1 N compressive force on")
@@ -147,6 +148,18 @@ C_fp = (lo / math.pi) ** 2
 P_fp = C_fp * Pe
 check("H-2 P_cr pinned (N)", KEY, r"{(1000\ \text{mm})^2} = 5285\ \text{N}$.", 5285, Pe, 0)
 check("H-2 P_cr strong axis (N)", KEY, "load at which it would bend in $y$ is 14 191 N, larger by", 14191, P_strong, 0)
+# The strong-axis mode sits at the transition slenderness (key, hand value 4)
+kx = math.sqrt(Ix / A)
+r_x = L / kx
+sig_x = P_strong / A
+johnson = SY - (SY / (2 * math.pi)) ** 2 * r_x ** 2 / E
+euler_x = math.pi ** 2 * E / r_x ** 2
+check("H-4 note: k_x (mm)", KEY, r"$k_x = \sqrt{I_x/A} = 8.01$ mm", 8.01, kx, 2)
+check("H-4 note: l/k_x", KEY, "$l/k_x = 124.8$, just under 125.7", 124.8, r_x, 1)
+check("H-4 note: stress of the strong-axis load (MPa)", KEY, r"$14\,191/112 = 126.7$ MPa, just", 126.7, sig_x, 1)
+check("H-4 note: Johnson (MPa)", KEY, "126.68 MPa against Euler's 126.71 MPa", 126.68, johnson, 2)
+check("H-4 note: Euler (MPa)", KEY, "126.68 MPa against Euler's 126.71 MPa", 126.71, euler_x, 2)
+check("H-4 note: apart (percent)", KEY, "0.02 percent apart", 0.02, 100 * (euler_x - johnson) / johnson, 2)
 check("H-2 two half-waves (N)", KEY, r"long: $4(5285) = 21\,139$ N.", 21139, P_two, 0)
 check("H-3 P_cr fixed-free (N)", KEY, "Fixed-free, $C = 1/4$: $P_\\text{cr} = 5285/4 = 1321$ N. The ratio is", 1321, P_ff, 0)
 check("H-4 (l/k)_1 pinned", KEY, "/250\\right]^{1/2} = 125.7$ pinned and", 125.7,

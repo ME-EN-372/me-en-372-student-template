@@ -47,11 +47,12 @@ $\nu = 0.3$ and a yield strength $S_y = 250$ MPa. Symbols follow the
   $C$ is the end-condition constant (1 for two pinned ends, 1/4 for one fixed
   end and one free end) and $I$ is the second moment of area about the axis
   the section bends about. Work it with the $I$ that governs and say why it
-  governs; then with the other $I$, the load at which the beam would bend the
-  other way.
+  governs; then with the other $I$, the load at which the beam would first
+  bend the other way.
 - **H-3.** $P_\text{cr}$ with one end fixed and the other free, and the ratio
   of that load to the pinned one.
-- **H-4.** Show that Euler's formula applies: $l/k$ exceeds the transition
+- **H-4.** Show that Euler's formula applies to the governing load with each
+  pair of supports: $l/k$ exceeds the transition
   slenderness $(l/k)_1 = \left(2\pi^2 C E / S_y\right)^{1/2}$
   ([§4-12, p. 218][S4-12] and [§4-13, p. 221][S4-13]), which is the same as a
   critical stress $P_\text{cr}/A$ below $S_y/2$.
@@ -64,43 +65,48 @@ $\nu = 0.3$ and a yield strength $S_y = 250$ MPa. Symbols follow the
    sideways.
 2. **Work in millimeters and mesh with 4 mm elements.** The walls are 2 mm
    thick; whether 4 mm is fine enough is part of the decision below.
-3. **Pin both ends with Remote Displacements. At the loaded end hold $x$ and
-   $y$ and leave $z$ free; at the other end hold $x$, $y$, $z$ and the rotation
-   about $z$.** Both ends rotate like pins, the loaded end can move along the
-   beam so the force compresses it, and the beam cannot spin about its axis.
+3. **Pin both ends with Remote Displacements. At the loaded end, the face at
+   $z = 1000$ mm, hold $x$ and $y$ and leave $z$ and all three rotations free;
+   at the other end, $z = 0$, hold $x$, $y$, $z$ and the rotation about $z$,
+   and leave the other two rotations free.** Both ends rotate like pins, the
+   loaded end can move along the beam so the force compresses it, and the beam
+   cannot spin about its axis.
 4. **Apply a 1 N force on the loaded end face, pushing along the beam ($z$
-   component $-1$ N).** The analysis reports load multipliers $\lambda$ of the
+   component $-1$ N, toward $z = 0$).** The analysis reports load multipliers $\lambda$ of the
    applied force $F$, so $P_\text{cr} = \lambda F$; with 1 N, each multiplier
    is a load in newtons.
 5. **Ask for 20 modes, solve, and look at the load multipliers and the mode
-   shapes.** The higher modes show the beam bending the other way and in more
-   half-waves, which checks the section and the supports.
+   shapes; capture Figure 1 and the pinned half of Figure 2 now.** The higher
+   modes show the beam bending the other way and in more half-waves, which
+   checks the section and the supports. Step 6 replaces the pinned results.
 6. **Change to one end fixed and the other free: suppress both Remote
-   Displacements, add a Fixed Support on the end opposite the force, and solve
-   again.** The ratio of the two first loads checks the supports without
-   depending on $E$ or $I$.
+   Displacements, add a Fixed Support on the end opposite the force, solve
+   again, and capture the other half of Figure 2.** The ratio of the two first
+   loads checks the supports without depending on $E$ or $I$.
 7. **Make the decision below.** A load read from a model is only as good as
    the mode it came from and the mesh it was solved on.
-8. **Capture the figures, then save the project and make a Workbench archive
-   (`.wbpz`).** The archive holds the geometry, mesh and results, so the grader
+8. **Save the project and make a Workbench archive (`.wbpz`).** The archive holds the geometry, mesh and results, so the grader
    can open your model.
 
 ## The decision you make: which mode is the beam's buckling load, and is the mesh fine enough to trust it?
 
 Each load multiplier is a load at which the perfectly straight model could
-buckle. You choose the one that is this beam's buckling load and defend it.
-Use these criteria:
+buckle. For each pair of supports you choose the one that is this beam's
+buckling load and defend it. Use these criteria:
 
-- **The shape.** The mode you report bends the whole beam in the number of
-  half-waves the supports allow. Say which way it moves, $x$ or $y$, and which
-  second moment of area that uses.
+- **The shape.** The mode you report bends the whole beam in the simplest
+  shape the supports allow: one half-wave with both ends pinned, a quarter-wave
+  with one end fixed and the other free. Say which way it moves, $x$ or $y$,
+  and which second moment of area that uses.
 - **The supports.** Compare two ratios with your hand values: the fixed-free
-  load over the pinned load, and the pinned mode that moves the other way over
-  mode 1. A ratio that is off means a support is not what you meant, even when
-  each load looks reasonable.
-- **Independent of the mesh.** Solve again with another element size (2 mm or
-  8 mm, say) and compare the first load. If it changes by less than 1 percent,
-  the coarser mesh is fine enough for this result.
+  load over the pinned load, and the first pinned mode that moves the other way
+  over mode 1. A ratio more than 1 percent from its hand value means the
+  section or a support is not what you meant, even when each load looks
+  reasonable.
+- **Independent of the mesh.** Solve both cases again with another element
+  size (2 mm or 8 mm, say) and compare the first loads. If each changes by
+  less than 1 percent, the coarser mesh is fine enough, and Table 1 can use the
+  4 mm loads; if not, refine again and use the finest.
 - **Stated.** Report the mode and how you identified it, both element sizes
   and both loads, and the two ratios.
 
@@ -125,9 +131,10 @@ folder. The report is due in the week after the lab; the day and time are
 listed on the [Week 15 page](../week-15/index.md). It contains:
 
 - **Hand calculations:** H-1 to H-4 typed as equations, with units.
-- **Table 1:** the hand load, the model's load and the percent difference for
-  pinned mode 1, the pinned mode that moves the other way, and fixed-free mode
-  1; and the fixed-free to pinned ratio, by hand and from the model.
+- **Table 1:** the hand load, the model's load and the percent difference (as
+  the lab report format defines it) for pinned mode 1, the first pinned mode
+  that moves the other way, and fixed-free mode 1; and the fixed-free to
+  pinned ratio, by hand and from the model.
 - **The decision:** the mode and how you identified it, the two meshes and
   their loads, and the two ratios.
 - **Figure 1:** pinned mode 1, with its load multiplier and the legend
