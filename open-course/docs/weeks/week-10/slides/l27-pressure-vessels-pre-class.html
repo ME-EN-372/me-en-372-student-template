@@ -155,7 +155,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="A soda can's wall">
-  <h2>A soda can's wall, a tenth of a millimeter thick, holds its pressure because the pressure keeps it in tension</h2>
+  <h2>A soda can's wall is a tenth of a millimeter thick</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card dark">
@@ -200,7 +200,7 @@ a{color:inherit}
 
 <!-- 5 -->
 <section class="slide" data-menu="Why cylinders split lengthwise">
-  <h2>The hoop stress is twice the longitudinal stress, so a cylinder splits along its length</h2>
+  <h2>The hoop stress is twice the longitudinal stress</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -240,7 +240,7 @@ a{color:inherit}
 
 <!-- 7 -->
 <section class="slide" data-menu="Predict the gauge reading">
-  <h2>The can wall's stresses are 2 to 1, but the strains a gauge reads are 5 to 1</h2>
+  <h2>Q: The can wall's stresses are 2 to 1. Are the strains its gauges read 2 to 1 too?</h2>
   <div class="body">
     <div class="col" style="flex:0 0 380px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l27-deck-gauges.png"
@@ -260,7 +260,7 @@ a{color:inherit}
 
 <!-- 8 -->
 <section class="slide" data-menu="When thin-wall theory holds">
-  <h2>Thin-wall theory is a membrane approximation: use it when r/t is greater than or equal to 10</h2>
+  <h2>Thin-wall theory is a membrane approximation</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -271,7 +271,7 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> The formulas assume the stress is uniform through the wall and the radial stress is negligible. When is that fair?</p></div>
-      <div class="frag a" data-step="1"><p>When the wall is thin: \(r_i/t \ge 10\), a wall about one-tenth of the radius or less. Then the radial stress is small next to the tangential stress.</p></div>
+      <div class="frag a" data-step="1"><p>When the wall is thin. This course takes that as \(r_i/t \ge 10\), a wall about one-tenth of the radius or less; Shigley's guideline is stricter, about one-twentieth. Then the radial stress is small next to the tangential stress.</p></div>
       <div class="frag card" data-step="2"><p>At \(r_i/t = 10\), \(p\,r_i/t\) is 5.0 percent below the exact bore stress; at 20, 2.5 percent. The can, at \(r_i/t = 330\), is far inside the rule.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p></div>
     </div>
@@ -318,7 +318,7 @@ a{color:inherit}
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> A finite element analysis (FEA) of this cylinder reports 61.7 MPa at the bore; the hand calculation said 50. Is the analysis wrong?</p></div>
       <div class="frag a" data-step="2"><p>No: the gap has a named cause. The hand calculation used thin-wall theory at \(r_i/t = 2.5\), outside its range.</p></div>
-      <div class="frag callout" data-step="2"><p>In the project analysis package, an explained 20 percent gap between hand calculations and finite element results is worth more than an unexplained 2 percent match.</p></div>
+      <div class="frag callout" data-step="2"><p>In the <a href="../../../project/index.html">project</a>, explain each gap between your hand calculations and finite element results: an explained 20 percent gap tells a reader more than an unexplained 2 percent match.</p></div>
       <p class="frag mini" data-step="2">Name a mechanism for each gap: a theory outside its range, a stress concentration the hand calculation left out, or a mesh singularity at a sharp corner.</p>
     </div>
   </div>

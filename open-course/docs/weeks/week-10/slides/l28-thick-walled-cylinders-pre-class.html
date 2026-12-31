@@ -163,7 +163,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="Thin wall or thick wall">
-  <h2>A pressure cooker has a thin wall; a hydraulic cylinder does not</h2>
+  <h2>Two walls under pressure: a pressure cooker's and a hydraulic cylinder's</h2>
   <div class="body">
     <div class="col">
       <div class="media-card dark"><img class="media" src="../../../assets/figures/l28-deck-pressure-cooker.jpg" alt="An aluminum pressure cooker with its lid and weighted valve beside it on a table"></div>
@@ -172,9 +172,9 @@ a{color:inherit}
     <div class="col">
       <div class="media-card plain" style="flex:0 0 250px"><img class="media" src="../../../assets/figures/l28-deck-two-walls.png"
         alt="Two cross sections drawn at the same outside size: a cooker wall so thin it is almost a line, radius over thickness about 37, and a hydraulic cylinder wall with inside radius over thickness of 2"></div>
-      <div class="q"><p><b>Q:</b> Shigley's thin-wall stresses hold when the wall is about one-tenth of the radius or less. Which wall can \(pr/t\) describe?</p></div>
+      <div class="q"><p><b>Q:</b> This course uses the thin-wall stresses when the wall is about one-tenth of the radius or less. Which wall can \(pr/t\) describe?</p></div>
       <div class="frag a"><p>The cooker: at \(r/t \approx 37\) and 100 kPa, \(\sigma_t = pr/t \approx 3.7\) MPa. The cylinder, at \(r_i/t = 2\), needs the thick-wall solution in this deck.</p>
-        <p class="src">Thin-wall limit: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 140</a>. Cooker about 220 mm across with a 3 mm wall, assumed.</p></div>
+        <p class="src">Shigley's thin-wall guideline is stricter, a wall of about one-twentieth of the radius: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a>. Cooker about 220 mm across with a 3 mm wall, assumed.</p></div>
     </div>
   </div>
 </section>
@@ -289,7 +289,7 @@ a{color:inherit}
 
 <!-- 8 -->
 <section class="slide" data-menu="Internal pressure: the worked cylinder">
-  <h2>Under internal pressure, the bore carries the largest tangential stress and the most compressive radial stress</h2>
+  <h2>Under internal pressure, both stresses vary through the wall</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -348,7 +348,7 @@ a{color:inherit}
 
 <!-- 10 -->
 <section class="slide" data-menu="Thin-wall theory on this cylinder">
-  <h2>Thin-wall theory gets this hoop stress within 4 percent but the von Mises stress 30 percent low</h2>
+  <h2>Thin-wall theory against Lamé, at the bore of the same cylinder</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -394,7 +394,7 @@ a{color:inherit}
         </tbody>
       </table>
       <p class="mini">Closed ends. Thin wall: \((\sigma_t)_{\max} = p(d_i + t)/(2t)\), \(\sigma_l = pd_i/(4t)\), \(\sigma_r = 0\).</p>
-      <div class="q"><p><b>Q:</b> Set \(r_i/t = 10\), the edge of Shigley's thin-wall range. How far off is each number?</p></div>
+      <div class="q"><p><b>Q:</b> Set \(r_i/t = 10\), the edge of this course's thin-wall range. How far off is each number?</p></div>
       <div class="frag a"><p>The hoop stress is off by only 0.2 percent, but the von Mises stress is still 9 percent low, because \(\sigma_r = -p\) is still left out.</p></div>
     </div>
   </div>
@@ -402,7 +402,7 @@ a{color:inherit}
 
 <!-- 12 -->
 <section class="slide" data-menu="External pressure">
-  <h2>Under external pressure the tangential stress is compressive and still largest in magnitude at the bore</h2>
+  <h2>The same cylinder, loaded from outside</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">

@@ -180,7 +180,7 @@ a{color:inherit}
 
 <!-- 4 -->
 <section class="slide" data-menu="Plot the logarithm">
-  <h2>Plotted against log N, the same fatigue lives form a bell curve</h2>
+  <h2>Q: The same fatigue lives, plotted two ways: which way gives a bell curve?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -225,7 +225,7 @@ a{color:inherit}
 
 <!-- 6 -->
 <section class="slide" data-menu="Reliability from the curve">
-  <h2>Reliability is the fraction still working: 90 percent of the clips survive 9.8 cycles</h2>
+  <h2>Reliability is the fraction of parts still working at a given count</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -279,7 +279,7 @@ a{color:inherit}
 
 <!-- 8 -->
 <section class="slide" data-menu="An S-N curve is a band">
-  <h2>Q: A curve drawn through the middle of this band: what fraction of specimens fail before it predicts?</h2>
+  <h2>Q: Fatigue lives at one stress scatter over a band. A curve drawn through its middle: what fraction of specimens fail before it predicts?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card dark">
@@ -312,8 +312,8 @@ a{color:inherit}
       <div class="frag eqblock" data-step="2">
         <div class="eq">\(k_e = 1 - 0.08\,z_a\)</div>
         <div class="eq small">\(= 1 - 0.08(2.326) = 0.814\)</div>
-        <p class="gloss">\(k_e\): reliability factor, the Marin factor set to 1 so far. \(z_a\): standard normal variable for the reliability asked for. 0.08: the scatter in \(S_e\), about 8 percent of its mean.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/26[data-uuid-45fb686d6e2d4f3b844e1f8b4879e98e]/12[data-uuid-54a79d56c1a845f68671acb9e2d3e920]/2[data-uuid-dc081fbb4e134e5787cc39ec62731f62]/2[data-uuid-3e7ec3410249428abe10dcce65f4b99e]/2/2/4[data-uuid-cabbb6f3fb1546c389bbea13651608b8]">Shigley Section 6-9 and Table 6-4, p. 329</a></p>
+        <p class="gloss">\(k_e\): reliability factor, the Marin factor Week 8 read from Table 6-4. \(z_a\): the standard normal variable for the reliability asked for, taken positive, \(z_a = -z\). 0.08: the scatter in \(S_e\), about 8 percent of its mean.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 321</a>, Table 6-4, p. 329</p>
       </div>
       <div class="frag a" data-step="3"><p>Down. The reliability factor reduces the endurance limit, trading strength for better survival odds: 99 percent costs 18.6 percent of \(S_e\).</p></div>
       <p class="frag mini" data-step="3">Table 6-4: 50%, 1.000; 90%, 0.897; 95%, 0.868; 99%, 0.814; 99.9%, 0.753.</p>
@@ -323,7 +323,7 @@ a{color:inherit}
 
 <!-- 10 -->
 <section class="slide" data-menu="A sign arm at 99.9 percent">
-  <h2>At 99.9 percent reliability, a sign arm's fatigue factor of safety falls from 2.70 to 2.24</h2>
+  <h2>A street-sign arm, checked at 50 percent and at 99.9 percent reliability</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -379,7 +379,7 @@ a{color:inherit}
 
 <!-- 12 -->
 <section class="slide" data-menu="Try it: move the spreads">
-  <h2>Keep both means, change the spreads: the factor of safety stays 1.33 while reliability moves</h2>
+  <h2>Try it: keep both means and change the spreads</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain" style="flex-direction:column;align-items:stretch;padding:10px 18px">
@@ -426,7 +426,7 @@ a{color:inherit}
         <div class="eq small">\(\bar n = \dfrac{1 + \sqrt{1 - (1 - z^2C_S^2)(1 - z^2C_\sigma^2)}}{1 - z^2C_S^2}\)</div>
         <p class="gloss">Squared and solved for \(\bar n\), a quadratic. \(z\): from the target \(R\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4">Shigley Section 1-13, p. 22</a>, normal strength and stress</p>
       </div>
-      <div class="q"><p><b>Q:</b> The last example had \(C_S = 40/400\) and \(C_\sigma = 30/300\), both 0.10. What design factor does \(z = -2.00\) ask for?</p></div>
+      <div class="q"><p><b>Q:</b> The strength-against-stress example had \(C_S = 40/400\) and \(C_\sigma = 30/300\), both 0.10. What design factor does \(z = -2.00\) ask for?</p></div>
       <div class="frag a" data-step="2"><p>1.33, the same ratio of means as before. For \(R = 0.999\), \(z = -3.09\) and \(\bar n = 1.58\).</p></div>
     </div>
   </div>
@@ -434,7 +434,7 @@ a{color:inherit}
 
 <!-- 14 -->
 <section class="slide" data-menu="Lug studs in series">
-  <h2>Twenty lug studs, each 99.99 percent reliable, make a car only 99.80 percent reliable</h2>
+  <h2>A car's wheels hang on twenty lug studs, and every one must hold</h2>
   <div class="body">
     <div class="col">
       <div class="media-card dark" style="flex:0 0 300px"><img class="media" src="../../../assets/figures/l26-deck-lug-nuts.jpg" alt="A car wheel held on by five lug nuts"></div>
@@ -513,7 +513,7 @@ a{color:inherit}
       <div class="card reading"><b>Scatter in material properties</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/76[data-uuid-1b7286ba3db04ca091e8d596900bda9c]!/4">Section 2-2, p. 46</a>.</div>
       <div class="card green reading"><b>The reliability factor \(k_e\)</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, p. 321</a>, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/26[data-uuid-45fb686d6e2d4f3b844e1f8b4879e98e]/12[data-uuid-54a79d56c1a845f68671acb9e2d3e920]/2[data-uuid-dc081fbb4e134e5787cc39ec62731f62]/2[data-uuid-3e7ec3410249428abe10dcce65f4b99e]/2/2/4[data-uuid-cabbb6f3fb1546c389bbea13651608b8]">Table 6-4, p. 329</a>.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, p. 321</a>, with Table 6-4, p. 329.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
