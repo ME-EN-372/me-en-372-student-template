@@ -103,8 +103,8 @@ render: [make_cad_figures.py](figures/make_cad_figures.py)
 **Given.** A 15-tooth steel pinion drives a 60-tooth gear on the cutter shaft.
 Counted and measured on the bench: module $m = 1.25$ mm (from the outside
 diameters) and face width $F = 10$ mm. The teeth are taken to be the
-standard spur-tooth form of Table 14-2, with a 20° pressure angle (Example 2
-says what that is) and cut profiles. A pinion with this few teeth is usually
+standard spur-tooth form of Table 14-2, with a 20° pressure angle (defined in
+[L9](../week-04/l9-full-pipeline.md)) and cut profiles. A pinion with this few teeth is usually
 cut with a modified profile, so the standard form factor is an estimate for
 it. With the cutters working through a full stack of paper, the pinion
 carries $T = 4.0$ N m at
