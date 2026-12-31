@@ -138,7 +138,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Cumulative damage: Miner's rule adds up the fraction of life each load level uses</h1>
-  <p class="sub">ME EN 372, Lecture 25, pre-class for Friday, October 30</p>
+  <p class="sub">ME EN 372, Lecture 25, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <rect x="20" y="70" width="95" height="40" fill="#b84f32"/>
@@ -158,7 +158,7 @@ a{color:inherit}
       <p class="credit">Photo: National Transportation Safety Board, <a href="https://commons.wikimedia.org/wiki/File:Aloha_Airlines_Flight_243_fuselage.png">Aloha Airlines Flight 243 fuselage</a>, public domain, Wikimedia Commons.</p>
     </div>
     <div class="col narrow" style="flex:0 0 440px">
-      <div class="card"><p>April 28, 1988: a Boeing 737 lost about 18 ft of its upper fuselage skin at 24,000 ft. One flight attendant was killed; the crew landed at Kahului 13 minutes later. The airframe had made 89,680 flights, one pressurization cycle each, against a design objective of 75,000, in 35,496 flight hours.</p>
+      <div class="card"><p>In 1988 a Boeing 737 lost about 18 ft of its upper fuselage skin at 24,000 ft. One flight attendant was killed; the crew landed at Kahului 13 minutes later. The airframe had made 89,680 flights, one pressurization cycle each, against a design objective of 75,000, in 35,496 flight hours.</p>
         <p class="src">National Transportation Safety Board (NTSB), report <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8903.pdf">AAR-89/03</a></p></div>
       <div class="q"><p><b>Q:</b> How many pressurization cycles did it average per flight hour?</p></div>
       <div class="frag a"><p>\(89{,}680/35{,}496 = 2.5\). Short island hops pile up cycles, not hours.</p></div>
@@ -167,14 +167,12 @@ a{color:inherit}
 </section>
 
 <!-- 3 -->
-<section class="slide" data-menu="Clip: the lap joint">
+<section class="slide" data-menu="The lap joint">
   <h2>Once the bond in the lap joint let go, the rivets carried every pressurization cycle</h2>
   <div class="body">
     <div class="col wide" style="flex:1.5">
-      <div class="media-card dark">
-        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
-      </div>
-      <p class="credit">Clip: Mayday: Air Disaster, <a href="https://youtu.be/aH-FYsxea7U?t=429">What Caused The Fuselage On Flight 243 To Give Way?</a>, 7:09 to 7:33.</p>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l25-deck-lapjoint-step1.png"
+        alt="A lap joint in section, two skins joined by a cold bond and three rows of countersunk rivets; below it, one row of rivet holes seen from outside with tear straps under the skin"></div>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> The joint was designed to carry the load through the bond. Where did the load go once the bond failed?</p></div>
@@ -207,11 +205,12 @@ a{color:inherit}
   <h2>A real load history is a set of segments, each at its own amplitude</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l25-deck-block.png"
-        alt="One duty block: 5,000 cycles of startup surges at the largest amplitude, 50,000 heavy-run cycles, then 100,000 cycles of normal operation at the smallest amplitude"></div>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l25-crane-duty-block.png"
+        alt="One year of service of a crane trolley's wheel axle: 5,000 full-load revolutions at the largest stress, 50,000 half-load revolutions, then 100,000 empty-hook revolutions at the smallest stress"></div>
+      <p class="credit">Drawn by <a href="../figures/make_deck_figures.py">make_deck_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p><b>Cycle:</b> one full load excursion and back. <b>Segment:</b> a run of cycles at one amplitude. <b>Duty block:</b> the repeating sequence of segments.</p></div>
+      <div class="card"><p>The wheel axle of an overhead crane trolley turns with the wheel, so each revolution is one fully reversed bending cycle. <b>Segment:</b> a run of cycles at one amplitude. <b>Duty block:</b> the repeating sequence of segments, here one year.</p></div>
       <div class="q"><p><b>Q:</b> An S-N curve gives the life at one amplitude. How do you price a mix of three?</p></div>
       <div class="frag a"><p>Treat life as a budget. Each segment spends the fraction \(n/N\): the cycles it runs over the cycles the S-N curve allows at its amplitude. The fractions add (Palmgren, 1924; Miner, 1945).</p></div>
     </div>
@@ -219,24 +218,6 @@ a{color:inherit}
 </section>
 
 <!-- 6 -->
-<section class="slide" data-menu="Clip: testing bicycle parts">
-  <h2>Bicycle parts are fatigue tested under irregular loads, because riders load them that way</h2>
-  <div class="body">
-    <div class="col wide" style="flex:1.5">
-      <div class="media-card dark">
-        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
-      </div>
-      <p class="credit">Clip: MaterialsScience2000, <a href="https://youtu.be/LhUclxBUV_E?t=613">Fatigue Test</a>, 10:13 to 10:43.</p>
-    </div>
-    <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Why not test a handlebar at one constant amplitude?</p></div>
-      <div class="frag a"><p>A rider hits bumps, sprints and brakes: mixed amplitudes. A constant-amplitude test would certify a load history the part never sees.</p></div>
-      <div class="frag card"><p>Turning an irregular record into counted cycles is done by rainflow counting; the counted cycles feed the same sum.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 -->
 <section class="slide" data-menu="The finite-life S-N line">
   <h2>Two endpoints fix the S-N line that gives the life at each amplitude</h2>
   <div class="body">
@@ -249,17 +230,17 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="card"><p>Illustrative steel: \(S_{ut} = 600\ \text{MPa}\), corrected \(S_e = 200\ \text{MPa}\), \(f = 0.868\) (Eq. (6-11) at this \(S_{ut}\)).</p></div>
+      <div class="card"><p>The axle steel: \(S_{ut} = 600\ \text{MPa}\), corrected \(S_e = 200\ \text{MPa}\) at the fillet, \(f = 0.868\).</p></div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(S_f = aN^b\)</div>
         <div class="eq small">\(a = \dfrac{(fS_{ut})^2}{S_e} = 1356\ \text{MPa}\)</div>
         <div class="eq small">\(b = -\dfrac{1}{3}\log\dfrac{fS_{ut}}{S_e} = -0.139\)</div>
-        <p class="gloss">\(S_f\): fatigue strength at \(N\) cycles. \(f\): fraction of \(S_{ut}\) reached at \(10^3\) cycles, 0.9 below 500 MPa. Valid from \(10^3\) to \(10^6\) cycles.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8</a>, Eqs. (6-11) to (6-15), pp. 318 to 319</p>
+        <p class="gloss">\(S_f\): fatigue strength at \(N\) cycles. \(f\): fraction of \(S_{ut}\) reached at \(10^3\) cycles, 0.9 below 70 kpsi (about 480 MPa). Valid from \(10^3\) to \(10^6\) cycles.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8, p. 316</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(N = \left(\dfrac{\sigma_a}{a}\right)^{1/b}, \quad 1/b = -7.22\)</div>
-        <p class="gloss">\(N\): cycles to failure at a fully reversed amplitude \(\sigma_a\) (Shigley's Eq. (6-15) and Lecture 20 write \(\sigma_{ar}\)).</p>
+        <p class="gloss">\(N\): cycles to failure at a fully reversed amplitude \(\sigma_a\). A fluctuating stress first becomes the equivalent fully reversed \(\sigma_{ar} = \sigma_a/(1 - \sigma_m/S_{ut})\).</p>
       </div>
       <div class="frag q" data-step="2"><p><b>Q:</b> What life does 300 MPa give?</p></div>
       <div class="frag a" data-step="3"><p>\(N = (300/1356)^{-7.22} = 5.4 \times 10^4\) cycles. A life under 1 means the minus sign went missing.</p></div>
@@ -267,19 +248,19 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 8 -->
+<!-- 7 -->
 <section class="slide" data-menu="Miner's rule">
   <h2>Miner's rule: each segment spends \(n/N\) of the life, and failure is predicted when the sum reaches one</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l25-deck-budget-step0.png"
-        alt="An empty damage scale from 0 to 1, with failure predicted at 1"></div>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l25-crane-damage-step0.png"
+        alt="An empty damage-sum scale from 0 to 1, with failure predicted at 1"></div>
     </div>
     <div class="col narrow">
       <div class="eqblock">
-        <div class="eq big">\(D = \sum \dfrac{n_i}{N_i}\)</div>
-        <p class="gloss">\(D\): accumulated damage; failure is predicted at \(D = 1\), when the damage fractions \(n/N\) sum to one. \(n_i\): cycles run in segment \(i\). \(N_i\): life at that segment's amplitude.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Shigley Section 6-17</a>, Eqs. (6-68) and (6-69), p. 364</p>
+        <div class="eq big">\(\displaystyle\sum_i \dfrac{n_i}{N_i} = 1\)</div>
+        <p class="gloss">The damage sum: failure is predicted when the fractions \(n_i/N_i\) add up to one. \(n_i\): cycles run in segment \(i\). \(N_i\): life at that segment's amplitude.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Shigley Section 6-17, p. 363</a></p>
       </div>
       <div class="q"><p><b>Q:</b> A segment runs at 180 MPa, below \(S_e = 200\ \text{MPa}\). What does it cost?</p></div>
       <div class="frag a"><p>Nothing in this model: \(N_i\) is infinite, so \(n_i/N_i = 0\). That holds for uncracked steel only; once a crack exists, small cycles can grow it.</p></div>
@@ -288,82 +269,82 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 9 -->
+<!-- 8 -->
 <section class="slide" data-menu="Worked example: one duty block">
-  <h2>Q: A part repeats this duty block. How many blocks does it last?</h2>
+  <h2>Q: The crane axle repeats this year of service. How many years does it last?</h2>
   <div class="body">
     <div class="col">
       <table class="num">
-        <thead><tr><th>Segment</th><th>\(\sigma_a\) (MPa)</th><th>\(n\) per block</th><th>\(N\)</th><th>\(n/N\)</th></tr></thead>
+        <thead><tr><th>Segment</th><th>\(\sigma_a\) (MPa)</th><th>\(n\) per year</th><th>\(N\)</th><th>\(n/N\)</th></tr></thead>
         <tbody>
-          <tr><td>1: startup surges</td><td>350</td><td>5,000</td><td class="frag" data-step="1">17,600</td><td class="frag" data-step="2">0.284</td></tr>
-          <tr><td>2: heavy runs</td><td>260</td><td>50,000</td><td class="frag" data-step="1">151,000</td><td class="frag" data-step="2">0.332</td></tr>
-          <tr><td>3: normal operation</td><td>180</td><td>100,000</td><td class="frag" data-step="1">infinite</td><td class="frag" data-step="2">0</td></tr>
+          <tr><td>1: full load</td><td>350</td><td>5,000</td><td class="frag" data-step="1">17,600</td><td class="frag" data-step="2">0.284</td></tr>
+          <tr><td>2: half load</td><td>260</td><td>50,000</td><td class="frag" data-step="1">151,000</td><td class="frag" data-step="2">0.332</td></tr>
+          <tr><td>3: empty hook</td><td>180</td><td>100,000</td><td class="frag" data-step="1">infinite</td><td class="frag" data-step="2">0</td></tr>
         </tbody>
       </table>
-      <p class="mini" style="margin-top:10px">Same illustrative steel: \(a = 1356\ \text{MPa}\), \(b = -0.139\), \(S_e = 200\ \text{MPa}\). Amplitudes fully corrected.</p>
+      <p class="mini" style="margin-top:10px">The axle steel: \(a = 1356\ \text{MPa}\), \(b = -0.139\), \(S_e = 200\ \text{MPa}\). Stresses at the fillet, \(K_f\) included.</p>
       <div class="frag eqblock" data-step="1" style="margin-top:12px">
         <div class="eq small">\(N_1 = \left(\dfrac{350}{1356}\right)^{-7.22} = 17{,}600, \quad N_2 = \left(\dfrac{260}{1356}\right)^{-7.22} = 151{,}000\)</div>
       </div>
     </div>
     <div class="col narrow" style="flex:0 0 380px">
-      <div class="q"><p><b>Q:</b> Work it before advancing: \(N\) for each segment, then \(n/N\), then \(D\) per block, then \(1/D\).</p></div>
+      <div class="q"><p><b>Q:</b> Work it before advancing: \(N\) for each segment, then \(n/N\), then the damage sum for one year, then its reciprocal.</p></div>
       <div class="frag a" data-step="2"><p>The largest cycle count, 100,000 at 180 MPa, costs nothing. The 260 MPa segment costs the most.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 10 -->
+<!-- 9 -->
 <section class="slide" data-menu="Worked example: the answer">
-  <h2>One duty block uses 61.6 percent of the life, so the part lasts 1.62 blocks</h2>
+  <h2>One year of service uses 61.6 percent of the life, so the axle lasts 1.62 years</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l25-deck-budget-step0.png" alt="An empty damage scale from 0 to 1, with failure predicted at 1">
-        <img class="frag" data-step="1" src="../../../assets/figures/l25-deck-budget-step1.png" alt="The startup surges spend 0.284">
-        <img class="frag" data-step="2" src="../../../assets/figures/l25-deck-budget-step2.png" alt="The heavy runs add 0.332">
-        <img class="frag" data-step="3" src="../../../assets/figures/l25-deck-budget-step3.png" alt="Normal operation, below the endurance limit, adds nothing">
-        <img class="frag" data-step="4" src="../../../assets/figures/l25-deck-budget-step4.png" alt="D equals 0.616 per block">
+        <img src="../../../assets/figures/l25-crane-damage-step0.png" alt="An empty damage-sum scale from 0 to 1, with failure predicted at 1">
+        <img class="frag" data-step="1" src="../../../assets/figures/l25-crane-damage-step1.png" alt="The full-load revolutions spend 0.284">
+        <img class="frag" data-step="2" src="../../../assets/figures/l25-crane-damage-step2.png" alt="The half-load revolutions add 0.332">
+        <img class="frag" data-step="3" src="../../../assets/figures/l25-crane-damage-step3.png" alt="The empty-hook revolutions, below the endurance limit, add nothing">
+        <img class="frag" data-step="4" src="../../../assets/figures/l25-crane-damage-step4.png" alt="The damage sum for one year is 0.616">
       </div></div>
     </div>
     <div class="col narrow">
       <div class="frag eqblock" data-step="4">
-        <div class="eq small">\(D = 0.284 + 0.332 + 0 = 0.616\)</div>
-        <div class="eq small">\(\dfrac{1}{D} = \dfrac{1}{0.616} = 1.62\ \text{blocks}\)</div>
-        <p class="gloss">1.62 counts whole-block equivalents: failure is predicted partway through the second block.</p>
+        <div class="eq small">\(\displaystyle\sum \dfrac{n_i}{N_i} = 0.284 + 0.332 + 0 = 0.616\)</div>
+        <div class="eq small">\(\text{life} = \dfrac{1}{0.616} = 1.62\ \text{years}\)</div>
+        <p class="gloss">1.62 counts whole years: failure is predicted partway through the second year.</p>
       </div>
-      <div class="frag card" data-step="5"><p>In the stated order: after block 1, \(D = 0.616\); block 2's surges bring it to 0.900; the heavy runs reach 1 after 30 percent of their cycles, about 175,000 cycles in all.</p></div>
+      <div class="frag card" data-step="5"><p>In the stated order: after year 1 the sum is 0.616; the second year's full-load revolutions bring it to 0.900; the half-load revolutions reach 1 after 30 percent of their cycles, about 175,000 cycles in all.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 11 -->
+<!-- 10 -->
 <section class="slide" data-menu="Try it: which change buys life">
-  <h2>Q: Halve the surges, or lower the heavy runs from 260 to 230 MPa: which buys more life?</h2>
+  <h2>Q: Halve the full-load lifts, or lower the half-load stress from 260 to 230 MPa: which buys more life?</h2>
   <div class="body">
     <div class="col">
       <div class="q"><p><b>Q:</b> Pick one, then try both with the sliders.</p></div>
-      <div class="slider-row"><label for="mb-n1">surge cycles per block</label><input id="mb-n1" type="range" min="0" max="10000" step="500" value="5000"><span class="val" id="mb-n1v">5000</span></div>
-      <div class="slider-row"><label for="mb-s2">heavy-run amplitude, MPa</label><input id="mb-s2" type="range" min="200" max="300" step="5" value="260"><span class="val" id="mb-s2v">260</span></div>
+      <div class="slider-row"><label for="mb-n1">full-load revolutions per year</label><input id="mb-n1" type="range" min="0" max="10000" step="500" value="5000"><span class="val" id="mb-n1v">5000</span></div>
+      <div class="slider-row"><label for="mb-s2">half-load stress, MPa</label><input id="mb-s2" type="range" min="200" max="300" step="5" value="260"><span class="val" id="mb-s2v">260</span></div>
       <div class="stack" id="mb-stack">
         <div class="seg" id="mb-seg1" style="background:#b84f32;left:0"></div>
         <div class="seg" id="mb-seg2" style="background:#7252a6"></div>
         <div class="one" id="mb-one"></div>
       </div>
-      <p class="mini">Damage per block on a scale from 0 to 1.2; the dashed line is \(D = 1\).</p>
+      <p class="mini">Damage sum per year on a scale from 0 to 1.2; the dashed line is a sum of 1.</p>
       <div class="readout">
-        <div class="metric"><strong id="mb-D">0.616</strong><span>\(D\) per block</span></div>
-        <div class="metric"><strong id="mb-B">1.62</strong><span>blocks, \(1/D\)</span></div>
+        <div class="metric"><strong id="mb-D">0.616</strong><span>damage per year</span></div>
+        <div class="metric"><strong id="mb-B">1.62</strong><span>years to failure</span></div>
       </div>
     </div>
     <div class="col narrow">
-      <div class="frag a"><p>Half the surges: \(D = 0.474\), 2.11 blocks. Heavy runs at 230 MPa: \(N = 365{,}000\), \(D = 0.421\), 2.38 blocks.</p></div>
+      <div class="frag a"><p>Half the full-load lifts: damage 0.474 per year, 2.11 years. Half-load stress at 230 MPa: \(N = 365{,}000\), damage 0.421 per year, 2.38 years.</p></div>
       <div class="frag card"><p>With \(1/b = -7.22\), life goes roughly as \(\sigma_a^{-7}\): a 12 percent lower stress more than doubles the life of that segment.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 12 -->
+<!-- 11 -->
 <section class="slide" data-menu="Everyday: a mountain bike ride">
   <h2>On a mountain bike ride, the 20 drops cost the frame life and the 10,000 small bumps cost nothing</h2>
   <div class="body">
@@ -372,7 +353,7 @@ a{color:inherit}
         alt="Damage per ride: small bumps, zero; drops, 1.14 thousandths"></div>
     </div>
     <div class="col narrow">
-      <div class="card"><p>Same illustrative steel. Each ride: 10,000 small bumps at an assumed 150 MPa and 20 drops at 350 MPa.</p></div>
+      <div class="card"><p>A steel frame with the same S-N line as the axle. Each ride: 10,000 small bumps at an assumed 150 MPa and 20 drops at 350 MPa.</p></div>
       <div class="q"><p><b>Q:</b> Which uses up more of the frame's life, and how many rides does it last?</p></div>
       <div class="frag a"><p>The drops: \(20/17{,}600 = 0.114\) percent per ride, about 880 rides. The bumps sit below \(S_e\) and cost nothing here.</p></div>
       <div class="frag card amber"><p>An aluminum frame has no endurance limit, so its small bumps would cost a little. The size of a cycle matters far more than the count.</p></div>
@@ -380,7 +361,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 13 -->
+<!-- 12 -->
 <section class="slide" data-menu="What Miner's rule ignores">
   <h2>Miner's rule has no memory of load order, and measured damage sums scatter around one</h2>
   <div class="body">
@@ -392,18 +373,18 @@ a{color:inherit}
       <div class="q"><p><b>Q:</b> Same cycles, two orders. Miner predicts the same life for both. Which usually fails sooner?</p></div>
       <div class="frag a"><p>High first. The big cycles start a crack early, and the small cycles that follow, even some below \(S_e\), grow it: the sum at failure often falls below 1. Low first often exceeds 1.</p></div>
       <div class="frag card"><p>Shigley reports measured sums at failure usually between 0.7 and 2.2, with an average near one. Leave margin, and back the number with inspection.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Shigley Section 6-17, pp. 363 to 368</a></p></div>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Shigley Section 6-17, p. 363</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- 14 -->
+<!-- 13 -->
 <section class="slide" data-menu="Back to Aloha">
   <h2>A damage sum could not protect a joint that had changed its load path and cracked at many holes</h2>
   <div class="body">
     <div class="col wide" style="flex:1.3">
-      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: Investigators on the ground beside Aloha Flight 243, looking up at the open fuselage</div></div>
-      <p class="credit">Photo: Federal Aviation Administration, <a href="https://commons.wikimedia.org/wiki/File:Aloha_Airlines_Flight_243_after_accident.jpg">Aloha Airlines Flight 243 after accident</a>, public domain, Wikimedia Commons.</p>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l25-deck-lapjoint-step3.png"
+        alt="A row of rivet holes in the lap joint with small cracks at many holes linking hole to hole, past the tear straps"></div>
     </div>
     <div class="col narrow" style="flex:0 0 480px">
       <div class="frag card"><p><b>Unknown spectrum:</b> 89,680 flights were not 89,680 equal cycles, and the local stress rose as the bond failed.</p></div>
@@ -415,41 +396,43 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 15 -->
+<!-- 14 -->
 <section class="slide" data-menu="Shigley reading">
   <h2>Shigley Section 6-17 states Miner's rule; Section 6-8 gives the S-N line it runs on</h2>
   <div class="body">
     <div class="col">
-      <div class="card blue reading"><b>Cumulative fatigue damage</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Section 6-17, pp. 363 to 368</a>, Eqs. (6-68) and (6-69), with the measured spread of damage sums.</div>
-      <div class="card violet reading"><b>The finite-life S-N line</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Section 6-8, pp. 316 to 320</a>, Eqs. (6-10) to (6-15).</div>
-      <div class="card amber reading"><b>Crack growth and fracture surfaces</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/240[data-uuid-ee3e814d163440f78716949d2b2b3eac]!/4">Section 6-3, pp. 300 to 306</a>.</div>
+      <div class="card blue reading"><b>Required: cumulative fatigue damage</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4">Section 6-17, p. 363</a>, with the measured spread of damage sums.</div>
+      <div class="card violet reading"><b>Review: the finite-life S-N line</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Section 6-8, p. 316</a>.</div>
+      <div class="card amber reading"><b>Optional: crack growth and fracture surfaces</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/240[data-uuid-ee3e814d163440f78716949d2b2b3eac]!/4">Section 6-3, p. 300</a>.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
 </section>
 
-<!-- 16 -->
+<!-- 15 -->
 <section class="slide title-slide" data-menu="Summary">
   <h1>Price each segment on the S-N line, add the fractions, and judge the sum</h1>
   <div style="display:flex;gap:14px;margin-top:22px;max-width:1180px">
     <div class="card violet" style="flex:1.2">
+      <p class="mini"><b>S-N line and life at one stress</b></p>
       <div class="eq small">\(a = \dfrac{(fS_{ut})^2}{S_e}, \ \ b = -\dfrac{1}{3}\log\dfrac{fS_{ut}}{S_e}\)</div>
       <div class="eq small">\(N = \left(\dfrac{\sigma_a}{a}\right)^{1/b}\)</div>
-      <p class="mini">\(N\): life at amplitude \(\sigma_a\), for \(10^3\) to \(10^6\) cycles; \(f\): fraction of \(S_{ut}\) at \(10^3\).</p>
+      <p class="mini">For: the life \(N\) at a fully reversed amplitude \(\sigma_a\). Applies when: steel, \(S_e < \sigma_a < fS_{ut}\), so \(10^3 \le N \le 10^6\).</p>
     </div>
     <div class="card blue" style="flex:1">
-      <div class="eq small">\(D = \sum \dfrac{n_i}{N_i}, \quad \text{blocks} = \dfrac{1}{D}\)</div>
-      <p class="mini">\(n_i\): cycles run in segment \(i\); failure predicted at \(D = 1\).</p>
+      <p class="mini"><b>Miner's rule</b></p>
+      <div class="eq small">\(\displaystyle\sum_i \dfrac{n_i}{N_i} = 1, \quad \text{life} = \dfrac{1}{\sum n_i/N_i}\)</div>
+      <p class="mini">For: life in blocks under several stress levels; \(n_i\), cycles in segment \(i\). Applies when: uncracked part, block repeats; below \(S_e\), \(N_i\) is infinite.</p>
     </div>
     <div class="card amber" style="flex:0.9">
-      <p class="mini" style="color:#14203f">Below \(S_e\): free in the model, not in a cracked part. Measured sums: 0.7 to 2.2. Order matters.</p>
+      <p class="mini" style="color:#14203f"><b>How far to trust it</b></p>
+      <p class="mini" style="color:#14203f">Measured sums at failure: 0.7 to 2.2. Large cycles first do more harm. Plan inspection well inside the predicted life.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">In class on Friday, October 30, Miner's rule is worked on another duty cycle.</p>
-  <p class="sub" style="font-size:18px;margin-top:6px">For the Week 9 check-in, read this before Monday, October 26 at noon.</p>
+  <p class="sub" style="font-size:18px">In the L25 class meeting, Miner's rule is worked on another duty cycle.</p>
 </section>
 
 <div id="prog"></div>
