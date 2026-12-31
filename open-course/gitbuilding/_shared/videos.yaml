@@ -49,7 +49,7 @@ tutorials:
       title: "ME EN 372 Lab 2 (Chalk in Torsion): Ansys Walkthrough, Report, and Submission"
       channel: BYU Machine Design
       why: >-
-        Holden, one of the teaching assistants, does the whole lab in the
+        One of the course's teaching assistants does the whole lab in the
         order you will: the bar in SpaceClaim, the material, the mesh, the
         support and the moment, maximum shear against 16T/(pi d^3), the vector
         principal plot zoomed until the 45 degree arrows show (your report
@@ -60,18 +60,18 @@ tutorials:
   lab-05-mesh-convergence:
     hero:
       id: tsPnQYCChC4
-      title: "Lab 5 (Craig Test)"
+      title: "Lab 5: mesh convergence, the whole lab"
       channel: BYU Machine Design
       why: >-
-        The whole lab, done live by Holden, one of the teaching assistants:
+        The whole lab, done live by one of the course's teaching assistants:
         the notched rod with a Normal Stress scoped to the groove and Ansys's
         Convergence object at 2 %, landing on Kt = 2.32 against a chart read
         of about 2.2; then the perpendicular beams, where the same loop never
         settles at the sharp corner. The three screenshots you hand in are the
-        ones he asks for. Everything after the beams' convergence history is
+        ones the video asks for. Everything after the beams' convergence history is
         optional viewing.
 
-    # Instructor decision of 2026-09-26: Holden's walkthrough is the lab's one
+    # Instructor decision of 2026-09-26: the teaching assistant's walkthrough is the lab's one
     # video, and the sheet follows it (docs/fea/lab05-ta-test-run-transcript.md).
     # Retired from this page, still on the channel:
     #   fYIyv4c2A4M  Lab 5: Plotting peak stress against mesh refinement

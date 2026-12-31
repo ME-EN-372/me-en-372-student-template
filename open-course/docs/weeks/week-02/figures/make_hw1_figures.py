@@ -309,7 +309,7 @@ def mohr_circle(ax, sx, sy, txy, labels, fmt=".1f", unit="MPa"):
     toward +y, which turns the element counterclockwise), so the x-face point
     is plotted at (sx, -txy) and labeled "ccw" when txy > 0. `labels` gives
     each label's anchor: key -> (x, y, ha). The arc runs from the x-face
-    radius to sigma_1, with its arrowhead at sigma_1."""
+    radius to sigma_A, with its arrowhead at sigma_A."""
     C = (sx + sy) / 2
     R = float(np.hypot((sx - sy) / 2, txy))
     th = np.linspace(0, 2 * np.pi, 300)
@@ -338,10 +338,10 @@ def mohr_circle(ax, sx, sy, txy, labels, fmt=".1f", unit="MPa"):
     put("X", f"X ({num(sx)}, {num(abs(txy))} {xs})")
     put("Y", f"Y ({num(sy)}, {num(abs(txy))} {ys})")
     put("CR", f"C = {num(C)} {unit}\nR = {num(R)} {unit}")
-    put("s1", f"$σ_1$ = {num(C + R)}", REACT)
-    put("s2", f"$σ_2$ = {num(C - R)}", REACT)
+    put("s1", f"$σ_A$ = {num(C + R)}", REACT)
+    put("s2", f"$σ_B$ = {num(C - R)}", REACT)
     put("tmax", f"$τ_{{max}}$ = {num(R)}", REACT)
-    # angle on the circle from the x-face radius to sigma_1
+    # angle on the circle from the x-face radius to sigma_A
     ang = float(np.degrees(np.arctan2(xp[1], xp[0] - C)))   # negative: below
     ra = 1.25 * R
     ax.plot([xp[0], C + ra * 1.03 * np.cos(np.radians(ang))],
@@ -412,13 +412,13 @@ def sol_p2_fbd():
     for x, name, dx in [(0, "A", -0.2), (1.2, "B", -0.2), (3.0, "C", -0.2)]:
         ax.text(x + dx, 0.12, name, ha="center", va="bottom", color=INK,
                 fontweight="bold")
-    # reactions (results, red): A_y down, B_y up; A_x drawn as a component
+    # reactions (results, red): R_Ay down, R_B up; R_Ax drawn as a component
     # and labeled zero, because part (a) asks for both pin components
-    force(ax, (0, -0.72), (0, -0.12), "$A_y$ = 1050 N", color=REACT,
+    force(ax, (0, -0.72), (0, -0.12), "$R_{Ay}$ = 1050 N", color=REACT,
           dx=0.12, dy=-0.28, ha="left")
-    force(ax, (-0.04, -t / 2), (-0.62, -t / 2), "$A_x$ = 0", color=REACT,
+    force(ax, (-0.04, -t / 2), (-0.62, -t / 2), "$R_{Ax}$ = 0", color=REACT,
           dx=0.0, dy=-0.14, ha="center", va="top")
-    force(ax, (1.2, 0.72), (1.2, 0.05), "$B_y$ = 1750 N", color=REACT,
+    force(ax, (1.2, 0.72), (1.2, 0.05), "$R_B$ = 1750 N", color=REACT,
           dx=0.12, dy=0.35, ha="left")
     force(ax, (3.0, 0.02), (3.0, 0.72), "700 N", color=LOAD, dx=0.1,
           dy=-0.02, ha="left")
@@ -458,9 +458,9 @@ def sol_p3_elements():
 
     stress_element(ax2, 0, 0, 1.0, sx="", sy="", sx_out=True, sy_out=False,
                    angle=45, color=REACT)
-    ax2.text(0.75, 1.05, "$σ_1$ = +64.9 MPa", color=REACT, ha="left",
+    ax2.text(0.75, 1.05, "$σ_A$ = +64.9 MPa", color=REACT, ha="left",
              va="bottom", fontsize=FS - 1)
-    ax2.text(0.95, -1.05, "$σ_2$ = −64.9 MPa", color=REACT, ha="left",
+    ax2.text(0.95, -1.05, "$σ_B$ = −64.9 MPa", color=REACT, ha="left",
              va="top", fontsize=FS - 1)
     ax2.plot([0.45, 1.55], [0, 0], color=DIM, lw=0.9, ls=(0, (5, 3)))
     ax2.add_patch(Arc((0, 0), 2.6, 2.6, angle=0, theta1=0, theta2=45,
@@ -498,8 +498,8 @@ def sol_p4_element_and_mohr():
         "xlim": (-122, 180)})
 
     # principal element rotated 13.3 degrees counterclockwise
-    stress_element(ax2, 0, 0, 1.0, sx="$σ_1$ = 87.1 MPa",
-                   sy="$σ_2$ = −47.1 MPa", sx_out=True, sy_out=False,
+    stress_element(ax2, 0, 0, 1.0, sx="$σ_A$ = 87.1 MPa",
+                   sy="$σ_B$ = −47.1 MPa", sx_out=True, sy_out=False,
                    angle=13.3, color=REACT, sx_dxy=(0.10, 0.30))
     ax2.add_patch(Arc((0, 0), 2.76, 2.76, angle=0, theta1=0, theta2=13.3,
                       color=DIM, lw=1.2))

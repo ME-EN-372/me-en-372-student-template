@@ -7,15 +7,19 @@ preload.
 
 **What every problem must show (required).** A sketch, with a free-body diagram
 wherever there is a body to cut free; the governing equations written in
-symbols before numbers go in; the answer boxed, with units; and a one-line
-sanity check. **Problem 2 must be worked in the full structured format:**
-Given, Find, Sketch, Assumptions, Equations, Solve, Sanity check.
+symbols before numbers go in; the answer boxed, with units; a one-line sanity
+check; and a last line saying what you asked an AI tool and what you used from
+its answer, or "None." ([AI-use policy](../../course/ai-use-policy.md)).
+**Problem 2 must be worked in the full structured format:** Given, Find,
+Sketch, Assumptions, Equations, Solve, Sanity check.
 
-Every equation you need is in Shigley [§3-16, p. 144][S3-16],
-[§3-18, p. 146][S3-18], [§7-8, p. 418][S7-8], [§8-2, p. 438][S8-2] and
-[§8-8, p. 461][S8-8], and on the lecture pages for L29 to L31; the
-[notation page](../../course/notation.md) lists the symbols. Grading and
-corrections follow the [syllabus](../../course/syllabus.md).
+Every equation you need is in Shigley [§3-16, p. 144][S3-16], [§3-18, p.
+146][S3-18], [§7-8, p. 418][S7-8], [§8-2, p. 438][S8-2] and [§8-8, p.
+461][S8-8], and on the lecture pages for L29 to L31; the [notation
+page](../../course/notation.md) lists the symbols. The [homework grading
+rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
+checklist is scored; corrections to graded work are each instructor's policy,
+as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: Will every sprocket made to this drawing work? (30 points, about 25 minutes)
 

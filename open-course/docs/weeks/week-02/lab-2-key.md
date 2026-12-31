@@ -15,7 +15,7 @@ $T = 1$ N m, $E = 10$ GPa, $\nu = 0.24$.
 **Hand values.**
 
 1. $\tau_{\max} = \dfrac{16T}{\pi d^3} = \dfrac{16(1000\ \text{N mm})}{\pi (10\ \text{mm})^3} = 5.09\ \text{MPa}$
-2. Pure shear: $\sigma_1 = +5.09$ MPa and $\sigma_2 = -5.09$ MPa, on planes at
+2. Pure shear: $\sigma_A = +5.09$ MPa and $\sigma_B = -5.09$ MPa, on planes at
    $\pm 45$ degrees to the axis.
 3. $G = \dfrac{E}{2(1 + \nu)} = \dfrac{10\,000}{2(1.24)} = 4032\ \text{MPa}$,
    $J = \dfrac{\pi d^4}{32} = 981.7\ \text{mm}^4$, and

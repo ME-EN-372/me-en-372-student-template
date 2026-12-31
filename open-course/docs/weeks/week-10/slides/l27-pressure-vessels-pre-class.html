@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-deck="week10-l27">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L27 pre-class: pressure vessels, thin and thick walls</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.slider-row{display:grid;grid-template-columns:150px 1fr 44px 40px;align-items:center;gap:10px;font-size:18px;margin-top:6px}
+.slider-row input{width:100%}
+.slider-row b{text-align:right;font-variant-numeric:tabular-nums}
+.readout{border:2px solid var(--violet);background:var(--pale-violet);border-radius:12px;padding:11px 15px}
+.readout p{font-size:19px;line-height:1.55}
+.readout b{font-variant-numeric:tabular-nums}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Pressure vessels: thin walls, then a first look at thick ones</h1>
+  <p class="sub">ME EN 372, Lecture 27, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <rect x="40" y="40" width="300" height="100" rx="8" fill="#eef2f7" stroke="#14203f" stroke-width="5"/>
+    <ellipse cx="40" cy="90" rx="18" ry="50" fill="#c9d3e0" stroke="#14203f" stroke-width="5"/>
+    <path d="M60 90 H330" stroke="#b84f32" stroke-width="4" stroke-dasharray="14 8"/>
+    <g stroke="#166487" stroke-width="3"><path d="M190 88 V52"/><path d="M190 92 V128"/></g>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A burst steam pipe: the question">
+  <h2>Q: This steam pipe burst at 36 bar after erosion thinned its wall. Why did it tear the way it did?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l27-deck-pipe-burst.jpg" alt="A burst steel pipe bend: the wall has torn open and peeled back along the length of the pipe"></div>
+      <p class="credit">Photo: CEphoto, Uwe Aranas, <a href="https://commons.wikimedia.org/wiki/File:Pipe-burst-after-erosion-in-a-steam-pipeline-01.jpg">Pipe burst after erosion in a steam pipeline</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A 36 bar (3.6 MPa) steam line of 15Mo3 steel. Steam flow wore the inside of the bend thin until the wall gave way.</p></div>
+      <div class="q"><p><b>Q:</b> Along the length, or around the circumference: which way does a pressurized cylinder prefer to split, and why?</p></div>
+      <div class="frag a"><p>Along the length. Two free-body cuts show that the wall stress around the circumference is twice the stress along the axis.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="A soda can's wall">
+  <h2>A soda can's wall is a tenth of a millimeter thick</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d1d5db;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: engineerguy, <a href="https://youtu.be/hUhisi2FBuw?t=450">The Ingenious Design of the Aluminum Beverage Can</a>, 7:30 to 7:56.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Why is a sealed can stiff when an empty one crumples in your hand?</p></div>
+      <div class="frag a"><p>Pressure puts the wall in tension, and a thin wall in tension carries load like a chain. Empty, the wall buckles under the first squeeze.</p></div>
+      <div class="frag card"><p>Try it if a can is at hand: squeeze a sealed can gently, then open it and squeeze again.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Two free-body cuts">
+  <h2>Two free-body cuts of the same cylinder give both thin-wall stresses</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l27-deck-cuts-step1.png" alt="Half of the cylinder, cut along its length: pressure pushes the half outward and the tangential stress in the two cut walls holds it">
+        <img class="frag" data-step="2" src="../../../assets/figures/l27-deck-cuts-step2.png" alt="The cylinder cut across its length: pressure on the end cap is held by the longitudinal stress in the wall ring">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <p class="lead">Cut along a length \(l\): pressure on \(d_i l\), wall area \(2tl\)</p>
+        <div class="eq small">\(p\,d_i l = 2\,\sigma_t\,t l \;\Rightarrow\; \sigma_t = \dfrac{p\,d_i}{2t}\)</div>
+        <p class="gloss">\(\sigma_t\): tangential (hoop) stress. \(p\): internal pressure. \(d_i\): inside diameter. \(t\): wall thickness.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">Cut across: pressure on \(\pi d_i^2/4\), wall area \(\pi d_i t\)</p>
+        <div class="eq small">\(p\,\dfrac{\pi d_i^2}{4} = \sigma_l\,\pi d_i t \;\Rightarrow\; \sigma_l = \dfrac{p\,d_i}{4t}\)</div>
+        <p class="gloss">\(\sigma_l\): longitudinal stress, closed ends.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p>
+      </div>
+      <div class="frag callout" data-step="2"><p>With \(r_i = d_i/2\): \(\sigma_t = p\,r_i/t\) and \(\sigma_l = p\,r_i/(2t)\). The hoop stress is twice the longitudinal stress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Why cylinders split lengthwise">
+  <h2>The hoop stress is twice the longitudinal stress</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l27-deck-element-step1.png" alt="A wall element: the tangential stress around the circumference is twice the longitudinal stress along the axis">
+        <img class="frag" data-step="1" src="../../../assets/figures/l27-deck-element-step2.png" alt="The larger stress pulls the wall apart across a line that runs along the axis">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A crack opens across the larger stress. The hoop stress, \(\sigma_t = 2\sigma_l\), pulls the wall apart across a lengthwise line, so a burst cylinder splits lengthwise, as the steam pipe did.</p></div>
+      <div class="q"><p><b>Q:</b> Erosion wore the steam pipe's wall to half its thickness. What did that do to the hoop stress at the same 36 bar?</p></div>
+      <div class="frag a" data-step="1"><p>It doubled it: \(\sigma_t = p\,r_i/t\) grows as \(1/t\), while the pressure stayed the same.</p></div>
+      <p class="frag mini" data-step="1">The element's two stresses are already principal stresses: no shear acts on it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="The can's wall stress">
+  <h2>Q: At about 44 psi inside, is the can wall's hoop stress closer to 1 MPa, 10 MPa or 100 MPa?</h2>
+  <div class="body piece" data-piece="week10-l27-can">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <div class="media-card plain"><div class="build">
+          <img src="../../../assets/figures/l27-deck-can-step1.png" alt="A soda can with a wall element: tangential stress around the can, longitudinal stress along its axis">
+          <img class="frag" data-step="1" src="../../../assets/figures/l27-deck-can-step2.png" alt="Tangential stress 99 megapascals, longitudinal 49.5">
+        </div></div>
+        <p>With scripts on, this slide waits for your answer, then draws the can's two wall stresses and lets you change the pressure and the wall thickness.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A sealed soda can: \(p \approx 0.30\) MPa (about 44 psi) at room temperature, \(d_i = 66\) mm, \(t = 0.10\) mm.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma_t = \dfrac{p\,d_i}{2t} = \dfrac{0.30(66)}{2(0.10)} = 99\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_l = \dfrac{p\,d_i}{4t} = 49.5\ \text{MPa}\)</div>
+      </div>
+      <div class="frag a" data-step="1"><p>About 100 MPa. A modest pressure becomes a large stress because \(d_i/t = 660\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Predict the gauge reading">
+  <h2>Q: The can wall's stresses are 2 to 1. Are the strains its gauges read 2 to 1 too?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 380px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l27-deck-gauges.png"
+        alt="A can with one strain gauge wrapped around its circumference and one along its axis"></div>
+    </div>
+    <div class="col">
+      <div class="q"><p><b>Q:</b> Aluminum: \(E = 71.7\) GPa, \(\nu = 0.333\) (Shigley Table A-5). Does the hoop gauge read about (a) 231, (b) 1150, or (c) 1380 microstrain?</p></div>
+      <div class="frag eqblock">
+        <div class="eq small">\(\epsilon_t = \dfrac{\sigma_t - \nu\,\sigma_l}{E} = \dfrac{99 - 0.333(49.5)}{71\,700} = 1150 \times 10^{-6}\)</div>
+        <div class="eq small">\(\epsilon_l = \dfrac{\sigma_l - \nu\,\sigma_t}{E} = \dfrac{49.5 - 0.333(99)}{71\,700} = 231 \times 10^{-6}\)</div>
+        <p class="gloss">\(\epsilon_t\), \(\epsilon_l\): hoop and axial strain. \(E\): modulus of elasticity. \(\nu\): Poisson's ratio. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/136[data-uuid-05073590fdd842b5a7d846d6b4a0245b]!/4">Shigley Section 3-8, p. 112</a></p>
+      </div>
+      <div class="frag a"><p>(b), 1150. Answer (c) is \(\sigma_t/E\), which leaves out the Poisson contraction from \(\sigma_l\); (a) is the axial gauge. The strain ratio is 5 to 1, not 2 to 1: a gauge reads strain, and only the biaxial Hooke's law turns it back into stress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="When the thin-wall formulas hold">
+  <h2>The thin-wall formulas rest on two assumptions about the wall</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l27-deck-validity-step1.png" alt="How far p r i over t falls below the exact bore stress, against r i over t">
+        <img class="frag" data-step="1" src="../../../assets/figures/l27-deck-validity-step2.png" alt="The line r i over t equals 10">
+        <img class="frag" data-step="2" src="../../../assets/figures/l27-deck-validity-step3.png" alt="At r i over t of 10 the average thin-wall formula is 5.0 percent low">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The formulas assume the stress is uniform through the wall and the radial stress is negligible. When is that fair?</p></div>
+      <div class="frag a" data-step="1"><p>When the wall is thin. This course takes that as \(r_i/t \ge 10\), a wall about one-tenth of the radius or less; Shigley's guideline is stricter, about one-twentieth. Then the radial stress is small next to the tangential stress.</p></div>
+      <div class="frag card" data-step="2"><p>At \(r_i/t = 10\), the average formula, \(p\,d_i/(2t) = p\,r_i/t\), is 5.0 percent below the exact bore stress, and the mean-diameter formula, \(p\,(d_i + t)/(2t)\), is within 0.3 percent. At 20 the average formula is 2.5 percent low. The can, at \(r_i/t = 330\), is far inside the rule.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Work your own steam line">
+  <h2>Q: On your own steam line, what is the hoop stress, and what stress pulls the marked weld apart?</h2>
+  <div class="body piece" data-piece="week10-l27-pipe">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l27-deck-cuts-step1.png" alt="Half of a cylinder, cut along its length: pressure pushes the half outward and the tangential stress in the two cut walls holds it">
+        <p>With scripts on, this slide gives you a welded steam pipe with your own numbers, checks your hoop stress and the stress across one of its welds, and gives a hint aimed at the step that went wrong.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Work it on paper: check that the wall is thin, find the hoop stress, then the stress across the weld in red.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>Convert the pressure to MPa (1 bar = 0.1 MPa), check \(r_i/t \ge 10\), then \(\sigma_t = p\,d_i/(2t)\). A seam along the pipe is pulled apart by \(\sigma_t\); a girth weld by \(\sigma_l = \sigma_t/2\). The worked solution uses your numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="A thick wall">
+  <h2>In a thick wall both stresses vary with radius, and both are largest at the bore</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l27-deck-thick-step1.png" alt="A hydraulic cylinder wall from 25 to 35 millimeters radius, above empty stress axes">
+        <img class="frag" data-step="1" src="../../../assets/figures/l27-deck-thick-step2.png" alt="The tangential stress, largest at the bore">
+        <img class="frag" data-step="2" src="../../../assets/figures/l27-deck-thick-step3.png" alt="The radial stress, minus the pressure at the bore and zero outside">
+        <img class="frag" data-step="4" src="../../../assets/figures/l27-deck-thick-step4.png" alt="The average thin-wall formula's estimate, a flat line below the bore value">
+        <img class="frag" data-step="5" src="../../../assets/figures/l27-deck-thick-step5.png" alt="61.7 megapascals at the bore against 50 from the average thin-wall formula">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A hydraulic cylinder: \(r_i = 25\) mm, \(r_o = 35\) mm, \(p_i = 20\) MPa, \(p_o = 0\). So \(r_i/t = 2.5\).</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma_t = \dfrac{p_i r_i^2}{r_o^2 - r_i^2}\left(1 + \dfrac{r_o^2}{r^2}\right)\)</div>
+        <div class="eq small">\(\sigma_r = \dfrac{p_i r_i^2}{r_o^2 - r_i^2}\left(1 - \dfrac{r_o^2}{r^2}\right)\)</div>
+        <p class="gloss">\(r\): radius of the point. \(r_i\), \(r_o\): inner and outer radii. \(\sigma_r\): radial stress. Internal pressure only. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Shigley Section 3-14, p. 138</a></p>
+      </div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> Does \(p\,d_i/(2t)\), the average thin-wall formula, guess the bore stress too high or too low?</p></div>
+      <div class="frag a" data-step="4"><p>Too low: 50 MPa against 61.7 MPa at the bore, 19 percent. The bore, the one surface you cannot inspect, carries the largest stresses.</p></div>
+      <p class="frag mini" data-step="5">The mean-diameter formula, \(p\,(d_i + t)/(2t)\), gives 60.0 MPa, 2.7 percent low, but neither formula shows the radial stress, \(-20\) MPa at the bore. Lecture 28 derives these equations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Hand calculation against finite elements">
+  <h2>For the project, explain the gap between your hand calculation and your finite element result</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l27-deck-reconcile-step1.png" alt="The hand calculation with the average thin-wall formula, 50 megapascals">
+        <img class="frag" data-step="1" src="../../../assets/figures/l27-deck-reconcile-step2.png" alt="The exact bore stress, 61.7 megapascals">
+        <img class="frag" data-step="2" src="../../../assets/figures/l27-deck-reconcile-step3.png" alt="A 19 percent gap, explained by r i over t of 2.5">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> A finite element analysis (FEA) of this cylinder reports 61.7 MPa at the bore; the hand calculation said 50. Is the analysis wrong?</p></div>
+      <div class="frag a" data-step="2"><p>No: the gap has a named cause. The hand calculation used the average thin-wall formula, \(p\,d_i/(2t)\), at \(r_i/t = 2.5\), outside its range.</p></div>
+      <div class="frag callout" data-step="2"><p>In the <a href="../../../project/index.html">project</a>, explain each gap between your hand calculations and finite element results: an explained 20 percent gap tells a reader more than an unexplained 2 percent match.</p></div>
+      <p class="frag mini" data-step="2">Name a mechanism for each gap: a theory outside its range, a stress concentration the hand calculation left out, or a mesh singularity at a sharp corner.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 3-14 covers thin and thick cylinders in four pages</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Stresses in pressurized cylinders</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Section 3-14, pp. 138 to 141</a>: thick-walled and thin-walled cylinders.</div>
+      <div class="card violet reading"><b>Biaxial Hooke's law, for the strain gauge</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/136[data-uuid-05073590fdd842b5a7d846d6b4a0245b]!/4">Section 3-8, p. 112</a>.</div>
+      <div class="card amber reading"><b>Distortion energy, for the yield check in Lecture 28</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Section 5-5, p. 261</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Hoop stress is twice the longitudinal stress, until the wall is thick</h1>
+  <div style="display:flex;gap:13px;margin-top:22px;max-width:1180px">
+    <div class="card blue" style="flex:1">
+      <div class="eq small" style="margin-bottom:10px">\(\sigma_t = \dfrac{p\,d_i}{2t}\)</div>
+      <div class="eq small">\(\sigma_l = \dfrac{p\,d_i}{4t}\)</div>
+      <p class="mini">Thin wall, closed ends, \(r_i/t \ge 10\), away from the ends. \(\sigma_t = 2\sigma_l\): cylinders split lengthwise.</p>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="eq small">\((\sigma_t)_{\max} = \dfrac{p\,(d_i + t)}{2t}\)</div>
+      <p class="mini">The peak hoop stress of a thin wall: the average formula with the mean diameter.</p>
+    </div>
+    <div class="card violet" style="flex:1">
+      <div class="eq small">\(\epsilon_t = \dfrac{\sigma_t - \nu\,\sigma_l}{E}\)</div>
+      <p class="mini">What a hoop gauge reads, elastic, radial stress neglected. The stress ratio 2 to 1 is a strain ratio of 5 to 1 for aluminum.</p>
+    </div>
+    <div class="card amber" style="flex:1.2">
+      <div class="eq small">\(\sigma_t = \dfrac{p_i r_i^2}{r_o^2 - r_i^2}\left(1 + \dfrac{r_o^2}{r^2}\right)\)</div>
+      <p class="mini">Thick wall, internal pressure only: largest at the bore, \(r = r_i\), where \(\sigma_r = -p_i\).</p>
+    </div>
+  </div>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week10-pieces.js"></script>
+</body>
+</html>

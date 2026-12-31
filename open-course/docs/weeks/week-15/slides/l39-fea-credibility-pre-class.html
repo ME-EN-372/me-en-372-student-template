@@ -236,7 +236,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Each mesh halves the element size near the hole. At which mesh has \(K_t\) stopped changing?</p></div>
-      <p class="gloss">\(K_t = \sigma_{\max}/\sigma_{\text{nom}}\), with \(\sigma_{\text{nom}}\) on the net section, as the charts of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Shigley Table A-15, p. 1060</a>, define it.</p>
+      <p class="gloss">\(K_t = \sigma_{\max}/\sigma_0\), with \(\sigma_0\) on the net section, as the charts of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Shigley Table A-15, p. 1060</a>, define it.</p>
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(\dfrac{|f_{i+1} - f_i|}{|f_{i+1}|} &lt; 0.02\)</div>
         <p class="gloss">\(f_i\): the quantity from mesh \(i\). \(f_{i+1}\): the same quantity from the next, finer mesh.</p>
@@ -322,7 +322,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></p>
       </div>
       <div class="frag a" data-step="2"><p>The mesh gives 100.0 MPa. The cantilever of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Shigley Table A-9, p. 1047</a>, \(y = Fl^3/(3EI)\) with \(E = 207\) GPa for steel, brackets the tip too: 0.33 mm with \(l\) from the corner, 0.49 mm with \(l\) from the wall, and the model's 0.414 mm between.</p></div>
-      <div class="frag card" data-step="3"><p>Every hand method from this semester doubles as an independent check: reactions against \(\sum F = 0\) and \(\sum M = 0\), \(P/A\), \(Mc/I\) and \(Tr/J\) away from features, \(K_t\sigma_{\text{nom}}\) at a fillet, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9</a> for deflection, Euler or Johnson for a buckling load.</p></div>
+      <div class="frag card" data-step="3"><p>Every hand method from this semester doubles as an independent check: reactions against \(\sum F = 0\) and \(\sum M = 0\), \(P/A\), \(Mc/I\) and \(Tr/J\) away from features, \(K_t\sigma_0\) at a fillet, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]">Table A-9</a> for deflection, Euler or Johnson for a buckling load.</p></div>
     </div>
   </div>
 </section>
@@ -400,7 +400,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       <div class="q"><p><b>Q:</b> Who owns a finite element result: the software or the engineer?</p></div>
       <div class="frag" style="display:flex;flex-direction:column;gap:6px">
         <div class="media-card dark" style="flex:0 0 auto">
-          <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+          <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d1d5db;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
         </div>
         <p class="credit">Clip: The Efficient Engineer, <a href="https://youtu.be/GHjopp47vvQ?t=963">Understanding the Finite Element Method</a>, 16:03 to 16:22.</p>
       </div>

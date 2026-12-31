@@ -138,8 +138,8 @@ s1, s2_ = C + R, C - R
 phi = 0.5 * math.degrees(math.atan2(2 * txy, sx - sy))
 check("P3 center C (MPa)", KEY, r"= \dfrac{80 + (-40)}{2} = 20\ \text{MPa}$", 20, C, 0)
 check("P3 radius R (MPa)", KEY, r"= \sqrt{60^2 + 30^2} = 67.1\ \text{MPa}$", 67.1, R, 1)
-check("P3 sigma_1 (MPa)", KEY, r"$\sigma_1 = C + R = 87.1\ \text{MPa}$", 87.1, s1, 1)
-check("P3 sigma_2 (MPa)", KEY, r"$\sigma_2 = C - R = -47.1\ \text{MPa}$", -47.1, s2_, 1)
+check("P3 sigma_1 (MPa)", KEY, r"$\sigma_A = C + R = 87.1\ \text{MPa}$", 87.1, s1, 1)
+check("P3 sigma_2 (MPa)", KEY, r"$\sigma_B = C - R = -47.1\ \text{MPa}$", -47.1, s2_, 1)
 check("P3 phi_p (deg)", KEY, r"so $2\phi_p = 26.6°$ and $\phi_p = 13.3°$", 13.3, phi, 1)
 check("P3 crack line (deg from x)", KEY, r"$13.3° + 90° = 103.3°$ from $x$", 103.3, phi + 90, 1)
 eig = np.linalg.eigvalsh(np.array([[sx, txy], [txy, sy]]))
@@ -154,8 +154,8 @@ xB, xC, Fd = 1.2, 3.0, 700.0
 By = Fd * xC / xB
 Ay = Fd - By
 MBd = Ay * xB
-check("P4 B_y (N)", KEY, "$B_y = 1750$ N up", 1750, By, 0)
-check("P4 A_y (N)", KEY, "so $A_y = -1050$ N", -1050, Ay, 0)
+check("P4 R_B (N)", KEY, "$R_B = 1750$ N up", 1750, By, 0)
+check("P4 R_Ay (N)", KEY, "so $R_{Ay} = -1050$ N", -1050, Ay, 0)
 check("P4 M at B (N m)", KEY, r"= -1260\ \text{N m}$;", -1260, MBd, 0)
 second("P4 moments about B balance (N m)", -Ay * xB - Fd * (xC - xB), 0.0, 1e-9)
 second("P4 closure at the tip (N m)", MBd + (Ay + By) * (xC - xB), 0.0, 1e-9)

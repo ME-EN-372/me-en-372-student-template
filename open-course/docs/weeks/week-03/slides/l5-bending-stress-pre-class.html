@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-deck="week03-l5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5 pre-class: bending stress</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+.build video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#121827}
+.build video.frag{transform:none}
+.media-card.dark .build img{background:#121827}
+.widget{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#fff}
+.widget svg{width:100%;flex:1;min-height:0}
+.sliderrow{display:flex;align-items:center;gap:14px;font-size:19px}
+.sliderrow label{min-width:5.5em}
+.sliderrow input[type=range]{flex:1;accent-color:#7252a6;height:26px}
+.sliderrow output{font-size:20px;font-weight:700;min-width:4.2em;font-variant-numeric:tabular-nums}
+.readout{font-size:19px;line-height:1.35;min-height:2.7em}
+.hullfig{display:block;width:100%;margin-top:8px}
+/* Page view (phones, and scripts off): the resize-the-section widget keeps its shape. */
+:is(html:not(.deck-js), html.deck-pages) .widget svg{flex:none;height:auto}
+/* Interactive pieces: a long line of feedback pushes the rows below it down instead of running under them. */
+.piece .slot>:not(svg){flex-shrink:0}
+</style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Bending stress: find the section where \(M/Z\) peaks, then its farthest fiber</h1>
+  <p class="sub">ME EN 372, Lecture 5, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M20 60 Q140 110 260 60" fill="none" stroke="#14203f" stroke-width="30" stroke-linecap="butt" opacity=".18"/>
+    <path d="M20 60 Q140 110 260 60" fill="none" stroke="#14203f" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M320 30 V130" stroke="#14203f" stroke-width="3"/>
+    <path d="M320 30 L290 30 L350 130 L320 130" fill="none" stroke="#14203f" stroke-width="2"/>
+    <g stroke="#166487" stroke-width="3"><path d="M320 42 H298"/><path d="M320 58 H308"/></g>
+    <g stroke="#b84f32" stroke-width="3"><path d="M320 102 H333"/><path d="M320 118 H343"/></g>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A pump handle: the question">
+  <h2>Q: This cast iron pump handle is a T. Should its flange be on top, as drawn, or underneath?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l5-ex1-pump-handle.png"
+        alt="CAD model of a cast iron pitcher pump on a post, with its T-section handle pinned to the pump head at a fulcrum; the plunger rod hangs from a pin just in front of the fulcrum and the hand pushes down at the far end of the handle"></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The hand pushes down at the end of the handle, and the handle pivots on a pin at the pump head. Gray cast iron breaks at about 140 MPa in tension but carries 560 MPa in compression.</p></div>
+      <div class="q"><p><b>Q:</b> Flange on top or flange underneath: which way up gives the larger factor of safety against fracture? Pick one before advancing.</p></div>
+      <div class="frag a"><p>Flange on top, with about twice the factor of safety of the handle turned over. The slides that follow build the two tools that show why: the neutral axis and the farthest fiber.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Plane sections stay plane">
+  <h2>Cross sections stay flat, so a fiber's strain grows in proportion to its distance from the neutral axis</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l5-deck-plane-step1.png" alt="A straight piece of beam with two neighboring cross sections drawn across it, the neutral axis dashed along its middle, and a fiber at height y above the neutral axis">
+        <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-plane-step2.png" alt="The piece bent so it sags: the two cross sections stay straight and turn about the center of curvature O above the beam, radius rho, angle d theta between them">
+        <img class="frag" data-step="2" src="../../../assets/figures/l5-deck-plane-step3.png" alt="The neutral axis between the sections keeps its length rho d theta; the fiber at height y is shorter, (rho minus y) d theta">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Bending theory assumes that plane cross sections of a beam remain plane as it bends: lines drawn across a bent rubber eraser stay straight and only tilt.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></p></div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">Between the two sections:</p>
+        <div class="eq small">\(\text{neutral axis: } \rho\,d\theta, \qquad \text{fiber at } y\text{: } (\rho - y)\,d\theta\)</div>
+        <p class="gloss">\(\rho\): radius of curvature of the neutral axis. \(d\theta\): angle between the two sections. \(y\): distance from the neutral axis, positive upward.</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq">\(\epsilon_x = \dfrac{(\rho - y)\,d\theta - \rho\,d\theta}{\rho\,d\theta} = -\dfrac{y}{\rho}\)</div>
+        <p class="gloss">\(\epsilon_x\): normal strain along the beam. Negative above the axis: under a sagging moment the top shortens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="The neutral axis and sigma = -My/I">
+  <h2>A force balance on the section places the neutral axis, and a moment balance gives <span style="white-space:nowrap">\(\sigma_x = -My/I\)</span></h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l5-deck-centroid-step1.png" alt="A T-shaped cross section with a thin strip of area dA in its flange, at height y above a dashed neutral axis">
+        <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-centroid-step2.png" alt="Beside the section, the stress grows linearly from the neutral axis: pushes above it, pulls below it">
+        <img class="frag" data-step="2" src="../../../assets/figures/l5-deck-centroid-step3.png" alt="The neutral axis runs through the centroid, above mid-height, so the top fiber sits closer to it than the bottom fiber">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(\sigma_x = E\epsilon_x = -\dfrac{E}{\rho}\,y\)</div>
+        <p class="gloss">\(E\): modulus of elasticity, while the material stays linear elastic. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/136[data-uuid-05073590fdd842b5a7d846d6b4a0245b]!/4">Shigley Section 3-8, p. 112</a></span></p>
+      </div>
+      <div class="q"><p><b>Q:</b> This T has its flange on top. Is the neutral axis at mid-height?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\displaystyle\int \sigma_x\,dA = -\frac{E}{\rho}\int y\,dA = 0\)</div>
+        <p class="gloss">Bending alone carries no net axial force, and \(\int y\,dA = 0\) only about an axis through the centroid.</p>
+      </div>
+      <div class="frag a" data-step="2"><p>No. It runs through the centroid, which the flange pulls above mid-height, so the top fiber is closer to it than the bottom fiber.</p></div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(M = \dfrac{E}{\rho}\displaystyle\int y^2\,dA = \dfrac{EI}{\rho} \;\Rightarrow\; \sigma_x = -\dfrac{My}{I}\)</div>
+        <p class="gloss">\(M\): bending moment, positive when it sags the part. \(I = \int y^2\,dA\): second moment of area about the neutral axis, mm⁴. \(E\) drops out. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Largest at the farthest fiber">
+  <h2>Bending stress is zero at the neutral axis and largest at the farthest fiber: <span style="white-space:nowrap">\(\sigma_{\max} = M/Z\)</span></h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l5-deck-profile-step1.png" alt="A short piece of beam bent into a sag by moments M at its ends">
+        <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-profile-step2.png" alt="The stress across its depth: compression at the top, zero at the neutral axis, tension at the bottom, largest at the distance c from the axis">
+        <img class="frag" data-step="3" src="../../../assets/figures/l5-deck-profile-step3.png" alt="Below it, a hogging piece: the profile flips, tension at the top and compression at the bottom">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Under a sagging moment, which face is in tension, and which is in compression?</p></div>
+      <div class="frag a" data-step="1"><p>The bottom face is in tension and the top in compression. On each side the stress is largest at the farthest fiber, a distance \(c\) from the neutral axis.</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(\sigma_{\max} = \dfrac{Mc}{I} = \dfrac{M}{Z}, \quad Z = \dfrac{I}{c}\)</div>
+        <p class="gloss">\(Z\): section modulus, mm³, which depends only on the shape. Rectangle \(bh^2/6\), with \(h\) the depth in the direction of the load; solid round \(\pi d^3/32\). <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></span></p>
+      </div>
+      <div class="frag card" data-step="3"><p>A hogging moment, \(M &lt; 0\), puts the top in tension. If the section is not symmetric about the neutral axis, the two faces carry different stresses: check both.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Resize the section yourself">
+  <h2>Resize the section yourself: widening and deepening both lower the bending stress, but not by the same amount</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="card widget">
+        <svg id="secsvg" viewBox="0 0 640 350" aria-label="The cross section drawn to scale with the bending stress across its depth">
+          <line x1="30" y1="175" x2="430" y2="175" stroke="#b9bfcc" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <rect id="secrect" x="0" y="0" width="10" height="10" fill="#e8d9b8" stroke="#14203f" stroke-width="2.5"/>
+          <line id="profline" x1="410" y1="0" x2="410" y2="0" stroke="#14203f" stroke-width="2"/>
+          <polygon id="proftop" points="" fill="#b84f32" fill-opacity=".22" stroke="#b84f32" stroke-width="2"/>
+          <polygon id="profbot" points="" fill="#166487" fill-opacity=".22" stroke="#166487" stroke-width="2"/>
+          <text id="toplab" x="0" y="0" font-size="17" fill="#b84f32">tension</text>
+          <text id="botlab" x="0" y="0" font-size="17" fill="#166487">compression</text>
+        </svg>
+        <div class="sliderrow">
+          <label for="bslide">Width \(b\)</label>
+          <input id="bslide" type="range" min="25" max="200" step="5" value="50">
+          <output id="bval">50 mm</output>
+        </div>
+        <div class="sliderrow">
+          <label for="hslide">Depth \(h\)</label>
+          <input id="hslide" type="range" min="25" max="300" step="5" value="100">
+          <output id="hval">100 mm</output>
+        </div>
+        <p class="readout" id="secread"></p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A rectangular bar under a hogging moment of <span style="white-space:nowrap">\(8\ \text{kN}\cdot\text{m}\)</span>, so its top is in tension. The section is drawn to scale.</p></div>
+      <div class="q"><p><b>Q:</b> From 50 by 100 mm, which lowers the stress more: doubling the width or doubling the depth? Try both.</p></div>
+      <div class="frag a"><p>Doubling the depth: 24 MPa, against 48 MPa for doubling the width. Width enters \(Z = bh^2/6\) once and depth squared.</p></div>
+      <div class="frag q"><p><b>Q:</b> At 50 mm wide, how deep must the bar be to bring the stress down to 60 MPa?</p></div>
+      <div class="frag a"><p>\(h = \sqrt{6M/(b\,\sigma)} = \sqrt{6(8 \times 10^{6})/(50 \times 60)} = 126.5\ \text{mm}\), so 127 mm, which gives 59.5 MPa. On the slider, 125 mm gives 61.4 MPa and 130 mm gives 56.8 MPa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="A ruler at your desk">
+  <h2>Q: Bend a ruler flat, then on edge, with the same push. How much lower is the stress on edge?</h2>
+  <div class="body piece" data-piece="week03-l5-ruler">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <div class="media-card plain"><div class="build">
+          <img src="../../../assets/figures/l5-deck-ruler-step1.png" alt="The cross section of a 30 by 3 millimeter ruler, flat and on edge, bending about a horizontal axis in both, with the 30 millimeter width and 3 millimeter thickness marked">
+          <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-ruler-step2.png" alt="Flat, Z is 45 cubic millimeters; on edge, 450">
+        </div></div>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Try it with a plastic ruler: hold the ends and bend it flat, then turn it on edge and push the same way. A 30 cm ruler is about 30 mm wide and 3 mm thick; measure yours.</p></div>
+      <div class="q"><p><b>Q:</b> For the same bending moment, how many times lower is the peak stress on edge? Estimate before advancing.</p></div>
+      <div class="frag a" data-step="1"><p>Ten times. Flat, \(Z = 30(3)^2/6 = 45\ \text{mm}^3\); on edge, \(Z = 3(30)^2/6 = 450\ \text{mm}^3\).</p></div>
+      <div class="frag card" data-step="2"><p>\(I = bh^3/12\) grows by \((30/3)^2 = 100\), which is why the ruler hardly bends on edge. Push hard and it kinks sideways instead: the sidewise buckling that the bending formula assumes away.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-menu="Work your own bar">
+  <h2>Q: Your own bar carries a bending moment. How large is its peak bending stress, and which face is in tension?</h2>
+  <div class="body piece" data-piece="week03-l5-bar">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l5-deck-profile-step2.png" alt="The bending stress across a beam's depth: compression at the top, zero at the neutral axis, tension at the bottom, largest at the distance c from the axis">
+        <p>With scripts on, this slide gives you a bar, its supports and its moment, numbered by your problem number, checks your peak stress and the face in tension, and gives a hint aimed at the step that went wrong.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Work it on paper, then enter the peak bending stress in MPa and choose the face in tension.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>\(\sigma_{\max} = M/Z\) with \(Z = bh^2/6\). \(M\): the size of the bending moment. \(b\): the width. \(h\): the depth in the direction of the load. With \(M\) in N·mm and \(b\), \(h\) in mm the stress comes out in MPa. A cantilever pushed down at its tip hogs, with its top in tension; a bar on two supports pushed down between them sags, with its bottom in tension. The worked solution uses your numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Which section is critical">
+  <h2>A part breaks at the section where \(M/Z\) peaks, on the face in tension, not necessarily under the load</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l5-deck-strips-step1.png" alt="Three wooden strips: simply supported with a load at midspan, simply supported with a load at a third of the span, and a cantilever with a load at the tip">
+        <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-strips-step2.png" alt="Their moment diagrams, drawn to one scale: peaks under the load for the two simply supported strips, and a larger peak at the clamp for the cantilever">
+        <img class="frag" data-step="2" src="../../../assets/figures/l5-deck-strips-step3.png" alt="Each strip breaks at its peak moment: under the load, on the bottom face, for the first two; at the clamp, on the top face, for the cantilever">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Clamp one end of a strip and push down on its free tip. Where does it break?</p></div>
+      <div class="frag a" data-step="2"><p>At the clamp, on the top face. The moment is largest there, \(Fl\), and a cantilever pushed down at its tip hogs, so the top is in tension.</p></div>
+      <div class="frag card" data-step="3"><p>These strips have one section all along, so the critical section is where \(|M|\) peaks. A machine part changes section: a step, a boss, a hole. Then compare \(M/Z\) on each side of every change.</p></div>
+      <div class="frag card violet" data-step="3"><p>On the critical section, the critical point is the farthest fiber. The material decides which face matters: steel is about as strong in compression as in tension; gray cast iron is much weaker in tension.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="The pump handle worked">
+  <h2>Flange on top, the critical point is the flange face where the T meets the boss: <span style="white-space:nowrap">\(n = 5.9\)</span></h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain" style="flex:0 0 165px"><img class="media" src="../../../assets/figures/l5-ex1-section.png"
+        alt="The T-section with its centroid 10.86 mm below the flange face, and the bending stress across the depth for the hogging moment: 23.6 MPa tension at the flange face and 45.9 MPa compression at the stem tip, beside the same section turned over"></div>
+      <div style="display:flex;gap:22px;flex:1;min-height:0">
+        <div class="col">
+          <div class="card"><p>The T: a flange 32 by 8 mm on a stem 8 by 24 mm. It starts at the end of the cast boss, 560 mm from the hand's 150 N push.</p></div>
+          <div class="eqblock">
+            <div class="eq small">\(M = -(150)(560) = -84\,000\ \text{N}\cdot\text{mm}\)</div>
+            <p class="gloss">\(M\) is larger at the fulcrum, but the boss there is far larger than the T. \(M &lt; 0\): the top is in tension.</p>
+          </div>
+          <div class="frag eqblock" data-step="1">
+            <div class="eq small">\(\bar{y} = \dfrac{256(4) + 192(20)}{448} = 10.86\ \text{mm}, \quad I = 38\,670\ \text{mm}^4\)</div>
+            <p class="gloss">\(\bar{y}\): centroid, down from the flange face. \(I\) by the parallel-axis theorem, rectangle by rectangle.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="frag eqblock" data-step="2">
+            <div class="eq small">\(\sigma_{\text{flange}} = 84\,000(10.86)/38\,670 = 23.6\ \text{MPa}\)</div>
+            <div class="eq small">\(\sigma_{\text{stem}} = 84\,000(21.14)/38\,670 = 45.9\ \text{MPa}\)</div>
+          </div>
+          <div class="frag a" data-step="3"><p>Flange on top, the flange face pulls: \(n = 140/23.6 = 5.9\); the stem tip pushes: \(n = 560/45.9 = 12\). Turned over, the stem tip pulls: \(n = 140/45.9 = 3.0\).</p></div>
+          <div class="frag q" data-step="4"><p><b>Q:</b> The T meets the boss at an abrupt change of section, so 23.6 MPa is a nominal stress. Why is no \(K_t\) applied to it?</p></div>
+          <div class="frag a" data-step="5"><p>Gray cast iron's graphite flakes already act as notches in its tensile test, so the 140 MPa includes their effect. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">Shigley Section 5-2, p. 257</a></span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="A hand-truck axle">
+  <h2>Q: The moment in a hand-truck axle peaks between the frame brackets. Is that where its stress peaks?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l5-ex2-hand-truck-axle.png" alt="CAD model of a hand truck's axle assembly: two wheels on a stepped steel axle, with the frame's two axle brackets bearing on the axle inboard of the wheels">
+        <img class="frag" data-step="1" src="../../../assets/figures/l5-ex2-axle-stress.png" alt="Bending moment along the axle, rising from zero at each wheel to 108 N m at the brackets and constant between them; below it the bending stress M/Z, which rises to 126.8 MPa at each step on the 15 mm diameter, drops where the diameter grows to 22 mm, and reaches 103.3 MPa between the brackets">
+      </div></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Each wheel pushes up 1.2 kN. The brackets sit 90 mm inboard of the wheel centers. The axle is 22 mm across between two steps and 15 mm through each hub; each step is 35 mm from a wheel center.</p></div>
+      <div class="q"><p><b>Q:</b> Between the brackets, or at a step? Decide before advancing.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma = \dfrac{M}{Z} = \dfrac{32M}{\pi d^3}\)</div>
+        <div class="eq small">\(\sigma_{\text{mid}} = 32(108\,000)/[\pi (22)^3] = 103.3\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_{\text{step}} = 32(42\,000)/[\pi (15)^3] = 126.8\ \text{MPa}\)</div>
+        <p class="gloss">\(M = 1.2(90) = 108\ \text{N}\cdot\text{m}\) between the brackets and \(1.2(35) = 42\ \text{N}\cdot\text{m}\) at a step, in N·mm above.</p>
+      </div>
+      <div class="frag a" data-step="2"><p>At each step, on the bottom fiber of the 15 mm end. The moment there is 39 percent of the peak, but \(Z\) goes with \(d^3\), and \((22/15)^3 = 3.2\). The 126.8 MPa is nominal: the step's fillet raises the local peak above it, which is L7.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Case: a tanker's hull">
+  <h2>Q: A tanker's hull is a beam. Tied up in calm water, which part of it was in tension?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l5-deck-schenectady.jpg" alt="The tanker Schenectady at its fitting-out pier, cracked through the deck and down the sides just aft of its bridge, its bow and stern settled lower than the middle"></div>
+      <p class="credit">Photo: United States government, <a href="https://commons.wikimedia.org/wiki/File:TankerSchenectady.jpg">TankerSchenectady.jpg</a>, public domain, Wikimedia Commons. Deck stress: Navy Board of Investigation, <a href="https://archive.org/details/DTIC_AD0636332">Design and Methods of Construction of Welded Steel Merchant Vessels</a>, 1946, Figure 1.29.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The T2 tanker <i>Schenectady</i>, new, at its fitting-out pier in Portland, Oregon, in 1943. The hull was hogging: bending with its middle up and its ends down.</p></div>
+      <div class="q"><p><b>Q:</b> Deck or bottom: which was in tension?</p></div>
+      <div class="frag a"><p>The deck. Hogging is a negative \(M\), so the fibers above the neutral axis stretch, and the deck is the fiber farthest above it. The Board of Investigation computed 9,900 psi (68 MPa) of tension in the deck. The hull cracked across the deck and down both sides.</p>
+        <img class="hullfig" src="../../../assets/figures/l5-deck-hull.png" alt="The hull drawn as a hogging beam: the deck in tension, the bottom in compression"></div>
+      <p class="frag mini">Why 68 MPa broke new steel comes up in Week 7, with brittle failure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 3-10 holds the bending formula, its assumptions and two worked examples</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Required: normal stresses for beams in bending</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, pp. 114 to 118</a>: the assumptions, the bending stress and the section modulus, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/28[data-uuid-2e03b7ce21b8452da29ad7847b3fa62d]/4/2[data-uuid-8ceabc0f1f054df992254166aa893e40]/4/1:21[cco%2Crdi]">Figure 3-18, p. 114</a>, the bending stress drawn zero at the neutral axis and largest at the surfaces.</div>
+      <div class="card violet reading"><b>Optional: worked examples</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/42[data-uuid-bc96f85f165e4767aae599bcf7b98691]/2[data-uuid-84603d68c9354afaa27c4b5aa8fc0b39]/1:9[e%203%2C%E2%80%937]">Example 3-7, p. 115</a>, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/44[data-uuid-4354706c12a7446a9202e2f9fef3caa5]/16[data-uuid-47e954709ee34be58e12560b34000c30]/2[data-uuid-82cf05c33c67470d99b5a5bae1c85b01]/1:9[e%203%2C%E2%80%938]">Example 3-8, p. 117</a>.</div>
+      <div class="card amber reading"><b>Optional: strain and curvature</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/136[data-uuid-05073590fdd842b5a7d846d6b4a0245b]!/4">Section 3-8, p. 112</a>, elastic strain; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4">Section 4-3, p. 182</a>, deflection due to bending, where \(1/\rho = M/EI\) returns in Week 5.</div>
+      <div class="card reading"><b>Next: L6</b><br>
+        Transverse shear stress, largest at the neutral axis, where the bending stress is zero (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>).</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Find the section where \(M/Z\) peaks, then the farthest fiber on the side that fails first</h1>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
+    <div class="card blue" style="flex:1">
+      <div class="eq">\(\sigma_x = -\dfrac{My}{I}\)</div>
+      <p class="mini">Bending stress at height \(y\) from the neutral axis, which runs through the centroid. For a straight part of one linear elastic material, loaded in a plane of symmetry of its section. Shigley Section 3-10.</p>
+    </div>
+    <div class="card green" style="flex:1">
+      <div class="eq">\(\sigma_{\max} = \dfrac{Mc}{I} = \dfrac{M}{Z}\)</div>
+      <p class="mini">The largest stress on a section, at distance \(c\). \(Z = I/c\): rectangle \(bh^2/6\), solid round \(\pi d^3/32\). Compare \(M/Z\) along a part whose section changes; check both faces of an unsymmetric section.</p>
+    </div>
+    <div class="card violet" style="flex:1.1">
+      <div class="eq" style="font-size:21px">\(\bar{y} = \dfrac{\sum A_i y_i}{\sum A_i}\)</div>
+      <div class="eq" style="font-size:21px">\(I = \sum\left(I_i + A_i\,\Delta y_i^2\right)\)</div>
+      <p class="mini">Centroid and second moment of a section built from rectangles. \(\Delta y_i\): from each piece's centroid to the centroid of the whole section.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">\(M\) positive when it sags the part; \(y\) positive up; tension positive. A material weaker in tension puts its farthest fiber on the compression side.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week03-pieces.js"></script>
+<script>
+// The slide "Resize the section yourself". sigma_max = |M| / Z with Z = b h^2 / 6 (Shigley
+// Eqs. (3-29b), Section 3-10) and M = -8 kN m, the Lecture 3 overhanging beam's
+// moment over its support, so the top is in tension.
+(function(){
+"use strict";
+var bIn=document.getElementById("bslide"), hIn=document.getElementById("hslide");
+if(!bIn||!hIn)return;
+var M=8e6, CX=180, CY=175, PX=410, SC=1.0, KS=1.2, CAP=200; // px per mm; px per MPa
+function fmt(v){return v>=10?v.toFixed(0):v.toFixed(1);}
+function tex(src,plain){try{if(window.katex)return katex.renderToString(src);}catch(e){}return plain;}
+function draw(){
+  var b=parseInt(bIn.value,10), h=parseInt(hIn.value,10);
+  var Z=b*h*h/6, s=M/Z;
+  var w=b*SC, hh=h*SC;
+  var r=document.getElementById("secrect");
+  r.setAttribute("x",(CX-w/2).toFixed(1));r.setAttribute("y",(CY-hh/2).toFixed(1));
+  r.setAttribute("width",w.toFixed(1));r.setAttribute("height",hh.toFixed(1));
+  var top=CY-hh/2, bot=CY+hh/2, L=Math.min(s*KS,CAP);
+  var pl=document.getElementById("profline");
+  pl.setAttribute("y1",top.toFixed(1));pl.setAttribute("y2",bot.toFixed(1));
+  document.getElementById("proftop").setAttribute("points",PX+","+CY+" "+PX+","+top.toFixed(1)+" "+(PX+L).toFixed(1)+","+top.toFixed(1));
+  document.getElementById("profbot").setAttribute("points",PX+","+CY+" "+PX+","+bot.toFixed(1)+" "+(PX-L).toFixed(1)+","+bot.toFixed(1));
+  var tl=document.getElementById("toplab"), bl=document.getElementById("botlab");
+  tl.setAttribute("x",PX+6);tl.setAttribute("y",(top-9).toFixed(1));
+  tl.textContent="tension, "+fmt(s)+" MPa";
+  bl.setAttribute("x",PX-6);bl.setAttribute("y",(bot+21).toFixed(1));bl.setAttribute("text-anchor","end");
+  bl.textContent="compression";
+  document.getElementById("bval").textContent=b+" mm";
+  document.getElementById("hval").textContent=h+" mm";
+  document.getElementById("secread").innerHTML="Section modulus "+
+    tex("Z = "+(Z/1000).toFixed(1)+"\\times 10^{3}\\ \\text{mm}^3",(Z/1000).toFixed(1)+" thousand cubic millimeters")+
+    ". Peak bending stress "+fmt(s)+" MPa, tension on top.";
+}
+[bIn,hIn].forEach(function(el){
+  el.addEventListener("input",draw);
+  // The deck turns the page on arrow keys; keep them for the slider while it has focus.
+  el.addEventListener("keydown",function(e){e.stopPropagation();});
+});
+draw();
+document.addEventListener("DOMContentLoaded",draw);
+})();
+</script>
+</body>
+</html>

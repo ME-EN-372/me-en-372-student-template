@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L16 pre-class: von Mises stress</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.widget{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#fff}
+.widget svg{width:100%;flex:1;min-height:0}
+.sliderrow{display:flex;align-items:center;gap:14px;font-size:19px}
+.sliderrow input[type=range]{flex:1;accent-color:#7252a6;height:26px}
+.sliderrow output{font-size:20px;font-weight:700;min-width:3em;font-variant-numeric:tabular-nums}
+.readout{font-size:19px;line-height:1.35;min-height:2.7em}
+.overlay{position:relative;flex:1;min-height:0}
+.overlay img,.overlay svg{position:absolute;inset:0;width:100%;height:100%}
+.overlay img{object-fit:contain}
+.eqblock .eq + .eq{margin-top:6px}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>The von Mises stress turns any stress state into one tensile stress to compare with the yield strength</h1>
+  <p class="sub">ME EN 372, Lecture 16, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <ellipse cx="200" cy="95" rx="160" ry="62" transform="rotate(-30 200 95)" fill="none" stroke="#b84f32" stroke-width="5"/>
+    <path d="M20 95 H380" stroke="#14203f" stroke-width="2"/>
+    <path d="M200 10 V175" stroke="#14203f" stroke-width="2"/>
+    <circle cx="255" cy="92" r="8" fill="#7252a6"/>
+    <path d="M200 95 L335 88" stroke="#7252a6" stroke-width="3" stroke-dasharray="8 6"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="The mixer shaft against yield: the question">
+  <h2>Q: The mixer shaft's largest principal stress is 64.6 MPa, and its steel yields at 370 MPa. Is its factor of safety 370/64.6?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 420px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-mixer-cad.png"
+        alt="CAD model of a vertical dough mixer: a motor on a column drives a 25 mm shaft through bearings A and B, 150 mm apart; the shaft reaches 600 mm below bearing B to a paddle in a bowl, which is pushed sideways by 150 N and resists a torque of 60 N m"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col">
+      <div class="card"><p>From <a href="../l14-combined-loading.html#example-1-a-mixer-shaft-that-bends-and-twists">L14, Example 1</a>: at the shaft's critical point, \(\sigma_x = 58.7\) MPa from bending and \(\tau_{xy} = 19.6\) MPa from torsion, with principal stresses \(\sigma_1 = 64.6\), \(\sigma_2 = 0\) and \(\sigma_3 = -5.9\) MPa. The steel is cold-drawn AISI 1018, \(S_y = 370\) MPa.</p></div>
+      <div class="q"><p><b>Q:</b> Comparing \(\sigma_1\) alone with \(S_y\) gives \(370/64.6 = 5.73\). Is the shaft really that far from yielding, farther, or closer? Pick one.</p></div>
+      <div class="frag a"><p>Closer: \(n = 5.46\). The shear makes the shaft closer to yielding than its largest principal stress suggests, and 5.73 is 4.9 percent high. Example 1 in this deck works it out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="One number for any stress state">
+  <h2>A tensile test gives one number, for one stress state, and a part may carry any other</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l16-deck-six-to-one-step1.png" alt="A tension specimen, pulled along one axis until it yields at S sub y">
+        <img class="frag" data-step="1" src="../../../assets/figures/l16-deck-six-to-one-step2.png" alt="A stress element at a critical point, with normal and shear stresses on its faces">
+        <img class="frag" data-step="2" src="../../../assets/figures/l16-deck-six-to-one-step3.png" alt="The element's stresses reduced to one number, sigma prime, to compare with S sub y">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>What you already know.</b> <a href="../l14-combined-loading.html">L14</a> reduced the stress element at a shaft's critical point to its principal stresses \(\sigma_1 \ge \sigma_2 \ge \sigma_3\). A tensile test gives the yield strength \(S_y\), for one stress state only: a single tensile stress.</p></div>
+      <div class="frag card" data-step="1"><p>A shaft's surface has a normal and a shear stress, and a cylinder's bore has three normal stresses.</p></div>
+      <div class="q"><p><b>Q:</b> Why not test the material in every stress state a part might see?</p></div>
+      <div class="frag a" data-step="2"><p>The combinations are endless. A failure theory names the single number, computed from the stress state, that reaches a material limit when the part yields, so one tensile test serves every part.</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/210[data-uuid-157c0bf43d7d4b0aa6468fd8ec9f1008]!/4">Section 5-3, p. 259</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Volume change and shape change">
+  <h2>Q: Equal normal stresses in all three directions, and no shear: can that start a ductile metal yielding?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-volume-shape.png"
+        alt="Two elements: under the hydrostatic part, equal pressure on every face, the square shrinks and keeps its shape; under what remains, tension one way and compression the other, the square becomes a rectangle"></div>
+      <p class="credit">Course figure, make_deck_figures.py; changes exaggerated.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card blue"><p><b>Hydrostatic part:</b> an equal pressure or tension in every direction, the average of the three principal stresses. It changes only the volume.</p></div>
+      <div class="frag card violet" data-step="1"><p><b>What remains</b> changes the shape. Metals that yield do so by slip, a change of shape.</p></div>
+      <div class="frag card" data-step="2"><p>So the distortion-energy theory (von Mises) ignores the hydrostatic part: yielding begins when the energy of shape change reaches its value in a tensile test at yield.</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Section 5-5, p. 261</a></p></div>
+      <div class="frag a" data-step="3"><p>Not by this theory. The state is all hydrostatic part: it changes the volume and not the shape.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="The von Mises stress">
+  <h2>The von Mises stress <span style="white-space:nowrap">\(\sigma'\)</span> measures the energy of shape change in any stress state</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 330px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-equal-energy.png"
+        alt="Two stress cubes: one with the principal stresses sigma 1, sigma 2 and sigma 3 on its faces, and a tension specimen at yield with S y on one axis only, with the same distortion energy per unit volume"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col">
+      <div class="eqblock">
+        <div class="eq">\(\sigma' = \sqrt{\dfrac{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}{2}}\)</div>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/50[data-uuid-ad0802f71f7c438d94988f1ee4b9c66d]/2[data-uuid-efef127a1a3a4edc849e3ea1e3e2bae9]/2[data-uuid-3c32caec57af4904800a8869f934f876]/2/2/4[data-uuid-9a4893b5e40247629ce6d4d793ac2930]">Eq. (5-12)</a>, p. 262</p>
+        <p class="gloss">Only differences of principal stresses appear, so adding the same pressure to all three leaves \(\sigma'\) unchanged. For a hydrostatic state, \(\sigma_1 = \sigma_2 = \sigma_3\) and \(\sigma' = 0\).</p>
+      </div>
+      <div class="eqblock">
+        <div class="eq">\(n = \dfrac{S_y}{\sigma'}\)</div>
+        <p class="gloss">Yielding is predicted when \(\sigma' = S_y\). \(n\): factor of safety against yielding. Two states with the same \(\sigma'\) are equally close to yielding.</p>
+      </div>
+      <div class="q"><p><b>Q:</b> Put \(\sigma_2 = \sigma_3 = 0\). What is \(\sigma'\)?</p></div>
+      <div class="frag a"><p>\(\sigma' = \sigma_1\): the tensile test the theory was built on.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Plane-stress forms">
+  <h2>In plane stress, use the form that matches the stresses in hand: the principal stresses <span style="white-space:nowrap">\(\sigma_A\)</span>, <span style="white-space:nowrap">\(\sigma_B\)</span>, or the components</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-forms.png"
+        alt="Two plane-stress elements: one aligned with the principal directions, carrying sigma A and sigma B; one in any directions, carrying sigma x, sigma y and tau x y"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <p class="lead">Two nonzero principal stresses \(\sigma_A\), \(\sigma_B\), the third zero:</p>
+        <div class="eq small">\(\sigma' = \sqrt{\sigma_A^2 - \sigma_A \sigma_B + \sigma_B^2}\)</div>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/56[data-uuid-e8fdeee7fb96409b8212fa662a16f22c]/2[data-uuid-0a3281a38ea8458c8a958d2c59a8a5ee]/2[data-uuid-fab14112bd444da1beeff177a10945a9]/2/2/4[data-uuid-c4387cfd1f304e94a2e1f035f26ccbaf]">Eq. (5-13)</a>, p. 263</p>
+      </div>
+      <div class="eqblock">
+        <p class="lead">From the \(x\), \(y\) components directly:</p>
+        <div class="eq small">\(\sigma' = \sqrt{\sigma_x^2 - \sigma_x \sigma_y + \sigma_y^2 + 3\tau_{xy}^2}\)</div>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/70[data-uuid-d67a2c971b0140348f868ef88d58ea5a]/2[data-uuid-b79044621f1d4af595e79b76bc2334b1]/2[data-uuid-33499da268d646ebbc8df39921971b5c]/2/2/4[data-uuid-3c84b5c574cd4528bc61ac2a3bb8ed4f]">Eq. (5-15)</a>, p. 263</p>
+      </div>
+      <div class="q"><p><b>Q:</b> A shaft's surface has \(\sigma_y = 0\). What does the component form become?</p></div>
+      <div class="frag a"><p>\(\sigma' = \sqrt{\sigma_x^2 + 3\tau_{xy}^2}\). No Mohr's circle is needed.</p></div>
+      <p class="frag mini">The \(\sigma_A\), \(\sigma_B\) form takes principal stresses only: never feed \(\tau_{xy}\) into it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Pure shear and the stress ratio">
+  <h2>For the same largest principal stress, the ratio of the two in-plane stresses sets how close a state is to yielding</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="card widget">
+        <div class="overlay">
+          <img src="../../../assets/figures/l16-deck-ratio.png" alt="Sigma prime over sigma A against the stress ratio sigma B over sigma A, from minus 1 to 1">
+          <svg viewBox="0 0 1184 736" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <line id="rguide" x1="0" y1="0" x2="0" y2="618.2" stroke="#7252a6" stroke-width="2.5" stroke-dasharray="7 6"/>
+            <line id="rhguide" x1="296" y1="0" x2="0" y2="0" stroke="#7252a6" stroke-width="2.5" stroke-dasharray="7 6"/>
+            <circle id="rdot" r="13" fill="#7252a6"/>
+          </svg>
+        </div>
+        <div class="sliderrow">
+          <label for="rpos">\(\sigma_B/\sigma_A\)</label>
+          <input id="rpos" type="range" min="-10" max="10" step="1" value="0">
+          <output id="rval">0.0</output>
+        </div>
+        <p class="readout" id="rread"></p>
+      </div>
+      <p class="credit">Course figure; the slider evaluates Eq. (5-13) with \(\sigma_B = r\,\sigma_A\): \(\sigma'/\sigma_A = \sqrt{1 - r + r^2}\).</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The curve is highest at a ratio of \(-1\), pure shear. Why do stresses of opposite sign bring yielding closer than stresses of the same sign?</p></div>
+      <div class="frag a"><p>In \(\sigma'^2 = \sigma_A^2 - \sigma_A\sigma_B + \sigma_B^2\), the middle term lowers \(\sigma'\) when the signs match and raises it when they differ. Pure shear, \(\sigma_A = \tau\) and \(\sigma_B = -\tau\), changes no volume, so all its strain energy is distortion: \(\sigma' = \sqrt{3}\,\tau\), and the shear yield strength is <span style="white-space:nowrap">\(S_{sy} = 0.577\,S_y\).</span></p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4/2[data-uuid-109d1d8fad544abfbdfc79005f545efc]/112[data-uuid-8288f8ffd5b0400d9dbf194a8634d8f6]/2[data-uuid-a60b3427a3f040b793f369ced5132e7a]/2[data-uuid-cffa4e6e093a4c78828c94686279f37a]/2/2/4[data-uuid-d0629302f1fb433d908c01472b23f84d]">Eq. (5-21)</a>, p. 264</p></div>
+      <div class="frag card"><p>A closed thin-walled can, with twice the stress around its wall as along it, sits at a ratio of 0.5, the curve's lowest point.</p></div>
+      <p class="frag mini">All of this applies to ductile materials, which yield before they break; L17 to L19 treat the other theories and brittle materials.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Stresses at the bore of a cylinder">
+  <h2>At the bore of a thick-walled cylinder under internal pressure, all three principal stresses are nonzero, and the radial one is <span style="white-space:nowrap">\(-p\)</span></h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-bore-element.png"
+        alt="A thick-walled cylinder in cross section, inner radius r i and outer radius r o, with the pressure p acting outward on the bore; an element at the bore, enlarged, carries the tangential stress sigma t pulling along the wall, the radial stress sigma r equal to minus p pressing on it, and the longitudinal stress sigma l out of the page"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(\sigma_t = p\,\dfrac{r_o^2 + r_i^2}{r_o^2 - r_i^2}, \qquad \sigma_r = -p\)</div>
+        <div class="eq small" style="margin-top:8px">\(\sigma_l = p\,\dfrac{r_i^2}{r_o^2 - r_i^2}\)</div>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Section 3-14, p. 138</a></p>
+        <p class="gloss">Tangential, radial and longitudinal, at the bore. \(r_i\), \(r_o\): inner and outer radius. \(p\): internal pressure. \(\sigma_l\) applies when the ends are closed and the cylinder carries the pressure on them. These are the Lamé results, valid in the elastic range away from the ends.</p>
+      </div>
+      <div class="q"><p><b>Q:</b> What is the radial stress at the outside surface, and why is it different at the bore?</p></div>
+      <div class="frag a"><p>Zero: nothing presses on the outside surface. At the bore the fluid presses on the surface with \(p\), so <span style="white-space:nowrap">\(\sigma_r = -p\),</span> and the bore carries three nonzero principal stresses: neither plane-stress form applies there. Use Eq. (5-12).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Example 1: the mixer shaft">
+  <h2>Example 1: the critical point of the mixer shaft carries 58.7 MPa of bending stress and 19.6 MPa of torsional shear</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l14-deck-mixer-mohr.png"
+        alt="Left: the stress element at the critical point, 58.7 MPa normal stress along the shaft axis and 19.6 MPa shear. Right: its Mohr's circle, center 29.3 MPa and radius 35.3 MPa, giving principal stresses of 64.6 and -5.9 MPa at 2 phi_p = 33.7 degrees from point x"></div>
+      <div class="body" style="flex:0 0 auto">
+        <div class="col">
+          <div class="card blue"><p><b>Given.</b> The critical point of the mixer shaft of <a href="../l14-combined-loading.html#example-1-a-mixer-shaft-that-bends-and-twists">L14, Example 1</a>, on the surface at bearing B: \(\sigma_x = 58.67\) MPa, \(\tau_{xy} = 19.56\) MPa; \(\sigma_1 = 64.6\), \(\sigma_2 = 0\), \(\sigma_3 = -5.9\) MPa. Cold-drawn AISI 1018 steel, \(S_y = 370\) MPa (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>).</p></div>
+        </div>
+        <div class="col">
+          <div class="card"><p><b>Find.</b> The factor of safety against yielding.</p></div>
+          <div class="card"><p><b>Assumptions.</b> The steel is ductile and yields first, so the distortion-energy theory applies. The loads are steady; repeated loading is fatigue, from Week 8.</p></div>
+        </div>
+        <div class="col">
+          <div class="q"><p><b>Q:</b> Which form of \(\sigma'\) needs no Mohr's circle here?</p></div>
+          <div class="frag a"><p>The component form, \(\sqrt{\sigma_x^2 + 3\tau_{xy}^2}\), since \(\sigma_y = 0\) on the shaft's surface.</p></div>
+        </div>
+      </div>
+      <p class="credit">Course figure from L14, make_diagrams.py.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="The mixer shaft's factor of safety">
+  <h2>The mixer shaft has <span style="white-space:nowrap">\(\sigma' = 67.7\)</span> MPa and <span style="white-space:nowrap">\(n = 5.5\)</span> against yielding: closer to yield than <span style="white-space:nowrap">\(\sigma_1\)</span> alone suggests</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 470px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-mixer-ellipse.png"
+        alt="The von Mises ellipse for S_y = 370 MPa in the sigma_A, sigma_B plane, with the mixer shaft's stress point at (64.6, -5.9) MPa and its load line reaching the ellipse at n = 5.46"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col">
+      <div class="frag step"><span class="n">1</span><div>
+        <div class="eq small">\(\sigma' = \sqrt{58.67^2 + 3(19.56)^2} = 67.75\ \text{MPa}\)</div>
+        <p class="mini">From the components.</p></div></div>
+      <div class="frag step"><span class="n">2</span><div>
+        <div class="eq small">\(\sigma' = \sqrt{64.6^2 - (64.6)(-5.9) + (-5.9)^2} = 67.7\ \text{MPa}\)</div>
+        <p class="mini">Second way, from the principal stresses, \(\sigma_A = 64.6\), \(\sigma_B = -5.9\) MPa.</p></div></div>
+      <div class="frag step"><span class="n">3</span><div>
+        <div class="eq small">\(n = \dfrac{S_y}{\sigma'} = \dfrac{370}{67.75} = 5.46\)</div></div></div>
+      <div class="frag card violet"><p><b>Critical result:</b> \(\sigma' = 67.7\) MPa and \(n = 5.5\). Comparing \(\sigma_1\) alone with \(S_y\) would give \(370/64.6 = 5.73\), 4.9 percent high.</p></div>
+      <div class="q"><p><b>Q:</b> A factor of 5.5 on yield is large for a shaft. Is this one oversized?</p></div>
+      <div class="frag a"><p>Not for its job. L14 found that deflection sets it: the paddle uses 68 percent of its clearance. The stress check passes easily; the stiffness check decides the diameter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Example 2: a hydraulic cylinder">
+  <h2>Example 2: the barrel of an excavator's boom cylinder, 80 mm bore and 100 mm outside, works at 25 MPa</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-cylinder-cad.png"
+        alt="CAD model of a double-acting hydraulic cylinder in quarter section: a barrel with an 80 mm bore and 100 mm outside diameter, a piston rod, clevis eyes at both ends, and the bore pressurized to 25 MPa"></div>
+      <div class="body" style="flex:0 0 auto">
+        <div class="col">
+          <div class="card blue"><p><b>Given.</b> \(r_i = 40\) mm, \(r_o = 50\) mm. Working pressure \(p = 25\) MPa; the pressure on the cap end is carried by the barrel. The tube's supplier gives \(S_y = 450\) MPa.</p></div>
+        </div>
+        <div class="col">
+          <div class="card"><p><b>Find.</b> The factor of safety against yielding at the bore, and the error made by treating the wall as plane stress.</p></div>
+          <div class="card"><p><b>Assumptions.</b> The barrel is long enough that the Lamé results hold away from its ends. The material is ductile. The pressure is treated as steady.</p></div>
+        </div>
+        <div class="col">
+          <div class="q"><p><b>Q:</b> Which of the three stresses at the bore is compressive?</p></div>
+          <div class="frag a"><p>The radial one, \(\sigma_r = -p\): the oil presses on the bore. The tangential and longitudinal stresses are tensile.</p></div>
+        </div>
+      </div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="The stresses at the bore">
+  <h2>At the bore the principal stresses are 113.9, 44.4 and <span style="white-space:nowrap">\(-25.0\)</span> MPa</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-cylinder-wall.png"
+        alt="Tangential, radial and longitudinal stress through the barrel wall from the bore at 40 mm to the outside at 50 mm: tangential 113.9 MPa at the bore falling to 88.9 MPa, radial -25 MPa rising to zero, and longitudinal 44.4 MPa throughout"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <div class="eq small">\(\sigma_t = 25\,\dfrac{50^2 + 40^2}{50^2 - 40^2} = 25\,\dfrac{4100}{900} = 113.9\ \text{MPa}\)</div>
+        <div class="eq small" style="margin-top:8px">\(\sigma_r = -25.0\ \text{MPa}\)</div>
+        <div class="eq small" style="margin-top:8px">\(\sigma_l = 25\,\dfrac{40^2}{900} = 44.4\ \text{MPa}\)</div></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <p class="mini">Ordered: \(\sigma_1 = 113.9\), \(\sigma_2 = 44.4\), \(\sigma_3 = -25.0\) MPa.</p></div></div>
+      <div class="q"><p><b>Q:</b> Equilibrium of half the barrel says the tangential stress averages \(p\,r_i/t\) across the wall. Do the Lamé values agree?</p></div>
+      <div class="frag a" data-step="3"><p>Yes: \((25)(40)/10 = 100\) MPa, and the Lamé values run from 113.9 MPa at the bore to 88.9 MPa at the outside, around that average.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="The bore's von Mises stress">
+  <h2>The bore's von Mises stress is 120.3 MPa, so <span style="white-space:nowrap">\(n = 3.74\)</span>; splitting off the hydrostatic part gives the same number</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l16-deck-cylinder-split-step1.png" alt="Bar chart of the bore's principal stresses: 113.9, 44.4 and -25.0 MPa">
+        <img class="frag" data-step="3" src="../../../assets/figures/l16-deck-cylinder-split-step2.png" alt="Beside them, the hydrostatic part: 44.4 MPa in each direction">
+        <img class="frag" data-step="4" src="../../../assets/figures/l16-deck-cylinder-split-step3.png" alt="And what remains: 69.4, 0 and -69.4 MPa, a pure shear">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col" style="flex:0 0 640px">
+      <div class="frag step" data-step="1"><span class="n">3</span><div>
+        <div class="eq small" style="white-space:nowrap">\(\sigma' = \sqrt{\dfrac{(113.9 - 44.4)^2 + (44.4 + 25.0)^2 + (-25.0 - 113.9)^2}{2}}\)</div>
+        <div class="eq small" style="margin-top:8px">\(= 120.3\ \text{MPa}\)</div></div></div>
+      <div class="frag step" data-step="2"><span class="n">4</span><div>
+        <div class="eq small">\(n = 450/120.3 = 3.74\)</div></div></div>
+      <div class="frag step" data-step="3"><span class="n">5</span><div>
+        <p class="mini">Second way: the hydrostatic part is \((\sigma_1 + \sigma_2 + \sigma_3)/3 = 44.4\) MPa.</p></div></div>
+      <div class="frag eqblock" data-step="4">
+        <p class="lead">What remains is \(+69.44\), 0 and \(-69.44\) MPa, a pure shear of 69.44 MPa:</p>
+        <div class="eq small">\(\sigma' = \sqrt{3}\,(69.44) = 120.3\ \text{MPa}\)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Plane stress at the bore: the error">
+  <h2>Dropping the radial stress would report <span style="white-space:nowrap">\(n = 4.5\)</span>, 21 percent too high: the barrel's factor of safety is 3.7</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-bore-element.png"
+        alt="The element at the bore of the cylinder, with the tangential stress sigma t, the longitudinal stress sigma l, and the radial stress sigma r equal to minus p pressing on the bore"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag step"><span class="n">6</span><div>
+        <p class="mini">Treating the wall as plane stress, \(\sigma_A = 113.9\) and \(\sigma_B = 44.4\) MPa, radial stress dropped:</p>
+        <div class="eq small">\(\sigma' = \sqrt{113.9^2 - (113.9)(44.4) + 44.4^2}\)</div>
+        <div class="eq small" style="margin-top:8px">\(= 99.4\ \text{MPa}\)</div>
+        <p class="mini">17 percent low, and \(n = 4.53\).</p></div></div>
+      <div class="frag card violet"><p><b>Critical result:</b> \(\sigma' = 120.3\) MPa at the bore and \(n = 3.7\). Dropping the radial stress would report \(n = 4.5\), 21 percent too high.</p></div>
+      <div class="q"><p><b>Q:</b> Why does dropping a compressive stress make the barrel look safer?</p></div>
+      <div class="frag a"><p>The compressive \(\sigma_r\) opens the spread between the principal stresses, and that spread is what \(\sigma'\) measures. Without it, the spread looks smaller than it is.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Check yourself 1: a ball in the trench">
+  <h2>Q: A steel ball at the bottom of the deepest ocean trench, about 11 km down, is squeezed from every side by roughly 110 MPa. Does it yield?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l16-deck-ball-step1.png" alt="A solid ball with the water pressure p pressing equally on it from every side">
+        <img class="frag" data-step="1" src="../../../assets/figures/l16-deck-ball-step2.png" alt="Its stress state as a single point on the sigma axis: sigma 1, sigma 2 and sigma 3 all equal to minus 110.6 MPa, with no shear">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag a" data-step="1"><p>No. \(\sigma_1 = \sigma_2 = \sigma_3 = -110.6\) MPa (from \(\rho g h\) with \(\rho = 1025\ \text{kg/m}^3\)), so every difference in Eq. (5-12) is zero and \(\sigma' = 0\).</p></div>
+      <div class="frag card" data-step="2"><p>Hydrostatic pressure changes the ball's volume slightly and its shape not at all.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Check yourself 2: a torsion bar">
+  <h2>Q: A torsion bar of the steel in Example 1 carries pure shear. At what shear stress does the distortion-energy theory predict yielding?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-ratio.png"
+        alt="Sigma prime over sigma A against the stress ratio sigma B over sigma A, from minus 1 to 1"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Example 1's steel: cold-drawn AISI 1018, <span style="white-space:nowrap">\(S_y = 370\) MPa.</span></p></div>
+      <div class="frag a"><p>\(\sigma' = \sqrt{3}\,\tau\), so yielding at</p>
+        <div class="eq small">\(\tau = \dfrac{S_y}{\sqrt{3}} = \dfrac{370}{\sqrt{3}} = 214\ \text{MPa}\)</div>
+        <p>which is \(0.577\,S_y\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="Check yourself 3: the pressure for n = 2">
+  <h2>Q: What working pressure would bring the excavator barrel of Example 2 down to a factor of safety of 2?</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l16-deck-cylinder-cad.png"
+        alt="The hydraulic cylinder in quarter section, its barrel with an 80 mm bore and 100 mm outside diameter pressurized to 25 MPa"></div>
+      <div class="body" style="flex:0 0 auto">
+        <div class="col">
+          <div class="card"><p>Example 2: \(n = 3.74\) at \(p = 25\) MPa.</p></div>
+        </div>
+        <div class="col">
+          <div class="frag a"><p>Every stress at the bore is proportional to <span style="white-space:nowrap">\(p\),</span> so \(\sigma'\) is too:</p>
+        <div class="eq small">\(p = 25 \times 3.74/2 = 46.8\ \text{MPa}\)</div></div>
+        </div>
+        <div class="col">
+          <div class="frag card"><p>A relief valve set below that keeps the barrel at \(n \ge 2\).</p></div>
+        </div>
+      </div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-menu="Lecture page and reading">
+  <h2>The lecture page holds both examples in full, and Shigley Section 5-5 derives the theory and its plane-stress forms</h2>
+  <div class="body">
+    <div class="col narrow" style="flex:0 0 330px">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a stress cube on the left page and the von Mises ellipse on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <rect x="80" y="210" width="70" height="70" fill="#fff" stroke="#14203f" stroke-width="3"/>
+        <path d="M80 210 L105 185 H175 L150 210 M175 185 V255 L150 280" fill="none" stroke="#14203f" stroke-width="3"/>
+        <path d="M230 250 H380 M305 175 V325" stroke="#9aa3b5" stroke-width="3"/>
+        <ellipse cx="305" cy="250" rx="62" ry="30" transform="rotate(-35 305 250)" fill="none" stroke="#b84f32" stroke-width="4"/>
+        <g stroke="#9aa3b5" stroke-width="3"><path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M238 124 H366"/></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card green reading"><b>This lecture in full</b><br>
+        The <a href="../l16-von-mises.html">Lecture 16 page</a>: the equations, both worked examples step by step, the check-yourself answers and the equation summary. The <a href="../index.html">Week 6 page</a>: the week's goals, reading, lectures and homework.</div>
+      <div class="card violet reading"><b>Required: failure theories and the distortion-energy theory</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/210[data-uuid-157c0bf43d7d4b0aa6468fd8ec9f1008]!/4">Section 5-3, p. 259</a>, failure theories; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Section 5-5, p. 261</a>, the distortion-energy theory, with its worked Example 5-1 (no link available): the derivation of \(\sigma'\) and its plane-stress forms.</div>
+      <div class="card blue reading"><b>Required: general three-dimensional stress</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>: the three principal stresses that \(\sigma'\) starts from.</div>
+      <div class="card amber reading"><b>For Example 2, optional</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4">Section 3-14, p. 138</a>, stresses in pressurized cylinders; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>, yield strengths of carbon steels.</div>
+      <p class="mini">The Shigley links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1 style="font-size:36px">Ignore the hydrostatic part, collapse what remains into \(\sigma'\), and divide it into \(S_y\)</h1>
+  <table style="font-size:15px;margin-top:16px;max-width:1184px">
+    <thead><tr><th style="padding:5px 9px">Name</th><th style="padding:5px 9px">Equation</th><th style="padding:5px 9px">Used for</th><th style="padding:5px 9px">Applies when</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:4px 9px">Von Mises stress, principal</td><td style="padding:4px 9px;white-space:nowrap">\(\sigma' = \sqrt{\dfrac{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}{2}}\)</td><td style="padding:4px 9px">equivalent stress for any state</td><td style="padding:4px 9px">ductile material</td></tr>
+      <tr><td style="padding:4px 9px">Von Mises stress, plane</td><td style="padding:4px 9px;white-space:nowrap">\(\sigma' = \sqrt{\sigma_A^2 - \sigma_A \sigma_B + \sigma_B^2}\)</td><td style="padding:4px 9px">same, two nonzero principal stresses</td><td style="padding:4px 9px">plane stress</td></tr>
+      <tr><td style="padding:4px 9px">Von Mises stress, components</td><td style="padding:4px 9px;white-space:nowrap">\(\sigma' = \sqrt{\sigma_x^2 - \sigma_x \sigma_y + \sigma_y^2 + 3\tau_{xy}^2}\)</td><td style="padding:4px 9px">same, without principal stresses</td><td style="padding:4px 9px">plane stress</td></tr>
+      <tr><td style="padding:4px 9px">Factor of safety</td><td style="padding:4px 9px;white-space:nowrap">\(n = \dfrac{S_y}{\sigma'}\)</td><td style="padding:4px 9px">margin against yielding</td><td style="padding:4px 9px">ductile, steady load</td></tr>
+      <tr><td style="padding:4px 9px">Shear yield strength</td><td style="padding:4px 9px;white-space:nowrap">\(S_{sy} = 0.577\,S_y\)</td><td style="padding:4px 9px">yield in pure shear</td><td style="padding:4px 9px">distortion-energy theory</td></tr>
+      <tr><td style="padding:4px 9px">Thick-walled cylinder, at the bore</td><td style="padding:4px 9px;white-space:nowrap">\(\sigma_t = p\,\dfrac{r_o^2 + r_i^2}{r_o^2 - r_i^2}, \quad \sigma_r = -p, \quad \sigma_l = p\,\dfrac{r_i^2}{r_o^2 - r_i^2}\)</td><td style="padding:4px 9px">stresses at the bore</td><td style="padding:4px 9px">internal pressure, closed ends for \(\sigma_l\)</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:10px;max-width:1184px">\(\sigma_1 \ge \sigma_2 \ge \sigma_3\): principal stresses. \(\sigma_A\), \(\sigma_B\): the two nonzero principal stresses in plane stress. \(S_y\): yield strength. \(n\): factor of safety. \(p\): internal pressure. \(r_i\), \(r_o\): inner and outer radius. Full examples on the <a href="../l16-von-mises.html">lecture page</a>; the rest of the week on the <a href="../index.html">week page</a>.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+// Slide 12: plane stress with principal stresses sigma_A and sigma_B = r sigma_A.
+// Shigley Eq. (5-13): sigma' / sigma_A = sqrt(1 - r + r^2). The pixel mapping comes
+// from scripts/ppt/make_l16_deck_figures.py (the "ratio mapping" line it prints).
+(function(){
+"use strict";
+var input=document.getElementById("rpos");
+if(!input)return;
+var MAP={x0:296.0,y0:618.2,x1:1124.8,y1:103.0};
+var NAMES={"-1.0":"pure shear","0.0":"uniaxial tension","0.5":"the soda can wall","1.0":"equal tension both ways"};
+function draw(){
+  var r=parseInt(input.value,10)/10, f=Math.sqrt(1-r+r*r);
+  var X=MAP.x0+(MAP.x1-MAP.x0)*(r+1)/2, Y=MAP.y0+(MAP.y1-MAP.y0)*f/2;
+  var g=document.getElementById("rguide");g.setAttribute("x1",X);g.setAttribute("x2",X);g.setAttribute("y1",Y);
+  var h=document.getElementById("rhguide");h.setAttribute("x2",X);h.setAttribute("y1",Y);h.setAttribute("y2",Y);
+  var d=document.getElementById("rdot");d.setAttribute("cx",X);d.setAttribute("cy",Y);
+  var key=r.toFixed(1);
+  document.getElementById("rval").textContent=key;
+  var name=NAMES[key]?" ("+NAMES[key]+")":"";
+  document.getElementById("rread").textContent=
+    "Ratio "+key+name+": the von Mises stress is "+f.toFixed(3)+" times the larger principal stress, so yield "+
+    "is predicted when that stress reaches "+(1/f).toFixed(3)+" times the yield strength.";
+}
+input.addEventListener("input",draw);
+// The deck turns the page on arrow keys; keep them for the slider while it has focus.
+input.addEventListener("keydown",function(e){e.stopPropagation();});
+draw();
+})();
+</script>
+</body>
+</html>

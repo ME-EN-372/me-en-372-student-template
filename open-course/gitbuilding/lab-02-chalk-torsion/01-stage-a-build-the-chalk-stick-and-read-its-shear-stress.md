@@ -1,4 +1,4 @@
-# Stage A: build the chalk stick and read its shear stress (0-15 min, 4 pts)
+# Stage A: build the chalk stick and read its shear stress (0-15 min)
 
 Work at a lab workstation, with somewhere to write the numbers down as you take them.
 

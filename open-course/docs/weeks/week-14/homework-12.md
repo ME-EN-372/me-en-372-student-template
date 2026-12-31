@@ -7,17 +7,21 @@ loads, and column design.
 
 **What every problem must show (required).** A sketch of the column with its
 end conditions and load; the governing equations written in symbols before
-numbers go in; the answer boxed, with units; and a one-line sanity check.
-**Problem 4 must be worked in the full structured format:** Given, Find,
-Sketch, Assumptions, Equations, Solve, Sanity check.
+numbers go in; the answer boxed, with units; a one-line sanity check; and a
+last line saying what you asked an AI tool and what you used from its answer,
+or "None." ([AI-use policy](../../course/ai-use-policy.md)). **Problem 4 must
+be worked in the full structured format:** Given, Find, Sketch, Assumptions,
+Equations, Solve, Sanity check.
 
 Every equation you need is in Shigley [§4-12 to §4-14, pp. 218 to 226][S4-12]
 and in the lecture pages ([L36](l36-euler-columns.md),
 [L37](l37-intermediate-columns.md), [L38](l38-buckling-design.md)). The
 [notation page](../../course/notation.md) lists the course's symbols; this set
 uses Shigley's column symbols, defined in L36: $C$ the end-condition constant
-and $k$ the radius of gyration. Grading and corrections follow the
-[syllabus](../../course/syllabus.md).
+and $k$ the radius of gyration. The [homework grading
+rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
+checklist is scored; corrections to graded work are each instructor's policy,
+as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: What will the scale read when the pipe bows? (20 points, about 10 minutes)
 

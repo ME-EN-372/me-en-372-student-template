@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L19 pre-class: choosing a static failure theory</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+
+table.six td{font-size:17px}
+table.six td:first-child{width:42%}
+table.six td span.frag{color:#24784c;font-weight:600}
+
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>The material chooses the failure theory, and the theory decides whether a stress concentration counts</h1>
+  <p class="sub">ME EN 372, Lecture 19, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M195 14 L235 40 L195 66 L155 40 Z" fill="#fff8e1" stroke="#c98f00" stroke-width="3"/>
+    <path d="M170 56 L95 120 M220 56 L295 120" stroke="#8a8a8a" stroke-width="3"/>
+    <rect x="45" y="120" width="100" height="40" rx="8" fill="none" stroke="#166487" stroke-width="4"/>
+    <rect x="245" y="120" width="100" height="40" rx="8" fill="none" stroke="#7252a6" stroke-width="4"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A tie bar with a hole: the question">
+  <h2>Q: The same tie bar with the same hole, in steel or in gray iron: is their margin as close as their strengths?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-tie-bar-cad.png"
+        alt="CAD model of a machine frame: two upright side plates joined by a flat tie bar 50 mm wide and 15 mm thick, with a 20 mm hole through the middle of the bar and a hose passing through it"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini"><b>Already known:</b> <a href="../l17-ductile-failure.html">Lecture 17</a> gave two theories for ductile parts, maximum shear stress (MSS) and distortion energy (DE), and <a href="../l18-brittle-failure.html">Lecture 18</a> two for brittle parts, brittle Coulomb-Mohr (BCM) and modified Mohr (MM). <a href="../../week-03/index.html">Week 3</a> found the stress-concentration factor \(K_t\), the ratio of the peak stress at a hole, fillet or groove to the nominal stress there.</p></div>
+      <div class="q"><p><b>Q:</b> A tie bar with an open hole is made either of welded steel, \(S_y = 260\) MPa, or of cast gray iron, \(S_{ut} = 214\) MPa. The strengths are close. Are the two bars' factors of safety close too?</p></div>
+      <div class="frag a"><p>No: the steel bar's is 2.7 times the iron's, and most of the gap is \(K_t\). Example 1 works both bars after the three questions that choose the theory, applying \(K_t\) to the iron bar only.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="A plastic fork">
+  <h2>Q: Bend one tine of a disposable plastic fork until it breaks. What happens before it snaps?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l19-deck-plastic-fork-step1.png" alt="A plastic fork seen from above">
+  <img class="frag" data-step="1" src="../../../assets/figures/l19-deck-plastic-fork-step2.png" alt="One tine bent sideways, white at the bend, and staying bent">
+  <img class="frag" data-step="2" src="../../../assets/figures/l19-deck-plastic-fork-step3.png" alt="Bent further, the tine breaks off at the whitened bend">
+</div></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag a" data-step="1"><p>The bend turns white and the tine keeps a permanent set: the plastic yields first, the behavior of the ductile family.</p></div>
+      <div class="frag card" data-step="2"><p>A mug gives no such warning, and neither does a steel plate below its transition temperature. That difference is the first question.</p></div>
+      <p class="frag mini" data-step="2">A polymer's strength depends on how fast it is loaded and on its temperature, so the theories for metals only approximate it; the fork shows the behavior.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="The first question">
+  <h2>First question: is the material ductile or brittle?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l19-deck-five-percent-step1.png" alt="Sketch of stress against strain to fracture for a brittle material, which breaks at a very small strain, and for a ductile one, which yields and stretches a long way">
+  <img class="frag" data-step="1" src="../../../assets/figures/l19-deck-five-percent-step2.png" alt="The same curves with a line at a strain of 5 percent: the brittle material breaks well before it, the ductile one long after">
+</div></div>
+      <p class="credit">Course figure, make_deck_figures.py; a sketch, not to scale.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Which number sorts a material into the ductile family or the brittle one?</p></div>
+      <div class="frag a" data-step="1"><p>Its elongation at fracture in a tension test. At least about 5 percent: ductile; it yields first, and a yield theory applies. Below about 5 percent: brittle; it fractures with little warning, and a fracture theory applies.</p></div>
+      <div class="frag callout" data-step="2"><p>A theory from the wrong family is not merely conservative or generous: it answers the wrong question. Ask it of the material as it is used, since a cold or notched part can behave less ductilely than its tensile test.</p></div>
+      <p class="frag src" data-step="2">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/226[data-uuid-69a26e135e2a405ebc278589a2e40d86]!/4/2[data-uuid-d66ca7131eeb45cb883a4fbdb3eb3a83]/8[data-uuid-735b3e816ce54b51840be4fd5cd55f37]/3:106[ail%2Cure]">§5-11, p. 278</a>, selection of failure criteria</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="The second question">
+  <h2>Second question: DE or MSS for a ductile part, MM or BCM for a brittle one</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-questions-step1.png"
+        alt="Flow chart: elongation at fracture of at least 5 percent leads to the ductile family, distortion energy, or maximum shear stress if conservative; under 5 percent leads to the brittle family, modified Mohr, or Coulomb-Mohr if conservative"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card blue"><p><b>Ductile</b>, with equal yield strengths in tension and compression (most wrought metals): DE for the best estimate, MSS for a quick or required conservative check.</p></div>
+      <div class="card violet"><p><b>Brittle:</b> MM for the best estimate, BCM when a conservative answer is wanted.</p></div>
+      <p class="mini">A ductile material that is stronger in compression than in tension needs the ductile Coulomb-Mohr theory of Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/216[data-uuid-48a6d8cd670c400c90992abccfb5310b]!/4">§5-6, p. 267</a>, not used further here.</p>
+      <div class="q"><p><b>Q:</b> How far apart can the two theories of each family be?</p></div>
+      <div class="frag a"><p>Ductile: up to 15 percent, in pure shear and where one in-plane stress is half the other (Lecture 17). Brittle: up to 28 percent, in pure shear (Lecture 18).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="The third question">
+  <h2>Third question: does the stress-concentration factor \(K_t\) count?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l19-deck-notch-step1.png" alt="Half of a ductile plate and half of a brittle plate, each with a hole and pulled from top and bottom; across the net section the elastic stress peaks at K_t times the nominal stress at the edge of the hole">
+  <img class="frag" data-step="1" src="../../../assets/figures/l19-deck-notch-step2.png" alt="In the ductile plate the whole net section reaches S_y before the plate yields as a whole, when the nominal stress equals S_y; in the brittle plate the peak at the edge of the hole reaches S_ut and a crack starts there">
+</div></div>
+      <p class="credit">Course figure, make_deck_figures.py; elastic stress across a hole in a wide plate.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> A hole raises the peak stress by \(K_t\). Under one steady load, does it cut the strength of a steel strip and of a cast acrylic strip by \(K_t\)?</p></div>
+      <div class="frag a" data-step="1"><p>Only the acrylic's. The steel yields at the edge of the hole once the peak reaches \(S_y\), and the extra load moves to the material around it; the strip as a whole yields only when the nominal stress reaches about \(S_y\). In brittle acrylic nothing yields, and the peak starts the crack.</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sigma_{\max} = K_t\, \sigma_{\text{nom}}\)</div>
+        <p class="gloss">Compared with \(S_{ut}\) for a brittle part. For a ductile part under one steady load, \(K_t\) is usually left out and \(\sigma_{\text{nom}}\) is compared with \(S_y\). \(\sigma_{\text{nom}}\): nominal stress at the section. \(\sigma_{\max}\): peak stress at the notch.</p>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">§5-2, p. 257</a>, stress concentration in static loading</p>
+      </div>
+      <p class="frag mini" data-step="2">Under repeated loading every material feels the notch: that is fatigue, from Week 8.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Gray cast iron, the exception">
+  <h2>Gray cast iron is the brittle material for which Shigley lets a designer leave \(K_t\) out</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l18-deck-flakes-step1.png"
+        alt="A square of gray cast iron with dark graphite flakes scattered through it"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Gray iron is brittle, yet a designer may leave \(K_t\) out for a hole in it. Why?</p></div>
+      <div class="frag a"><p>Its graphite flakes are internal notches already sharper than most outside ones, and its tabulated \(S_{ut}\) was measured with them in place, so \(K_t\) need not be applied (Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">§3-13, p. 136</a>).</p></div>
+      <div class="frag callout"><p>Applying \(K_t\) anyway, as this lecture does, gives the low end of the iron's margin, and leaving it out gives the high end. Without a test of the part, the low end is the one to design to.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Try it: six parts">
+  <h2>Q: Which theory, and what about \(K_t\), for each of these six parts? Decide, then reveal each row</h2>
+  <div class="body">
+    <div class="col" style="flex:1.1">
+      <table class="six">
+        <thead><tr><th>Part</th><th>Your call</th></tr></thead>
+        <tbody>
+          <tr><td>Steel wrench handle, one hard pull</td><td><span class="frag">DE: ductile, equal strengths; \(K_t\) left out under one steady load</span></td></tr>
+          <tr><td>Gray-iron engine block wall</td><td><span class="frag">MM, or BCM to be conservative</span></td></tr>
+          <tr><td>Ceramic mug handle</td><td><span class="frag">Brittle: MM or BCM, with \(K_t\) applied</span></td></tr>
+          <tr><td>Aluminum handlebar, first yield</td><td><span class="frag">DE: ductile, equal strengths</span></td></tr>
+          <tr><td>Steel deck plate in icy seawater, at a square hatch corner</td><td><span class="frag">Treat it as brittle and keep \(K_t\): the cold steel may be below its transition temperature</span></td></tr>
+          <tr><td>Disposable plastic fork</td><td><span class="frag">Ductile family, since it whitens and bends first; the theories only approximate a polymer</span></td></tr>
+        </tbody>
+      </table>
+      <div class="card"><p>Ask each question of the material as it is used: at its temperature, with its notches, under its load.</p></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-questions-step2.png"
+        alt="The three questions as a flow chart: elongation at fracture sorts the family; ductile parts take distortion energy, or maximum shear stress if conservative, with K_t left out under one steady load; brittle parts take modified Mohr, or Coulomb-Mohr if conservative, with K_t applied under any load"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Example 1: the question">
+  <h2>Q: A tie bar with a hole, in welded steel or in cast iron: what is each one's factor of safety?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-tie-bar-cad.png"
+        alt="CAD model of a machine frame: two upright side plates joined by a flat tie bar 50 mm wide and 15 mm thick, with a 20 mm hole through the middle of the bar and a hose passing through it"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini">A flat tie bar joins the two side plates of a machine frame and carries a steady tension \(F = 12\) kN, which enters at its ends, well away from the middle. The bar is 50 mm wide and 15 mm thick, and a 20 mm hole through its middle passes a hydraulic hose; nothing bears on the hole. For this open hole, \(K_t = 2.2\) on the net section (supplied value).</p>
+        <p class="mini">Either welded steel plate, \(S_y = 260\) MPa with over 20 percent elongation, or class 30 gray iron, \(S_{ut} = 214\) MPa with under 1 percent elongation (supplied values). Assumptions: uniform tension across the net section at the hole; a steady load.</p></div>
+      <div class="q"><p><b>Q:</b> Which theory, and which treatment of \(K_t\), does each material call for?</p></div>
+      <div class="frag a"><p>Steel, over 20 percent: ductile, so DE on the nominal stress, with \(K_t\) left out under the steady load. Gray iron, under 1 percent: brittle, so a fracture theory on the peak stress, with \(K_t\) applied.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Example 1: both materials">
+  <h2>The steel bar has \(n = 9.75\) and the cast-iron bar 3.65, and most of the gap is \(K_t\)</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 520px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-tie-bar-factors.png"
+        alt="Factors of safety of the tie bar: 9.75 for steel with the nominal stress, 3.65 for gray iron with K_t applied, and 8.02 for gray iron with K_t left out"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <div class="eq small">\(A = (50 - 20)(15) = 450\ \text{mm}^2, \qquad \sigma_{\text{nom}} = \dfrac{12\,000}{450} = 26.67\ \text{MPa}\)</div>
+        <p class="mini">Net section at the hole.</p></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <div class="eq small">\(n = \dfrac{260}{26.67} = 9.75\)</div>
+        <p class="mini">Steel: ductile, so DE, with \(K_t\) left out. A single tensile stress, so \(\sigma' = \sigma_{\text{nom}}\).</p></div></div>
+      <div class="frag step" data-step="3"><span class="n">3</span><div>
+        <div class="eq small">\(\sigma_{\max} = 2.2 \times 26.67 = 58.7\ \text{MPa}, \qquad n = \dfrac{214}{58.7} = 3.65\)</div>
+        <p class="mini">Gray iron: brittle, so a fracture theory with \(K_t\) applied. The peak at the edge of the hole is a single tensile stress, for which both brittle theories give the same \(n\).</p></div></div>
+      <div class="frag a" data-step="4"><p><b>Critical result:</b> \(n = 9.75\) for the steel bar and 3.65 for the cast-iron one. Leaving \(K_t\) out for the iron, as Shigley's exception for gray iron allows (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">§3-13, p. 136</a>), gives \(214/26.67 = 8.02\). The iron's margin lies between 3.65 and 8.02, and without a test of the part the lower figure is the one to design to.</p></div>
+      <div class="frag card" data-step="5"><p class="mini"><b>Sanity check:</b> the steel's \(S_y\) and the iron's \(S_{ut}\) are close, 260 and 214 MPa, yet the margins differ by a factor of 2.7: most of the gap is \(K_t\), which this example applies to the iron bar only.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Example 2: the question">
+  <h2>Q: What stock diameter does a hand winch's pinion shaft need, by each ductile theory?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-winch-cad.png"
+        alt="CAD model of a hand winch: a crank turns a pinion shaft carried in two bearings 120 mm apart, the pinion at midspan drives a gear on the drum, and a strap leaves the drum"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p class="mini">The pinion shaft runs in two bearings 120 mm apart, which act as simple supports. The pinion sits at midspan, and the gear mesh pushes it with a resultant 1.5 kN; the crank applies \(T = 40\) N m between the crank and the pinion. Cold-drawn 1018 steel, \(S_y = 370\) MPa (Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>). Design factor \(n_d = 2.5\). The shaft is stocked in 16, 18 and 20 mm.</p></div>
+      <div class="q"><p><b>Q:</b> Where is the critical section, and which loads act on it together?</p></div>
+      <div class="frag a"><p>At the pinion, on the crank side: the full midspan bending moment and the full crank torque act together there. The loads are steady; the keyway is left for the fatigue check of Week 8.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Example 2: the two diameters">
+  <h2>DE asks for 15.75 mm and MSS for 16.06 mm: 16 mm stock by DE, 18 mm by MSS</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 520px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-winch-sizing.png"
+        alt="Factor of safety against shaft diameter from 14 to 20 mm by DE and by MSS, with the design factor of 2.5 crossed by DE at 15.75 mm and by MSS at 16.06 mm, and the 16 and 18 mm stock sizes marked"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="eqblock">
+        <p class="lead">Sizing a solid round shaft for a moment \(M\) and a torque \(T\): put \(\sigma = 32M/(\pi d^3)\) and \(\tau = 16T/(\pi d^3)\) into each ductile theory and solve for \(d\).</p>
+        <p class="gloss">\(n_d\): design factor. Both apply to a ductile shaft under steady loads, at a section away from stress raisers.</p>
+      </div>
+      <div class="frag step" data-step="1"><span class="n">1</span><div>
+        <div class="eq small">\(M = \dfrac{F l}{4} = \dfrac{(1500)(120)}{4} = 45\,000\ \text{N mm}, \qquad T = 40\,000\ \text{N mm}\)</div></div></div>
+      <div class="frag step" data-step="2"><span class="n">2</span><div>
+        <div class="eq small">\(d = \left(\dfrac{32(2.5)}{\pi (370)}\sqrt{45\,000^2 + \tfrac{3}{4}(40\,000)^2}\right)^{1/3} = 15.75\ \text{mm}\)</div>
+        <p class="mini">DE, so 16 mm stock.</p></div></div>
+      <div class="frag step" data-step="3"><span class="n">3</span><div>
+        <div class="eq small">\(d = \left(\dfrac{32(2.5)}{\pi (370)}\sqrt{45\,000^2 + 40\,000^2}\right)^{1/3} = 16.06\ \text{mm}\)</div>
+        <p class="mini">MSS, so 18 mm stock.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Example 2: the 16 mm check">
+  <h2>At 16 mm the shaft meets the design factor by DE but not by MSS, so the theory picks the stock size</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 520px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-winch-sizing.png"
+        alt="Factor of safety against shaft diameter from 14 to 20 mm by DE and by MSS, with the design factor of 2.5 crossed by DE at 15.75 mm and by MSS at 16.06 mm, and the 16 and 18 mm stock sizes marked"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="frag step" data-step="1"><span class="n">4</span><div>
+        <p>Check of the 16 mm shaft: \(\sigma = 111.9\) MPa and \(\tau = 49.7\) MPa.</p>
+        <p>DE: \(\sigma' = 141.2\) MPa, so \(n = 2.62\).</p>
+        <p>MSS: \(\sigma_1 - \sigma_3 = 149.7\) MPa, so \(n = 2.47\), just short of 2.5.</p></div></div>
+      <div class="frag a" data-step="2"><p><b>Critical result:</b> 16 mm by DE, 18 mm by MSS. The two required diameters differ by only 2 percent, but they fall on either side of a stock size. DE is the better estimate for a ductile steel, so 16 mm meets the design factor; a code or customer that requires MSS forces 18 mm.</p></div>
+      <div class="frag card" data-step="3"><p class="mini"><b>Sanity check:</b> the ratio of the two diameters, \(16.06/15.75 = 1.020\), is below the 5 percent the cube root allows, because this shaft carries more bending than torsion, and in bending alone the two theories agree.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Check yourself 1: a die-cast bracket">
+  <h2>Q: A die-cast aluminum bracket's alloy has 3 percent elongation at fracture. Which family of theory applies, and does a fillet's \(K_t\) count under a steady load?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+  <img src="../../../assets/figures/l19-deck-five-percent-step1.png" alt="Sketch of stress against strain to fracture for a brittle material, which breaks at a very small strain, and for a ductile one, which yields and stretches a long way">
+  <img class="frag" data-step="1" src="../../../assets/figures/l19-deck-questions-step2.png" alt="The three questions as a flow chart: family from the elongation at fracture, then the theory, then whether K_t applies">
+</div></div>
+      <p class="credit">Course figures, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag a" data-step="1"><p>Brittle, since 3 percent is under about 5: use modified Mohr (or Coulomb-Mohr to be conservative), and multiply the nominal stress at the fillet by \(K_t\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Check yourself 2: steady or repeated">
+  <h2>Q: Why may a ductile part with a hole ignore \(K_t\) under one steady load, but not under a load that repeats?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-notch-step1.png"
+        alt="Half of a ductile plate and half of a brittle plate, each with a hole and pulled from top and bottom; across the net section the elastic stress peaks at K_t times the nominal stress at the edge of the hole"></div>
+      <p class="credit">Course figure, make_deck_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The peak at the edge of the hole is \(K_t\) times the nominal stress while the material is elastic.</p></div>
+      <div class="frag a"><p>Under one steady load the material at the edge of the hole yields, and the load it cannot carry moves to the material around it, so the part fails only when the nominal stress reaches about \(S_y\). Under a repeated load, the peak stress at the edge starts a fatigue crack whatever the material around it does.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Check yourself 3: the 18 mm shaft">
+  <h2>Q: What is the factor of safety of the winch shaft of Example 2 at 18 mm, by each ductile theory?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l19-deck-winch-cad.png"
+        alt="CAD model of a hand winch: a crank turns a pinion shaft carried in two bearings 120 mm apart, the pinion at midspan drives a gear on the drum, and a strap leaves the drum"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Example 2: \(M = 45\,000\) N mm and \(T = 40\,000\) N mm at the critical section, and \(S_y = 370\) MPa.</p></div>
+      <div class="frag a"><p>\(\sigma = 78.6\) MPa and \(\tau = 34.9\) MPa. DE: \(\sigma' = 99.2\) MPa, so \(n = 3.73\). MSS: \(\sigma_1 - \sigma_3 = 105.2\) MPa, so \(n = 3.52\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="Equation summary">
+  <h2>Classify the material, choose the theory, decide about \(K_t\), then report \(n\)</h2>
+  <table style="font-size:15px;max-width:1184px">
+    <thead><tr><th style="padding:5px 9px">Name</th><th style="padding:5px 9px">Equation</th><th style="padding:5px 9px">Used for</th><th style="padding:5px 9px">Applies when</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:4px 9px">Ductile or brittle</td><td style="padding:4px 9px">ductile if the elongation at fracture is at least about 5 percent</td><td style="padding:4px 9px">choosing the family of theory</td><td style="padding:4px 9px">the material as used</td></tr>
+      <tr><td style="padding:4px 9px">Stress concentration, brittle</td><td style="padding:4px 9px">\(\sigma_{\max} = K_t\, \sigma_{\text{nom}}\), compared with \(S_{ut}\)</td><td style="padding:4px 9px">fracture at a notch</td><td style="padding:4px 9px">brittle, any load; gray cast iron may leave \(K_t\) out (§3-13)</td></tr>
+      <tr><td style="padding:4px 9px">Stress concentration, ductile</td><td style="padding:4px 9px">\(\sigma_{\text{nom}}\) compared with \(S_y\)</td><td style="padding:4px 9px">yielding at a notch</td><td style="padding:4px 9px">ductile, one steady load</td></tr>
+      <tr><td style="padding:4px 9px">Shaft diameter, distortion energy (DE)</td><td style="padding:4px 9px">\(d = \left(\dfrac{32\, n_d}{\pi S_y}\sqrt{M^2 + \tfrac{3}{4}T^2}\right)^{1/3}\)</td><td style="padding:4px 9px">sizing a shaft for bending and torsion</td><td style="padding:4px 9px">ductile, steady loads, solid round</td></tr>
+      <tr><td style="padding:4px 9px">Shaft diameter, maximum shear stress (MSS)</td><td style="padding:4px 9px">\(d = \left(\dfrac{32\, n_d}{\pi S_y}\sqrt{M^2 + T^2}\right)^{1/3}\)</td><td style="padding:4px 9px">same, conservative</td><td style="padding:4px 9px">same</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:12px;max-width:1184px">\(K_t\): stress-concentration factor. \(\sigma_{\max}\): peak stress at the notch (MPa). \(\sigma_{\text{nom}}\): nominal stress (MPa). \(S_y\), \(S_{ut}\): yield strength and ultimate tensile strength (MPa). \(d\): shaft diameter (mm). \(n_d\): design factor. \(M\): bending moment (N mm). \(T\): torque (N mm). The two shaft diameters differ by at most 5 percent, because the diameter goes as the cube root of the stress.</p>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-menu="Lecture page and reading">
+  <h2>The Lecture 19 page has both examples in full, and Shigley §5-11 and §5-2 set out the choice</h2>
+  <div class="body">
+    <div class="col narrow" style="flex:0 0 330px">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a flow chart on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3">
+          <path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M58 190 H176"/><path d="M58 223 H176"/>
+        </g>
+        <path d="M302 140 L330 160 L302 180 L274 160 Z" fill="#fff8e1" stroke="#c98f00" stroke-width="3"/>
+        <path d="M285 172 L255 220 M319 172 L349 220" stroke="#8a8a8a" stroke-width="3"/>
+        <rect x="228" y="220" width="56" height="30" rx="6" fill="none" stroke="#166487" stroke-width="3"/>
+        <rect x="322" y="220" width="56" height="30" rx="6" fill="none" stroke="#7252a6" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card green reading"><b>Lecture page</b><br>
+        <a href="../l19-choosing-a-theory.html">Lecture 19: choosing a failure theory</a>, with both examples written out, the check-yourself answers and the equation summary.</div>
+      <div class="card reading"><b>Week page</b><br>
+        <a href="../index.html">Week 7</a>, with the reading for each lecture, the homework and the lab.</div>
+      <div class="card blue reading"><b>Required reading</b><br>
+        Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/226[data-uuid-69a26e135e2a405ebc278589a2e40d86]!/4/2[data-uuid-d66ca7131eeb45cb883a4fbdb3eb3a83]/8[data-uuid-735b3e816ce54b51840be4fd5cd55f37]/3:106[ail%2Cure]">§5-11, p. 278</a>, selection of failure criteria, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">§5-2, p. 257</a>, stress concentration in static loading.</div>
+      <div class="card amber reading"><b>Also cited</b><br>
+        Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">§3-13, p. 136</a>, stress concentration, with the exception for gray cast iron; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/216[data-uuid-48a6d8cd670c400c90992abccfb5310b]!/4">§5-6, p. 267</a>, ductile Coulomb-Mohr; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>, strengths of steels.</div>
+      <p class="mini">The Shigley links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>

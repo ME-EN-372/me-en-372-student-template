@@ -14,7 +14,7 @@ results beside a hand calculation: a chalk stick in torsion
 and a column ([Lab 13](../week-13/lab-13.md)). You can find a bending stress
 with $Mc/I$
 ([Shigley §3-10, p. 114][S3-10]), a cantilever's deflection from Table A-9
-([Appendix A, p. 1047][TA-9]), and a peak stress as $K_t\sigma_{\text{nom}}$
+([Appendix A, p. 1047][TA-9]), and a peak stress as $K_t\sigma_0$ from the nominal stress $\sigma_0$
 ([§3-13, p. 136][S3-13]). This lecture is about when a finite element number
 deserves the same trust as those.
 
@@ -85,7 +85,7 @@ safe: local peaks are where fatigue cracks start.
 
 Every hand method of the semester doubles as a check: reactions against
 $\sum F = 0$ and $\sum M = 0$, $P/A$, $Mc/I$ and $Tr/J$ away from features,
-$K_t\sigma_{\text{nom}}$ at a fillet or hole, Table A-9 for a deflection, Euler
+$K_t\sigma_0$ at a fillet or hole, Table A-9 for a deflection, Euler
 or Johnson for a buckling load. A hand check verifies. How the part is held
 is a validation question, and it often matters more than the mesh
 ([§19-6, p. 985][S19-6]): a model held harder than the real part is too stiff.
@@ -122,8 +122,8 @@ show has converged.
    centerlines through the hole are lines of symmetry), 60 mm from the hole
    center to the loaded end, where the gross-section stress
    $20\,000/(40 \times 5) = 100$ MPa is applied. The quantity to converge is
-   $K_t = \sigma_{\max}/\sigma_{\text{nom}}$, with
-   $\sigma_{\text{nom}} = \dfrac{F}{(w - d)t} = \dfrac{20\,000}{(40 - 10)(5)} = 133.3\ \text{MPa}$
+   $K_t = \sigma_{\max}/\sigma_0$, with
+   $\sigma_0 = \dfrac{F}{(w - d)t} = \dfrac{20\,000}{(40 - 10)(5)} = 133.3\ \text{MPa}$
    on the net section, the definition used by the charts of Shigley
    Table A-15 ([Appendix A, p. 1060][TA-15]).
 2. Six meshes, each halving the element size along the hole's edge:

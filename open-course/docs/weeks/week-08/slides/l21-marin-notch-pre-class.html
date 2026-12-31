@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L21 pre-class: Marin factors and notch sensitivity</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:18px;color:#000}
+.ctl select{font:inherit;font-size:18px;padding:5px 8px;border:1.5px solid var(--rule);border-radius:8px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.mbars{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.mrow{display:grid;grid-template-columns:40px 1fr 50px;align-items:center;gap:8px;font-size:18px}
+.mrow>div{height:30px;border-radius:4px;background:var(--amber);transition:width .2s}
+.mrow>div.ref{background:#8a8a8a}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Real parts in fatigue: the Marin factors and notch sensitivity</h1>
+  <p class="sub">ME EN 372, Lecture 21, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M20 40 H190 V70 H370 V110 H190 V140 H20 Z" fill="none" stroke="#14203f" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M190 70 Q190 88 208 88" fill="none" stroke="#b84f32" stroke-width="5"/>
+    <path d="M190 110 Q190 92 208 92" fill="none" stroke="#b84f32" stroke-width="5"/>
+    <path d="M10 90 H380" stroke="#166487" stroke-width="2" stroke-dasharray="12 5 3 5"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="The Comet: the question">
+  <h2>Q: Two Comet jetliners broke up in flight in 1954. Where did the fatigue cracks start?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l21-deck-comet-g-alyp.jpg" alt="The de Havilland Comet 1 G-ALYP in flight in the colors of its airline, British Overseas Airways Corporation, with its rectangular cabin windows"></div>
+      <p class="credit">Photo: photographer unknown, <a href="https://commons.wikimedia.org/wiki/File:British_Overseas_Airways_Corporation_-_de_Havilland_DH-106_Comet_1_G-ALYP.jpg">Comet 1 G-ALYP</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>You met the de Havilland Comet, the first jet airliner, in the <a href="../../week-03/index.html">Lecture 7 presentation</a>. This one, G-ALYP, broke up off Elba on January 10, 1954, after about 1,286 pressurized flights; a second Comet came apart three months later. Each flight pressurized the aluminum cabin once: one load cycle.</p></div>
+      <div class="q"><p><b>Q:</b> Most retellings blame the square windows. Where do you think the cracks started?</p></div>
+      <div class="frag" style="display:flex;flex-direction:column;gap:4px;min-height:0">
+        <div class="media-card dark" style="flex:0 0 232px">
+          <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d1d5db;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+        </div>
+        <p class="credit">Clip: Mustard, <a href="https://youtu.be/v0Cg2ZeYa5E?t=392">Why You Wouldn't Want to Fly The First Jet Airliner</a>, 6:32 to 6:43. The popular account, to be tested.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="The water-tank test">
+  <h2>A whole Comet, pressure-cycled in a water tank, cracked at a rivet hole, not a window edge</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l21-deck-comet-water-tank.jpg" alt="Aerial view of Comet G-ALYU inside a large water tank, its wings sticking out through the sides"></div>
+      <p class="credit">Photo: Federal Aviation Administration, <a href="https://commons.wikimedia.org/wiki/File:Comet_G-ALYU_in_the_water_tank_for_pressure_tests.jpg">Comet G-ALYU in the water tank</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The Royal Aircraft Establishment (RAE) filled Comet G-ALYU with water and pressurized it over and over, the way flights would.</p></div>
+      <div class="q"><p><b>Q:</b> Why pressurize with water rather than air?</p></div>
+      <div class="frag a"><p>Water barely compresses, so when the cabin split it tore open instead of exploding, and the cracked skin stayed intact enough to read.</p></div>
+      <div class="frag card amber"><p>After 3,057 pressurizations (1,221 in service, then 1,836 in the tank), a fatigue crack grew from a <b>rivet hole</b> near the forward escape hatch. In a later RAE test of window and hatch corners, every fatigue crack started at a <b>countersunk rivet hole</b>, and none at the edge of a cut-out.</p>
+        <p class="src">Withey, <a href="https://doi.org/10.1016/s1350-6307(97)00005-8">Engineering Failure Analysis, 1997</a>; Atkinson, RAE Reports and Memoranda No. 3248, 1960.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Five Marin factors">
+  <h2>Five Marin factors turn the polished specimen's endurance limit into your part's</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="eqblock">
+        <div class="eq big">\(S_e = k_a\,k_b\,k_c\,k_d\,k_e\,S_e'\)</div>
+        <p class="gloss">\(S_e'\): endurance limit of the polished rotating-beam specimen. \(S_e\): endurance limit of the part, at its critical location. Each \(k\) corrects one difference between them.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 321</a></p>
+      </div>
+      <table>
+        <thead><tr><th>Factor</th><th>Corrects for</th><th>The specimen</th></tr></thead>
+        <tbody>
+          <tr class="frag"><td>\(k_a\), surface</td><td>Machining marks and scale act as tiny notches</td><td>Polished</td></tr>
+          <tr class="frag"><td>\(k_b\), size</td><td>A bigger section holds more highly stressed metal</td><td>7.62 mm across</td></tr>
+          <tr class="frag"><td>\(k_c\), loading</td><td>Axial and torsional loads, not bending</td><td>Rotating bending</td></tr>
+          <tr class="frag"><td>\(k_d\), temperature</td><td>Hot or cold service</td><td>Room temperature</td></tr>
+          <tr class="frag"><td>\(k_e\), reliability</td><td>Surviving more often than half the time</td><td>50 percent survive</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> What do the Marin factors exist to do?</p></div>
+      <div class="frag a"><p>Correct a polished laboratory specimen's endurance limit to the real part. Other effects (corrosion, plating, residual stress, fretting) Shigley treats as miscellaneous effects, without a factor, and a test of the real part beats them all.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Surface factor">
+  <h2>A rougher surface keeps less of the endurance limit, and a stronger steel loses more</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-ka-step1.png" alt="Empty axes: surface factor against ultimate tensile strength; the polished specimen has k a equal to 1">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-ka-step2.png" alt="The machined surface factor falls as the ultimate strength rises">
+        <img class="frag" data-step="2" src="../../../assets/figures/l21-deck-ka-step3.png" alt="Four finishes: ground, machined, hot rolled, as forged, each lower than the last">
+        <img class="frag" data-step="3" src="../../../assets/figures/l21-deck-ka-step4.png" alt="At 690 megapascals: ground 0.891, machined 0.736, hot rolled 0.551, as forged 0.387">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq">\(k_a = a\,S_{ut}^{\,b}\)</div>
+        <p class="gloss">\(S_{ut}\): ultimate tensile strength. \(a\), \(b\): fitted constants for each finish, from Table 6-2. For a machined or cold-drawn surface, with \(S_{ut}\) in MPa, \(a = 3.04\) and \(b = -0.217\).</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Table 6-2, p. 323</a></p>
+      </div>
+      <div class="frag callout" data-step="1"><p>Machined 1050 steel, \(S_{ut} = 690\ \text{MPa}\): \(k_a = 3.04(690)^{-0.217} = 0.736\).</p></div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> A forged 1050 part is left with its forging skin on. What fraction of \(S_e'\) does the surface leave?</p></div>
+      <div class="frag a" data-step="4"><p>0.387: less than 40 percent. Machining the skin off raises it to 0.736, which is why forged parts are machined where they are loaded.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Size factor">
+  <h2>The size factor \(k_b\) in bending and torsion</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-kb-step1.png" alt="Axes of size factor against diameter; the 7.62 millimeter specimen defines k b equal to 1">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-kb-step2.png" alt="k b falls as the diameter grows">
+        <img class="frag" data-step="2" src="../../../assets/figures/l21-deck-kb-step3.png" alt="At 40 millimeters k b is 0.837">
+        <img class="frag" data-step="4" src="../../../assets/figures/l21-deck-kb-step4.png" alt="At 100 millimeters k b is 0.733">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(k_b = \begin{cases} (d/7.62)^{-0.107} & 2.79 \le d \le 51\ \text{mm} \\ 1.51\,d^{-0.157} & 51 < d \le 254\ \text{mm} \end{cases}\)</div>
+        <p class="gloss">\(d\): diameter in mm, of a round section in rotating bending or torsion. A section that does not rotate, or is not round, uses an equivalent diameter.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 324</a></p>
+      </div>
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">Axial loading: \(k_b = 1\), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, p. 324</a>.</p>
+        <p class="gloss">In bending and torsion the stress falls to zero at the axis, more slowly in a bigger section, so more metal sits near the peak. Axial stress is uniform whatever the diameter: no gradient for \(k_b\) to scale. \(k_c\) carries the axial penalty.</p>
+      </div>
+      <div class="frag callout" data-step="2"><p>The running part: a machined 1050 shaft, \(d = 40\ \text{mm}\), rotating bending. \(k_b = (40/7.62)^{-0.107} = 0.837\).</p></div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> Same steel, same machined finish, but a 100 mm axle. Does it keep the 40 mm shaft's \(k_b\)?</p></div>
+      <div class="frag a" data-step="4"><p>No: \(k_b = 1.51(100)^{-0.157} = 0.733\). More metal sits near the highest stress, so there are more places for a crack to start.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Loading factor">
+  <h2>The loading factor \(k_c\): how much of the section sits at the peak stress</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-kc-step1.png" alt="A round section in rotating bending, the specimen's test: the stress across the diameter is zero at the axis and largest at the top and bottom, so only a thin outer ring is at 95 percent of the peak or more. k c equals 1">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-kc-step2.png" alt="Added below: axial push-pull, where the stress is the same at every point, so the whole section is at the peak. k c equals 0.85, and k b equals 1">
+        <img class="frag" data-step="2" src="../../../assets/figures/l21-deck-kc-step3.png" alt="Added at the bottom: torsion, where the shear stress is zero at the axis and largest at the surface. k c equals 0.59, for pure torsion only">
+      </div></div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> The machined 40 mm shaft carries a fully reversed axial load instead of rotating bending. Which two factors change, and to what?</p></div>
+      <div class="frag a" data-step="4"><p>\(k_b\) goes from 0.837 to 1, and \(k_c\) from 1 to 0.85. The finish has not changed, so \(k_a = 0.736\) stays.</p></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(k_c = \begin{cases} 1 & \text{bending} \\ 0.85 & \text{axial} \\ 0.59 & \text{torsion} \end{cases}\)</div>
+        <p class="gloss">\(k_c\): loading factor, relative to rotating bending.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 326</a></p>
+      </div>
+      <div class="card"><p>The specimen behind \(S_e'\) turns in bending: the stress is zero at the axis, and only a thin outer ring, about 10 percent of the section, is near the peak.</p></div>
+      <div class="frag card" data-step="1"><p>Push-pull puts every point at the peak, so far more metal, and more flaws, sit at the highest stress. With no gradient to scale, \(k_b = 1\).</p></div>
+      <div class="frag card" data-step="2"><p>Torsion loads the metal in shear, and distortion energy (Lecture 16) puts shear strength at \(1/\sqrt{3} = 0.577\) of normal strength, close to 0.59. Pure torsion only: combined loading takes \(k_c = 1\) with von Mises stresses, in Lecture 23.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Temperature factor">
+  <h2>Steel's strength changes with temperature, so \(k_d\) scales it; at room temperature \(k_d = 1\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-kd-step1.png" alt="A thermometer marked at 70 degrees Fahrenheit, 20 degrees Celsius: room temperature, where k d equals 1">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-kd-step2.png" alt="A bracket from 70 to 1000 degrees Fahrenheit: a hotter part takes S T over S R T from the fit for steels">
+        <img class="frag" data-step="3" src="../../../assets/figures/l21-deck-kd-step3.png" alt="A mark at 800 degrees Fahrenheit: S u t measured there, so k d equals 1">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq">\(k_d = \dfrac{S_T}{S_{RT}}\)</div>
+        <p class="gloss">\(S_T\): tensile strength at the operating temperature. \(S_{RT}\): tensile strength at room temperature.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, p. 328</a></p>
+      </div>
+      <div class="card"><p>Every fatigue part in this course's homework runs at room temperature, so \(k_d = 1\).</p></div>
+      <div class="frag card" data-step="1"><p>For a hot part, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley's fit on p. 327</a> gives \(S_T/S_{RT}\) for steels from 70 to 1000 °F (20 to 540 °C). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/86[data-uuid-edb5094f59394995ba4177cf07cbdc3e]!/4">Section 2-7, p. 61</a>, plots that ratio in its <span style="white-space:nowrap">Figure 2-17</span>, for 145 tests of 21 carbon and alloy steels.</p></div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> A steel's \(S_{ut}\) was measured at its 800 °F operating temperature, and \(S_e'\) was found from it. What is \(k_d\)?</p></div>
+      <div class="frag a" data-step="3"><p>1. The temperature is already in \(S_{ut}\), and so in \(S_e'\); multiplying by \(S_T/S_{RT}\) as well would count it twice.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Reliability factor">
+  <h2>Endurance limits scatter about their mean, so a design that must survive more often takes a lower \(S_e\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-ke-step1.png" alt="A bell curve of the endurance limits of nominally identical parts, centered on the mean, with one standard deviation of 8 percent of the mean; the half below the mean is shaded, since half the parts are weaker than the mean">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-ke-step2.png" alt="At 0.814 of the mean, 2.326 standard deviations below it, only a thin tail is shaded: 99 percent of the parts are stronger">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq">\(k_e = 1 - 0.08\,z_a\)</div>
+        <p class="gloss">0.08: the standard deviation of the endurance limit, 8 percent of its mean. \(z_a\): transformation variate, the number of standard deviations below the mean at which the design sits. Table 6-4 gives 0.897 for 90 percent reliability, 0.814 for 99 percent and 0.753 for 99.9 percent.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Shigley Section 6-9, Table 6-4, p. 329</a></p>
+      </div>
+      <div class="card"><p>\(S_e'\) and the other factors give the mean endurance limit, so half the parts made to it have a lower one: 50 percent reliability, \(k_e = 1\).</p></div>
+      <div class="q"><p><b>Q:</b> The machined 40 mm shaft must survive 99 times out of 100. Which factor changes, and to what?</p></div>
+      <div class="frag a" data-step="1"><p>\(k_e\), from 1 to 0.814. The design value moves 2.326 standard deviations (\(z_a\)) below the mean, where only 1 shaft in 100 is weaker.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="The running shaft: Se">
+  <h2>Finish and size cost this 690 MPa steel 38 percent: 345 MPa becomes 213 MPa</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-waterfall-step1.png" alt="The specimen's endurance limit: 345 megapascals">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-waterfall-step2.png" alt="Times the machined surface factor: 254 megapascals">
+        <img class="frag" data-step="2" src="../../../assets/figures/l21-deck-waterfall-step3.png" alt="Times the 40 millimeter size factor: 213 megapascals">
+        <img class="frag" data-step="3" src="../../../assets/figures/l21-deck-waterfall-step4.png" alt="345, 254 and 213 megapascals">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Machined 1050 cold-drawn shaft, \(d = 40\ \text{mm}\), rotating bending, room temperature, 50 percent reliability: \(k_c = k_d = k_e = 1\).</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(S_e = (0.736)(0.837)(1)(1)(1)(345)\)</div>
+        <div class="eq small">\(= 213\ \text{MPa}\)</div>
+      </div>
+      <div class="frag callout" data-step="3"><p>That is \(0.31\,S_{ut}\), not \(0.5\,S_{ut}\), before any notch. Carry the unrounded factors: rounding them to 0.74 and 0.84 first gives 214 MPa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="A notch, static and cycled">
+  <h2>A notch under one static load, and under a load that repeats</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-notch-step1.png" alt="A steel strip with a small hole at its center, pulled by a force F at each end that reverses every cycle. Below it, the nominal stress against time swings between plus and minus sigma a, far inside the dashed lines at plus and minus S y">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-notch-step2.png" alt="Added: the stress at the edge of the hole swings between plus and minus K t sigma a, three times as far as the nominal stress, and stays below S y, so nothing yields">
+        <img class="frag" data-step="2" src="../../../assets/figures/l21-deck-notch-step3.png" alt="The edge reaches the same peak every cycle, and a crack starts at the edge of the hole">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>In <a href="../../week-07/index.html">Lecture 19</a> a static load made a steel strip yield at the edge of its hole (\(K_t \approx 3\)). The load moved to the metal beside it, and the strip lost only 5 percent of its strength (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">Shigley Section 5-2, p. 257</a>).</p></div>
+      <div class="q"><p><b>Q:</b> Now the load reverses every cycle, well below \(S_y\). Does the hole still cost the strip almost nothing?</p></div>
+      <p class="frag gloss" data-step="1">\(\sigma_a\): nominal stress amplitude, away from the hole. \(S_y\): yield strength.</p>
+      <div class="frag a" data-step="2"><p>No. Nothing yields, so nothing moves the load off the edge: it swings \(K_t\) times as far as the nominal stress every cycle, and the fatigue crack starts there. In fatigue a ductile part feels the notch too (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Shigley Section 6-10, p. 332</a>).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="From Kt to Kf">
+  <h2>In fatigue a part feels only part of the notch: \(K_f\) lies between 1 and \(K_t\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-kfline-step1.png" alt="Axes of K f against notch sensitivity q; at q equals 0, K f equals 1">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-kfline-step2.png" alt="At q equals 1, K f equals K t">
+        <img class="frag" data-step="2" src="../../../assets/figures/l21-deck-kfline-step3.png" alt="A straight line between the two">
+        <img class="frag" data-step="3" src="../../../assets/figures/l21-deck-kfline-step4.png" alt="The line from 1 to K t">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <p class="lead">\(K_t\), from the charts of Lecture 7, is geometry and elasticity only. Fatigue tests of notched and notch-free specimens give a smaller factor:</p>
+        <div class="eq small">\(K_f = \dfrac{\text{fatigue strength, notch-free}}{\text{fatigue strength, notched}}\)</div>
+        <p class="gloss">\(K_f\): fatigue stress-concentration factor, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 332</a>. It is applied to the stress as \(\sigma_{\max} = K_f\sigma_0\): \(\sigma_{\max}\), maximum stress at the notch; \(\sigma_0\), nominal stress.</p>
+      </div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(q = \dfrac{K_f - 1}{K_t - 1}\;\Rightarrow\; K_f = 1 + q(K_t - 1)\)</div>
+        <p class="gloss">\(q\): notch sensitivity, between 0 and 1. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 333</a></p>
+      </div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> A notch has \(K_t = 3\). What is \(K_f\) at \(q = 0\), at \(q = 0.5\) and at \(q = 1\)?</p></div>
+      <div class="frag a" data-step="3"><p>1, 2 and 3. At \(q = 0\) the part ignores the notch; at \(q = 1\) it feels the full \(K_t\). Real parts sit in between, so they feel the notch, but usually less than \(K_t\) says.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Notch sensitivity q">
+  <h2>A sharper notch gives a lower \(q\); a stronger steel gives a higher one</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-q-step1.png" alt="Axes of notch sensitivity against notch radius">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-q-step2.png" alt="For the 690 megapascal steel, q rises with radius and is lowest at a sharp notch">
+        <img class="frag" data-step="2" src="../../../assets/figures/l21-deck-q-step3.png" alt="A 1400 megapascal steel sits higher at every radius">
+        <img class="frag" data-step="3" src="../../../assets/figures/l21-deck-q-step4.png" alt="The 690 megapascal steel: q equals 0.82 at 2 millimeters">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(q = \dfrac{1}{1 + \sqrt{a}/\sqrt{r}}\)</div>
+        <p class="gloss">\(r\): notch root radius. \(\sqrt{a}\): the Neuber constant, a material property. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 334</a></p>
+      </div>
+      <div class="eqblock">
+        <div class="eq small">\(\begin{aligned}\sqrt{a} = {} & 0.246 - 3.08(10^{-3})S_{ut} \\ & + 1.51(10^{-5})S_{ut}^2 - 2.67(10^{-8})S_{ut}^3\end{aligned}\)</div>
+        <p class="gloss">Steel in bending or axial loading, \(S_{ut}\) in kpsi, \(\sqrt{a}\) in \(\sqrt{\text{in}}\), so \(r\) goes in inches. Torsion has its own curve. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 334</a></p>
+      </div>
+      <div class="frag card amber" data-step="2"><p>High-strength steels are more notch sensitive: a stronger steel gains strength and loses some of its forgiveness at notches.</p></div>
+      <div class="frag card" data-step="3"><p>A sharp notch lowers \(q\), but it raises \(K_t\) much more. A generous fillet still wins.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Worked: Kt to Kf">
+  <h2>Worked: the fatigue factor \(K_f\) of the 40 mm shaft's 2 mm fillet</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l21-deck-shoulder.png"
+        alt="A stepped shaft in bending, D equals 60 millimeters and d equals 40 millimeters, with a 2 millimeter fillet at the shoulder where the stress is largest"></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> \(D/d = 60/40 = 1.5\) and \(r/d = 2/40 = 0.05\), so <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Figure A-15-9</a> (Table A-15, p. 1060) gives \(K_t = 2.07\). Is \(K_f\) nearer 1.5, 1.9 or the full 2.07? Pick one, then work it.</p></div>
+      <div class="frag eqblock">
+        <p class="lead">\(S_{ut} = 690\ \text{MPa} = 100\ \text{kpsi}\):</p>
+        <div class="eq small">\(\sqrt{a} = 0.246 - 0.308 + 0.151 - 0.027\)</div>
+        <div class="eq small">\(\phantom{\sqrt{a}} = 0.0622\ \sqrt{\text{in}}\)</div>
+      </div>
+      <div class="frag eqblock">
+        <p class="lead">\(r = 2\ \text{mm} = 0.0787\ \text{in}\), so \(\sqrt{r} = 0.281\ \sqrt{\text{in}}\):</p>
+        <div class="eq small">\(q = \dfrac{1}{1 + 0.0622/0.281} = 0.82\)</div>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq small">\(K_f = 1 + 0.82(2.07 - 1) = 1.88\)</div>
+      </div>
+      <div class="frag callout"><p>Multiply the nominal stress by \(K_f\), \(\sigma_{\max} = K_f\sigma_0\), and leave \(S_e\) alone. Applying the notch to both sides counts it twice.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Try it: a Marin calculator">
+  <h2>Try it: pick a finish, a diameter and a reliability, and watch \(S_e\) change</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue" style="gap:10px;display:flex;flex-direction:column">
+        <p><b>1050 cold-drawn steel,</b> \(S_{ut} = 690\ \text{MPa}\), \(S_e' = 345\ \text{MPa}\), rotating bending, room temperature.</p>
+        <label class="ctl">Surface
+          <select id="mfin">
+            <option value="1.38,-0.067">ground</option>
+            <option value="3.04,-0.217" selected>machined or cold drawn</option>
+            <option value="38.6,-0.650">hot rolled</option>
+            <option value="54.9,-0.758">as forged</option>
+          </select></label>
+        <label class="ctl">Diameter <span id="mdlab"></span>
+          <input type="range" id="md" min="30" max="150" step="1" value="40" aria-label="diameter in millimeters"></label>
+        <label class="ctl">Reliability
+          <select id="mrel">
+            <option value="1.000" selected>50 percent</option>
+            <option value="0.897">90 percent</option>
+            <option value="0.814">99 percent</option>
+            <option value="0.753">99.9 percent</option>
+          </select></label>
+      </div>
+      <div class="mbars" id="mbars"></div>
+    </div>
+    <div class="col">
+      <div class="card" id="mread" style="font-size:20px"></div>
+      <div class="q"><p><b>Q:</b> Which one choice costs the most: forging skin instead of machining, a 150 mm section instead of 40 mm, or 99.9 percent reliability instead of 50?</p></div>
+      <div class="frag a"><p>The forging skin: it alone takes \(S_e\) from 213 to 112 MPa. The 150 mm section gives 175 MPa and the reliability 160 MPa.</p></div>
+      <p class="frag mini">In class you bend a nicked paper clip against a plain one, as in <a href="../../../activities/paper-clip-fatigue-lab.html">the paper-clip activity</a>. Before then, guess what fraction of the plain clip's life the nicked clip reaches, and write it down.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Everyday: a keyseat">
+  <h2>Every shaft with a key has a keyseat, with small radii at its corners</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l21-deck-keyseating.jpg" alt="A shaft with a keyseat cut along it, a rectangular key, and a hub with a matching keyway"></div>
+      <p class="credit">Drawing: Scheremeg, <a href="https://commons.wikimedia.org/wiki/File:Keyseating.jpg">Keyseating</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Look at a lawn mower blade shaft, a drill chuck, or a pulley on a motor: the key sits in a slot milled into the shaft, and the slot's bottom corners have a small radius.</p></div>
+      <div class="q"><p><b>Q:</b> A small corner radius gives a low \(q\). Does that make a keyseat gentle on the shaft?</p></div>
+      <div class="frag a"><p>No. The small radius also gives a large \(K_t\), and \(q\) removes only part of it. Lab 8 finds the \(K_t\) of a keyseat with finite element analysis (FEA).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="The Comet: the answer">
+  <h2>Back to the Comet: the fastener holes sat in a stress field the nominal stress did not show</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l21-deck-roof-step1.png" alt="A recovered section of the G-ALYP fuselage skin on display">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-roof-step2.png" alt="Labeled: a cut-out in the skin and a row of rivets beside it">
+      </div></div>
+      <p class="credit">Photo: Krelnik, <a href="https://commons.wikimedia.org/wiki/File:Fuselage_of_de_Havilland_Comet_Airliner_G-ALYP.JPG">Fuselage of de Havilland Comet Airliner G-ALYP</a>, CC BY-SA 3.0, Wikimedia Commons; Science Museum, London.</p>
+    </div>
+    <div class="col narrow">
+      <div class="media-card plain" style="flex:0 0 250px"><div class="build">
+        <img src="../../../assets/figures/l21-deck-comet-stress-step1.png" alt="Measured stress at the outer rivet row: 138 megapascals, under a cabin pressure difference of 8.25 psi">
+        <img class="frag" data-step="1" src="../../../assets/figures/l21-deck-comet-stress-step2.png" alt="Measured stress at the outer rivet row: 138 megapascals">
+        <img class="frag" data-step="2" src="../../../assets/figures/l21-deck-comet-stress-step3.png" alt="At the gauge nearest a cut-out corner: 281 megapascals, 2.04 times">
+      </div></div>
+      <p class="credit">Strain-gauge readings: Atkinson, RAE Reports and Memoranda No. 3248, 1960.</p>
+      <div class="frag card" data-step="2"><p>The cut-out doubled the stress around it. A sharp-edged countersunk rivet hole inside that field was estimated to raise it about 3 times more, at the edge of the hole.</p></div>
+      <div class="frag callout" data-step="3"><p>A check on the nominal skin stress saw neither effect. The Marin factors correct the strength, and \(K_f\) corrects the stress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Sections 6-9 and 6-10 correct the endurance limit and the stress for a real part</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>The Marin factors</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, Endurance Limit Modifying Factors, pp. 321 to 332</a>: the Marin equation, the surface factor (Table 6-2), the size factor, loading, temperature, reliability (Table 6-4), and worked Examples 6-3 to 6-6.</div>
+      <div class="card violet reading"><b>Notch sensitivity and \(K_f\)</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, Stress Concentration and Notch Sensitivity, pp. 332 to 337</a>: the notch-sensitivity charts, Figures 6-26 and 6-27, the Neuber equation, and worked Examples 6-7 and 6-8.</div>
+      <div class="card amber reading"><b>The \(K_t\) charts</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Table A-15, p. 1060</a>, from Lecture 7.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Marin corrects the strength; \(K_f\) corrects the stress</h1>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px 15px;margin-top:18px;max-width:1150px">
+    <div class="card blue">
+      <div class="eq small">\(S_e = k_a\,k_b\,k_c\,k_d\,k_e\,S_e'\)</div>
+      <p class="mini">The endurance limit of the part, for steels. \(k_a\) to \(k_e\): surface, size, loading, temperature, reliability, each 1 when the part matches the polished specimen of \(S_e'\).</p>
+    </div>
+    <div class="card violet">
+      <div class="eq small">\(k_a = 3.04\,S_{ut}^{-0.217}\)</div>
+      <div class="eq small">\(k_b = (d/7.62)^{-0.107}\)</div>
+      <p class="mini">Surface, here machined or cold-drawn; other finishes take their constants from Table 6-2, \(S_{ut}\) in MPa. Size: \(d\) in mm, 2.79 to 51 mm, rotating bending or torsion (\(d_e = 0.370\,d\) if not rotating); \(k_b = 1\) in axial loading.</p>
+    </div>
+    <div class="card">
+      <div class="eq small">\(k_c = 1\ \text{bending},\ 0.85\ \text{axial},\ 0.59\ \text{torsion}\)</div>
+      <p class="mini">\(k_c\), loading. The torsion value is for torsion alone; combined loads take \(k_c = 1\) with von Mises stresses (Lecture 23).</p>
+    </div>
+    <div class="card">
+      <div class="eq small">\(k_d = S_T/S_{RT}\)</div>
+      <div class="eq small">\(k_e = 1 - 0.08\,z_a\)</div>
+      <p class="mini">\(k_d\), temperature: \(S_T\) and \(S_{RT}\), tensile strength at the operating temperature and at room temperature; 1 at room temperature. \(k_e\), reliability: \(z_a\) from Table 6-4 gives 0.897, 0.814, 0.753 at 90, 99, 99.9 percent.</p>
+    </div>
+    <div class="card green">
+      <div class="eq small">\(K_f = 1 + q(K_t - 1)\)</div>
+      <div class="eq small">\(\sigma_{\max} = K_f\,\sigma_0\)</div>
+      <p class="mini">\(K_f\): fatigue stress-concentration factor, the stress at a notch in fatigue, even in a ductile part. \(K_t\): chart value. \(\sigma_0\): nominal stress. Apply it once, to the stress.</p>
+    </div>
+    <div class="card amber">
+      <div class="eq small">\(q = \dfrac{1}{1 + \sqrt{a}/\sqrt{r}}\)</div>
+      <p class="mini">\(q\): notch sensitivity, 0 to 1, for steel in bending or axial loading. \(r\): notch radius, in. \(\sqrt{a}\): Neuber constant, from \(S_{ut}\) in kpsi, not the \(a\) of the S-N line.</p>
+    </div>
+  </div>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+// The Marin calculator slide. The constants are Shigley's, as in
+// scripts/ppt/make_l21_deck_figures.py: k_a = a S_ut^b (Table 6-2, S_ut in MPa),
+// k_b = (d/7.62)^-0.107 up to 51 mm and 1.51 d^-0.157 above, k_e from
+// Table 6-4, S_e' = 0.5 S_ut for the 1050 cold-drawn steel (S_ut = 690 MPa).
+(function(){
+"use strict";
+var SUT=690, SEP=345;
+var fin=document.getElementById("mfin"), d=document.getElementById("md"), rel=document.getElementById("mrel");
+if(!fin)return;
+var out=document.getElementById("mread"), dlab=document.getElementById("mdlab"), bars=document.getElementById("mbars");
+[fin,d,rel].forEach(function(el){el.addEventListener("keydown",function(e){e.stopPropagation();});});
+function tex(s){return window.katex?katex.renderToString(s,{throwOnError:false}):s;}
+function kb(dd){return dd<=51?Math.pow(dd/7.62,-0.107):1.51*Math.pow(dd,-0.157);}
+function update(){
+  var ab=fin.value.split(","), a=parseFloat(ab[0]), b=parseFloat(ab[1]);
+  var dd=parseFloat(d.value), ke=parseFloat(rel.value);
+  var ka=a*Math.pow(SUT,b), kbv=kb(dd), se=ka*kbv*ke*SEP;
+  dlab.innerHTML=tex("d = "+dd.toFixed(0)+"\\ \\text{mm}");
+  out.innerHTML="<p>"+tex("k_a = "+ka.toFixed(3)+",\\quad k_b = "+kbv.toFixed(3)+",\\quad k_e = "+ke.toFixed(3))+"</p>"+
+    "<p style='margin-top:6px;font-size:24px'>"+tex("S_e = "+se.toFixed(0)+"\\ \\text{MPa}")+
+    " <span class='mini'>("+(100*se/SEP).toFixed(0)+" percent of "+tex("S_e'")+")</span></p>";
+  bars.innerHTML="<div class='mrow'><span>"+tex("S_e'")+"</span><div class='mbar ref' style='width:100%'></div><b>345</b></div>"+
+    "<div class='mrow'><span>"+tex("S_e")+"</span><div class='mbar' style='width:"+(100*se/SEP).toFixed(1)+"%'></div><b>"+se.toFixed(0)+"</b></div>";
+}
+[fin,d,rel].forEach(function(el){el.addEventListener("input",update);el.addEventListener("change",update);});
+if(document.readyState==="complete"){update();}else{addEventListener("load",update);}
+})();
+</script>
+</body>
+</html>

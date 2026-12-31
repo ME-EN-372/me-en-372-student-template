@@ -7,15 +7,19 @@ sharing, separation, fatigue of a preloaded bolt, and a bolt group in shear.
 
 **What every problem must show (required).** A sketch, with a free-body diagram
 wherever there is a body to cut free; the governing equations written in
-symbols before numbers go in; the answer boxed, with units; and a one-line
-sanity check. **Problem 2 must be worked in the full structured format:**
-Given, Find, Sketch, Assumptions, Equations, Solve, Sanity check.
+symbols before numbers go in; the answer boxed, with units; a one-line sanity
+check; and a last line saying what you asked an AI tool and what you used from
+its answer, or "None." ([AI-use policy](../../course/ai-use-policy.md)).
+**Problem 2 must be worked in the full structured format:** Given, Find,
+Sketch, Assumptions, Equations, Solve, Sanity check.
 
 Every equation you need is in the [L33](l33-joint-stiffness.md) and
-[L34](l34-bolt-fatigue-and-patterns.md) pages and in Shigley
-[§8-4, p. 448][S8-4] to [§8-12, p. 475][S8-12]; the
-[notation page](../../course/notation.md) lists the symbols. Grading and
-corrections follow the [syllabus](../../course/syllabus.md).
+[L34](l34-bolt-fatigue-and-patterns.md) pages and in Shigley [§8-4, p.
+448][S8-4] to [§8-12, p. 475][S8-12]; the [notation
+page](../../course/notation.md) lists the symbols. The [homework grading
+rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
+checklist is scored; corrections to graded work are each instructor's policy,
+as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: Will the hoist hanger stay clamped? (30 points, about 20 minutes)
 

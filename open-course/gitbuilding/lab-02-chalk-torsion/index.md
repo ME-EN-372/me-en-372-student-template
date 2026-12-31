@@ -5,11 +5,11 @@
 **Format:** computer lab; pairs at adjacent stations, one report per pair  
 **What this lab certifies:** you can build a finite element model and work a problem based on it  
 **Shigley:** [§3-12](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4) (torsion, p. 126); [§3-6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4) (Mohr's circle, p. 102)  
-**Deliverable:** **Lab 2 report**, written with your partner in the [example format](figures/lab02-report-example-format.pdf). Each partner uploads the report as a PDF, with their own Workbench archive beside it, to `labs/lab-02/` in their own repository, and pastes that folder's link on the Canvas Lab 2 submission, due Wed Sep 16, 5:00 pm Mountain Time
+**Deliverable:** **Lab 2 report**, written with your partner in the [example format](https://me-en-372.github.io/me-en-372-student-template/labs/figures/lab02-report-example-format.pdf). Each partner uploads the report as a PDF, with their own Workbench archive beside it, to `labs/lab-02/` in their own repository, and pastes that folder's link on the Canvas Lab 2 submission, due Wed Sep 16, 5:00 pm Mountain Time
 
 > *You twisted a crayon on Wed Sep 2 and it broke on a spiral. We discussed why in Lecture 2, pure shear on the cross-section is pure tension on the plane 45 degrees away, and chalk is weak in tension. This lab builds that chalk stick in Ansys, checks the shear stress against the hand equation, and then makes the software draw the 45 degree direction the chalk found on its own.*
 
-Read this page before your section meets. Nothing is due before the session.
+Read this page before your section meets. Before the session, watch the video below and work the hand calculations H-1 and H-2 in the [Lab 2 handout](https://me-en-372.github.io/me-en-372-student-template/weeks/week-02/lab-2.html).
 
 
 ## Watch first
@@ -18,18 +18,18 @@ Read this page before your section meets. Nothing is due before the session.
 <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube-nocookie.com/embed/HzHSXQVIxHg" title="ME EN 372 Lab 2 (Chalk in Torsion): Ansys Walkthrough, Report, and Submission" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-*[ME EN 372 Lab 2 (Chalk in Torsion): Ansys Walkthrough, Report, and Submission](https://www.youtube.com/watch?v=HzHSXQVIxHg). BYU Machine Design.* Holden, one of the teaching assistants, does the whole lab in the order you will: the bar in SpaceClaim, the material, the mesh, the support and the moment, maximum shear against 16T/(pi d^3), the vector principal plot zoomed until the 45 degree arrows show (your report screenshot), the twist, Save As and Archive, the archive uploaded to the lab folder on GitHub (the video calls it lab_2; yours is labs/lab-02), the report, and the Canvas submission. Recorded 2026-09-08. Watch it before the session.
+*[ME EN 372 Lab 2 (Chalk in Torsion): Ansys Walkthrough, Report, and Submission](https://www.youtube.com/watch?v=HzHSXQVIxHg). BYU Machine Design.* One of the course's teaching assistants does the whole lab in the order you will: the bar in SpaceClaim, the material, the mesh, the support and the moment, maximum shear against 16T/(pi d^3), the vector principal plot zoomed until the 45 degree arrows show (your report screenshot), the twist, Save As and Archive, the archive uploaded to the lab folder on GitHub (the video calls it lab_2; yours is labs/lab-02), the report, and the Canvas submission. Recorded 2026-09-08. Watch it before the session.
 
 *All the lab videos, in lab order: the [ME EN 372 Lab Tutorials playlist](https://www.youtube.com/playlist?list=PLNDp5WSKURZQ).*
 
 
 ## Materials & Safety
 
-**Software / accounts:** Ansys Workbench, with SpaceClaim for the geometry and Mechanical for the solve; CAEDM login; GitHub access. If you would rather sketch in SOLIDWORKS, you may: make the same bar there and import it (right-click **Geometry → Import Geometry**).
+**Software / accounts:** Ansys Workbench, with SpaceClaim for the geometry and Mechanical for the solve; a computer-lab login; GitHub access. If you would rather sketch in SOLIDWORKS, you may: make the same bar there and import it (right-click **Geometry → Import Geometry**).
 
 **No start file.** The video includes instructions on how to create the necessary shapes.
 
-**The report format:** the [example report](figures/lab02-report-example-format.pdf) the video opens with. Write yours in whatever editor you like (the video uses Google Docs, which has an equation editor under Insert → Equation) and export it as a PDF.
+**The report format:** the [lab report format](https://me-en-372.github.io/me-en-372-student-template/labs/lab-writeup-rubric.html), with an [example layout](https://me-en-372.github.io/me-en-372-student-template/labs/figures/lab02-report-example-format.pdf); the video opens with an older example. Write yours in whatever editor you like (the video uses Google Docs, which has an equation editor under Insert → Equation) and export it as a PDF.
 
 - No food or drink at the workstations; save to your network home directory or a folder you can find again, not the desktop of a lab machine.
 
@@ -80,9 +80,9 @@ Chalk is brittle, far weaker in tension than in shear, so it opens on the plane 
 
 _Worked in your report._
 
-**P-1.** For $d = 10$ mm and $T = 1$ N·m, $\tau_{\max} = 16T/(\pi d^3)$ in MPa. This is $\tau = Tr/J$ with $r = d/2$ measured from the centroid and $J = \pi d^4/32$ for a solid round section. A diameter left in millimeters cubed puts the answer off by a factor of one thousand. Two different lengths are in play: the torque is a force times the lever arm it acts on (in Lecture 2, the pedal force times the 170 mm crank), while the stress formula uses the bar's own outer radius, $r = d/2$: Shigley §3-12 writes it as $\tau_{\max} = Tr/J$ with $J = \pi d^4/32$ (Eq. 3-37 and 3-38, p. 127), and $16T/(\pi d^3)$ is the same thing with $r = d/2$ substituted. Here the torque is given, $r = 5$ mm.
+**H-1.** For $d = 10$ mm and $T = 1$ N·m, $\tau_{\max} = 16T/(\pi d^3)$ in MPa. This is $\tau = Tr/J$ with $r = d/2$ measured from the centroid and $J = \pi d^4/32$ for a solid round section. A diameter left in millimeters cubed puts the answer off by a factor of one thousand. Two different lengths are in play: the torque is a force times the lever arm it acts on (in Lecture 2, the pedal force times the 170 mm crank), while the stress formula uses the bar's own outer radius, $r = d/2$: Shigley §3-12 writes it as $\tau_{\max} = Tr/J$ with $J = \pi d^4/32$ (Eq. 3-37 and 3-38, p. 127), and $16T/(\pi d^3)$ is the same thing with $r = d/2$ substituted. Here the torque is given, $r = 5$ mm.
 
-**P-2.** For pure shear of size $\tau$: the two principal stresses, and the angle of the principal planes to the axis.
+**H-2.** For pure shear of size $\tau$: the two principal stresses, and the angle of the principal planes to the axis.
 
 ---
 

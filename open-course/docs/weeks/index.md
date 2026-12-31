@@ -2,7 +2,9 @@
 
 The semester in order, as taught in Fall 2026. Each week's page has its
 lectures, homework, lab and reading; the [course schedule](../course/schedule.md)
-collects the meetings and due items of every revised week.
+collects the meetings and due items of every revised week. Working on your own,
+with no account? The [home page](../index.md#working-through-it-on-your-own)
+says what to do and what to skip.
 
 | Week | Lectures | Thursday lab |
 |---|---|---|
