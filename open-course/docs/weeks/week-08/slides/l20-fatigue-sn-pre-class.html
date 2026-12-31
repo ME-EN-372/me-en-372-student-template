@@ -355,7 +355,7 @@ a{color:inherit}
         <div class="eq small">\(N = \left(\dfrac{400}{994.7}\right)^{-13.046} = 1.45 \times 10^{5}\ \text{cycles}\)</div>
         <p class="gloss">\(1/b = 1/(-0.07665) = -13.046\). Keep four or five figures in \(a\) and \(b\): the large exponent magnifies any rounding.</p>
       </div>
-      <div class="frag callout" data-step="3"><p>At 50 cycles per second that is 48 minutes. Sixteen percent over the endurance limit took the specimen from an indefinite life to under an hour.</p></div>
+      <div class="frag callout" data-step="3"><p>At the machine's 2,000 revolutions per minute that is 73 minutes. Sixteen percent over the endurance limit took the specimen from an indefinite life to little more than an hour.</p></div>
     </div>
   </div>
 </section>
@@ -601,9 +601,9 @@ function update(){
   dot.style.left=x+"%";dot.style.top=y+"%";
   h.style.left=x0+"%";h.style.width=(x-x0)+"%";h.style.top=y+"%";
   v.style.left=x+"%";v.style.top=y+"%";v.style.height=(yb-y)+"%";
-  var minutes=n/50/60;
+  var minutes=n/2000;
   var t=minutes<120?minutes.toFixed(0)+"\\ \\text{min}":(minutes/60).toFixed(0)+"\\ \\text{h}";
-  tex(read,"N = "+sci(n)+"\\ \\text{cycles},\\ \\ "+t+"\\ \\text{at 50 Hz}");
+  tex(read,"N = "+sci(n)+"\\ \\text{cycles},\\ \\ "+t+"\\ \\text{at 2000 rev/min}");
 }
 range.addEventListener("input",update);
 if(document.readyState==="complete"){update();}else{addEventListener("load",update);}

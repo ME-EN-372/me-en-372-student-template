@@ -463,7 +463,7 @@ check("D20 percent above S_e'", D20, "16 percent above", 16, 100 * (400 / 345 - 
 check("D20 1/b", D20, r"\right)^{-13.046} = 1.45", -13.046, 1 / -0.07665, 3)
 N400 = life(400, 994.7, -0.07665)
 check_sig("D20 N at 400 MPa", D20, r"\right)^{-13.046} = 1.45 \times 10^{5}", 1.45e5, N400)
-check("D20 minutes at 50 Hz", D20, "At 50 cycles per second that is 48 minutes", 48, N400 / 50 / 60, 0)
+check("D20 minutes at 2000 rev/min", D20, "At the machine's 2,000 revolutions per minute that is 73 minutes", 73, N400 / 2000, 0)
 check_sig("D20 N at 360 MPa (unrounded line)", D20, r"to \(5.74 \times 10^5\) cycles", 5.74e5, life(360, a20, b20))
 check("D20 life ratio", D20, "0.9^{-13.046} = 3.95", 3.95, 0.9 ** (1 / -0.07665), 2)
 check("D20 valve spring hours", D20, "200{,}000 / 40 = 5000", 5000, 200000 / 40, 0)

@@ -122,7 +122,7 @@ assistant at the start of the session.
 One report per pair, written together in the
 [lab report format](../../labs/lab-writeup-rubric.md), as a PDF. Each partner
 uploads it with their own Workbench archive to the `labs/lab-08/` folder of
-their course repository and submits the link to that folder. If the folder's README asks for the Fall 2026 screenshots, this report replaces them. The
+their course repository and submits the link to that folder. If you started from the student template, its `labs/lab-08/README.md` asks for the screenshots the Fall 2026 class handed in; this report replaces them. The
 report is due in the week after the lab; the day and time are listed on the
 [Week 9 page](../week-09/index.md). The report contains:
 
