@@ -3,9 +3,9 @@
 ## Lectures
 
 - [Lecture page for the week](lectures/index.md)
-- [L5 pre-class: bending stress](lectures/slides/l5-bending-stress-pre-class.html){target=_blank} (interactive presentation)
-- [L6 pre-class: transverse shear](lectures/slides/l6-transverse-shear-pre-class.html){target=_blank} (interactive presentation)
-- [L7 pre-class: stress concentrations](lectures/slides/l7-stress-concentrations-pre-class.html){target=_blank} (interactive presentation)
+- [L5 pre-class: bending stress](slides/l5-bending-stress-pre-class.html){target=_blank} (interactive presentation)
+- [L6 pre-class: transverse shear](slides/l6-transverse-shear-pre-class.html){target=_blank} (interactive presentation)
+- [L7 pre-class: stress concentrations](slides/l7-stress-concentrations-pre-class.html){target=_blank} (interactive presentation)
 
 ## Homework
 

@@ -3,7 +3,7 @@
 ## Lectures
 
 - [Lecture page for the week](lectures/index.md)
-- [L2 pre-class: axial and torsional stress, and Mohr's circle](lectures/slides/l2-stress-review-pre-class.html){target=_blank} (interactive presentation)
+- [L2 pre-class: axial and torsional stress, and Mohr's circle](slides/l2-stress-review-pre-class.html){target=_blank} (interactive presentation)
 
 ## Homework
 
