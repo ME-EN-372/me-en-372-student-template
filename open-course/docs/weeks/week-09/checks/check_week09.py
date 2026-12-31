@@ -300,42 +300,43 @@ check("L25 a 10-year prediction spans 7 to 22 (upper)", L25, "roughly 7 and 22",
 second("L25 Ex2 rock-strike first-cycle margin S_y/sigma_max", Sy / 280, 1.107, 0.001)
 
 # ------------------------------------------- Homework 8, Problem 1
-F, la, lb, d, Kf, Kfs, Se, Sut, Sy = 300, 0.300, 0.150, 16, 1.7, 1.5, 218, 630, 530
+F, la, lb, d, Kf, Kfs, Se, Sut, Sy = 350, 0.300, 0.150, 16, 1.7, 1.5, 243, 630, 530
 Mp, Tp = F * lb, F * la
 smax, tmax = sig(Mp, d), tau(Tp, d)
 sa = smax / 2
 va = math.sqrt((Kf * sa) ** 2 + 3 * (Kfs * sa) ** 2)
 n_p1 = goodman_n(va, va, Se, Sut)
 vmax = math.sqrt((Kf * smax) ** 2 + 3 * (Kfs * tmax) ** 2)
-check("HW P1 M (N m)", KEY, r"$F = 300$ N: $M = 45.0$ N m", 45.0, Mp, 1)
-check("HW P1 T (N m)", KEY, r"and $T = 90.0$ N m.", 90.0, Tp, 1)
-check("HW P1 sigma_max (MPa)", KEY, r"{\pi(16\ \text{mm})^3} = 111.9$ MPa", 111.9, smax, 1)
-check("HW P1 tau_max (MPa)", KEY, r"and $\tau_{max} = \dfrac{16T}{\pi d^3}", 111.9, tmax, 1)
-check("HW P1 sigma_a (MPa)", KEY, r"$\sigma_a = \sigma_m = 55.95$ MPa", 55.95, sa, 2)
-check("HW P1 sigma'_a (MPa)", KEY, r"3(1.5 \times 55.95)^2} = 173.7$ MPa", 173.7, va, 1)
-check("HW P1 Goodman terms", KEY, r"= 0.797 + 0.276 = 1.073$", 1.073, 1 / n_p1, 3)
-check("HW P1 term a", KEY, r"= 0.797 + 0.276 = 1.073$", 0.797, va / Se, 3)
-check("HW P1 term m", KEY, r"= 0.797 + 0.276 = 1.073$", 0.276, va / Sut, 3)
-check("HW P1 n_f", KEY, r"so $n_f = 0.932$: finite life.", 0.932, n_p1, 3)
-check("HW P1 answer n_f", KEY, r"**Answer:** $n_f = 0.932 < 1$", 0.932, n_p1, 3)
-check("HW P1 largest pull (N)", KEY, r"$F = 0.932(300\ \text{N}) = 280$ N", 280, F * n_p1, 0)
-check("HW P1 sigma'_max (MPa)", KEY, r"3(1.5 \times 111.9)^2} = 347.4$ MPa", 347.4, vmax, 1)
-check("HW P1 n_y", KEY, r"$n_y = 530/347.4 = 1.53$", 1.53, Sy / vmax, 2)
-second("HW P1 one-line criterion gives the same sigma'_a",
-       16 / (math.pi * d ** 3) * math.sqrt(4 * (Kf * Mp / 2 * 1e3) ** 2 + 3 * (Kfs * Tp / 2 * 1e3) ** 2), va)
-second("HW P1 at 280 N the factor of safety is 1", n_p1 * F / (F * n_p1), 1.0)
-check("HW P1 given S_e is the rotating-shaft value at 16 mm (MPa)", HW, r"$S_e = 218$ MPa including every", 218,
-      ka_machined(Sut) * kb(16) * 0.5 * Sut, 0)
-de1 = 0.370 * d
-kb_nr = kb(de1)                                      # d_e = 5.92 mm is inside 2.79 to 51 mm
-Se_nr = ka_machined(Sut) * kb_nr * 0.5 * Sut
-check("HW P1 d_e (mm)", KEY, r"$d_e = 0.370(16) = 5.92$ mm", 5.92, de1, 2)
-check("HW P1 k_b at d_e", KEY, r"$k_b = (5.92/7.62)^{-0.107} = 1.027$", 1.027, kb_nr, 3)
-check("HW P1 S_e at d_e (MPa)", KEY, r"$S_e = 243$ MPa and $n_f = 1.01$", 243, Se_nr, 0)
-check("HW P1 n_f at d_e", KEY, r"$S_e = 243$ MPa and $n_f = 1.01$", 1.01, goodman_n(va, va, Se_nr, Sut), 2)
-second("HW P1 k_b above 1 below the 7.62 mm specimen", kb_nr > 1, True)
-second("HW P1 n_f at d_e, from the two Goodman terms", 1 / (va / Se_nr + va / Sut), goodman_n(va, va, Se_nr, Sut))
-second("HW P1 S_e at d_e, scaled from the given 218 MPa", 218 * kb_nr / kb(16), Se_nr, 1.0)
+one_p1 = 16 / (math.pi * d ** 3) * math.sqrt(4 * (Kf * Mp / 2 * 1e3) ** 2 + 3 * (Kfs * Tp / 2 * 1e3) ** 2)
+check("HW P1 given S_e uses k_b at d_e = 0.370 d (MPa)", HW, r"$S_e = 243$ MPa including every", 243,
+      ka_machined(Sut) * kb(0.370 * d) * 0.5 * Sut, 0)
+check("HW P1 M (N m)", KEY, r"$F = 350$ N: $M = 52.5$ N m", 52.5, Mp, 1)
+check("HW P1 T (N m)", KEY, r"and $T = 105.0$ N m.", 105.0, Tp, 1)
+check("HW P1 sigma_max (MPa)", KEY, r"{\pi(16\ \text{mm})^3} = 130.6$ MPa", 130.6, smax, 1)
+check("HW P1 tau_max (MPa)", KEY, r"and $\tau_{max} = \dfrac{16T}{\pi d^3}", 130.6, tmax, 1)
+check("HW P1 sigma_a (MPa)", KEY, r"$\sigma_a = \sigma_m = 65.28$ MPa", 65.28, sa, 2)
+check("HW P1 sigma'_a (MPa)", KEY, r"3(1.5 \times 65.28)^2} = 202.7$ MPa", 202.7, va, 1)
+check("HW P1 Goodman terms", KEY, r"= 0.834 + 0.322 = 1.156$", 1.156, 1 / n_p1, 3)
+check("HW P1 term a", KEY, r"= 0.834 + 0.322 = 1.156$", 0.834, va / Se, 3)
+check("HW P1 term m", KEY, r"= 0.834 + 0.322 = 1.156$", 0.322, va / Sut, 3)
+check("HW P1 n_f", KEY, r"so $n_f = 0.865$: finite life.", 0.865, n_p1, 3)
+check("HW P1 answer n_f", KEY, r"**Answer:** $n_f = 0.865 < 1$", 0.865, n_p1, 3)
+check("HW P1 largest pull (N)", KEY, r"$F = 0.865(350\ \text{N}) = 303$ N", 303, F * n_p1, 0)
+check("HW P1 answer largest pull (N)", KEY, "about **303 N**", 303, F * n_p1, 0)
+check("HW P1 sigma'_max (MPa)", KEY, r"3(1.5 \times 130.6)^2} = 405.4$ MPa", 405.4, vmax, 1)
+check("HW P1 n_y", KEY, r"$n_y = 530/405.4 = 1.31$", 1.31, Sy / vmax, 2)
+check("HW P1 one-line M_a (N m)", KEY, r"$M_a = M_m = 26.25$ N m", 26.25, Mp / 2, 2)
+check("HW P1 one-line T_a (N m)", KEY, r"$T_a = T_m = 52.5$ N m gives", 52.5, Tp / 2, 1)
+check("HW P1 one-line sigma'_a (MPa)", KEY, r"3(1.5 \times 52\,500)^2} = 202.7$ MPa", 202.7, one_p1, 1)
+check("HW P1 sanity-check pull (N)", KEY, "fatigue at a pull of 350 N", 350, F, 0)
+second("HW P1 one-line criterion gives the same sigma'_a", one_p1, va)
+second("HW P1 general one-line criterion gives the same n_f",
+       de_goodman_n(d, Mp / 2, Mp / 2, Tp / 2, Tp / 2, Kf, Kfs, Se, Sut), n_p1)
+second("HW P1 largest pull is the same from a 300 N start",
+       300 * goodman_n(va * 300 / F, va * 300 / F, Se, Sut), F * n_p1)
+second("HW P1 n_f clearly below 1", n_p1 < 0.9, True)
+check("HW P1 statement pull (N)", HW, "from 0 up to 350 N and back to 0", 350, F, 0)
+check("HW P1 statement shank (mm)", HW, "has a solid shank 16 mm in diameter", 16, d, 0)
 
 # ------------------------------------------- Homework 8, Problem 2, pump shaft
 T, Se20, Se24, Sut, Sy = 55, 213, 209, 630, 530
@@ -381,46 +382,71 @@ second("HW P2 groove moment is two thirds of the shoulder's", M_gr / M_sh, 2 / 3
 second("HW P2 groove K_f more than three times the shoulder's", 5.0 / Kf_s > 3, True)
 second("HW P2 groove governs", n_gr2 < n_sh2, True)
 
-# ------------------------------------------- Homework 8, Problem 3
-Fr, arm, r, Kf, Kfs, Sut, Sy, nd = 5000, 0.070, 0.060, 2.14, 3.0, 690, 580, 2.0
-M, T = Fr * arm, Fr * r
+# ------------------------------------------- Homework 8, Problem 3, compressor shaft
+Fr, arm, Tlo, Thi, Kf, Kfs, Sut, Sy, nd = 2.2, 40, 25, 115, 1.55, 1.30, 690, 580, 1.5
+za99 = 2.326
+ke3 = 1 - 0.08 * za99
+Ma3 = Fr * arm                                       # kN x mm = N m, overhung force
+Tm3, Ta3 = (Thi + Tlo) / 2, (Thi - Tlo) / 2
 ka7 = ka_machined(Sut)
-Se_g = ka7 * 0.85 * 0.5 * Sut
-d_1 = de_goodman_d(nd, M, 0, 0, T, Kf, Kfs, Se_g, Sut)
+def Se_p3(kbv):
+    return ka7 * kbv * ke3 * 0.5 * Sut
+A3 = math.sqrt(4 * (Kf * Ma3 * 1e3) ** 2 + 3 * (Kfs * Ta3 * 1e3) ** 2)
+B3 = math.sqrt(3 * (Kfs * Tm3 * 1e3) ** 2)
+d_1 = de_goodman_d(nd, Ma3, 0, Ta3, Tm3, Kf, Kfs, Se_p3(0.88), Sut)
 kb_2 = kb(d_1)
-Se_2 = ka7 * kb_2 * 0.5 * Sut
-d_2 = de_goodman_d(nd, M, 0, 0, T, Kf, Kfs, Se_2, Sut)
-d_3 = de_goodman_d(nd, M, 0, 0, T, Kf, Kfs, ka7 * kb(d_2) * 0.5 * Sut, Sut)
-n45 = de_goodman_n(45, M, 0, 0, T, Kf, Kfs, ka7 * kb(45) * 0.5 * Sut, Sut)
-Se48 = ka7 * kb(48) * 0.5 * Sut
-n48 = de_goodman_n(48, M, 0, 0, T, Kf, Kfs, Se48, Sut)
-sa48, sm48 = Kf * sig(M, 48), math.sqrt(3) * Kfs * tau(T, 48)
-check("HW P3 M (N m)", KEY, r"$M = (5000\ \text{N})(70\ \text{mm}) = 350$ N m", 350, M, 0)
-check("HW P3 T (N m)", KEY, r"$T = (5000\ \text{N})(60\ \text{mm}) = 300$ N m", 300, T, 0)
+d_2 = de_goodman_d(nd, Ma3, 0, Ta3, Tm3, Kf, Kfs, Se_p3(kb_2), Sut)
+d_3 = de_goodman_d(nd, Ma3, 0, Ta3, Tm3, Kf, Kfs, Se_p3(kb(d_2)), Sut)
+n22 = de_goodman_n(22, Ma3, 0, Ta3, Tm3, Kf, Kfs, Se_p3(kb(22)), Sut)
+n25 = de_goodman_n(25, Ma3, 0, Ta3, Tm3, Kf, Kfs, Se_p3(kb(25)), Sut)
+sa25, sm25 = vm25 = (16 / (math.pi * 25 ** 3) * A3, 16 / (math.pi * 25 ** 3) * B3)
+sig25, tmax25 = sig(Ma3, 25), tau(Thi, 25)
+vmax25 = math.sqrt((Kf * sig25) ** 2 + 3 * (Kfs * tmax25) ** 2)
+check("HW P3 M_a (N m)", KEY, r"$M_a = (2.2\ \text{kN})(40\ \text{mm}) = 88.0$ N m", 88.0, Ma3, 1)
+check("HW P3 T_m (N m)", KEY, r"$T_m = (115 + 25)/2 = 70$ N m", 70, Tm3, 0)
+check("HW P3 T_a (N m)", KEY, r"$T_a = (115 - 25)/2 = 45$ N m.", 45, Ta3, 0)
+check("HW P3 T_m in the assumptions (N m)", KEY, r"so $T_m = 70$ N m and $T_a = 45$ N m", 70, Tm3, 0)
+check("HW P3 T_a in the assumptions (N m)", KEY, r"so $T_m = 70$ N m and $T_a = 45$ N m", 45, Ta3, 0)
 check("HW P3 k_a", KEY, r"$k_a = 3.04(690)^{-0.217} = 0.736$", 0.736, ka7, 3)
-check("HW P3 S_e with guess (MPa)", KEY, r"(0.85)(345\ \text{MPa}) = 215.8$ MPa", 215.8, Se_g, 1)
-check("HW P3 bending term (N mm)", KEY, r"$2K_f M_a = 2(2.14)(350\,000) = 1\,498\,000$ N mm", 1498000, 2 * Kf * M * 1e3, 0)
-check("HW P3 torsion term (N mm)", KEY, r"(300\,000) = 1\,558\,800$ N mm", 1558800, math.sqrt(3) * Kfs * T * 1e3, -2)
-check("HW P3 first d (mm)", KEY, r"{690}\right)\right]^{1/3} = 45.4$ mm", 45.4, d_1, 1)
-check("HW P3 second k_b", KEY, r"$k_b = (45.4/7.62)^{-0.107} = 0.826$", 0.826, kb_2, 3)
-check("HW P3 second S_e (MPa)", KEY, r"$S_e = 209.8$ MPa,", 209.8, Se_2, 1)
-check("HW P3 second d (mm)", KEY, r"$d = 45.8$ mm. The next pass", 45.8, d_2, 1)
-second("HW P3 third pass equals second to 0.05 mm", round(d_3, 1), round(d_2, 1))
-check("HW P3 answer d (mm)", KEY, r"The sizing equation gives $d = 45.8$ mm", 45.8, d_2, 1)
-check("HW P3 n_f at 45 mm", KEY, r"$n_f = 1.90 < 2.0$", 1.90, n45, 2)
-check("HW P3 k_b at 48 mm", KEY, r"48 mm: $k_b = 0.821$", 0.821, kb(48), 3)
-check("HW P3 S_e at 48 mm (MPa)", KEY, r"$S_e = 208.5$ MPa, and", 208.5, Se48, 1)
-check("HW P3 n_f at 48 mm", KEY, r"the criterion gives $n_f = 2.30$. At 45 mm", 2.30, n48, 2)
-check("HW P3 n_f at 45 mm (step 6)", KEY, r"At 45 mm, $n_f = 1.90$, short", 1.90, n45, 2)
-check("HW P3 answer n_f at 48 mm", KEY, r"and 48 mm gives $n_f = 2.30$.", 2.30, n48, 2)
-check("HW P3 sigma'_a at 48 mm", KEY, r"First cycle at 48 mm: $\sigma_a' = 69.0$ MPa", 69.0, sa48, 1)
-check("HW P3 sigma'_m at 48 mm", KEY, r"$\sigma_m' = 71.8$ MPa,", 71.8, sm48, 1)
-check("HW P3 sigma'_max at 48 mm", KEY, r"$\sigma_{max}' = 99.6$ MPa", 99.6, math.hypot(sa48, sm48), 1)
-check("HW P3 n_y at 48 mm", KEY, r"and $n_y = 5.83$.", 5.83, Sy / math.hypot(sa48, sm48), 2)
-check("HW P3 d-cubed scaling", KEY, r"$1.90(48/45)^3 = 2.31$", 2.31, n45 * (48 / 45) ** 3, 2)
-second("HW P3 n_f by von Mises route at 48 mm", goodman_n(sa48, sm48, Se48, Sut), n48)
-second("HW P3 n at the computed diameter is 2.0",
-       de_goodman_n(d_3, M, 0, 0, T, Kf, Kfs, ka7 * kb(d_3) * 0.5 * Sut, Sut), 2.0, 1e-4)
+check("HW P3 k_e at 99 percent", KEY, r"$k_e = 1 - 0.08(2.326) = 0.814$", 0.814, ke3, 3)
+check("HW P3 S_e with guess (MPa)", KEY, r"(0.88)(0.814)(345\ \text{MPa}) = 181.9$ MPa", 181.9, Se_p3(0.88), 1)
+check("HW P3 alternating term (N mm)", KEY, r"3(1.30 \times 45\,000)^2} = 291\,000$ N mm", 291000, A3, -3)
+check("HW P3 midrange term (N mm)", KEY, r"$\sqrt{3(1.30 \times 70\,000)^2} = 157\,600$ N mm", 157600, B3, -2)
+check("HW P3 first d (mm)", KEY, r"{690}\right)\right]^{1/3} = 24.08$ mm", 24.08, d_1, 2)
+check("HW P3 second k_b", KEY, r"$k_b = (24.08/7.62)^{-0.107} = 0.884$", 0.884, kb_2, 3)
+check("HW P3 second S_e (MPa)", KEY, r"$S_e = 182.7$ MPa and", 182.7, Se_p3(kb_2), 1)
+check("HW P3 second d (mm)", KEY, r"$d = 24.05$ mm. The next pass", 24.05, d_2, 2)
+second("HW P3 third pass equals second to 0.005 mm", round(d_3, 2), round(d_2, 2))
+check("HW P3 answer d (mm)", KEY, r"The sizing equation gives $d = 24.05$ mm", 24.05, d_3, 2)
+check("HW P3 answer n_f at 22 mm", KEY, r"give $n_f = 1.16 < 1.5$", 1.16, n22, 2)
+check("HW P3 answer n_f at 25 mm", KEY, r"and 25 mm gives $n_f = 1.68$.", 1.68, n25, 2)
+check("HW P3 k_b at 25 mm", KEY, r"25 mm: $k_b = 0.881$", 0.881, kb(25), 3)
+check("HW P3 S_e at 25 mm (MPa)", KEY, r"$S_e = 182.0$ MPa,", 182.0, Se_p3(kb(25)), 1)
+check("HW P3 sigma'_a at 25 mm (MPa)", KEY, r"$\sigma_a' = 94.9$ MPa and $\sigma_m' = 51.4$ MPa", 94.9, sa25, 1)
+check("HW P3 sigma'_m at 25 mm (MPa)", KEY, r"$\sigma_a' = 94.9$ MPa and $\sigma_m' = 51.4$ MPa", 51.4, sm25, 1)
+check("HW P3 n_f at 25 mm (step 6)", KEY, r"and $n_f = 1.68$. At 22 mm, $n_f = 1.16$", 1.68, n25, 2)
+check("HW P3 n_f at 22 mm (step 6)", KEY, r"and $n_f = 1.68$. At 22 mm, $n_f = 1.16$", 1.16, n22, 2)
+check("HW P3 sigma_a at 25 mm (MPa)", KEY, r"First cycle at 25 mm: $\sigma_a = 57.4$ MPa", 57.4, sig25, 1)
+check("HW P3 tau_max at 25 mm (MPa)", KEY, r"[\pi(25)^3] = 37.5$ MPa", 37.5, tmax25, 1)
+check("HW P3 sigma'_max at 25 mm (MPa)", KEY, r"3(1.30 \times 37.5)^2} = 122.6$ MPa", 122.6, vmax25, 1)
+check("HW P3 n_y at 25 mm", KEY, r"$n_y = 580/122.6 = 4.73$", 4.73, Sy / vmax25, 2)
+check("HW P3 d-cubed scaling", KEY, r"$1.16(25/22)^3 = 1.70$", 1.70, n22 * (25 / 22) ** 3, 2)
+check("HW P3 alternating term without T_a (N mm)", KEY, r"$2(1.55)(88\,000) = 272\,800$ N mm", 272800,
+      2 * Kf * Ma3 * 1e3, 0)
+second("HW P3 n_f by the von Mises route at 25 mm", goodman_n(sa25, sm25, Se_p3(kb(25)), Sut), n25)
+second("HW P3 n at the computed diameter is 1.5",
+       de_goodman_n(d_3, Ma3, 0, Ta3, Tm3, Kf, Kfs, Se_p3(kb(d_3)), Sut), 1.5, 1e-4)
+second("HW P3 k_e matches Table 6-4's 0.814", round(ke3, 3), 0.814)
+check("HW P3 statement radial force (kN)", HW, "force of 2.2 kN that keeps its direction", 2.2, Fr, 1)
+check("HW P3 statement torque low (N m)", HW, "swings between 25 N m and", 25, Tlo, 0)
+check("HW P3 statement torque high (N m)", HW, "115 N m once per revolution", 115, Thi, 0)
+check("HW P3 statement distance (mm)", HW, "drive-side bearing, 40 mm from the plane of the radial force", 40, arm, 0)
+check("HW P3 statement K_f", HW, "For the fillet take $K_f = 1.55$", 1.55, Kf, 2)
+check("HW P3 statement K_fs", HW, "and $K_{fs} = 1.30$. The shaft is machined", 1.30, Kfs, 2)
+check("HW P3 statement design factor", HW, "must have a design factor of 1.5 at 99 percent", 1.5, nd, 1)
+second("HW P3 25 mm is the smallest stock size at or above n = 1.5",
+       [ds for ds in (22, 25, 28, 30, 32)
+        if de_goodman_n(ds, Ma3, 0, Ta3, Tm3, Kf, Kfs, Se_p3(kb(ds)), Sut) >= nd][0], 25)
 
 # ------------------------------------------- Homework 8, Problem 4
 Sut, Sy, Se, f = 630, 530, 220, 0.862
@@ -451,8 +477,15 @@ check("HW P4 answer weekends", KEY, "after **53 race weekends**", 53, math.floor
 check("HW P4 answer damage per weekend", KEY, "weekend is 0.00938", 0.00938, D8, 5)
 check("HW P4 Miner failure (weekends)", KEY, "predict failure after about 107", 107, 1 / D8, 0)
 check("HW P4 n_y", KEY, r"($n_y = 1.13$)", 1.13, Sy / 470, 2)
-check("HW P4 sum after 53", KEY, r"$53(0.00938) = 0.497$", 0.497, 53 * D8, 3)
-check("HW P4 sum after 54", KEY, "54 it is 0.507", 0.507, 54 * D8, 3)
+logN = {k: 3 + 3 * math.log10(f * Sut / sar8[k]) / math.log10(f * Sut / Se) for k in ("land", "rhythm")}
+check("HW P4 log N landings (interpolated)", KEY, r"$\log N = 4.42$, or $N = 26\,400$ cycles", 4.42, logN["land"], 2)
+check("HW P4 N landings (interpolated)", KEY, r"$\log N = 4.42$, or $N = 26\,400$ cycles", 26400, 10 ** logN["land"], -2)
+check("HW P4 log N rhythm (interpolated)", KEY, r"$\log N = 5.51$, or $N = 323\,000$ cycles", 5.51, logN["rhythm"], 2)
+check("HW P4 N rhythm (interpolated)", KEY, r"$\log N = 5.51$, or $N = 323\,000$ cycles", 323000, 10 ** logN["rhythm"], -3)
+second("HW P4 interpolated life = Basquin life, landings", 10 ** logN["land"], N8["land"], 1e-6 * N8["land"])
+second("HW P4 interpolated life = Basquin life, rhythm", 10 ** logN["rhythm"], N8["rhythm"], 1e-6 * N8["rhythm"])
+check("HW P4 S_e in the no-damage rule (MPa)", HW, r"factor applied, and $f = 0.862$. A cycle whose", 220, Se, 0)
+second("HW P4 pedaling is the only event below S_e", [k for k in sar8 if sar8[k] <= Se] == ["pedal"], True)
 check("HW P4 1/b in sanity check", KEY, r"($1/b = -7.6$)", -7.6, 1 / b8, 1)
 second("HW P4 damage rebuilt from cycles", 150 / N8["land"] + 1200 / N8["rhythm"], D8)
 second("HW P4 every event below f S_ut", max(sar8.values()) < f * Sut, True)
