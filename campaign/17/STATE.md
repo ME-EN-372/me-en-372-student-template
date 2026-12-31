@@ -149,6 +149,23 @@ finished and checked.
   - Cold read (#16) posts per-PR comments and its summary on #16 at about
     18:18 UTC. Its first-hour findings on Week 2 and the course pages are in
     that summary: read it in leg 2 and settle what touches Week 2.
+  - Keys (goal part 5): `python campaign/17/keys_check.py <open-course dir>`
+    lists each homework and lab page and whether a key is linked from it or
+    from any week page (Week 2, the model, links keys from the week page).
+    On the 14:15 merged tree only `lab-3-key.md` (from #21) and
+    `lab-7-key.md` (from #24) were unlinked, since #19 and #27 own the week
+    pages (said so on both PRs). Weeks 4, 7, 9 and 10 still had as-taught
+    homework folders, and Week 4 had no Homework 3 page or key: recheck
+    after the runs end.
+  - Activities (ours): `docs/activities/index.md` rewritten for a student
+    (Week 1 sends new students there), the chalk sheet's header too, and a
+    first name and quoted note removed from the unscheduled pull-up bar
+    option (it may name a student). The graham-cracker sheet still credits
+    a reviewer by name; left as a credit.
+  - The tutorial bar now reads "ME EN 372 course home" (it opens the
+    course home; the tutorial gallery page is not published).
+  - Full CI-style build of the branch tip at 14:32: 44/44 tutorials,
+    `check_links: 19606 links on 782 pages, 0 broken, 46 known`.
 - Credentials: `GH_TOKEN` (the app token) works for the first 60 minutes of
   a leg only; after that use `GH_TOKEN=$GH_JOB_TOKEN`. The job token cannot
   open a pull request, and pushes or merges made with it do not start the
