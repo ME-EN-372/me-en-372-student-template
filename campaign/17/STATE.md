@@ -597,6 +597,27 @@ at c7369d7 and needs a PR.
     screenshots to /tmp/weekNN-shots and /home/runner/shots/... (see each
     test's `--shots` default); next: one contact sheet per week, committed
     under campaign/17/screenshots/, posted on #18.
+  - 21:32: **screenshots of all 15 weeks posted on #18**
+    (issuecomment-8265921903): `campaign/17/screenshots/weeks/weekNN-pieces.jpg`
+    at e89a88b, made by `campaign/17/tools/piece_sheets.py` (desktop after
+    an answer, phone portrait, scripts off). Every week's check sweeps all
+    10,000 problem numbers (checked by grep).
+  - 21:33: Pages run 53041479740 (for #37) succeeded. Live check
+    (`tools17/live_check.py`, not kept): 14 pages 200; decks load with no
+    errors and ask no other host; credits, By topic sections, the L7
+    photoelasticity clips (question first, closed players, captions as
+    asked) all live. MkDocs pages ask api.github.com for repository facts
+    and log a 404 for `releases/latest` (no release yet) or a 403 (the
+    runner's rate limit): harmless, gone once the instructor publishes a
+    release; left alone.
+  - Ansys Student (ansys.synopsys.com, read 21:35): free, Windows only,
+    128K nodes/elements structural, now only for verified students and
+    educators ("free student downloads are NO longer openly available").
+  - **#38 opened** (`campaign-17/part-10`, from fc81d58): that sentence on
+    the home page's "Working through it on your own", and PATTERN.md's code
+    per week counted on all 15 weeks (341 to 814 non-blank lines, median
+    449; engine 514 JS + 128 CSS; Python generator copies 50 to 202).
+    Checker 0 errors; full_check.sh running on cfe809e.
 
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
