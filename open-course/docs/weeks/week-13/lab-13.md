@@ -43,19 +43,19 @@ $\nu = 0.3$ and a yield strength $S_y = 250$ MPa. Symbols follow the
   rectangles. Then the smaller radius of gyration, $k = \sqrt{I/A}$, and the
   slenderness ratio $l/k$.
 - **H-2.** Euler's critical load with both ends pinned,
-  $P_\text{cr} = C \pi^2 E I / l^2$ ([Shigley §4-12, p. 218][S4-12]), where
+  $P_{cr} = C \pi^2 E I / l^2$ ([Shigley §4-12, p. 218][S4-12]), where
   $C$ is the end-condition constant (1 for two pinned ends, 1/4 for one fixed
   end and one free end) and $I$ is the second moment of area about the axis
   the section bends about. Work it with the $I$ that governs and say why it
   governs; then with the other $I$, the load at which the beam would first
   bend the other way.
-- **H-3.** $P_\text{cr}$ with one end fixed and the other free, and the ratio
+- **H-3.** $P_{cr}$ with one end fixed and the other free, and the ratio
   of that load to the pinned one.
 - **H-4.** Show that Euler's formula applies to the governing load with each
   pair of supports: $l/k$ exceeds the transition
   slenderness $(l/k)_1 = \left(2\pi^2 C E / S_y\right)^{1/2}$
   ([§4-12, p. 218][S4-12] and [§4-13, p. 221][S4-13]), which is the same as a
-  critical stress $P_\text{cr}/A$ below $S_y/2$.
+  critical stress $P_{cr}/A$ below $S_y/2$.
 
 ## What you do, and why
 
@@ -73,7 +73,7 @@ $\nu = 0.3$ and a yield strength $S_y = 250$ MPa. Symbols follow the
    cannot spin about its axis.
 4. **Apply a 1 N force on the loaded end face, pushing along the beam ($z$
    component $-1$ N, toward $z = 0$).** The analysis reports load multipliers $\lambda$ of the
-   applied force $F$, so $P_\text{cr} = \lambda F$; with 1 N, each multiplier
+   applied force $F$, so $P_{cr} = \lambda F$; with 1 N, each multiplier
    is a load in newtons.
 5. **Ask for 20 modes, solve, and look at the load multipliers and the mode
    shapes; capture Figure 1 and the pinned half of Figure 2 now.** The higher

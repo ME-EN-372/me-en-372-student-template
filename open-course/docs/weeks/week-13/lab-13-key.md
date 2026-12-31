@@ -23,11 +23,11 @@ one end face; 4 mm elements.
    $I_x = 2\left[\dfrac{(20)(2)^3}{12} + (40)(9)^2\right] + \dfrac{(2)(16)^3}{12} = 6506.7 + 682.7 = 7189\ \text{mm}^4$,
    $k = \sqrt{I_y/A} = \sqrt{2677/112} = 4.89\ \text{mm}$ and $l/k = 204.5$.
 2. $I_y$ governs, for the reason under Figure 1 below. With $C = 1$,
-   $P_\text{cr} = \dfrac{\pi^2 (200\,000\ \text{MPa})(2677\ \text{mm}^4)}{(1000\ \text{mm})^2} = 5285\ \text{N}$.
+   $P_{cr} = \dfrac{\pi^2 (200\,000\ \text{MPa})(2677\ \text{mm}^4)}{(1000\ \text{mm})^2} = 5285\ \text{N}$.
    With $I_x$, the load at which it would bend in $y$ is 14 191 N, larger by
    $I_x/I_y = 2.685$. Two half-waves in $x$ act like a pinned beam half as
    long: $4(5285) = 21\,139$ N.
-3. Fixed-free, $C = 1/4$: $P_\text{cr} = 5285/4 = 1321$ N. The ratio is
+3. Fixed-free, $C = 1/4$: $P_{cr} = 5285/4 = 1321$ N. The ratio is
    exactly 1/4, whatever $E$ and $I$ are.
 4. $(l/k)_1 = \left[2\pi^2 (1)(200\,000)/250\right]^{1/2} = 125.7$ pinned and
    $\left[2\pi^2 (1/4)(200\,000)/250\right]^{1/2} = 62.8$ fixed-free, both
@@ -122,10 +122,10 @@ readable, and an explanation that says:
 
 For a pinned beam with a half-sine bow $a_0 = 2$ mm, the added sideways
 deflection at mid-length (in $x$) is close to
-$a_0 \dfrac{P/P_\text{cr}}{1 - P/P_\text{cr}}$: 0.47 mm at 1000 N,
-2.63 mm at 3000 N and 11.5 mm at 4500 N with $P_\text{cr} = 5285$ N. It
-passes 10 mm at $P/P_\text{cr} = 5/6$, about 4400 N, and grows without limit as
-$P$ approaches $P_\text{cr}$. CalculiX with large deflection on (the script's
+$a_0 \dfrac{P/P_{cr}}{1 - P/P_{cr}}$: 0.47 mm at 1000 N,
+2.63 mm at 3000 N and 11.5 mm at 4500 N with $P_{cr} = 5285$ N. It
+passes 10 mm at $P/P_{cr} = 5/6$, about 4400 N, and grows without limit as
+$P$ approaches $P_{cr}$. CalculiX with large deflection on (the script's
 `--bowed` run, each end tied to a rigid plate pinned at its center) gives the
 same three deflections to the digits shown, and passes 10 mm at about 4380 N
 read with a straight line between its 250 N steps. A model that stops near the

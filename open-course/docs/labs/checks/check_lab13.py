@@ -161,7 +161,7 @@ check("H-4 note: Johnson (MPa)", KEY, "126.68 MPa against Euler's 126.71 MPa", 1
 check("H-4 note: Euler (MPa)", KEY, "126.68 MPa against Euler's 126.71 MPa", 126.71, euler_x, 2)
 check("H-4 note: apart (percent)", KEY, "0.02 percent apart", 0.02, 100 * (euler_x - johnson) / johnson, 2)
 check("H-2 two half-waves (N)", KEY, r"long: $4(5285) = 21\,139$ N.", 21139, P_two, 0)
-check("H-3 P_cr fixed-free (N)", KEY, "Fixed-free, $C = 1/4$: $P_\\text{cr} = 5285/4 = 1321$ N. The ratio is", 1321, P_ff, 0)
+check("H-3 P_cr fixed-free (N)", KEY, "Fixed-free, $C = 1/4$: $P_{cr} = 5285/4 = 1321$ N. The ratio is", 1321, P_ff, 0)
 check("H-4 (l/k)_1 pinned", KEY, "/250\\right]^{1/2} = 125.7$ pinned and", 125.7,
       math.sqrt(2 * math.pi**2 * 1 * E / SY), 1)
 check("H-4 (l/k)_1 fixed-free", KEY, "/250\\right]^{1/2} = 62.8$ fixed-free, both", 62.8,
@@ -287,12 +287,12 @@ def delta(P):
     return A0 * r / (1 - r)
 
 
-check("Bow: 0.47 mm at 1000 N", KEY, "{1 - P/P_\\text{cr}}$: 0.47 mm at 1000 N,", 0.47, delta(1000), 2)
-check("Bow: 2.63 mm at 3000 N", KEY, "2.63 mm at 3000 N and 11.5 mm at 4500 N with $P_\\text{cr} = 5285$ N. It", 2.63, delta(3000), 2)
-check("Bow: 11.5 mm at 4500 N", KEY, "2.63 mm at 3000 N and 11.5 mm at 4500 N with $P_\\text{cr} = 5285$ N. It", 11.5, delta(4500), 1)
-check("Bow: 10 mm at P/P_cr = 5/6", KEY, "passes 10 mm at $P/P_\\text{cr} = 5/6$, about 4400 N, and grows without limit as",
+check("Bow: 0.47 mm at 1000 N", KEY, "{1 - P/P_{cr}}$: 0.47 mm at 1000 N,", 0.47, delta(1000), 2)
+check("Bow: 2.63 mm at 3000 N", KEY, "2.63 mm at 3000 N and 11.5 mm at 4500 N with $P_{cr} = 5285$ N. It", 2.63, delta(3000), 2)
+check("Bow: 11.5 mm at 4500 N", KEY, "2.63 mm at 3000 N and 11.5 mm at 4500 N with $P_{cr} = 5285$ N. It", 11.5, delta(4500), 1)
+check("Bow: 10 mm at P/P_cr = 5/6", KEY, "passes 10 mm at $P/P_{cr} = 5/6$, about 4400 N, and grows without limit as",
       5 / 6, 10 / (10 + A0), 4)
-check("Bow: about 4400 N", KEY, "passes 10 mm at $P/P_\\text{cr} = 5/6$, about 4400 N, and grows without limit as",
+check("Bow: about 4400 N", KEY, "passes 10 mm at $P/P_{cr} = 5/6$, about 4400 N, and grows without limit as",
       4400, Pe * 10 / (10 + A0), -2)
 
 
@@ -316,7 +316,7 @@ for P in (1000, 3000, 4500):
 # between the 250 N increments
 CCX_BOWED = {1000: 0.4671, 3000: 2.6312, 4250: 8.2541, 4500: 11.5370}
 CCX_BOWED_P10 = 4250 + 250 * (10 - CCX_BOWED[4250]) / (CCX_BOWED[4500] - CCX_BOWED[4250])
-check("Bow: CalculiX at 1000 N, same digits (mm)", KEY, "{1 - P/P_\\text{cr}}$: 0.47 mm at 1000 N,", 0.47, CCX_BOWED[1000], 2)
+check("Bow: CalculiX at 1000 N, same digits (mm)", KEY, "{1 - P/P_{cr}}$: 0.47 mm at 1000 N,", 0.47, CCX_BOWED[1000], 2)
 check("Bow: CalculiX at 3000 N, same digits (mm)", KEY, "2.63 mm at 3000 N and 11.5 mm at 4500 N", 2.63, CCX_BOWED[3000], 2)
 check("Bow: CalculiX at 4500 N, same digits (mm)", KEY, "2.63 mm at 3000 N and 11.5 mm at 4500 N", 11.5, CCX_BOWED[4500], 1)
 check("Bow: CalculiX passes 10 mm at about 4380 N", KEY, "same three deflections to the digits shown, and passes 10 mm at about 4380 N",
