@@ -456,6 +456,10 @@ except ImportError:
     rows.append(("deck checks", "deck_checks_week11.py", "-", "-", "MISSING"))
     failures += 1
 
+# --------------------------------------------------- the interactive pieces
+import check_week11_pieces
+check_week11_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<42} {'written':>10} {'computed':>12}  result")
