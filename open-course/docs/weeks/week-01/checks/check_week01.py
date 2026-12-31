@@ -258,6 +258,10 @@ second("Deck mixed Eq. (3-8) at phi_p gives sigma_1 (MPa)", rotate(80.0, -20.0, 
 check("Deck pure shear principal stresses (MPa)", DECK, r"\pm\,\tau_{xy} = \pm 87\ \text{MPa}\)", 87, rotate(0, 0, 87.0, 45)[0], 0)
 second("Deck pure shear at 135 deg (MPa)", rotate(0, 0, 87.0, 135)[0], -87.0, 1e-9)
 
+# ---------------------------------------------- interactive pieces (check_week01_pieces.py)
+import check_week01_pieces
+check_week01_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<34} {'written':>10} {'computed':>12}  result")
