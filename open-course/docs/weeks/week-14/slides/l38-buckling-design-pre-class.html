@@ -147,6 +147,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l38-deck-hood.png"
         alt="A car hood hinged at the windshield end and propped open at the front by a steel rod 1 meter long carrying 100 newtons"></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="card"><p>Steel, \(E = 207\ \text{GPa}\), pinned at both ends. It carries only axial compression.</p></div>
@@ -163,6 +164,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
     <div class="col" style="flex:0 0 520px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l38-deck-design-loop.png"
         alt="The loop: required load n_d P; assume Euler and solve for d, Section 4-12; check l over k against the transition; above it keep d, below it use Johnson, Section 4-13; round up to a stock size and recompute n"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
     </div>
     <div class="col">
       <div class="eqblock">
@@ -190,6 +192,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l38-deck-pushrod-drawing.png"
         alt="A round steel push rod, pinned at both ends, 24 inches long, carrying 5,000 pounds in compression"></div>
+      <p class="credit">Course figure.</p>
       <div class="card"><p style="font-size:16px">1018 cold drawn: \(S_y = 54\ \text{kpsi}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20</a>), \(E = 30.0\ \text{Mpsi}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4">Table A-5</a>, Appendix A). Pinned ends, \(C = 1\). Design factor \(n_d = 2.5\).</p></div>
     </div>
     <div class="col narrow">
@@ -215,6 +218,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
         <img class="frag" data-step="2" src="../../../assets/figures/l38-deck-pushrod-step2.png" alt="Factors of safety for bars from 5/8 to 1 inch: 0.77, 1.13, 1.60, 2.20, 2.96, 3.89 and 4.92; the two largest are Johnson columns">
         <img class="frag" data-step="3" src="../../../assets/figures/l38-deck-pushrod-step3.png" alt="The 7/8 inch bar highlighted at 2.96">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Stock bars come in sixteenths. Which one do you buy?</p></div>
@@ -248,6 +252,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
         <div class="frag a" data-step="3"><p>No clamp is perfectly rigid. If the ends behave like Shigley's recommended \(C = 1.2\), that bar has \(n = 1.35\), well under 2.5. The recommended constant still saves one stock size over pinned ends.</p></div>
         </div>
       </div>
+      <p class="credit">Course figure.</p>
     </div>
   </div>
 </section>
@@ -259,6 +264,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       <div class="card slot live-only" data-slot="figure"></div>
       <div class="piece-static">
         <img src="../../../assets/figures/l38-deck-hood.png" alt="A car hood hinged at the windshield end and propped open at the front by a steel rod 1 meter long carrying 100 newtons">
+        <div class="credit">Course figure.</div>
         <p>With scripts on, this slide gives you a steel rod with your own length, load and end conditions, checks the diameter you enter, and gives a hint aimed at the step that went wrong.</p>
       </div>
     </div>
@@ -280,6 +286,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
         <img src="../../../assets/figures/l38-deck-spaghetti-step1.png" alt="A 10 inch strand of dry spaghetti, 1.9 millimeters thick, standing on a kitchen scale under a fingertip">
         <img class="frag" data-step="1" src="../../../assets/figures/l38-deck-spaghetti-step2.png" alt="The strand bowed; the scale reads 33 grams">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col">
       <div class="q"><p><b>Q:</b> Estimate the scale reading when a 10 in strand bows, then try it. Take \(E \approx 3.3\ \text{GPa}\) for dry pasta, pinned ends.</p></div>
@@ -316,6 +323,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
   <div class="body" style="flex-direction:column;gap:12px">
     <div class="media-card plain" style="flex:1"><img class="media" src="../../../assets/figures/l38-deck-scales.png"
       alt="Three sketches: a member bowing, governed by l over k; a plate whose free edge wrinkles, governed by b over t; a shell with diamond dents, governed by R over t"></div>
+    <p class="credit">Course figure.</p>
     <div style="display:flex;gap:14px">
       <div class="card" style="flex:1.2"><p style="font-size:16px">A flat plate's buckling stress falls with the square of its width over thickness, \(b/t\); a shell's with its radius over thickness, \(R/t\). Neither depends on the column length. The mode with the lowest critical load governs (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/196[data-uuid-415e3b7bdfe14968b14bdc00dfff92bb]!/4">Shigley Section 4-16, p. 228</a>).</p></div>
       <div class="q" style="flex:0.9"><p><b>Q:</b> A gusset plate is the flat steel plate that joins truss members at a node. Which ratio governs its buckling?</p></div>
