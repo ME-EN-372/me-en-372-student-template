@@ -5,7 +5,9 @@
 and read Shigley [§8-1, p. 434][S8-1], thread definitions;
 [§8-2, p. 438][S8-2], the mechanics of power screws; and
 [§8-8, p. 461][S8-8], relating bolt torque to bolt tension. Read
-[§8-9, p. 464][S8-9] as far as the recommended preload.
+[§8-9, p. 464][S8-9] as far as the recommended preload. Optional:
+[§8-6, p. 455][S8-6], bolt strength, where Table 8-11 lists the proof
+strengths.
 
 **In class:** the [power-screw scissor jack](../../power-screw-jack/index.html),
 which shows where the torque on a screw goes as it lifts a load.

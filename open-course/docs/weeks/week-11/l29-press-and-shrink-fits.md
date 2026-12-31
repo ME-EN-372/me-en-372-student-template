@@ -3,8 +3,9 @@
 **Pre-class (required):** step through the
 [L29 presentation](slides/l29-press-and-shrink-fits-pre-class.html){target=_blank}
 and read Shigley [§3-16, p. 144][S3-16], press and shrink fits, and the part
-of [§7-8, p. 418][S7-8] that gives the force and torque a fit holds. The
-tolerance tables of §7-8 are optional.
+of [§7-8, p. 418][S7-8] that gives the force and torque a fit holds.
+Optional: the tolerance tables of §7-8, and [§3-17, p. 145][S3-17],
+temperature effects, for heating a hub to assemble it.
 
 **In class:** the [press-fit demonstration](../../press-fit-demo/index.html),
 interference fits pressed together and pushed apart on an arbor press.

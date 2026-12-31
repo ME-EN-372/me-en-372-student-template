@@ -35,7 +35,7 @@ due:
   load; and [§8-9, p. 464][S8-9], the statically loaded joint with preload.
 - For L34 (required): Shigley [§8-11, p. 468][S8-11], fatigue loading of
   tension joints, and [§8-12, p. 475][S8-12], bolted joints loaded in shear.
-  Optional: [§8-10, p. 467][S8-10], gasketed joints.
+  Skim [§8-10, p. 467][S8-10], gasketed joints.
 
 Symbols and sign conventions for the whole course are on the
 [notation page](../../course/notation.md).

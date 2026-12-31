@@ -27,14 +27,18 @@ due:
 ## Read before class
 
 - For L29 (required): Shigley [§3-16, p. 144][S3-16], press and shrink fits,
-  with the thick-cylinder stresses of [§3-14, p. 138][S3-14]. Optional:
-  [§3-17, p. 145][S3-17], temperature effects, and
-  [§7-8, p. 418][S7-8], limits and fits, for the torque a fit holds.
+  and the part of [§7-8, p. 418][S7-8], limits and fits, that gives the force
+  and torque a fit holds. Optional: the tolerance tables of §7-8, and
+  [§3-17, p. 145][S3-17], temperature effects, for heating a hub to assemble
+  it. The thick-cylinder stresses of
+  [§3-14, p. 138][S3-14] are the ones from L27 and L28.
 - For L30 (required): Shigley [§3-18, p. 146][S3-18], curved beams in bending.
 - For L31 (required): Shigley [§8-1, p. 434][S8-1], thread standards and
-  definitions; [§8-2, p. 438][S8-2], the mechanics of power screws; and
-  [§8-8, p. 461][S8-8], relating bolt torque to bolt tension. Optional:
-  [§8-6, p. 455][S8-6], bolt strength.
+  definitions; [§8-2, p. 438][S8-2], the mechanics of power screws;
+  [§8-8, p. 461][S8-8], relating bolt torque to bolt tension; and
+  [§8-9, p. 464][S8-9] as far as the recommended preload. Optional:
+  [§8-6, p. 455][S8-6], bolt strength, where Table 8-11 lists the proof
+  strengths.
 
 Symbols and sign conventions for the whole course are on the
 [notation page](../../course/notation.md).
@@ -80,3 +84,4 @@ Symbols and sign conventions for the whole course are on the
 [S8-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4
 [S8-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4
 [S8-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4
+[S8-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4

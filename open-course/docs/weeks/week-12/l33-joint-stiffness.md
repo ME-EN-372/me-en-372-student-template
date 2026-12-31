@@ -5,7 +5,7 @@
 and read Shigley [§8-4, p. 448][S8-4], the stiffness of the bolt;
 [§8-5, p. 451][S8-5], the stiffness of the clamped parts;
 [§8-7, p. 459][S8-7], the external load; and [§8-9, p. 464][S8-9], the
-load factors of a preloaded joint.
+statically loaded joint with preload.
 
 **In class:** the [instrumented bolted-joint demonstration](../../bolted-joint-clamping/index.html),
 a bolt's clamping force measured as it is torqued, dry and lubricated.
