@@ -197,7 +197,7 @@ def desktop(browser, base: str, shots: Path):
     expect(piece.locator(".fb").nth(0)).to_contain_text("mass in kilograms times the reach")
     page.fill("#week02-l4-arm-m", num(a["M"]))
     page.keyboard.press("Enter")
-    expect(piece.locator(".fb").nth(0)).to_contain_text(f"Right: M = W l")
+    expect(piece.locator(".fb").nth(0)).to_have_text(ref.arm_lines(a)["right"])
     tab_to(page, "e.name === 'week02-l4-arm-v'")
     if a["tool"] != "right":
         page.keyboard.press("ArrowRight")                  # accept -> reject

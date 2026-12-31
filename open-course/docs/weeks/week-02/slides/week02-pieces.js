@@ -185,8 +185,39 @@ function belt(dir, b) {
    over a width b on a 0.8 m shelf; M at midspan = Pl/4 - Pb/8. */
 function books(f) { var P = 200, l = 0.8; return P * l / 4 - P * (f * l) / 8; }
 
+/* ================================================================ printed lines
+   Every number in a worked line is one a student can reproduce from the
+   numbers printed beside it. check_week02.py recomputes each result from the
+   printed factors, for every problem number.
+
+   fixed(v, d) prints v to d decimals as a calculator rounds it: v is read at
+   12 significant digits, then a tie rounds away from zero. toFixed rounds the
+   binary value instead, so 80.55 (stored as 80.5499...) would print 80.5.
+   For values from 1e-6 to 1e12, and zero. */
+function fixed(v, d) {
+  var a = Math.abs(v), s = a < 1e-6 ? "0" : a.toPrecision(12);
+  var i = s.indexOf("."), whole = i < 0 ? s : s.slice(0, i), frac = i < 0 ? "" : s.slice(i + 1);
+  while (frac.length <= d) frac += "0";
+  var n = Number(whole + frac.slice(0, d)) + (frac.charAt(d) >= "5" ? 1 : 0);
+  var t = String(n);
+  while (t.length <= d) t = "0" + t;
+  if (d) t = t.slice(0, t.length - d) + "." + t.slice(t.length - d);
+  return (v < 0 && n !== 0 ? "−" : "") + t;
+}
+// A force in N, printed in kN: 1500 is "1.5 kN", 1250 is "1.25 kN".
+function kN(n) { return fixed(n / 1000, n % 100 === 0 ? 1 : 2) + " kN"; }
+
+/* The monitor arm's hand calculation. W carries two decimals, as on the L4
+   presentation's slide 8 (58.86 N), so W l gives the printed M. */
+function armLines(A) {
+  var W = fixed(A.W, 2), M = "M = W l = " + W + "(" + fixed(A.l, 2) + ") = " + fixed(A.M, 1) + " N·m.";
+  return { right: "Right: " + M + " Now check the tool.",
+           solution: "W = m g = " + fixed(A.m, 1) + "(9.81) = " + W + " N. " + M };
+}
+
 var W2 = { mulberry32: mulberry32, stream: stream, solveBeam: solveBeam, shaft: shaft, critical: critical,
-           sections: sections, criticalVerdict: criticalVerdict, arm: arm, belt: belt, books: books };
+           sections: sections, criticalVerdict: criticalVerdict, arm: arm, belt: belt, books: books,
+           fixed: fixed, kN: kN, armLines: armLines };
 if (typeof module !== "undefined" && module.exports) module.exports = W2;
 global.W2 = W2;
 if (typeof document === "undefined" || !global.Deck) return;
@@ -201,7 +232,6 @@ function svgEl(tag, attrs, parent) {
 }
 function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 function fmt(v, d) { var s = (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d); return s.replace("-", "−"); }
-function kN(n) { return fmt(n / 1000, n % 100 === 0 ? 1 : 2) + " kN"; }
 function el(tag, attrs, text) {
   var e = document.createElement(tag);
   Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
@@ -672,7 +702,8 @@ Deck.piece("week02-l4-arm", function (api) {
     head.textContent = "Problem " + p + ": a " + fmt(A.m, 1) + " kg monitor sits " + fmt(A.l, 2) + " m out from the desk clamp. Work the moment at the clamp yourself first.";
     says.textContent = "Then you ask an AI tool, and it says the moment at the clamp is " + fmt(A.says, A.says < 10 ? 2 : 1) + " N·m.";
     inp.value = st.hand ? st.hand.text : "";
-    setFb(fb1, st.hand ? st.hand.ok : null, st.hand ? st.hand.fb : "");
+    // A right answer saved by an earlier version of this file gets the current worked line.
+    setFb(fb1, st.hand ? st.hand.ok : null, st.hand ? (st.hand.ok ? armLines(A).right : st.hand.fb) : "");
     verdict.querySelectorAll("input").forEach(function (i) { i.checked = i.value === st.verdict; i.parentNode.classList.toggle("picked", i.checked); });
     setFb(fb2, st.verdict ? st.verdictOk : null, st.verdict ? st.verdictFb : "");
     lock(step2, !(st.hand && st.hand.ok) && !st.shown);
@@ -683,7 +714,7 @@ Deck.piece("week02-l4-arm", function (api) {
     var v = Deck.parseNumber(inp.value);
     var mk = Object.keys(A.mistakes).map(function (k) { return { value: A.mistakes[k], hint: HINT[k], kind: k }; });
     var r = Deck.classify(v, A.M, mk, { sign: "Give the size of the moment.", generic: "Treat the arm as a cantilever fixed at the clamp: M is the monitor's weight times its horizontal distance from the clamp." });
-    var text = r.ok ? "Right: M = W l = " + fmt(A.W, 1) + "(" + fmt(A.l, 2) + ") = " + fmt(A.M, 1) + " N·m. Now check the tool." : r.hint;
+    var text = r.ok ? armLines(A).right : r.hint;
     st.hand = { text: inp.value, ok: r.ok, fb: text }; api.save();
     setFb(fb1, r.ok, text);
     lock(step2, !r.ok && !st.shown);
@@ -704,7 +735,7 @@ Deck.piece("week02-l4-arm", function (api) {
   showSol.addEventListener("click", function () {
     st.shown = true; api.save();
     sol.hidden = false;
-    sol.textContent = "W = m g = " + fmt(A.m, 1) + "(9.81) = " + fmt(A.W, 1) + " N. M = W l = " + fmt(A.W, 1) + "(" + fmt(A.l, 2) + ") = " + fmt(A.M, 1) + " N·m.";
+    sol.textContent = armLines(A).solution;
     lock(step2, false);
   });
   again.addEventListener("click", function () { api.nextProblem(); st.shown = false; st.verdict = null; st.verdictFb = ""; api.save(); setup(); inp.focus(); });

@@ -163,8 +163,10 @@ second("P4 closure at the tip (N m)", MBd + (Ay + By) * (xC - xB), 0.0, 1e-9)
 # ---------------------------------------------- L4 monitor arm
 m, g, la = 6.0, 9.81, 0.40
 Wm = m * g
-check("L4 weight (N)", L4, r"= 58.9\ \text{N}", 58.9, Wm, 1)
-check("L4 moment at the clamp (N m)", L4, r"= 23.5\ \text{N m}", 23.5, Wm * la, 1)
+check("L4 weight (N)", L4, r"= 58.86\ \text{N}", 58.86, Wm, 2)
+check("L4 moment at the clamp (N m)", L4, r"(58.86\ \text{N})(0.40\ \text{m}) = 23.5\ \text{N m}", 23.5, Wm * la, 1)
+check("L4 moment from the printed W and l (N m)", L4, r"(58.86\ \text{N})(0.40\ \text{m}) = 23.5\ \text{N m}",
+      23.5, 58.86 * 0.40, 1)
 check("L4 the tool's wrong answer (N m)", L4, "it answers 2.4 N m", 2.4, m * la, 1)
 
 # ---------------------------------------------- Lab 2
@@ -299,6 +301,54 @@ else:
     second("Critical-section piece: problems where they differ", diff_crit, 0)
     second("Monitor-arm piece: problems where they differ", diff_arm, 0)
     second("Belt and books pieces: states where they differ", diff_fixed, 0)
+
+# ---------------------------------------------- printed lines (slides/week02-pieces.js)
+# Every number a piece prints in a worked line, recomputed in exact fractions
+# from the numbers printed beside it, for every problem number 0 to 9999: the
+# monitor arm's hand calculation. A printed result must be the exact one
+# rounded to the printed decimals, a tie away from zero, as a calculator
+# rounds. The lines checked are Node's when Node runs, and must then match
+# week02_pieces_ref.py's to the character.
+import re
+from fractions import Fraction
+
+NUM = r"(−?\d+(?:\.\d+)?)"
+
+
+def val(text):
+    return Fraction(text.replace("−", "-"))
+
+
+def rounds_to(printed, exact):
+    """True when the printed number is `exact` rounded to its own decimals."""
+    d = len(printed.split(".")[1]) if "." in printed else 0
+    n = math.floor(abs(exact) * 10 ** d + Fraction(1, 2))
+    return val(printed) == (n if exact >= 0 else -n) / Fraction(10) ** d
+
+
+ARM_RIGHT = re.compile(rf"Right: M = W l = {NUM}\({NUM}\) = {NUM} N·m\. Now check the tool\.")
+ARM_SOL = re.compile(rf"W = m g = {NUM}\(9\.81\) = {NUM} N\. M = W l = {NUM}\({NUM}\) = {NUM} N·m\.")
+
+
+def arm_printed_ok(a, lines):
+    r, s = ARM_RIGHT.fullmatch(lines["right"]), ARM_SOL.fullmatch(lines["solution"])
+    if not (r and s):
+        return False
+    W, l, M = r.groups()
+    m_, W1, W2, l2, M2 = s.groups()
+    return (val(m_) == Fraction(round(a["m"] * 2), 2) and val(l) == Fraction(round(a["l"] * 20), 20)
+            and rounds_to(W1, val(m_) * Fraction("9.81")) and W == W1 == W2 and l == l2 and M == M2
+            and rounds_to(M, val(W) * val(l)))
+
+
+if node is not None:
+    arm_lines = js["armLines"]
+    second("Printed lines: problems where JavaScript and Python print differently",
+           sum(arm_lines[p] != ref.arm_lines(ref.arm(p)) for p in range(10000)), 0)
+else:
+    arm_lines = [ref.arm_lines(ref.arm(p)) for p in range(10000)]
+second("Monitor-arm piece: problems whose hand calculation does not reproduce",
+       sum(not arm_printed_ok(ref.arm(p), arm_lines[p]) for p in range(10000)), 0)
 
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)

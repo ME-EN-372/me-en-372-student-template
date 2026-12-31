@@ -1,12 +1,14 @@
 """Python versions of the Week 2 interactive pieces' arithmetic.
 
 They mirror slides/week02-pieces.js line for line (same random stream, same
-draw order, same integer scaling), so check_week02.py can recompute every
-problem a student can be given and compare it with the JavaScript run under
-Node. Units: forces in N and lengths in mm inside the generators.
+draw order, same integer scaling, the same printed worked lines), so
+check_week02.py can recompute every problem a student can be given and
+compare it with the JavaScript run under Node. Units: forces in N and
+lengths in mm inside the generators.
 """
 from __future__ import annotations
 
+from decimal import ROUND_HALF_UP, Context, Decimal
 from itertools import combinations
 
 M32 = 0xFFFFFFFF
@@ -177,3 +179,26 @@ def belt(direction: str, b: float) -> dict:
 def books(f: float) -> float:
     P, l = 200, 0.8
     return P * l / 4 - P * (f * l) / 8
+
+
+# ---------------------------------------------------------------- printed lines
+def fixed(v: float, d: int) -> str:
+    """fixed() in week02-pieces.js: v read at 12 significant digits (as
+    JavaScript's toPrecision(12) reads it, a tie away from zero), then
+    rounded to d decimals, a tie away from zero, with a minus sign U+2212."""
+    a = abs(v)
+    s = Decimal(0) if a < 1e-6 else Context(prec=12, rounding=ROUND_HALF_UP).create_decimal_from_float(a)
+    q = s.quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)
+    return ("\u2212" if v < 0 and q != 0 else "") + f"{q:.{d}f}"
+
+
+def kN(n: float) -> str:
+    """A force in N, printed in kN."""
+    return fixed(n / 1000, 1 if n % 100 == 0 else 2) + " kN"
+
+
+def arm_lines(a: dict) -> dict:
+    W = fixed(a["W"], 2)
+    M = f"M = W l = {W}({fixed(a['l'], 2)}) = {fixed(a['M'], 1)} N·m."
+    return {"right": f"Right: {M} Now check the tool.",
+            "solution": f"W = m g = {fixed(a['m'], 1)}(9.81) = {W} N. {M}"}

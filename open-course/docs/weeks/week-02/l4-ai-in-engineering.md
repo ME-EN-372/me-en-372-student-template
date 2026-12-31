@@ -23,11 +23,11 @@ a point force at its end (the arm's own weight left out). The moment at the
 fixed end is the force times its distance from the clamp:
 
 $$
-W = m g = (6.0\ \text{kg})(9.81\ \text{m/s}^2) = 58.9\ \text{N}
+W = m g = (6.0\ \text{kg})(9.81\ \text{m/s}^2) = 58.86\ \text{N}
 $$
 
 $$
-M = W l = (58.9\ \text{N})(0.40\ \text{m}) = 23.5\ \text{N m}
+M = W l = (58.86\ \text{N})(0.40\ \text{m}) = 23.5\ \text{N m}
 $$
 
 Here $m$ is the monitor's mass, $g$ the acceleration of gravity, $W$ the
