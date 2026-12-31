@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deck="week06-l16">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -123,7 +123,16 @@ svg{display:block}
 .eqblock .eq + .eq{margin-top:6px}
 /* Links take the color of the text around them; .reading keeps its blue. */
 a{color:inherit}
+/* Page view and scripts off: the ratio chart on slide 7 keeps its shape. */
+:is(html:not(.deck-js), html.deck-pages) .overlay{flex:none;aspect-ratio:1184/736}
 </style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
 </head>
 <body>
 <div id="stage">
@@ -458,15 +467,21 @@ a{color:inherit}
 <!-- 15 -->
 <section class="slide" data-menu="Check yourself 1: a ball in the trench">
   <h2>Q: A steel ball at the bottom of the deepest ocean trench, about 11 km down, is squeezed from every side by roughly 110 MPa. Does it yield?</h2>
-  <div class="body">
+  <div class="body piece" data-piece="week06-l16-ball">
     <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l16-deck-ball-step1.png" alt="A solid ball with the water pressure p pressing equally on it from every side">
-        <img class="frag" data-step="1" src="../../../assets/figures/l16-deck-ball-step2.png" alt="Its stress state as a single point on the sigma axis: sigma 1, sigma 2 and sigma 3 all equal to minus 110.6 MPa, with no shear">
-      </div></div>
-      <p class="credit">Course figure, make_deck_figures.py.</p>
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <div class="media-card plain"><div class="build">
+          <img src="../../../assets/figures/l16-deck-ball-step1.png" alt="A solid ball with the water pressure p pressing equally on it from every side">
+          <img class="frag" data-step="1" src="../../../assets/figures/l16-deck-ball-step2.png" alt="Its stress state as a single point on the sigma axis: sigma 1, sigma 2 and sigma 3 all equal to minus 110.6 MPa, with no shear">
+        </div></div>
+        <p class="credit">Course figure, make_deck_figures.py.</p>
+        <p>With scripts on, this slide lowers the ball with a depth slider, then adds a pull along one axis, and redraws its Mohr's circles.</p>
+      </div>
     </div>
     <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Choose an answer, then lower the ball to 11 km.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
       <div class="frag a" data-step="1"><p>No. \(\sigma_1 = \sigma_2 = \sigma_3 = -110.6\) MPa (from \(\rho g h\) with \(\rho = 1025\ \text{kg/m}^3\)), so every difference in Eq. (5-12) is zero and \(\sigma' = 0\).</p></div>
       <div class="frag card" data-step="2"><p>Hydrostatic pressure changes the ball's volume slightly and its shape not at all.</p></div>
     </div>
@@ -566,97 +581,8 @@ a{color:inherit}
 </div>
 <div id="blank"></div>
 
-<script>
-(function(){
-"use strict";
-var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
-
-var slides=[].slice.call(document.querySelectorAll(".slide"));
-var si=0,fi=0;
-// Each click reveals one step. Elements that share a data-step value (a build
-// frame and the card that explains it) reveal together; without data-step,
-// fragments reveal one at a time in page order.
-function steps(n){
-  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
-  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
-  var keys=[],groups={};
-  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
-    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
-  keys.sort(function(a,b){return a-b;});
-  return keys.map(function(k){return groups[k];});
-}
-function manageVideos(){
-  // A video plays from its data-start time once it is on screen: on entering
-  // the slide, or, inside a fragment, on the click that reveals it.
-  document.querySelectorAll("video").forEach(function(v){
-    var frag=v.closest(".frag");
-    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
-    if(!visible){v.pause();v.removeAttribute("data-started");return;}
-    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
-      v.setAttribute("data-end-bound","1");
-      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
-    }
-    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
-      v.setAttribute("data-started","1");
-      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
-      var request=v.play();
-      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
-    }
-  });
-}
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
-  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
-  var done=si+(steps(si).length?fi/steps(si).length:1);
-  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
-  manageVideos();
-}
-function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
-function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
-function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
-function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
-function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
-  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
-  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
-
-addEventListener("keydown",function(e){
-  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
-  var k=e.key;
-  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
-  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
-  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
-  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
-  else if(k==="m"||k==="M"){go(0);}
-  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
-  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
-  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
-});
-document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
-
-var jm=document.getElementById("jumpmenu");
-slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
-  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
-
-slides.forEach(function(slide,i){
-  if(slide.classList.contains("title-slide"))return;
-  var nav=document.createElement("div");nav.className="nav";
-  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
-  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
-  // The slide number sits between the arrows, small and gray, without the
-  // click step (the address bar carries 4.1; the reader only needs 4).
-  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
-  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
-});
-
-// Links open in a new tab, so following one never loses the place in the deck.
-document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
-readHash();render();
-addEventListener("hashchange",function(){if(readHash())render();});
-})();
-</script>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week06-pieces.js"></script>
 <script>
 // Slide 12: plane stress with principal stresses sigma_A and sigma_B = r sigma_A.
 // Shigley Eq. (5-13): sigma' / sigma_A = sqrt(1 - r + r^2). The pixel mapping comes
