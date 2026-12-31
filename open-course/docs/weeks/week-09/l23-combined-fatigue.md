@@ -186,8 +186,8 @@ $T = 180$ N m. What is $n_f$?
 
 ??? note "Answer"
     $\sigma_a' = 2(129) = 258$ MPa, so
-    $1/n_f = 258/224 + 0.199 = 1.35$ and $n_f = 0.74$. The fillet will crack
-    in finite life. The alternating stress is the expensive one.
+    $1/n_f = 258/224 + 0.199 = 1.35$ and $n_f = 0.74$. The fillet now has a
+    finite life: the alternating stress is the expensive one.
 
 **3.** Why is an axial alternating stress divided by 0.85 before it enters
 $\sigma_a'$, while a torsional one is not multiplied by the torsion load

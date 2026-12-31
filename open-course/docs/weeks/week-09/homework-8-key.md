@@ -53,66 +53,87 @@ $\dfrac{16}{\pi(16)^3}\sqrt{4(1.7 \times 22\,500)^2 + 3(1.5 \times 45\,000)^2} =
 for both $\sigma_a'$ and $\sigma_m'$, the same numbers. A tool that fails in
 fatigue at a pull of 300 N is plausible: a strong technician can exceed that,
 which is one reason such bars are usually made of heat-treated alloy steel.
+The verdict is close, and it rests on the given $S_e$, whose size factor is
+taken at the full 16 mm, as for a rotating shaft. The equivalent diameter of
+a round that does not rotate, $d_e = 0.370(16) = 5.92$ mm, is smaller than
+the 7.62 mm test specimen, so $k_b$ would be at least 1, $S_e$ at least
+236 MPa and $n_f$ at least 0.99: either way the shank sits at the edge of
+infinite life.
 
 | Checklist | Points |
 |---|---:|
 | Sketch with $F$, and $M$ and $T$ at the shoulder | 3 |
-| $M = 45.0$ N m and $T = 90.0$ N m | 4 |
+| $M = 45.0$ N m and $T = 90.0$ N m | 3 |
 | $\sigma$ and $\tau$, split into equal alternating and midrange parts | 5 |
 | $\sigma_a' = \sigma_m' = 173.7$ MPa | 5 |
 | $n_f = 0.932$ and the verdict, finite life | 4 |
-| Largest indefinite pull, 280 N | 4 |
+| Largest indefinite pull, 280 N | 3 |
+| Sanity check | 2 |
 
 ## Problem 2 (25 points)
 
-**Answer:** the **retaining-ring groove** limits the spindle, with
-$n_f = 1.21$; the shoulder has $n_f = 1.90$.
+**Answer:** the **retaining-ring groove** limits the shaft, with
+$n_f = 1.44$; the shoulder has $n_f = 1.89$.
 
 **Assumptions.**
 
-- Fully reversed bending: "the chain pull bends it with a moment that keeps
-  its direction while the spindle turns", so $\sigma_m = 0$.
+- Fully reversed bending at both features: "Both forces keep their direction
+  while the shaft turns", so $\sigma_m = 0$.
 - Steady torque through both features: "carries a steady torque
-  $T = 55$ N m" and "both between the drive ring and the chainring", so
-  $\tau_a = 0$.
-- $S_e$ as given: "$S_e = 213$ MPa, with every Marin factor applied."
+  $T = 55$ N m from the pulley to the impeller", and each feature lies
+  between the pulley and the impeller, so $\tau_a = 0$.
+- The moment at each feature comes only from the force on its own overhang:
+  "between the pulley and bearing A, 25 mm from the plane of the belt pull"
+  and "between bearing B and the impeller, 40 mm from the plane of the
+  impeller force". No axial stress: "Neglect the axial thrust on the impeller
+  and the weight of the shaft."
+- The diameters: the shoulder's stresses are "based on the 20 mm diameter"
+  and the groove's "based on the 24 mm diameter".
+- $S_e$ as given for each diameter: "$S_e = 213$ MPa at 20 mm and
+  $S_e = 209$ MPa at 24 mm."
 - Groove factors as given: "take $K_f = 5.0$ and $K_{fs} = 3.0$."
 
 **Solution.**
 
-1. Shoulder factors: $K_f = 1 + 0.80(1.63 - 1) = 1.50$ and
-   $K_{fs} = 1 + 0.84(1.34 - 1) = 1.29$.
-2. Torsion at both features:
-   $\tau_m = \dfrac{16(55\,000\ \text{N mm})}{\pi(20\ \text{mm})^3} = 35.0$ MPa.
-3. Shoulder: $\sigma_a = \dfrac{32(45\,000)}{\pi(20)^3} = 57.3$ MPa;
-   $\sigma_a' = 1.50(57.3) = 85.9$ MPa and
-   $\sigma_m' = \sqrt{3}(1.29)(35.0) = 78.2$ MPa;
-   $1/n_f = 85.9/213 + 78.2/630 = 0.403 + 0.124$, so $n_f = 1.90$.
-4. Groove: $\sigma_a = \dfrac{32(18\,000)}{\pi(20)^3} = 22.9$ MPa;
-   $\sigma_a' = 5.0(22.9) = 114.6$ MPa and
-   $\sigma_m' = \sqrt{3}(3.0)(35.0) = 181.9$ MPa;
-   $1/n_f = 114.6/213 + 181.9/630 = 0.538 + 0.289$, so $n_f = 1.21$.
-5. First cycle at the groove: $\sigma_{max}' = \sqrt{114.6^2 + 181.9^2} = 215.0$ MPa,
-   so $n_y = 530/215.0 = 2.46$.
+1. Each feature is on an overhang, so the moment there is the overhung force
+   times its distance: $M = (1.8\ \text{kN})(25\ \text{mm}) = 45.0$ N m at the
+   shoulder and $M = (0.75\ \text{kN})(40\ \text{mm}) = 30.0$ N m at the groove.
+2. Shoulder factors: $K_f = 1 + 0.80(1.63 - 1) = 1.504$ and
+   $K_{fs} = 1 + 0.84(1.34 - 1) = 1.286$.
+3. Shoulder, on the 20 mm side of the fillet:
+   $\sigma_a = \dfrac{32(45\,000\ \text{N mm})}{\pi(20\ \text{mm})^3} = 57.3$ MPa and
+   $\tau_m = \dfrac{16(55\,000\ \text{N mm})}{\pi(20\ \text{mm})^3} = 35.0$ MPa;
+   $\sigma_a' = 1.504(57.3) = 86.2$ MPa and
+   $\sigma_m' = \sqrt{3}(1.286)(35.0) = 78.0$ MPa;
+   $1/n_f = 86.2/213 + 78.0/630 = 0.405 + 0.124$, so $n_f = 1.89$.
+4. Groove, on 24 mm:
+   $\sigma_a = \dfrac{32(30\,000\ \text{N mm})}{\pi(24\ \text{mm})^3} = 22.10$ MPa and
+   $\tau_m = \dfrac{16(55\,000\ \text{N mm})}{\pi(24\ \text{mm})^3} = 20.26$ MPa;
+   $\sigma_a' = 5.0(22.10) = 110.5$ MPa and
+   $\sigma_m' = \sqrt{3}(3.0)(20.26) = 105.3$ MPa;
+   $1/n_f = 110.5/209 + 105.3/630 = 0.529 + 0.167$, so $n_f = 1.44$.
+5. First cycle at the groove: $\sigma_{max}' = \sqrt{110.5^2 + 105.3^2} = 152.6$ MPa,
+   so $n_y = 530/152.6 = 3.47$.
 
-![Modified Goodman diagram for the spindle with the Goodman line from 213 MPa to 630 MPa, the shoulder's working point at 78 MPa midrange and 86 MPa alternating, and the groove's at 182 MPa midrange and 115 MPa alternating, each with its load line to the Goodman line](figures/key-p2-goodman.png)
+![Modified Goodman diagram for the pump shaft with two Goodman lines, from 213 MPa and from 209 MPa to 630 MPa, the shoulder's working point at 78 MPa midrange and 86 MPa alternating, and the groove's at 105 MPa midrange and 111 MPa alternating, each with its load line to its own Goodman line](figures/key-p2-goodman.png)
 
-*The groove's working point is closer to the Goodman line. Drawn by
+*The groove's working point is closer to its Goodman line. Drawn by
 [make_diagrams.py](figures/make_diagrams.py).*
 
 **Sanity check.** The L24 one-line criterion at the groove:
-$\dfrac{16}{\pi(20)^3}\left[\dfrac{2(5.0)(18\,000)}{213} + \dfrac{\sqrt{3}(3.0)(55\,000)}{630}\right] = 0.827$,
-so $n_f = 1.21$ again. The groove carries 40 percent of the shoulder's moment
-but has more than three times its $K_f$, and its torque term is more than
-twice as large, so it governs.
+$\dfrac{16}{\pi(24)^3}\left[\dfrac{2(5.0)(30\,000)}{209} + \dfrac{\sqrt{3}(3.0)(55\,000)}{630}\right] = 0.696$,
+so $n_f = 1.44$ again. The groove carries two thirds of the shoulder's moment
+on a larger diameter, but its $K_f$ is more than three times the shoulder's,
+so it governs.
 
 | Checklist | Points |
 |---|---:|
-| Sketch of both features with $M$ and $T$ | 3 |
-| Shoulder $K_f = 1.50$ and $K_{fs} = 1.29$ | 4 |
-| Shoulder $\sigma_a'$, $\sigma_m'$ and $n_f = 1.90$ | 6 |
-| Groove $\sigma_a'$, $\sigma_m'$ and $n_f = 1.21$ | 6 |
-| Verdict: the groove governs | 3 |
+| Sketch with both overhung forces, and $M$ and $T$ at each feature | 3 |
+| $M = 45.0$ N m at the shoulder and 30.0 N m at the groove | 4 |
+| Shoulder $K_f = 1.504$ and $K_{fs} = 1.286$ | 3 |
+| Shoulder $\sigma_a'$, $\sigma_m'$ and $n_f = 1.89$ | 5 |
+| Groove on 24 mm, $\sigma_a'$, $\sigma_m'$ and $n_f = 1.44$ | 5 |
+| Verdict: the groove governs | 2 |
 | Sanity check | 3 |
 
 ## Problem 3 (20 points)
@@ -168,7 +189,7 @@ $1.90(48/45)^3 = 2.31$, close to 2.30 (the small difference is $k_b$).
 ## Problem 4 (30 points)
 
 **Answer:** replace the axle after **53 race weekends**. The damage per
-weekend is 0.00938, so Miner's rule would predict failure after 107.
+weekend is 0.00938, so Miner's rule would predict failure after about 107.
 
 **Given.** $S_{ut} = 630$ MPa, $S_y = 530$ MPa, $S_e = 220$ MPa at the
 critical section, $f = 0.862$. Per weekend: landings 60 to 470 MPa, 150

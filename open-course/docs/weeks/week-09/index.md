@@ -9,9 +9,8 @@ meetings:
   - {day: Fri, item: "L25: cumulative damage and Miner's rule", page: l25-miners-rule.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L23, L24 and L25 presentations", required: true}
-  - {day: Wed, time: "17:00", item: "Lab 8 write-up", page: ../week-08/lab-8.md, required: true}
-  - {day: Thu, time: "17:00", item: "Lab 9 submission", page: lab-9.md, required: true}
-  - {day: Fri, time: "17:00", item: "Homework 8", page: homework-8.md, required: true}
+  - {day: Wed, time: "17:00", item: "Lab 8 writeup", page: ../week-08/lab-8.md, required: true}
+  - {day: Fri, time: "20:00", item: "Homework 8", page: homework-8.md, required: true}
 ---
 
 # Week 9: Fatigue under combined loading, fatigue design of shafts, and cumulative damage
@@ -64,7 +63,7 @@ Symbols and sign conventions for the whole course are on the
 - [Lab 9: Analysis studio (project lab 2)](lab-9.md): the team idealizes its
   project component for hand analysis. Clicks are in the
   [step-by-step tutorial](../../lab-09-analysis-studio/index.html).
-  [Key](lab-9-key.md) and [model write-up](lab-9-model-writeup.md).
+  [Key](lab-9-key.md) and [model writeup](lab-9-model-writeup.md).
 
 <!-- shigley-links -->
 [S6-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4

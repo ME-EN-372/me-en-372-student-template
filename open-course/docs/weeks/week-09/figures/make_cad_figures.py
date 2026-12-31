@@ -441,25 +441,58 @@ def breaker_bar():
 
 
 # ---------------------------------------------------------- Homework 8, P2
-def ebike_spindle():
-    """Spindle of an e-bike mid-drive motor: 24 mm section on the left, a
-    shoulder with a 2 mm fillet down to 20 mm at x = 60, a retaining-ring
-    groove at x = 120 on the 20 mm section."""
-    prof = ([(0, 12), (60, 12)] + fillet_down(60, 10, 2) + [(200, 10)])
-    sp = revolved(prof)
-    sp = groove(sp, 120, 1.3, 9.0, 10)
-    parts = [(sp, STEEL, 1.0)]
-    save_cad(parts, "hw8-p2-ebike-spindle")
+def pump_shaft():
+    """Shaft of a belt-driven centrifugal pump. The V-belt pulley is centered
+    at x = 0 on the 20 mm end; the shoulder at x = 25 steps up to 24 mm
+    through a 2 mm fillet; bearings A and B at x = 60 and x = 210; a
+    retaining-ring groove at x = 250 on the 24 mm diameter; the impeller is
+    centered at x = 290, 40 mm outboard of the groove."""
+    prof = ([(-30, 10), (23, 10)] + fillet_up(25, 10, 2) + [(25, 12), (305, 12)])
+    shaft = revolved(prof)
+    shaft = groove(shaft, 249.4, 1.2, 11.1, 12)
+    pulley = cyl_x(60, -18, 18).union(cyl_x(20, -22, 22)).cut(cyl_x(10, -40, 30))
+    for xc in (-8, 8):
+        vg = (cq.Workplane("XY").polyline([(xc - 6, 61), (xc + 6, 61),
+                                           (xc + 2.5, 46), (xc - 2.5, 46)])
+              .close().revolve(360, (0, 0, 0), (1, 0, 0)))
+        pulley = pulley.cut(vg)
+    back = cyl_x(65, 279, 283)
+    front = cyl_x(65, 297, 301).cut(cyl_x(26, 290, 310))
+    hub = cyl_x(20, 276, 303)
+    imp = back.union(front).union(hub)
+    for k in range(6):
+        t = 2 * math.pi * k / 6
+        vane = box(283, 297, -2, 2, 22, 63).rotate((0, 0, 0), (1, 0, 0), math.degrees(t))
+        imp = imp.union(vane)
+    imp = imp.cut(cyl_x(12, 270, 310))
+    nut = cyl_x(15, 303, 313)
+    parts = [(pillow(60, 12), HOUSING, 1.0), (pillow(210, 12), HOUSING, 1.0),
+             (shaft, STEEL, 1.0), (pulley, BLUE, 1.0), (imp, "#a0782f", 1.0),
+             (nut, DARK, 1.0)]
+    save_cad(parts, "hw8-p2-pump-shaft")
 
     def ann(ax):
-        leader(ax, (61, 0, 11), (55, 0, 42), "shoulder, fillet r = 2 mm", ha="right", va="bottom")
-        leader(ax, (120.6, 0, 10), (130, 0, 42), "retaining-ring groove", va="bottom")
-        leader(ax, (30, 0, -12), (30, 0, -40), "24 mm", ha="center", va="top")
-        leader(ax, (170, 0, -10), (170, 0, -40), "20 mm", ha="center", va="top")
-        return np.array([-130, -40, -60]), np.array([330, 20, 60])
+        force(ax, (0, 0, -70), (0, 0, -100), "belt pull", side="left")
+        force(ax, (290, 0, -75), (0, 0, -100), "impeller force")
+        leader(ax, (25, 0, 12), (105, -30, 132), "shoulder", va="bottom")
+        leader(ax, (250, 0, 12), (205, -20, 200), "retaining-ring groove", ha="right",
+               va="bottom")
+        z = 85
+        for x0, x1, txt in ((0, 25, "25 mm"), (250, 290, "40 mm")):
+            ax.plot([x0, x1], [0, 0], [z, z], color=INK, lw=0.9, zorder=10)
+            for xx in (x0, x1):
+                ax.plot([xx, xx], [0, 0], [z - 8, z + 8], color=INK, lw=0.9, zorder=10)
+            ax.text((x0 + x1) / 2, 0, z + 10, txt, color=INK, ha="center",
+                    va="bottom", zorder=11)
+        leader(ax, (135, 0, -11), (135, -40, -80), "24 mm", ha="center", va="top")
+        leader(ax, (60, -40, -45), (60, -110, -160), "bearing A", ha="center", va="top")
+        leader(ax, (210, -40, -45), (210, -110, -160), "bearing B", ha="center", va="top")
+        leader(ax, (-10, -40, 40), (-60, -90, 110), "pulley", ha="right")
+        leader(ax, (303, -40, -20), (360, -80, -20), "impeller")
+        return np.array([-140, -130, -200]), np.array([430, 110, 215])
 
-    render(parts, "hw8-p2-ebike-spindle", elev=12, azim=-88, annotate=ann,
-           size=(9, 3.2), zoom=0.95)
+    render(parts, "hw8-p2-pump-shaft", elev=16, azim=-64, annotate=ann,
+           size=(9.5, 5.0), zoom=0.85)
 
 
 # ---------------------------------------------------------- Homework 8, P3
@@ -499,7 +532,7 @@ if __name__ == "__main__":
     import sys
     names = sys.argv[1:] or ["mixer_pinion", "stabilizer_bar", "reducer_shaft",
                              "elevator_head_shaft", "crane_trolley_axle",
-                             "tractor_lower_link", "breaker_bar", "ebike_spindle",
+                             "tractor_lower_link", "breaker_bar", "pump_shaft",
                              "hoist_drum"]
     for nm in names:
         globals()[nm]()

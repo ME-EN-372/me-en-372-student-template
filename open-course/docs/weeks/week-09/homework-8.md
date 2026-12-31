@@ -41,28 +41,37 @@ Marin factor. The shoulder is well rounded: $K_f = 1.7$ and $K_{fs} = 1.5$.
 Does the shank have infinite life at the shoulder? What is the largest pull
 the technician can repeat indefinitely without cracking it?
 
-## Problem 2: Which feature limits the e-bike spindle? (25 points, about 15 minutes)
+## Problem 2: Which feature limits the pump shaft? (25 points, about 15 minutes)
 
-The spindle of an e-bike mid-drive motor is machined from AISI 1045
-cold-drawn steel, $S_{ut} = 630$ MPa and $S_y = 530$ MPa. On a long climb it
-carries a steady torque $T = 55$ N m from the drive ring to the chainring, and
-the chain pull bends it with a moment that keeps its direction while the
-spindle turns. At its 20 mm diameter $S_e = 213$ MPa, with every Marin factor
-applied. Two features lie on that diameter, both between the drive ring and
-the chainring:
+A belt-driven centrifugal pump has its shaft in two bearings, A and B, with
+the V-belt pulley overhung outboard of A and the impeller overhung outboard of
+B. At its duty point the shaft turns at constant speed and carries a steady
+torque $T = 55$ N m from the pulley to the impeller. The belts pull on the
+pulley with a total of 1.8 kN, and the water and the impeller's weight push
+on the impeller with a radial force of 0.75 kN. Both forces keep their
+direction while the shaft turns. Neglect the axial thrust on the impeller and
+the weight of the shaft.
 
-- a shoulder up to 24 mm with a 2 mm fillet, where $M = 45$ N m,
-  $K_t = 1.63$, $K_{ts} = 1.34$, $q = 0.80$ and $q_s = 0.84$;
-- a retaining-ring groove, where $M = 18$ N m; take $K_f = 5.0$ and
-  $K_{fs} = 3.0$.
+The shaft is machined from AISI 1045 cold-drawn steel, $S_{ut} = 630$ MPa and
+$S_y = 530$ MPa. It is 20 mm in diameter under the pulley and 24 mm everywhere
+else. With every Marin factor applied, $S_e = 213$ MPa at 20 mm and
+$S_e = 209$ MPa at 24 mm. The two features in question are:
 
-![CAD model of a stepped spindle: a 24 mm section on the left steps down at a shoulder with a 2 mm fillet to a 20 mm section that carries a retaining-ring groove](figures/hw8-p2-ebike-spindle.png)
+- the shoulder where the shaft steps up from 20 to 24 mm, between the pulley
+  and bearing A, 25 mm from the plane of the belt pull, with a 2 mm fillet:
+  $K_t = 1.63$, $K_{ts} = 1.34$, $q = 0.80$ and $q_s = 0.84$, with the
+  stresses based on the 20 mm diameter;
+- a retaining-ring groove on the 24 mm diameter, between bearing B and the
+  impeller, 40 mm from the plane of the impeller force: take $K_f = 5.0$ and
+  $K_{fs} = 3.0$, with the stresses based on the 24 mm diameter.
 
-*The spindle's two features. CAD model and render:
-[make_cad_figures.py](figures/make_cad_figures.py)
-([STEP file](figures/hw8-p2-ebike-spindle.step)).*
+![CAD model of a pump shaft on two pillow-block bearings, with a V-belt pulley overhung at the left end and the impeller overhung at the right end; the belt pull and the impeller force point down; leaders mark the shoulder 25 mm from the pulley's center plane and the retaining-ring groove 40 mm from the impeller's center plane](figures/hw8-p2-pump-shaft.png)
 
-Which feature limits the spindle's fatigue life, and what is its fatigue factor
+*The pump shaft. The shoulder's 2 mm fillet is on the 20 mm side. CAD model
+and render: [make_cad_figures.py](figures/make_cad_figures.py)
+([STEP file](figures/hw8-p2-pump-shaft.step)).*
+
+Which feature limits the shaft's fatigue life, and what is its fatigue factor
 of safety?
 
 ## Problem 3: How large must the hoist shaft be? (20 points, about 12 minutes)
@@ -72,7 +81,7 @@ overhanging the gearbox. The rope pulls straight down with 5.0 kN from a drum
 of 120 mm pitch diameter while the drum turns at constant speed, and the pull
 keeps its direction while the shaft turns. The worst position for the rope is
 at the outer flange, 70 mm outboard of the inboard end of the keyseat; check
-the shaft there. Neglect the weight of the drum. The bearing seats inside the
+the shaft at that end of the keyseat. Neglect the weight of the drum. The bearing seats inside the
 gearbox are checked separately.
 
 The keyseat is end-milled: take $K_f = 2.14$ and $K_{fs} = 3.0$

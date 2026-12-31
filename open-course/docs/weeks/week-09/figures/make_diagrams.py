@@ -22,10 +22,12 @@ plt.rcParams.update({"font.size": 12, "font.family": "DejaVu Sans",
 
 
 # ------------------------------------------------------------------ helpers
-def goodman(stem, Se, Sut, Sy, points, xmax=None, ymax=None):
-    """points: list of (label, sigma_m, sigma_a[, (dx, dy, ha)]). Draws the modified Goodman
-    line, the Langer first-cycle yield line, and a load line from the origin
-    through each point to the Goodman line."""
+def goodman(stem, Se, Sut, Sy, points, xmax=None, ymax=None, se_labels=None):
+    """points: list of (label, sigma_m, sigma_a[, (dx, dy, ha)[, Se of the point]]).
+    Draws the modified Goodman line, the Langer first-cycle yield line, and a
+    load line from the origin through each point to its own Goodman line. A
+    point that carries its own S_e gets a second, dash-dot Goodman line, and
+    se_labels then names each line."""
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
     xmax = xmax or 1.05 * Sut
     ymax = ymax or 1.15 * max(Sy, Se)
@@ -33,12 +35,19 @@ def goodman(stem, Se, Sut, Sy, points, xmax=None, ymax=None):
     ax.plot([0, Sut], [Se, 0], color=LINE, lw=2.2)
     ax.plot([0, Sy], [Sy, 0], color=YIELD, lw=1.4, ls="--")
     ax.text(Sut, Se * 0.08, f"  $S_{{ut}}$ = {Sut:.0f}", color=LINE, va="bottom")
-    ax.text(0, Se, f" $S_e$ = {Se:.0f}", color=LINE, va="bottom", ha="left")
+    other = sorted({p[4] for p in points if len(p) > 4 and p[4] != Se})
+    for se2 in other:
+        ax.plot([0, Sut], [se2, 0], color=LINE, lw=1.4, ls="-.")
+    names = se_labels or {}
+    label = " $S_e$ = " + "\n and ".join(f"{v:.0f}{names.get(v, '')}"
+                                          for v in [Se] + other)
+    ax.text(0, max([Se] + other), label, color=LINE, va="bottom", ha="left")
     ax.text(Sy * 0.52, Sy * 0.52, f"  $S_y$ = {Sy:.0f}", color=YIELD,
             va="bottom", ha="left")
-    for label, sm, sa, *off in points:
-        dx, dy, ha = off[0] if off else (8, -4, "left")
-        n = 1 / (sa / Se + sm / Sut)
+    for label, sm, sa, *rest in points:
+        dx, dy, ha = rest[0] if rest else (8, -4, "left")
+        se_pt = rest[1] if len(rest) > 1 else Se
+        n = 1 / (sa / se_pt + sm / Sut)
         ax.plot([0, n * sm], [0, n * sa], color=POINT, lw=1.0, ls=":")
         ax.plot([sm], [sa], "o", color=POINT, ms=7)
         ax.plot([n * sm], [n * sa], "o", mfc="white", mec=POINT, ms=7)
@@ -146,13 +155,15 @@ def main():
     goodman("key-p1-goodman", 218, 630, 530, [("shoulder", sm, sa, (8, 14, "left"))],
             xmax=660, ymax=600)
 
-    # P2: e-bike spindle, d = 20 mm, Se = 213 given, T = 55 steady.
-    s1 = vm_shaft(20, 45, 55, 1.50, 1.29)
-    s2 = vm_shaft(20, 18, 55, 5.0, 3.0)
+    # P2: pump shaft. Shoulder on 20 mm, M = 1.8 kN x 25 mm, Se = 213 given;
+    # groove on 24 mm, M = 0.75 kN x 40 mm, Se = 209 given; T = 55 steady.
+    s1 = vm_shaft(20, 1.8 * 25, 55, 1 + 0.80 * 0.63, 1 + 0.84 * 0.34)
+    s2 = vm_shaft(24, 0.75 * 40, 55, 5.0, 3.0)
     goodman("key-p2-goodman", 213, 630, 530,
-            [("shoulder", s1[1], s1[0], (-8, 4, "right")),
-             ("groove", s2[1], s2[0], (8, -6, "left"))],
-            xmax=660, ymax=600)
+            [("shoulder", s1[1], s1[0], (-8, 4, "right"), 213),
+             ("groove", s2[1], s2[0], (8, -6, "left"), 209)],
+            xmax=660, ymax=600,
+            se_labels={213: " (shoulder)", 209: " (groove)"})
 
     # P3: winch drum shaft, M = 350, T = 300, Kf = 2.14, Kfs = 3.0, 1050 CD.
     ka = 3.04 * 690 ** -0.217

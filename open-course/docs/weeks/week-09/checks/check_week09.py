@@ -215,20 +215,26 @@ check("L24 Ex2 second k_b", L24, r"$k_b = (41.7/7.62)^{-0.107} = 0.834$", 0.834,
 check("L24 Ex2 second S_e (MPa)", L24, r"$S_e = 187.2$ MPa and", 187.2, Se_2, 1)
 check("L24 Ex2 second d (mm)", L24, r"$d = 41.9$ mm. A third pass", 41.9, d_2, 1)
 second("L24 Ex2 third pass equals second to 0.05 mm", round(d_3, 1), round(d_2, 1), 1e-9)
-check("L24 Ex2 k_b at 42 mm", L24, r"Check it: $k_b = 0.833$", 0.833, kb42, 3)
+check("L24 Ex2 k_b at 42 mm", L24, r"$k_b = 0.833$, $S_e = 187.1$ MPa, and the criterion", 0.833, kb42, 3)
 check("L24 Ex2 S_e at 42 mm (MPa)", L24, r"$S_e = 187.1$ MPa, and", 187.1, Se42, 1)
 check("L24 Ex2 n_f at 42 mm", L24, r"the criterion gives $n_f = 2.02$", 2.02, n42, 2)
 check("L24 Ex2 sigma'_a at 42 mm", L24, r"First cycle: $\sigma_a' = 58.8$ MPa", 58.8, sa42, 1)
-check("L24 Ex2 sigma'_m at 42 mm", L24, r"$\sigma_m' = 107.2$ MPa, $\sigma_{max}' = 122.3$", 107.2, sm42, 1)
+check("L24 Ex2 sigma'_m at 42 mm", L24, r"$\sigma_a' = 58.8$ MPa, $\sigma_m' = 107.2$ MPa,", 107.2, sm42, 1)
 check("L24 Ex2 sigma'_max at 42 mm", L24, r"$\sigma_{max}' = 122.3$ MPa and", 122.3, math.hypot(sa42, sm42), 1)
 check("L24 Ex2 n_y at 42 mm", L24, r"$n_y = 490/122.3 = 4.01$", 4.01, Sy / math.hypot(sa42, sm42), 2)
 check("L24 Ex2 result n_f", L24, r"with $n_f = 2.02$. With a real", 2.02, n42, 2)
 second("L24 Ex2 n_f by von Mises route at 42 mm", goodman_n(sa42, sm42, Se42, Sut), n42)
+STOCK = [40, 42, 45, 48, 50]
+check("L24 Ex2 stock size chosen (mm)", L24, r"Choose **$d = 42$ mm**, the smallest stock size", 42,
+      min(s for s in STOCK if s >= d_2), 0)
 kbq = 0.85
 for _ in range(6):
     dq = de_goodman_d(nd, M, 0, T, 0, Kf, Kfs, ka4 * kbq * 0.5 * Sut, Sut)
     kbq = kb(dq)
 check("L24 Q2 d with reversing torque (mm)", L24, r"$d = 46.1$ mm, so the next", 46.1, dq, 1)
+check("L24 Q2 next stock size (mm)", L24, r"size, 48 mm.", 48, min(s for s in STOCK if s >= dq), 0)
+second("L24 Q2 48 mm meets n = 2.0 with reversing torque",
+       de_goodman_n(48, M, 0, T, 0, Kf, Kfs, ka4 * kb(48) * 0.5 * Sut, Sut) >= nd, True)
 
 # ------------------------------------------- L25 Example 1, crane trolley axle
 Sut, Se, f = 600, 200, 0.868
@@ -318,41 +324,60 @@ check("HW P1 n_y", KEY, r"$n_y = 530/347.4 = 1.53$", 1.53, Sy / vmax, 2)
 second("HW P1 one-line criterion gives the same sigma'_a",
        16 / (math.pi * d ** 3) * math.sqrt(4 * (Kf * Mp / 2 * 1e3) ** 2 + 3 * (Kfs * Tp / 2 * 1e3) ** 2), va)
 second("HW P1 at 280 N the factor of safety is 1", n_p1 * F / (F * n_p1), 1.0)
+check("HW P1 given S_e is the rotating-shaft value at 16 mm (MPa)", HW, r"$S_e = 218$ MPa including every", 218,
+      ka_machined(Sut) * kb(16) * 0.5 * Sut, 0)
+de1 = 0.370 * d
+Se_nr = ka_machined(Sut) * 1.0 * 0.5 * Sut          # k_b = 1 at d_e < 7.62 mm, the lower bound
+check("HW P1 d_e (mm)", KEY, r"$d_e = 0.370(16) = 5.92$ mm", 5.92, de1, 2)
+second("HW P1 d_e below the 7.62 mm specimen", de1 < 7.62, True)
+check("HW P1 S_e with k_b = 1 (MPa)", KEY, r"$S_e$ at least", 236, Se_nr, 0)
+check("HW P1 n_f with k_b = 1", KEY, r"$n_f$ at least 0.99", 0.99, goodman_n(va, va, Se_nr, Sut), 2)
+second("HW P1 the formula below 7.62 mm would raise n_f further",
+       goodman_n(va, va, ka_machined(Sut) * (de1 / 7.62) ** -0.107 * 0.5 * Sut, Sut) > goodman_n(va, va, Se_nr, Sut), True)
 
-# ------------------------------------------- Homework 8, Problem 2
-d, T, Se, Sut, Sy = 20, 55, 213, 630, 530
+# ------------------------------------------- Homework 8, Problem 2, pump shaft
+T, Se20, Se24, Sut, Sy = 55, 213, 209, 630, 530
+M_sh, M_gr = 1.8 * 25, 0.75 * 40                     # kN x mm = N m, overhung loads
 Kf_s, Kfs_s = 1 + 0.80 * (1.63 - 1), 1 + 0.84 * (1.34 - 1)
-tm = tau(T, d)
-s_sh, s_gr = sig(45, d), sig(18, d)
-va_sh, vm_sh = 1.50 * s_sh, math.sqrt(3) * 1.29 * tm
-va_gr, vm_gr = 5.0 * s_gr, math.sqrt(3) * 3.0 * tm
-n_sh2, n_gr2 = goodman_n(va_sh, vm_sh, Se, Sut), goodman_n(va_gr, vm_gr, Se, Sut)
-check("HW P2 S_e at 20 mm (MPa)", HW, r"At its 20 mm diameter $S_e = 213$ MPa", 213,
+s_sh, tm_sh = sig(M_sh, 20), tau(T, 20)
+s_gr, tm_gr = sig(M_gr, 24), tau(T, 24)
+va_sh, vm_sh = Kf_s * s_sh, math.sqrt(3) * Kfs_s * tm_sh
+va_gr, vm_gr = 5.0 * s_gr, math.sqrt(3) * 3.0 * tm_gr
+n_sh2, n_gr2 = goodman_n(va_sh, vm_sh, Se20, Sut), goodman_n(va_gr, vm_gr, Se24, Sut)
+check("HW P2 S_e at 20 mm (MPa)", HW, r"$S_e = 213$ MPa at 20 mm and", 213,
       ka_machined(Sut) * kb(20) * 0.5 * Sut, 0)
-check("HW P2 K_f shoulder", KEY, r"$K_f = 1 + 0.80(1.63 - 1) = 1.50$", 1.50, Kf_s, 2)
-check("HW P2 K_fs shoulder", KEY, r"$K_{fs} = 1 + 0.84(1.34 - 1) = 1.29$", 1.29, Kfs_s, 2)
-check("HW P2 tau_m (MPa)", KEY, r"{\pi(20\ \text{mm})^3} = 35.0$ MPa.", 35.0, tm, 1)
-check("HW P2 shoulder sigma_a (MPa)", KEY, r"{\pi(20)^3} = 57.3$ MPa", 57.3, s_sh, 1)
-check("HW P2 shoulder sigma'_a (MPa)", KEY, r"$\sigma_a' = 1.50(57.3) = 85.9$ MPa", 85.9, va_sh, 1)
-check("HW P2 shoulder sigma'_m (MPa)", KEY, r"$\sigma_m' = \sqrt{3}(1.29)(35.0) = 78.2$ MPa", 78.2, vm_sh, 1)
-check("HW P2 shoulder term a", KEY, r"$1/n_f = 85.9/213 + 78.2/630 = 0.403 + 0.124$", 0.403, va_sh / Se, 3)
-check("HW P2 shoulder term m", KEY, r"$1/n_f = 85.9/213 + 78.2/630 = 0.403 + 0.124$", 0.124, vm_sh / Sut, 3)
-check("HW P2 shoulder n_f", KEY, r"0.403 + 0.124$, so $n_f = 1.90$.", 1.90, n_sh2, 2)
-check("HW P2 groove sigma_a (MPa)", KEY, r"{\pi(20)^3} = 22.9$ MPa", 22.9, s_gr, 1)
-check("HW P2 groove sigma'_a (MPa)", KEY, r"$\sigma_a' = 5.0(22.9) = 114.6$ MPa", 114.6, va_gr, 1)
-check("HW P2 groove sigma'_m (MPa)", KEY, r"$\sigma_m' = \sqrt{3}(3.0)(35.0) = 181.9$ MPa", 181.9, vm_gr, 1)
-check("HW P2 groove term a", KEY, r"$1/n_f = 114.6/213 + 181.9/630 = 0.538 + 0.289$", 0.538, va_gr / Se, 3)
-check("HW P2 groove term m", KEY, r"$1/n_f = 114.6/213 + 181.9/630 = 0.538 + 0.289$", 0.289, vm_gr / Sut, 3)
-check("HW P2 groove n_f", KEY, r"0.538 + 0.289$, so $n_f = 1.21$.", 1.21, n_gr2, 2)
-check("HW P2 answer groove n_f", KEY, r"$n_f = 1.21$; the shoulder has $n_f = 1.90$", 1.21, n_gr2, 2)
-check("HW P2 answer shoulder n_f", KEY, r"$n_f = 1.21$; the shoulder has $n_f = 1.90$", 1.90, n_sh2, 2)
-check("HW P2 groove sigma'_max (MPa)", KEY, r"\sqrt{114.6^2 + 181.9^2} = 215.0$ MPa", 215.0, math.hypot(va_gr, vm_gr), 1)
-check("HW P2 groove n_y", KEY, r"$n_y = 530/215.0 = 2.46$", 2.46, Sy / math.hypot(va_gr, vm_gr), 2)
-check("HW P2 one-line criterion 1/n_f", KEY, r"{630}\right] = 0.827$", 0.827,
-      1 / de_goodman_n(d, 18, 0, 0, T, 5.0, 3.0, Se, Sut), 3)
-second("HW P2 one-line criterion = von Mises route",
-       de_goodman_n(d, 18, 0, 0, T, 5.0, 3.0, Se, Sut), n_gr2)
-check("HW P2 moment ratio (percent)", KEY, "carries 40 percent", 40, 18 / 45 * 100, 0)
+check("HW P2 S_e at 24 mm (MPa)", HW, r"$S_e = 209$ MPa at 24 mm.", 209,
+      ka_machined(Sut) * kb(24) * 0.5 * Sut, 0)
+check("HW P2 M at the shoulder (N m)", KEY, r"(25\ \text{mm}) = 45.0$ N m at the", 45.0, M_sh, 1)
+check("HW P2 M at the groove (N m)", KEY, r"(40\ \text{mm}) = 30.0$ N m at the groove", 30.0, M_gr, 1)
+check("HW P2 K_f shoulder", KEY, r"$K_f = 1 + 0.80(1.63 - 1) = 1.504$", 1.504, Kf_s, 3)
+check("HW P2 K_fs shoulder", KEY, r"$K_{fs} = 1 + 0.84(1.34 - 1) = 1.286$", 1.286, Kfs_s, 3)
+check("HW P2 shoulder sigma_a (MPa)", KEY, r"{\pi(20\ \text{mm})^3} = 57.3$ MPa", 57.3, s_sh, 1)
+check("HW P2 shoulder tau_m (MPa)", KEY, r"{\pi(20\ \text{mm})^3} = 35.0$ MPa;", 35.0, tm_sh, 1)
+check("HW P2 shoulder sigma'_a (MPa)", KEY, r"$\sigma_a' = 1.504(57.3) = 86.2$ MPa", 86.2, va_sh, 1)
+check("HW P2 shoulder sigma'_m (MPa)", KEY, r"$\sigma_m' = \sqrt{3}(1.286)(35.0) = 78.0$ MPa", 78.0, vm_sh, 1)
+check("HW P2 shoulder term a", KEY, r"$1/n_f = 86.2/213 + 78.0/630 = 0.405 + 0.124$", 0.405, va_sh / Se20, 3)
+check("HW P2 shoulder term m", KEY, r"$1/n_f = 86.2/213 + 78.0/630 = 0.405 + 0.124$", 0.124, vm_sh / Sut, 3)
+check("HW P2 shoulder n_f", KEY, r"0.405 + 0.124$, so $n_f = 1.89$.", 1.89, n_sh2, 2)
+check("HW P2 groove sigma_a (MPa)", KEY, r"{\pi(24\ \text{mm})^3} = 22.10$ MPa", 22.10, s_gr, 2)
+check("HW P2 groove tau_m (MPa)", KEY, r"{\pi(24\ \text{mm})^3} = 20.26$ MPa;", 20.26, tm_gr, 2)
+check("HW P2 groove sigma'_a (MPa)", KEY, r"$\sigma_a' = 5.0(22.10) = 110.5$ MPa", 110.5, va_gr, 1)
+check("HW P2 groove sigma'_m (MPa)", KEY, r"$\sigma_m' = \sqrt{3}(3.0)(20.26) = 105.3$ MPa", 105.3, vm_gr, 1)
+check("HW P2 groove term a", KEY, r"$1/n_f = 110.5/209 + 105.3/630 = 0.529 + 0.167$", 0.529, va_gr / Se24, 3)
+check("HW P2 groove term m", KEY, r"$1/n_f = 110.5/209 + 105.3/630 = 0.529 + 0.167$", 0.167, vm_gr / Sut, 3)
+check("HW P2 groove n_f", KEY, r"0.529 + 0.167$, so $n_f = 1.44$.", 1.44, n_gr2, 2)
+check("HW P2 answer groove n_f", KEY, r"$n_f = 1.44$; the shoulder has $n_f = 1.89$", 1.44, n_gr2, 2)
+check("HW P2 answer shoulder n_f", KEY, r"$n_f = 1.44$; the shoulder has $n_f = 1.89$", 1.89, n_sh2, 2)
+check("HW P2 groove sigma'_max (MPa)", KEY, r"\sqrt{110.5^2 + 105.3^2} = 152.6$ MPa", 152.6, math.hypot(va_gr, vm_gr), 1)
+check("HW P2 groove n_y", KEY, r"$n_y = 530/152.6 = 3.47$", 3.47, Sy / math.hypot(va_gr, vm_gr), 2)
+one_line = 16 / (math.pi * 24 ** 3) * (2 * 5.0 * M_gr * 1e3 / Se24 + math.sqrt(3) * 3.0 * T * 1e3 / Sut)
+check("HW P2 one-line criterion 1/n_f", KEY, r"{630}\right] = 0.696$", 0.696, one_line, 3)
+second("HW P2 one-line criterion = von Mises route", 1 / one_line, n_gr2)
+second("HW P2 general one-line criterion = von Mises route",
+       de_goodman_n(24, M_gr, 0, 0, T, 5.0, 3.0, Se24, Sut), n_gr2)
+second("HW P2 groove moment is two thirds of the shoulder's", M_gr / M_sh, 2 / 3)
+second("HW P2 groove K_f more than three times the shoulder's", 5.0 / Kf_s > 3, True)
+second("HW P2 groove governs", n_gr2 < n_sh2, True)
 
 # ------------------------------------------- Homework 8, Problem 3
 Fr, arm, r, Kf, Kfs, Sut, Sy, nd = 5000, 0.070, 0.060, 2.14, 3.0, 690, 580, 2.0
@@ -422,7 +447,7 @@ check("HW P4 damage per weekend", KEY, r"= 0.00567 + 0.00371 = 0.00938$", 0.0093
 check("HW P4 weekends to 0.5", KEY, r"$0.5/0.00938 = 53.3$", 53.3, 0.5 / D8, 1)
 check("HW P4 answer weekends", KEY, "after **53 race weekends**", 53, math.floor(0.5 / D8), 0)
 check("HW P4 answer damage per weekend", KEY, "weekend is 0.00938", 0.00938, D8, 5)
-check("HW P4 Miner failure (weekends)", KEY, "predict failure after 107", 107, 1 / D8, 0)
+check("HW P4 Miner failure (weekends)", KEY, "predict failure after about 107", 107, 1 / D8, 0)
 check("HW P4 n_y", KEY, r"($n_y = 1.13$)", 1.13, Sy / 470, 2)
 check("HW P4 sum after 53", KEY, r"$53(0.00938) = 0.497$", 0.497, 53 * D8, 3)
 check("HW P4 sum after 54", KEY, "54 it is 0.507", 0.507, 54 * D8, 3)

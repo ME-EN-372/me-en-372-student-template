@@ -8,9 +8,9 @@ read Shigley [§6-17, p. 363][S6-17].
 
 From Week 8 you can draw the S-N line for a steel part between $10^3$ cycles,
 where the fatigue strength is $f S_{ut}$, and $10^6$ cycles, where it reaches
-$S_e$ ([§6-8, p. 316][S6-8]), and read the life $N$ at a fully reversed stress.
-From L23 you can turn a fluctuating stress into one fully reversed stress with
-the same Goodman damage. Every one of those checks assumed one load level
+$S_e$ ([§6-8, p. 316][S6-8]), read the life $N$ at a fully reversed stress,
+and place a fluctuating stress on the modified Goodman line
+([§6-12, p. 339][S6-12]). Every one of those checks assumed one load level
 repeated forever. A crane lifts full loads, light loads and an empty hook; a
 tractor plows steadily and then hits a rock. This lecture answers: **how long
 does a part last when the stress level changes from cycle to cycle?**
@@ -174,8 +174,9 @@ full-load lifts a year. What is the predicted life?
 
 ??? note "Answer"
     Damage per year $= 2500/17\,600 + 0.332 = 0.142 + 0.332 = 0.474$, so the
-    life is $1/0.474 = 2.11$ years. Halving the worst cycles does not halve
-    the damage, because the half-load lifts now dominate.
+    life is $1/0.474 = 2.11$ years. Halving the full-load lifts does not
+    halve the damage: the half-load lifts, which already did more of it, are
+    unchanged.
 
 **2.** In Example 1, lighter rigging lowers the half-load stress from 260 to
 230 MPa. What is the predicted life?

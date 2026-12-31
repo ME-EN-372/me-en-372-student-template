@@ -35,7 +35,7 @@ To **size** a new shaft the diameters, fillet radii and so $K_t$ and $k_b$
 are not known yet. Start from first-pass factors for typical features
 ([Table 7-1, p. 398][T7-1]), take $q = 1$, which is conservative, and guess
 $k_b$. Solve for $d$, recompute $k_b$ at that diameter, and repeat; then
-choose a standard size and check it with the real factors.
+choose a stock size and check it with the real factors.
 
 ## The equations
 
@@ -135,9 +135,10 @@ direction while it turns, and a steady torque $T = 300$ N m from the drive.
 Take the first-pass $K_f = 2.14$ and $K_{fs} = 3.0$ ([Table 7-1, p. 398][T7-1],
 $q = 1$). The shaft is machined from AISI 1040 cold-drawn steel,
 $S_{ut} = 590$ MPa and $S_y = 490$ MPa ([Table A-20, p. 1074][TA-20]), and
-must have $n_f = 2.0$ at 50 percent reliability.
+must have $n_f = 2.0$ at 50 percent reliability. The bar stock comes in 40,
+42, 45, 48 and 50 mm diameters.
 
-**Find.** The diameter at the keyseat, as a standard size.
+**Find.** The diameter at the keyseat, as one of the stock sizes.
 
 **Solution.**
 
@@ -150,10 +151,10 @@ must have $n_f = 2.0$ at 50 percent reliability.
 4. $d = \left[\dfrac{16(2.0)}{\pi}\left(\dfrac{856\,000}{190.9} + \dfrac{1\,558\,800}{590}\right)\right]^{1/3} = 41.7$ mm.
 5. Repeat with $k_b = (41.7/7.62)^{-0.107} = 0.834$: $S_e = 187.2$ MPa and
    $d = 41.9$ mm. A third pass changes nothing in the first decimal.
-6. Choose **$d = 42$ mm**. Check it: $k_b = 0.833$, $S_e = 187.1$ MPa, and
-   the criterion gives $n_f = 2.02$. First cycle: $\sigma_a' = 58.8$ MPa,
-   $\sigma_m' = 107.2$ MPa, $\sigma_{max}' = 122.3$ MPa and
-   $n_y = 490/122.3 = 4.01$.
+6. Choose **$d = 42$ mm**, the smallest stock size above 41.9 mm. Check it:
+   $k_b = 0.833$, $S_e = 187.1$ MPa, and the criterion gives $n_f = 2.02$.
+   First cycle: $\sigma_a' = 58.8$ MPa, $\sigma_m' = 107.2$ MPa,
+   $\sigma_{max}' = 122.3$ MPa and $n_y = 490/122.3 = 4.01$.
 7. **Result: 42 mm at the keyseat**, with $n_f = 2.02$. With a real keyseat
    drawing, $K_f$ comes from its own fillet radius, and the bearing seats on
    either side can step down to 40 mm.
@@ -177,7 +178,7 @@ or smaller?
 ??? note "Answer"
     Larger. The torque moves from the midrange term, divided by $S_{ut}$, to
     the alternating term, divided by $S_e$, which is about a third of
-    $S_{ut}$. Repeating the sizing gives $d = 46.1$ mm, so the next standard
+    $S_{ut}$. Repeating the sizing gives $d = 46.1$ mm, so the next stock
     size, 48 mm.
 
 **3.** Why does the sizing equation need a guess and a repeat, and why does it
