@@ -26,11 +26,12 @@ are in `labs/geometry/` of your course repository.
 [§3-13, p. 136][S3-13], the $K_t$ charts in [Table A-15, p. 1060][TA-15], and
 mesh refinement in [§19-4, p. 982][S19-4].
 
-## Hand calculations (in your README)
+## Hand calculations (for sentence 1)
 
 The rod is $D = 24$ mm in diameter and 150 mm long, with a semicircular groove
 of radius $r = 2$ mm at mid-length that leaves a root diameter $d = 20$ mm. A
-force $F = 10$ kN pulls it along its axis. Symbols follow the
+force $F = 10$ kN pulls it along its axis. The material is Ansys's default
+structural steel; $K_t$ does not depend on it. Symbols follow the
 [notation page](../../course/notation.md).
 
 - **H-1.** The nominal stress on the net section, at the groove root:
@@ -53,8 +54,8 @@ force $F = 10$ kN pulls it along its axis. Symbols follow the
    face only.** The refinement chases the peak of the result it is attached
    to. Left on the whole body, it can chase the edge of the fixed face, where
    the support stops the bar from narrowing as it stretches.
-4. **Attach a Convergence object to that result: the maximum, an allowable
-   change of 2 percent, and up to five refinement loops.** Ansys refines the
+4. **Attach a Convergence object to that result (the maximum, an allowable
+   change of 2 percent) and allow up to five refinement loops.** Ansys refines the
    mesh and solves again until two successive peaks differ by less than the
    allowable change, and it draws the history of every loop.
 5. **Capture the Convergence History (Screenshot 1) and the stress contour at
@@ -63,8 +64,9 @@ force $F = 10$ kN pulls it along its axis. Symbols follow the
 6. **Divide the settled peak by $\sigma_0$ and compare the result with your
    chart reading.** $K_t$ is a ratio, so neither the load nor the material
    changes it.
-7. **Import the perpendicular beams, fix the bottom face of the upright, and
-   load the free end of the arm with 1,000 N along the arm.** The force has to
+7. **Import the perpendicular beams into a second analysis system, fix the
+   bottom face of the upright, and load the free end of the arm with 1,000 N
+   along the arm, in either direction.** The force has to
    turn the corner into the upright, which carries it to the base in shear
    and bending, so the sharp inside corner where the arm meets the upright is
    loaded.
@@ -86,6 +88,9 @@ defend it in sentence 3 of your README. Use these criteria:
   last change is below your criterion. You may keep 2 percent or tighten it
   (to 1 percent, for example, with more loops) and report whether the peak
   moved.
+- **Not met is not settled.** If the loops run out with the last change still
+  above your criterion, allow more loops or refine at the groove and solve
+  again before you read a number.
 - **Read where the refinement happened.** The number comes from the result the
   loop refined, and Screenshot 2 shows it at the groove root. A maximum from a
   result on the whole body, or from a place the loop did not refine, is not
@@ -105,16 +110,19 @@ the reasons.
 The deliverable is not a report. Each partner fills in
 [`labs/lab-05/README.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/lab-05/README.md)
 in their own course repository (the link opens the student template's copy,
-with a heading for each screenshot and blanks for the first two sentences)
+with a heading for each screenshot and blanks for the first two sentences;
+write sentence 3 below them)
 and submits the link to their `labs/lab-05/` folder. It is due in the week after
 the lab; the day and time are listed on the [Week 6 page](../week-06/index.md).
 The README contains:
 
 - **Screenshot 1:** the notched rod's Convergence History, chart and table.
-- **Screenshot 2:** the notched rod's stress contour, the whole rod in frame,
+- **Screenshot 2:** the notched rod's stress contour on the groove face, the
+  whole rod in frame so the groove's place on it shows,
   the legend readable.
 - **Screenshot 3:** the perpendicular beams' Convergence History.
-- **Sentence 1:** your settled peak, your $K_t$, your chart reading and the
+- **Sentence 1:** your settled peak, $\sigma_0$, your $K_t$, your chart reading
+  (and how you read between the curves) and the
   percent difference, computed as in the
   [lab report format](../../labs/lab-writeup-rubric.md#the-percent-difference).
 - **Sentence 2:** why the corner's peak never settles, and what a real part
