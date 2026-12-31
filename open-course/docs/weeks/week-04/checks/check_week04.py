@@ -319,6 +319,7 @@ check("L10 Ex1 result tau_max (MPa)", L10, r"$\tau_{\max} = 65.4$ MPa**, with th
 check("L10 Ex1 figure element (MPa)", L10, "sigma_x = 39.9 MPa, sigma_y = 100.9 MPa, tau_xy = 25.0 MPa, and sigma_z = -21.0 MPa", 25.0, tb, 1)
 check("L10 Ex1 figure in-plane circle (MPa)", L10, "The in-plane circle runs from 31.0 to 109.8 MPa", 31.0, pr[1], 1)
 check("L10 Ex1 figure largest circle (MPa)", L10, "whose top gives tau_max = 65.4 MPa", 65.4, tmax, 1)
+ACT = dict(sx=sx, sy=sy, tb=tb, C=C, R=R, pr=list(pr), tmax=tmax)  # for the L10 deck
 ev = sorted(np.linalg.eigvalsh(S), reverse=True)
 second("L10 Ex1 eigvalsh sigma_1", ev[0], pr[0], 1e-9)
 second("L10 Ex1 eigvalsh sigma_2", ev[1], pr[1], 1e-9)
@@ -396,15 +397,25 @@ check("L10 Q2 sigma_x (MPa)", L10, r"$M = (6000)(40) = 240$ N m, so $\sigma_x = 
 check("L10 Q2 half sigma (MPa)", L10, r"$R = \sqrt{78.2^2 + 68.4^2} = 103.9$ MPa", 78.2, sxs / 2, 1)
 check("L10 Q2 R (MPa)", L10, r"$R = \sqrt{78.2^2 + 68.4^2} = 103.9$ MPa", 103.9, Rs, 1)
 check("L10 Q2 increase (percent)", L10, "23 percent more than before", 23, (Rs / (tT + tV) - 1) * 100, 0)
-# check yourself 3: press-fit point
-Cp, Rp = 50.0, math.hypot(30.0, 30.0)
-pr = sorted([Cp + Rp, Cp - Rp, -40.0], reverse=True)
-check("L10 Q3 C (MPa)", L10, r"$C = 50$ MPa and $R = \sqrt{30^2 + 30^2} = 42.4$ MPa", 50, (80 + 20) / 2, 0)
-check("L10 Q3 R (MPa)", L10, r"$C = 50$ MPa and $R = \sqrt{30^2 + 30^2} = 42.4$ MPa", 42.4, Rp, 1)
-check("L10 Q3 sigma_1 (MPa)", L10, "92.4 and 7.6 MPa", 92.4, pr[0], 1)
-check("L10 Q3 sigma_2 (MPa)", L10, "92.4 and 7.6 MPa", 7.6, pr[1], 1)
-check("L10 Q3 tau_max (MPa)", L10, r"$\tau_{\max} = (92.4 + 40)/2 = 66.2$ MPa", 66.2, (pr[0] - pr[2]) / 2, 1)
-second("L10 Q3 eigenvalues", eig(80.0, 20.0, 30.0, -40.0)[0], pr[0], 1e-9)
+# check yourself 3: a point inside a press-fitted hub, with shear on every face
+S3 = np.array([[80.0, 30.0, 0.0], [30.0, 20.0, 20.0], [0.0, 20.0, -40.0]])
+I1q, I3q = np.trace(S3), np.linalg.det(S3)
+I2q = 80 * 20 + 20 * (-40) + (-40) * 80 - 30 ** 2 - 20 ** 2 - 0 ** 2
+pr3 = sorted(np.linalg.eigvalsh(S3), reverse=True)
+check("L10 Q3 I_1 (MPa)", L10, r"$I_1 = 80 + 20 - 40 = 60$ MPa", 60, I1q, 0)
+check("L10 Q3 I_2 (MPa^2)", L10, r"30^2 - 20^2 = -3700$ MPa", -3700, I2q, 0)
+check("L10 Q3 I_3 (MPa^3)", L10, r"$I_3 = \det \boldsymbol{\sigma} = -60\,000$ MPa", -60000, I3q, 0)
+check("L10 Q3 sigma_1 (MPa)", L10, r"$\sigma_1 = 92.9$ MPa, $\sigma_2 = 13.8$ MPa and $\sigma_3 = -46.7$ MPa", 92.9, pr3[0], 1)
+check("L10 Q3 sigma_2 (MPa)", L10, r"$\sigma_1 = 92.9$ MPa, $\sigma_2 = 13.8$ MPa and $\sigma_3 = -46.7$ MPa", 13.8, pr3[1], 1)
+check("L10 Q3 sigma_3 (MPa)", L10, r"$\sigma_1 = 92.9$ MPa, $\sigma_2 = 13.8$ MPa and $\sigma_3 = -46.7$ MPa", -46.7, pr3[2], 1)
+check("L10 Q3 tau_max (MPa)", L10, r"so $\tau_{\max} = (92.9 + 46.7)/2 = 69.8$ MPa", 69.8, (pr3[0] - pr3[2]) / 2, 1)
+check("L10 Q3 sum of roots (MPa)", L10, r"$92.9 + 13.8 - 46.7 = 60.0$ MPa $= I_1$", 60.0, sum(pr3), 1)
+pr0 = eig(80.0, 20.0, 30.0, -40.0)
+check("L10 Q3 without tau_yz (MPa)", L10, "66.2 MPa.", 66.2, (pr0[0] - pr0[2]) / 2, 1)
+roots = sorted(np.roots([1.0, -I1q, I2q, -I3q]).real, reverse=True)
+second("L10 Q3 cubic root 1 = eigenvalue", roots[0], pr3[0], 1e-6)
+second("L10 Q3 cubic root 3 = eigenvalue", roots[2], pr3[2], 1e-6)
+second("L10 Q3 I_2 from the eigenvalues", pr3[0] * pr3[1] + pr3[1] * pr3[2] + pr3[2] * pr3[0], I2q, 1e-6)
 
 # ============================================ Homework 3, problem 1
 d, Tn, a, s = 18.0, 140e3, 200.0, 200.0
@@ -469,6 +480,8 @@ check("HW P2 most compressive (MPa)", KEY, r"$3\sigma_B - \sigma_A = -153.9$ MPa
 check("HW P2 answer peak (MPa)", KEY, "**171.5 MPa**", 171.5, pk, 1)
 check("HW P2 answer angle (deg)", KEY, "**131.9° from the shaft's axis**", 131.9, ph + 90, 1)
 check("HW P2 answer sigma_A angle (deg)", KEY, "is at 41.9°)", 41.9, ph, 1)
+check("HW P2 answer, the same diameter (deg)", KEY, "$-48.1°$ names the same diameter", -48.1, ph + 90 - 180, 1)
+check("HW P2 step 5, the same diameter (deg)", KEY, r"$131.9° - 180° = -48.1°$", -48.1, ph + 90 - 180, 1)
 check("HW P2 answer ratio", KEY, r"That is **3.80 times** the plain shaft's $\sigma_1 = 45.1$ MPa.", 3.80, pk / sA, 2)
 check("HW P2 answer sigma_1 (MPa)", KEY, r"That is **3.80 times** the plain shaft's $\sigma_1 = 45.1$ MPa.", 45.1, sA, 1)
 rm, tw = (do + di) / 4, (do - di) / 2
@@ -595,6 +608,17 @@ for b in blocks:
 D8 = "slides/l8-combined-loading-critical-point-pre-class.html"
 D9 = "slides/l9-combined-loading-worked-pre-class.html"
 D10 = "slides/l10-stub-shaft-3d-stress-pre-class.html"
+# the pressurized-bore slide, from the L10 page's Example 1
+check("D10 bore sigma_x (MPa)", D10, r"At A the wall carries \(\sigma_x = 39.9\) MPa", 39.9, ACT["sx"], 1)
+check("D10 bore sigma_y (MPa)", D10, r"\(\sigma_y = 100.9\) MPa around it", 100.9, ACT["sy"], 1)
+check("D10 bore tau_xy (MPa)", D10, r"\(\tau_{xy} = 25.0\) MPa from the torque", 25.0, ACT["tb"], 1)
+check("D10 bore C + R (MPa)", D10, r"\(C \pm R\) gives 109.8 and 31.0 MPa", 109.8, ACT["C"] + ACT["R"], 1)
+check("D10 bore C - R (MPa)", D10, r"\(C \pm R\) gives 109.8 and 31.0 MPa", 31.0, ACT["C"] - ACT["R"], 1)
+check("D10 bore oil pressure (MPa)", D10, "The oil at A is at 21 MPa", 21, -ACT["pr"][2], 0)
+check("D10 bore sigma_3 (MPa)", D10, r"\(-21.0\) MPa: the oil pushes on the surface", -21.0, ACT["pr"][2], 1)
+check("D10 bore tau_max (MPa)", D10, r"\tau_{\max} = \dfrac{109.8 - (-21.0)}{2} = 65.4", 65.4, ACT["tmax"], 1)
+check("D10 bore free-surface tau_max (MPa)", D10, r"\(109.8/2 = 54.9\) MPa, 16 percent low", 54.9, ACT["pr"][0] / 2, 1)
+check("D10 bore free-surface error (percent)", D10, r"\(109.8/2 = 54.9\) MPa, 16 percent low", 16, (1 - ACT["pr"][0] / 2 / ACT["tmax"]) * 100, 0)
 
 # L8 deck: go-kart axle, d = 25 mm, F = 1.0 kN at a = 150 mm, T = 100 N m
 d, F, a, T = 25.0, 1000.0, 150.0, 100e3

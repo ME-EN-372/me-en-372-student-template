@@ -291,12 +291,14 @@ def mixer_shaft():
     save_cad(parts, "l9-ex1-mixer-shaft")
 
     def ann(ax):
-        force(ax, (30, 34, 21.5), (0, -30, 0), r"$F_t = 300$ N")
+        # the teeth mesh at the near side of the gear, so the tangential
+        # force points down there, and the radial force (L9 deck) is sideways
+        force(ax, (30, -20, 62), (0, 0, -60), r"$F_t = 300$ N", at=0.3)
         dim(ax, (0, -30, -34), (30, -30, -34), "30 mm", tick=(0, 0, 3))
         leader(ax, (-50, -10, 0), (-80, -40, -45), "bearing 1", ha="right")
         leader(ax, (0, 0, 13), (-6, -20, 40), "bearing 2", ha="right")
         leader(ax, (34, 0, -16), (70, 0, -40), "gear,\npitch radius 20 mm", va="top")
-        return np.array([-150, -45, -60]), np.array([200, 45, 45])
+        return np.array([-150, -45, -60]), np.array([200, 45, 66])
 
     render(parts, "l9-ex1-mixer-shaft", elev=16, azim=-58, annotate=ann,
            size=(8.5, 4.6), max_edge=4.0, tol=0.15)

@@ -31,11 +31,11 @@ three Mohr's circles drawn between them give the largest shear
 At an unloaded surface one row and one column of the matrix are zero, so one
 principal stress is zero and the other two are $C \pm R$ from the in-plane
 circle: exactly the Lecture 8 procedure, and Example 2 below is such a point.
-At a surface under pressure (the bore of Example 1) and inside a part (in a hub
-pressed onto a shaft, Check yourself 3) the third normal stress is not zero. If
-that direction still carries no shear, its normal stress is a principal stress
-and the in-plane circle gives the other two; if every direction carries shear,
-only the cubic below gives them (Homework 3 Problem 4).
+At a surface under pressure (the bore of Example 1) the third normal stress is
+not zero, but that direction still carries no shear, so its normal stress is a
+principal stress and the in-plane circle gives the other two. Inside a part
+every direction can carry shear, and then only the cubic below gives them
+(Check yourself 3 and Homework 3 Problem 4).
 
 ## The equations
 
@@ -299,15 +299,22 @@ shear stress?
     $\tau_{\max} = 103.9$ MPa, 23 percent more than before the spacer.
 
 **3.** Inside a hub pressed onto a shaft, a point carries $\sigma_x = 80$ MPa,
-$\sigma_y = 20$ MPa, $\sigma_z = -40$ MPa and $\tau_{xy} = 30$ MPa, with no
-shear on the $z$ planes. Find the principal stresses and $\tau_{\max}$.
+$\sigma_y = 20$ MPa, $\sigma_z = -40$ MPa, $\tau_{xy} = 30$ MPa and
+$\tau_{yz} = 20$ MPa, with $\tau_{zx} = 0$. Find the principal stresses and
+$\tau_{\max}$.
 
 ??? note "Answer"
-    $z$ carries no shear, so $\sigma_z = -40$ MPa is principal. In the
-    $x$-$y$ plane, $C = 50$ MPa and $R = \sqrt{30^2 + 30^2} = 42.4$ MPa, giving
-    92.4 and 7.6 MPa. Ranked: $\sigma_1 = 92.4$ MPa, $\sigma_2 = 7.6$ MPa,
-    $\sigma_3 = -40$ MPa, and $\tau_{\max} = (92.4 + 40)/2 = 66.2$ MPa,
-    larger than the in-plane 42.4 MPa.
+    No direction is free of shear, so the cubic does not factor. The
+    invariants are $I_1 = 80 + 20 - 40 = 60$ MPa,
+    $I_2 = (80)(20) + (20)(-40) + (-40)(80) - 30^2 - 20^2 = -3700$ MPa² and
+    $I_3 = \det \boldsymbol{\sigma} = -60\,000$ MPa³. The roots of
+    $\lambda^3 - 60\lambda^2 - 3700\lambda + 60\,000 = 0$, found as the
+    eigenvalues of the matrix with `numpy.linalg.eigvalsh`, are
+    $\sigma_1 = 92.9$ MPa, $\sigma_2 = 13.8$ MPa and $\sigma_3 = -46.7$ MPa,
+    so $\tau_{\max} = (92.9 + 46.7)/2 = 69.8$ MPa. Check:
+    $92.9 + 13.8 - 46.7 = 60.0$ MPa $= I_1$. Without the $\tau_{yz}$,
+    $\sigma_z = -40$ MPa would be principal and $\tau_{\max}$ would be
+    66.2 MPa.
 
 ## Equation summary
 

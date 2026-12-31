@@ -163,7 +163,7 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="Loads at the housing face">
-  <h2>The housing face carries the largest bending moment, 480 N·m, with the same shear, pull and torque as every other section</h2>
+  <h2>Treated as a cantilever, the stub has its largest bending moment at the housing face</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -250,15 +250,15 @@ a{color:inherit}
       <div class="q"><p><b>Q:</b> What stress acts on the \(z\) face, the shaft's own surface?</p></div>
       <div class="frag a" data-step="1"><p>None: \(\sigma_z = \tau_{zx} = \tau_{zy} = 0\). A face with no shear on it is a principal plane, and its normal stress, zero, is a principal stress. Plane stress is still three dimensional.</p></div>
       <div class="frag eqblock" data-step="2">
-        <p class="lead">The principal stresses are the three roots of a cubic:</p>
-        <div class="eq small" style="font-size:16px">\(\begin{aligned}\sigma^3 &amp;- (\sigma_x + \sigma_y + \sigma_z)\sigma^2 + (\sigma_x\sigma_y + \sigma_x\sigma_z + \sigma_y\sigma_z - \tau_{xy}^2 - \tau_{yz}^2 - \tau_{zx}^2)\sigma\\ &amp;- (\sigma_x\sigma_y\sigma_z + 2\tau_{xy}\tau_{yz}\tau_{zx} - \sigma_x\tau_{yz}^2 - \sigma_y\tau_{zx}^2 - \sigma_z\tau_{xy}^2) = 0\end{aligned}\)</div>
-        <p class="gloss">Its roots are the eigenvalues of the stress tensor, the 3 by 3 matrix of the six stress components. At A the matrix has \(\sigma_x = 192.4\) and \(\tau_{xy} = 28.3\) MPa and zeros elsewhere.</p>
+        <p class="lead">The principal stresses \(\lambda\) are the three roots of a cubic:</p>
+        <div class="eq">\(\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0\)</div>
+        <p class="gloss">\(I_1 = \sigma_x + \sigma_y + \sigma_z\), \(I_2 = \sigma_x\sigma_y + \sigma_y\sigma_z + \sigma_z\sigma_x - \tau_{xy}^2 - \tau_{yz}^2 - \tau_{zx}^2\) and \(I_3\), the determinant of the stress tensor: the stress invariants, the same whichever axes are chosen. The roots are the eigenvalues of the stress tensor, the 3 by 3 matrix of the six stress components. At A the matrix has \(\sigma_x = 192.4\) and \(\tau_{xy} = 28.3\) MPa and zeros elsewhere.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a></p>
       </div>
       <div class="frag eqblock" data-step="3">
         <p class="lead">At A, \(\sigma_y = \sigma_z = \tau_{yz} = \tau_{zx} = 0\), and it factors:</p>
-        <div class="eq small">\(\sigma\,(\sigma^2 - \sigma_x\sigma - \tau_{xy}^2) = 0\)</div>
-        <p class="gloss">One root is \(\sigma = 0\), the free surface. The quadratic is Mohr's circle for the \(x\)-\(y\) plane.</p>
+        <div class="eq small">\(\lambda\,(\lambda^2 - \sigma_x\lambda - \tau_{xy}^2) = 0\)</div>
+        <p class="gloss">One root is \(\lambda = 0\), the free surface. The quadratic is Mohr's circle for the \(x\)-\(y\) plane.</p>
       </div>
     </div>
   </div>
@@ -280,7 +280,7 @@ a{color:inherit}
         <div class="eq">\(\sigma_A, \sigma_B = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
         <div class="eq small">\(= 96.2 \pm \sqrt{96.2^2 + 28.3^2} = 96.2 \pm 100.3\)</div>
         <div class="eq small">\(= 196.5,\ -4.1\ \text{MPa}\)</div>
-        <p class="gloss">\(\sigma_A\), \(\sigma_B\): the two in-plane principal stresses. Eq. (3-14) calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked. \(C = 96.2\) MPa and \(R = 100.3\) MPa.</p>
+        <p class="gloss">\(\sigma_A\), \(\sigma_B\): the two in-plane principal stresses. Eq. (3-14) calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked. The subscripts name the two stresses, not the points A and B. \(C = 96.2\) MPa and \(R = 100.3\) MPa.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a></p>
       </div>
       <div class="frag card" data-step="2"><p>The two in-plane principal stresses straddle zero: one tension, one slight compression. The free surface's zero falls between them.</p></div>
@@ -317,7 +317,7 @@ a{color:inherit}
 
 <!-- 9 -->
 <section class="slide" data-menu="When the zero matters">
-  <h2>When both in-plane principal stresses are tension, the zero sets the largest circle</h2>
+  <h2>This free-surface point has two tensile in-plane principal stresses, 80 and 30 MPa</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -330,6 +330,27 @@ a{color:inherit}
       <div class="frag a" data-step="1"><p>40 MPa, not 25. Ranked, the principal stresses are 80, 30 and 0, so the largest circle runs from 0 to 80: \(\tau_{\max} = (80 - 0)/2 = 40\) MPa.</p></div>
       <div class="frag card amber" data-step="1"><p>Leaving out the third circle understates the largest shear whenever both in-plane principal stresses have the same sign. Pressurized walls, like the air tank of L8, are the usual case.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/10/6[data-uuid-d2a446c3cb834e8dba0047b0fe1dc00f]">Shigley Figure 3-16, p. 111</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9b -->
+<section class="slide" data-menu="A surface under pressure">
+  <h2>The bore of a hydraulic barrel is a surface, but the oil presses on it</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l10-ex1-actuator.png"
+        alt="Model of a helical hydraulic rotary actuator with a quarter of its barrel cut away: the steel barrel, 105 mm outside with an 85 mm bore, bolted to the frame by a foot; a dot marks point A on the bore; labels give the oil pressure, 21 MPa, and the torque, 4.0 kN m"></div>
+      <p class="credit">Computer-aided design (CAD) model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>At A the wall carries \(\sigma_x = 39.9\) MPa along the barrel, \(\sigma_y = 100.9\) MPa around it and \(\tau_{xy} = 25.0\) MPa from the torque. In that plane, \(C \pm R\) gives 109.8 and 31.0 MPa.</p></div>
+      <div class="q"><p><b>Q:</b> The oil at A is at 21 MPa. What is the third principal stress there, and does it change the largest shear?</p></div>
+      <div class="frag a" data-step="1"><p>\(-21.0\) MPa: the oil pushes on the surface and puts no shear on it. That is the smallest of the three, so the largest circle runs from it to 109.8 MPa.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\tau_{\max} = \dfrac{109.8 - (-21.0)}{2} = 65.4\ \text{MPa}\)</div>
+        <p class="gloss">Taking the bore as a free surface would give \(109.8/2 = 54.9\) MPa, 16 percent low. The L10 page works this barrel in full as its Example 1.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -507,8 +528,8 @@ a{color:inherit}
       <p class="mini">A solid round shaft. At the top, point A: both terms of \(\sigma_x\) and the torsion term alone. On the neutral axis, point B: \(F_a/A\) and both terms of \(\tau_{xy}\). Away from shoulders, holes and the load points.</p>
     </div>
     <div class="card violet">
-      <div class="eq" style="font-size:21px">\(\sigma\,(\sigma^2 - \sigma_x\sigma - \tau_{xy}^2) = 0\)</div>
-      <p class="mini">The cubic of Section 3-7 at a free-surface point: one root is the zero, the other two are the in-plane principal stresses of Eq. (3-14). With shear on the third face, solve the full cubic.</p>
+      <div class="eq" style="font-size:21px">\(\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0\)</div>
+      <p class="mini">The cubic of Section 3-7, with the invariants \(I_1\), \(I_2\), \(I_3\). When the third face carries no shear, its normal stress is a root: zero at a free surface, \(-p\) at a bore under pressure \(p\); the other two come from Eq. (3-14). With shear on the third face, solve the full cubic, for example with <code>numpy.linalg.eigvalsh</code>.</p>
     </div>
     <div class="card green">
       <div class="eq" style="font-size:21px">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>

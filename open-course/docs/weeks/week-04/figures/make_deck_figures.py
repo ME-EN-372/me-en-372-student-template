@@ -41,7 +41,7 @@ plt.rcParams.update({
 COPIES = [
     "l8-ex1-gokart-axle.png", "l8-section-map.png", "l8-ex2-air-tank.png",
     "l9-ex1-mixer-shaft.png", "l9-ex2-pump-shaft.png", "l9-ex2-pump-mohr.png",
-    "l10-ex1-robot-wrist.png", "l10-ex2-sprocket.png",
+    "l10-ex1-robot-wrist.png", "l10-ex1-actuator.png", "l10-ex2-sprocket.png",
     "l10-ex2-sprocket-mohr.png",
 ]
 
@@ -350,6 +350,64 @@ def l10_wrist_moment():
         save(fig, f"l10-deck-wrist-moment-step{step}.png")
 
 
+def l10_trap_frames():
+    """L10, the free-surface trap: in-plane principal stresses of 80 and
+    30 MPa, both tension. Step 1 is the in-plane circle alone, whose top is
+    at 25 MPa; step 2 adds the free surface's zero, the small circle on 0
+    and 30 and the largest circle on 0 and 80, whose top is tau_max = 40 MPa.
+    Labels only. Both frames share one fixed canvas, so the second covers
+    the first."""
+    sa, sb, s0 = 80.0, 30.0, 0.0
+    c_in, r_in = (sa + sb) / 2, (sa - sb) / 2
+    c_big, r_big = (sa + s0) / 2, (sa - s0) / 2
+    c_small, r_small = (sb + s0) / 2, (sb - s0) / 2
+    th = [2 * math.pi * k / 400 for k in range(401)]
+
+    def frame(step):
+        fig, ax = plt.subplots(figsize=(7.2, 6.55), dpi=160)
+        ax.set_xlim(-14, 100)
+        ax.set_ylim(-48, 52)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        fig.subplots_adjust(0, 0, 1, 1)
+        mohr_axes(ax, -10, 96, 46)
+        ax.text(1.5, 46, r"$\tau^{\mathrm{cw}}$", ha="left", va="top",
+                color=NAVY, fontsize=11)
+        ax.text(1.5, -46, r"$\tau^{\mathrm{ccw}}$", ha="left", va="bottom",
+                color=NAVY, fontsize=11)
+        ax.plot([c_in + r_in * math.cos(t) for t in th],
+                [r_in * math.sin(t) for t in th], color=BLUE, lw=1.8)
+        for v in (sb, sa):
+            ax.plot(v, 0, "o", color=BLUE, ms=5, zorder=5)
+        ax.text(sb + 1.5, 1.5, "30", ha="left", va="bottom", color=BLUE,
+                fontsize=12)
+        ax.text(sa + 1.5, 1.5, "80", ha="left", va="bottom", color=BLUE,
+                fontsize=12)
+        ax.plot(c_in, r_in, "o", color=BLUE, ms=5, zorder=5)
+        ax.text(c_in, r_in + 1.5, "25", ha="center", va="bottom", color=BLUE,
+                fontsize=12)
+        if step == 2:
+            ax.plot([c_small + r_small * math.cos(t) for t in th],
+                    [r_small * math.sin(t) for t in th], color=GRAY, lw=1.3,
+                    ls=(0, (5, 3)))
+            ax.plot([c_big + r_big * math.cos(t) for t in th],
+                    [r_big * math.sin(t) for t in th], color=VIOLET, lw=1.8)
+            ax.plot(s0, 0, "o", color=NAVY, ms=6, zorder=6)
+            ax.text(-1.5, -1.5, "0", ha="right", va="top", color=NAVY,
+                    fontsize=12)
+            ax.plot(c_big, r_big, "o", color=VIOLET, ms=5, zorder=5)
+            ax.text(c_big + 1.5, r_big + 1.2, r"$\tau_{\max} = 40$",
+                    ha="left", va="bottom", color=VIOLET, fontsize=12)
+        fig.savefig(ASSETS / f"l10-deck-trap-step{step}.png", dpi=160,
+                    facecolor="white")
+        plt.close(fig)
+        print(f"wrote l10-deck-trap-step{step}.png")
+
+    frame(1)
+    frame(2)
+    return r_in, r_big
+
+
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     for name in COPIES:
@@ -360,6 +418,7 @@ def main():
     l9_mixer_cut()
     l9_slips()
     l10_wrist_moment()
+    l10_trap_frames()
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ meetings:
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L8, L9 and L10 presentations", required: true}
   - {day: Wed, time: "17:00", item: "Lab 3 report", page: ../week-03/lab-3.md, required: true}
-  - {day: Thu, time: "17:00", item: "Lab 4 submission", page: lab-4.md, required: true}
+  - {day: Fri, time: "17:00", item: "Lab 4 submission", page: lab-4.md, required: true}
   - {day: Fri, time: "17:00", item: "Homework 3", page: homework-3.md, required: true}
 ---
 

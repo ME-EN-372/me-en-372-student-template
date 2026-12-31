@@ -83,7 +83,9 @@ $122.3 + 122.3\cos 45° + 122.3\sin 45° = 295.2$ MPa as well.
 **Answer:** a crack will start at the two ends of the hole's diameter that
 lies at **131.9° from the shaft's axis** (perpendicular to $\sigma_A$, which
 is at 41.9°), where the edge carries **171.5 MPa** of tension, tangent to the
-edge. That is **3.80 times** the plain shaft's $\sigma_1 = 45.1$ MPa.
+edge. That is **3.80 times** the plain shaft's $\sigma_1 = 45.1$ MPa. Both
+angles are measured counterclockwise from the axis, as seen from outside the
+shaft; $-48.1°$ names the same diameter and is equally right.
 
 **Assumptions.**
 
@@ -110,12 +112,13 @@ edge. That is **3.80 times** the plain shaft's $\sigma_1 = 45.1$ MPa.
    in-plane principal stresses are $\sigma_A = 45.10$ MPa and
    $\sigma_B = -36.26$ MPa.
 4. $\tan 2\phi_p = \dfrac{2(40.44)}{8.84} = 9.15$, so $\phi_p = 41.9°$
-   counterclockwise from the axis to $\sigma_A$
+   counterclockwise, seen from outside the shaft, from the axis to $\sigma_A$
    ([Eq. (3-13), p. 104][E3-13]). [Eq. (3-8), p. 103][E3-8] at 41.9°
    returns 45.10 MPa, so this is the $\sigma_A$ direction.
 5. Peak: $3\sigma_A - \sigma_B = 3(45.10) - (-36.26) = 171.5\ \text{MPa}$,
    pointing along $\sigma_A$, at the ends of the diameter perpendicular to
-   it: $41.9° + 90° = 131.9°$ from the axis, on both sides of the hole.
+   it: $41.9° + 90° = 131.9°$ from the axis, on both sides of the hole. The
+   same diameter is at $131.9° - 180° = -48.1°$.
 6. In the plain shaft the free surface adds a zero, so $\sigma_1 = 45.10$ MPa
    and the ratio is $171.5/45.10 = 3.80$.
 7. The most compressive edge stress, $3\sigma_B - \sigma_A = -153.9$ MPa,
@@ -143,7 +146,7 @@ $r = 18$ to 20 mm gives the 40.4 MPa used above.
 | $\sigma_x = 8.84$ MPa and $\tau_{xy} = 40.44$ MPa at the outside surface, with $A$ and $J$ | 6 |
 | $\sigma_A = 45.10$ MPa, $\sigma_B = -36.26$ MPa and $\phi_p = 41.9°$ | 6 |
 | Peak $3\sigma_A - \sigma_B = 171.5$ MPa | 5 |
-| Where: tangent to the edge, at 131.9° from the axis | 4 |
+| Where: tangent to the edge, at 131.9° from the axis (or $-48.1°$, the same diameter) | 4 |
 | Ratio 3.80 to the plain shaft's $\sigma_1$ | 4 |
 
 ## Problem 3 (35 points)

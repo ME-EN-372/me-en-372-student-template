@@ -151,11 +151,11 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l9-ex1-mixer-shaft.png"
-        alt="CAD model of a small gearbox: a 10 millimeter steel shaft in two ball bearings, bearing 1 and bearing 2, in a U-shaped housing, with a spur gear 30 millimeters outboard of bearing 2 and an arrow for the 300 newton tangential force at the mesh"></div>
+        alt="CAD model of a small gearbox: a 10 millimeter steel shaft in two ball bearings, bearing 1 and bearing 2, in a U-shaped housing, with a spur gear 30 millimeters outboard of bearing 2 and an arrow for the 300 newton tangential force, pointing down at the side of the gear where the teeth mesh"></div>
       <p class="credit">Computer-aided design (CAD) model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>The output shaft of a stand mixer's gearbox runs in two bearings, with the drive gear overhung past bearing 2. The mating gear pushes on its teeth with 300 N at full load.</p></div>
+      <div class="card"><p>The output shaft of a stand mixer's gearbox runs in two bearings, with the drive gear overhung past bearing 2. The mating gear meshes at the side of the gear and pushes its teeth down with 300 N at full load.</p></div>
       <div class="q"><p><b>Q:</b> 300 N is about the weight of a 30 kg bag. In a 10 mm steel shaft, is the largest stress well under 100 MPa, about 100 MPa, or well over? Pick one before advancing.</p></div>
       <div class="frag a"><p>About 100 MPa: 100.9 MPa, with the gear 30 mm past bearing 2. The one force bends the thin shaft over the overhang and twists it at the gear's radius, both at once. The slides that follow work it out step by step.</p></div>
     </div>
@@ -288,7 +288,7 @@ a{color:inherit}
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq">\(\sigma_A, \sigma_B = C \pm R = 100.9,\ -9.3\ \text{MPa}\)</div>
-        <p class="gloss">\(\sigma_A \ge \sigma_B\): the in-plane principal stresses, on faces that carry no shear. Shigley's Eq. (3-14) calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked.</p>
+        <p class="gloss">\(\sigma_A \ge \sigma_B\): the in-plane principal stresses, on faces that carry no shear. Shigley's Eq. (3-14) calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked. The subscripts name the two stresses, not the points A and B.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a></p>
       </div>
     </div>
@@ -374,7 +374,7 @@ a{color:inherit}
     <div class="col wide">
       <div class="card widget">
         <div class="plotbox">
-          <svg id="mohrsvg" width="640" height="370" viewBox="0 0 640 370" aria-label="Mohr's circle for the top of the section at B, for the chosen overhang and shaft diameter; the mixer shaft's own circle in gray">
+          <svg id="mohrsvg" width="640" height="370" viewBox="0 0 640 370" aria-label="Mohr's circle for point A, the top of the section at bearing 2, for the chosen overhang and shaft diameter; the mixer shaft's own circle in gray">
             <line x1="30" y1="185" x2="622" y2="185" stroke="#14203f" stroke-width="1.5"/>
             <path d="M622 185 L612 180 L612 190 Z" fill="#14203f"/>
             <line x1="100" y1="6" x2="100" y2="364" stroke="#14203f" stroke-width="1.5"/>
@@ -400,7 +400,7 @@ a{color:inherit}
           <output id="diamval">10</output>
         </div>
         <p class="readout" id="mohrread"></p>
-        <p class="mini" style="margin:0">Dashed gray circle: the mixer shaft as given, \(L = 30\) mm and \(d = 10\) mm. The readout gives point A, the top of the section at bearing 2, which it calls the section at B.</p>
+        <p class="mini" style="margin:0">Dashed gray circle: the mixer shaft as given, \(L = 30\) mm and \(d = 10\) mm. The readout gives point A, the top of the section at bearing 2.</p>
       </div>
     </div>
     <div class="col narrow">
@@ -616,7 +616,7 @@ addEventListener("hashchange",function(){if(readHash())render();});
 </script>
 <script>
 // Slide 11: move the gear along the shaft or change the shaft diameter. The mixer shaft with
-// W_t = 300 N at r = 20 mm: M_B = W_t L, T = W_t r, and at the top of the section at B
+// W_t = 300 N at r = 20 mm: M = W_t L at bearing 2, T = W_t r, and at point A, the top of that section
 // sigma_x = 32 M/(pi d^3), tau_xy = 16 T/(pi d^3), sigma_y = 0 (Shigley Sections 3-6 and 3-7).
 (function(){
 "use strict";
@@ -644,7 +644,7 @@ function draw(){
   document.getElementById("overhangval").textContent=L;
   document.getElementById("diamval").textContent=dd;
   document.getElementById("mohrread").textContent=
-    "Bending stress "+f1(s.sx)+" MPa and torsional shear "+f1(s.t)+" MPa at the top of the section at B. "+
+    "Bending stress "+f1(s.sx)+" MPa and torsional shear "+f1(s.t)+" MPa at point A, the top of the section at bearing 2. "+
     "Principal stresses "+f1(s.s1)+", 0 and "+f1(s.s2)+" MPa; largest shear "+f1(s.R)+" MPa.";
 }
 [Lin,din].forEach(function(el){

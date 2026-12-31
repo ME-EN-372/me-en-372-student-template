@@ -162,9 +162,13 @@ def mohr3(ax, sx, sy, txy, unit="MPa", show_xy=True, title=None, sz=0.0):
             left = px < C or (abs(px - C) < 1e-9 and name == "y")
             dx = -0.035 * span if left else 0.035 * span
             dy = 0.04 * span if py >= 0 else -0.04 * span
+            va = "bottom" if py >= 0 else "top"
+            if abs(px - big_c) < 1e-6 and abs(py - big_r) < 1e-6:
+                # the face point is the top of the largest circle (pure
+                # shear): label it beside the point, clear of tau_max above
+                dx, dy, va = -0.045 * span, -0.03 * span, "top"
             ax.text(px + dx, py + dy, name, ha="right" if left else "left",
-                    va="bottom" if py >= 0 else "top", fontsize=FS - 1,
-                    color=INK, zorder=6)
+                    va=va, fontsize=FS - 1, color=INK, zorder=6)
     # principal points with short labels
     for v in (s1, s2, s3):
         ax.plot(v, 0, "o", color=REACT, ms=5, zorder=6)
@@ -437,14 +441,7 @@ def key_p3_section():
         ax.text(px + (0.08 if ha == "left" else -0.08), py + (0.06 if va == "bottom" else -0.06),
                 lab, color=REACT, ha=ha, va=va, fontsize=FS)
     ax.plot([-1.3, 1.3], [0, 0], color=DIM, lw=0.9, ls=(0, (5, 3)))
-    # axis triad: x along the arm, y downwind
-    for dx, dy, nm in ((0.45, 0, "x"), (0, 0.45, "y")):
-        ax.add_patch(FancyArrowPatch((-1.55, 1.2), (-1.55 + dx, 1.2 + dy),
-                                     arrowstyle="-|>", mutation_scale=10,
-                                     lw=1.0, color=DIM))
-        ax.text(-1.55 + dx + (0.05 if dx else 0), 1.2 + dy + (0.04 if dy else 0),
-                nm, color=DIM, fontsize=FS - 2,
-                ha="left" if dx else "center", va="center" if dx else "bottom")
+    # no axis triad here: the key's x runs along the post, out of this view
     clean(ax, (-1.8, 1.8), (-2.2, 1.85))
     mohr3(axm, sx, 0.0, tT, title="windward face W at the base")
     fig.savefig(OUT / "key-p3-section-mohr.png")
