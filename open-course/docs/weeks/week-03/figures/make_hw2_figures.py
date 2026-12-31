@@ -43,13 +43,13 @@ def clean(ax):
 def crossbar():
     fig = plt.figure(figsize=(10, 6.2))
     ax = fig.add_axes([0.03, 0.55, 0.94, 0.42])
-    Lf, a = 1000.0, 200.0
+    Lf, x1c, x2c = 1000.0, 200.0, 650.0     # span and the two clamps
     ax.plot([0, Lf], [0, 0], color=INK, lw=5, solid_capstyle="butt")
     pin(ax, 0, -8, 34); roller(ax, Lf, -8, 34)
-    for x in (a, Lf - a):
+    for x in (x1c, x2c):
         arrow(ax, (x, 90), (x, 5), LOAD)
         ax.text(x + 10, 75, "clamp", color=LOAD)
-    for x0, x1 in ((0, a), (a, Lf - a), (Lf - a, Lf)):
+    for x0, x1 in ((0, x1c), (x1c, x2c), (x2c, Lf)):
         dimline(ax, (x0, -70), (x1, -70), f"{x1 - x0:.0f}", side="below")
     ax.text(Lf + 20, -70, "mm", ha="left", va="center", color="#374151",
             fontsize=11)
@@ -236,7 +236,8 @@ def key_p1_vm():
 
 def key_p2_stress():
     P = 300 * G / 4
-    M = P * 200.0                          # N mm, sagging
+    R_R = P * (200.0 + 650.0) / 1000.0     # right foot, clamps at 200 and 650
+    M = R_R * 350.0                        # N mm under the second clamp, sagging
     fig, axs = plt.subplots(1, 2, figsize=(11, 4.0))
     out = []
     for ax, (b, h, hollow, name) in zip(axs, ((33, 8, None, "solid"),

@@ -44,16 +44,17 @@ the stress is largest, and which face is in tension there.
 A roof-rack maker is choosing the section of an aluminum crossbar that will
 carry a rooftop tent. The tent and its two sleepers have a mass of 300 kg,
 shared equally by the two crossbars, and the car is parked, so treat the load
-as static. The tent is centered on the bars. On each crossbar the load reaches the bar through two clamps, each
-200 mm inboard of a rack foot. The feet are 1000 mm apart and act as simple
-supports. The load is vertical, so the bars bend about their horizontal axis.
+as static. The tent sits toward one side of the car, so that its ladder reaches
+the ground: on each crossbar it is held by two clamps, 200 mm and 650 mm from
+the left rack foot, and its weight is shared equally by its two clamps on each
+bar. The feet are 1000 mm apart and act as simple supports. The load is vertical, so the bars bend about their horizontal axis.
 Neglect the bar's own weight.
 
 Two sections of the same area, and so the same mass, are on the table: a
 solid bar 33 mm wide and 8 mm deep, and a rectangular tube 40 mm wide and
 30 mm deep with 2.0 mm walls. The alloy's yield strength is 215 MPa.
 
-![One crossbar on two rack feet 1000 mm apart with a clamp load 200 mm inboard of each foot, and the two candidate sections drawn to scale: a solid bar 33 mm wide and 8 mm deep, and a tube 40 mm wide and 30 mm deep with 2.0 mm walls](figures/hw2-p2-crossbar.png)
+![One crossbar on two rack feet 1000 mm apart with clamp loads 200 mm and 650 mm from the left foot, and the two candidate sections drawn to scale: a solid bar 33 mm wide and 8 mm deep, and a tube 40 mm wide and 30 mm deep with 2.0 mm walls](figures/hw2-p2-crossbar.png)
 
 *The crossbar's loading and the two candidate sections. Drawn by
 [make_hw2_figures.py](figures/make_hw2_figures.py).*

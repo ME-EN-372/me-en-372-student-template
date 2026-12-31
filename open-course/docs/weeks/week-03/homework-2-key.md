@@ -70,15 +70,15 @@ at $n = 1.5$ is $100 \times 2.033/1.5 = 135.5$ kg, the same number.
 
 ## Problem 2 (25 points)
 
-**Answer:** **The tube.** It carries the parked tent at $\sigma = 59.2$ MPa,
-$n = 3.63$. The solid bar of the same mass would reach 418.0 MPa and yield
-($n = 0.514$).
+**Answer:** **The tube.** It carries the parked tent at $\sigma = 88.1$ MPa,
+$n = 2.44$. The solid bar of the same mass would reach 621.8 MPa and yield
+($n = 0.346$).
 
 **Assumptions.**
 
-- Equal clamp forces: "shared equally by the two crossbars", "The tent is
-  centered on the bars" and "through two clamps, each 200 mm inboard of a
-  rack foot", so each clamp carries a quarter of the weight.
+- Equal clamp forces: "shared equally by the two crossbars" and "its weight
+  is shared equally by its two clamps on each bar", so each clamp carries a
+  quarter of the weight.
 - Static load: "the car is parked, so treat the load as static."
 - Simple supports: "The feet are 1000 mm apart and act as simple supports."
 - The depth in $bh^2/6$ is vertical: "The load is vertical, so the bars bend
@@ -90,43 +90,51 @@ $n = 3.63$. The solid bar of the same mass would reach 418.0 MPa and yield
 **Solution.**
 
 1. Each clamp: $P = \dfrac{(300\ \text{kg})(9.81\ \text{m/s}^2)}{4} = 735.75\ \text{N}$,
-   and each foot pushes up with the same force.
-2. $V = 735.75$ N from each foot to its clamp and zero between the clamps, so
-   between the clamps, with $a = 200$ mm from each foot to its clamp,
-   $M = Pa = (735.75\ \text{N})(200\ \text{mm}) = 147\,150\ \text{N mm}$,
-   bottom face in tension.
-3. Same mass: solid $A = 33 \times 8 = 264\ \text{mm}^2$; tube
+   at 200 mm and 650 mm from the left foot.
+2. Reactions, from moments about each foot:
+   $R_L = \dfrac{P(800 + 350)}{1000} = 846.11\ \text{N}$ and
+   $R_R = 2P - R_L = 625.39\ \text{N}$.
+3. $V = 846.11$ N from the left foot to the first clamp,
+   $846.11 - 735.75 = 110.36$ N between the clamps, and $-625.39$ N from the
+   second clamp to the right foot. $V$ changes sign at the second clamp, so
+   $M$ is largest there:
+   $M = R_R(350\ \text{mm}) = (625.39\ \text{N})(350\ \text{mm}) = 218\,886\ \text{N mm}$,
+   bottom face in tension. Under the first clamp
+   $M = R_L(200\ \text{mm}) = 169.2$ N m, smaller.
+4. Same mass: solid $A = 33 \times 8 = 264\ \text{mm}^2$; tube
    $A = 40 \times 30 - 36 \times 26 = 264\ \text{mm}^2$.
-4. Solid bar, $h = 8$ mm: $Z = \dfrac{bh^2}{6} = \dfrac{33(8)^2}{6} = 352\ \text{mm}^3$,
-   $\sigma = \dfrac{147\,150}{352} = 418.0\ \text{MPa}$ and
-   $n = 215/418.0 = 0.514$: **it yields**.
-5. Tube: $I = \dfrac{40(30)^3 - 36(26)^3}{12} = 37\,272\ \text{mm}^4$,
+5. Solid bar, $h = 8$ mm: $Z = \dfrac{bh^2}{6} = \dfrac{33(8)^2}{6} = 352\ \text{mm}^3$,
+   $\sigma = \dfrac{218\,886}{352} = 621.8\ \text{MPa}$ and
+   $n = 215/621.8 = 0.346$: **it yields**.
+6. Tube: $I = \dfrac{40(30)^3 - 36(26)^3}{12} = 37\,272\ \text{mm}^4$,
    $c = 15$ mm, $Z = 37\,272/15 = 2485\ \text{mm}^3$,
-   $\sigma = \dfrac{147\,150}{2485} = 59.2\ \text{MPa}$ and
-   $n = 215/59.2 = 3.63$.
-6. The tube puts its material far from the neutral axis, so its $Z$ is
+   $\sigma = \dfrac{218\,886}{2485} = 88.1\ \text{MPa}$ and
+   $n = 215/88.1 = 2.44$.
+7. The tube puts its material far from the neutral axis, so its $Z$ is
    $2485/352 = 7.06$ times the solid bar's for the same mass. Choose the
    tube.
 
-![Bending stress through the depth of the two sections at the same moment, drawn to the same stress scale: 418 MPa at the faces of the 8 mm deep solid bar and 59.2 MPa at the faces of the 30 mm deep tube](figures/key-p2-stress.png)
+![Bending stress through the depth of the two sections at the same moment, drawn to the same stress scale: 621.8 MPa at the faces of the 8 mm deep solid bar and 88.1 MPa at the faces of the 30 mm deep tube](figures/key-p2-stress.png)
 
-*Bending stress through the depth of each section between the clamps. Drawn
-by [make_hw2_figures.py](figures/make_hw2_figures.py).*
+*Bending stress through the depth of each section under the second clamp.
+Drawn by [make_hw2_figures.py](figures/make_hw2_figures.py).*
 
 **Sanity check.** A second way to the tube's $I$, treating the walls as thin:
 $2(40 \times 2)(14)^2 + 2(2)(26)^3/12 = 37\,220\ \text{mm}^4$, within 0.2
-percent of 37 272. The stress ratio $418.0/59.2 = 7.06$ equals the ratio of
-the section moduli, as it must for the same moment. The shear stress in the
-tube's walls is about $V/A_{\text{web}} = 735.75/(2 \times 2 \times 26) = 7.1$ MPa,
-small beside the bending stress.
+percent of 37 272. The stress ratio $621.8/88.1 = 7.06$ equals the ratio of
+the section moduli, as it must for the same moment. The reactions add to
+$846.11 + 625.39 = 1471.5$ N, half the weight. The shear stress in the
+tube's walls is at most about
+$V/A_{\text{web}} = 846.11/(2 \times 2 \times 26) = 8.1$ MPa, small beside
+the bending stress.
 
 | Checklist | Points |
 |---|---:|
 | Sketch with the clamp loads, the supports and both sections | 4 |
-| $P = 735.75$ N and $M = 147.2$ N m between the clamps | 5 |
-| Solid bar: $Z = 352$ mm³, $\sigma = 418.0$ MPa, $n = 0.514$, yields | 5 |
-| Tube: $I = 37\,272$ mm⁴, $Z = 2485$ mm³, $\sigma = 59.2$ MPa | 6 |
-| The tube chosen, $n = 3.63$, with the reason (same mass, larger $Z$) | 5 |
+| $R_L = 846.1$ N, $R_R = 625.4$ N, and $M = 218.9$ N m under the second clamp | 5 |
+| Solid bar: $Z = 352$ mm³, $\sigma = 621.8$ MPa, $n = 0.346$, yields | 5 |
+| Tube: $I = 37\,272$ mm⁴, $Z = 2485$ mm³, $\sigma = 88.1$ MPa | 6 |
+| The tube chosen, $n = 2.44$, with the reason (same mass, larger $Z$) | 5 |
 
 ## Problem 3 (25 points)
 

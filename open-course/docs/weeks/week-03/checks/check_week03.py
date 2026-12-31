@@ -317,9 +317,12 @@ second("P1 hooks carry the load: reactions balance", 2 * W_b - 2 * W_b, 0.0)
 second("P1 area under V from the plates to a hook = M (N mm)", -W_b * a_b, M_b)
 
 # =============================================== Key Problem 2, crossbar
-m_t, a_c2, Sy_al = 300.0, 200.0, 215.0
+m_t, x_c1, x_c2, L_c, Sy_al = 300.0, 200.0, 650.0, 1000.0, 215.0
 P2 = m_t * G / 4
-M2 = P2 * a_c2
+R_L2 = P2 * ((L_c - x_c1) + (L_c - x_c2)) / L_c
+R_R2 = 2 * P2 - R_L2
+M2 = R_R2 * (L_c - x_c2)                   # under the second clamp, the largest
+M2a = R_L2 * x_c1                          # under the first clamp
 A_sol, Z_sol = 33 * 8, 33 * 8 ** 2 / 6
 A_tub = 40 * 30 - 36 * 26
 I_tub = (40 * 30 ** 3 - 36 * 26 ** 3) / 12
@@ -327,32 +330,41 @@ Z_tub = I_tub / 15
 s_sol, s_tub = M2 / Z_sol, M2 / Z_tub
 I_thin = 2 * (40 * 2) * 14 ** 2 + 2 * (2 * 26 ** 3 / 12)
 check("P2 clamp force (N)", KEY, r"{4} = 735.75\ \text{N}$,", 735.75, P2, 2)
-check("P2 moment between the clamps (N mm)", KEY, r"= 147\,150\ \text{N mm}$,", 147150, M2, 0)
+check("P2 left reaction (N)", KEY, r"= 846.11\ \text{N}$ and", 846.11, R_L2, 2)
+check("P2 right reaction (N)", KEY, r"$R_R = 2P - R_L = 625.39\ \text{N}$.", 625.39, R_R2, 2)
+check("P2 shear between the clamps (N)", KEY, "735.75 = 110.36$ N", 110.36, R_L2 - P2, 2)
+check("P2 moment under the second clamp (N mm)", KEY, r"= 218\,886\ \text{N mm}$,", 218886, M2, 0)
+check("P2 moment under the first clamp (N m)", KEY, "= 169.2$ N m, smaller", 169.2, M2a / 1000, 1)
 check("P2 solid area (mm^2)", KEY, r"$A = 33 \times 8 = 264\ \text{mm}^2$", 264, A_sol, 0)
 check("P2 tube area (mm^2)", KEY, r"$A = 40 \times 30 - 36 \times 26 = 264\ \text{mm}^2$", 264, A_tub, 0)
 check("P2 solid Z (mm^3)", KEY, r"= 352\ \text{mm}^3$,", 352, Z_sol, 0)
-check("P2 solid stress (MPa)", KEY, r"= 418.0\ \text{MPa}$ and", 418.0, s_sol, 1)
-check("P2 solid n", KEY, "$n = 215/418.0 = 0.514$", 0.514, Sy_al / s_sol, 3)
+check("P2 solid stress (MPa)", KEY, r"= 621.8\ \text{MPa}$ and", 621.8, s_sol, 1)
+check("P2 solid n", KEY, "$n = 215/621.8 = 0.346$", 0.346, Sy_al / s_sol, 3)
 check("P2 tube I (mm^4)", KEY, r"= 37\,272\ \text{mm}^4$,", 37272, I_tub, 0)
 check("P2 tube Z (mm^3)", KEY, r"$Z = 37\,272/15 = 2485\ \text{mm}^3$", 2485, Z_tub, 0)
-check("P2 tube stress (MPa)", KEY, r"= 59.2\ \text{MPa}$ and", 59.2, s_tub, 1)
-check("P2 tube n", KEY, "$n = 215/59.2 = 3.63$.", 3.63, Sy_al / s_tub, 2)
+check("P2 tube stress (MPa)", KEY, r"= 88.1\ \text{MPa}$ and", 88.1, s_tub, 1)
+check("P2 tube stress with Z rounded (MPa)", KEY, r"{2485} = 88.1\ \text{MPa}$", 88.1, M2 / 2485, 1)
+check("P2 tube n", KEY, "$n = 215/88.1 = 2.44$.", 2.44, Sy_al / s_tub, 2)
 check("P2 Z ratio", KEY, "$2485/352 = 7.06$", 7.06, Z_tub / Z_sol, 2)
 check("P2 thin-wall I (mm^4)", KEY, r"= 37\,220\ \text{mm}^4$, within 0.2", 37220, I_thin, -1)
-check("P2 stress ratio", KEY, "$418.0/59.2 = 7.06$", 7.06, s_sol / s_tub, 2)
-check("P2 tube shear stress (MPa)", KEY, r"(2 \times 2 \times 26) = 7.1$ MPa", 7.1, P2 / (2 * 2 * 26), 1)
-check("P2 answer: tube stress (MPa)", KEY, r"parked tent at $\sigma = 59.2$ MPa", 59.2, s_tub, 1)
-check("P2 answer: tube n", KEY, "$n = 3.63$. The solid bar", 3.63, Sy_al / s_tub, 2)
-check("P2 answer: solid stress (MPa)", KEY, "would reach 418.0 MPa and yield", 418.0, s_sol, 1)
-check("P2 answer: solid n", KEY, "($n = 0.514$).", 0.514, Sy_al / s_sol, 3)
-check("P2 alt: solid face stress (MPa)", KEY, "418 MPa at the faces", 418, s_sol, 0)
-check("P2 alt: tube face stress (MPa)", KEY, "59.2 MPa at the faces", 59.2, s_tub, 1)
-check("P2 checklist: M (N m)", KEY, "and $M = 147.2$ N m between", 147.2, M2 / 1000, 1)
-check("P2 checklist: tube n", KEY, "| The tube chosen, $n = 3.63$", 3.63, Sy_al / s_tub, 2)
+check("P2 stress ratio", KEY, "$621.8/88.1 = 7.06$", 7.06, s_sol / s_tub, 2)
+check("P2 reactions add to half the weight (N)", KEY, "625.39 = 1471.5$ N", 1471.5, R_L2 + R_R2, 1)
+check("P2 tube shear stress (MPa)", KEY, r"(2 \times 2 \times 26) = 8.1$ MPa", 8.1, R_L2 / (2 * 2 * 26), 1)
+check("P2 answer: tube stress (MPa)", KEY, r"parked tent at $\sigma = 88.1$ MPa", 88.1, s_tub, 1)
+check("P2 answer: tube n", KEY, "$n = 2.44$. The solid bar", 2.44, Sy_al / s_tub, 2)
+check("P2 answer: solid stress (MPa)", KEY, "would reach 621.8 MPa and yield", 621.8, s_sol, 1)
+check("P2 answer: solid n", KEY, "($n = 0.346$).", 0.346, Sy_al / s_sol, 3)
+check("P2 alt: solid face stress (MPa)", KEY, "621.8 MPa at the faces", 621.8, s_sol, 1)
+check("P2 alt: tube face stress (MPa)", KEY, "88.1 MPa at the faces", 88.1, s_tub, 1)
+check("P2 checklist: R_L (N)", KEY, "| $R_L = 846.1$ N", 846.1, R_L2, 1)
+check("P2 checklist: R_R (N)", KEY, "$R_R = 625.4$ N, and", 625.4, R_R2, 1)
+check("P2 checklist: M (N m)", KEY, "and $M = 218.9$ N m under", 218.9, M2 / 1000, 1)
+check("P2 checklist: tube n", KEY, "| The tube chosen, $n = 2.44$", 2.44, Sy_al / s_tub, 2)
 second("P2 thin-wall I within 0.2 percent", float(abs(I_tub - I_thin) / I_tub < 0.002), 1.0)
 second("P2 factor near 4 from swapping b and h in bh^2/6", (33 * 8 ** 2 / 6) / (8 * 33 ** 2 / 6),
        8 / 33, 1e-12)
-second("P2 the same moment from the right foot (N mm)", P2 * (1000 - 800), M2, 1e-9)
+second("P2 the same moment from the left foot (N mm)", R_L2 * x_c2 - P2 * (x_c2 - x_c1), M2, 1e-9)
+second("P2 V changes sign at the second clamp", float(R_L2 - P2 > 0 > R_L2 - 2 * P2), 1.0)
 
 # =============================================== Key Problem 3, press bed
 F3, L3, s_a3, t_a3 = 100e3, 600.0, 150.0, 90.0
