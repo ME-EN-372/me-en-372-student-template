@@ -5,7 +5,8 @@ their use is disclosed. Every assessment has one of three postures:
 
 - **Against:** no AI tool of any kind.
 - **Adopt:** AI tools are allowed, you check every result yourself, and you
-  disclose the use in an AI Use Statement (below).
+  disclose the use: on the design project in the AI Use Statement (below),
+  and on the take-home part of Exam 1 through your `@claude` issues.
 - **Explore:** AI tools are allowed as a study partner or for ideas and
   research, and you disclose the use in one line.
 
@@ -28,10 +29,11 @@ The window for the Exam 1 take-home part is on the
 quizzes on each week's presentations, had no AI rule of their own in Fall
 2026; the instructor who teaches the course sets one.
 
-## The AI Use Statement (Adopt-category work)
+## The AI Use Statement (design project)
 
-Every Adopt-category submission ends with an appendix titled **AI Use
-Statement**, with one row per substantive AI interaction:
+The project's final analysis package, P4, ends with an appendix titled
+**AI Use Statement**. It covers the whole project, P1 to P4, with one row
+per substantive AI interaction:
 
 | # | Tool and version | Prompt (verbatim) | Output used | What I changed or validated | Why I accepted or rejected it |
 |---|---|---|---|---|---|
