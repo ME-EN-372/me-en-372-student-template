@@ -146,7 +146,7 @@ a{color:inherit}
       <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p class="mini"><b>Already known:</b> <a href="../l17-ductile-failure.html">Lecture 17</a> gave two theories for ductile parts, maximum shear stress (MSS) and distortion energy (DE), and <a href="../l18-brittle-failure.html">Lecture 18</a> two for brittle parts, brittle Coulomb-Mohr (BCM) and modified Mohr (MM). <a href="../../week-03/index.html">Week 3</a> found the stress-concentration factor \(K_t\), the ratio of the peak stress at a hole, fillet or groove to the nominal stress there.</p></div>
+      <div class="card"><p class="mini"><b>Already known:</b> <a href="../l17-ductile-failure.html">Lecture 17</a> gave two theories for ductile parts, maximum shear stress (MSS) and distortion energy (DE), and <a href="../l18-brittle-failure.html">Lecture 18</a> two for brittle parts, brittle Coulomb-Mohr (BCM) and modified Mohr (MM). <a href="../../week-03/l7-stress-concentrations.html">Lecture 7</a> found the stress-concentration factor \(K_t\), the ratio of the peak stress at a hole, fillet or groove to the nominal stress there.</p></div>
       <div class="q"><p><b>Q:</b> A tie bar with an open hole is made either of welded steel, \(S_y = 260\) MPa, or of cast gray iron, \(S_{ut} = 214\) MPa. The strengths are close. Are the two bars' factors of safety close too?</p></div>
       <div class="frag a"><p>No: the steel bar's is 2.7 times the iron's, and most of the gap is \(K_t\). Example 1 works both bars after the three questions that choose the theory, applying \(K_t\) to the iron bar only.</p></div>
     </div>
@@ -207,7 +207,7 @@ a{color:inherit}
       <div class="card violet"><p><b>Brittle:</b> MM for the best estimate, BCM when a conservative answer is wanted.</p></div>
       <p class="mini">A ductile material that is stronger in compression than in tension needs the ductile Coulomb-Mohr theory of Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/216[data-uuid-48a6d8cd670c400c90992abccfb5310b]!/4">§5-6, p. 267</a>, not used further here.</p>
       <div class="q"><p><b>Q:</b> How far apart can the two theories of each family be?</p></div>
-      <div class="frag a"><p>Ductile: up to 15 percent, in pure shear and where one in-plane stress is half the other (Lecture 17). Brittle: up to 28 percent, in pure shear (Lecture 18).</p></div>
+      <div class="frag a"><p>Ductile: up to 15 percent, in pure shear and where one in-plane stress is half the other (Lecture 17). Brittle: largest in pure shear, where MM's factor is higher by \(S_{ut}/S_{uc}\), 28 percent for class 30 gray iron (Lecture 18).</p></div>
     </div>
   </div>
 </section>
@@ -332,7 +332,7 @@ a{color:inherit}
       <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p class="mini">The pinion shaft runs in two bearings 120 mm apart, which act as simple supports. The pinion sits at midspan, and the gear mesh pushes it with a resultant 1.5 kN; the crank applies \(T = 40\) N m between the crank and the pinion. Cold-drawn 1018 steel, \(S_y = 370\) MPa (Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>). Design factor \(n_d = 2.5\). The shaft is stocked in 16, 18 and 20 mm.</p></div>
+      <div class="card"><p class="mini">The pinion shaft runs in two bearings \(l = 120\) mm apart, which act as simple supports. The pinion sits at midspan, and the gear mesh pushes it with a resultant \(F = 1.5\) kN; the crank applies \(T = 40\) N m between the crank and the pinion. Cold-drawn 1018 steel, \(S_y = 370\) MPa (Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Table A-20, p. 1074</a>). Design factor \(n_d = 2.5\). The shaft is stocked in 16, 18 and 20 mm.</p></div>
       <div class="q"><p><b>Q:</b> Where is the critical section, and which loads act on it together?</p></div>
       <div class="frag a"><p>At the pinion, on the crank side: the full midspan bending moment and the full crank torque act together there. The loads are steady; the keyway is left for the fatigue check of Week 8.</p></div>
     </div>

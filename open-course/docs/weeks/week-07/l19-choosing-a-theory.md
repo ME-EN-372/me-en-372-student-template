@@ -10,9 +10,8 @@ and read Shigley [§5-11, p. 278][S5-11], selection of failure criteria, and
 [L17](l17-ductile-failure.md) gave two theories for ductile parts, maximum
 shear stress (MSS) and distortion energy (DE), and
 [L18](l18-brittle-failure.md) two for brittle parts, brittle Coulomb-Mohr
-(BCM) and modified Mohr (MM). [Week 3](../week-03/index.md) found the
-stress-concentration factor $K_t$, the ratio
-of the peak stress at a hole, fillet or groove to the nominal stress there.
+(BCM) and modified Mohr (MM). [L7](../week-03/l7-stress-concentrations.md)
+found the stress-concentration factor $K_t$, the ratio of the peak stress at a hole, fillet or groove to the nominal stress there.
 This lecture puts the choices in order.
 
 ## The idea: the material chooses the theory
@@ -134,9 +133,9 @@ $K_t$, which this example applies to the iron bar only.
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l19-ex2-winch.step)).*
 
-**Given.** The pinion shaft of a hand winch runs in two bearings 120 mm
-apart, which act as simple supports. The pinion sits at midspan, and the gear
-mesh pushes it with a resultant 1.5 kN; the crank applies $T = 40$ N m between
+**Given.** The pinion shaft of a hand winch runs in two bearings
+$l = 120$ mm apart, which act as simple supports. The pinion sits at midspan,
+and the gear mesh pushes it with a resultant $F = 1.5$ kN; the crank applies $T = 40$ N m between
 the crank and the pinion. The shaft is cold-drawn 1018 steel, $S_y = 370$ MPa
 ([Table A-20, p. 1074][TA-20]). The design factor is $n_d = 2.5$, and the
 shaft is stocked in 16, 18 and 20 mm.
