@@ -1,7 +1,7 @@
 # Syllabus
 
-The course policies of the open course. This page is being rewritten from the
-Fall 2026 syllabus, which is not part of the open copy.
+ME EN 372, Machine Design, as taught at BYU in Fall 2026 and revised as an
+open course.
 
 ## What the course covers
 
@@ -30,7 +30,10 @@ lectures, the homework and the lab: [By week](../weeks/index.md). The
 | Participation | 5% |
 | Preparation (pre-class check-ins) | 2% |
 
-The points for one assignment are on that assignment's page.
+The [exams page](../assessments/index.md) gives the format, length and
+coverage of Exam 1 and Exam 2, with a practice exam and key for each. The
+third exam, at the end of the semester, is not part of the open course. The
+points for one assignment are on that assignment's page.
 
 ## Policies each instructor sets
 
