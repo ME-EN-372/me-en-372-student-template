@@ -68,7 +68,7 @@ Symbols and sign conventions for the whole course are on the
   preliminary finite element model of its project component, with a mesh it
   can defend. Clicks are in the
   [step-by-step tutorial](../../lab-10-fea-studio/index.html).
-  [Key](lab-10-key.md).
+  [Key](lab-10-key.md) and [model writeup](lab-10-model-writeup.md).
 
 <!-- shigley-links -->
 [S1-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4
