@@ -563,6 +563,18 @@ at c7369d7 and needs a PR.
       new links render on the built page.
     - The piece and resume tests ran on d884548. Nothing they load
       changed after that.
+  - 21:25: checked that the 71 credits naming a script point at the right
+    script.
+    - Many deck images are built names, or byte-identical copies of the
+      renders. Examples: L3's and L15's CAD images are
+      make_cad_figures.py's l3-ex1-countershaft.png and l15-ex1-shaft.png.
+      Week 7's make_deck_figures.py copies make_diagrams.py's figures
+      under deck names, so either credit is fair.
+    - One half-right case: L2 slide 9 shows two backgrounds. make_diagrams.py
+      writes l2-deck-slider-mixed.png, but no script, then or now, wrote
+      l2-deck-slider-spindle.png. Left as it is.
+  - New tool `campaign/17/tools/full_check.sh <worktree>`: the whole
+    pre-merge check in one step, about 10 minutes.
 
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
@@ -587,9 +599,10 @@ rebuild the site. Tools: set them up from `campaign/17/tools/README.md`.
      title and body drafted in `campaign/17/pr-part9.md`. Then point its
      35 ledger rows at the new PR with `ledger_touch.py <wt> <PR number>`
      (they point at the branch for now), and commit and push that.
-   - Run check_tree, test_resume and the piece tests for the weeks it
-     touches, then squash-merge it with the app token inside the hour, so
-     the site rebuilds.
+   - Run `campaign/17/tools/full_check.sh <worktree>`. It takes about 10
+     minutes and runs check_tree, test_resume and all 15 piece tests.
+     Then squash-merge with the app token inside the hour, so the site
+     rebuilds.
    - Check the deploy run and the live site: home page, a week page, a
      deck with a piece.
 2. If nothing more is asked in the thread, the goal is met. Write `stop`

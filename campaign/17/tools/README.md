@@ -15,6 +15,11 @@ mkdir -p /home/runner/tools17 && cp campaign/17/tools/* /home/runner/tools17/ &&
   check. Afterwards: `git -C <worktree> clean -fdq open-course; rm -rf <worktree>/_site`.
   Then `python open-course/tools/interactive/test_resume.py <worktree>/_site`
   (the MkDocs site, not the tutorials' `_site`).
+- `full_check.sh <worktree> [log]`: everything a tree needs before it merges,
+  in one step of about 10 minutes: `check_tree.sh`, the resume test on the
+  MkDocs site and the piece tests of all 15 weeks, then it removes the build
+  outputs. Prints the summary lines; expect 0 errors, `fail=0`, 0 broken,
+  `exit 0`, 0 failures and `4 ok` for every week.
 - `ledger_touch.py <worktree> <PR number or URL>`: sets the ledger row of every
   page changed against `origin/open-course` to revised, today, that change
   reference, AI only. Fetch `origin open-course` first, then check
