@@ -7,8 +7,10 @@ Serves open-course/docs on a local port and checks, in this order:
 
 1. desktop slide view, keyboard only: each piece answered, with the numbers
    on screen compared with week02_pieces_ref.py for the student's problem;
-2. progress: a reload resumes at the last slide; export, reset and import
-   round-trip through a file;
+2. progress: a reload resumes at the last slide; the panel keeps Tab and
+   Shift+Tab inside it, and Escape closes it and gives the focus back; the
+   reset confirmation names the problem number it replaces; export, reset
+   and import round-trip through a file;
 3. a phone (390 x 844, touch) in portrait and landscape: page view, the
    pieces answered by tapping;
 4. scripts off: every slide reads as one page, answers and fallbacks shown;
@@ -237,6 +239,36 @@ def desktop(browser, base: str, shots: Path):
     expect(panel).to_contain_text("Interactive pieces done here: 4 of 4")
     expect(panel).to_contain_text(f"Your problem number is {SEED}")
     page.screenshot(path=str(shots / "desktop-progress-panel.png"))
+    # Tab and Shift+Tab cycle through the panel's buttons and never reach the slide behind it.
+    inside = "document.getElementById('progress-panel').contains(document.activeElement)"
+    active = "document.activeElement.textContent"
+    names = panel.get_by_role("button").all_inner_texts()
+    assert page.evaluate(active) == names[0], page.evaluate(active)
+    seen = []
+    for _ in range(len(names) + 2):
+        page.keyboard.press("Tab")
+        assert page.evaluate(inside), "Tab left the progress panel"
+        seen.append(page.evaluate(active))
+    assert seen[:len(names)] == names[1:] + names[:1], seen
+    seen = []
+    for _ in range(len(names) + 2):
+        page.keyboard.press("Shift+Tab")
+        assert page.evaluate(inside), "Shift+Tab left the progress panel"
+        seen.append(page.evaluate(active))
+    back = names[::-1]
+    start = back.index(seen[0])
+    assert seen[:len(names)] == back[start:] + back[:start], seen
+    # Escape closes it and gives the focus back to the button that opened it.
+    page.keyboard.press("Escape")
+    expect(panel).to_be_hidden()
+    page.evaluate("Deck.go(0)")
+    tab_to(page, "!!e.closest('.deck-tools')")
+    page.keyboard.press("Enter")
+    expect(panel).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(panel).to_be_hidden()
+    assert page.evaluate("!!document.activeElement.closest('.deck-tools')"), page.evaluate(active)
+    page.keyboard.press("p")
     with page.expect_download() as dl:
         panel.get_by_role("button", name="Export progress to a file").click()
     saved = shots / "progress-export.json"
@@ -245,10 +277,13 @@ def desktop(browser, base: str, shots: Path):
     assert data["format"] == "me-en-372-progress" and data["seed"] == SEED, data
     assert all(data["pieces"][k]["done"] for k in ("week02-l3-belt", "week02-l3-critical", "week02-l3-shaft",
                                                    "week02-l3-books", "week02-l4-arm")), data["pieces"]
-    page.once("dialog", lambda d: d.accept())
+    # The reset confirmation says the problem number changes too.
+    asked: list[str] = []
+    page.once("dialog", lambda d: (asked.append(d.message), d.accept()))
     panel.get_by_role("button", name="Reset all progress").click()
     page.wait_for_load_state("load")
     page.wait_for_function("window.deckReady === true")
+    assert asked and f"new problem number in place of {SEED}" in asked[0], asked
     after = page.evaluate(f"JSON.parse(localStorage.getItem('{KEY}'))")
     assert after["pieces"] == {} and after["decks"].get("week02-l3", {}).get("slide", 0) == 0, after
     page.keyboard.press("p")
