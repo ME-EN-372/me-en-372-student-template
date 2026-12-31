@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deck="week13-l35">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -114,6 +114,13 @@ svg{display:block}
 /* Links take the color of the text around them; .reading keeps its blue. */
 a{color:inherit}
 </style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
 </head>
 <body>
 <div id="stage">
@@ -293,6 +300,25 @@ a{color:inherit}
   </div>
 </section>
 
+<section class="slide" data-menu="Your own shaft: which notch">
+  <h2>Q: On your own pinion shaft, which notch cracks first, the shoulder or the ring groove?</h2>
+  <div class="body piece" data-piece="week13-l35-notch">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l35-deck-pinion-shaft.png" alt="The shredder's pinion shaft between ball bearings A and B, its pinion located by a shoulder on one side and a retaining ring in a groove on the other">
+        <p>With scripts on, this slide gives you a pinion shaft with your own load, positions, diameters and fillet. You pick the notch that cracks first, enter the peak stress there or at both notches, and get a hint aimed at the step that went wrong.</p>
+      </div>
+    </div>
+    <div class="col narrow" style="flex:0 0 480px">
+      <div class="q"><p><b>Q:</b> Pick the notch you expect to crack first, then enter its peak stress, or both peaks.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>Rank the notches by peak stress, \(K_t\sigma_0\), each at its own moment and smaller diameter. The groove's 5.0 is 1.85 times a sharp fillet's \(K_t\) and 2.94 times a well-rounded one's, so the shoulder cracks first only where its \(\sigma_0\) is larger than the groove's by more than that.</p>
+        <p class="src">Table 7-1 in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a>. The worked solution uses your numbers.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- 10 -->
 <section class="slide" data-menu="Where a bolt breaks">
   <h2>Most bolts that break in fatigue break in the first thread engaged at the nut face</h2>
@@ -316,19 +342,22 @@ a{color:inherit}
 <!-- 11 -->
 <section class="slide" data-menu="How a ball bearing wears out">
   <h2>A clean, well-lubricated ball bearing still wears out, by fatigue of its races</h2>
-  <div class="body">
+  <div class="body piece" data-piece="week13-l35-bearing">
     <div class="col wide">
-      <div class="media-card plain"><div class="build">
+      <div class="media-card plain piece-hook"><div class="build">
         <img src="../../../assets/figures/l35-deck-bearing-step1.png" alt="Left: a ball bearing seen along its axis under a downward load F, with a spall on the inner race in the load zone. Right: load against life on log scales, a straight line through F1, L1">
         <img class="frag" data-step="2" src="../../../assets/figures/l35-deck-bearing-step2.png" alt="The same plot: at twice the load, the life is one eighth of L1">
       </div></div>
-      <p class="credit">Course figure.</p>
+      <p class="credit piece-hook">Course figure.</p>
+      <div class="card slot live-only" data-slot="figure"></div>
+      <p class="piece-static">With scripts on, once you pick an answer this slide plots two identical ball bearings on this load-life line and lets you change the load on one of them.</p>
     </div>
     <div class="col narrow">
       <div class="card"><p>Every ball that rolls past a point cycles the contact stress in the rings and the balls. In a clean, lubricated bearing, fatigue is the only way it fails: after enough cycles, a fatigue crack starts under the surface and a flake of the race spalls out.</p>
         <div class="eq small">\(F L^{1/3} = \text{constant}\)</div>
         <p class="gloss">\(F\): the bearing load (on this slide, not a face width). \(L\): the life, in revolutions. The exponent is \(1/3\) for ball bearings and \(3/10\) for roller bearings.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4">Shigley Section 11-2, p. 593</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4">Section 11-3, p. 594</a></p></div>
+      <div class="slot live-only" data-slot="controls"></div>
       <div class="frag q" data-step="1"><p><b>Q:</b> A belt is tightened so its pulley's ball bearing carries 25 percent more load. What fraction of its life is left?</p></div>
       <div class="frag a" data-step="2"><p>\(L_2/L_1 = (F_1/F_2)^3 = (1/1.25)^3 = 0.51\), about half. Doubling the load leaves one eighth.</p></div>
     </div>
@@ -346,7 +375,7 @@ a{color:inherit}
         Keys, retaining rings and set screws: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Section 7-7, p. 412</a>.
         Bearing types: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/384[data-uuid-fabc2997fd18481390a931d5e250933d]!/4">Section 11-1, p. 591</a>.
         Gear teeth: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/484[data-uuid-b979f3e631bf4c8e985301754e894ea3]!/4">Section 14-1, p. 758</a>, the Lewis bending equation.</div>
-      <div class="card violet reading"><b>For slides 8 to 11</b><br>
+      <div class="card violet reading"><b>For slides 8 to 12</b><br>
         Notch factors: Table 7-1 in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Section 7-4, p. 392</a>.
         Bolt failures: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Section 8-11, p. 468</a>.
         Bearing life: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4">Section 11-2, p. 593</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4">Section 11-3, p. 594</a>.</div>
@@ -379,96 +408,7 @@ a{color:inherit}
 </div>
 <div id="blank"></div>
 
-<script>
-(function(){
-"use strict";
-var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
-
-var slides=[].slice.call(document.querySelectorAll(".slide"));
-var si=0,fi=0;
-// Each click reveals one step. Elements that share a data-step value (a build
-// frame and the card that explains it) reveal together; without data-step,
-// fragments reveal one at a time in page order.
-function steps(n){
-  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
-  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
-  var keys=[],groups={};
-  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
-    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
-  keys.sort(function(a,b){return a-b;});
-  return keys.map(function(k){return groups[k];});
-}
-function manageVideos(){
-  // A video plays from its data-start time once it is on screen: on entering
-  // the slide, or, inside a fragment, on the click that reveals it.
-  document.querySelectorAll("video").forEach(function(v){
-    var frag=v.closest(".frag");
-    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
-    if(!visible){v.pause();v.removeAttribute("data-started");return;}
-    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
-      v.setAttribute("data-end-bound","1");
-      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
-    }
-    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
-      v.setAttribute("data-started","1");
-      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
-      var request=v.play();
-      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
-    }
-  });
-}
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
-  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
-  var done=si+(steps(si).length?fi/steps(si).length:1);
-  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
-  manageVideos();
-}
-function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
-function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
-function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
-function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
-function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
-  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
-  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
-
-addEventListener("keydown",function(e){
-  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
-  var k=e.key;
-  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
-  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
-  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
-  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
-  else if(k==="m"||k==="M"){go(0);}
-  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
-  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
-  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
-});
-document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
-
-var jm=document.getElementById("jumpmenu");
-slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
-  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
-
-slides.forEach(function(slide,i){
-  if(slide.classList.contains("title-slide"))return;
-  var nav=document.createElement("div");nav.className="nav";
-  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
-  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
-  // The slide number sits between the arrows, small and gray, without the
-  // click step (the address bar carries 4.1; the reader only needs 4).
-  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
-  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
-});
-
-// Links open in a new tab, so following one never loses the place in the deck.
-document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
-readHash();render();
-addEventListener("hashchange",function(){if(readHash())render();});
-})();
-</script>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week13-pieces.js"></script>
 </body>
 </html>
