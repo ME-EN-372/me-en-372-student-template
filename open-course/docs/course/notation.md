@@ -146,7 +146,7 @@ $i$ counts the load levels.
 | $S_y$ | yield strength | MPa | Week 1, L2 | same ([Table A-20, p. 1074][TA-20]) |
 | $S_{ut}$, $S_{uc}$ | ultimate strength in tension and in compression, $S_{uc}$ written as a positive number | MPa | Week 7, L17; L18 | same |
 | $S_{sy}$ | shear yield strength | MPa | Week 6, L16 | same |
-| $\epsilon_f$ | true strain at fracture: at least 0.05 for a ductile material | none | Week 7, L19 | same ([§5-3, p. 259][S5-3]) |
+| $\epsilon_f$ | true strain at fracture: at least 0.05 for a ductile material | none | Week 7, L19, in words; the equation sheet | same ([§5-3, p. 259][S5-3]) |
 | $n$, $n_d$ | factor of safety; design factor | none | Week 1, L1 | same ([§1-11, p. 15][S1-11]) |
 | $n_f$, $n_y$ | fatigue factor of safety; factor of safety against yielding on the first cycle | none | Week 8, L22 | same |
 | $\mu$, $\hat\sigma$; $z$, $\Phi(z)$ | mean and standard deviation of a quantity, as $\mu_S$ and $\hat\sigma_S$ for a strength; the standard normal variable and the probability below it | as the quantity; none | Week 10, L26 | same ([§1-12, p. 18][S1-12]) |
@@ -186,6 +186,7 @@ $i$ counts the load levels.
 | $E_o$, $\nu_o$; $E_i$, $\nu_i$ | modulus and Poisson's ratio of the outer member (the hub) and of the inner member (the shaft) of a fit | GPa, none | Week 11, L29 | same |
 | $f$ (friction) | coefficient of friction | none | Week 11, L29 | same |
 | $r_c$, $r_n$, $e$ | radius of the centroidal axis and of the neutral axis of a curved beam; $e = r_c - r_n$ | mm | Week 11, L30 | same ([§3-18, p. 146][S3-18]) |
+| $e$ (load) | the eccentricity of a load: the distance from its line of action to the centroid of the section it bends, as for L18's arbor press | mm | Week 7, L18 | same as a column's eccentricity ([§4-14, p. 223][S4-14]) |
 | $c_i$, $c_o$; $\sigma_i$, $\sigma_o$ | distance from the neutral axis to the inner and outer fibers; the stress there | mm; MPa | Week 11, L30 | same |
 
 ### Bolted joints and columns
@@ -303,8 +304,8 @@ Shigley's. The rule the course follows for each:
   principal stresses, so the stress at a point labeled A is described in
   words ("$\sigma_x$ at point A"). On a reaction, a shear, a moment or a
   position, a point's letter names the point ($R_A$, $V_A$, $M_B$, $x_B$).
-- **$e$**: $r_c - r_n$ in a curved beam, and the eccentricity of the load on
-  a column; the two never meet on one page.
+- **$e$**: $r_c - r_n$ in a curved beam, and the eccentricity of a load (L18's
+  arbor press, a column); the two never meet on one page.
 - **$\sigma_i$**: the stress at a curved beam's inner fiber (Week 11, L30).
   In Week 12's L34 only, as in [§8-11, p. 468][S8-11], it is a bolt's
   preload stress, $\sigma_i = F_i/A_t$; the two never meet on one page.

@@ -28,7 +28,8 @@ between a concrete floor and a steel ceiling beam. It is welded to a base plate
 at the bottom and to the beam at the top, so neither end can move. A hoist
 bracket clamped to the post 0.8 m below the ceiling carries 12 kN downward.
 Take $E = 207$ GPa; the floor and the beam do not deflect, and the load is
-far too small to buckle the post.
+far too small to buckle the post. Treat the 12 kN as acting along the post's
+axis.
 
 ![A vertical tube post fixed at the floor and at a ceiling beam, 2.4 m tall, with a collar 0.8 m below the ceiling carrying 12 kN downward](figures/hw5-p1-column.png)
 

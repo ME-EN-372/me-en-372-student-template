@@ -24,7 +24,7 @@ named and the sentence gives a reason from the criteria. Examples:
 | The steel lever of a can opener, normal use | Good | A beam in bending with a hole at the pivot; the grip force has a stated classroom value in [Lab 9](../week-09/lab-9.md#the-decisions-you-make-the-load-and-the-supports) |
 | A stamped bracket holding a mixer motor, jam and overload | Good | A plate with bolt holes; the stall torque comes from the motor nameplate |
 | The plastic housing of a drill | Not yet | A load path, but a filled plastic of unknown strength with no simple idealization; steer to a rib or a boss that a hand calculation can reach |
-| A gear tooth | Not in this course | Tooth contact needs contact mechanics the course does not cover; the gear's shaft is a good alternative |
+| Gear-tooth contact | Not in this course | Contact stress needs contact mechanics the course does not cover; the gear's shaft is a good alternative |
 | The battery pack | Never | Packs are never opened; see the safety rules in the [project brief](../../project/index.md#safety-and-disposal) |
 
 When a team picks a part that is not the most heavily loaded one, the reason

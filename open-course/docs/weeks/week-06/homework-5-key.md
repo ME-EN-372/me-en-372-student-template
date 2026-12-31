@@ -20,8 +20,9 @@ takes two thirds of the load.
   at the top, so neither end can move", and "the floor and the beam do not
   deflect".
 - Uniform elastic bar, axial load only: "A steel tube post, 50 mm outside
-  diameter with a 4 mm wall", "Take $E = 207$ GPa", and "the load is far too
-  small to buckle the post".
+  diameter with a 4 mm wall", "Take $E = 207$ GPa", "the load is far too
+  small to buckle the post", and "Treat the 12 kN as acting along the post's
+  axis".
 
 **Solution.**
 
