@@ -102,7 +102,8 @@ has pieces); item 7 done except removing campaign/17 (the last leg's job):
 every week, the labs, activities and course-wide pages have had a cold
 read, and its fixes merged in #36 (0a3e342, 20:40). part-9 (figure
 credits on 183 slides, notation for h, the paper's count of practice
-pieces) passed every check at d884548 and needs a PR.
+pieces, every required Shigley section on By topic) passed every check
+at c7369d7 and needs a PR.
 
 ## Log
 
@@ -547,6 +548,21 @@ pieces) passed every check at d884548 and needs a PR.
 
     No link changed.
   - No new comment on #17 since 18:29 (read at 21:09).
+  - 21:16: **part-9 at c7369d7: By topic now lists every Shigley section
+    a lecture requires.**
+    - Added: §3-17 for L15, §7-8 for L29, §8-2 for L31, and §1-17, §7-7,
+      §11-1 and §14-1 for L35 and L40. Links come from
+      course/shigley-links.md.
+    - Optional reading stays on the week pages: §13-14, §7-5, §2-18,
+      §3-8, §11-2, §11-3 and §19-3.
+    - The paper says "chapters 1 to 8, 11, 14 and 19", which
+      count_course.py checks against the page.
+    - The topics ledger row points at the branch (35 rows now).
+    - Checks: count_course 0 mismatches, checker 0 errors, check
+      scripts, mkdocs, 44/44 tutorials, links 20,409 with 0 broken. The
+      new links render on the built page.
+    - The piece and resume tests ran on d884548. Nothing they load
+      changed after that.
 
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 
@@ -564,11 +580,12 @@ rebuild the site. Tools: set them up from `campaign/17/tools/README.md`.
      Pages run, and shows #36.
    - Check `campaign-17/part-9`: it starts from open-course at 0a3e342
      and has the notation h bullet, L36 "Week 14", the paper's count of
-     presentations with pieces, and the deck credit lines (see the log for
-     its last full check).
+     presentations with pieces, the deck credit lines and the required
+     Shigley sections on By topic (head c7369d7; see the log for its
+     last full check).
    - Open part-9 as a PR to open-course with the app token, using the
      title and body drafted in `campaign/17/pr-part9.md`. Then point its
-     34 ledger rows at the new PR with `ledger_touch.py <wt> <PR number>`
+     35 ledger rows at the new PR with `ledger_touch.py <wt> <PR number>`
      (they point at the branch for now), and commit and push that.
    - Run check_tree, test_resume and the piece tests for the weeks it
      touches, then squash-merge it with the app token inside the hour, so
