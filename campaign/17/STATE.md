@@ -575,6 +575,12 @@ at c7369d7 and needs a PR.
       l2-deck-slider-spindle.png. Left as it is.
   - New tool `campaign/17/tools/full_check.sh <worktree>`: the whole
     pre-merge check in one step, about 10 minutes.
+  - 21:23: full_check.sh on part-9 at c7369d7 passed everything in about
+    5 minutes:
+    - checker 0 errors, check scripts fail=0;
+    - links 20,409 with 0 broken;
+    - test_resume 0 failures;
+    - piece tests 4 ok in all 15 weeks.
 
 ## Next (leg 4, in order; rewritten at the end of leg 3)
 

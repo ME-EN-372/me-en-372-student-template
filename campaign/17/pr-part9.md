@@ -18,8 +18,7 @@ Part of #17. Branch `campaign-17/part-9`, from open-course at 0a3e342 (#36 merge
 - **Paper.** It now counts the presentations with practice pieces: 25 of the 39. `count_course.py` checks the count two ways: the decks that load a pieces script, and the decks that hold a `data-piece` element.
 - **Ledger.** The 35 rows of the changed pages point at this PR.
 
-### Checked on c7369d7
-The piece tests and the resume test ran on d884548. After that only the By topic page, the paper and a ledger row changed.
+### Checked on c7369d7, with `campaign/17/tools/full_check.sh`
 - `tools/check_open_course.py`: 0 errors, 0 warnings.
 - All 39 check scripts pass, mkdocs builds, and 44 of 44 tutorials build.
 - Links: 20,409 on 752 pages, 0 broken, 0 missing anchors.
