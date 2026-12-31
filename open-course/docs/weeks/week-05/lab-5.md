@@ -107,28 +107,27 @@ the reasons.
 
 ## Deliverable (required)
 
-The deliverable is not a report. Each partner fills in
-[`labs/lab-05/README.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/lab-05/README.md)
-in their own course repository (the link opens the student template's copy,
-with a heading for each screenshot and blanks for the first two sentences;
-write sentence 3 below them)
-and submits the link to their `labs/lab-05/` folder. It is due in the week after
-the lab; the day and time are listed on the [Week 6 page](../week-06/index.md).
-The README contains:
+The deliverable is not a report. Each partner writes it in
+`labs/lab-05/README.md` of their own course repository, replacing whatever the
+file holds, and submits the link to their `labs/lab-05/` folder. It is due in
+the week after the lab; the day and time are listed on the
+[Week 6 page](../week-06/index.md). The README contains, in this order:
 
 - **Screenshot 1:** the notched rod's Convergence History, chart and table.
 - **Screenshot 2:** the notched rod's stress contour on the groove face, the
-  whole rod in frame so the groove's place on it shows,
-  the legend readable.
+  whole rod in frame so the groove's place on it shows, the legend readable.
 - **Screenshot 3:** the perpendicular beams' Convergence History.
 - **Sentence 1:** your settled peak, $\sigma_0$, your $K_t$, your chart reading
-  (and how you read between the curves) and the
-  percent difference, computed as in the
+  (and how you read between the curves) and the percent difference, computed
+  as in the
   [lab report format](../../labs/lab-writeup-rubric.md#the-percent-difference).
 - **Sentence 2:** why the corner's peak never settles, and what a real part
   has there instead.
 - **Sentence 3, the decision:** why your groove number is a result: the last
   change in percent, the criterion you used and what the result was scoped to.
+- **AI use:** the one line the
+  [lab report format](../../labs/lab-writeup-rubric.md#what-a-report-contains)
+  asks for.
 
 **Extra credit (optional, up to 3 points):** two more screenshots,
 [described in the tutorial](../../lab-05-mesh-convergence/index.html): the perpendicular beams with the mesh refined further at the

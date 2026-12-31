@@ -10,10 +10,9 @@ and 14) feed the [design project](../project/index.md).
 
 ## What a report contains
 
-One report per pair, at most three pages, as a PDF. The two
-[example formats](figures/lab02-report-example-format.pdf)
-([Lab 3's](figures/lab03-report-example-format.pdf)) show the layout. In this
-order:
+One report per pair, at most three pages, as a PDF. The
+[example layout](figures/lab02-report-example-format.pdf) shows the six parts on
+a part that is not one of the labs. In this order:
 
 1. **Hand calculations.** Each equation typed with an equation editor, every
    symbol defined, and the numbers substituted with their units.
@@ -30,6 +29,9 @@ order:
    does not. A model that matches a hand formula solves the same idealized
    problem correctly; it says nothing yet about the real part's loads,
    material or flaws.
+6. **AI use.** One line saying what you asked an AI tool and what you used,
+   or "None", as the [AI-use policy](../course/ai-use-policy.md) asks of lab
+   work. Lab 5's README ends with the same line.
 
 ## The percent difference
 
@@ -67,5 +69,4 @@ is graded from what is at that link. A report is due in the week after its lab;
 the week page lists the day and time.
 
 Late work is set by the instructor who teaches the course (see the
-[syllabus](../course/syllabus.md#policies-each-instructor-sets)), and AI tools
-may be used as the [AI-use policy](../course/ai-use-policy.md) allows.
+[syllabus](../course/syllabus.md#policies-each-instructor-sets)).

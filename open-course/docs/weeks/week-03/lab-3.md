@@ -31,9 +31,10 @@ lengths before the session; nothing is handed in until the report.
 A steel bar of square section, width $b$ and depth $h$ both 100 mm, is fixed at
 one end and loaded at the other by $F = 100$ N, straight down. It is Ansys's
 default structural steel, with no gravity load. Only its length $l$ changes. Your
-three start files, in `labs/lab-03/` of your course repository with a note
-listing them, are this beam at three lengths; across your section the lengths
-run from 50 mm to 10 m. Symbols are on the
+instructor assigns each student three lengths, so that across your section
+they run from 50 mm to 10 m. In Fall 2026 each student found the three bars as
+start files in `labs/lab-03/` of their course repository; without them, draw
+the bar in SpaceClaim (a 100 mm square pulled to the length), as in Lab 2. Symbols are on the
 [notation page](../../course/notation.md).
 
 ## Hand calculations (in your report)
@@ -79,9 +80,10 @@ For each of your three lengths:
    and where the support changes it: the evidence for the decision below.
 8. **Enter two numbers in your section's shared workbook: the Maximum of the
    normal stress, and the mid-depth shear stress from step 6 without its
-   sign.** The class plot compares every beam read the same way. The Maximum
-   sits at the wall, where the support raises it; allow for that when you
-   read the plot against H-3.
+   sign.** The workbook is a spreadsheet with one row per beam, set up and
+   linked by your instructor, and its class plot compares every beam read the
+   same way. The Maximum sits at the wall, where the support raises it; allow
+   for that when you read the plot against H-3.
 9. **Repeat steps 5 to 8 for your other two beams.** Only the length changes,
    so the support, the load and the mesh carry over; move the two paths to the
    new length.
@@ -119,9 +121,7 @@ give.
 ## Deliverable (required)
 
 One report per pair, written together in the format on the
-[lab reports page](../../labs/lab-writeup-rubric.md), as a PDF; the
-[Lab 3 example format](../../labs/figures/lab03-report-example-format.pdf)
-shows the layout. Each partner uploads it with their own Workbench archive to
+[lab reports page](../../labs/lab-writeup-rubric.md), as a PDF. Each partner uploads it with their own Workbench archive to
 `labs/lab-03/` in their course repository and submits the link to that folder.
 The report is due in the week after the lab; the day and time are listed on
 the [Week 4 page](../week-04/index.md). The report contains:
@@ -135,13 +135,14 @@ the [Week 4 page](../week-04/index.md). The report contains:
   depth-to-length ratio it implies, read against the class plot.
 - **Figures:** Figure 1, the normal stress at the fixed end of one longest
   beam, zoomed so the top face is readable, with its Maximum marked; Figure 2,
-  the shear stress through the depth at mid-length of the same beam; Figure 3, the section's
-  plot of both stresses against beam length on log axes, with the number of
-  beams in it. Under them, say where each largest stress sits in the model and
-  why the model departs from the formulas near the wall and on the short
-  beams.
+  the shear stress through the depth at mid-length of the same beam; Figure 3,
+  the section's plot of both stresses against beam length on log axes, taken
+  after every lab section has met, with the number of beams in it. Under them,
+  say where each largest stress sits in the model and why the model departs
+  from the formulas near the wall and on the short beams.
 - **Conclusion:** which of your own beams could skip the shear calculation, and
   what the agreement with the formulas does and does not show.
+- **AI use:** the one line the lab reports page asks for.
 
 | Scoring (10 points, graded for accuracy) | Points |
 |---|---:|

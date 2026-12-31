@@ -17,9 +17,10 @@ sensitivity from the [Week 8](index.md) lectures.
 click is in the [step-by-step tutorial](../../lab-08-shaft-keyway-kt/index.html);
 this page says what to do and why.
 
-**Background (optional):** the course video
-[ME EN 372 Lab 8 (Stage B): A Keyseat Kt, and the Rung That Says You Are Converged](https://www.youtube.com/watch?v=2GMW66gFWfc)
-refines this model's fillet on screen. Shigley covers stress concentration in
+**Background (optional):** a
+[course video](https://www.youtube.com/watch?v=2GMW66gFWfc) refines this
+model's fillet three times on screen and reads the peak after each
+refinement. Shigley covers stress concentration in
 [§3-13, p. 136][S3-13], first estimates of the factors for shafts in
 [§7-4, p. 392][S7-4], keys and keyseats in [§7-7, p. 412][S7-7], and notch
 sensitivity in [§6-10, p. 332][S6-10]. Symbols follow the
@@ -137,6 +138,9 @@ in the week after the lab; the day and time are listed on the
   under it: where on the keyseat the peak sits and why there, and one specific
   reason the model's $K_{ts}$ differs from the table's.
 - **Conclusion:** what the comparison shows, and what it does not.
+- **AI use:** the one line the
+  [lab report format](../../labs/lab-writeup-rubric.md#what-a-report-contains)
+  asks for.
 
 | Scoring (10 points, graded for accuracy) | Points |
 |---|---:|

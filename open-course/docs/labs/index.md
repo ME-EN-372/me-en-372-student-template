@@ -6,9 +6,10 @@ decision about the model that the report defends. The project labs are working
 sessions for the [design project](../project/index.md).
 
 Each finite element lab has a handout (the purpose, the hand calculations, the
-steps and why, the decision, the deliverable and its points), a key for
-instructors and graders, and a step-by-step tutorial with every click. Reports
-follow one format: [lab reports](lab-writeup-rubric.md).
+steps and why, the decision, the deliverable and its points), a key (the
+reference numbers, the acceptable answers to the decision and the common
+errors), and a step-by-step tutorial with every click. Reports follow one
+format: [lab reports](lab-writeup-rubric.md).
 
 | Lab | What you model | Handout | Key | Clicks |
 |---|---|---|---|---|
@@ -27,6 +28,5 @@ The project labs: [Lab 4](../weeks/week-04/lab-4.md),
 There is no Lab 6: the first exam takes that Thursday.
 
 Each week page lists the day and time its lab meets and when its deliverable is
-due. The scripts that recompute every number in the handouts and keys, and the
-independent CalculiX models, are in
-[`checks/`](https://github.com/ME-EN-372/me-en-372-student-template/tree/open-course/open-course/docs/labs/checks).
+due. Each key links the script that recomputes every number in its handout and
+key, and the independent CalculiX model of the lab's part.

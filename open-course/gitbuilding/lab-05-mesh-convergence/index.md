@@ -8,7 +8,7 @@
 
 > *Refine the mesh, and does the peak stress settle down? On a notched rod it does, onto a number the Shigley chart predicts. On a sharp inside corner it never does, no matter how long Ansys runs.*
 
-Read this page before your section meets. Nothing is due before the session.
+Read this page before your section meets. Nothing is handed in before the session; watch the walkthrough video and work the hand calculations in the handout first.
 
 
 ## Watch first
