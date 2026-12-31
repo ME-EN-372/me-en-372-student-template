@@ -459,18 +459,21 @@ a{color:inherit}
   <h2>Q: A concrete footbridge cracked at a joint near its end, not at midspan. What was the joint failing to carry?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: NTSB drawing of the north end of the span: diagonal member 11 and vertical member 12 meeting the deck at node 11/12, with the mapped cracks running through the deck and diaphragm below them</div></div>
-      <p class="credit">Figure: National Transportation Safety Board (NTSB), <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf">Pedestrian Bridge Collapse Over SW 8th Street, Miami, Florida</a>, report HAR-19/02, Figure 33, p. 93.</p>
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l6-deck-fiu-node-step1.png" alt="Schematic of the north end of the span: the deck, cast first, along the bottom and the canopy along the top; vertical member 12 at the end, over the pier; diagonal member 11, cast later, rising from the deck at the end toward midspan. A dashed line marks the cold joint where members 11 and 12 sit on the deck.">
+        <img class="frag" data-step="1" src="../../../assets/figures/l6-deck-fiu-node-step2.png" alt="The compression C in member 11 pushes along the member into the node. Its horizontal part, C cos theta, pushes along the deck across the cold joint while the deck holds it back; its vertical part, C sin theta, goes down into the pier.">
+      </div></div>
+      <p class="credit">Course figure, make_diagrams.py: a schematic of node 11/12, not to scale, after the National Transportation Safety Board (NTSB) report <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf">Pedestrian Bridge Collapse Over SW 8th Street, Miami, Florida</a>, HAR-19/02, Figure 33, p. 93.</p>
     </div>
     <div class="col" style="flex:0 0 540px">
       <div class="card"><p>The Florida International University (FIU) footbridge in Miami was a concrete truss. Its deck was cast first; the end diagonal, member 11, was cast onto the hardened deck: a cold joint.</p></div>
       <div class="q"><p><b>Q:</b> Bending peaks near midspan. What did this joint, near the end, have to carry across the plane between the two pours?</p></div>
-      <div class="frag a"><p>Shear. The diagonal pushed along the deck, and that push had to cross the joint as a shear force: the box boom's check, the force that must cross a joined plane against what the plane can carry.</p></div>
-      <div class="frag metrics" style="grid-template-columns:1fr 1fr">
+      <div class="frag a" data-step="1"><p>Shear. The diagonal pushed along the deck, and that push had to cross the joint as a shear force: the box boom's check, the force that must cross a joined plane against what the plane can carry.</p></div>
+      <div class="frag metrics" data-step="2" style="grid-template-columns:1fr 1fr">
         <div class="metric"><strong>978 kips</strong><span>4350 kN, the shear force the design used (p. 119)</span></div>
         <div class="metric"><strong>1806 to 1846 kips</strong><span>8030 to 8210 kN, four federal analyses after the collapse (p. 77)</span></div>
       </div>
-      <div class="frag card"><p>Cracks at the joint were judged no safety concern on the morning of the collapse. That afternoon the span fell onto open lanes, and six people died.</p></div>
+      <div class="frag card" data-step="3"><p>Cracks at the joint were judged no safety concern on the morning of the collapse. That afternoon the span fell onto open lanes, and six people died.</p></div>
     </div>
   </div>
 </section>

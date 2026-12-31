@@ -351,6 +351,124 @@ def paperback_frames():
             round(float(np.degrees(L / (Rb + (n - 0.5) * h))), 1))
 
 
+def fiu_node_frames():
+    """L6 deck, the Florida International University footbridge: a schematic,
+    not to scale, of the north end of the span after NTSB report HAR-19/02
+    (Figure 33, p. 93). The deck was cast first and diagonal member 11 later,
+    onto the hardened deck, so member 11 and vertical member 12 meet the deck
+    at node 11/12 across a cold joint (step 1). Member 11 is in compression;
+    at the node its force C splits into a vertical part, carried down into
+    the pier, and a horizontal part along the deck that has to cross the cold
+    joint as a shear force (step 2). Both frames share one canvas so the
+    second covers the first. The angle of member 11 is schematic."""
+    assets = HERE.parents[2] / "assets" / "figures"
+    concrete, lead, pier_fc = "#e5e7eb", "#888888", "#cfd4da"
+    th = np.radians(35.0)
+    xr, t_deck, y_can, t_can = 10.0, 0.9, 5.0, 0.45
+    w12, w11 = 0.75, 0.80
+    bx2 = xr - w12                      # right end of member 11's base
+    bx1 = bx2 - w11 / np.sin(th)        # left end of member 11's base
+    run = (y_can - t_deck) / np.tan(th)
+    ux, uy = -np.cos(th), np.sin(th)    # unit vector up member 11's axis
+    base_mid = np.array([(bx1 + bx2) / 2, t_deck])
+
+    def top_arrow(ax, tail, tip, color, lw=2.6, ms=18):
+        ax.add_patch(FancyArrowPatch(tail, tip, arrowstyle="-|>", color=color,
+                                     lw=lw, mutation_scale=ms, shrinkA=0,
+                                     shrinkB=0, zorder=7))
+
+    def zigzag(ax, x, y0, y1):
+        ys = np.linspace(y0 - 0.1, y1 + 0.1, 7)
+        xs = x + np.array([0, -0.12, 0.12, -0.12, 0.12, -0.12, 0])
+        ax.plot(xs, ys, color=INK, lw=1.2, zorder=4)
+
+    def canvas():
+        fig, ax = plt.subplots(figsize=(6.4, 4.0), dpi=200)
+        ax.set_xlim(-0.9, 12.9)
+        ax.set_ylim(-2.45, 6.2)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        fig.subplots_adjust(0, 0, 1, 1)
+        # deck, canopy and pier
+        ax.add_patch(Rectangle((0, 0), xr, t_deck, fc=concrete, ec=INK,
+                               lw=1.5, zorder=2))
+        ax.add_patch(Rectangle((0, y_can), xr, t_can, fc=concrete, ec=INK,
+                               lw=1.5, zorder=2))
+        zigzag(ax, 0, 0, t_deck)
+        zigzag(ax, 0, y_can, y_can + t_can)
+        ax.add_patch(Rectangle((xr - 1.7, -2.1), 1.5, 1.95, fc=pier_fc,
+                               ec=INK, lw=1.5, zorder=2))
+        ax.add_patch(Rectangle((xr - 1.55, -0.15), 1.2, 0.15, fc="#4b5563",
+                               ec=INK, lw=1.0, zorder=2))
+        # vertical 12 and diagonal 11, both cast onto the deck
+        ax.add_patch(Rectangle((bx2, t_deck), w12, y_can - t_deck,
+                               fc=concrete, ec=INK, lw=1.5, zorder=2))
+        ax.add_patch(Polygon([(bx1, t_deck), (bx2, t_deck),
+                              (bx2 - run, y_can), (bx1 - run, y_can)],
+                             closed=True, fc=concrete, ec=INK, lw=1.5, zorder=2))
+        # the cold joint under the node
+        ax.plot([bx1 - 0.1, xr], [t_deck, t_deck], color=TENS, lw=3.0,
+                ls=(0, (3, 1.6)), zorder=5)
+        # labels
+        ax.text(2.6, t_deck / 2, "deck, cast first", ha="center",
+                va="center", fontsize=13, color=INK, zorder=6)
+        ax.text(7.2, y_can + t_can + 0.2, "canopy", ha="left", va="bottom",
+                fontsize=13, color=INK)
+        mid11 = base_mid + 3.6 * np.array([ux, uy])
+        ax.plot([mid11[0] - 0.35, 3.05], [mid11[1] - 0.2, 2.15], color=lead,
+                lw=1.0, zorder=6)
+        ax.text(3.0, 2.05, "member 11,\ncast later", ha="right", va="top",
+                fontsize=13, color=INK, linespacing=1.15)
+        ax.plot([xr + 0.05, xr + 0.55], [3.4, 3.4], color=lead, lw=1.0)
+        ax.text(xr + 0.62, 3.4, "member 12", ha="left", va="center",
+                fontsize=13, color=INK)
+        ax.plot([7.9, 6.3], [t_deck - 0.03, -0.75], color=lead, lw=1.0,
+                zorder=6)
+        ax.text(6.25, -0.8, "cold joint", ha="right", va="top", fontsize=13,
+                color=TENS)
+        ax.text(xr + 0.0, -1.2, "pier", ha="left", va="center", fontsize=13,
+                color=INK)
+        arrow(ax, (3.4, 6.0), (0.9, 6.0), lead, lw=1.4, ms=12)
+        ax.text(3.55, 6.0, "toward midspan", ha="left", va="center",
+                fontsize=12, color=lead)
+        return fig, ax
+
+    fig, ax = canvas()
+    with plt.rc_context({"savefig.bbox": "standard"}):
+        fig.savefig(assets / "l6-deck-fiu-node-step1.png")
+    plt.close(fig)
+
+    # step 2: the compression in member 11 and its two parts at the node
+    fig, ax = canvas()
+    p_tail = base_mid + 3.0 * np.array([ux, uy])
+    p_tip = base_mid + 1.05 * np.array([ux, uy])
+    top_arrow(ax, tuple(p_tail), tuple(p_tip), LOAD, lw=3.0, ms=20)
+    ax.text(p_tail[0] + 0.15, p_tail[1] + 0.3, "$C$", ha="left",
+            va="bottom", fontsize=16, color=LOAD)
+    # horizontal part along the joint, and the deck holding it back
+    y_up, y_dn = t_deck + 0.28, t_deck - 0.28
+    top_arrow(ax, (bx1 - 0.2, y_up), (bx1 + 1.55, y_up), TENS)
+    top_arrow(ax, (bx1 + 1.55, y_dn), (bx1 + 0.1, y_dn), TENS)
+    ax.text(bx1 - 1.0, y_up - 0.1, r"$C\,\cos\,\theta$", ha="right",
+            va="bottom", fontsize=15, color=TENS)
+    # vertical part down into the pier
+    xv = xr - 0.95
+    top_arrow(ax, (xv, t_deck - 0.05), (xv, -1.35), LOAD)
+    ax.text(xr - 1.8, -1.45, r"$C\,\sin\,\theta$", ha="right", va="center",
+            fontsize=15, color=LOAD)
+    # the angle of member 11 from the deck, marked where it meets the canopy
+    cx, cy = bx2 - run, y_can
+    arc = np.linspace(-th, 0.0, 40)
+    ax.plot(cx + 1.25 * np.cos(arc), cy + 1.25 * np.sin(arc), color=INK,
+            lw=1.2, zorder=6)
+    ax.text(cx + 1.6 * np.cos(-th / 2), cy + 1.6 * np.sin(-th / 2),
+            r"$\theta$", ha="center", va="center", fontsize=15, color=INK)
+    with plt.rc_context({"savefig.bbox": "standard"}):
+        fig.savefig(assets / "l6-deck-fiu-node-step2.png")
+    plt.close(fig)
+    return round(float(np.degrees(th)), 1)
+
+
 if __name__ == "__main__":
     print("pump section:", pump_section())
     print("axle M_step, s_step, s_mid:", axle_stress())
@@ -358,3 +476,4 @@ if __name__ == "__main__":
     print("box I, tau_max, tau at web top:", box_section())
     print("tie bar peak at 15 mm:", tie_bar_peak())
     print("paperback angles, bottom and top page:", paperback_frames())
+    print("FIU node, schematic angle of member 11 (deg):", fiu_node_frames())
