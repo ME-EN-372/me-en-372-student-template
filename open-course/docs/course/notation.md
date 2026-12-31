@@ -33,8 +33,7 @@ a slice of length $dx$ with positive $V$ and $M$ on both faces. Drawn by
 [make_diagrams.py](../weeks/week-02/figures/make_diagrams.py).*
 
 With this convention the load, shear and moment relations are
-$q = dV/dx$ ([Shigley Eq. (3-3), p. 96][E3-3]) and $V = dM/dx$
-([Eq. (3-4), p. 96][E3-4]). Where Shigley draws a downward load as $w$, it
+$q = dV/dx$ and $V = dM/dx$ (Shigley [§3-2, p. 94][S3-2]). Where Shigley draws a downward load as $w$, it
 is the same relation with $w = -q$, so $dV/dx = -w$.
 
 ### Principal stresses and Mohr's circle
@@ -82,7 +81,7 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 | $a$ | distance from a support or an end to a load | mm or m | Week 1, L2 | same ([Table A-9][TA-9]) |
 | $F$ | a point force, the axial force in a bar, or the normal force on a curved beam's section | N | Week 1, L2 | same |
 | $P$, $P_{cr}$ | the external tensile load on a bolted joint; the axial load on a column and its critical (buckling) value | N | Week 12, L33; Week 14, L36 | same ([§8-7, p. 459][S8-7]; [§4-12, p. 218][S4-12]) |
-| $q$ | load intensity: distributed load per unit length, positive upward | N/m | Week 2, L3 | same ([Eq. (3-3)][E3-3]) |
+| $q$ | load intensity: distributed load per unit length, positive upward | N/m | Week 2, L3 | same ([§3-2, p. 94][S3-2]) |
 | $m$, $g$, $W$ | mass; acceleration of gravity, 9.81 m/s²; weight, $W = mg$ | kg, m/s², N | Week 2, L4 | same |
 | $W_t$ | tangential force on a gear tooth | N | Week 4, L9 | same |
 | $R_A$, $R_B$; $M_A$ | support reaction at point A or B; the moment reaction at a fixed support A | N; N m | Week 2, L3 | numbers them $R_1$, $R_2$, $M_1$ in its examples |
@@ -93,7 +92,7 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 | $r$ | radius: the radial distance in a shaft, a cylinder or a curved beam; the fillet or notch radius in a stress-concentration chart | mm | Week 1, L2 | same |
 | $b$, $h$, $t$ | width and depth of a rectangular section, $h$ in the plane of bending; thickness of a wall or plate | mm | Week 3, L5 | same |
 | $c$ | distance from the neutral axis to the outer fiber | mm | Week 3, L5 | same ([§3-10, p. 114][S3-10]) |
-| $I$, $J$ | second moment of area; polar second moment of area | mm⁴ | Week 3, L5; Week 1, L2 | same ([Eq. (3-38)][E3-38]) |
+| $I$, $J$ | second moment of area; polar second moment of area | mm⁴ | Week 3, L5; Week 1, L2 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
 | $Q$, $Z$ | first moment of area, for transverse shear; section modulus $I/c$ | mm³ | Week 3, L6; Week 3, L5 | same |
 | $k$ | radius of gyration of a column's section, $k = \sqrt{I/A}$ | mm | Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
 
@@ -105,8 +104,8 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 | $\sigma_x$, $\sigma_y$, $\tau_{xy}$ | stress components on the $x$ and $y$ faces of an element | MPa | Week 1, L2 | same ([§3-6, p. 102][S3-6]) |
 | $\sigma_A$, $\sigma_B$ | the two in-plane principal stresses of plane stress, $\sigma_A \ge \sigma_B$ | MPa | Week 1, L2 | same in Chapter 5; [§3-6][S3-6] writes them $\sigma_1$, $\sigma_2$ |
 | $\sigma_1$, $\sigma_2$, $\sigma_3$ | the three principal stresses, ordered $\sigma_1 \ge \sigma_2 \ge \sigma_3$ | MPa | Week 4, L8 | same ([§3-7, p. 109][S3-7]) |
-| $\phi$, $\phi_p$ | rotation of a stress element, counterclockwise positive; the angle from $x$ to a principal direction | degrees | Week 1, L2 | same ([Eq. (3-13), p. 104][E3-13]) |
-| $C$, $R$ | center and radius of Mohr's circle | MPa | Week 1, L2 | course symbols for the quantities in [Eq. (3-14)][E3-14] |
+| $\phi$, $\phi_p$ | rotation of a stress element, counterclockwise positive; the angle from $x$ to a principal direction | degrees | Week 1, L2 | same ([§3-6, p. 102][S3-6]) |
+| $C$, $R$ | center and radius of Mohr's circle | MPa | Week 1, L2 | course symbols; Shigley writes the center and radius out in full ([§3-6, p. 102][S3-6]) |
 | $\tau_{\max}$ | the largest shear stress of the case the page names: $(\sigma_1 - \sigma_3)/2$ at a point, $Tr/J$ at a shaft's surface, or the neutral-axis value in transverse shear | MPa | Week 1, L2 | same |
 | $\sigma'$ | von Mises stress | MPa | Week 6, L16 | same ([§5-5, p. 261][S5-5]) |
 | $\sigma_0$, $\tau_0$ | nominal stress at a notch, as the stress-concentration chart defines it | MPa | Week 3, L7 | same ([§3-13, p. 136][S3-13]) |
@@ -114,7 +113,7 @@ is the same relation with $w = -q$, so $dV/dx = -w$.
 | $\epsilon$ | normal strain | none | Week 3, L5 | same |
 | $E$, $G$, $\nu$ | modulus of elasticity, shear modulus, Poisson's ratio | GPa, GPa, none | Week 2, Lab 2 | same |
 | $y$ | deflection of a beam, positive upward | mm | Week 5, L11 | same ([§4-3, p. 182][S4-3]) |
-| $\theta$ | angle of twist of a shaft | rad | Week 2, Lab 2 | same ([Eq. (3-35), p. 126][E3-35]) |
+| $\theta$ | angle of twist of a shaft | rad | Week 2, Lab 2 | same ([§3-12, p. 126][S3-12]) |
 | $\delta$ | a change of length (the elongation of a bar, the compression of a joint's members) or the radial interference of a fit | mm | Week 6, L15 | same |
 | $\rho$ | radius of curvature of a bent beam | mm | Week 3, L5 | same |
 | $\alpha$, $\Delta T$ | coefficient of thermal expansion; change of temperature | 1/°C; °C | Week 6, L15 | same |
@@ -258,12 +257,6 @@ Shigley's. The rule the course follows for each:
   also $\alpha$ in Shigley, appears only in thread geometry.
 
 <!-- shigley-links -->
-[E3-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/6[data-uuid-7e376cf8afc944c68a9fcaf1819e46cc]/2[data-uuid-ef55bb9b65824fd08c8860843d6ab380]/2[data-uuid-7553d3b8377f4b30b2a0b1174fbc0145]/2/2/4[data-uuid-5293d669ca144cf5886a8a594c64aafe]
-[E3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]
-[E3-3]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/20[data-uuid-dbb00178003749e0ae2284a6f37166de]/2[data-uuid-ac8178012aa84c72b01dd9a00c693476]/2[data-uuid-566336259edc4268a7326715054f05fc]/2/2/4[data-uuid-d5364d0a47444df5aec1d7a4a7d4b1b9]
-[E3-35]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/14[data-uuid-c32ff8312b61439790c131d310f9a93c]/2[data-uuid-2f0da1185ee7449dac48bd95c84715bf]/2[data-uuid-0ada269c47bd47c0bd7707423ddf213e]/2/2/4[data-uuid-7cb609f8fdad489495a2c9235bdc2e02]
-[E3-38]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/34[data-uuid-a1d16720516b4ee8849a8df65d4ed8ea]/2[data-uuid-36ced6b5d2974cdda7ea7edbf5c7347d]/2[data-uuid-5e594735bc4a48ffae278d225a27d6e8]/2/2/4[data-uuid-89a33203b97d48cd933b0d44fd545370]
-[E3-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/20[data-uuid-dbb00178003749e0ae2284a6f37166de]/2[data-uuid-ac8178012aa84c72b01dd9a00c693476]/2[data-uuid-566336259edc4268a7326715054f05fc]/2/6/4[data-uuid-443826a5d98b405f8e5a711e73399466]
 [F3-3]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/36[data-uuid-290236abb4fb452fad2e861a94a32512]/4/2[data-uuid-25b57905bbd143b3831680682ea08608]/2[data-uuid-e7625a3206674e99a6b01d4e2e449475]/4/1:13[nti%2Con%20]
 [S1-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4
 [S3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4
@@ -291,3 +284,5 @@ Shigley's. The rule the course follows for each:
 [TA-15]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]
 [TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]
 [TA-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]
+[S3-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4
+[S3-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4

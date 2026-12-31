@@ -23,9 +23,9 @@ single clockwise couple $C_0$ at midspan and nothing else. Its shear diagram
 is:
 
 - (a) zero everywhere
-- (b) constant over the whole span, with magnitude $C_0/l$
-- (c) zero except for a jump of $C_0$ at midspan
-- (d) a straight line from zero at one support to $C_0/l$ at the other
+- (b) zero except for a jump of $C_0$ at midspan
+- (c) a straight line from zero at one support to $C_0/l$ at the other
+- (d) constant over the whole span, with magnitude $C_0/l$
 
 *Taught in L3 ([Week 2](../weeks/week-02/l3-internal-loads.md)); practiced
 in Homework 1 and Homework 2.*
@@ -35,10 +35,10 @@ about a horizontal axis by a moment $M$. It is first set with the 20 mm side
 vertical, then turned so the 60 mm side is vertical, with the same $M$. The
 largest bending stress in the second position is:
 
-- (a) the same as in the first
-- (b) one third of the first
-- (c) one ninth of the first
-- (d) one twenty-seventh of the first
+- (a) one twenty-seventh of the first
+- (b) one ninth of the first
+- (c) one third of the first
+- (d) the same as in the first
 
 *Taught in L5 ([Week 3](../weeks/week-03/index.md)); practiced in
 Homework 3.*
@@ -74,10 +74,10 @@ Homework 1 and Homework 2.*
 end is replaced by one twice as long and twice the diameter, made of the
 same material and carrying the same force. The tip deflection:
 
-- (a) halves
-- (b) stays the same
-- (c) doubles
-- (d) is divided by 8
+- (a) is divided by 8
+- (b) halves
+- (c) stays the same
+- (d) doubles
 
 *Taught in L11 ([Week 5](../weeks/week-05/index.md)); practiced in
 Homework 4.*
@@ -87,10 +87,10 @@ $x = a$, and overhangs to a free end at $x = l$, with $l > a$. You
 integrate $EI\,d^2y/dx^2 = M(x)$ twice over the span between the supports,
 $0 \le x \le a$. Which two conditions fix its two constants of integration?
 
-- (a) $y(0) = 0$ and $y(a) = 0$
-- (b) $y(0) = 0$ and $y(l) = 0$
-- (c) $y(0) = 0$ and $dy/dx = 0$ at $x = 0$
-- (d) $y(a) = 0$ and $dy/dx = 0$ at $x = a$
+- (a) $y(0) = 0$ and $y(l) = 0$
+- (b) $y(0) = 0$ and $dy/dx = 0$ at $x = 0$
+- (c) $y(a) = 0$ and $dy/dx = 0$ at $x = a$
+- (d) $y(0) = 0$ and $y(a) = 0$
 
 *Taught in L11 ([Week 5](../weeks/week-05/index.md)); practiced in
 Homework 4.*

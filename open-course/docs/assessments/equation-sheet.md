@@ -79,7 +79,7 @@ direction.
 | Name | Equation | Applies when | Shigley |
 |---|---|---|---|
 | Largest shear stress | $\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | any stress state, with the three principal stresses ordered $\sigma_1 \ge \sigma_2 \ge \sigma_3$; count the zero normal stress of a free surface | [§3-7, p. 109][S3-7] |
-| Stress-concentration factors | $K_t = \dfrac{\sigma_{\max}}{\sigma_0}$, $K_{ts} = \dfrac{\tau_{\max}}{\tau_0}$ | $\sigma_0$ and $\tau_0$ are the nominal stresses as the chart defines them, usually at the reduced section. Apply them to a brittle part; for a ductile part under one static load they are usually left out ([§5-2, p. 257][S5-2]) | [§3-13, p. 136][S3-13] |
+| Stress-concentration factors | $K_t = \dfrac{\sigma_{\max}}{\sigma_0}$, $K_{ts} = \dfrac{\tau_{\max}}{\tau_0}$ | $\sigma_0$ and $\tau_0$ are the nominal stresses as the chart defines them, usually at the reduced section. Apply them to a brittle part, though Shigley lets gray cast iron go without them because its graphite flakes are already in its measured strength; for a ductile part under one static load they are usually left out ([§5-2, p. 257][S5-2]) | [§3-13, p. 136][S3-13] |
 
 ## 8. Static failure
 
@@ -132,7 +132,7 @@ direction.
 | Torque and axial force the fit carries | $T = \dfrac{\pi}{2} f p\, l\, d^2$, $F = \pi f p\, l\, d$ | $f$: coefficient of friction; $l$: length of the fit; $d = 2R$ | [§3-16, p. 144][S3-16] |
 | Shrink fit | $\Delta T = \dfrac{\delta_d}{\alpha d}$ | temperature rise of the hub to remove the interference; $\delta_d = 2\delta$, plus any assembly clearance; $\alpha$: coefficient of thermal expansion | [§3-16, p. 144][S3-16] |
 | Curved beam: neutral axis | $r_n = \dfrac{A}{\displaystyle\int \dfrac{dA}{r}}$, $r_n = \dfrac{h}{\ln(r_o/r_i)}$ (rectangle), $e = r_c - r_n$ | radii from the center of curvature; $r_c$: radius of the centroid; keep four or five figures in $r_n$, because $e$ is a small difference | [§3-18, p. 146][S3-18] |
-| Curved beam: stress | $\sigma = \dfrac{M(r_n - r)}{Ae\,r}$ | $M$ positive when it opens the curve | [§3-18, p. 146][S3-18] |
+| Curved beam: stress | $\sigma = \dfrac{M(r_n - r)}{Ae\,r}$ | $M$ taken about the centroidal axis of the section, positive when it opens the curve | [§3-18, p. 146][S3-18] |
 | Curved beam: inner and outer fibers | $\sigma_i = \dfrac{Mc_i}{Ae\,r_i} + \dfrac{F}{A}$, $\sigma_o = -\dfrac{Mc_o}{Ae\,r_o} + \dfrac{F}{A}$ | $c_i = r_n - r_i$ and $c_o = r_o - r_n$; $F$: normal force on the section, positive in tension, zero when there is none | [§3-18, p. 146][S3-18] |
 
 <!-- shigley-links -->

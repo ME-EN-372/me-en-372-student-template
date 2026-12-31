@@ -26,7 +26,7 @@ take-home part of Exam 1 allows your textbook, your notes and Claude through
 **How long the practice exams take.** Every question and problem carries a
 time estimate. For Exam 1, the six questions and any two problems take 30 to
 36 minutes of the 50, and the other three, 30 to 36 minutes, are the
-take-home part. The Exam 2 practice exam takes about 114 minutes of the 3
+take-home part. The Exam 2 practice exam takes about 118 minutes of the 3
 hours. [check_exams.py](checks/check_exams.py) sums the estimates and
 recomputes every number in the practice exams and keys.
 

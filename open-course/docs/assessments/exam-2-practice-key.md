@@ -9,23 +9,27 @@ diameter.
 
 ## Part A
 
-**A1: (c).** In pure torsion the in-plane principal stresses are
+**A1: (d).** In pure torsion the in-plane principal stresses are
 $\sigma_A = \tau$ and $\sigma_B = -\tau$. Distortion energy:
 $\sigma' = (\tau^2 + \tau^2 + \tau^2)^{1/2} = \sqrt{3}\,\tau$, so
 $n = S_y/(\sqrt{3}\,\tau)$. Maximum shear stress: $\sigma_1 - \sigma_3 = 2\tau$,
 so $n = S_y/(2\tau)$. The ratio is $2/\sqrt{3} = 1.15$
-([§5-4, p. 259][S5-4]; [§5-5, p. 261][S5-5]).
+([§5-4, p. 259][S5-4]; [§5-5, p. 261][S5-5]). Choice (a), 0.58, is
+$1/\sqrt{3}$, the distortion-energy ratio $S_{sy}/S_y$ rather than a ratio
+of factors of safety, and (b) is the ratio upside down.
 
-**A2: (a).** With $\sigma_A \ge 0 \ge \sigma_B$:
+**A2: (b).** With $\sigma_A \ge 0 \ge \sigma_B$:
 $1/n = \sigma_A/S_{ut} - \sigma_B/S_{uc} = 60/200 - (-120)/750 = 0.300 + 0.160 = 0.460$,
-so $n = 2.17$ ([§5-9, p. 275][S5-9]). Choice (b) uses $S_{ut}$ for both
+so $n = 2.17$ ([§5-9, p. 275][S5-9]). Choice (a) uses $S_{ut}$ for both
 terms, (c) is $S_{ut}/\sigma_A$, and (d) loses the sign of $\sigma_B$.
 
-**A3: (d).** $1/n_f = \sigma_a/S_e + \sigma_m/S_{ut} = 50/200 + 50/600 = 0.250 + 0.083 = 0.333$,
+**A3: (a).** $1/n_f = \sigma_a/S_e + \sigma_m/S_{ut} = 50/200 + 50/600 = 0.250 + 0.083 = 0.333$,
 so $n_f = 3.0$ ([§6-13, p. 345][S6-13]). Choice (b), $S_e/\sigma_a$, leaves
-out the midrange stress.
+out the midrange stress; (c), $S_{ut}/(\sigma_a + \sigma_m)$, treats the
+peak of the cycle as a static stress; (d), $S_{ut}/\sigma_m$, leaves out
+the alternating stress.
 
-**A4: (b).** A ground surface has a larger surface factor $k_a$ than a
+**A4: (d).** A ground surface has a larger surface factor $k_a$ than a
 machined one. A larger diameter lowers the size factor $k_b$, a reliability
 of 99 percent gives a reliability factor $k_e$ below 1, and a high
 temperature gives a temperature factor $k_d$ below 1
@@ -35,20 +39,20 @@ temperature gives a temperature factor $k_d$ below 1
 The remaining $1 - 0.4 = 0.6$ of the life at the first amplitude is
 $0.6 \times 10^5 = 6 \times 10^4$ cycles ([§6-17, p. 363][S6-17]).
 
-**A6: (a).** $r_i/t = 200/5 = 40$, so the wall is thin.
+**A6: (b).** $r_i/t = 200/5 = 40$, so the wall is thin.
 $\sigma_t = p d_i/(2t) = 2(400)/(2 \times 5) = 80$ MPa,
 $\sigma_l = p d_i/(4t) = 40$ MPa, and $\sigma_r = 0$ at the outside
 surface, so $\sigma_1 = 80$, $\sigma_2 = 40$ and $\sigma_3 = 0$ MPa, and
 $\tau_{\max} = (\sigma_1 - \sigma_3)/2 = 40$ MPa
-([§3-14, p. 138][S3-14]; [§3-7, p. 109][S3-7]). Choice (b),
+([§3-14, p. 138][S3-14]; [§3-7, p. 109][S3-7]). Choice (a),
 $(\sigma_t - \sigma_l)/2$, is the largest shear in the plane of the wall
 and misses the third principal stress.
 
-**A7: (d).** The neutral axis of a curved beam lies a distance
+**A7: (a).** The neutral axis of a curved beam lies a distance
 $e = r_c - r_n$ from the centroid, toward the center of curvature
 ([§3-18, p. 146][S3-18]).
 
-**A8: (b).** The interface pressure $p$ is proportional to the radial
+**A8: (c).** The interface pressure $p$ is proportional to the radial
 interference $\delta$, and the torque the fit carries,
 $T = (\pi/2) f p l d^2$, is proportional to $p$
 ([§3-16, p. 144][S3-16]).
@@ -84,7 +88,9 @@ $\sigma_2 = 0$ and $\sigma_3 = -3.1$ MPa, and the largest shear stress is
    wind; the torsional shear stress is the same everywhere on the surface;
    the transverse shear stress is zero at those two points. The face toward
    the wind is in tension; the other has the same magnitudes in
-   compression.
+   compression, which gives the same $\sigma_1 - \sigma_3$ and the same
+   $\sigma'$, so for a ductile steel the two points are equally critical.
+   The tension point is worked below.
 3. $\sigma_x = \dfrac{32M}{\pi d^3} = \dfrac{32(3.0 \times 10^6\ \text{N mm})}{\pi (60\ \text{mm})^3} = 141.5\ \text{MPa}$.
 4. $\tau_{xy} = \dfrac{16T}{\pi d^3} = \dfrac{16(0.90 \times 10^6\ \text{N mm})}{\pi (60\ \text{mm})^3} = 21.2\ \text{MPa}$.
 5. Mohr's circle ([§3-6, p. 102][S3-6]): $C = \sigma_x/2 = 70.7$ MPa and
@@ -127,8 +133,12 @@ around it.
 - Brittle theories: "gray cast iron", with "$S_{ut} = 210$ MPa and
   $S_{uc} = 750$ MPa": unequal strengths and no yield strength.
 - One static load: "the operator leans on the crank once".
-- Stress concentration applied, because the material is brittle:
-  "$K_t = 1.8$ in bending and $K_{ts} = 1.5$ in torsion".
+- Stress concentration applied: "$K_t = 1.8$ in bending and
+  $K_{ts} = 1.5$ in torsion; apply both." A brittle part takes the full
+  factor, as L19 shows. Shigley ([§5-2, p. 257][S5-2]) notes that the
+  graphite flakes in gray iron already lower its measured strength, so the
+  book allows the factors to be left out for gray iron; applying them is
+  the conservative choice.
 - "Leave out transverse shear."
 
 **Solution.**
@@ -174,9 +184,10 @@ yield factor is **6.13**.
   is "fixed in direction", so $\sigma_m = 0$.
 - Steady torque: "carries a steady torque of 60 N m", so $\tau_a = 0$.
 - Marin factors: "$k_a = a S_{ut}^{\,b}$ with $a = 3.04$ and $b = -0.217$
-  for $S_{ut}$ in MPa", the size factor for $d = 28$ mm from the
-  [equation sheet](equation-sheet.md), and "Take the load, temperature and
-  reliability factors as 1."
+  for $S_{ut}$ in MPa", and the size factor from the
+  [equation sheet](equation-sheet.md): "Take the size factor at the 28 mm
+  diameter, and the load, temperature and reliability factors as 1." The
+  fillet is on the 28 mm diameter, so the stresses are figured there too.
 - Notch values: "$K_t = 1.9$, $K_{ts} = 1.5$, $q = 0.82$ and $q_s = 0.86$".
 - $S_e' = 0.5 S_{ut}$, because $S_{ut} = 760$ MPa is below 1400 MPa.
 
@@ -201,7 +212,11 @@ yield factor is **6.13**.
     so $n_f = 2.21$.
 11. First-cycle yield:
     $\sigma_{\max}' = \sqrt{(\sigma_a + \sigma_m)^2 + 3(\tau_a + \tau_m)^2} = \sqrt{96.8^2 + 3(19.9)^2} = 102.7$ MPa,
-    so $n_y = S_y/\sigma_{\max}' = 630/102.7 = 6.13$.
+    so $n_y = S_y/\sigma_{\max}' = 630/102.7 = 6.13$. The problem asks for
+    the von Mises stress at the peak of the cycle. Adding
+    $\sigma_a' + \sigma_m' = 131.3$ MPa instead is a quicker estimate that is
+    never lower than $\sigma_{\max}'$, so it is conservative:
+    $630/131.3 = 4.80$ ([§7-4, p. 392][S7-4]).
 
 **Sanity check.** The bending term is 90 percent of the Goodman sum
 ($0.406/0.452$), so a smaller moment or a larger fillet would help most,
@@ -250,7 +265,9 @@ uses up the most life: 83 percent of each week's damage.
 $a(10^3)^b = 612$ MPa and $a(10^6)^b = 240$ MPa. Both lives lie between
 $10^3$ and $10^6$ cycles, inside the line's range. The 150 jams cost a
 fifth as much as the 6000 heavy cycles: a cycle's size matters more than
-the count.
+the count. Extending the line below $S_e$ would be wrong for uncracked
+steel: it would give the 200 MPa level a life of $3.84 \times 10^6$
+cycles, add 0.182 to each week's damage and cut the life to 4.5 weeks.
 
 ## B5. Flywheel shrink fit
 
@@ -323,8 +340,9 @@ low by a factor of **1.20**.
 3. $e = r_c - r_n = 0.678$ mm, $c_i = r_n - r_i = 7.322$ mm and
    $c_o = r_o - r_n = 8.678$ mm.
 4. Loads on section A-A, from a free body of the hook below it: a normal
-   force of 400 N in tension and $M = F r_c = 400(32) = 12\,800$ N mm,
-   which opens the curve, so $M$ is positive.
+   force of 400 N in tension and, about the centroidal axis of the section,
+   $M = F r_c = 400(32) = 12\,800$ N mm, which opens the curve, so $M$ is
+   positive.
 5. $\sigma_i = \dfrac{M c_i}{A e\, r_i} + \dfrac{F}{A} = \dfrac{12\,800(7.322)}{96(0.678)(24)} + \dfrac{400}{96} = 60.0 + 4.2 = 64.1$ MPa.
 6. $\sigma_o = -\dfrac{M c_o}{A e\, r_o} + \dfrac{F}{A} = -\dfrac{12\,800(8.678)}{96(0.678)(40)} + 4.2 = -42.7 + 4.2 = -38.5$ MPa.
 7. The inner fiber is in uniaxial tension: $n = S_y/\sigma_i = 250/64.1 = 3.90$.

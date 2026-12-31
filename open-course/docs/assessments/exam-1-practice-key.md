@@ -8,12 +8,12 @@ points to a radius used for a diameter or a unit left in mm.
 
 ## Part A
 
-**A1: (b).** Moments about the left support, counterclockwise positive:
+**A1: (d).** Moments about the left support, counterclockwise positive:
 $R_B l - C_0 = 0$, so $R_B = C_0/l$ up and $R_A = -C_0/l$ (down). No force
 acts between the supports, so $V = R_A$ along the whole span: constant, with
 magnitude $C_0/l$. The couple steps $M$, not $V$ ([§3-2, p. 94][S3-2]).
 
-**A2: (b).** For a rectangle, $\sigma_{\max} = Mc/I = 6M/(bh^2)$, with $h$
+**A2: (c).** For a rectangle, $\sigma_{\max} = Mc/I = 6M/(bh^2)$, with $h$
 the vertical side. First position: $6M/(60 \times 20^2) = 6M/24\,000$.
 Second: $6M/(20 \times 60^2) = 6M/72\,000$. The ratio is $1/3$
 ([§3-10, p. 114][S3-10]).
@@ -30,10 +30,10 @@ $\phi$ moves its point on the circle by $2\phi$ in the same direction
 $60°$ counterclockwise around the circle, so the element turns half that,
 $30°$, counterclockwise.
 
-**A5: (a).** $y_{\max} = Fl^3/(3EI)$ with $I = \pi d^4/64$, so the
+**A5: (b).** $y_{\max} = Fl^3/(3EI)$ with $I = \pi d^4/64$, so the
 deflection scales as $l^3/d^4 = 2^3/2^4 = 1/2$ ([Table A-9, p. 1047][TA-9]).
 
-**A6: (a).** A pin and a roller each stop deflection but not rotation, so
+**A6: (d).** A pin and a roller each stop deflection but not rotation, so
 $y = 0$ at both supports, $x = 0$ and $x = a$ ([§4-3, p. 182][S4-3]). The
 free end at $x = l$ deflects, and it lies outside the span being
 integrated.
@@ -60,11 +60,11 @@ $M = 200$ N m (sagging, bottom in tension). At hook B, $M = -112.5$ N m
 2. Moments about A: $R_B(1.5\ \text{m}) - (1.8\ \text{kN})(1.0\ \text{m}) = 0$,
    so $R_B = 1.20\ \text{kN}$ up.
 3. Vertical forces: $R_A + 1.20 - 1.8 = 0$, so $R_A = 0.60\ \text{kN}$ up.
-4. Shear from A to B ([Eq. (3-5)][E3-5]): $V = 0.60 - 0.9x$ kN, which is zero
+4. Shear from A to B ([§3-2, p. 94][S3-2]): $V = 0.60 - 0.9x$ kN, which is zero
    at $x = 0.60/0.9 = 0.667\ \text{m}$. Just left of B,
    $V = 0.60 - 0.9(1.5) = -0.75\ \text{kN}$; the reaction steps it to
    $-0.75 + 1.20 = 0.45\ \text{kN}$, which falls to zero at C.
-5. Moment from A to B ([Eq. (3-6)][E3-6]): $M = 0.60x - 0.45x^2$ kN m. At
+5. Moment from A to B, the area under the shear diagram: $M = 0.60x - 0.45x^2$ kN m. At
    $x = 0.667$ m, $M = 0.400 - 0.200 = 0.200\ \text{kN m} = 200\ \text{N m}$.
    At B, $M = 0.900 - 1.0125 = -0.1125\ \text{kN m} = -112.5\ \text{N m}$.
 6. The largest $|M|$ is 200 N m at $x = 0.667$ m: the critical section. At
@@ -101,17 +101,17 @@ plane of largest shear.
 1. $\dfrac{\sigma_x + \sigma_y}{2} = \dfrac{70 + (-10)}{2} = 30\ \text{MPa}$
    and $\dfrac{\sigma_x - \sigma_y}{2} = 40\ \text{MPa}$.
 2. The normal to the weld is at $\phi = 120°$, so $2\phi = 240°$.
-3. Normal stress on the weld ([Eq. (3-8), p. 103][E3-8]):
+3. Normal stress on the weld, from the transformation equations ([§3-6, p. 102][S3-6]):
    $\sigma = 30 + 40\cos 240° + (-30)\sin 240° = 30 - 20 + 25.98 = 36.0\ \text{MPa}$.
-4. Shear stress on the weld ([§3-6, p. 102][S3-6]):
+4. Shear stress on the weld:
    $\tau = -40\sin 240° + (-30)\cos 240° = 34.64 + 15.0 = 49.6\ \text{MPa}$.
 5. $R = \sqrt{40^2 + (-30)^2} = 50\ \text{MPa}$, so $\sigma_A = 30 + 50 = 80\ \text{MPa}$
-   and $\sigma_B = 30 - 50 = -20\ \text{MPa}$ ([Eq. (3-14), p. 104][E3-14]).
+   and $\sigma_B = 30 - 50 = -20\ \text{MPa}$.
    With the zero stress normal to the plane, the three ordered principal
    stresses are $\sigma_1 = 80$, $\sigma_2 = 0$ and $\sigma_3 = -20$ MPa.
 6. $\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y} = \dfrac{-60}{80} = -0.75$,
-   so $2\phi_p = -36.9°$ and $\phi_p = -18.4°$ ([Eq. (3-13), p. 104][E3-13]).
-   At that angle Eq. (3-8) gives $30 + 40(0.8) + (-30)(-0.6) = 80$ MPa, so it
+   so $2\phi_p = -36.9°$ and $\phi_p = -18.4°$. At that angle the
+   equation of line 3 gives $30 + 40(0.8) + (-30)(-0.6) = 80$ MPa, so it
    is the direction of $\sigma_A$.
 7. The largest in-plane shear stress is $R = 50$ MPa.
 
@@ -204,11 +204,11 @@ $0.101$ rad, which is $5.79°$, relative to the coupling.
 
 1. $J = \dfrac{\pi (d_o^4 - d_i^4)}{32} = \dfrac{\pi (30^4 - 24^4)}{32} = 46\,950\ \text{mm}^4$.
 2. $\tau_{\max} = \dfrac{T r_o}{J} = \dfrac{(250\,000\ \text{N mm})(15\ \text{mm})}{46\,950\ \text{mm}^4} = 79.9\ \text{MPa}$
-   ([Eq. (3-37), p. 127][E3-37]).
+   ([§3-12, p. 126][S3-12]).
 3. At the inside surface: $\tau_i = \dfrac{T r_i}{J} = \dfrac{(250\,000)(12)}{46\,950} = 63.9\ \text{MPa}$.
 4. $n = \dfrac{S_{sy}}{\tau_{\max}} = \dfrac{200}{79.9} = 2.50$.
 5. $\theta = \dfrac{T l}{G J} = \dfrac{(250\,000\ \text{N mm})(1500\ \text{mm})}{(79\,000\ \text{N/mm}^2)(46\,950\ \text{mm}^4)} = 0.101\ \text{rad} = 5.79°$
-   ([Eq. (3-35), p. 126][E3-35]).
+   (the same section).
 
 **Sanity check.** The shear stress is linear in $r$: $63.9/79.9 = 0.80 = 12/15$.
 A second route to the twist: the surface shear strain is
@@ -226,10 +226,4 @@ $\tau_{\max}$ is below $S_{sy}$, so the elastic formulas hold.
 [S4-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4
 [TA-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]
 [T3-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]
-[E3-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/6[data-uuid-7e376cf8afc944c68a9fcaf1819e46cc]/2[data-uuid-ef55bb9b65824fd08c8860843d6ab380]/2[data-uuid-7553d3b8377f4b30b2a0b1174fbc0145]/2/2/4[data-uuid-5293d669ca144cf5886a8a594c64aafe]
-[E3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]
-[E3-35]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/14[data-uuid-c32ff8312b61439790c131d310f9a93c]/2[data-uuid-2f0da1185ee7449dac48bd95c84715bf]/2[data-uuid-0ada269c47bd47c0bd7707423ddf213e]/2/2/4[data-uuid-7cb609f8fdad489495a2c9235bdc2e02]
-[E3-37]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/26[data-uuid-4a93923b499949a09fc8af8c222f2574]/2[data-uuid-1d3937441fe24ff3a62358ccd036a098]/2[data-uuid-c97fffca52624b56b1d92c99dca74c63]/2/2/4[data-uuid-b0f9e091ab1b4c55a241d923db3a7036]
-[E3-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/24[data-uuid-14e9811623064029b34a260928fe2a3e]/2[data-uuid-54589b23fd6247178041d3b2290f3498]/2[data-uuid-9bab5f5f61a9401697e7da59caa77b50]/2/2/4[data-uuid-d917b98f65364ea79478adb1bdec6444]
-[E3-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/24[data-uuid-14e9811623064029b34a260928fe2a3e]/2[data-uuid-54589b23fd6247178041d3b2290f3498]/2[data-uuid-9bab5f5f61a9401697e7da59caa77b50]/2/6/4[data-uuid-14b1948f43f74b0792ab574fe443beb6]
-[E3-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/14[data-uuid-fc4a7f3ba99d4b7c88c4fe12d03facfd]/2[data-uuid-bb96403b10f74cee9a60d36b566b3200]/2[data-uuid-4e70643c0ad741c696e309f332960a6a]/2/2/4[data-uuid-807fc713f4e64c40b8fd8c7dd67ad883]
+[S3-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4

@@ -92,7 +92,7 @@ check("E1 take-home part, longest three problems (min)", "index.md",
       "the other three, 30 to 36 minutes", 36, sum(sorted(b)[-3:]), 0)
 
 # ======================================================= Exam 1, Part A
-for q, letter in (("A1", "b"), ("A2", "b"), ("A3", "b"), ("A4", "a"), ("A5", "a"), ("A6", "a")):
+for q, letter in (("A1", "d"), ("A2", "c"), ("A3", "b"), ("A4", "a"), ("A5", "b"), ("A6", "d")):
     text_present(f"E1 {q} answer ({letter})", K1, f"**{q}: ({letter}).**")
 s_first, s_second = 6 / (60 * 20 ** 2), 6 / (20 * 60 ** 2)
 second("E1 A2 ratio of bending stresses", s_second / s_first, 1 / 3)
@@ -222,28 +222,31 @@ a2, b2 = minutes(E2)
 total2 = sum(a2) + sum(b2)
 second("E2 eight questions and six problems", 10 * len(a2) + len(b2), 86)
 check("E2 Part A minutes", E2, "## Part A: multiple choice (about 14 minutes)", 14, sum(a2), 0)
-check("E2 Part B minutes", E2, "## Part B: problems (about 100 minutes)", 100, sum(b2), 0)
-check("E2 total minutes", E2, "together they add up to 114 minutes of the 3 hours", 114, total2, 0)
-check("E2 total minutes, exams page", "index.md", "takes about 114 minutes of the 3", 114, total2, 0)
+check("E2 Part B minutes", E2, "## Part B: problems (about 104 minutes)", 104, sum(b2), 0)
+check("E2 total minutes", E2, "together they add up to 118 minutes of the 3 hours", 118, total2, 0)
+check("E2 total minutes, exams page", "index.md", "takes about 118 minutes of the 3", 118, total2, 0)
 second("E2 at most two thirds of the 180 minutes", float(total2 <= 180 * 2 / 3), 1.0)
 
 # ------------------------------------------------------- Exam 2, Part A
-for q, letter in (("A1", "c"), ("A2", "a"), ("A3", "d"), ("A4", "b"),
-                  ("A5", "c"), ("A6", "a"), ("A7", "d"), ("A8", "b")):
+for q, letter in (("A1", "d"), ("A2", "b"), ("A3", "a"), ("A4", "d"),
+                  ("A5", "c"), ("A6", "b"), ("A7", "a"), ("A8", "c")):
     text_present(f"E2 {q} answer ({letter})", K2, f"**{q}: ({letter}).**")
 check("E2 A1 ratio of the two factors", K2, r"The ratio is $2/\sqrt{3} = 1.15$", 1.15, 2 / sqrt(3), 2)
-check("E2 A1 option (c)", E2, "- (c) 1.15", 1.15, 2 / sqrt(3), 2)
-check("E2 A1 option (a), the inverse", E2, "- (a) 0.87", 0.87, sqrt(3) / 2, 2)
-check("E2 A1 option (d)", E2, "- (d) 1.73", 1.73, sqrt(3), 2)
+check("E2 A1 option (d)", E2, "- (d) 1.15", 1.15, 2 / sqrt(3), 2)
+check("E2 A1 option (b), the inverse", E2, "- (b) 0.87", 0.87, sqrt(3) / 2, 2)
+check("E2 A1 option (a), S_sy/S_y by distortion energy", E2, "- (a) 0.58", 0.58, 1 / sqrt(3), 2)
+check("E2 A1 key, option (a)", K2, "Choice (a), 0.58, is", 0.58, 1 / sqrt(3), 2)
 sA, sB, Sut, Suc = 60.0, -120.0, 200.0, 750.0
 check("E2 A2 Coulomb-Mohr n", K2, "so $n = 2.17$ ([§5-9", 2.17, 1 / (sA / Sut - sB / Suc), 2)
-check("E2 A2 option (b), S_ut for both", E2, "- (b) 1.11", 1.11, 1 / (sA / Sut - sB / Sut), 2)
+check("E2 A2 option (b), Coulomb-Mohr", E2, "- (b) 2.17", 2.17, 1 / (sA / Sut - sB / Suc), 2)
+check("E2 A2 option (a), S_ut for both", E2, "- (a) 1.11", 1.11, 1 / (sA / Sut - sB / Sut), 2)
 check("E2 A2 option (c), S_ut/sigma_A", E2, "- (c) 3.33", 3.33, Sut / sA, 2)
 check("E2 A2 option (d), sign of sigma_B lost", E2, "- (d) 7.14", 7.14, 1 / (sA / Sut + sB / Suc), 2)
 check("E2 A3 Goodman n_f", K2, "so $n_f = 3.0$ ([§6-13", 3.0, 1 / (50 / 200 + 50 / 600), 1)
+check("E2 A3 option (a), Goodman", E2, "- (a) 3.0", 3.0, 1 / (50 / 200 + 50 / 600), 1)
 check("E2 A3 option (b), S_e/sigma_a", E2, "- (b) 4.0", 4.0, 200 / 50, 1)
-check("E2 A3 option (c), S_ut/sigma_m", E2, "- (c) 12.0", 12.0, 600 / 50, 1)
-check("E2 A3 option (a), S_e/(sigma_a + sigma_m)", E2, "- (a) 2.0", 2.0, 200 / 100, 1)
+check("E2 A3 option (c), S_ut/(sigma_a + sigma_m)", E2, "- (c) 6.0", 6.0, 600 / 100, 1)
+check("E2 A3 option (d), S_ut/sigma_m", E2, "- (d) 12.0", 12.0, 600 / 50, 1)
 D5 = 2e4 / 1e5 + 1e5 / 5e5
 check("E2 A5 damage", K2, "= 0.2 + 0.2 = 0.4$", 0.4, D5, 1)
 check("E2 A5 cycles left (1e4)", K2, r"$0.6 \times 10^5 = 6 \times 10^4$ cycles", 6, (1 - D5) * 1e5 / 1e4, 0)
@@ -252,7 +255,30 @@ check("E2 A6 r_i/t", K2, "$r_i/t = 200/5 = 40$", 40, d6 / 2 / t6, 0)
 check("E2 A6 hoop stress (MPa)", K2, r"(2 \times 5) = 80$ MPa", 80, p6 * d6 / (2 * t6), 0)
 check("E2 A6 longitudinal stress (MPa)", K2, r"$\sigma_l = p d_i/(4t) = 40$ MPa", 40, p6 * d6 / (4 * t6), 0)
 check("E2 A6 largest shear (MPa)", K2, r"$\tau_{\max} = (\sigma_1 - \sigma_3)/2 = 40$ MPa", 40, (p6 * d6 / (2 * t6) - 0) / 2, 0)
-check("E2 A6 option (b), in-plane shear (MPa)", E2, "- (b) 20 MPa", 20, (80 - 40) / 2, 0)
+check("E2 A6 option (a), in-plane shear (MPa)", E2, "- (a) 20 MPa", 20, (80 - 40) / 2, 0)
+check("E2 A6 option (b), largest shear (MPa)", E2, "- (b) 40 MPa", 40, (80 - 0) / 2, 0)
+
+
+def numeric_options_ascending(page):
+    """Every all-numeric option list in Part A runs in ascending order."""
+    text = (HERE / page).read_text(encoding="utf-8")
+    part_a = text.split("## Part B")[0]
+    bad = []
+    for block in re.split(r"^\*\*A\d+\*\*", part_a, flags=re.M)[1:]:
+        opts = re.findall(r"^- \([a-d]\) (.*)$", block, re.M)
+        nums = []
+        for o in opts:
+            m = re.fullmatch(r"\$?([0-9.]+)(?: \\times 10\^(\d+))?\$?(?: MPa)?", o.strip())
+            if not m:
+                nums = None
+                break
+            nums.append(float(m.group(1)) * 10 ** int(m.group(2) or 0))
+        if nums and nums != sorted(nums):
+            bad.append(opts)
+    return float(not bad)
+
+
+second("E2 numeric options in ascending order", numeric_options_ascending(E2), 1.0)
 
 
 def fit_pressure(E, delta, R, ro, ri):
@@ -363,6 +389,9 @@ check("E2 B3 Goodman, 1/n_f", K2, "= 0.406 + 0.045 = 0.452", 0.452, 1 / nf, 3)
 check("E2 B3 n_f", K2, "so $n_f = 2.21$.", 2.21, nf, 2)
 check("E2 B3 sigma'_max (MPa)", K2, "3(19.9)^2} = 102.7", 102.7, svmax, 1)
 check("E2 B3 n_y", K2, "630/102.7 = 6.13", 6.13, Sy / svmax, 2)
+check("E2 B3 sigma'_a + sigma'_m (MPa)", K2, r"$\sigma_a' + \sigma_m' = 131.3$ MPa", 131.3, sap + smp, 1)
+check("E2 B3 n_y from the sum, conservative", K2, "$630/131.3 = 4.80$", 4.80, Sy / (sap + smp), 2)
+second("E2 B3 the sum is never below sigma'_max", float(sap + smp >= svmax), 1.0)
 check("E2 B3 bending share of the Goodman sum (percent)", K2, "The bending term is 90 percent", 90, 100 * (sap / Se) * nf, 0)
 second("E2 B3 S_e from the rounded factors rounds the same", round(0.721 * 0.870 * 380), round(Se))
 second("E2 B3 S_ut below 1400 MPa, so S_e' = 0.5 S_ut", float(Sut <= 1400), 1.0)
@@ -390,6 +419,10 @@ second("E2 B4 line at 1e3 cycles returns f S_ut", a_sn * 1e3 ** b_sn, fS, 1e-6)
 second("E2 B4 line at 1e6 cycles returns S_e", a_sn * 1e6 ** b_sn, Se, 1e-6)
 second("E2 B4 both lives inside 1e3 to 1e6", float(1e3 < N400 < N300 < 1e6), 1.0)
 second("E2 B4 jams cost about a fifth of heavy feed", float(0.15 < d400 / d300 < 0.25), 1.0)
+N200 = (200 / a_sn) ** (1 / b_sn)
+check("E2 B4 extended line, life at 200 MPa (1e6)", K2, r"a life of $3.84 \times 10^6$", 3.84, N200 / 1e6, 2)
+check("E2 B4 extended line, added damage", K2, "add 0.182 to each week", 0.182, 7.0e5 / N200, 3)
+check("E2 B4 extended line, life (weeks)", K2, "cut the life to 4.5 weeks", 4.5, 1 / (Dw + 7.0e5 / N200), 1)
 second("E2 B4 rounded a and 1/b give the same life at 300 MPa (1e5)",
        round((300 / 1561) ** -7.379 / 1e5, 2), round(N300 / 1e5, 2))
 

@@ -218,12 +218,12 @@ def e1_b4():
 
 
 # ------------------------------------------------------------ Exam 1, B5
-def torque_vec(ax, x0, x1, y, label, color=LOAD):
+def torque_vec(ax, x0, x1, y, label, color=LOAD, dy=0.05):
     """A torque drawn as a double-headed vector (right-hand rule) from x0 to x1."""
     arrow(ax, (x0, y), (x1, y), color=color, lw=1.8, ms=13)
     x2 = x1 - 0.22 * (x1 - x0)
     arrow(ax, (x0, y), (x2, y), color=color, lw=1.8, ms=13)
-    ax.text((x0 + x1) / 2, y + 0.05, label, ha="center", va="bottom", color=color)
+    ax.text((x0 + x1) / 2, y + dy, label, ha="center", va="bottom", color=color)
 
 
 def e1_b5():
@@ -342,18 +342,21 @@ def e2_b1():
     a1.set_xlim(-0.75, 1.55)
     a1.set_ylim(-0.4, 2.8)
     clean(a1)
-    # top view
+    # top view: the front of the post, where the front view's viewer stands, is
+    # at the bottom, so the wind (into the front view's page) points up the page
     a2.add_patch(Circle((0, 0), 0.06, fc=FILL, ec=INK, lw=1.3, zorder=4))
     a2.plot([0.06, 0.6], [0, 0], color=INK, lw=2.0, zorder=3)
     a2.plot([0.3, 0.9], [-0.03, -0.03], color=INK, lw=4.0, zorder=3)
-    arrow(a2, (0.6, 0.55), (0.6, 0.06))
-    a2.text(0.64, 0.33, "1.5 kN", ha="left", va="center", color=LOAD)
-    dim_h(a2, 0.0, 0.6, -0.30, "0.6 m", ext=-0.08)
-    a2.text(-0.09, 0.10, "post, d = 60 mm", ha="right", va="bottom", fontsize=10)
-    a2.text(0.9, -0.10, "sign", ha="right", va="top", fontsize=10)
+    arrow(a2, (0.6, -0.60), (0.6, -0.065))
+    a2.text(0.64, -0.36, "1.5 kN", ha="left", va="center", color=LOAD)
+    dim_h(a2, 0.0, 0.6, 0.34, "", ext=0.08)
+    a2.text(0.3, 0.38, "0.6 m", ha="center", va="bottom", fontsize=10)
+    a2.text(-0.09, -0.08, "post, d = 60 mm", ha="right", va="top", fontsize=10)
+    a2.text(0.94, -0.03, "sign", ha="left", va="center", fontsize=10)
+    a2.text(0.3, -0.74, "front", ha="center", va="center", fontsize=10, color=DIM)
     a2.set_title("top view", fontsize=11)
-    a2.set_xlim(-0.75, 1.05)
-    a2.set_ylim(-0.55, 0.75)
+    a2.set_xlim(-0.75, 1.2)
+    a2.set_ylim(-0.82, 0.6)
     clean(a2)
     save(fig, "e2-b1-sign-post.png")
 
@@ -366,10 +369,10 @@ def e2_b2():
     ax.text(-1, -20.5, "fillet", ha="right", va="top", fontsize=10)
     ax.plot([-4, -4], [-17, 17], color=DIM, lw=0.9, ls=":")
     curl(ax, -10, 0, 9, "M = 120 N m", (-23, 14.0))
-    torque_vec(ax, -40, -62, -21, "T = 80 N m")
+    torque_vec(ax, -40, -62, -25, "T = 80 N m", dy=1.5)
     dim_label_v(ax, -12.5, 12.5, -50, "d = 25 mm")
     ax.set_xlim(-75, 50)
-    ax.set_ylim(-30, 34)
+    ax.set_ylim(-31, 34)
     clean(ax)
     save(fig, "e2-b2-mill-shaft.png")
 
@@ -380,7 +383,7 @@ def e2_b3():
     stepped_shaft(ax, 28, 34, 1.4, -75, 45)
     ax.plot([-4, -4], [-15, 15], color=DIM, lw=0.9, ls=":")
     curl(ax, -10, 0, 10, "M = 120 N m", (-19, 15.5))
-    torque_vec(ax, -42, -66, -22, "T = 60 N m, steady")
+    torque_vec(ax, -42, -66, -26, "T = 60 N m, steady", dy=1.5)
     dim_label_v(ax, -14, 14, -55, "d = 28 mm")
     for y in (-17, 17):
         ax.plot([45, 56], [y, y], color=DIM, lw=0.8)
@@ -393,7 +396,7 @@ def e2_b3():
                                  arrowstyle="-|>", mutation_scale=10, color=INK, lw=1.2))
     ax.text(-66, 21, "rotates", ha="left", va="center", fontsize=10)
     ax.set_xlim(-80, 75)
-    ax.set_ylim(-32, 34)
+    ax.set_ylim(-33, 34)
     clean(ax)
     save(fig, "e2-b3-pinion-shaft.png")
 
@@ -443,17 +446,20 @@ def e2_b6():
     a = np.radians(-35)
     tip = (ri * np.cos(a), ri * np.sin(a))
     arrow(ax, (0, 0), tip, color=DIM, lw=1.0, ms=9)
-    ax.plot([tip[0], 36], [tip[1], -31], color=DIM, lw=0.8)
-    ax.text(37, -32, "inner radius 24 mm", ha="left", va="center", fontsize=10)
+    ax.text(3.0, 2.2, "24 mm", ha="left", va="bottom", fontsize=10)
     ax.set_xlim(-62, 85)
     ax.set_ylim(-48, 78)
     clean(ax)
-    a2.add_patch(Rectangle((0, 0), 6, 16, fc=FILL, ec=INK, lw=1.3))
-    a2.text(3, -1.5, "6 mm", ha="center", va="top", fontsize=10)
-    a2.text(7.5, 8, "16 mm", ha="left", va="center", fontsize=10)
+    # section A-A seen from above: the 16 mm depth runs radially, so across
+    # the page, with the outer fiber on the left and the inner fiber on the right
+    a2.add_patch(Rectangle((0, 0), 16, 6, fc=FILL, ec=INK, lw=1.3))
+    a2.text(8, -1.5, "16 mm", ha="center", va="top", fontsize=10)
+    a2.text(17.2, 3, "6 mm", ha="left", va="center", fontsize=10)
+    a2.text(0, 7.3, "outer", ha="center", va="bottom", fontsize=9, color=DIM)
+    a2.text(16, 7.3, "inner", ha="center", va="bottom", fontsize=9, color=DIM)
     a2.set_title("section A-A", fontsize=11)
-    a2.set_xlim(-4, 18)
-    a2.set_ylim(-6, 22)
+    a2.set_xlim(-4, 27)
+    a2.set_ylim(-14, 20)
     clean(a2)
     save(fig, "e2-b6-bike-hook.png")
 
