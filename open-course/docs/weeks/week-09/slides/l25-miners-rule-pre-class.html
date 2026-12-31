@@ -225,7 +225,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
     <div class="col narrow">
       <div class="card"><p>The wheel axle of an overhead crane trolley turns with the wheel, so each revolution is one fully reversed bending cycle. <b>Segment:</b> a run of cycles at one amplitude. <b>Duty block:</b> the repeating sequence of segments, here one year.</p></div>
       <div class="q"><p><b>Q:</b> An S-N curve gives the life at one amplitude. How do you price a mix of three?</p></div>
-      <div class="frag a"><p>Treat life as a budget. Each segment spends the fraction \(n/N\): the cycles it runs over the cycles the S-N curve allows at its amplitude. The fractions add (Palmgren, 1924; Miner, 1945).</p></div>
+      <div class="frag a"><p>Treat life as a budget. Each segment spends the fraction \(n_i/N_i\): the cycles it runs over the cycles the S-N curve allows at its amplitude. The fractions add (Palmgren, 1924; Miner, 1945).</p></div>
     </div>
   </div>
 </section>
@@ -264,7 +264,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
 
 <!-- 7 -->
 <section class="slide" data-menu="Miner's rule">
-  <h2>Miner's rule: each segment spends \(n/N\) of the life, and failure is predicted when the sum reaches one</h2>
+  <h2>Miner's rule: each segment spends \(n_i/N_i\) of the life, and failure is predicted when the sum reaches one</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l25-crane-damage-step0.png"
@@ -289,7 +289,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
   <div class="body">
     <div class="col">
       <table class="num">
-        <thead><tr><th>Segment</th><th>\(\sigma_{ar}\) (MPa)</th><th>\(n\) per year</th><th>\(N\)</th><th>\(n/N\)</th></tr></thead>
+        <thead><tr><th>Segment</th><th>\(\sigma_{ar}\) (MPa)</th><th>\(n_i\) per year</th><th>\(N_i\)</th><th>\(n_i/N_i\)</th></tr></thead>
         <tbody>
           <tr><td>1: full load</td><td>350</td><td>5,000</td><td class="frag" data-step="1">17,600</td><td class="frag" data-step="2">0.284</td></tr>
           <tr><td>2: half load</td><td>260</td><td>50,000</td><td class="frag" data-step="1">151,000</td><td class="frag" data-step="2">0.332</td></tr>
@@ -303,7 +303,7 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       </div>
     </div>
     <div class="col narrow" style="flex:0 0 380px">
-      <div class="q"><p><b>Q:</b> Which segment costs the most? Find \(N\) for each, then \(n/N\), then the damage sum for one year.</p></div>
+      <div class="q"><p><b>Q:</b> Which segment costs the most? Find \(N_i\) for each, then \(n_i/N_i\), then the damage sum for one year.</p></div>
       <div class="frag a" data-step="2"><p>The largest cycle count, 100,000 at 180 MPa, costs nothing. The 260 MPa segment costs the most.</p></div>
     </div>
   </div>
@@ -343,9 +343,9 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       </div>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Work it on paper: \(N\) and \(n/N\) for each segment, the damage sum \(D\) for one year, then the life. Enter \(D\) and the life.</p></div>
+      <div class="q"><p><b>Q:</b> Work it on paper: \(N_i\) and \(n_i/N_i\) for each segment, the damage sum \(D\) for one year, then the life. Enter \(D\) and the life.</p></div>
       <div class="slot live-only" data-slot="controls"></div>
-      <div class="frag a"><p>Each segment above \(S_e\) spends \(n/N\), with \(N = (\sigma_a/a)^{1/b}\), and a segment below \(S_e\) costs nothing. \(D\) is the sum for one year, and the life in years is \(1/D\). The worked solution uses your numbers.</p></div>
+      <div class="frag a"><p>Each segment above \(S_e\) spends \(n_i/N_i\), with \(N_i = (\sigma_a/a)^{1/b}\), and a segment below \(S_e\) costs nothing. \(D\) is the sum for one year, and the life in years is \(1/D\). The worked solution uses your numbers.</p></div>
     </div>
   </div>
 </section>

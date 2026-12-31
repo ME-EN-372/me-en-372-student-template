@@ -211,12 +211,12 @@ Deck.piece("week09-l25-block", function (api) {
   [s1.row, fb1, step2, foot].forEach(function (n) { ctl.appendChild(n); });
   var B;
   var D_HINT = {
-    inverted: "That is the sum of N/n, upside down. Each segment spends n/N: the cycles it runs over the cycles it would last.",
+    inverted: "That is the sum of N<sub>i</sub>/n<sub>i</sub>, upside down. Each segment spends n<sub>i</sub>/N<sub>i</sub>: the cycles it runs over the cycles it would last.",
     rounded: "Close, but the exponent was rounded. Use 1/b = −7.22 as given: inverting the rounded b = −0.139 gives −7.19, and with an exponent this large every N moves by a few percent.",
     percent: "That looks like a percent. Enter the damage as a fraction of the life: 0.5 is half of it.",
-    life: "That is the life in years, 1/D. Enter the damage for one year first: the sum of n/N.",
-    drop0: "That leaves out the full-load segment. Every segment above " + SE_TXT + " adds its own n/N.",
-    drop1: "That leaves out the part-load segment. Every segment above " + SE_TXT + " adds its own n/N.",
+    life: "That is the life in years, 1/D. Enter the damage for one year first: the sum of n<sub>i</sub>/N<sub>i</sub>.",
+    drop0: "That leaves out the full-load segment. Every segment above " + SE_TXT + " adds its own n<sub>i</sub>/N<sub>i</sub>.",
+    drop1: "That leaves out the part-load segment. Every segment above " + SE_TXT + " adds its own n<sub>i</sub>/N<sub>i</sub>.",
     drop2: "That leaves out the empty-hook segment. Its stress is above " + SE_TXT + ", so its life is finite and it costs damage.",
     below: "The empty-hook segment runs below " + SE_TXT + ": in this model its life is infinite and it costs nothing. The S-N line stops at S<sub>e</sub>."
   };
@@ -229,7 +229,7 @@ Deck.piece("week09-l25-block", function (api) {
   function revealed() { return !!((st.dd && st.dd.ok) || st.shown); }
   function fillTable() {
     var show = revealed();
-    var rows = "<thead><tr><th>Segment</th><th>&sigma;<sub>a</sub> (MPa)</th><th>n per year</th><th>N</th><th>n/N</th></tr></thead><tbody>";
+    var rows = "<thead><tr><th>Segment</th><th>&sigma;<sub>a</sub> (MPa)</th><th>n<sub>i</sub> per year</th><th>N<sub>i</sub></th><th>n<sub>i</sub>/N<sub>i</sub></th></tr></thead><tbody>";
     for (var k = 0; k < 3; k++) {
       var Nk = B.N[k] === null ? "infinite" : sig3(B.N[k]);
       rows += "<tr><td>" + SEG[k] + "</td><td>" + B.s[k] + "</td><td>" + count(B.n[k]) + "</td><td>" + (show ? Nk : "?") +
@@ -259,8 +259,8 @@ Deck.piece("week09-l25-block", function (api) {
     var r = isFinite(v) && v >= 1000 ? { ok: false, hint: HUGE } :
       Deck.classify(v, B.D, mistakes(B.mistakesD, D_HINT), {
         units: "Off by a factor of 1000. The damage sum has no units: it is a fraction of the life.",
-        sign: "Each n/N is a positive fraction, so the sum is positive.",
-        generic: "Not yet. For each segment above " + SE_TXT + ", find N = (&sigma;<sub>a</sub>/a)<sup>1/b</sup>, then add n/N over the segments."
+        sign: "Each n<sub>i</sub>/N<sub>i</sub> is a positive fraction, so the sum is positive.",
+        generic: "Not yet. For each segment above " + SE_TXT + ", find N<sub>i</sub> = (&sigma;<sub>a</sub>/a)<sup>1/b</sup>, then add n<sub>i</sub>/N<sub>i</sub> over the segments."
       });
     var text = r.ok ? "Right: D = " + fmt(B.D, 3) + " for one year, " +
       (B.N[2] === null ? "with nothing from the empty hook, which runs below S<sub>e</sub>." : "including the empty hook, which runs above S<sub>e</sub>.") : r.hint;
@@ -290,10 +290,10 @@ Deck.piece("week09-l25-block", function (api) {
     var lines = [], terms = [], k;
     for (k = 0; k < 3; k++) {
       if (B.N[k] === null) {
-        lines.push("Segment " + (k + 1) + ": " + B.s[k] + " MPa is below " + SE_TXT + ", so N is infinite and n/N = 0.");
+        lines.push("Segment " + (k + 1) + ": " + B.s[k] + " MPa is below " + SE_TXT + ", so N<sub>i</sub> is infinite and n<sub>i</sub>/N<sub>i</sub> = 0.");
       } else {
-        lines.push("Segment " + (k + 1) + ": N = (" + B.s[k] + "/1356)<sup>−7.22</sup> = " + sig3(B.N[k]) +
-          ", so n/N = " + count(B.n[k]) + "/" + sig3(B.N[k]) + " = " + fmt(B.d[k], 3) + ".");
+        lines.push("Segment " + (k + 1) + ": N<sub>i</sub> = (" + B.s[k] + "/1356)<sup>−7.22</sup> = " + sig3(B.N[k]) +
+          ", so n<sub>i</sub>/N<sub>i</sub> = " + count(B.n[k]) + "/" + sig3(B.N[k]) + " = " + fmt(B.d[k], 3) + ".");
         terms.push(fmt(B.d[k], 3));
       }
     }

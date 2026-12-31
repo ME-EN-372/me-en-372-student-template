@@ -200,7 +200,7 @@ a{color:inherit}
       <div class="card"><p>The intermediate shaft of a spur-gear reducer, rotating, with a steady torque \(T = 120\ \text{N}\cdot\text{m}\) through both features. Bending moment fixed in space: \(M = 150\ \text{N}\cdot\text{m}\) at the shoulder, \(120\ \text{N}\cdot\text{m}\) at the keyseat.</p>
         <p>Machined AISI 1045 cold drawn: \(S_{ut} = 630\), \(S_y = 530\ \text{MPa}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>).</p></div>
       <div class="q"><p><b>Q:</b> Shoulder or keyseat? Pick one, and guess how far apart their factors of safety are.</p></div>
-      <div class="frag card"><p>Four steps at each feature: \(S_e\) from the Marin factors; \(K_f\) and \(K_{fs}\) from \(K_t\) and \(q\); \(\sigma_a'\) and \(\sigma_m'\) by von Mises; \(n\) by Goodman.</p></div>
+      <div class="frag card"><p>Four steps at each feature: \(S_e\) from the Marin factors; \(K_f\) and \(K_{fs}\) from \(K_t\) and \(q\); \(\sigma_a'\) and \(\sigma_m'\) by von Mises; \(n_f\) by Goodman.</p></div>
     </div>
   </div>
 </section>
@@ -301,7 +301,7 @@ a{color:inherit}
 
 <!-- 8 -->
 <section class="slide" data-menu="Step 4: Goodman verdict">
-  <h2>The keyseat governs at n = 1.51, not the shoulder with the larger moment</h2>
+  <h2>The keyseat governs at \(n_f = 1.51\), not the shoulder with the larger moment</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -313,16 +313,16 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="eqblock">
-        <div class="eq">\(\dfrac{1}{n} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
+        <div class="eq">\(\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, p. 339</a>; for shafts, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Section 7-4, p. 392</a></p>
       </div>
       <div class="frag eqblock" data-step="3">
         <p class="lead">Shoulder:</p>
-        <div class="eq small">\(\dfrac{1}{n} = \dfrac{86.0}{204} + \dfrac{50.9}{630} = 0.422 + 0.081\)</div>
-        <div class="eq small">\(n = 1.99\)</div>
+        <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{86.0}{204} + \dfrac{50.9}{630} = 0.422 + 0.081\)</div>
+        <div class="eq small">\(n_f = 1.99\)</div>
         <p class="lead">Keyseat:</p>
-        <div class="eq small">\(\dfrac{1}{n} = \dfrac{96.9}{204} + \dfrac{117.6}{630} = 0.475 + 0.187\)</div>
-        <div class="eq small">\(n = 1.51\)</div>
+        <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{96.9}{204} + \dfrac{117.6}{630} = 0.475 + 0.187\)</div>
+        <div class="eq small">\(n_f = 1.51\)</div>
       </div>
       <div class="frag callout" data-step="4"><p>Run the method at every feature and believe the smallest factor of safety. The governing feature need not sit at the largest moment.</p></div>
     </div>
@@ -343,8 +343,8 @@ a{color:inherit}
         <div class="eq small">\(n_y = \dfrac{S_y}{\sqrt{(K_f\sigma)^2 + 3(K_{fs}\tau)^2}} = \dfrac{530}{152.4} = 3.48\)</div>
         <p class="gloss">\(n_y\): factor of safety against first-cycle yield, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a>. The quick, conservative \(S_y/(\sigma_a' + \sigma_m')\) gives 2.47. Fatigue governs.</p>
       </div>
-      <div class="q"><p><b>Q:</b> The endurance limit behind \(n = 1.51\) is a median. What happens at 99 percent reliability?</p></div>
-      <div class="frag a"><p>\(k_e = 0.814\) (Table 6-4 in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9</a>, p. 329), \(S_e = 166\ \text{MPa}\), and the keyseat's \(n\) falls to 1.30.</p></div>
+      <div class="q"><p><b>Q:</b> The endurance limit behind \(n_f = 1.51\) is a median. What happens at 99 percent reliability?</p></div>
+      <div class="frag a"><p>\(k_e = 0.814\) (Table 6-4 in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9</a>, p. 329), \(S_e = 166\ \text{MPa}\), and the keyseat's \(n_f\) falls to 1.30.</p></div>
       <div class="frag card"><p>Ways to raise it: a sled-runner keyseat (Table 7-1 in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Section 7-4</a>, p. 398, gives \(K_t = 1.7\) rather than 2.14), a larger diameter at the keyseat, moving the keyseat away from high moment, a finer surface.</p></div>
     </div>
   </div>
@@ -387,7 +387,7 @@ a{color:inherit}
         <p class="gloss">Rotating shaft, \(M_m = T_a = 0\). Guess \(k_b = 0.85\): \(S_e = 190.9\ \text{MPa}\) and \(d = 41.7\ \text{mm}\). Repeat with \(k_b = 0.834\): \(d = 41.9\ \text{mm}\).</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a></p>
       </div>
-      <div class="frag a"><p>Choose the 42 mm stock size: there \(k_b = 0.833\), \(S_e = 187.1\ \text{MPa}\) and \(n = 2.02\). Then refine \(K_f\) from the real keyseat drawing.</p></div>
+      <div class="frag a"><p>Choose the 42 mm stock size: there \(k_b = 0.833\), \(S_e = 187.1\ \text{MPa}\) and \(n_f = 2.02\). Then refine \(K_f\) from the real keyseat drawing.</p></div>
     </div>
   </div>
 </section>
@@ -423,8 +423,8 @@ a{color:inherit}
     </div>
     <div class="card violet" style="flex:1.25">
       <p class="mini"><b>Shaft check (distortion-energy Goodman)</b></p>
-      <div class="eq small">\(\dfrac{1}{n} = \dfrac{K_f}{S_e}\dfrac{32M}{\pi d^3} + \dfrac{\sqrt{3}K_{fs}}{S_{ut}}\dfrac{16T}{\pi d^3}\)</div>
-      <p class="mini">For: \(n\) at each feature; the smallest governs. Applies when: solid rotating shaft, bending moment \(M\) fixed in space, steady torque \(T\), diameter \(d\).</p>
+      <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{K_f}{S_e}\dfrac{32M}{\pi d^3} + \dfrac{\sqrt{3}K_{fs}}{S_{ut}}\dfrac{16T}{\pi d^3}\)</div>
+      <p class="mini">For: \(n_f\) at each feature; the smallest governs. Applies when: solid rotating shaft, bending moment \(M\) fixed in space, steady torque \(T\), diameter \(d\).</p>
     </div>
     <div class="card green" style="flex:1">
       <p class="mini"><b>Shaft sizing</b></p>

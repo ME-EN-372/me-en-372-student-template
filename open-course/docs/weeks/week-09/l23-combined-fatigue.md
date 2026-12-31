@@ -54,11 +54,11 @@ $$
 Yield on the first cycle, from the largest von Mises stress:
 
 $$
-\sigma_{max}' = \sqrt{\left[(K_f)_b(\sigma_{a,b} + \sigma_{m,b}) + (K_f)_{ax}(\sigma_{a,ax} + \sigma_{m,ax})\right]^2 + 3\left[K_{fs}(\tau_a + \tau_m)\right]^2}
+\sigma_{\max}' = \sqrt{\left[(K_f)_b(\sigma_{a,b} + \sigma_{m,b}) + (K_f)_{ax}(\sigma_{a,ax} + \sigma_{m,ax})\right]^2 + 3\left[K_{fs}(\tau_a + \tau_m)\right]^2}
 $$
 
 $$
-n_y = \frac{S_y}{\sigma_{max}'}
+n_y = \frac{S_y}{\sigma_{\max}'}
 $$
 
 The 0.85 belongs to the endurance limit, not to the stress: it is the axial
@@ -84,8 +84,8 @@ strengths; $n_f$ and $n_y$ are the fatigue and yield factors of safety.
 at the same point on the surface and rise and fall in phase, at the same
 frequency; loads out of phase need other methods. The alternating and
 midrange parts of each component are found first, from its largest and
-smallest values: $\sigma_a = |\sigma_{max} - \sigma_{min}|/2$ and
-$\sigma_m = (\sigma_{max} + \sigma_{min})/2$. A rotating shaft under a bending
+smallest values: $\sigma_a = |\sigma_{\max} - \sigma_{\min}|/2$ and
+$\sigma_m = (\sigma_{\max} + \sigma_{\min})/2$. A rotating shaft under a bending
 moment fixed in space sees fully reversed bending ($\sigma_m = 0$), whatever
 its torque does.
 
@@ -106,7 +106,7 @@ the torque is steady while the drum turns at constant speed. At the fillet
 $K_f = 1.65$ and $K_{fs} = 1.35$. The shaft is machined from AISI 1050
 cold-drawn steel, $S_{ut} = 690$ MPa and $S_y = 580$ MPa
 ([Table A-20, p. 1074][TA-20]). Use 50 percent reliability, room temperature
-and no other effects ($k_d = k_e = k_f = 1$).
+and no other effects ($k_d = k_e = 1$).
 
 **Find.** The fatigue factor of safety at the fillet, and whether the shaft
 yields on the first cycle.
@@ -134,7 +134,7 @@ from the origin is $n_f$. Drawn by [make_diagrams.py](figures/make_diagrams.py).
    $\sigma_m' = \sqrt{3}\,(1.35)(58.7) = 137$ MPa.
 5. Goodman: $\dfrac{1}{n_f} = \dfrac{129}{224} + \dfrac{137}{690} = 0.577 + 0.199 = 0.776$,
    so $n_f = 1.29$.
-6. First cycle: $\sigma_{max}' = \sqrt{129^2 + 137^2} = 188$ MPa, so
+6. First cycle: $\sigma_{\max}' = \sqrt{129^2 + 137^2} = 188$ MPa, so
    $n_y = 580/188 = 3.08$. The quick check gives $580/(129 + 137) = 2.18$;
    both are well above $n_f$.
 7. **Result: $n_f = 1.29$ at the fillet**, infinite life with a modest margin.
@@ -217,11 +217,11 @@ factor 0.59?
 
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
-| Alternating and midrange parts | $\sigma_a = \dfrac{\lvert\sigma_{max} - \sigma_{min}\rvert}{2}$, $\sigma_m = \dfrac{\sigma_{max} + \sigma_{min}}{2}$ | splitting each stress component | each component, before combining |
+| Alternating and midrange parts | $\sigma_a = \dfrac{\lvert\sigma_{\max} - \sigma_{\min}\rvert}{2}$, $\sigma_m = \dfrac{\sigma_{\max} + \sigma_{\min}}{2}$ | splitting each stress component | each component, before combining |
 | Von Mises alternating stress | $\sigma_a' = \sqrt{\left[(K_f)_b\sigma_{a,b} + (K_f)_{ax}\dfrac{\sigma_{a,ax}}{0.85}\right]^2 + 3(K_{fs}\tau_a)^2}$ | the alternating stress for the Goodman line | ductile material, components in phase |
 | Von Mises midrange stress | $\sigma_m' = \sqrt{\left[(K_f)_b\sigma_{m,b} + (K_f)_{ax}\sigma_{m,ax}\right]^2 + 3(K_{fs}\tau_m)^2}$ | the midrange stress for the Goodman line | same |
 | Modified Goodman | $\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}$ | the fatigue factor of safety | $S_e$ for bending, $k_c = 1$ |
-| First-cycle yield | $n_y = \dfrac{S_y}{\sigma_{max}'}$, with the quick check $n_y \ge \dfrac{S_y}{\sigma_a' + \sigma_m'}$ | yielding on the first load cycle | any combined loading |
+| First-cycle yield | $n_y = \dfrac{S_y}{\sigma_{\max}'}$, with the quick check $n_y \ge \dfrac{S_y}{\sigma_a' + \sigma_m'}$ | yielding on the first load cycle | any combined loading |
 | Shaft stresses | $\sigma = \dfrac{32M}{\pi d^3}$, $\tau = \dfrac{16T}{\pi d^3}$ | nominal stresses at the surface | solid round section |
 
 Symbols: $K_f$ and $K_{fs}$ fatigue stress-concentration factors for normal
