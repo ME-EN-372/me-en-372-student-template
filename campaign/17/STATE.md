@@ -435,6 +435,29 @@ finished and checked.
     section's depth on the notation page), in a CadQuery figure; Lab 4
     key's session timing repeats the tutorial's.
 
+  - 20:20: course-wide pages cold read merged (merge 6038da1; 16 pages:
+    home page says which decks save progress and that every week has
+    pieces, tells solo students to skip the oral defense and that the
+    project can be done alone against its rubric (the helper's call:
+    instructor may want it out); calendar 13 labs, Week 6 "No (Exam 1)";
+    syllabus "Labs" row covers the project labs; lab report formula in
+    words; labs index; Lab 2 and Lab 5 keys link their check scripts;
+    adapt, assistant-options (links section 4 of the policy at the
+    `fall-2026-as-taught` tag, verified), hosting-options (site now 278
+    MB measured), demos-to-film entry 2 notation, license (MathJax 3.2.2,
+    deck engine)). My follow-ups (833afde): ten notation first-use
+    entries corrected; every lab due line in week front matter says
+    "report"; no "this week" in Weeks 13 and 15. #36 marked ready for
+    review (the job token can do it).
+  - For the instructor (from the course-wide read): the template's
+    CLAUDE.md on `main` says the project is 25% where `main`'s syllabus
+    says 24%, and gives Lab 9's due date as Thu Oct 29 where
+    `labs/README.md` and `due-dates.md` say Wed Nov 4. By topic could list
+    the chapters L35, L40 and Week 4 assign (7-7, 11-1, 11-3, 14-1, 13-14),
+    but that changes a count the paper checks (next leg, with paper.md).
+  - Slide overflow check (tools17/deck_overflow.py, before against after
+    for the 25 decks #36 changes): no slide newly overflows.
+
 ## Next (leg 3, in order; rewritten at the end of leg 2)
 
 Credentials: the app token (`gh` default, and the token in the remote URL)
