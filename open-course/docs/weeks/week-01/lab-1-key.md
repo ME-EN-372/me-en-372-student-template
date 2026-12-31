@@ -7,15 +7,16 @@ $E = 200$ GPa, $\nu = 0.30$.
 
 ## Reference numbers
 
-| Quantity | Hand | Fall 2026, expected range | CalculiX, independent check |
+| Quantity | Hand | Accept | CalculiX, independent check |
 |---|---:|---:|---:|
 | Point 2: von Mises stress, top face, 75 mm from the support | 18.8 MPa | 17.5 to 20.0 MPa | 18.8 MPa |
-| Point 1: von Mises stress at the flank of the hole, top face | 53.6 MPa nominal, times $K_t$ | 80 to 110 MPa | 80.7 MPa ($K_t = 1.51$) |
+| Point 1: von Mises stress at the flank of the hole, top face | 53.6 MPa nominal, times $K_t$ | 70 to 90 MPa | 80.7 MPa ($K_t = 1.51$) |
 | Point 3: deflection of the loaded end | 0.400 mm (0.421 mm with the hole) | 0.40 to 0.43 mm | 0.426 mm |
-| Largest stress on the fixed end face | no finite value (nominal 50.0 MPa) | rises with every refinement | 39.0 to 86.9 MPa, climbing |
+| Largest stress on the fixed end face | no finite value (nominal 50.0 MPa) | not graded as a number; it rises with every refinement | 39.0 to 86.9 MPa, climbing |
 
-No Ansys run was recorded with the course in Fall 2026; the middle column is
-the range the Fall 2026 key expected. The CalculiX run is
+No Ansys run was recorded with the course in Fall 2026, so this key has no
+column for one. The Fall 2026 key expected point 1 at 80 to 110 MPa; the
+reason the range above is lower follows the hand values. The CalculiX run is
 [ccx_lab1_bracket.py](../../labs/checks/ccx_lab1_bracket.py): the start file
 meshed by gmsh in quadratic tetrahedra (C3D10), four meshes with element
 sizes of 6, 1.5, 0.6 and 0.3 mm at the hole and 8, 4, 0.5 and 0.25 mm at the
@@ -41,7 +42,7 @@ passes point 1.
 5. Support: $M = (100)(120) = 12\,000\ \text{N mm}$ and
    $\sigma = \dfrac{(12\,000)(3)}{720} = 50.0\ \text{MPa}$.
 
-**Why point 1 sits at the bottom of the Fall 2026 range.** That key took a
+**Why the range for point 1 is lower than in Fall 2026.** That key took a
 stress concentration factor of 1.7 to 1.9 for a hole in a wide plate in bending
 and applied it to the net-section stress. Here the hole is three tenths of the
 plate's width, and a finite width lowers $K_t$ measured against the net
