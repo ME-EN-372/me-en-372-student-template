@@ -4,7 +4,7 @@ title: "Course introduction; axial and torsional stress, and Mohr's circle"
 as_taught: Mon Aug 31 to Fri Sep 4, 2026
 meetings:
   - {day: Wed, item: "L1: course introduction, stress, strength and the factor of safety", page: l1-course-introduction.md}
-  - {day: Thu, item: "Lab 1: FEA onboarding", page: lab-1.md}
+  - {day: Thu, item: "Lab 1: finite element analysis (FEA) onboarding", page: lab-1.md}
   - {day: Fri, item: "L2: axial and torsional stress, and Mohr's circle", page: l2-axial-torsion-mohr.md}
 due:
   - {day: Wed, time: "17:00", item: "Assignment 0, part 1: your GitHub username", required: true}
@@ -13,15 +13,6 @@ due:
 ---
 
 # Week 1: Course introduction; axial and torsional stress, and Mohr's circle
-
-From mechanics of materials you can find the loads on a part and the stress
-at a point inside it. This course is about the decision that comes next: is
-the part good enough, and how do you know? Answering that takes things
-mechanics of materials did not cover. A part that never yields can still
-break after two million cycles (fatigue), a strong part can bend too far to
-work (stiffness), a slender column collapses below the load its yield
-strength suggests (buckling), and bolts, shafts and bearings each fail in
-their own way.
 
 ## By the end of the week you can
 
@@ -65,7 +56,8 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 1: FEA onboarding](lab-1.md): the software, your team, your course
+- [Lab 1: FEA onboarding](lab-1.md): the finite element analysis (FEA)
+  software, your team, your course
   repository and a first finite element model. Clicks are in the
   [step-by-step tutorial](../../lab-01-fea-onboarding/index.html).
   [Key](lab-1-key.md). [Example submission](lab-1-model-writeup.md).
@@ -88,12 +80,14 @@ Symbols and sign conventions for the whole course are on the
 - **The pre-class check-in (required, 5 points).** Step through the L2
   presentation, spend about five minutes looking through the
   [hands-on activities](../../activities/index.md), then answer the
-  check-in's concept questions on L1 and L2. Class time in this course goes
+  check-in's concept questions on L1 and L2 on the course's learning
+  management system. Class time in this course goes
   to activities like those and to problems worked at the board; the
   presentations are done beforehand.
 - **The class question (participation).** At the end of every lecture a word
-  goes up on the board; type it into that lecture's class question, with
-  anything that did or did not make sense.
+  goes up on the board; type it into that lecture's class question on the
+  learning management system, with anything that did or did not make
+  sense.
 - **The textbook** is Shigley's *Mechanical Engineering Design*, 2024
   release, read online through VitalSource. Each page cites it by section
   and printed page, so the citation works in any copy; the link opens the

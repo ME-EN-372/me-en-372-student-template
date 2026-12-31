@@ -22,10 +22,12 @@ largest, and which way does it act there?**
 
 ## The idea: find the critical point, then turn the element
 
-**Where.** In a bar loaded along its axis, the stress is the same everywhere
-on a cut, so the critical section is the one with the least material: the
-net section through a hole, as in L1's
+**Where.** In a bar loaded along its axis, the average stress on a cut is
+$F/A$, so it is largest on the cut with the least material: the net section
+through a hole, as in L1's
 [jack stand](l1-course-introduction.md#example-2-sizing-the-post-of-a-jack-stand).
+Right at the edge of the hole the stress peaks above that average;
+[L7](../week-03/l7-stress-concentrations.md) takes that up.
 In a round shaft in torsion, the shear stress grows in proportion to the
 distance from the axis, so the **critical point** is on the surface of the
 smallest diameter. The material near the axis carries little torque, which is
@@ -135,9 +137,13 @@ centroid and the cut to be away from ends, holes and shoulders. $\tau = Tr/J$
 holds for round sections (solid or hollow) in the elastic range; any other
 section warps and needs its own formula. The transformation equations and
 Mohr's circle hold for any plane stress state, elastic or not. At a free
-surface the third principal stress is zero, and the largest shear overall
-can exceed $R$ when $\sigma_1$ and $\sigma_2$ have the same sign
-([§3-7, p. 109][S3-7]); [L8](../week-04/l8-critical-point.md) covers that case.
+surface the third principal stress is zero. This lecture keeps Shigley's
+names for the two in the plane, $\sigma_1$ and $\sigma_2$; when all three
+are ranked $\sigma_1 \ge \sigma_2 \ge \sigma_3$, as on the notation page
+and in [L8](../week-04/l8-critical-point.md), a negative in-plane value is
+called $\sigma_3$. The largest shear overall can exceed $R$ when the two
+in-plane values have the same sign ([§3-7, p. 109][S3-7]); L8 covers that
+case.
 
 ## Example 1: a bolt shank during tightening
 
@@ -149,8 +155,9 @@ shank. CAD model and render: [make_cad_figures.py](figures/make_cad_figures.py)
 
 **Given.** An M12 bolt has a plain shank 12.0 mm in diameter. As the wrench
 stops, the shank carries a preload of $F = 30$ kN in tension and a torque of
-$T = 35$ N m, the share of the wrench torque that friction in the threads
-passes into the shank. Take $x$ along the bolt's axis and $y$ around its
+$T = 35$ N m: the part of the wrench torque that turns the threads, both to
+climb their lead and to overcome their friction. Friction under the bolt's
+head does not twist the shank. Take $x$ along the bolt's axis and $y$ around its
 circumference, on an element at the shank's surface; the torque's sense makes
 $\tau_{xy}$ positive on that element.
 
@@ -171,7 +178,8 @@ and their direction, and the largest in-plane shear.
    $R = \sqrt{132.6^2 + 103.2^2} = 168.0\ \text{MPa}$.
 5. Principal stresses: $\sigma_1 = C + R = 300.7\ \text{MPa}$ and
    $\sigma_2 = C - R = -35.4\ \text{MPa}$. The largest in-plane shear is
-   $R = 168.0$ MPa.
+   $R = 168.0$ MPa. Ranked with the free surface's zero, the three are
+   300.7, 0 and $-35.4$ MPa, so L8 would call the last one $\sigma_3$.
 6. Direction: $\tan 2\phi_p = \dfrac{2(103.2)}{265.3 - 0} = 0.778$, so
    $2\phi_p = 37.9°$ and $\phi_p = 18.9°$ counterclockwise from the axis.
    Eq. (3-8) with $2\phi = 37.9°$ gives
@@ -202,7 +210,8 @@ thicker than real 0.2 mm layers. CAD model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l2-ex2-printed-link.step)).*
 
-**Given.** A link printed in PLA carries $F = 480$ N of tension between two
+**Given.** A link printed in PLA (polylactic acid, the most common
+3D-printing plastic) carries $F = 480$ N of tension between two
 pins. Its strap is 12 mm wide and 8 mm thick. It was printed standing on the
 bed, tilted 30 degrees from vertical, so the normal to every layer interface
 is at $\phi = 30°$ counterclockwise from the link's axis. The bond between layers is weaker

@@ -150,6 +150,7 @@ check("Ex1 C (MPa)", L2, r"C = \dfrac{265.3 + 0}{2} = 132.6\ \text{MPa}$", 132.6
 check("Ex1 R (MPa)", L2, r"R = \sqrt{132.6^2 + 103.2^2} = 168.0\ \text{MPa}$", 168.0, R, 1)
 check("Ex1 sigma_1 (MPa)", L2, r"$\sigma_1 = C + R = 300.7\ \text{MPa}$", 300.7, s1, 1)
 check("Ex1 sigma_2 (MPa)", L2, r"$\sigma_2 = C - R = -35.4\ \text{MPa}$", -35.4, s2, 1)
+check("Ex1 ranked third principal (MPa)", L2, r"300.7, 0 and $-35.4$ MPa", -35.4, s2, 1)
 check("Ex1 largest in-plane shear (MPa)", L2, r"$R = 168.0$ MPa.", 168.0, R, 1)
 check("Ex1 tan 2phi_p", L2, r"{265.3 - 0} = 0.778$", 0.778, tan2p, 3)
 check("Ex1 2phi_p (deg)", L2, r"$2\phi_p = 37.9°$", 37.9, two_p, 1)

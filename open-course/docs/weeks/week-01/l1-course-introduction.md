@@ -93,11 +93,13 @@ on the launch ramp. A load cell in the strap reads a steady pull of
 $F = 2.4$ kN while the boat slides on the wet bunks. The strap's tag gives a
 minimum breaking strength of 16 kN. If the operator keeps cranking while the
 strap hangs slack, the strap snaps tight and the full pull comes on at once.
-An elastic strap loaded suddenly stretches twice as far as under the same
-load applied slowly, so the peak force is twice the steady pull, and more if
-the boat has rolled back and the strap must stop it
-([§4-17, p. 229][S4-17], shock and impact). The owner wants $n_d = 4$ on the
-largest load the strap will see.
+The owner wants $n_d = 4$ on the largest load the strap will see.
+
+**Assumption.** The peak force when the strap snaps tight is twice the steady
+pull: an elastic member loaded suddenly stretches twice as far as under the
+same load applied slowly ([§4-17, p. 229][S4-17], shock and impact). A drum
+turning fast, or a boat that has rolled back and must be stopped, makes the
+peak larger; a load cell that records peaks would settle it.
 
 **Find.** The factor of safety of the strap for the steady pull and for the
 peak, and whether the strap meets the design factor.
@@ -122,8 +124,9 @@ peak, and whether the strap meets the design factor.
    Together that is 2.40 kN, which matches the load cell.
 
 **The critical result:** the same strap has a factor of safety of 6.7 on the
-steady pull and at most 3.3 when it snaps tight. Most of the work in
-choosing $n_d$ is deciding what the largest load really is.
+steady pull and at most 3.3 when it snaps tight. Most of the work is
+deciding what the largest load really is; the design factor is then applied
+to that load.
 
 ## Example 2: sizing the post of a jack stand
 
@@ -134,11 +137,12 @@ base tube; the car's load comes down through the saddle. CAD model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l1-ex2-jackstand.step)).*
 
-**Given.** Each stand of a pair rated at 3 metric tons must carry 1.5 t, so
-$F = (1500\ \text{kg})(9.81\ \text{m/s}^2) = 14.7$ kN. The post is a round
-tube of cold-drawn AISI 1018 steel, $S_y = 370$ MPa
-([Table A-20, p. 1074][TA-20]), 38.0 mm outside diameter, with 13.0 mm cross
-holes for the pin. Tube walls come in 1.6, 2.0, 2.5 and 3.0 mm.
+**Given.** Each stand of a pair rated at 3 metric tons must carry half of
+that, 1500 kg, so $F = (1500\ \text{kg})(9.81\ \text{m/s}^2) = 14.7$ kN. The
+post is a round tube of cold-drawn AISI 1018 steel, $S_y = 370$ MPa
+([Table A-20, p. 1074][TA-20]), with outside diameter $D = 38.0$ mm and
+cross holes of diameter $d_h = 13.0$ mm for the pin. Tube walls of
+thickness $t$ come in 1.6, 2.0, 2.5 and 3.0 mm.
 
 **Find.** The thinnest wall that gives $n_d = 4$ against yielding, and the
 factor of safety of the post with that wall.
@@ -206,14 +210,13 @@ later in the course.
 
 ## The design project
 
-Early in the semester your team buys a used product for \$15 or less, takes it
-apart, and picks one **machine element** in it: a standard part that turns up
-in machine after machine, such as a gear, a bearing, a bolt, a spring or a
-shaft. You then find the loads on that component, predict by hand where and
-at what load it fails, model the same component with finite elements, and
-explain where the two agree and why they differ. The project page holds the
-brief and every deliverable: [Design project](../../project/index.md), starting
-with [P1, product selection](../../project/p1-product-selection.md).
+A **machine element** is a standard part that turns up in machine after
+machine, such as a gear, a bearing, a bolt, a spring or a shaft. The
+semester's design project starts from one: your team takes a used product
+apart, picks one machine element in it, and analyzes that component. The
+brief, the deliverables and the rubric are on one page,
+[Design project](../../project/index.md), starting with
+[P1, product selection](../../project/p1-product-selection.md).
 
 <img src="../../project/figures/teardown-example-elements-labeled.png" alt="Inside a cordless drill, labeled: the spur pinion (the small gear on top), the deep-groove ball bearing below it, and the press fit where the bearing's inner race grips the shaft" width="420" style="max-width:100%;height:auto;">
 
@@ -246,7 +249,7 @@ smaller.
     bending from a load that is slightly off-center; corrosion or wear has
     thinned the part.
 
-**2.** In Example 2, the stand is redesigned for a pair rated at 6 t, with the
+**2.** In Example 2, the stand is redesigned for a pair rated at 6 metric tons, with the
 same 38.0 mm tube, the same holes and $n_d = 4$. Which wall from the list
 works?
 
