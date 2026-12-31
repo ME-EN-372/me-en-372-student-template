@@ -121,9 +121,10 @@ give.
 
 ## Deliverable (required)
 
-One report per pair, written together in the format on the
-[lab reports page](../../labs/lab-writeup-rubric.md), as a PDF. Each partner uploads it with their own Workbench archive to
-`labs/lab-03/` in their course repository and submits the link to that folder.
+One report per pair, written together in the
+[lab report format](../../labs/lab-writeup-rubric.md), as a PDF. Each partner
+uploads it with their own Workbench archive to `labs/lab-03/` in their course
+repository and submits the link to that folder.
 The report is due in the week after the lab; the day and time are listed on
 the [Week 4 page](../week-04/index.md). The report contains:
 
@@ -143,7 +144,9 @@ the [Week 4 page](../week-04/index.md). The report contains:
   from the formulas near the wall and on the short beams.
 - **Conclusion:** which of your own beams could skip the shear calculation, and
   what the agreement with the formulas does and does not show.
-- **AI use:** the one line the lab reports page asks for.
+- **AI use:** the one line the
+  [lab report format](../../labs/lab-writeup-rubric.md#what-a-report-contains)
+  asks for.
 
 | Scoring (10 points, graded for accuracy) | Points |
 |---|---:|
