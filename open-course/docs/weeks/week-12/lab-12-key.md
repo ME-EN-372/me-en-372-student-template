@@ -1,130 +1,142 @@
-# Lab 12 Key: Bolted-Joint FEA: Pretension and Contact (Th Nov 19)
+# Lab 12 key
 
-Instructor/TA answer key for `./lab-12-bolted-joint-fea.md`.
-Model: two 12 mm steel plates (grip l = 24 mm), M10 × 1.5 class 8.8 bolt, F_i = 26.1 kN,
-frictional plate contact (μ = 0.2), P ramped 0 → 12 kN in 6 locked-pretension steps.
+For [Lab 12](lab-12.md). Model: two steel plates 100 by 60 by 12 mm, so the
+grip is $l = 24$ mm; an M10 bolt drawn as a plain 10 mm rod with a cylindrical
+head and nut 16 mm across and 8 mm thick; preload $F_i = 26.1$ kN; frictional
+contact between the plates (coefficient 0.2); external load in six steps up
+to 12 kN.
 
-**Deliverable:** Lab 12 writeup (written per pair, committed by each partner in their own repository), link submitted on
-the Canvas lab writeup submission, due Tue Nov 24, 5:00 pm MT (pulled forward one day: Wed Nov 25 is a BYU no-class day). Canvas: 10 pts +
-up to 2.5 extra credit, graded for accuracy against the rubric below (two-stage lab
-structure, issue 149; adopted 2026-08-20, remaining labs converted on PR 168).
+## Reference numbers
 
----
+| Quantity | Hand | Ansys Workbench, Fall 2026 | CalculiX, independent check |
+|---|---:|---:|---:|
+| Contact force between the plates, step 1 | 26.1 kN | 22.5 kN for a 22.5 kN preload | 26.2 kN |
+| Shank stress at mid-grip, step 1 | 332 MPa | not recorded | 332 MPa |
+| Bolt stiffness $k_b$ | 677 kN/mm (plain rod), 555 kN/mm (threaded bolt) | not recorded | 506 kN/mm |
+| Member stiffness $k_m$ | 2117 kN/mm | not recorded | 2035 kN/mm |
+| $C$, load on the 11 to 16 mm annulus | 0.242 (plain rod), 0.208 (threaded bolt) | 0.205 | 0.194 |
+| $C$, load on the 16 to 30 mm ring | | 0.058 | 0.047 |
+| $C$, load on the whole outer face | | 0.011 | 0.030 |
+| Bolt force at $P = 12$ kN, annulus | 29.0 kN (plain rod), 28.6 kN (threaded bolt) | 28.6 kN (from 0.205) | 28.4 kN |
+| Outer diameter of the clamped zone, step 1 | 29.9 mm (a 30 degree cone) | 43 to 46 mm | 37 mm |
 
-## 1 · Expected results (hand-calc benchmarks)
+The Ansys values are the Fall 2026 runs on this start file (Ansys 2024 R1):
+the three values of $C$ from the as-taught handout, and the contact force and
+clamped-zone diameter from a preload-only run at 22.5 kN.
 
-### Section 4 items P-1-P-5 (worked)
+**Hand values.**
 
-**P-1, bolt stiffness** (A_d = 78.5 mm², A_t = 58.0 mm², l_d = 9 mm, l_t = 15 mm,
-E = 207 000 MPa):
+1. $F_p = A_t S_p = (58.0\ \text{mm}^2)(600\ \text{MPa}) = 34\,800\ \text{N}$, and
+   $F_i = 0.75\,F_p = 26.1\ \text{kN}$.
+2. $A_d = \dfrac{\pi d^2}{4} = 78.54\ \text{mm}^2$, and
+   $\sigma = \dfrac{F_i}{A_d} = \dfrac{26\,100}{78.54} = 332\ \text{MPa}$.
+3. Plain rod: $k_b = \dfrac{A_d E}{l} = \dfrac{(78.54)(207\,000)}{24} = 677\ \text{kN/mm}$.
+4. Threaded bolt: $k_b = \dfrac{A_d A_t E}{A_d l_t + A_t l_d} = \dfrac{(78.54)(58.0)(207\,000)}{(78.54)(15) + (58.0)(9)} = 555\ \text{kN/mm}$.
+5. $k_m = E d A \exp(B d/l) = (207\,000)(10)(0.787\,15)\exp\!\left(\dfrac{(0.628\,73)(10)}{24}\right) = 2117\ \text{kN/mm}$.
+6. $C = \dfrac{677}{677 + 2117} = 0.242$ for the plain rod, and
+   $C = \dfrac{555}{555 + 2117} = 0.208$ for the threaded bolt.
+7. $F_b = F_i + C P = 26.1 + (0.242)(12) = 29.0\ \text{kN}$ (plain rod), and
+   $26.1 + (0.208)(12) = 28.6\ \text{kN}$ (threaded bolt).
+8. $P_0 = \dfrac{F_i}{1 - C} = 34.5\ \text{kN}$ (plain rod) and
+   $P_0 = 32.9\ \text{kN}$ (threaded bolt), or 33.0 kN with $C$ rounded to
+   0.208 first. The plates stay closed over the whole 12 kN sweep.
 
-```
-k_b = A_d A_t E / (A_d l_t + A_t l_d)
-    = 78.5 × 58.0 × 207 000 / (78.5 × 15 + 58.0 × 9)
-    = 9.425e8 / 1699.5  =  554 600 N/mm  ≈  555 kN/mm
-```
+The cone diameter is the head's 16 mm plus a 30 degree spread through one
+12 mm plate on each side, $16 + 2(12)\tan 30° = 29.9$ mm.
 
-**P-2, member stiffness** (Eq. 8-23, steel: A = 0.787 15, B = 0.628 73, d = 10, l = 24):
+The CalculiX run is [ccx_lab12_bolted_joint.py](../../labs/checks/ccx_lab12_bolted_joint.py),
+and [check_lab12.py](../../labs/checks/check_lab12.py) recomputes every hand
+value on this page and the handout. The CalculiX model is a quarter of the
+joint, cut on its two planes of symmetry, in 7668 quadratic tetrahedra, 2 mm
+near the bolt. The preload goes across a cut through the shank in step 1 and
+is held there in steps 2 to 7, as the Load and the Lock do in Ansys. At step
+1, $k_m$ is the preload over the plates' shortening under the head and nut,
+and $k_b$ the preload over the bolt's stretch (the shortening put in at the
+cut, less the plates'). The contact force comes from the stresses on the
+interface, within half a percent of the bolt force. Each load case takes 11
+to 16 minutes on one core.
 
-```
-k_m = E d A e^(B d / l) = 207 000 × 10 × 0.787 15 × e^(0.628 73 × 10/24)
-    = 1.6294e6 × e^0.2620 = 1.6294e6 × 1.2995  =  2 117 600 N/mm  ≈  2 118 kN/mm
-```
+CalculiX reads $C$ 5 percent below Ansys on the annulus, and lower by about
+0.01 on the ring, but higher by about 0.02 on the whole face. On the ring and
+the face the bolt's force changes by less than 1 kN over the whole sweep, so a
+small difference in how the two programs carry the load near the head is a
+large fraction of $C$; both agree that $C$ falls to under a third of its
+annulus value.
 
-**P-3:** C = 555/(555 + 2118) = **0.208** (accept 0.205-0.210 from rounding).
+## Why the model reads close to the threaded bolt's 0.208
 
-**P-4:** F_b(8 kN) = 26.1 + 0.208 × 8 = **27.8 kN**;
-F_m(8 kN) = 26.1 − (1 − 0.208) × 8 = 26.1 − 6.34 = **19.8 kN**.
+The model has no threads, so the like-for-like hand value is the plain rod's
+0.242, and both programs read lower than it. The CalculiX stiffnesses show
+why: the members' $k_m$ is 4 percent below Shigley's fit, but the bolt's $k_b$
+is 25 percent below $A_d E/l$, because the head and the nut deform too, and
+the bolt behaves like a plain rod about 32 mm long instead of 24 mm. The two
+stiffnesses give $C = 0.199$, close to the slope of the sweep. The agreement
+with 0.208 is therefore two differences cancelling: the missing threads make
+the model's bolt stiffer than a real one, and the head and nut make it softer.
+A report that compares with 0.208 and says only that the two agree has not
+explained the number; one that compares with 0.242 and names the head and nut,
+or the members' stiffness, as the cause of a lower reading earns the row.
 
-**P-5:** P₀ = F_i/(1 − C) = 26.1/0.792 = **33.0 kN** → **no separation** anywhere in the
-0-12 kN range (12 ≪ 33). Classic 10³ error signature: k_m computed with E in GPa gives
-C ≈ 0.996 and P₀ ≈ 26 kN-ish nonsense, catch it against the printed check line
-(k_b ≈ 0.55 MN/mm, k_m ≈ 2.1 MN/mm, C ≈ 0.21).
+## The decision: acceptable answers
 
-### In-lab FEA benchmarks
+**The face that matches the hand model** is the 11 to 16 mm annulus. Shigley's
+derivation of $C$ in §8-7 treats the bolt and the members as two springs
+between the planes of the head and the nut, with the external load applied at
+those planes; the annulus under the head and nut is where the model puts it.
 
-| Check | Expected | Accept | Symptom if broken |
-|---|---:|---|---|
-| Step 1 Working Load | ≈ 26.1 kN | 26.0-26.3 kN | far off → pretension not applied/probed wrong |
-| Hand-calc F_b table (for spotting) | 26.5 / 26.9 / 27.3 / 27.8 / 28.2 / 28.6 kN at P = 2/4/6/8/10/12 kN | FEA slope shallower (see below) | flat at 26.1 → Lock error |
-| **C_FEA = ΔF_b/ΔP** (Steps 2-7 fit) | **0.12-0.22**, typically *below* the 0.208 hand value | 0.10-0.25 with a defended cause | ≈ 0 → preload never locked; ≈ 1 → probing reaction force, not the bolt |
-| Frustum outer diameter (Step 1 contact-pressure annulus) | ≈ **30 mm** (Shigley 30° cone: 16 mm head + 2 × 12 × tan 30° = 29.9 mm at mid-grip) | 25-35 mm estimate | whole face pressurized → bonded plate contact |
-| Separation at 12 kN | none (P₀ ≈ 33 kN) | cosmetic "Near" fringes at corners OK | real gap → contact or load-step error |
-| Stretch goal at P → 40 kN | F_b-P curve turns up and joins slope 1 past ≈ 33 kN | qualitative | n/a |
+**The second face.** Loading the 16 to 30 mm ring or the whole outer face
+drops $C$ sharply (0.058 and 0.011 in Ansys, 0.047 and 0.030 in CalculiX). The load no longer pulls on the head and the nut: it enters the
+plates beside them and reaches the interface through the plates, where it
+mostly relieves the contact pressure. The clamping force falls by nearly all
+of $P$, the head and the nut barely move apart, and the bolt barely stretches.
+On the whole face the bolt's force is not even a straight line in $P$: in
+CalculiX it dips by 65 N up to $P = 4$ kN, as the bent plates press
+together near the hole, then rises as the clamped zone shrinks. A report that
+fits a line through such points and says so is right.
 
-**Why C_FEA reads low (A-1/A-3 key):** the fully fixed bottom face and the full-face
-pressure load make the members stiffer than the 30° frustum idealization (larger
-effective clamp zone, load introduced at the outer faces rather than the head/nut
-planes), larger k_m → smaller C. Both model choices push C_FEA **down**; that is the
-systematic offset the pooled dot plot should show. Accept any single cause defended
-with a plot (measured frustum OD > 30 mm is the cleanest evidence).
+**What it means for a real joint.** Full marks need a stated direction and a
+reason. Acceptable: the hand $C$ overstates the bolt's share when the load
+enters away from the bolt, so it is on the safe side for the bolt's own load
+and its fatigue; but the plates lose their clamping force faster, so they
+separate at a lower load than $P_0$ by hand, and a joint loaded off the bolt's
+axis can also see prying, which raises the bolt's force. A report that calls
+the hand value safe or unsafe without saying for what (the bolt's load or the
+joint's separation) earns part of the row.
 
-**A-2:** with C ≈ 0.2, each added kN puts ~0.2 kN into the bolt; the other ~0.8 kN
-unloads the clamped members (contact pressure visibly drops between Step 1 and Step 7
-while stresses barely move in the bolt).
+## Figure 1 and the explanation
 
-**A-4 (fatigue bridge):** P cycling 0 → 8 → 0 kN gives bolt alternating force
-F_a = C·P/2 ≈ 0.208 × 8/2 = **0.83 kN** hand-calc (≈ 0.5-0.9 kN with C_FEA) on a mean
-of ~26.9 kN, the joint converts an 8 kN external cycle into a sub-kN bolt cycle; small
-C is the bolt's fatigue protection.
+Full marks need both contact-pressure plots with the clamped zone's outer
+diameter marked, and an explanation that says: the external load splits
+between the bolt and the plates; the bolt's force rises by $C P$ and the
+plates' clamping force falls by $(1 - C)P$, which shows as lower contact
+pressure at step 7 than at step 1 (on the annulus, about 16.4 kN of the
+26.1 kN is left); and once the clamping force reaches zero, at $P_0$, the
+plates separate and the bolt carries every further newton. The clamped zone
+is wider than the 30 degree cone's 29.9 mm in both programs (37 mm where the
+CalculiX pressure ends, 43 to 46 mm in the Fall 2026 Ansys run). By step 7 it
+keeps its size with the load on the annulus, and shrinks to under 30 mm across
+with the load on the ring or the whole face. Its edge
+depends on the pressure taken as zero and on the mesh, so a report that states
+its threshold earns the mark at any diameter from 30 to 46 mm.
 
-**Exit-question key:** the other ~0.8 kN goes into relieving member compression; at
-separation (P₀ ≈ 33 kN) the members can unload no further, C jumps to 1, and the bolt
-takes every additional newton.
+## Common errors
 
----
-
-## 2 · Setup gotchas & common student errors
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| F_b flat at 26.1 kN for all steps (C_FEA ≈ 0) | Steps 2-7 pretension on "Load" not "Lock" | Set Define By = Lock for steps 2-7 (start file is preconfigured; rebuilt models hit this) |
-| C_FEA ≈ 0.99-1.0 | Probed reaction at the fixed face (returns ≈ P + const) or force-summed a body | Use the Bolt Pretension probe → **Working Load** |
-| "F_b" ≈ 0.05-0.2 mm | Reading the pretension **Adjustment** (a length) | Working Load, not Adjustment |
-| Weird kink in the fitted slope | Line fitted through Step 1 (no external load; settling) | Fit Steps 2-7 only, or (F_b,12 − F_b,2)/10 |
-| C hand calc ≈ 0.99 in the hand calculation | k_m with E in GPa (10³ unit slip) | Recompute with E = 207 000 MPa; check line printed in the sheet |
-| "Plates separated!" at 12 kN | Cosmetic Near-status fringe at plate corners | Require contact *pressure* → 0 over a finite zone; P₀ ≈ 33 kN says no |
-| Contact pressure covers whole interface | Plate, plate contact left Bonded | Frictional, μ = 0.2 |
-| Solve fails at Step 2 | Head/nut bonded pairs missing after a rebuild | Restore from the archive; bonded head/nut faces carry the pretension path |
-
-Pace note: the Step-1-only solve first (Working Load ≈ 26.1 kN) is the cheap smoke test
-that catches broken pretension setups before pairs burn 10 minutes on a 7-step solve.
-
----
-
-## 3 · Grading guide (10 pts + 2.5 EC; accuracy, not completion)
-
-Same table as the sheet's instructor notes, which is the authoritative copy:
-
-| Item | Pts | What full marks requires |
-|---|---:|---|
-| Stage A demo model | 4 | Three contact pairs found with the plate pair Frictional; Working Load returns the applied preload; interface contact force equals it; frustum diameter measured off the plot; reconciliation names equilibrium and identifies the clamping force as what the load cell read |
-| Stage B: sweep + reconciliation | 4 | Table 6-1 complete for all six steps; pretension locked after step 1; C_FEA fitted; % differences against P-3 and P-4; one defensible cause with one piece of plot evidence, not a list |
-| Stage B: part 2 | 2 | Hyatt option: C reported for both grip lengths with k_m recomputed rather than reused, and the paragraph says which stiffness fell faster and which way C moved (0.208 to 0.141 with both stiffnesses recomputed), rather than asserting a larger bolt share. Everyday option: a real manufacturer torque specification sourced, preload and stress computed, and the fraction of proof strength stated |
-| Extra credit: other part-2 task | +2.5 | Same standard as the chosen task |
-
-Accuracy means the numbers and the reasoning are right, not that %diff is 0.0:
-an outlier %diff whose cause is correctly diagnosed earns the stage B points in
-full; an unexplained perfect table copied from a neighbor does not. The exit
-question gates the submission (incomplete without it) and carries no separate
-points.
-
----
-
-## 4 · Timing plan (50 min)
-
-| Time | Phase | Notes |
-|---|---|---|
-| −5 min | Stations booted, start archive link projected | Verify license count before the 2:00 section. |
-| 0-15 min | **Stage A: instrumented-joint demo model** | Where the contact types and the pretension feature get learned. Hover here: the plate-to-plate pair defaults to Bonded on auto-detection, and a bonded interface makes the whole of stage B meaningless |
-| 15-17 min | Committed predictions logged | |
-| 17-24 min | Stage B setup: seven steps, pretension locked after step 1 | Faster than it used to be, because contact was set up once already in stage A. Leaving the pretension on Load instead of Lock is the one error that survives to the pooled plot |
-| 24-36 min | Six-step external-load sweep; Table 6-1 | TAs circulate; most common stall is probing total force instead of the pretension Working Load. |
-| 36-41 min | C_FEA slope, % difference, cause | Enforce "one cause + one plot", not a list. |
-| 41-43 min | Pooled reveal | Narrate the dot plot filling in; ask for the offset direction before revealing causes. |
-| 43-46 min | **Stage B part 2 launch** | Pairs choose the Hyatt grip-length study or their own preloaded joint and set it up; finishing happens after lab |
-| 46-50 min | **Individual exit question** | On the Canvas lab writeup submission before leaving; do not skip when running behind. |
-
-The sheet's instructor notes carry this same table plus a paragraph on what the
-two-stage conversion cost this lab and which block to cut first when a section
-runs late. Read that before the first section, not during it.
+- **The plate pair left Bonded:** the whole interface carries pressure, with
+  no open rim, and the plates look stiffer.
+- **The pretension left on Load in steps 2 to 7:** the bolt's force stays at
+  26.1 kN and $C$ reads 0.
+- **The Working Load read in step 1:** in the Fall 2026 run it read 0 N on the
+  step that defines the pretension. The contact force between the plates is
+  the check for step 1.
+- **The pretension's Adjustment read as a force:** it is the shortening, in
+  mm.
+- **A fixed support on an outer face:** it carries part of the external load
+  and changes $C$.
+- **$E$ in GPa in $k_m$ only:** $k_m$ comes out a thousand times too small and
+  $C$ close to 1.
+- **The video's 10 kN preload left in:** the shank stress reads
+  $10\,000/78.54 = 127\ \text{MPa}$ instead of 332 MPa.
+- **Concluding that the model proves the bolt is safe.** The model checks the
+  load sharing of an idealized joint (verification). It says nothing about the
+  real preload a wrench gives, which scatters with friction in the threads, or
+  about the threads themselves, where a real bolt fails.
