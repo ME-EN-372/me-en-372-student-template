@@ -134,6 +134,9 @@ a{color:inherit}
 /* The duty-block piece's table fits a phone's width without scrolling. */
 html.deck-pages .piece table.num{display:table;font-size:14px}
 html.deck-pages .piece table.num td,html.deck-pages .piece table.num th{padding:5px 3px}
+.sliders{display:flex;flex-direction:column;gap:12px}
+html.deck-pages .slider-row{grid-template-columns:1fr 64px}
+html.deck-pages .slider-row input[type=range]{grid-column:1 / -1;grid-row:2}
 </style>
 <link rel="stylesheet" href="../../../assets/deck/deck.css">
 <script>
@@ -349,9 +352,11 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
 <!-- 10 -->
 <section class="slide" data-menu="Try it: which change buys life">
   <h2>Q: Halve the full-load lifts, or lower the half-load stress from 260 to 230 MPa: which buys more life?</h2>
-  <div class="body">
+  <div class="body piece" data-piece="week09-l25-which">
     <div class="col">
       <div class="q"><p><b>Q:</b> Pick one, then try both with the sliders.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="live-only sliders" data-slot="sliders">
       <div class="slider-row"><label for="mb-n1">full-load revolutions per year</label><input id="mb-n1" type="range" min="0" max="10000" step="500" value="5000"><span class="val" id="mb-n1v">5000</span></div>
       <div class="slider-row"><label for="mb-s2">half-load stress, MPa</label><input id="mb-s2" type="range" min="200" max="300" step="5" value="260"><span class="val" id="mb-s2v">260</span></div>
       <div class="stack" id="mb-stack">
@@ -363,6 +368,11 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
       <div class="readout">
         <div class="metric"><strong id="mb-D">0.616</strong><span>damage per year</span></div>
         <div class="metric"><strong id="mb-B">1.62</strong><span>years to failure</span></div>
+      </div>
+      </div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l25-crane-damage-step4.png" alt="The crane axle's damage sum for one year, 0.284 from full load and 0.332 from half load, 0.616 in all">
+        <p>With scripts on, two sliders change the full-load revolutions and the half-load stress, and the damage bar and the life follow.</p>
       </div>
     </div>
     <div class="col narrow">

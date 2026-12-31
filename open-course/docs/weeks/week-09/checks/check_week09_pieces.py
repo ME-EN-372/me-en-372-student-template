@@ -139,11 +139,48 @@ def run(check, second):
            float(1000 < below < 9000), 1.0)
     second("Block piece: damage per year spans 0.15 to 0.9", float(lo >= 0.15 and hi <= 0.9 and hi - lo > 0.7), 1.0)
 
+    # ---------------------------------------- the slider piece (slide 11)
+    wh = ref.WH
+    base, half, cool = ref.which(5000, 260), ref.which(2500, 260), ref.which(5000, 230)
+    check("Which piece: constants in the slide's own script", DECK,
+          "var F=0.868, A=Math.pow(F*600,2)/200, B=Math.log10(F*600/200)/-3, SE=200, N3=100000, S1=350, N2C=50000",
+          0.868, wh["f"], 3)
+    for name, key in (("f", "f"), ("S_ut", "Sut"), ("S_e", "Se"), ("full-load stress", "s1"), ("part-load revolutions", "n2")):
+        check(f"Which piece file: {name} in its constants", PIECES,
+              "var WH = { f: 0.868, Sut: 600, Se: 200, s1: 350, n2: 50000 };",
+              {"f": 0.868, "Sut": 600, "Se": 200, "s1": 350, "n2": 50000}[key], wh[key], 3)
+    check("Which piece: starting damage in the readout", DECK, '<strong id="mb-D">0.616</strong>', 0.616, base["D"], 3)
+    check("Which piece: starting life in the readout", DECK, '<strong id="mb-B">1.62</strong>', 1.62, base["years"], 2)
+    check("Which piece: half the lifts, damage", DECK, "damage 0.474 per year, 2.11 years", 0.474, half["D"], 3)
+    check("Which piece: half the lifts, life", DECK, "damage 0.474 per year, 2.11 years", 2.11, half["years"], 2)
+    check("Which piece: 230 MPa, life at that stress", DECK, r"\(N = 365{,}000\), damage 0.421", 365000, cool["N2"], -3)
+    check("Which piece: 230 MPa, damage", DECK, "damage 0.421 per year, 2.38 years", 0.421, cool["D"], 3)
+    check("Which piece: 230 MPa, life", DECK, "damage 0.421 per year, 2.38 years", 2.38, cool["years"], 2)
+    check("Which piece: slider reaches 2500 revolutions", DECK,
+          'id="mb-n1" type="range" min="0" max="10000" step="500" value="5000"', 0, 2500 % 500, 0)
+    check("Which piece: slider reaches 230 MPa", DECK,
+          'id="mb-s2" type="range" min="200" max="300" step="5" value="260"', 0, (230 - 200) % 5, 0)
+    check("Which piece: the states it judges", PIECES, "if (n === 2500 && s === 260) st.lifts = true;", 2500, 5000 / 2, 0)
+    check("Which piece: the states it judges (stress)", PIECES, "if (n === 5000 && s === 230) st.stress = true;", 230, 230, 0)
+    check("Which piece: 12 percent lower stress", DECK, "a 12 percent lower stress more than doubles", 12,
+          (1 - 230 / 260) * 100, 0)
+    second("Which piece: one right choice, the lower stress lives longer", float(cool["years"] > half["years"]), 1.0)
+    second("Which piece: 230 MPa more than doubles the part-load life", float(cool["N2"] / half["N2"] > 2), 1.0)
+    second("Which piece: life ratio is (230/260)^(1/b)", cool["N2"] / half["N2"], (230 / 260) ** (1 / wh["b"]), 1e-9)
+    second("Which piece: each change alters only its own segment",
+           float(half["d2"] == base["d2"] and cool["d1"] == base["d1"] and abs(half["d1"] - base["d1"] / 2) < 1e-15), 1.0)
+    second("Which piece: its line passes through f S_ut at 10^3 cycles", (wh["f"] * wh["Sut"] / wh["a"]) ** (1 / wh["b"]),
+           1e3, 1e-6)
+    second("Which piece: and through S_e at 10^6 cycles", (wh["Se"] / wh["a"]) ** (1 / wh["b"]), 1e6, 1e-3)
+
     node = shutil.which("node")
     if node is None:
-        second("Block piece: JavaScript against Python (node not found)", 0, 1)
+        second("Pieces: JavaScript against Python (node not found)", 0, 1)
         return
     js = json.loads(subprocess.run([node, str(WEEK / "checks" / "dump_pieces.js")], capture_output=True,
                                    text=True, check=True).stdout)
     diff = sum(not same(js["block"][p], ref.block(p)) for p in range(10000))
     second("Block piece: problems where JavaScript and Python differ", diff, 0)
+    states = [(n1, s2) for n1 in range(0, 10001, 500) for s2 in range(200, 301, 5)]
+    diff = sum(not same(js["which"][f"{n1},{s2}"], ref.which(n1, s2)) for n1, s2 in states)
+    second(f"Which piece: of {len(states)} slider states, those where they differ", diff, 0)

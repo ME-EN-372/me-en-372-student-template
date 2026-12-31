@@ -6,12 +6,12 @@
 Serves open-course/docs on a local port and checks, in this order:
 
 1. desktop slide view, keyboard only: the L25 duty-block piece answered with
-   two wrong damage sums (each gets its own hint), the right one, a wrong
-   life and the right one, with the numbers on screen compared with
-   week09_pieces_ref.py for the student's problem; the slider slide after it
-   still works, and its arrow keys move the slider, not the slide;
-2. a phone (390 x 844, touch) in portrait and landscape: page view, the
-   piece answered by typing and tapping;
+   wrong damage sums (each gets its own hint), the right one, a wrong life
+   and the right one, with the numbers on screen compared with
+   week09_pieces_ref.py for the student's problem; then the slider piece:
+   choose, unlock, try both changes, read the verdict, and reload;
+2. a phone (390 x 844, touch) in portrait and landscape: page view, both
+   pieces answered by typing and tapping;
 3. scripts off: every slide reads as one page, answers and fallback shown;
 4. offline: no request leaves the local server.
 
@@ -35,6 +35,7 @@ DOCS = Path(__file__).resolve().parents[3]
 SEED = 1234
 KEY = "me-en-372-open-course"
 PIECE = "week09-l25-block"
+WHICH = "week09-l25-which"
 DECK = "weeks/week-09/slides/l25-miners-rule-pre-class.html"
 SLIDES = 16
 external: list[str] = []
@@ -165,17 +166,55 @@ def desktop(browser, base: str, shots: Path):
     tab_to(page, "e.textContent === 'Another duty block'")
     page.keyboard.press("Enter")
     expect(piece).to_contain_text(f"Problem {problem(PIECE, rnd=1)}:")
-    # Slide 11 keeps its slider widget, run by the deck's own inline script.
+    # Slide 11: choose first, then the sliders (drawn by the slide's own
+    # inline script) unlock; the verdict comes once both changes are tried.
     page.goto(base + DECK + "#11")
+    which = page.locator(f'[data-piece="{WHICH}"]')
+    expect(which).to_have_class(re.compile(r"\blive\b"))
     expect(page.locator("#mb-D")).to_have_text("0.616")
+    assert page.locator("#mb-n1").is_disabled() and page.locator("#mb-s2").is_disabled(), "sliders wait for a choice"
+    expect(which.locator(".fb")).to_contain_text("Choose an answer to unlock the sliders")
+    tab_to(page, f"e.name === '{WHICH}-pred'")
+    page.keyboard.press("ArrowRight")                      # half the lifts -> the lower stress
+    expect(which.locator("label.picked")).to_contain_text("Lower the half-load stress")
     tab_to(page, "e.id === 'mb-n1'")
     for _ in range(5):
         page.keyboard.press("ArrowLeft")                   # 5000 -> 2500 full-load revolutions
-    expect(page.locator("#mb-D")).to_have_text("0.474")
-    expect(page.locator("#mb-B")).to_have_text("2.11")
-    assert page.evaluate("location.hash") == "#11", "arrow keys on the slider turned the slide"
+    expect(page.locator("#mb-D")).to_have_text(f"{ref.which(2500, 260)['D']:.3f}")
+    expect(page.locator("#mb-B")).to_have_text(f"{ref.which(2500, 260)['years']:.2f}")
+    expect(which.locator(".fb")).to_contain_text("Now try the lower stress")
+    for _ in range(5):
+        page.keyboard.press("ArrowRight")                  # back to 5000
+    tab_to(page, "e.id === 'mb-s2'")
+    for _ in range(6):
+        page.keyboard.press("ArrowLeft")                   # 260 -> 230 MPa
+    cool, half = ref.which(5000, 230), ref.which(2500, 260)
+    expect(page.locator("#mb-B")).to_have_text(f"{cool['years']:.2f}")
+    expect(which.locator(".fb")).to_contain_text(
+        f"As you predicted: the lower stress buys more, {cool['years']:.2f} years against {half['years']:.2f}")
+    assert page.evaluate("location.hash") == "#11", "arrow keys on the sliders turned the slide"
+    page.screenshot(path=str(shots / "week09-desktop-l25-which.png"))
+    page.reload()                                          # the choice and the sliders survive a reload
+    expect(page.locator("#mb-s2v")).to_have_text("230")
+    expect(page.locator("#mb-B")).to_have_text(f"{cool['years']:.2f}")
+    expect(which.locator(".fb")).to_contain_text("As you predicted")
+    page.keyboard.press("p")
+    expect(page.locator("#progress-panel")).to_contain_text("Interactive pieces done here: 2 of 2")
+    page.keyboard.press("Escape")
     assert not errors, errors
     ctx.close()
+
+
+def tap_range(page, loc, value: int, vmin: int, vmax: int):
+    """Tap a range input where its thumb would sit at `value`."""
+    loc.scroll_into_view_if_needed()
+    box = loc.bounding_box()
+    for thumb in (16, 14, 18, 12, 20, 22, 10, 24):
+        x = box["x"] + thumb / 2 + (value - vmin) / (vmax - vmin) * (box["width"] - thumb)
+        page.touchscreen.tap(x, box["y"] + box["height"] / 2)
+        if int(loc.input_value()) == value:
+            return
+    raise AssertionError(f"tapping never set the slider to {value}: it shows {loc.input_value()}")
 
 
 def phone(browser, base: str, shots: Path):
@@ -214,12 +253,19 @@ def phone(browser, base: str, shots: Path):
         width = page.evaluate("document.documentElement.scrollWidth")
         assert width <= vp["width"] + 1, f"page scrolls sideways on the phone: {width}"
         slide.screenshot(path=str(shots / f"week09-phone-{name}-l25-block.png"))
-        # The slider slide still answers to touch.
-        n1 = page.locator("#mb-n1")
-        n1.scroll_into_view_if_needed()
-        box = n1.bounding_box()
-        page.touchscreen.tap(box["x"] + 0.25 * box["width"], box["y"] + box["height"] / 2)
-        expect(page.locator("#mb-n1v")).not_to_have_text("5000")
+        # The slider slide, by touch: choose, then tap the sliders to each state.
+        which = page.locator(f'[data-piece="{WHICH}"]')
+        which.scroll_into_view_if_needed()
+        which.locator("label", has_text="Halve the full-load lifts").tap()
+        n1, s2 = page.locator("#mb-n1"), page.locator("#mb-s2")
+        tap_range(page, n1, 2500, 0, 10000)
+        expect(page.locator("#mb-B")).to_have_text(f"{ref.which(2500, 260)['years']:.2f}")
+        tap_range(page, n1, 5000, 0, 10000)
+        tap_range(page, s2, 230, 200, 300)
+        expect(which.locator(".fb")).to_contain_text("You chose half the lifts. The lower stress buys more")
+        width = page.evaluate("document.documentElement.scrollWidth")
+        assert width <= vp["width"] + 1, f"page scrolls sideways on the phone: {width}"
+        page.locator(".slide").nth(10).screenshot(path=str(shots / f"week09-phone-{name}-l25-which.png"))
         assert not errors, errors
         ctx.close()
 
@@ -238,6 +284,9 @@ def no_scripts(browser, base: str, shots: Path):
     assert not piece.locator(".live-only").first.is_visible()
     piece.scroll_into_view_if_needed()
     piece.screenshot(path=str(shots / "week09-noscript-l25-block.png"))
+    which = slides.nth(10)
+    assert which.locator(".piece-static").is_visible(), "the slider slide's fallback shows with scripts off"
+    assert which.locator(".frag.a").is_visible() and not which.locator("#mb-n1").is_visible()
     ctx.close()
 
 

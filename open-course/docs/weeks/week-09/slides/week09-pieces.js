@@ -78,7 +78,22 @@ function block(p) {
   throw new Error("block: no problem for " + p);
 }
 
-var W9 = { mulberry32: mulberry32, stream: stream, separated: separated, SN: SN, line: line, cycles: cycles, block: block };
+/* Piece: which change buys more life (the deck's slider slide). The same
+   arithmetic as the slide's own inline script, which draws the bar: the
+   unrounded S-N line from f = 0.868, S_ut = 600 MPa and S_e = 200 MPa, full
+   load at 350 MPa, 50,000 part-load revolutions a year at the stress s2. */
+var WH = { f: 0.868, Sut: 600, Se: 200, s1: 350, n2: 50000 };
+WH.a = Math.pow(WH.f * WH.Sut, 2) / WH.Se;
+WH.b = Math.log10(WH.f * WH.Sut / WH.Se) / -3;
+function which(n1, s2) {
+  var N1 = Math.pow(WH.s1 / WH.a, 1 / WH.b);
+  var N2 = s2 < WH.Se ? null : Math.pow(s2 / WH.a, 1 / WH.b);
+  var d1 = n1 / N1, d2 = N2 === null ? 0 : WH.n2 / N2, D = d1 + d2;
+  return { n1: n1, s2: s2, N1: N1, N2: N2, d1: d1, d2: d2, D: D, years: D > 0 ? 1 / D : null };
+}
+
+var W9 = { mulberry32: mulberry32, stream: stream, separated: separated, SN: SN, line: line, cycles: cycles, block: block,
+           WH: WH, which: which };
 if (typeof module !== "undefined" && module.exports) module.exports = W9;
 global.W9 = W9;
 if (typeof document === "undefined" || !global.Deck) return;
@@ -110,6 +125,23 @@ function lock(node, on) { node.classList.toggle("locked", !!on); node.inert = !!
 // Feedback is built only from this file's own text and numbers, never from
 // what a student typed, so it may carry markup.
 function setFb(node, ok, html) { node.innerHTML = html; node.className = "fb " + (ok === null ? "" : ok ? "ok" : "no"); }
+function choiceGroup(name, options, picked, onPick) {
+  var box = el("div", { "class": "choices", role: "radiogroup" });
+  options.forEach(function (o) {
+    var lab = el("label");
+    var inp = el("input", { type: "radio", name: name, value: o[0] });
+    if (picked === o[0]) { inp.checked = true; lab.classList.add("picked"); }
+    inp.addEventListener("change", function () {
+      box.querySelectorAll("label").forEach(function (x) { x.classList.remove("picked"); });
+      lab.classList.add("picked");
+      onPick(o[0]);
+    });
+    lab.appendChild(inp);
+    lab.appendChild(document.createTextNode(o[1]));
+    box.appendChild(lab);
+  });
+  return box;
+}
 var INK = "#14203f", GRID = "#b9bfcc", COLORS = ["#b84f32", "#7252a6", "#166487"];
 var SEG = ["1: full load", "2: part load", "3: empty hook"];
 var SE_TXT = "S<sub>e</sub> = 200 MPa";
@@ -273,6 +305,51 @@ Deck.piece("week09-l25-block", function (api) {
   showSol.addEventListener("click", function () { st.shown = true; api.save(); solution(); fillTable(); });
   again.addEventListener("click", function () { api.nextProblem(); api.save(); setup(); s1.inp.focus(); });
   setup();
+});
+
+
+/* Which change buys more life: choose first, then the sliders unlock. The
+   slide's own inline script draws the bar and the readout from the same
+   sliders; this piece gates them and judges the choice once both changes
+   have been tried. */
+Deck.piece("week09-l25-which", function (api) {
+  var ctl = api.slot("controls"), st = api.state;
+  var box = api.slot("sliders");
+  var n1 = api.el.querySelector("#mb-n1"), s2 = api.el.querySelector("#mb-s2");
+  var ask = el("p", { "class": "read" }, "Which buys more life?");
+  var pred = choiceGroup(api.id + "-pred", [["lifts", "Halve the full-load lifts"], ["stress", "Lower the half-load stress to 230 MPa"]],
+    st.prediction, function (v) { st.prediction = v; api.save(); unlock(); update(); });
+  var fb = el("p", { "class": "fb", "aria-live": "polite" });
+  [ask, pred, fb].forEach(function (n) { ctl.appendChild(n); });
+  // Restore the sliders before the slide's own script first draws them.
+  if (st.n1 !== undefined) n1.value = String(st.n1);
+  if (st.s2 !== undefined) s2.value = String(st.s2);
+  function unlock() { lock(box, !st.prediction); n1.disabled = s2.disabled = !st.prediction; }
+  function update() {
+    var n = parseInt(n1.value, 10), s = parseInt(s2.value, 10);
+    if (st.prediction) {
+      if (n === 2500 && s === 260) st.lifts = true;
+      if (n === 5000 && s === 230) st.stress = true;
+    }
+    if (!st.prediction) { setFb(fb, null, "Choose an answer to unlock the sliders."); return; }
+    if (st.lifts && st.stress) {
+      var half = which(2500, 260), cool = which(5000, 230), base = which(5000, 260);
+      var right = st.prediction === "stress";
+      setFb(fb, right, (right ? "As you predicted: the lower stress buys more, " : "You chose half the lifts. The lower stress buys more: ") +
+        fmt(cool.years, 2) + " years against " + fmt(half.years, 2) + ". Halving the lifts takes " + fmt(base.d1 - half.d1, 3) +
+        " off each year's damage; the lower stress takes " + fmt(base.d2 - cool.d2, 3) + " off.");
+      api.done();
+      return;
+    }
+    var todo = [];
+    if (!st.lifts) todo.push("half the lifts, 2500 revolutions with the stress at 260 MPa");
+    if (!st.stress) todo.push("the lower stress, 5000 revolutions at 230 MPa");
+    setFb(fb, null, "Now try " + todo.join(", then ") + ", and compare the years.");
+  }
+  [n1, s2].forEach(function (i) {
+    i.addEventListener("input", function () { st.n1 = parseInt(n1.value, 10); st.s2 = parseInt(s2.value, 10); update(); api.save(); });
+  });
+  unlock(); update();
 });
 
 })(typeof window !== "undefined" ? window : globalThis);

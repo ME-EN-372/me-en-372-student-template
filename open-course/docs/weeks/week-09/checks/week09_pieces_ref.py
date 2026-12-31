@@ -7,6 +7,7 @@ JavaScript run under Node. Stresses in MPa, cycles per year.
 """
 from __future__ import annotations
 
+import math
 from itertools import combinations
 
 M32 = 0xFFFFFFFF
@@ -84,3 +85,19 @@ def block(p: int) -> dict:
             return {"problem": p, "tries": tries, "s": s, "n": n, "N": N, "d": d, "D": D, "life": life,
                     "mistakesD": mD, "mistakesLife": mL}
     raise RuntimeError(f"block: no problem for {p}")
+
+
+# The slider slide: the same arithmetic as the deck's inline script, on the
+# unrounded S-N line from f, S_ut and S_e.
+WH = {"f": 0.868, "Sut": 600, "Se": 200, "s1": 350, "n2": 50000}
+WH["a"] = (WH["f"] * WH["Sut"]) ** 2 / WH["Se"]
+WH["b"] = math.log10(WH["f"] * WH["Sut"] / WH["Se"]) / -3
+
+
+def which(n1: int, s2: int) -> dict:
+    N1 = (WH["s1"] / WH["a"]) ** (1 / WH["b"])
+    N2 = None if s2 < WH["Se"] else (s2 / WH["a"]) ** (1 / WH["b"])
+    d1 = n1 / N1
+    d2 = 0 if N2 is None else WH["n2"] / N2
+    D = d1 + d2
+    return {"n1": n1, "s2": s2, "N1": N1, "N2": N2, "d1": d1, "d2": d2, "D": D, "years": 1 / D if D > 0 else None}
