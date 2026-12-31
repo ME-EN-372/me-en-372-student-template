@@ -1,18 +1,39 @@
-# Project P1: Product-Selection Criteria Sheet & Selection Memo
+# P1: Product selection
 
-**What to upload:** one PDF of [`project/p1-selection.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/project/p1-selection.md) from your team repository, filled in, with the receipt photograph included. The criteria sheet is the table at the top of that file and the memo is the section under it. Canvas takes a file here, not a link to the repository.
+**Required, one submission per team.** What the product must be is in the
+[brief](index.md#the-product); the points are in the
+[rubric](rubric.md#p1-product-selection-10-points). Hand in one PDF of the
+filled-in template, [`project/p1-selection.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/project/p1-selection.md)
+in your team repository, with these four parts.
 
-**How it is graded (10 points):**
+## 1. Criteria sheet
 
-| Element | Pts |
-|---|---:|
-| Criteria sheet complete (≥ 3 machine elements identified **by name**, hand-tool disassemblable, ≤ \$15, receipt photographed and committed) | 4 |
-| Selection memo justifies *this* product against the criteria, with evidence, and names the elements it contains. No comparison of rejected products is required | 3 |
-| The component you expect to analyze is identified, with a first-guess load path | 2 |
-| Risk paragraph: what could make this a bad choice, and your fallback | 1 |
+| Criterion | Met? | Evidence |
+|---|---|---|
+| At least three distinct machine elements | | The three, named, each from a different family |
+| Comes apart with hand tools | | The tools, from the fasteners you can see |
+| \$15 or less before tax | | The receipt photograph, in the PDF |
+| A load path you can trace | | One sentence: where the load enters, what carries it, where it leaves |
 
-A load path is the route a force takes through the product. In a hand mixer, the food resists the beaters, the beaters twist their shafts, the shafts load the gears and the motor, and the housing carries that back to your hand. For the first-guess load path, one or two sentences like that are enough. A digital clock does not qualify as a product, because nothing in it carries more than its own weight.
+You cannot open the product in the store, so the elements and the load path are
+your best guess from what you can see: seams, vents, labels, how it moves.
 
-The four selection criteria, the \$15 limit and where to shop are in section 3 of the Final Design Project page.
+## 2. Why this product
 
-**One person submits for the whole team**, and the grade goes to everyone in it, so join your team in the Teardown project teams set before you submit.
+About a page making the case for the product you bought: the evidence for each
+criterion, and what you expect to find inside. Lead with the recommendation and
+back it with what you saw. "We liked it" is not evidence; "a worm-gear housing
+seam, Phillips-head fasteners and a \$6 tag" is.
+
+## 3. The component you expect to analyze
+
+The one component you expect to carry through P3 and P4, and a first guess at
+its load path in one or two sentences.
+
+## 4. Risk
+
+What could make this a bad choice (a sealed gearbox, stripped fasteners, a
+plastic nobody can identify), and the product you would buy instead.
+
+A [one-page printable copy of the criteria](handouts/product-selection-criteria-sheet.pdf)
+exists for the store; nothing printed is handed in.
