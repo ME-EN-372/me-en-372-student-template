@@ -131,11 +131,16 @@ runs, then loads each once more from the cache. Measured 2026-12-31:
 | Week 2 L3 deck, four pieces working | 3.2 s | 0.14 s | 0.44 MB | works |
 
 The Python runtimes load from a content delivery network, so a copy of the
-course opened without internet loses its pieces. Per week, Python would save
-only the Python copy of the generators (179 lines for Week 2); the page code,
-about 570 lines, is the same length in either language. The pieces do
-arithmetic, so Python adds nothing a student sees, and the checks stay in
-Python. Use Pyodide only for a piece that needs NumPy or SciPy in the page,
+course opened without internet loses its pieces.
+
+Code per week, counted on all 15 weeks on 2026-12-31 (lines that are not
+blank): a week's `weekNN-pieces.js` runs 341 to 814 lines, median 449, and
+19 to 47 KB. Every deck shares the engine, 514 lines of JavaScript and 128 of
+CSS (33 KB), which the browser keeps after the first deck. Python in the page
+would save only the Python copy of the generators that the checks keep
+(`checks/weekNN_pieces_ref.py`, 50 to 202 lines a week); the page code is the
+same length in either language. The pieces do arithmetic, so Python adds
+nothing a student sees, and the checks stay in Python. Use Pyodide only for a piece that needs NumPy or SciPy in the page,
 and load it when the student opens that piece.
 
 ## Demonstration clips
