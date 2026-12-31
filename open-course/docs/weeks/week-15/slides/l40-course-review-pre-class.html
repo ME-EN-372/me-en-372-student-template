@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L40 pre-class: course review and what comes next</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.pair figure{display:flex;flex-direction:column;gap:6px;min-height:0;background:#121827;border-radius:13px;padding:8px}
+.pair img{width:100%;flex:1;min-height:0;object-fit:contain}
+.pair figcaption{font-size:16px;color:#fff;text-align:center}
+.metrics .metric strong{font-size:24px}
+table.rel{font-size:16px}
+table.rel td{vertical-align:middle;padding:7px 9px}
+table.rel td:first-child{font-weight:400;font-size:17px;white-space:nowrap}
+table.rel a,table.fe a{color:var(--blue)}
+table.fe{font-size:15.5px}
+table.fe td{padding:6px 9px}
+table.fe td:first-child{font-weight:400}
+td.yes{color:#24784c;font-weight:700}td.no{color:#b84f32;font-weight:700}td.part{color:#7252a6;font-weight:700}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Course review: one pipeline, the Fundamentals of Engineering exam, and what comes next</h1>
+  <p class="sub">ME EN 372, Lecture 40, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <circle cx="200" cy="92" r="78" fill="none" stroke="#14203f" stroke-width="7"/>
+    <circle cx="200" cy="92" r="44" fill="none" stroke="#14203f" stroke-width="7"/>
+    <g fill="#edf7fb" stroke="#166487" stroke-width="3">
+      <circle cx="200" cy="31" r="15"/><circle cx="253" cy="61" r="15"/><circle cx="253" cy="123" r="15"/>
+      <circle cx="200" cy="153" r="15"/><circle cx="147" cy="123" r="15"/><circle cx="147" cy="61" r="15"/>
+    </g>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Two joints, one design">
+  <h2>Q: Two joints of one design. One looked new after 2 years in orbit; the other was wrecked in 3 months. What would you inspect first?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 760px">
+      <div class="pair">
+        <figure><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The port joint's roller assembly and race after 2 years in orbit, surfaces still smooth</div>
+          <figcaption>Port joint, after 2 years</figcaption></figure>
+        <figure><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The starboard joint's race after about 3 months, its rolling surface rough and flaked, with metal debris on the roller assembly</div>
+          <figcaption>Starboard joint, after about 3 months</figcaption></figure>
+      </div>
+      <p class="credit">Photos: NASA, public domain, from DellaCorte, Krantz and Dube, <a href="https://ntrs.nasa.gov/citations/20110015384">NASA/TP-2011-217116</a>, 2011, Figures 8 and 9.</p>
+    </div>
+    <div class="col">
+      <div class="card"><p>These are the two solar alpha rotary joints (SARJ) of the International Space Station (ISS). Each turns a set of solar arrays to follow the sun.</p></div>
+      <div class="q"><p><b>Q:</b> Same design, same loads. Where would you look for the difference?</p></div>
+      <div class="frag a"><p>At the rolling surfaces, where the rollers meet the race: the lubrication and the alignment. This deck ends with what NASA found.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="The joint and its 83 days">
+  <h2>A 10-foot bearing designed for 30 years began failing about 83 days after it was installed</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The International Space Station with its solar arrays and the locations of the starboard and port solar alpha rotary joints labeled</div></div>
+      <p class="credit">Photo: NASA, public domain, <a href="https://ntrs.nasa.gov/citations/20110015384">NASA/TP-2011-217116</a>, Figure 2.</p>
+      <div class="metrics">
+        <div class="metric"><strong>10 ft</strong><span>race ring, nitrided 15-5PH steel</span></div>
+        <div class="metric"><strong>12</strong><span>trundle bearing assemblies, three rollers each</span></div>
+        <div class="metric"><strong>30 years</strong><span>design life</span></div>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The starboard joint was installed and began turning in June 2007. About 83 days after installation its drive current began to climb, and in October it was stopped. The rollers carried a thin gold film as a dry lubricant.</p></div>
+      <div class="q"><p><b>Q:</b> Nothing in this joint was overloaded in the sense this course has used. What kind of failure does a static strength check not see?</p></div>
+      <div class="frag a"><p>Damage at a rolling contact: lubrication, alignment and contact stress. Those belong to the machine-elements chapters this course left for later.</p></div>
+      <p class="src">Taylor and others, <a href="https://ntrs.nasa.gov/citations/20090034477">root-cause investigation</a>, NASA, 2009; <a href="https://ntrs.nasa.gov/citations/20110015384">NASA/TP-2011-217116</a>, pp. 5 to 6.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="One pipeline">
+  <h2>Every part this semester ran one pipeline: loads, stress, static failure, fatigue, elements</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l40-deck-pipeline-step1.png" alt="Loads, lectures 1 to 3: free-body diagrams, shear and moment diagrams">
+        <img class="frag" data-step="1" src="../../../assets/figures/l40-deck-pipeline-step2.png" alt="Stress, lectures 5 to 10, with deflection, lectures 11 to 15, branching off it">
+        <img class="frag" data-step="2" src="../../../assets/figures/l40-deck-pipeline-step3.png" alt="Static failure, lectures 16 to 19">
+        <img class="frag" data-step="3" src="../../../assets/figures/l40-deck-pipeline-step4.png" alt="Fatigue, lectures 20 to 26">
+        <img class="frag" data-step="4" src="../../../assets/figures/l40-deck-pipeline-step5.png" alt="Elements, lectures 27 to 31 and 33 to 38, with finite element analysis alongside the whole chain">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag card" data-step="1"><p>Deflection branches off stress: a part can be strong enough and still move too far.</p></div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> Why does static failure come before fatigue?</p></div>
+      <div class="frag a" data-step="4"><p>Static failure asks whether one application of the load breaks the part. Fatigue asks whether many applications do. A part that fails on the first load never gets to cycle.</p></div>
+      <p class="frag src" data-step="4">How the design topics depend on each other: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/66[data-uuid-dad5838a8380414784fb2e6609bc94c8]!/4">Shigley Section 1-17, p. 30</a>, Table 1-2</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Five relations and their conditions">
+  <h2>Five relations carry most of the course, and each one holds only under its conditions</h2>
+  <div class="body">
+    <div class="col">
+      <table class="rel">
+        <thead><tr><th>Relation</th><th>Holds when</th><th>The usual slip</th></tr></thead>
+        <tbody>
+          <tr><td>\(\sigma = \dfrac{Mc}{I}\)</td><td>Linear-elastic bending. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a></td><td>The wrong section, or the wrong fiber in it</td></tr>
+          <tr><td>\(\sigma_1, \sigma_2 = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</td><td>Plane stress. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a></td><td>Forgetting the third principal stress, zero at a free surface</td></tr>
+          <tr><td>\(\sigma' = \left(\sigma_x^2 - \sigma_x\sigma_y + \sigma_y^2 + 3\tau_{xy}^2\right)^{1/2}\)</td><td>Ductile, isotropic material; \(n = S_y/\sigma'\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Section 5-5, p. 261</a></td><td>Using it on a brittle material</td></tr>
+          <tr><td>\(\dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_{ut}} = \dfrac{1}{n_f}\)</td><td>Tensile midrange stress, corrected \(S_e\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Section 6-12, p. 339</a></td><td>Leaving \(K_f\) off the stresses</td></tr>
+          <tr><td>\(P_{cr} = \dfrac{C\pi^2 EI}{l^2}\)</td><td>Long columns, \(l/k\) above the transition. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Section 4-12, p. 218</a></td><td>Using it on a short column, where Johnson governs</td></tr>
+        </tbody>
+      </table>
+      <p class="gloss">\(M\): bending moment. \(c\): distance from the neutral axis to the outer fiber. \(I\): second-area moment. \(\sigma_x\), \(\sigma_y\), \(\tau_{xy}\): plane-stress components. \(\sigma'\): von Mises stress. \(S_y\): yield strength. \(n\): factor of safety. \(\sigma_a\), \(\sigma_m\): alternating and midrange (mean) stress. \(S_e\): endurance limit, corrected with the Marin factors. \(S_{ut}\): ultimate tensile strength. \(n_f\): fatigue factor of safety. \(K_f\): fatigue stress-concentration factor. \(P_{cr}\): critical load. \(C\): end-condition constant. \(E\): modulus of elasticity. \(l\): column length. \(k\): radius of gyration.</p>
+    </div>
+    <div class="col narrow" style="flex:0 0 330px">
+      <div class="q"><p><b>Q:</b> At a free surface, \(\sigma_1 = 100\) MPa and \(\sigma_2 = 50\) MPa. What is the largest shear stress?</p></div>
+      <div class="frag a"><p>50 MPa, not 25. The third principal stress is zero, so \(\tau_{\max} = (\sigma_1 - \sigma_3)/2 = (100 - 0)/2\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Which limit governs?">
+  <h2>Q: Strength, stiffness, stability or fatigue life: which limit governs each of these four?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l40-deck-limits.png"
+        alt="A: a plastic ruler pushed end-on, bowing sideways. B: a paper clip bent back and forth. C: a closet rod sagging under clothes. D: a stick of chalk twisted, with a crack at 45 degrees."></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Name the limit for each. Then try A: push a plastic ruler end-on between your palms.</p></div>
+      <div class="frag a"><p><b>A</b> stability: the ruler bows sideways at a load far below what would crush it.</p></div>
+      <div class="frag a"><p><b>B</b> fatigue life: one bend does no harm; ten or twenty break it.</p></div>
+      <div class="frag a"><p><b>C</b> stiffness: the rod is nowhere near breaking, but you can see the sag.</p></div>
+      <div class="frag a"><p><b>D</b> strength: brittle chalk breaks on the plane at 45 degrees to its axis, where the tension is largest.</p></div>
+      <div class="frag callout"><p>Failure is demand outrunning capacity, and capacity can be a strength, a stiffness, a stability limit or a life. Check each; the first to run out governs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Fundamentals of Engineering exam">
+  <h2>Most of the Fundamentals of Engineering exam's machine-design topics were taught here; most gaps are elements</h2>
+  <div class="body">
+    <div class="col">
+      <table class="fe">
+        <thead><tr><th>Topic on the Mechanical exam</th><th>Here</th><th>Where to read</th></tr></thead>
+        <tbody>
+          <tr><td>Mechanics of materials: diagrams, Mohr's circle, axial, bending, torsion, combined loading, deformation, columns, statically indeterminate systems</td><td class="yes">taught</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/120[data-uuid-14a05948c766434991e806e48c21f5e5]!/4">Chapter 3, p. 91</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/164[data-uuid-ee61bd98efdd41e19eec3e781557ff76]!/4">Chapter 4, p. 179</a></td></tr>
+          <tr><td>Stress from a temperature change</td><td class="yes">taught</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/154[data-uuid-5718136b54104776b4bd39fb8114bae2]!/4">Section 3-17, p. 145</a></td></tr>
+          <tr><td>Machine elements' stresses, failure theories, stiffness, pressure vessels</td><td class="yes">taught</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/120[data-uuid-14a05948c766434991e806e48c21f5e5]!/4">Chapters 3 to 6, from p. 91</a></td></tr>
+          <tr><td>Quality and reliability</td><td class="yes">taught</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Section 1-12, p. 18</a></td></tr>
+          <tr><td>Joining: fasteners, and welds and adhesives</td><td class="part">fasteners</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/298[data-uuid-ef209e955267483f95e03c3031d470a9]!/4">Chapter 8, p. 433</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/326[data-uuid-79428ae2682d4fafa818bff8a88729e1]!/4">Chapter 9, p. 497</a></td></tr>
+          <tr><td>Limits and fits; power screws</td><td class="part">press fits; the scissor jack</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/294[data-uuid-88c9b7e37db740cda7e5699f1bbcafba]!/4">Section 7-8, p. 418</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, p. 438</a></td></tr>
+          <tr><td>Springs; bearings</td><td class="no">not taught</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/348[data-uuid-3700441852604268b3d4b5fa921ea077]!/4">Chapter 10, p. 537</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/382[data-uuid-cd03742325894a9f99a23465808ba031]!/4">Chapter 11, p. 589</a></td></tr>
+          <tr><td>Power transmission: shafts, gears, belts, chains, clutches, brakes</td><td class="no">shaft fatigue only</td><td>Chapter 7, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/280[data-uuid-7cd9eadd8171461184ef977121ab02cf]!/4">Section 7-1, p. 386</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/444[data-uuid-d6fe9f4dcbc44b2e83dbbd997235627b]!/4">Chapters 13 to 17, from p. 697</a></td></tr>
+          <tr><td>Engineering drawings; geometric dimensioning and tolerancing</td><td class="no">not taught</td><td><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/646[data-uuid-ff683460698e4b1c90e6f481d8f2ce68]!/4">Chapter 20, p. 995</a></td></tr>
+        </tbody>
+      </table>
+      <p class="mini">Topics from the Fundamentals of Engineering (FE) Mechanical exam specification of the National Council of Examiners for Engineering and Surveying (NCEES), <a href="https://ncees.org/wp-content/uploads/FE-Mechanical-CBT-specs.pdf">ncees.org</a>. Check the current version before you register.</p>
+    </div>
+    <div class="col narrow" style="flex:0 0 330px">
+      <div class="q"><p><b>Q:</b> When is the best time to sit the Fundamentals of Engineering (FE) exam?</p></div>
+      <div class="frag a"><p>Soon, while statics, mechanics of materials and machine design are fresh. Read springs, bearings and gears on your own first: this course did not teach them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="What comes next">
+  <h2>The rest of Shigley is the machine elements: shafts, springs, bearings, gears and belts</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l40-deck-chapters-step1.png" alt="Shigley's 20 chapters, with the ones this course taught highlighted: 1, 3, 4, 5, 6, 8 and 19">
+        <img class="frag" data-step="1" src="../../../assets/figures/l40-deck-chapters-step2.png" alt="The machine-element chapters highlighted as well: 7 and 9 to 18">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag card" data-step="1"><p>At BYU they come next in ME EN 471, Mechanical System Design. Capstone then runs the whole pipeline on a real client's project.</p></div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> Which chapter holds the space-station joint's failure?</p></div>
+      <div class="frag a" data-step="3"><p><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/382[data-uuid-cd03742325894a9f99a23465808ba031]!/4">Chapter 11, p. 589</a>, rolling-contact bearings, with the lubrication of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/410[data-uuid-14c7d53f9903484eb273bedf18dde89a]!/4">Chapter 12, p. 637</a>. Each element chapter stands on the pipeline: a gear tooth needs a bending check at its root and a contact check on its face.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="A skateboard bearing's life">
+  <h2>A skateboard bearing's fatigue life is enormous; dirt and lost grease end it long before</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 470px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l40-deck-ball-bearing.png"
+        alt="A drawing of a ball bearing cut open: inner and outer rings with a row of balls between them"></div>
+      <p class="credit">Drawing: Pearson Scott Foresman, <a href="https://commons.wikimedia.org/wiki/File:Ball_Bearing_-_open_(PSF).png">Ball Bearing, open</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col">
+      <div class="q"><p><b>Q:</b> An 80 kg rider on eight 608 bearings. Guess how far the board rolls before 10 percent of such bearings fail by rolling-contact fatigue.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(L_D = \left(\dfrac{C_{10}}{F_D}\right)^{a} L_{10}\)</div>
+        <p class="gloss">\(L_D\): life at the design load, the revolutions that 90 percent of identical bearings reach. \(F_D\): the design load on one bearing. \(C_{10}\): the catalog load rating, 3.45 kN for a 608, the load at which 90 percent reach the rating life \(L_{10} = 10^6\) rev. \(a = 3\) for ball bearings.</p>
+        <p class="src">From \(FL^{1/a} = \) constant: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4">Shigley Section 11-3, p. 594</a>; \(C_{10}\): SKF rolling bearings catalogue, 608</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(F_D = \dfrac{80(9.81)}{8} = 98.1\ \text{N}\)</div>
+        <div class="eq small">\(L_D = \left(\dfrac{3450}{98.1}\right)^{3} (10^6) = 4.35 \times 10^{10}\ \text{rev}\)</div>
+        <div class="eq small">\(L_D\,\pi d = (4.35 \times 10^{10})\,\pi(0.054) = 7.4 \times 10^{9}\ \text{m}\)</div>
+        <p class="gloss">\(d = 0.054\) m: the wheel diameter, so one revolution rolls \(\pi d = 0.17\) m. About 7 million kilometers.</p>
+      </div>
+      <div class="frag a" data-step="3"><p>Real skateboard bearings die in a season. The rating assumes a clean, lubricated, aligned bearing; grit, water and lost grease are what end it. That is the space-station joint's story too.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="What went wrong in the joint">
+  <h2>Back to the joint: poor lubrication tipped the rollers, and edge stress cracked the race</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l40-deck-chain-step1.png" alt="1: the gold film did not lubricate enough. 2: friction between roller and race rose">
+        <img class="frag" data-step="1" src="../../../assets/figures/l40-deck-chain-step2.png" alt="3: with small misalignments inside specification, the rollers pushed sideways. 4: the side push tipped each roller onto its edge">
+        <img class="frag" data-step="2" src="../../../assets/figures/l40-deck-chain-step3.png" alt="5: the flat roller edge put a high contact stress into the race. 6: the nitrided case cracked and spalled">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="media-card plain" style="flex:0 0 320px"><img class="media" src="../../../assets/figures/l40-deck-roller.png"
+        alt="An aligned roller touches the race across its width; a tipped roller touches only at its edge"></div>
+      <div class="q"><p><b>Q:</b> Which link in this chain would a static strength check of the joint have caught?</p></div>
+      <div class="frag a" data-step="3"><p>None. The loads were within the design. The chain runs through friction, alignment and contact stress at the edge of a roller.</p></div>
+      <p class="frag src" data-step="3">NASA's root cause: "high bearing edge stresses that resulted from inadequate lubrication of the rolling contact," with the roller profile and the race metallurgy contributing. <a href="https://ntrs.nasa.gov/citations/20090034477">Taylor and others, 2009</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="A warning inside the limits">
+  <h2>Before launch, the starboard joint drew 30 percent more current than its twin, and it was inside the limits</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l40-deck-current-step1.png" alt="Ground-test drive current: the port joint and the structural test article, both 1.0">
+        <img class="frag" data-step="1" src="../../../assets/figures/l40-deck-current-step2.png" alt="The starboard joint drew about 1.3 times as much">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The difference is unexplained, but the current is well inside the limits set for the project. Do you fly it?</p></div>
+      <div class="frag a" data-step="2"><p>NASA did: the difference was put down to normal variation. Inside the limits is not the same as understood.</p></div>
+      <div class="frag callout" data-step="3"><p>NASA's lesson: "Even if tested operating parameters are within margins, unexpected or unexplainable behavior should trigger the need to revisit the models, experiments, and design assumptions until closure is reached." It is the fourth of Lecture 39's five questions, applied to hardware.</p></div>
+      <p class="frag src" data-step="3"><a href="https://ntrs.nasa.gov/citations/20110015384">NASA/TP-2011-217116</a>, pp. 6 and 16</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="The repair">
+  <h2>Q: How do you re-lubricate a 10-foot bearing that is in orbit?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: AP Archive, <a href="https://youtu.be/XABRE4gdwMo?t=163">WRAP Astronauts perform more repair work on jammed joint at ISS</a>, 2:43 to 3:21.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag a"><p>By hand, on spacewalks in November 2008: astronauts cleaned out the debris, replaced damaged trundle bearing assemblies and spread grease on the race with modified grease guns.</p></div>
+      <div class="frag card"><p>The joint turned again. What it would have needed first was a lubricant and a contact stress chosen for 30 years of rolling: the questions <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/382[data-uuid-cd03742325894a9f99a23465808ba031]!/4">Shigley Chapter 11, p. 589,</a> and the elements course answer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Section 1-17 maps the whole semester; Chapter 11 is where the next course starts</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>How the design topics depend on each other</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/66[data-uuid-dad5838a8380414784fb2e6609bc94c8]!/4">Section 1-17, p. 30</a>, Table 1-2.</div>
+      <div class="card amber reading"><b>Rolling-contact bearings and their life</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/382[data-uuid-cd03742325894a9f99a23465808ba031]!/4">Chapter 11, p. 589</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/384[data-uuid-fabc2997fd18481390a931d5e250933d]!/4">Section 11-1, p. 591</a>, bearing types; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4">Section 11-2, p. 593</a>, bearing life and the rating life; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4">Section 11-3, p. 594</a>, load and life at rated reliability; Section 11-11, p. 623, lubrication.</div>
+      <div class="card violet reading"><b>Lubrication</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/410[data-uuid-14c7d53f9903484eb273bedf18dde89a]!/4">Chapter 12, p. 637</a>.</div>
+      <div class="card reading"><b>The elements, for the FE exam and after</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/348[data-uuid-3700441852604268b3d4b5fa921ea077]!/4">Chapter 10, p. 537</a>, springs; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/444[data-uuid-d6fe9f4dcbc44b2e83dbbd997235627b]!/4">Chapter 13, p. 697</a>, gears; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/592[data-uuid-08fe90e87992486798de696653061628]!/4">Chapter 18, p. 953</a>, a whole gearbox worked end to end.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Name the limit that governs: strength, stiffness, stability or fatigue life</h1>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1150px">
+    <div class="card blue" style="flex:1">
+      <p style="font-size:19px"><b>Loads, stress, static failure, fatigue, elements</b></p>
+      <p class="mini">Each block uses the one before it. Deflection branches off stress, and finite element analysis runs alongside, checked by hand.</p>
+    </div>
+    <div class="card amber" style="flex:1">
+      <div class="eq">\(L_D = \left(\dfrac{C_{10}}{F_D}\right)^{a} L_{10}\)</div>
+      <p class="mini">\(L_D\): life in revolutions at the design load \(F_D\), reached by 90 percent of bearings if they stay clean, lubricated and aligned. \(C_{10}\): catalog rating at \(L_{10} = 10^6\) rev. \(a = 3\) for ball bearings.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">Check all four; the first to run out governs. A rated life holds only while the bearing stays clean, lubricated and aligned.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>
