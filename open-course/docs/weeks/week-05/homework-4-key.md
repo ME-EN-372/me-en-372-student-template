@@ -73,8 +73,8 @@ the shallowest that works; the 80 mm bar moves 3.84 mm.
 - The load on one bar: "Each bar carries the water pressure on a 500 mm wide
   strip of wall", and "full of water (density 1000 kg/m³)", so the pressure
   grows linearly from zero at the surface to $\rho g H$ at the floor.
-- The method: "Table A-9 has no case for a load that grows with depth", so
-  the deflection comes from integration.
+- The method: no case in [Table A-9, p. 1047][TA-9] has a load that grows
+  linearly with depth, so the deflection comes from integration.
 
 **Solution.** Take $x$ up from the floor and $y$ outward, the way the water
 pushes.

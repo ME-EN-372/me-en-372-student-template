@@ -8,11 +8,14 @@ Section 4-6 (singularity functions) is not used in this course.
 ## What you already know
 
 From mechanics of materials, a bar stretches $\delta = Fl/(AE)$ and a shaft
-twists $\theta = Tl/(GJ)$ ([Shigley §4-2, p. 181][S4-2]), and a bending moment
-curves a beam. [Week 2](../week-02/index.md) found the bending moment $M(x)$
-along a part, and [Week 3](../week-03/index.md) turned it into the stress
-$Mc/I$ at one section. This lecture asks the other question a designer has
-to answer about the same part: **how far does it move, and is that too far?**
+twists $\theta = Tl/(GJ)$ ([Shigley §4-2, p. 181][S4-2]), and integrating a
+beam's bending moment twice gives its deflection. [Week 2](../week-02/index.md)
+found the bending moment $M(x)$ along a part, and
+[Week 3](../week-03/index.md) turned it into the stress $Mc/I$ at one
+section. This lecture recaps the integration, with Shigley's worked
+[Example 4-1, p. 184][X4-1], and spends its examples on the other question a
+designer has to answer about the same part: **how far does it move, and is
+that too far?**
 
 ## The idea: stiffness is a requirement of its own
 
@@ -23,8 +26,8 @@ broken. Shigley [§7-5, p. 403][S7-5] lists the deflections and slopes that
 gears and bearings typically tolerate, and they are small: often tenths of
 a millimeter and thousandths of a radian.
 
-The stiffness of a part is its **spring rate** $k$, the force per unit
-deflection ([§4-1, p. 180][S4-1]). A bending stress depends on the moment at
+The stiffness of a part is its **spring rate**, the force per unit
+deflection, $F/y$ ([§4-1, p. 180][S4-1]). A bending stress depends on the moment at
 one section, but a deflection adds up the bending along the whole length. That
 is why deflection grows faster with length than stress does: for a point
 force, stress grows with $l$ and deflection with $l^3$. Long, slender parts
@@ -82,7 +85,7 @@ $$
 Shigley [Table A-9, p. 1047][TA-9] gives $y(x)$ and the reactions for common
 beams, so a beam built from those cases needs no integration. Add values at
 the same point, in the same direction, with their signs, and use cases with
-the same supports. The cases used this week, with $F$ the size of a downward
+the same supports. The cases used in L11 to L13, with $F$ the size of a downward
 point force and $q$ the load intensity, negative downward (Table A-9 writes a
 downward uniform load as $w = -q$):
 
@@ -112,10 +115,13 @@ describes the setup (optional).
 
 **Given.** The lower roller is solid steel, $d = 40$ mm, and runs in bearings
 A and B, $l = 500$ mm apart, which act as simple supports. The upper roller
-presses on it with 2.0 kN spread evenly along the 500 mm. $E = 207$ GPa.
+presses on it with 2.0 kN spread evenly along the nip, the 500 mm line where
+the two rollers touch. $E = 207$ GPa. The bearings tolerate a misalignment of
+0.001 rad (supplied value; Shigley's Table 7-2, in [§7-5, p. 403][S7-5],
+lists typical limits by bearing type).
 
-**Find.** The deflected shape $y(x)$, the sag at midspan, and the slope at the
-bearings. The roller is ground with a crown, slightly fatter in the middle, so
+**Find.** The deflected shape $y(x)$, the sag at midspan, and whether the
+bearings tolerate the slope at their ends. The roller is ground with a crown, slightly fatter in the middle, so
 that under load the nip presses evenly along its length; the crown has to
 follow the deflected shape.
 
@@ -143,7 +149,8 @@ follow the deflected shape.
    $\theta_A = \dfrac{C_1}{EI} = \dfrac{q l^3}{24 EI} = \dfrac{(-4.0)(500)^3}{24\,(2.601 \times 10^{10})} = -8.01 \times 10^{-4}\ \text{rad}$,
    and $+8.01 \times 10^{-4}$ rad at B.
 8. **Critical result: a crown of 0.125 mm at midspan**, shaped like $y(x)$, and
-   a tilt of 0.0008 rad at each bearing. Strength is not what limits this
+   a tilt of 0.0008 rad at each bearing, 20 percent inside the bearings'
+   0.001 rad. Strength is not what limits this
    roller: the largest moment, $-q l^2/8 = 125$ N m, gives only
    $\sigma = Mc/I = 19.9$ MPa.
 
@@ -220,7 +227,7 @@ for a beam on simple supports? Why does $M = 0$ at a pin not help?
 
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
-| Spring rate, §4-1 | $k = \dfrac{F}{y}$ | stiffness of a part, N/mm | linear elastic |
+| Spring rate, §4-1 | $\dfrac{F}{y}$ | stiffness of a part, N/mm | linear elastic |
 | Moment-curvature, Eq. (4-12) | $\dfrac{d^2y}{dx^2} = \dfrac{M}{EI}$ | deflection from $M(x)$ by integrating twice | linear elastic, small slopes, slender beam |
 | Slope | $\theta = \dfrac{dy}{dx}$ | tilt at a bearing or gear | same |
 | Superposition, §4-5 | $y = y_1 + y_2 + \cdots$ | adding Table A-9 cases | same, with the same supports in every case |
@@ -232,7 +239,7 @@ for a beam on simple supports? Why does $M = 0$ at a pin not help?
 Symbols: $y$ deflection (mm, positive up), $\theta$ slope (rad), $M$ bending
 moment (N mm), $E$ modulus of elasticity (MPa), $I$ second moment of area
 (mm⁴), $F$ point force (N), $q$ load intensity (N/mm, negative downward), $l$
-length (mm), $k$ spring rate (N/mm).
+length (mm).
 
 <!-- shigley-links -->
 [E4-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4/2[data-uuid-c0fe2eb5cd614bbfaaa4beab1f4d3154]/6[data-uuid-7da25ef874677b75fd5ffaf5728386f7]/38[data-uuid-641d9ef651f44116b8e0ffae45b9796d]/2[data-uuid-bdb9ee0a5eeb4ba6b2c5a94add010600]/2[data-uuid-9dec9177152a437b99a8816098e5127f]/2/6/4[data-uuid-2d1c800f0ba845e4a0ce706291bd92d4]
@@ -242,3 +249,4 @@ length (mm), $k$ spring rate (N/mm).
 [S4-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4
 [S7-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/288[data-uuid-4b8cc6ed97ee414089cdf1682d891bab]!/4
 [TA-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]
+[X4-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4/2[data-uuid-c0fe2eb5cd614bbfaaa4beab1f4d3154]/6[data-uuid-7da25ef874677b75fd5ffaf5728386f7]/52[data-uuid-08394682a50147f2b9e473fac049bc3d]/2[data-uuid-6a570648959b40ed817a3a2e9ac74dc8]/1:9[e%204%2C%E2%80%931]

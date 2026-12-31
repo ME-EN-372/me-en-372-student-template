@@ -164,7 +164,7 @@ svg{display:block}
     </div>
     <div class="col narrow">
       <div class="card"><p>A shaft that sags lets its gears separate and tilts its bearings; a boring bar that deflects cuts an undersized hole. If this laminator's lower roller sags, its nip presses harder at the ends than in the middle.</p></div>
-      <div class="card"><p>The stiffness of a part is its <b>spring rate</b> \(k = F/y\), the force \(F\) per unit deflection \(y\). Gears and bearings tolerate little: often tenths of a millimeter and thousandths of a radian.</p>
+      <div class="card"><p>The stiffness of a part is its <b>spring rate</b> \(F/y\), the force \(F\) per unit deflection \(y\). Gears and bearings tolerate little: often tenths of a millimeter and thousandths of a radian.</p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/166[data-uuid-721353a9321c4ceca3abd01d2955cc20]!/4">Section 4-1, p. 180</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/288[data-uuid-4b8cc6ed97ee414089cdf1682d891bab]!/4">Section 7-5, p. 403</a></p></div>
       <div class="q"><p><b>Q:</b> Double the length of a cantilever and keep the same force at its tip. How do its largest bending stress and its tip deflection change?</p></div>
       <div class="frag a"><p>The stress doubles, since \(|M| = Fl\) at the wall. The deflection grows 8 times: it adds up the bending along the whole length and goes as \(l^3\). Long, slender parts are usually sized by stiffness.</p></div>
@@ -354,7 +354,7 @@ svg{display:block}
       <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>The lower roller is solid steel, \(d = 40\) mm, and runs in bearings A and B, \(l = 500\) mm apart, which act as simple supports. The upper roller presses on it with 2.0 kN spread evenly along the 500 mm. \(E = 207\) GPa.</p></div>
+      <div class="card"><p>The lower roller is solid steel, \(d = 40\) mm, and runs in bearings A and B, \(l = 500\) mm apart, which act as simple supports. The upper roller presses on it with 2.0 kN spread evenly along the nip, the 500 mm line where the two rollers touch. \(E = 207\) GPa. The bearings tolerate a misalignment of 0.001 rad (supplied value).</p></div>
       <div class="card"><p>The roller is ground with a <b>crown</b>, slightly fatter in the middle, so that under load the nip presses evenly along its length. The crown has to follow the deflected shape \(y(x)\).</p></div>
       <div class="q"><p><b>Q:</b> Find \(y(x)\), the sag at midspan and the slope at the bearings. Which two conditions fix \(C_1\) and \(C_2\)?</p></div>
       <div class="frag a"><p>\(y(0) = 0\) and \(y(l) = 0\): each bearing acts as a simple support, which stops deflection but lets the roller tilt.</p></div>
@@ -390,7 +390,7 @@ svg{display:block}
 
 <!-- 13 -->
 <section class="slide" data-menu="Sag, slope and crown">
-  <h2>The roller sags 0.125 mm at midspan and tilts 0.0008 rad at each bearing, which sets its crown</h2>
+  <h2>The roller sags 0.125 mm at midspan, which sets its crown, and tilts 0.0008 rad at each bearing, inside their 0.001 rad</h2>
   <div class="body">
     <div class="col" style="flex:0 0 640px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l11-deck-roller-curve.png"
@@ -407,7 +407,7 @@ svg{display:block}
       <div class="frag step" data-step="3"><span class="n">7</span><div>
         <div class="eq small">\(\begin{aligned} \theta_A &amp;= \dfrac{C_1}{EI} = \dfrac{q l^3}{24 EI} \\[3pt] &amp;= \dfrac{(-4.0)(500)^3}{24\,(2.601 \times 10^{10})} = -8.01 \times 10^{-4}\ \text{rad} \end{aligned}\)</div>
         <p class="mini">At bearing A, \(x = 0\); \(+8.01 \times 10^{-4}\) rad at B.</p></div></div>
-      <div class="frag a" data-step="4"><p><b>Critical result:</b> a crown of 0.125 mm at midspan, shaped like \(y(x)\), and a tilt of 0.0008 rad at each bearing. Strength does not limit this roller: the largest moment, \({-q l^2/8 = 125\ \text{N m}}\), gives only \(\sigma = Mc/I = 19.9\ \text{MPa}\).</p></div>
+      <div class="frag a" data-step="4"><p><b>Critical result:</b> a crown of 0.125 mm at midspan, shaped like \(y(x)\), and a tilt of 0.0008 rad at each bearing, 20 percent inside the bearings' 0.001 rad. Strength does not limit this roller: the largest moment, \({-q l^2/8 = 125\ \text{N m}}\), gives only \(\sigma = Mc/I = 19.9\ \text{MPa}\).</p></div>
     </div>
   </div>
 </section>
@@ -502,7 +502,7 @@ svg{display:block}
   <table style="font-size:15px;margin-top:16px;max-width:1184px">
     <thead><tr><th style="padding:5px 9px">Name</th><th style="padding:5px 9px">Equation</th><th style="padding:5px 9px">Used for</th><th style="padding:5px 9px">Applies when</th></tr></thead>
     <tbody>
-      <tr><td style="padding:4px 9px">Spring rate, §4-1</td><td style="padding:4px 9px">\(k = \dfrac{F}{y}\)</td><td style="padding:4px 9px">stiffness of a part, N/mm</td><td style="padding:4px 9px">linear elastic</td></tr>
+      <tr><td style="padding:4px 9px">Spring rate, §4-1</td><td style="padding:4px 9px">\(\dfrac{F}{y}\)</td><td style="padding:4px 9px">stiffness of a part, N/mm</td><td style="padding:4px 9px">linear elastic</td></tr>
       <tr><td style="padding:4px 9px">Moment-curvature, Eq. (4-12)</td><td style="padding:4px 9px">\(\dfrac{d^2y}{dx^2} = \dfrac{M}{EI}\)</td><td style="padding:4px 9px">deflection from \(M(x)\) by integrating twice</td><td style="padding:4px 9px">linear elastic, small slopes, slender beam</td></tr>
       <tr><td style="padding:4px 9px">Slope</td><td style="padding:4px 9px">\(\theta = \dfrac{dy}{dx}\)</td><td style="padding:4px 9px">tilt at a bearing or gear</td><td style="padding:4px 9px">same</td></tr>
       <tr><td style="padding:4px 9px">Superposition, §4-5</td><td style="padding:4px 9px">\(y = y_1 + y_2 + \cdots\)</td><td style="padding:4px 9px">adding Table A-9 cases</td><td style="padding:4px 9px">same, with the same supports in every case</td></tr>
@@ -512,7 +512,7 @@ svg{display:block}
       <tr><td style="padding:4px 9px">Simple supports, center force</td><td style="padding:4px 9px">\(y_{\text{mid}} = -\dfrac{F l^3}{48EI}\)</td><td style="padding:4px 9px">sag at midspan</td><td style="padding:4px 9px">Table A-9; \(F\) downward</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:10px;max-width:1184px">\(y\): deflection (mm, positive up). \(\theta\): slope (rad). \(M\): bending moment (N mm). \(E\): modulus of elasticity (MPa). \(I\): second moment of area (mm⁴). \(F\): point force (N). \(q\): load intensity (N/mm, negative downward). \(l\): length (mm). \(k\): spring rate (N/mm).</p>
+  <p class="mini" style="margin-top:10px;max-width:1184px">\(y\): deflection (mm, positive up). \(\theta\): slope (rad). \(M\): bending moment (N mm). \(E\): modulus of elasticity (MPa). \(I\): second moment of area (mm⁴). \(F\): point force (N). \(q\): load intensity (N/mm, negative downward). \(l\): length (mm).</p>
 </section>
 
 <div id="prog"></div>

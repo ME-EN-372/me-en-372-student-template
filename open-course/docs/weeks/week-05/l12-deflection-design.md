@@ -88,10 +88,11 @@ slender members, and supports that do not move.
 $l = 200$ mm apart, which act as simple supports. The impeller is centered
 $a = 120$ mm beyond B, and the water pushes it sideways with $F = 600$ N.
 $E = 207$ GPa. Between the impeller and the casing is a wear ring with a radial
-clearance of 0.25 mm.
+clearance of 0.25 mm. Bearing B tolerates a misalignment of 0.001 rad
+(supplied value).
 
-**Find.** How far the impeller moves sideways, and how much of the clearance
-that uses.
+**Find.** How far the impeller moves sideways, how much of the clearance that
+uses, and whether bearing B tolerates its tilt.
 
 ![The overhanging shaft split into two parts: the span AB bending under the moment at B, which tips the overhang by theta_B and moves C 0.070 mm, and the overhang bending as a cantilever from B, which moves C 0.042 mm](figures/l12-ex1-pump-superposition.png)
 
@@ -112,7 +113,8 @@ that uses.
    $-\dfrac{F a^3}{3EI} = -\dfrac{(600)(120)^3}{3(8.230 \times 10^9)} = -0.042\ \text{mm}$.
 6. Sum: $y_C = -0.112$ mm, the same as $-F a^2(l + a)/(3EI)$.
 7. **Critical result: the impeller moves 0.112 mm, 45 percent of the 0.25 mm
-   clearance.** The span term is the larger one, so spreading the bearings
+   clearance, and bearing B tilts 0.00058 rad, inside its 0.001 rad.** The span
+   term is the larger one, so spreading the bearings
    farther apart would make it worse; shortening the overhang helps most,
    because $y_C$ grows with $a^2$.
 
@@ -183,10 +185,10 @@ wall. How much farther does the tip drop than the point under the load?
     the carriage sits near midspan), so the tool moves 0.210 mm, four times
     the limit.
 
-**3.** A classroom demonstration puts a dial gauge at the midspan of an
-acrylic beam, 25 mm wide and 6 mm deep, on simple supports 400 mm apart, under
-10 N at midspan. Handbooks give acrylic $E = 2.8$ to 3.3 GPa. Predict the
-reading, and its range.
+**3.** Suppose a dial gauge sits at the midspan of an acrylic beam, 25 mm
+wide and 6 mm deep, on simple supports 400 mm apart, under 10 N at midspan.
+Predict the reading with $E = 3.2$ GPa, and its range over the handbook values
+of acrylic, $E = 2.8$ to 3.3 GPa.
 
 ??? note "Answer"
     $I = bh^3/12 = (25)(6)^3/12 = 450\ \text{mm}^4$. With $E = 3.2$ GPa,

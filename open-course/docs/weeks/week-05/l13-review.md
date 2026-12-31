@@ -10,8 +10,9 @@ class.
 
 Everything on this page was taught in Weeks 1 to 5: free bodies and internal
 loads in [Week 2](../week-02/index.md), bending and transverse shear stress in
-[Week 3](../week-03/index.md), stress at a point and Mohr's circle in
-[Week 1](../week-01/index.md), and deflection in [L11](l11-deflection.md) and
+[Week 3](../week-03/index.md), stress at a point, Mohr's circle, the torsion
+of round shafts and the factor of safety in [Week 1](../week-01/index.md), and
+deflection in [L11](l11-deflection.md) and
 [L12](l12-deflection-design.md). This lecture runs them in order on two parts.
 
 ## The idea: one chain from the supports to the answer
@@ -31,6 +32,10 @@ the one before it:
    from Mohr's circle ([§3-6, p. 102][S3-6]).
 5. **Deflection.** Integration or superposition for bending
    ([§4-5, p. 187][S4-5]), $\theta = Tl/(GJ)$ for twist.
+6. **Strength or limit.** Compare the result with what the part can take:
+   $n = S_y/\sigma$ for a single normal stress ([§1-11, p. 15][S1-11]), or a
+   deflection against its limit. A stress state with shear in it needs a
+   failure theory, which comes in Weeks 6 and 7.
 
 A check at each step catches most errors before they reach the answer:
 reactions that balance moments about a second point, diagrams that close,
@@ -74,12 +79,14 @@ $Mc/I$ and $VQ/(Ib)$ for slender beams, and $Tr/J$ for round shafts.
 
 **Given.** The bar is a solid steel shaft, $d = 28$ mm, resting on hooks A and
 B, $l = 1220$ mm apart, which act as simple supports. Each sleeve carries
-100 kg of plates, centered $a = 250$ mm outside its hook. $E = 207$ GPa. The
-bar's own weight is neglected.
+100 kg of plates, centered $a = 250$ mm outside its hook. The bar is
+cold-drawn 1018 steel, $S_y = 370$ MPa ([Table A-20, p. 1074][TA-20]), with
+$E = 207$ GPa. The bar's own weight is neglected.
 
 **Find.** The reactions, the shear and moment diagrams, the largest bending
-and transverse shear stresses and where they act, how far the plates drop,
-and how far the middle of the bar rises.
+and transverse shear stresses and where they act, the factor of safety
+against yielding, how far the plates drop, and how far the middle of the bar
+rises.
 
 ![Loading, shear, moment and deflection diagrams of the bar: 981 N at each end, 981 N reactions at the hooks, shear of -981, 0 and +981 N, a constant moment of -245 N m between the hooks, and a deflected shape with the ends 6.81 mm down and the middle 7.31 mm up](figures/l13-ex1-barbell-vm.png)
 
@@ -110,9 +117,12 @@ exaggerated). Drawn by [make_diagrams.py](figures/make_diagrams.py).*
    both ends).
 7. Each overhang turns with that tilt and also bends as a cantilever:
    $|\theta_A|\, a + \dfrac{F a^3}{3EI} = 5.99 + 0.82 = 6.81\ \text{mm}$.
-8. **Critical result: 113.8 MPa along the top of the bar between the hooks.**
-   The plates sit 6.81 mm low and the middle of the bar bows 7.31 mm up, the
-   bend lifters see in a loaded bar.
+8. Strength: the top fiber carries a single normal stress (the transverse
+   shear acts elsewhere, at the neutral axis), so
+   $n = S_y/\sigma = 370/113.8 = 3.25$.
+9. **Critical result: 113.8 MPa along the top of the bar between the hooks,
+   so $n = 3.25$ against yielding.** The plates sit 6.81 mm low and the middle
+   of the bar bows 7.31 mm up, the bend lifters see in a loaded bar.
 
 ## Example 2: the hollow steering shaft of a car
 
@@ -200,6 +210,7 @@ Deflection by integration and the other Table A-9 cases are in the
 
 <!-- shigley-links -->
 [E3-35]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/14[data-uuid-c32ff8312b61439790c131d310f9a93c]/2[data-uuid-2f0da1185ee7449dac48bd95c84715bf]/2[data-uuid-0ada269c47bd47c0bd7707423ddf213e]/2/2/4[data-uuid-7cb609f8fdad489495a2c9235bdc2e02]
+[S1-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4
 [S3-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4
 [S3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4
 [S3-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4
@@ -207,4 +218,5 @@ Deflection by integration and the other Table A-9 cases are in the
 [S3-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4
 [S3-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4
 [S4-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4
+[TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]
 [TA-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/46[data-uuid-38d1d6cccd6f4dedb6c0635308559592]/2[data-uuid-1b9a28275136405fb1b029e47dfea2e5]/2[data-uuid-926669fbdbe34be78734353e80d926c1]/2/2[data-uuid-20fbe5d3a65e4c4086721465777d25b7]/4/1:25[lec%2Ctio]

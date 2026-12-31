@@ -167,6 +167,7 @@ table.formulas th,table.formulas td{padding:5px 9px;font-size:16px}
       <div class="step"><span class="n">3</span><div><p style="font-size:17px"><b>Critical point.</b> In that section, bending stress is largest at the fiber farthest from the neutral axis, transverse shear at the neutral axis, and torsional shear at the outer surface.</p></div></div>
       <div class="step"><span class="n">4</span><div><p style="font-size:17px"><b>Stress state.</b> The stresses at that point, and the principal stresses from Mohr's circle. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a></span></p></div></div>
       <div class="step"><span class="n">5</span><div><p style="font-size:17px"><b>Deflection.</b> Integration or superposition for bending, \(\theta = Tl/(GJ)\) for twist. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/174[data-uuid-9148f9ab8072413f9f04a96be1b0301e]!/4">Section 4-5, p. 187</a></span></p></div></div>
+      <div class="step"><span class="n">6</span><div><p style="font-size:17px"><b>Strength or limit.</b> Compare with what the part can take: \(n = S_y/\sigma\) for a single normal stress, or a deflection against its limit. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4">Section 1-11, p. 15</a></span></p></div></div>
       <div class="q"><p><b>Q:</b> A moment diagram does not return to zero at the free end of the part. Which step do you redo, and how do you check it?</p></div>
       <div class="frag a"><p>Step 1, the reactions: a diagram that does not close means a reaction is wrong. Check the reactions by taking moments about a second point.</p></div>
     </div>
@@ -259,7 +260,7 @@ table.formulas th,table.formulas td{padding:5px 9px;font-size:16px}
       <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>The bar is a solid steel shaft, \(d = 28\) mm, resting on hooks A and B, \(l = 1220\) mm apart, which act as simple supports. Each sleeve carries 100 kg of plates, centered \(a = 250\) mm outside its hook. \(E = 207\) GPa. The bar's own weight is neglected.</p></div>
+      <div class="card"><p>The bar is a solid steel shaft, \(d = 28\) mm, resting on hooks A and B, \(l = 1220\) mm apart, which act as simple supports. Each sleeve carries 100 kg of plates, centered \(a = 250\) mm outside its hook. The bar is cold-drawn 1018 steel, \(S_y = 370\) MPa (Table A-20, p. 1074), with \(E = 207\) GPa. The bar's own weight is neglected.</p></div>
       <div class="card"><p>Find the reactions, the shear and moment diagrams, the largest bending and transverse shear stresses and where they act, how far the plates drop, and how far the middle of the bar rises.</p></div>
       <div class="q"><p><b>Q:</b> Sketch \(V\) and \(M\). Where along the bar is \(|M|\) largest?</p></div>
       <div class="frag a"><p>Everywhere between the hooks. \(V = 0\) there, so \(M\) is constant, and the whole span between the hooks is critical.</p></div>
@@ -329,7 +330,7 @@ table.formulas th,table.formulas td{padding:5px 9px;font-size:16px}
       <div class="frag step" data-step="2"><span class="n">7</span><div>
         <div class="eq small">\(|\theta_A|\, a + \dfrac{F a^3}{3EI} = 5.99 + 0.82 = 6.81\ \text{mm}\)</div>
         <p class="mini">Each overhang turns with that tilt and also bends as a cantilever.</p></div></div>
-      <div class="frag a" data-step="3"><p><b>Critical result:</b> 113.8 MPa along the top of the bar between the hooks. The plates sit 6.81 mm low and the middle of the bar bows 7.31 mm up, the bend lifters see in a loaded bar.</p></div>
+      <div class="frag a" data-step="3"><p><b>Critical result:</b> 113.8 MPa along the top of the bar between the hooks, so \(n = S_y/\sigma = 370/113.8 = 3.25\) against yielding. The plates sit 6.81 mm low and the middle of the bar bows 7.31 mm up, the bend lifters see in a loaded bar.</p></div>
     </div>
   </div>
 </section>

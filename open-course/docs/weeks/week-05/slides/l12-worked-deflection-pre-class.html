@@ -221,7 +221,7 @@ svg{display:block}
       <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A solid steel shaft, \(d = 30\) mm, runs in bearings A and B, \(l = 200\) mm apart, which act as simple supports. The impeller is centered \(a = 120\) mm beyond B, and the water pushes it sideways with \(F = 600\) N. \(E = 207\) GPa. The wear ring between the impeller and the casing has a radial clearance of 0.25 mm.</p></div>
+      <div class="card"><p>A solid steel shaft, \(d = 30\) mm, runs in bearings A and B, \(l = 200\) mm apart, which act as simple supports. The impeller is centered \(a = 120\) mm beyond B, and the water pushes it sideways with \(F = 600\) N. \(E = 207\) GPa. The wear ring between the impeller and the casing has a radial clearance of 0.25 mm, and bearing B tolerates a misalignment of 0.001 rad (supplied value).</p></div>
       <div class="q"><p><b>Q:</b> Which two pieces build this shaft's deflection, and at which point are they added?</p></div>
       <div class="frag a"><p>The span AB bending under the moment \(F a\) at B, which tips the overhang by \(\theta_B\), and the overhang bending as a cantilever fixed at B. Both are added at the impeller, point C.</p></div>
     </div>
@@ -270,7 +270,7 @@ svg{display:block}
       <div class="frag step" data-step="3"><span class="n">6</span><div>
         <div class="eq small">\(y_C = -0.070 - 0.042 = -0.112\ \text{mm}\)</div>
         <p class="mini">The same as \(-F a^2(l + a)/(3EI)\).</p></div></div>
-      <div class="frag a" data-step="4"><p><b>Critical result:</b> the impeller moves 0.112 mm, 45 percent of the 0.25 mm clearance. The span term is the larger one, so spreading the bearings farther apart would make it worse; shortening the overhang helps most, because \(y_C\) grows with \(a^2\).</p></div>
+      <div class="frag a" data-step="4"><p><b>Critical result:</b> the impeller moves 0.112 mm, 45 percent of the 0.25 mm clearance, and bearing B tilts 0.00058 rad, inside its 0.001 rad. The span term is the larger one, so spreading the bearings farther apart would make it worse; shortening the overhang helps most, because \(y_C\) grows with \(a^2\).</p></div>
     </div>
   </div>
 </section>
@@ -341,8 +341,8 @@ svg{display:block}
 </section>
 
 <!-- 12 -->
-<section class="slide" data-menu="The acrylic beam demonstration">
-  <h2>Q: A dial gauge measures an acrylic beam under 10 N at midspan. What will it read?</h2>
+<section class="slide" data-menu="An acrylic beam under a gauge">
+  <h2>Q: Suppose a dial gauge measures an acrylic beam under 10 N at midspan. What will it read?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l12-deck-gauge-setup.png"
@@ -350,7 +350,7 @@ svg{display:block}
       <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A classroom demonstration puts a dial gauge at the midspan of an acrylic beam, 25 mm wide and 6 mm deep, on simple supports 400 mm apart, under 10 N at midspan. Handbooks give acrylic \(E = 2.8\) to 3.3 GPa.</p></div>
+      <div class="card"><p>Suppose a dial gauge sits at the midspan of an acrylic beam, 25 mm wide and 6 mm deep, on simple supports 400 mm apart, under 10 N at midspan. Handbooks give acrylic \(E = 2.8\) to 3.3 GPa.</p></div>
       <div class="q"><p><b>Q:</b> Predict the reading with \(E = 3.2\) GPa, and the range the handbook values allow.</p></div>
       <div class="frag eqblock">
         <div class="eq small">\(I = \dfrac{b h^3}{12} = \dfrac{(25)(6)^3}{12} = 450\ \text{mm}^4\)</div>

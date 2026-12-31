@@ -53,8 +53,7 @@ Drawn by [make_hw4_figures.py](figures/make_hw4_figures.py).*
 
 How far does the top of a bar move outward when the tank is full, and does the
 lid seal? If it does not, which of the bars the supplier stocks (12 mm thick
-and 80, 90 or 100 mm deep) is the shallowest that works? Table A-9 has no case
-for a load that grows with depth.
+and 80, 90 or 100 mm deep) is the shallowest that works?
 
 ## Problem 3: How far has the bracket already dropped? (15 points, about 8 minutes)
 
