@@ -20,8 +20,9 @@ the hub bore (master). Three axial supports are compared:
   oneend  y held on one end edge of the shaft only, the hub held by friction;
   mid     y held on the plane of symmetry (y = 30 mm) of both bodies, which
           is exact for this symmetric fit and loads nothing.
-The mesh is refined to --hc mm along the interface within 3 mm of each hub end
-and in the first layers either side of the interface.
+The press-fit mesh has elements of the contact size hc (0.25 or 0.125 mm) along
+the interface within 3 mm of each hub end and in the four layers either side of
+the interface, growing to 1 mm elsewhere.
 
 The contact pressure along the interface is CalculiX's own contact output
 (CPRESS) at the shaft's surface nodes, the quantity the Ansys contact tool
@@ -291,7 +292,10 @@ def pressfit(hc, support, mu, workdir, k_pen=None):
     vm_mid = float(von_mises(S[mid_bore - 1]))
     p_end_peak = float(p_in.max())
     shaft_axial_mid = S[sh["ids"][:, (sh["ids"].shape[1] - 1) // 2][::2] - 1, 1]
+    bore_mid = S[mid_bore - 1]                    # SXX, SYY, SZZ, SXY at the hub bore, mid-length
     return dict(elements=len(m.elems), nodes=len(m.nodes), wall=wall,
+                u_bore=float(res["DISP"][int(mid_bore)][0]), sr_bore=float(bore_mid[0]),
+                sz_bore=float(bore_mid[1]),
                 p_mid=at(ymid, y_in, p_in), p_mid_hub=at(ymid, xy[bore_nodes - 1, 1], p_hub),
                 p_2mm=0.5 * (at(Y0HUB + 2, y_in, p_in) + at(Y0HUB + LHUB - 2, y_in, p_in)),
                 p_peak=p_end_peak, fn=fn, hoop_mid=hoop_mid, vm_mid=vm_mid,
@@ -341,13 +345,14 @@ def main():
         ("mid", MU, 0.25), ("mid", 0.0, 0.25)]
     if args.finest:
         cases.append(("ends", MU, 0.0625))
-    profiles = {}
+    profiles, done = {}, []
     for support, mu, hc in cases:
         try:
             r = pressfit(hc, support, mu, workdir)
         except RuntimeError as err:
             print(f"{support:>8}{mu:>5g}{hc:>7g}  {err}")
             continue
+        done.append((support, mu, hc, r))
         if support == "oneend" and mu == MU:
             profiles[hc] = r["profile"]
         print(f"{support:>8}{mu:>5g}{hc:>7g}{r['elements']:>7}{r['p_mid']:>8.1f}{r['p_mid_hub']:>10.1f}"
@@ -355,6 +360,13 @@ def main():
               f"{r['vm_mid']:>7.0f}{r['shaft_axial']:>9.1f}{r['wall']:>5.0f}", flush=True)
     print("\nshaft sy: mean axial stress across the shaft at mid-length (MPa); "
           "p 2 mm in: mean of the two stations 2 mm in from the hub ends")
+    u_hand = R / E * (hoop_hub + NU * p)          # plane stress, the hand formula's assumption
+    print(f"\nHub bore at mid-length: radial growth u_r (mm) and stresses (MPa); hand, plane stress: "
+          f"u_r = {u_hand:.5f}, radial = {-p:.1f}, axial = 0, hoop = {hoop_hub:.1f}")
+    print(f"{'support':>8}{'mu':>5}{'hc':>7}{'u_r':>10}{'radial':>9}{'axial':>8}{'hoop':>8}")
+    for support, mu, hc, r in done:
+        print(f"{support:>8}{mu:>5g}{hc:>7g}{r['u_bore']:>10.5f}{r['sr_bore']:>9.1f}"
+              f"{r['sz_bore']:>8.1f}{r['hoop_mid']:>8.1f}")
     if args.profile and profiles:
         with open(args.profile, "w") as f:
             f.write("# Lab 11 press fit, one shaft end held, mu = 0.2: contact pressure along the\n"

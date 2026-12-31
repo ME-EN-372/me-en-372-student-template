@@ -221,10 +221,12 @@ check("common error: the 4.7 kN m claim", KEY, "proves the fit carries 4.7 kN m"
 second("T = mu p (2 pi R l) R (N mm)", mu * p * 2 * math.pi * R * l * R, T)
 
 # --------------------------- the model values the key quotes, and its ratios
-# As printed by ccx_lab11_cylinder_pressfit.py (press fit at the 0.125 mm
-# contact mesh unless the name ends in 25, for 0.25 mm), and the Fall 2026
-# Ansys reference runs. sz_bore and u_bore are the axial stress and the radial
-# displacement at the hub-bore node at mid-length, one shaft end held.
+# As printed by ccx_lab11_cylinder_pressfit.py (cylinder at the 1 mm mesh,
+# press fit at the 0.125 mm contact mesh unless the name ends in 25, for
+# 0.25 mm), and the Fall 2026 Ansys reference runs. sz_bore, u_bore, sr_bore
+# and hoop_exact are the axial stress, radial displacement, radial stress and
+# hoop stress at the hub-bore node at mid-length, one shaft end held, read
+# from the CalculiX result file.
 CCX = {
     "ends": dict(mid=152.2, at2=178.8, F=1024, hoop=275, vm=371, peak25=646, peak125=783,
                  sy=-67.8),
@@ -232,11 +234,11 @@ CCX = {
                    sy=-21.7, mid25=150.2, at2_25=167.0, F25=979, hoop25=267, vm25=362,
                    sz_bore=60.3, u_bore=0.03683, hoop_exact=267.5, sr_bore=-150.4),
     "mid25": dict(mid=149.4, at2=166.5, F=975, hoop=266, vm=360, peak=413),
-    "cyl05": dict(hoop_i=91.27, hoop_o=51.28, radial=-39.98),
+    "cyl1": dict(hoop_i=91.28, hoop_o=51.28, radial=-39.97),
 }
 ANSYS = dict(mid=151.9, at2=179.4, F=1020, hoop=274, vm=370, peak25=406, peak125=497,
-             hoop_i=91.28, hoop_o=51.28, radial=-40.00)
-one, ends, midr, cyl05 = CCX["oneend"], CCX["ends"], CCX["mid25"], CCX["cyl05"]
+             hoop_i=91.27, hoop_o=51.28, radial=-39.99)
+one, ends, midr, cyl1 = CCX["oneend"], CCX["ends"], CCX["mid25"], CCX["cyl1"]
 pct = lambda a, b: (a / b - 1) * 100
 GRADED = ("mid", "at2", "F", "hoop", "vm")
 
@@ -244,12 +246,12 @@ GRADED = ("mid", "at2", "F", "hoop", "vm")
 for name, hand, k, dec in [("Hoop stress at the bore", "91.3", "hoop_i", 2),
                            ("Hoop stress at the outside", "51.3", "hoop_o", 2),
                            ("Radial stress at the bore", "-40.0", "radial", 2)]:
-    row = f"| {name} | {hand} MPa | {ANSYS[k]:.{dec}f} MPa | {cyl05[k]:.{dec}f} MPa |"
+    row = f"| {name} | {hand} MPa | {ANSYS[k]:.{dec}f} MPa | {cyl1[k]:.{dec}f} MPa |"
     line = find_line(KEY, row)
     record(f"cylinder row as recorded: {name}", f"lab-11-key.md:{line if line else '??'}",
            "row", "recorded", line is not None)
     second(f"cylinder {name}: CalculiX within 0.1 percent of hand", float(abs(pct(
-        cyl05[k], {"hoop_i": st_i, "hoop_o": st_o, "radial": sr_i}[k])) <= 0.1), 1.0)
+        cyl1[k], {"hoop_i": st_i, "hoop_o": st_o, "radial": sr_i}[k])) <= 0.1), 1.0)
 fit_rows = [("| Contact pressure at mid-length | 150 MPa |", "mid", "{:.1f}", "MPa"),
             ("| Contact pressure 2 mm in from a hub end | |", "at2", "{:.1f}", "MPa"),
             ("| Total normal contact force | 942 kN |", "F", "{:.0f}", "kN"),

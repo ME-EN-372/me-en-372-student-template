@@ -9,11 +9,11 @@ $\delta = 0.05$ mm; frictional contact, $\mu = 0.2$.
 
 ## Reference numbers
 
-| Cylinder, at mid-length | Hand | Ansys Workbench, Fall 2026, 0.5 mm mesh | CalculiX, 0.5 mm mesh |
+| Cylinder, 1 mm mesh, at mid-length | Hand | Ansys Workbench, Fall 2026 | CalculiX |
 |---|---:|---:|---:|
-| Hoop stress at the bore | 91.3 MPa | 91.28 MPa | 91.27 MPa |
+| Hoop stress at the bore | 91.3 MPa | 91.27 MPa | 91.28 MPa |
 | Hoop stress at the outside | 51.3 MPa | 51.28 MPa | 51.28 MPa |
-| Radial stress at the bore | -40.0 MPa | -40.00 MPa | -39.98 MPa |
+| Radial stress at the bore | -40.0 MPa | -39.99 MPa | -39.97 MPa |
 
 | Press fit, 0.125 mm contact mesh | Hand | Ansys Workbench, Fall 2026 (both shaft ends held) | CalculiX, both shaft ends held | CalculiX, one shaft end held (as in the handout) |
 |---|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ the cost: a mean axial compression of 67.8 MPa across the shaft at mid-length,
 against 21.7 MPa with one end held, and a pressure 2 mm in from a hub end
 7 percent higher. The handout holds one end only, which loads nothing: a run
 holding the plane of symmetry of both bodies (y = 30 mm) agrees with it within
-1 percent on every value in the table except the end-face peak. A report that
+1 percent on every quantity in the table except the end-face peak. A report that
 holds both ends and says so still earns the table row; its numbers will sit
 near the Ansys column.
 
@@ -114,6 +114,13 @@ explanation that says:
   value, so it keeps growing with refinement;
 - a real hub has a chamfer or an edge radius at the bore, and modeling one is
   what would give a peak that settles.
+
+![Contact pressure along the 40 mm hub at the 0.25 and 0.125 mm contact meshes: the two curves lie on top of each other, near 150 MPa over the middle and rising over the last few millimeters at each end, with markers at 2 mm in and at mid-length; a zoom on the last 3 mm shows them parting only at the end face, at 408 and 494 MPa](../../labs/figures/lab11-contact-pressure.png)
+
+*The reference profile, one shaft end held, from CalculiX. Drawn by
+[make_lab11_figures.py](../../labs/figures/make_lab11_figures.py) from
+[lab11-contact-pressure.csv](../../labs/figures/lab11-contact-pressure.csv),
+which the CalculiX script writes.*
 
 ## Common errors
 
