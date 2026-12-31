@@ -63,10 +63,13 @@ zero, so there the bands measure the stress along the edge itself.
 its ends by a clamp. Before you play the clip, predict where the bands will
 crowd most tightly as the load grows.
 
-<iframe style="width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0;" src="https://www.youtube-nocookie.com/embed/JPdHLSSYpQc" title="Photoelasticity: stress concentration at a notch, BYU Machine Design" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<details class="demo-video" markdown>
+<summary>Play the video: Photoelasticity, stress concentration at a notch (BYU Machine Design, on YouTube)</summary>
+<iframe src="https://www.youtube-nocookie.com/embed/JPdHLSSYpQc" title="Photoelasticity: stress concentration at a notch, BYU Machine Design" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="width:100%;max-width:640px;aspect-ratio:16/9;border:0"></iframe>
 
-*[Photoelasticity: stress concentration at a notch](https://youtu.be/JPdHLSSYpQc),
-BYU Machine Design. The clip is slowed down and plays in a loop.*
+The clip is slowed down and plays in a loop.
+[Open it on YouTube](https://youtu.be/JPdHLSSYpQc).
+</details>
 
 ??? note "Answer"
     At the root of each notch. The stress flows around the notches and crowds
@@ -77,10 +80,13 @@ BYU Machine Design. The clip is slowed down and plays in a loop.*
 the same way. Before you play the clip, predict whether the highest stress is
 in the narrow section, away from the step, or at the step itself.
 
-<iframe style="width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0;" src="https://www.youtube-nocookie.com/embed/vhfmSxrq-pg" title="Photoelasticity: stress at a fillet, BYU Machine Design" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<details class="demo-video" markdown>
+<summary>Play the video: Photoelasticity, stress at a fillet (BYU Machine Design, on YouTube)</summary>
+<iframe src="https://www.youtube-nocookie.com/embed/vhfmSxrq-pg" title="Photoelasticity: stress at a fillet, BYU Machine Design" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="width:100%;max-width:640px;aspect-ratio:16/9;border:0"></iframe>
 
-*[Photoelasticity: stress at a fillet](https://youtu.be/vhfmSxrq-pg), BYU
-Machine Design. Parts of the clip are silent on purpose.*
+Parts of the clip are silent on purpose.
+[Open it on YouTube](https://youtu.be/vhfmSxrq-pg).
+</details>
 
 ??? note "Answer"
     At the step, in the fillet where the narrow section meets the shoulder.

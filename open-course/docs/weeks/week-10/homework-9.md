@@ -7,9 +7,11 @@ in fatigue, thin-walled vessels and thick-walled cylinders.
 
 **What every problem must show (required).** A sketch of the part with its
 loads or pressures; the governing equations written in symbols before numbers
-go in; the answer boxed, with units; and a one-line sanity check. **Problem 3
-must be worked in the full structured format:** Given, Find, Sketch,
-Assumptions, Equations, Solve, Sanity check.
+go in; the answer boxed, with units; a one-line sanity check; and a last line
+saying what you asked an AI tool and what you used from its answer, or "None."
+([AI-use policy](../../course/ai-use-policy.md)). **Problem 3 must be worked in
+the full structured format:** Given, Find, Sketch, Assumptions, Equations,
+Solve, Sanity check.
 
 Every equation you need is on the [L26](l26-reliability.md),
 [L27](l27-pressure-vessels.md) and [L28](l28-thick-walled-cylinders.md)

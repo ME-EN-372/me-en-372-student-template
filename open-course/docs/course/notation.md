@@ -198,6 +198,7 @@ $i$ counts the load levels.
 | $A_d$, $l_d$, $l_t$ | area of a bolt at its major diameter; lengths of its unthreaded and threaded parts within the grip | mm²; mm | Week 12, L33 | same ([§8-4, p. 448][S8-4]) |
 | $L$, $L_T$ | a bolt's length under its head and its threaded length; the grip is $l$ | mm | Week 12, L33 | same ([§8-4, p. 448][S8-4]) |
 | $F_b$, $F_m$ | the bolt's tension and the members' force under an external load $P$: $F_b = CP + F_i$, $F_m = (1 - C)P - F_i$ | N | Week 12, L33 | same ([§8-7, p. 459][S8-7]) |
+| $\sigma_i$ (bolt) | a bolt's preload stress, $F_i/A_t$, in L34 only | MPa | Week 12, L34 | same ([§8-11, p. 468][S8-11]) |
 | $P_0$; $n_L$, $n_0$, $n_p$ | the external load at which the joint separates; the load factor against the bolt reaching its proof load, the factor against separation, and the bolt's whole tension against its proof load, $n_p = S_pA_t/(CP + F_i)$ | N; none | Week 12, L33 | same ([§8-9, p. 464][S8-9]) |
 | $C$ (joint) | joint constant, $C = k_b/(k_b + k_m)$ | none | Week 12, L33 | same ([§8-7, p. 459][S8-7]) |
 | $C$ (column) | end-condition constant of a column | none | Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
@@ -291,8 +292,9 @@ Shigley's. The rule the course follows for each:
   position, a point's letter names the point ($R_A$, $V_A$, $M_B$, $x_B$).
 - **$e$**: $r_c - r_n$ in a curved beam, and the eccentricity of the load on
   a column; the two never meet on one page.
-- **$\sigma_i$**: the stress at a curved beam's inner fiber. A bolt's preload
-  stress is written $F_i/A_t$.
+- **$\sigma_i$**: the stress at a curved beam's inner fiber (Week 11, L30).
+  In Week 12's L34 only, as in [§8-11, p. 468][S8-11], it is a bolt's
+  preload stress, $\sigma_i = F_i/A_t$; the two never meet on one page.
 - **$p$**: a pressure. A thread's pitch, also $p$ in Shigley, appears only in
   thread geometry.
 - **$\hat\sigma$**: a standard deviation, always written with its hat, so
@@ -356,6 +358,7 @@ Shigley's. The rule the course follows for each:
 [S8-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/308[data-uuid-1e98eb2c914445f79c3cdf6b5b4e26bd]!/4
 [S8-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4
 [S8-7]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/312[data-uuid-8814e3a81c994b3a96da36048072cbeb]!/4
+[S8-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4
 [S8-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4
 [TA-15]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]
 [TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]

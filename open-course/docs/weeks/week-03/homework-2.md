@@ -8,9 +8,11 @@ transverse shear. Lecture 7's stress concentrations are practiced in
 
 **What every problem must show (required).** A sketch, with a free-body diagram
 wherever there is a body to cut free; the governing equations written in
-symbols before numbers go in; the answer boxed, with units; and a one-line
-sanity check. **Problem 4 must be worked in the full structured format:**
-Given, Find, Sketch, Assumptions, Equations, Solve, Sanity check.
+symbols before numbers go in; the answer boxed, with units; a one-line sanity
+check; and a last line saying what you asked an AI tool and what you used from
+its answer, or "None." ([AI-use policy](../../course/ai-use-policy.md)).
+**Problem 4 must be worked in the full structured format:** Given, Find,
+Sketch, Assumptions, Equations, Solve, Sanity check.
 
 Every equation you need is in Shigley [§3-10, p. 114][S3-10], and
 [§3-11, p. 118][S3-11], with the factor of safety in [§1-11, p. 15][S1-11];

@@ -282,6 +282,10 @@ check("Deck pure shear ranked sigma_3 (MPa)", DECK, r"\(\sigma_3 = -87\) MPa. Th
 second("Deck pure shear at 135 deg (MPa)", rotate(0, 0, 87.0, 135)[0], -87.0, 1e-9)
 second("Deck pure shear largest shear (sigma_1 - sigma_3)/2 (MPa)", (87.0 - (-87.0)) / 2, 87.0, 1e-12)
 
+# ---------------------------------------------- interactive pieces (check_week01_pieces.py)
+import check_week01_pieces
+check_week01_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<34} {'written':>10} {'computed':>12}  result")

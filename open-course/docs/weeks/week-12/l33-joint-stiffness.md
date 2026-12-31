@@ -62,14 +62,14 @@ at mid-grip, the members become a stack of **frusta** (cones with their tops
 cut off), each a spring:
 
 $$
-k = \frac{0.5774\pi E d}{\ln\left[\dfrac{(1.155t + D - d)(D + d)}{(1.155t + D + d)(D - d)}\right]}
+k_i = \frac{0.5774\pi E d}{\ln\left[\dfrac{(1.155t + D - d)(D + d)}{(1.155t + D + d)(D - d)}\right]}
 $$
 
 $$
 \frac{1}{k_m} = \frac{1}{k_1} + \frac{1}{k_2} + \frac{1}{k_3} + \cdots
 $$
 
-Here $t$ is the frustum's thickness, $D$ its smaller diameter (the washer
+Here $k_i$ is one frustum's stiffness, $t$ its thickness, $D$ its smaller diameter (the washer
 face, $1.5d$, for a frustum that starts under the head or nut), $d$ the bolt
 diameter (the hole is taken as $d$), and $E$ the modulus of that member. The
 constants are $\tan 30° = 0.5774$ and $2\tan 30° = 1.155$. When both members
@@ -274,7 +274,7 @@ whatever the load? Which factor tells you how much the load can grow?
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
 | Bolt stiffness | $k_b = \dfrac{A_d A_t E}{A_d l_t + A_t l_d}$ | the bolt as shank and thread in series | $l_d = L - L_T$ and $l_t = l - l_d$ inside the grip |
-| Frustum stiffness | $k = \dfrac{0.5774\pi E d}{\ln\left[\dfrac{(1.155t + D - d)(D + d)}{(1.155t + D + d)(D - d)}\right]}$ | one layer of the members | 30° pressure cone; split at each change of material and at mid-grip |
+| Frustum stiffness | $k_i = \dfrac{0.5774\pi E d}{\ln\left[\dfrac{(1.155t + D - d)(D + d)}{(1.155t + D + d)(D - d)}\right]}$ | one layer of the members | 30° pressure cone; split at each change of material and at mid-grip |
 | Members in series | $\dfrac{1}{k_m} = \sum \dfrac{1}{k_i}$ | a grip of several frusta | every frustum carries the same clamp force |
 | Members of one material | $k_m = \dfrac{0.5774\pi E d}{2\ln\left(5\,\dfrac{0.5774l + 0.5d}{0.5774l + 2.5d}\right)}$ | the usual steel or one-alloy joint | washer faces $1.5d$, no gasket in the grip |
 | Joint constant | $C = \dfrac{k_b}{k_b + k_m}$ | the bolt's share of $P$ | joint closed, linear elastic |

@@ -74,9 +74,9 @@ would crack along a 45 degree helix.
 4. A surface element with $x$ along the axis has $\sigma_x = \sigma_y = 0$ and
    $\tau_{xy} = 64.9$ MPa: pure shear. Mohr's circle is centered at the origin
    with radius 64.9 MPa, so the in-plane principal stresses are
-   $\sigma_1 = +64.9$ MPa and $\sigma_2 = -64.9$ MPa, at $\phi_p = 45°$ to the
-   axis ([Eq. (3-14), p. 104][E3-14]). With the free surface's zero stress
-   included, Shigley's ordering ([§3-7, p. 109][S3-7]) names them
+   $\sigma_A = +64.9$ MPa and $\sigma_B = -64.9$ MPa, at $\phi_p = 45°$ to the
+   axis ([§3-6, p. 104][E3-14]). With the free surface's zero stress
+   included, the three ordered principal stresses ([§3-7, p. 109][S3-7]) are
    $\sigma_1 = 64.9$, $\sigma_2 = 0$, $\sigma_3 = -64.9$ MPa; either labeling
    earns the row.
 5. A brittle material separates perpendicular to the largest tension, so the
@@ -88,7 +88,7 @@ would crack along a 45 degree helix.
 *The surface element, its Mohr's circle and the principal element. Drawn by
 [make_hw1_figures.py](figures/make_hw1_figures.py).*
 
-**Sanity check.** $\sigma_1 + \sigma_2 = 0 = \sigma_x + \sigma_y$. And
+**Sanity check.** $\sigma_A + \sigma_B = 0 = \sigma_x + \sigma_y$. And
 64.9 MPa is far below the yield strength of any spindle steel, so "stays
 elastic" holds.
 
@@ -102,7 +102,7 @@ elastic" holds.
 
 ## Problem 3 (25 points)
 
-**Answer:** the largest tensile stress is $\sigma_1 = 87.1$ MPa, on the
+**Answer:** the largest tensile stress is $\sigma_A = 87.1$ MPa, on the
 direction $\phi_p = 13.3°$ counterclockwise from $x$. A crack runs
 perpendicular to it, along the line at $103.3°$ counterclockwise from $x$
 (the same line as $76.7°$ clockwise from $x$).
@@ -119,16 +119,16 @@ perpendicular to it, along the line at $103.3°$ counterclockwise from $x$
 
 1. Center: $C = \dfrac{\sigma_x + \sigma_y}{2} = \dfrac{80 + (-40)}{2} = 20\ \text{MPa}$
 2. Radius: $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2} = \sqrt{60^2 + 30^2} = 67.1\ \text{MPa}$
-3. $\sigma_1 = C + R = 87.1\ \text{MPa}$ and $\sigma_2 = C - R = -47.1\ \text{MPa}$
-   ([Eq. (3-14), p. 104][E3-14]).
+3. $\sigma_A = C + R = 87.1\ \text{MPa}$ and $\sigma_B = C - R = -47.1\ \text{MPa}$
+   ([§3-6, p. 104][E3-14]).
 4. $\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y} = \dfrac{60}{120} = 0.5$,
    so $2\phi_p = 26.6°$ and $\phi_p = 13.3°$
-   ([Eq. (3-13), p. 104][E3-13]).
+   ([§3-6, p. 104][E3-13]).
 5. Which principal stress is at $13.3°$? The transformation equation
    ([Eq. (3-8), p. 103][E3-8]) at $\phi = 13.3°$ gives
    $\sigma = 20 + 60\cos 26.6° + 30 \sin 26.6° = 87.1\ \text{MPa}$, so it is
-   $\sigma_1$.
-6. The crack line is perpendicular to the $\sigma_1$ direction:
+   $\sigma_A$.
+6. The crack line is perpendicular to the $\sigma_A$ direction:
    $13.3° + 90° = 103.3°$ from $x$.
 
 ![The given element, Mohr's circle with center 20 MPa and radius 67.1 MPa, and the principal element turned 13.3 degrees counterclockwise with 87.1 MPa tension and 47.1 MPa compression](figures/key-p3-element-and-mohr.png)
@@ -136,7 +136,7 @@ perpendicular to it, along the line at $103.3°$ counterclockwise from $x$
 *The given element, Mohr's circle (clockwise shear plotted up) and the
 principal element. Drawn by [make_hw1_figures.py](figures/make_hw1_figures.py).*
 
-**Sanity check.** $\sigma_1 + \sigma_2 = 40\ \text{MPa} = \sigma_x + \sigma_y$,
+**Sanity check.** $\sigma_A + \sigma_B = 40\ \text{MPa} = \sigma_x + \sigma_y$,
 which catches a slip in the center. Step 5 catches a principal angle turned
 the wrong way, which the sum cannot.
 
@@ -144,9 +144,9 @@ the wrong way, which the sum cannot.
 |---|---:|
 | Element drawn with the given senses | 3 |
 | $C = 20$ MPa and $R = 67.1$ MPa | 6 |
-| $\sigma_1 = 87.1$ MPa (and $\sigma_2 = -47.1$ MPa) | 5 |
+| $\sigma_A = 87.1$ MPa (and $\sigma_B = -47.1$ MPa) | 5 |
 | $\phi_p = 13.3°$, with the sense shown and checked | 5 |
-| Crack line at $103.3°$ from $x$ (or $76.7°$ clockwise), perpendicular to $\sigma_1$ | 4 |
+| Crack line at $103.3°$ from $x$ (or $76.7°$ clockwise), perpendicular to $\sigma_A$ | 4 |
 | Rotated element sketched | 2 |
 
 ## Problem 4 (30 points)
