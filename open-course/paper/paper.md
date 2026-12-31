@@ -63,7 +63,7 @@ The course has 9 learning outcomes: free-body, shear and moment diagrams;
 static and fatigue combined loading; estimating deflection; static failure
 theories; stress analysis; buckling prediction; finite element software;
 structured problem solving; and real-world applications and lifelong learning.
-Topics follow Shigley chapters 1, 3 to 8 and 19.
+Topics follow Shigley chapters 1 to 8 and 19.
 
 Counted on 31 December 2026 by `paper/count_course.py`, the open copy covers
 15 weeks: 40 lectures with 39 interactive presentations; 13 Thursday labs
@@ -104,9 +104,8 @@ the materials at the instructor's request, working through GitHub issues and
 pull requests. People steered the work, reviewed some of it and
 corrected what they found; there is no record that a person read every page
 before students saw it. A publication filter then copied the course into this
-repository without student data and grades, exams and keys waiting for a
-person's decision, the third exam, other instructors' material, textbook text
-and figures, or passwords. A checker flags banned phrasing, links into
+repository without student data, exams awaiting a person's decision, the third
+exam, other instructors' material, textbook content or passwords. A checker flags banned phrasing, links into
 private systems, and pages missing from the review ledger, where every page
 starts as "AI only".
 
@@ -126,8 +125,10 @@ An instructor forks the repository with all its branches and works in the
 template). `pip install -r requirements.txt` and `mkdocs serve` build the
 site, and a Pages workflow, moved into `.github/workflows/`, publishes it.
 Revised weeks keep their dates in front matter, so a new calendar is one edit
-per week. The keys are public and can be removed from a fork. Third-party
-images keep their own licenses.
+per week. The labs are written for Ansys Workbench; the Week 2 lab model is
+also solved with the open-source solver CalculiX [@dhondt2004]. The keys are
+public and can be removed from a fork. Third-party images keep their own
+licenses.
 
 # Experience of use
 
