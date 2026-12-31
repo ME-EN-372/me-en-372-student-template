@@ -1,95 +1,122 @@
-# Lab 1 Key: FEA Onboarding (Th Sep 3)
+# Lab 1 key
 
-**Student sheet:** [`../lab-01-fea-onboarding.md`](lab-1.md) (the merged sheet of 2026-09-03, PR 246: a GitHub-setup block, then a guided Ansys walkthrough on the supplied bracket; no committed prediction and no hand benchmark in this session).
-**Deliverable:** two artifacts and no written writeup. (1) `labs/lab-01/results-<netid>.md` committed in the student's own repository during the session and carrying the Table 6-1 numbers by the end of it. (2) The Canvas "Week 1 Lab" writeup submission (quiz 644762, 10 points), which collects both blocks of Table 6-1, the two discussion answers A-1 and A-2, a one-sentence reflection, and the repository link.
-**Grading rule, set by the instructor's announcement of Thu Sep 3 at 3:50 pm:** completion. Any student who saved the Workbench file (or the results file) anywhere in their repository and submitted the Canvas item has full credit. Where the file landed does not matter for Lab 1; a file at the repository root counts. Nothing in this lab is graded on whether a number is right.
+For [Lab 1](lab-1.md). Model: steel plate $l = 120$ mm, $b = 40$ mm,
+$t = 6$ mm, with a 12 mm hole on the centerline 30 mm from the support; one
+end face fixed, $F = 100$ N perpendicular to the plate on the other end face;
+$E = 200$ GPa, $\nu = 0.30$.
 
----
+## Reference numbers
 
-## 1 · What "done" looks like
+| Quantity | Hand | Fall 2026, expected range | CalculiX, independent check |
+|---|---:|---:|---:|
+| Point 2: von Mises stress, top face, 75 mm from the support | 18.8 MPa | 17.5 to 20.0 MPa | 18.8 MPa |
+| Point 1: von Mises stress at the flank of the hole, top face | 53.6 MPa nominal, times $K_t$ | 80 to 110 MPa | 80.7 MPa ($K_t = 1.51$) |
+| Point 3: deflection of the loaded end | 0.400 mm (0.421 mm with the hole) | 0.40 to 0.43 mm | 0.426 mm |
+| Largest stress on the fixed end face | no finite value (nominal 50.0 MPa) | rises with every refinement | 39.0 to 86.9 MPa, climbing |
 
-- The student's course repository exists, the organization invite is accepted, and `labs/lab-01/results-<netid>.md` (or the Workbench file, or both) is committed. The commit can be anywhere in the repository for this lab.
-- The Canvas writeup submission is complete: three graded rows of Table 6-1 (two stress probes, one deflection), the diagnostic rows (global maximum, its region, the optional refined value), A-1 and A-2 in a sentence or two each, the reflection sentence, and a repository link that opens.
-- A0 Part 2 (the first `@claude` ping) is its own item, due Fri Sep 11 at 5:00 pm; it is not part of the Lab 1 score. Claude only started answering at 3:10 pm on Sep 3, so section 001's pings from the session were re-run afterwards; a student whose ping "did nothing" in the room is not missing anything for Lab 1.
+No Ansys run was recorded with the course in Fall 2026; the middle column is
+the range the Fall 2026 key expected. The CalculiX run is
+[ccx_lab1_bracket.py](../../labs/checks/ccx_lab1_bracket.py): the start file
+meshed by gmsh in quadratic tetrahedra (C3D10), four meshes with element
+sizes of 6, 1.5, 0.6 and 0.3 mm at the hole and 8, 4, 0.5 and 0.25 mm at the
+fixed face (2 233 to 194 600 nodes), the load spread over the end face as a
+uniform traction. Points 2 and 3 change by less than 1 percent across the four
+meshes. Point 1 reads 72.0 MPa on the coarsest, about a default mesh with six
+elements around the hole, and settles at 80.7 MPa. The largest stress on the
+fixed face reads 39.0, 39.2, 70.9 and 86.9 MPa, and on the finest mesh it
+passes point 1.
 
-Absent students: no make-up session. They run the walkthrough on their own from the tutorial page, commit the results file, and submit the Canvas item; full credit if done within a week.
+**Hand values.** Every number on the handout and this key is recomputed by
+[check_lab1.py](../../labs/checks/check_lab1.py).
 
----
+1. $I = \dfrac{bt^3}{12} = \dfrac{(40)(6)^3}{12} = 720\ \text{mm}^4$, with $c = 3$ mm.
+2. Point 2: $M = (100\ \text{N})(45\ \text{mm}) = 4500\ \text{N mm}$, and
+   $\sigma = \dfrac{(4500)(3)}{720} = 18.8\ \text{MPa}$.
+3. Point 1: $M = (100)(90) = 9000\ \text{N mm}$ on the net section,
+   $I_\text{net} = \dfrac{(28)(6)^3}{12} = 504\ \text{mm}^4$, so
+   $\sigma_\text{nom} = \dfrac{(9000)(3)}{504} = 53.6\ \text{MPa}$.
+4. Point 3: $\delta = \dfrac{(100)(120)^3}{3(200\,000)(720)} = 0.400\ \text{mm}$.
+   Beam theory with the hole's narrower section over its 12 mm gives
+   0.421 mm, and transverse shear adds 0.0008 mm.
+5. Support: $M = (100)(120) = 12\,000\ \text{N mm}$ and
+   $\sigma = \dfrac{(12\,000)(3)}{720} = 50.0\ \text{MPa}$.
 
-## 2 · Grading guide (10 pts; completion)
+**Why point 1 sits at the bottom of the Fall 2026 range.** That key took a
+stress concentration factor of 1.7 to 1.9 for a hole in a wide plate in bending
+and applied it to the net-section stress. Here the hole is three tenths of the
+plate's width, and a finite width lowers $K_t$ measured against the net
+section. CalculiX converges to 80.7 MPa, $K_t = 1.51$, and its
+coarsest mesh reads 72.0 MPa. Grade point 1 against **70 to 90 MPa**.
 
-| Row | Item | Pts |
-|---|---|---:|
-| 1 | Results file committed in the repository, carrying the Table 6-1 numbers (anywhere in the repository counts for Lab 1) | 2 |
-| 2 | Canvas lab writeup submission complete: both blocks of Table 6-1, A-1 and A-2, the reflection sentence, the repository link | 8 |
+**Why point 3 reads 7 percent high.** The hand formula is for a plain plate.
+The hole removes 30 percent of the section over 12 mm where the moment is
+large, which beam theory puts at 0.021 mm; with it, CalculiX and the hand value
+agree within about 1 percent. Grade point 3 against **0.40 to 0.43 mm** and
+point 2 against **17.5 to 20.0 MPa**.
 
-Do not deduct for a diagnostic row whose value looks odd: the global maximum has no right answer, which is the point of collecting it. Do not deduct for a probe outside the reference bands below; use the bands to answer "what should it read" and to spot a broken model while circulating, not to score.
+## The decision: acceptable answers
 
----
+Around the edge of the hole on the top face the stress is largest at the two
+flanks, 90 degrees around from the side that faces the support: 80.7 MPa on
+the finest CalculiX mesh, against 11.3 MPa on the side that faces the support.
+Where the plot's largest stress sits depends on the mesh. On CalculiX's
+three coarser meshes it is at the hole. The fixed face reads 39 MPa on the
+two coarsest, and refining it raises its peak every time (71 MPa at 0.5 mm,
+87 MPa at 0.25 mm, where it passes point 1), while point 1 moves from 79.4 to
+80.7 MPa. The Fall 2026 key
+expected the largest stress at the fixed end on the default Ansys mesh, and no
+recorded run settles which.
 
-## 3 · Reference numbers for the bracket
+Full marks (3) for point 1 read at a flank of the hole on the top face (the
+bottom face gives the same stress in compression), about 81 MPa, with reasons
+that cover both of these:
 
-Bracket: 120 × 40 × 6 mm cantilever plate, Ø12 mm hole on the centerline 30 mm from the support, the 40 × 6 mm end face at the left end fixed in all three translations, 100 N out of plane distributed over the 40 × 6 mm end face at the right end, structural steel E = 200 GPa. Out-of-plane plate bending, so the bending section modulus applies, not P/A.
+- **The place.** The bending stress on the section through the hole is
+  largest there: the net-section stress, 53.6 MPa, times a $K_t$ of about 1.5.
+- **The plot's largest number.** If it sits at the flank, it is the same
+  reading. If it sits at the fixed end, the sharp corner against a rigid wall
+  has no finite stress, so the peak climbs with every refinement and the real
+  value depends on the weld or radius the model leaves out. If it sits under
+  the load, it shows how the load was applied, on an edge or a point, not the
+  bracket.
 
-**Read this before the numbers.** The fixed end face is a zero-radius restraint and is singular: the local peak stress there has no converged value and rises with every refinement. Nothing below is a benchmark for that peak. The three graded rows are probes at points that do converge.
+Two points for the flank with one of those reasons. One point for the plot's
+largest number reported as point 1 with no check of where it sits, or for the
+side of the hole that faces the support with a reason. None for the peak at
+the fixed end reported as the bracket's stress.
 
-Hand values (worked):
+## Grading notes
 
-- Gross section: I = b·t³/12 = 40 × 6³/12 = **720 mm⁴**, c = 3 mm.
-- Support-section nominal stress (a section quantity, defined even though the local peak is not): M = 100 N × 120 mm = 12.0 N·m, σ = Mc/I = 12 000 × 3 / 720 = **50.0 MPa**. Quote this when a student asks what the climbing legend number "should" be: the section carries 50 MPa of nominal bending and the local peak is undefined.
-- **Probe 2, plain section 75 mm from the support:** M = 100 × 45 = 4.50 N·m, σ = 4 500 × 3 / 720 = **18.8 MPa**. Reference band **17.5 to 20.0 MPa**. This is the row that exposes a mis-scaled load or a wrong unit system, because it is a clean Mc/I point with no concentration.
-- Hole-section nominal (net): M = 100 × 90 = 9.0 N·m; I_net = (40 − 12) × 6³/12 = 504 mm⁴; σ_nom = 9 000 × 3 / 504 = **53.6 MPa**.
-- **Probe 1, hole edge (region B):** plate-bending stress concentration at the hole. With d/t = 12/6 = 2 the transverse-bending Kt is well below the in-plane 3, chart value about **1.7 to 1.9** (Peterson, bending of a plate with a transverse hole), so expect about 1.8 × 53.6 ≈ **90 to 100 MPa**. Reference band **80 to 110 MPa**. This one converges: a hole is a real radius.
-- **Probe 3, end deflection:** δ = FL³/(3EI) = 100 × 120³ / (3 × 200 000 × 720) = **0.400 mm** (Euler-Bernoulli). The solid model reads a little higher, **0.40 to 0.43 mm**; the excess is the compliance the hole adds plus how the fixed face is represented. Transverse shear is not the explanation: δ_shear = FL/(κGA) = 0.00078 mm, 0.2 percent of 0.400 mm.
-- Ratio probe 1 over probe 2 ≈ **4.5 to 5.5**, the product of three things: the moment gradient from the 75 mm station to the 30 mm station (×2.00), the net-section loss at the hole (×1.43), and the stress concentration itself (×1.8). Only the last is a Kt.
+- In Fall 2026 the instructor graded Lab 1 for completion: the results file
+  anywhere in the repository plus the submission earned full credit. The
+  handout's scoring table grades accuracy against the ranges above, which
+  catches a model set up wrongly before Lab 2 depends on it; either is
+  reasonable for a first lab.
+- A student who misses the session works through the
+  [tutorial](../../lab-01-fea-onboarding/index.html) alone and submits; Fall
+  2026 allowed a week.
+- When running the session: stagger the software launches by row, keep one
+  teaching assistant on GitHub invitations, and never cut the results-file
+  commit or the submission. Before the solve, asking where the peak will be
+  splits the room between the support and the hole, which sets up the
+  decision.
 
-The optional step 18 refinement (element size halved, or a 1 mm body sizing at the support end): the legend maximum rises by tens of percent and keeps rising with every further refinement; the hole-edge probe and the end deflection move by a few percent and then stop. Have both copies solved on the instructor machine and the four numbers on a card.
+## Common errors
 
-Reference run status: these are hand values plus the bands the sheet's prep checklist quotes (probe 1 ≈ 90 to 100 MPa, probe 2 ≈ 19 MPa, probe 3 ≈ 0.40 mm). No committed reference run exists in this repository for this bracket; the solved archive is in the sibling repository, [a private course repository: ansys/course-labs/lab01_reference.wbpz](https://github.com/a private course repository/blob/main/ansys/course-labs/lab01_reference.wbpz), to check against before class.
-
----
-
-## 4 · Discussion prompts, good answers
-
-- **A-1** (where the highest trustworthy stress sits): at the hole edge, region B. Two effects compete: the bending moment grows toward the support, and the hole both removes section and concentrates stress. The legend maximum at the fixed face is not the answer because it sits on a singular restraint.
-- **A-2** (the animation): the display scale factor (often 50 to 500) is a viewing aid so that a movement of a fraction of a millimeter is visible on screen; the probe-3 deflection, about 0.4 mm, is the real movement. Both numbers written down, with one sentence saying what the factor is for.
-- **Reflection:** unscored and read. Anything is fair.
-
----
-
-## 5 · Setup gotchas and common student errors
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| "My file is gone" next login | Saved to `C:\` (wiped) | Network home directory; say it again at step 6 |
-| License error storm at minute 15 | 40 simultaneous launches | Stagger by row; know the license-queue behavior |
-| Geometry will not import | The browser saved the STEP as `.txt`, or a download failed | Re-download; the file must start with `ISO-10303-21;` |
-| Table 6-1 stress about 0.05 MPa or about 50 000 MPa | Unit system changed (N versus mN, m versus mm) | Home → Units = Metric (mm, N, MPa) |
-| Probe 2 far off 18.8 MPa, and a bright line in the plot | Load or support applied to a geometric edge, not the 40 × 6 mm end face | Re-scope both to the end faces; the deflection lands off 0.400 mm at the same time |
-| Legend maximum reported in the graded rows | Read the Max annotation instead of Probe at the drawn points | The graded rows are probes at named points; the legend maximum belongs only in the diagnostic block |
-| "The maximum keeps changing, which one is right" | The restraint is singular; working as designed | The lesson, not a fault; answer with the refinement contrast |
-| Organization invite "not received" | Typed username wrong on A0 Part 1, or checked the wrong mailbox | <https://github.com/settings/organizations> is the reliable route; one TA owns invite troubleshooting and can invite and create a repository on the spot |
-| `@claude` comment did nothing in the room | The workflow credential was not in place until 3:10 pm on Sep 3 | Every failed ping was re-run afterwards; a new comment starting with `@claude` gets an answer |
-
----
-
-## 6 · Timing plan (50 min)
-
-| Time | Phase | TA focus |
-|---|---|---|
-| −10 | Station prep | Start file on the lab share; Canvas writeup submission open |
-| 0-3 | Lab policies | Writeup cadence, pairs, how writeups are graded |
-| 3-15 | GitHub setup for everyone | One TA on invite problems; every student leaves with the repository open, the results file committed, the start file downloaded |
-| 15-18 | Software launch and license check | Stagger by row |
-| 18-30 | Build the bracket model in pairs | STEP import help; watch for edge picks |
-| 30-43 | Solve, read, animate | Watch for legend-max quoting |
-| 43-47 | Teardown teams and the criteria sheet | Pre-seed groupings for stragglers |
-| 47-50 | Canvas writeup submission | Never skip |
-
-If running late, cut the step 18 refinement first, then shorten the team-formation talk; never cut the results-file commit or the Canvas submission.
-
----
-
-## 7 · Model submission
-
-Lab 1 has no written writeup, so the model of "what is expected" is a model results file plus model Canvas answers: [`lab-01-model-writeup.md`](lab-1-model-writeup.md).
+- **Point 2 reads about 0.019 MPa or about 19 000 MPa.** The unit system (newtons
+  against millinewtons, meters against millimeters); set Metric (mm, kg, N, s).
+- **Point 2 far from 18.8 MPa and a bright line in the plot.** The support or
+  the load is on an edge, not the end face; the deflection is off 0.4 mm too.
+- **Point 2 reads about 2.8 MPa and point 3 about 0.009 mm.** The load is in
+  the plate's plane, so the plate bends about its stiff axis.
+- **Point 1 reads about 11 MPa.** It was read on the side of the hole that
+  faces the support, where the stress is low. The Fall 2026 figure marked that
+  side by mistake; the redrawn figure marks the whole hole and leaves the place
+  to the decision.
+- **The plot's largest number copied into a point row, or the display scale
+  factor of the animation reported as the deflection.** The deflection is
+  about 0.43 mm; the scale factor only enlarges the picture.
+- **"My file is gone" at the next login.** It was saved to the lab machine's
+  local drive, which is wiped; save to the network home directory.
+- **The start file will not import.** The browser saved it as text; download
+  it again with the raw-file button.
