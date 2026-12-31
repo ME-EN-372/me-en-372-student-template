@@ -1,14 +1,13 @@
-# Lab Sheet: Failure-Plane Challenge: Chalk & Tootsie Roll Under Torsion and Bending
+# Failure planes: chalk and Tootsie Roll in torsion and bending
 
-**Course:** ME EN 372, Machine Design &nbsp;|&nbsp; **Lab #:** BDF-01 &nbsp;|&nbsp; **Version:** 1.0 (2026-07)
-**What this lab certifies:** you can compute the stresses in a part and its life under static and fatigue loads; and choose a static failure theory and defend the safety factor it gives.
-**Shigley sections:** [§3-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4) to [§3-14](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4) (stress transformation, Mohr's circle, torsion); [§5-1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/206[data-uuid-f4a6501ef42a4f0ea5081a5f8d81c9c3]!/4) to [§5-5](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4) (ductile yield criteria); [§5-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/220[data-uuid-9d503cb763314b82989f68b3fc9b0e5c]!/4) to [§5-11](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/226[data-uuid-69a26e135e2a405ebc278589a2e40d86]!/4/2[data-uuid-d66ca7131eeb45cb883a4fbdb3eb3a83]/8[data-uuid-735b3e816ce54b51840be4fd5cd55f37]/3:106[ail%2Cure]) (brittle failure, Coulomb-Mohr)
-**Duration:** 50 min long form (this sheet) or 15 min short demo form (Sections 5.1-5.2 + debrief only)
-**Group size:** 3 students &nbsp;|&nbsp; **Per-team materials cost:** ≈ \$1.20 (consumables only)
+Twist and bend sticks of chalk and pieces of Tootsie Roll until they break,
+and measure the angle of each break. Before anything breaks, you predict
+which way each crack will run. The step-by-step version of this activity is the
+[chalk and Tootsie Roll tutorial](../chalk-tootsie-failure/index.html).
 
-> *Companion handout to Activities 2.2 and 4.1 in `./hands-on-activities.md`. Runs as a failure-plane challenge: a committed class vote before testing, a measured fracture angle (not just an observation), reconciliation against real-metal fracture specimens or photos, and an individual exit question separating* failure plane *from* yield-criterion prediction*.*
-
-A public web version of this activity lives at <../chalk-tootsie-failure/>.
+**Shigley sections:** [§3-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4) to [§3-14](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4) (stress transformation, Mohr's circle, torsion); [§5-1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/206[data-uuid-f4a6501ef42a4f0ea5081a5f8d81c9c3]!/4) to [§5-5](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4) (ductile yield criteria); [§5-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/220[data-uuid-9d503cb763314b82989f68b3fc9b0e5c]!/4) to [§5-11](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/226[data-uuid-69a26e135e2a405ebc278589a2e40d86]!/4/2[data-uuid-d66ca7131eeb45cb883a4fbdb3eb3a83]/8[data-uuid-735b3e816ce54b51840be4fd5cd55f37]/3:106[ail%2Cure]) (brittle failure, Coulomb-Mohr)  
+**Time:** 50 minutes, or 15 minutes for the vote and the torsion tests (5.1 and 5.2) and the debrief  
+**Group:** 3 people &nbsp;|&nbsp; **Materials:** about \$1.20 per group
 
 **The demonstrations on video.** Answer each question before playing its clip.
 

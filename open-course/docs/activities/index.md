@@ -10,7 +10,7 @@ groups, and most take 15 to 50 minutes.
 | Activity | The question it answers | Taught in | Time | Tutorial |
 |---|---|---|---|---|
 | [Graham cracker bending](graham-cracker-bending-lab.md) | Does a cracker break at the same place under three-point and four-point bending? | Week 3, bending stress | 50 min | none |
-| [Failure planes: chalk and candy](chalk-tootsie-roll-failure-lab.md) | Which way does a twisted brittle stick break, and a twisted ductile one? | Week 7, failure theories | 15 or 50 min | [Chalk and candy](../chalk-tootsie-failure/index.html) |
+| [Failure planes: chalk and Tootsie Roll](chalk-tootsie-roll-failure-lab.md) | Which way does a twisted brittle stick break, and a twisted ductile one? | Week 7, failure theories | 15 or 50 min | [Chalk and Tootsie Roll](../chalk-tootsie-failure/index.html) |
 | [Paper-clip fatigue](paper-clip-fatigue-lab.md) | How does the bend angle change the number of bends a clip survives? | Week 8, fatigue | 25 or 50 min | [Paper clip](../paper-clip-fatigue/index.html) |
 | [Bolted-joint prediction](bolted-joint-clamping-lab.md) | How much clamping force does a tightening torque give, and how much does lubrication change it? | Weeks 11 and 12, bolted joints | 50 min | [Bolted joint](../bolted-joint-clamping/index.html) |
 | [Ruler buckling](ruler-buckling-lab.md) | How do the end conditions change the load a ruler carries before it buckles? | Week 14, columns | 15 or 50 min | [Ruler](../ruler-buckling/index.html) |
