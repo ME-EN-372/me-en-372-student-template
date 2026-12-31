@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L26 pre-class: reliability and statistics in design</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.slider-row{display:grid;grid-template-columns:150px 1fr 44px 40px;align-items:center;gap:10px;font-size:18px;margin-top:6px}
+.slider-row input{width:100%}
+.slider-row b{text-align:right;font-variant-numeric:tabular-nums}
+.readout{border:2px solid var(--violet);background:var(--pale-violet);border-radius:12px;padding:11px 15px}
+.readout p{font-size:19px;line-height:1.55}
+.readout b{font-variant-numeric:tabular-nums}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Reliability: strength and stress as distributions, not single numbers</h1>
+  <p class="sub">ME EN 372, Lecture 26, pre-class for Monday, November 2</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M20 160 H370" stroke="#14203f" stroke-width="3"/>
+    <path d="M20 159 C90 158 120 150 150 110 C175 75 185 30 205 30 C225 30 235 75 260 110 C290 150 320 158 370 159" fill="none" stroke="#166487" stroke-width="6"/>
+    <path d="M20 159 C60 158 90 155 110 146 L110 160 L20 160 Z" fill="#b84f32" opacity=".55"/>
+    <path d="M110 144 V160" stroke="#b84f32" stroke-width="3"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A stamped carabiner: the question">
+  <h2>Q: Load 100 carabiners stamped 30 kN to exactly 30 kN. How many break?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l26-deck-carabiner.png"
+        alt="A climbing carabiner with its strength rating stamped on the spine: 30 kilonewtons along the spine"></div>
+      <p class="credit">Photo: StromBer, <a href="https://commons.wikimedia.org/wiki/File:Karabiner_KG2250-700UIAA%26KN30-8-9.JPG">Karabiner KG2250-700UIAA&amp;KN30-8-9</a>, CC BY-SA 2.0 DE, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The stamp is the carabiner's rated strength when it is loaded along its spine, the long axis.</p></div>
+      <div class="q"><p><b>Q:</b> None, a few, or about half? Commit to a number before advancing.</p></div>
+      <div class="frag a"><p>It depends on what the 30 kN means, and the stamp alone does not say. The answer comes after the normal distribution, a few slides on.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Paper clips scatter">
+  <h2>Identical paper clips, bent identically, break anywhere from 8 to 25 cycles</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-counts-step1.png" alt="An empty axis of cycles to fracture, 0 to 30">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-counts-step2.png" alt="24 dots, one per clip, spread from 8 to 25 cycles">
+        <img class="frag" data-step="3" src="../../../assets/figures/l26-deck-counts-step3.png" alt="The 24 counts: the shortest life 8 cycles, the longest 25">
+      </div></div>
+      <p class="mini">Illustrative counts, like the class tally from Monday, October 19.</p>
+    </div>
+    <div class="col narrow">
+      <div class="media-card dark" style="flex:0 0 200px">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Chris Dauber, <a href="https://youtu.be/_j9it7pOLjE?t=54">Fatigue Failure of a Paperclip</a>, 0:54 to 1:09.</p>
+      <div class="q"><p><b>Q:</b> Was the experiment done carelessly?</p></div>
+      <div class="frag a" data-step="3"><p>No. Scatter is an intrinsic part of fatigue, not experimental error. Each clip breaks from its own worst flaw, a scratch or an inclusion, and no two clips have the same one.</p></div>
+      <p class="frag src" data-step="3">Scatter in material properties: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/76[data-uuid-1b7286ba3db04ca091e8d596900bda9c]!/4">Shigley Section 2-2, p. 46</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Plot the logarithm">
+  <h2>Plotted against log N, the same fatigue lives form a bell curve</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-loghist-step1.png" alt="Histogram of the 24 lives against N: bunched at the left with a long tail to the right">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-loghist-step2.png" alt="The same lives against log base 10 of N: nearly symmetric">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-loghist-step3.png" alt="A bell curve fits the log histogram; the same model is skewed when drawn against N">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Against which variable do fatigue lives form a recognizable bell curve?</p></div>
+      <div class="frag a" data-step="1"><p>The logarithm of cycles to failure, \(\log_{10} N\). Against \(N\) itself the data lean, with a long tail of lucky clips to the right.</p></div>
+      <div class="frag card" data-step="2"><p>Life is set by factors that multiply: a slightly rougher surface times a slightly larger flaw. A logarithm turns products into sums, and sums of many small effects come out normal. A life whose logarithm is normal is called log-normal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="The normal distribution">
+  <h2>A normal distribution is fixed by two numbers: its mean and its standard deviation</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-tail-step1.png" alt="The bell curve of log N for the clips, drawn against cycles on a log scale">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-tail-step2.png" alt="The median, 14 cycles, splits the area in half">
+        <img class="frag" data-step="3" src="../../../assets/figures/l26-deck-tail-step3.png" alt="The bell curve with its median, 14 cycles">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq">\(f(x) = \dfrac{1}{\hat\sigma\sqrt{2\pi}}\exp\left[-\dfrac{1}{2}\left(\dfrac{x-\mu}{\hat\sigma}\right)^2\right]\)</div>
+        <p class="gloss">\(f\): probability density. \(x\): the variable, here \(x = \log_{10} N\). \(\mu\): mean. \(\hat\sigma\): standard deviation.</p>
+      </div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(z = \dfrac{x - \mu}{\hat\sigma}\)</div>
+        <p class="gloss">\(z\): standard normal variable, how many standard deviations \(x\) sits from the mean. \(\Phi(z)\): the area to the left of \(z\), tabulated in Shigley Table A-10.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Shigley Section 1-12, p. 18</a></p>
+      </div>
+      <div class="frag card" data-step="2"><p>The clips: \(\mu = \log_{10} 14 = 1.146\) and \(\hat\sigma = 0.12\). Half the area lies left of the mean, so half the clips have failed by 14 cycles.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Reliability from the curve">
+  <h2>Reliability is the fraction still working: 90 percent of the clips survive 9.8 cycles</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-tail-step3.png" alt="The bell curve with the median, 14 cycles">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-tail-step4.png" alt="The left 10 percent of the area shaded: the clips failed by that count">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-tail-step5.png" alt="The line sits at 9.8 cycles: 10 percent failed, reliability 0.90">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> By what count have 10 percent of the clips failed?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(\Phi(z) = 0.10 \;\Rightarrow\; z = -1.282\)</div>
+        <div class="eq small">\(\log_{10} N = 1.146 - 1.282(0.12) = 0.992\)</div>
+      </div>
+      <div class="frag a" data-step="2"><p>\(N = 10^{0.992} = 9.8\) cycles. There the probability of failure is \(p_f = 0.10\).</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(R = 1 - p_f = 0.90\)</div>
+        <p class="gloss">\(R\): reliability, the probability a part is still working. \(p_f\): probability of failure.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Shigley Section 1-12, p. 18</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="The carabiner, answered">
+  <h2>If 30 kN is the mean strength, half break; three standard deviations below it, 1 in 741</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-rating-step1.png" alt="Strengths across a batch of carabiners: mean 33 kilonewtons, standard deviation 1 kilonewton">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-rating-step2.png" alt="Loaded to the mean strength, the left half of the batch breaks">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-rating-step3.png" alt="30 kilonewtons sits three standard deviations below the mean">
+        <img class="frag" data-step="3" src="../../../assets/figures/l26-deck-rating-step4.png" alt="0.135 percent of the batch is weaker than 30 kilonewtons, about 1 in 741">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Suppose a batch has mean strength \(\mu_S = 33\) kN and standard deviation \(\hat\sigma_S = 1\) kN.</p></div>
+      <div class="frag a" data-step="1"><p>If 30 kN were the mean, 50 of the 100 would break.</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(z = \dfrac{30 - 33}{1} = -3\)</div>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq">\(p_f = \Phi(-3) = 0.00135\)</div>
+        <p class="gloss">About 1 in 741: out of 100, almost certainly none.</p>
+      </div>
+      <div class="frag callout" data-step="3"><p>A rating means nothing until you know which point of the distribution it names.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="An S-N curve is a band">
+  <h2>Q: A curve drawn through the middle of this band: what fraction of specimens fail before it predicts?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: MaterialsScience2000, <a href="https://youtu.be/LhUclxBUV_E?t=600">Fatigue Test</a>, 10:00 to 10:10.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag a"><p>Half. A curve through the middle of the data is a 50 percent curve: half of all specimens are expected to fail before it predicts.</p></div>
+      <div class="frag card"><p>Of any S-N curve you did not fit yourself, ask which point of the band it is drawn through before you design with it.</p></div>
+      <p class="frag src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/248[data-uuid-ba00d66f046c4fd396ea5d4e7e85ebb5]!/4">Shigley Section 6-7, p. 314</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="The reliability factor">
+  <h2>Shigley's S-N curve is a 50 percent curve, and the reliability factor moves it to the reliability you choose</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-sn-step1.png" alt="The S-N curve of the Lecture 24 keyseat shaft, flattening at 204 megapascals">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-sn-step2.png" alt="A scatter band around the curve: half the specimens fall below it">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-sn-step3.png" alt="A second curve, lower, with the reliability factor 0.814">
+        <img class="frag" data-step="3" src="../../../assets/figures/l26-deck-sn-step4.png" alt="The endurance limit is 204 megapascals at 50 percent reliability and 166 at 99 percent">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Ask for 99 percent reliability. Does \(S_e\) go up or down?</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(k_e = 1 - 0.08\,z_a\)</div>
+        <div class="eq small">\(= 1 - 0.08(2.326) = 0.814\)</div>
+        <p class="gloss">\(k_e\): reliability factor, the Marin factor set to 1 so far. \(z_a\): standard normal variable for the reliability asked for. 0.08: the scatter in \(S_e\), about 8 percent of its mean.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/26[data-uuid-45fb686d6e2d4f3b844e1f8b4879e98e]/12[data-uuid-54a79d56c1a845f68671acb9e2d3e920]/2[data-uuid-dc081fbb4e134e5787cc39ec62731f62]/2[data-uuid-3e7ec3410249428abe10dcce65f4b99e]/2/2/4[data-uuid-cabbb6f3fb1546c389bbea13651608b8]">Shigley Section 6-9, Eq. (6-28) and Table 6-4, p. 329</a></p>
+      </div>
+      <div class="frag a" data-step="3"><p>Down. The reliability factor reduces the endurance limit, trading strength for better survival odds: 99 percent costs 18.6 percent of \(S_e\).</p></div>
+      <p class="frag mini" data-step="3">Table 6-4: 50%, 1.000; 90%, 0.897; 95%, 0.868; 99%, 0.814; 99.9%, 0.753.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="The keyseat at 99 percent">
+  <h2>At 99 percent reliability, the Lecture 24 keyseat margin falls from 1.51 to 1.30</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-goodman-step1.png" alt="Goodman line from 204 megapascals to 630 megapascals, with the keyseat stress point below it">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-goodman-step2.png" alt="A lower Goodman line using the 99 percent endurance limit">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-goodman-step3.png" alt="The two lines start at 204 and 166 megapascals and meet at 630">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Lecture 24's keyseat: \(\sigma_a' = 96.9\), \(\sigma_m' = 117.6\), \(S_e = 204\), \(S_{ut} = 630\), all in MPa.</p></div>
+      <div class="q"><p><b>Q:</b> Nothing about the shaft changes. Does the factor of safety?</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{\sigma_a'}{k_e S_e} + \dfrac{\sigma_m'}{S_{ut}} = \dfrac{96.9}{166} + \dfrac{117.6}{630}\)</div>
+        <div class="eq small">\(n_f = 1.30\), down from 1.51</div>
+        <p class="gloss">\(n_f\): fatigue factor of safety, modified Goodman. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, Eq. (6-41), p. 341</a></p>
+      </div>
+      <div class="frag a" data-step="2"><p>Yes: the question changed. 1.51 is the margin against the median strength, 1.30 against the strength 99 percent of parts exceed. Report the number with its basis.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Strength against stress">
+  <h2>Q: The mean strength is 1.33 times the mean stress. What fraction of parts fail?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-interference-step1.png" alt="Two bell curves: stress centered at 300 megapascals and strength at 400; their tails overlap">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-interference-step2.png" alt="The margin of safety, strength minus stress, is itself a bell curve centered at 100 megapascals">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-interference-step3.png" alt="Failure is a margin below zero: the left tail">
+        <img class="frag" data-step="3" src="../../../assets/figures/l26-deck-interference-step4.png" alt="The tail below zero is 2.3 percent of the area">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <p class="gloss">\(S\): strength, \(\mu_S = 400\), \(\hat\sigma_S = 40\). \(\sigma\): stress, \(\mu_\sigma = 300\), \(\hat\sigma_\sigma = 30\). All in MPa, both normal and independent.</p>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(m = S - \sigma,\quad \mu_m = 400 - 300 = 100\)</div>
+        <div class="eq small">\(\hat\sigma_m = \sqrt{\hat\sigma_S^2 + \hat\sigma_\sigma^2} = \sqrt{40^2 + 30^2} = 50\)</div>
+        <p class="gloss">\(m\): margin of safety. Standard deviations add as squares, not directly: 50, not 70.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(z = -\dfrac{\mu_m}{\hat\sigma_m} = -\dfrac{100}{50} = -2.00\)</div>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(R = 1 - \Phi(z) = 1 - 0.023 = 0.977\)</div>
+        <p class="gloss">2.3 percent of parts fail under one application of the load.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4">Shigley Section 1-13, p. 22</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Try it: move the spreads">
+  <h2>Keep both means, change the spreads: the factor of safety stays 1.33 while reliability moves</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain" style="flex-direction:column;align-items:stretch;padding:10px 18px">
+        <svg id="rel-svg" viewBox="0 0 700 330" style="width:100%;flex:1;min-height:0" aria-label="The margin of safety distribution with its failure tail shaded">
+          <line x1="40" y1="290" x2="680" y2="290" stroke="#14203f" stroke-width="1.5"/>
+          <line id="rel-zero" x1="0" y1="20" x2="0" y2="290" stroke="#b9bfcc" stroke-width="1.5"/>
+          <path id="rel-tail" fill="#b84f32" opacity=".5"/>
+          <path id="rel-curve" fill="none" stroke="#7252a6" stroke-width="4"/>
+        </svg>
+        <div class="slider-row"><span>\(\hat\sigma_S\), strength</span><input type="range" id="rel-ss" min="10" max="60" step="5" value="40"><b id="rel-ss-v">40</b> MPa</div>
+        <div class="slider-row"><span>\(\hat\sigma_\sigma\), stress</span><input type="range" id="rel-sg" min="10" max="60" step="5" value="30"><b id="rel-sg-v">30</b> MPa</div>
+        <p class="mini">Margin of safety \(m\) from \(-100\) to 300 MPa, drawn to its own peak. Gray line: \(m = 0\). Shaded: the failures.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="readout">
+        <p>\(\bar n = \mu_S/\mu_\sigma = 400/300 =\) <b>1.33</b></p>
+        <p>\(\hat\sigma_m =\) <b id="rel-sm">50.0</b> MPa, \(\;z =\) <b id="rel-z">&minus;2.00</b></p>
+        <p>\(R =\) <b id="rel-r">0.9772</b>: <b id="rel-ppm">22,750</b> failures per million</p>
+      </div>
+      <div class="q"><p><b>Q:</b> Halve both spreads, to 20 and 15 MPa. What happens to \(\bar n\), and to \(R\)?</p></div>
+      <div class="frag a"><p>\(\bar n\) stays 1.33. \(z\) goes to \(-4.00\) and \(R\) to 0.99997: 32 failures per million instead of 22,750.</p></div>
+      <div class="frag callout"><p>A factor of safety is a ratio of two means. Reliability keeps the spread of both strength and stress in view.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Design factor for a target">
+  <h2>Section 1-13 runs it backward: choose the reliability, and the spreads set the design factor</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-design-factor-step1.png" alt="The design factor needed rises with the number of standard deviations of margin, for coefficients of variation of 0.10">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-design-factor-step2.png" alt="Reliability 0.977 needs a design factor of 1.33; reliability 0.999 needs 1.58">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(z = -\dfrac{\bar n_d - 1}{\sqrt{\bar n_d^2 C_S^2 + C_\sigma^2}}\)</div>
+        <p class="gloss">The interference \(z\), divided through by \(\mu_\sigma\). \(\bar n_d = \mu_S/\mu_\sigma\): design factor. \(C_S = \hat\sigma_S/\mu_S\), \(C_\sigma = \hat\sigma_\sigma/\mu_\sigma\): coefficients of variation.</p>
+      </div>
+      <div class="eqblock">
+        <div class="eq small">\(\bar n_d = \dfrac{1 + \sqrt{1 - (1 - z^2C_S^2)(1 - z^2C_\sigma^2)}}{1 - z^2C_S^2}\)</div>
+        <p class="gloss">Squared and solved for \(\bar n_d\), a quadratic. \(z\): from the target \(R\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4/2[data-uuid-d0f909ba05b74bc6a2a05f7ab61bf227]/50[data-uuid-0e1d3391322143b39a7866d9bc614a3f]/6/6[data-uuid-ded841d07b2b403581cfaad2f8ad6e70]/2[data-uuid-e31086fb86ae4fa0bf5d0d309941633d]/2[data-uuid-bd19b02fb1ab402587ea60c24c8393e0]/2/2/4[data-uuid-3b1c176e64e74f6498207c2ffc3ff665]">Shigley Section 1-13, Eq. (1-12), p. 24</a>, normal strength and stress</p>
+      </div>
+      <div class="q"><p><b>Q:</b> The last example had \(C_S = 40/400\) and \(C_\sigma = 30/300\), both 0.10. What design factor does \(z = -2.00\) ask for?</p></div>
+      <div class="frag a" data-step="2"><p>1.33, the same ratio of means as before. For \(R = 0.999\), \(z = -3.09\) and \(\bar n_d = 1.58\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Lug studs in series">
+  <h2>Twenty lug studs, each 99.99 percent reliable, make a car only 99.80 percent reliable</h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card dark" style="flex:0 0 300px"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A car wheel held on by five lug nuts</div></div>
+      <p class="credit">Photo: juanster, <a href="https://commons.wikimedia.org/wiki/File:Lug-nuts.jpg">Lug-nuts</a>, CC BY 2.0, Wikimedia Commons.</p>
+      <div class="q"><p><b>Q:</b> Five studs a wheel, four wheels. Each stud has \(R = 0.9999\). What fraction of cars have a failed stud?</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(R = R_1 R_2 \cdots R_{20} = 0.9999^{20} = 0.9980\)</div>
+        <p class="gloss">About 2000 cars in a million. Every stud must hold, so each stud needs a far stricter target than the car. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Shigley Section 1-12, p. 18</a></p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-series-step1.png" alt="Empty axes: chance every stud holds against the number of studs">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-series-step2.png" alt="The chance every stud holds falls as studs are added">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-series-step3.png" alt="At 20 studs, 0.9980">
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Challenger: two estimates">
+  <h2>Challenger: Feynman found estimates of losing a Shuttle ranging from 1 in 100 to 1 in 100,000 per flight</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: Space Shuttle Challenger breaking apart after launch, January 28, 1986</div></div>
+      <p class="credit">Photo: NASA, Kennedy Space Center, <a href="https://commons.wikimedia.org/wiki/File:Challenger_explosion.jpg">Challenger explosion</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>"The estimates range from roughly 1 in 100 to 1 in 100,000. The higher figures come from the working engineers, and the very low figures from management."</p>
+        <p class="credit">Richard Feynman, <a href="https://history.nasa.gov/rogersrep/v2appf.htm">Rogers Commission report, Volume 2, Appendix F</a>, 1986.</p></div>
+      <div class="q"><p><b>Q:</b> Challenger flew the 25th Shuttle mission, on January 28, 1986. What chance of at least one loss by then does each estimate predict?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Challenger: the numbers">
+  <h2>Over 25 flights, the engineers' estimate predicts a 22 percent chance of a loss; management's, 0.025 percent</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l26-deck-challenger-step1.png" alt="Empty axes: chance of at least one loss against number of flights, with the 25th flight marked">
+        <img class="frag" data-step="1" src="../../../assets/figures/l26-deck-challenger-step2.png" alt="At 1 in 100 per flight the chance of a loss climbs steadily">
+        <img class="frag" data-step="2" src="../../../assets/figures/l26-deck-challenger-step3.png" alt="At 1 in 100,000 per flight it stays near zero">
+        <img class="frag" data-step="3" src="../../../assets/figures/l26-deck-challenger-step4.png" alt="At the 25th flight: 22 percent against 0.025 percent">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(1 - (1 - 0.01)^{25} = 0.22\)</div>
+        <p class="gloss">25 flights in series: every one must succeed.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(1 - (1 - 10^{-5})^{25} = 0.00025\)</div>
+      </div>
+      <div class="frag a" data-step="3"><p>The program flew 135 missions and lost two vehicles, about 1 in 68 per flight. The engineers were close; management's number had no test data behind it.</p></div>
+      <div class="frag callout" data-step="3"><p>A reliability figure needs a named population, a named load and failure mode, and data.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Sections 1-10 to 1-13 carry a design from a factor of safety to a reliability</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Uncertainty, and the design factor</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/52[data-uuid-aefbedd7724d4af6bf21436d467f1ff3]!/4/2[data-uuid-8f645dc9468743e5af2cb08a379aaacd]/8[data-uuid-b60b8505961042ca8ec652bd0a293f75]/12[data-uuid-cd489263ec754c2a8b22331137d2868e]/2[data-uuid-700b40426034497dbfdb32ce00568d81]">Section 1-10, p. 15</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4">Section 1-11, p. 15</a>, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4/2[data-uuid-0dabd0efadce4989ae1352cea7ce5059]/36[data-uuid-64e587e5880644ccb2d6660b4ba10d27]/2[data-uuid-e1027eef59454ef8a4a92bcdb1fc0a29]/1:9[e%201%2C%E2%80%931]">Example 1-1</a>.</div>
+      <div class="card violet reading"><b>Reliability, the normal distribution, parts in series</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4">Section 1-12, pp. 18 to 22</a>, with worked Examples 1-2 and 1-3.</div>
+      <div class="card amber reading"><b>Strength against stress: the margin of safety</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4">Section 1-13, pp. 22 to 24</a>, with worked Example 1-4.</div>
+      <div class="card reading"><b>Scatter in material properties</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/76[data-uuid-1b7286ba3db04ca091e8d596900bda9c]!/4">Section 2-2, p. 46</a>.</div>
+      <div class="card green reading"><b>The reliability factor \(k_e\)</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, p. 321</a>, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/26[data-uuid-45fb686d6e2d4f3b844e1f8b4879e98e]/12[data-uuid-54a79d56c1a845f68671acb9e2d3e920]/2[data-uuid-dc081fbb4e134e5787cc39ec62731f62]/2[data-uuid-3e7ec3410249428abe10dcce65f4b99e]/2/2/4[data-uuid-cabbb6f3fb1546c389bbea13651608b8]">Eq. (6-28) and Table 6-4, p. 329</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Name the distribution, then the point on it</h1>
+  <div style="display:flex;gap:13px;margin-top:22px;max-width:1180px">
+    <div class="card blue" style="flex:1">
+      <div class="eq">\(z = \dfrac{x - \mu}{\hat\sigma},\quad R = 1 - p_f\)</div>
+      <p class="mini">\(z\): standard deviations from the mean \(\mu\). \(R\): reliability. \(p_f\): probability of failure.</p>
+    </div>
+    <div class="card violet" style="flex:1">
+      <div class="eq">\(z = -\dfrac{\mu_S - \mu_\sigma}{\sqrt{\hat\sigma_S^2 + \hat\sigma_\sigma^2}}\)</div>
+      <p class="mini">Normal strength \(S\) against normal stress \(\sigma\): \(R = 1 - \Phi(z)\).</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:13px;margin-top:13px;max-width:1180px">
+    <div class="card amber" style="flex:1">
+      <div class="eq">\(k_e = 1 - 0.08\,z_a\)</div>
+      <p class="mini">Reliability factor, Table 6-4: 0.814 at 99 percent.</p>
+    </div>
+    <div class="card green" style="flex:1">
+      <div class="eq">\(R = R_1 R_2 \cdots R_n\)</div>
+      <p class="mini">Parts in series: all must hold.</p>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="eq">\(\bar n = \mu_S/\mu_\sigma\)</div>
+      <p class="mini">A ratio of two means. It says nothing about the spreads.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">For the Week 10 check-in, read this before Monday, November 2 at noon.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+(function(){
+  // The margin-of-safety activity: means fixed at 400 and 300 MPa, the two
+  // spreads from the sliders; everything shown is computed here.
+  var ss=document.getElementById("rel-ss"),sg=document.getElementById("rel-sg");
+  if(!ss)return;
+  function erf(x){var t=1/(1+0.3275911*Math.abs(x));var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y;}
+  function Phi(z){return 0.5*(1+erf(z/Math.SQRT2));}
+  var X0=40,X1=680,Y0=290,H=260,M0=-100,M1=300;
+  function px(m){return X0+(m-M0)/(M1-M0)*(X1-X0);}
+  function update(){
+    var a=+ss.value,b=+sg.value,sm=Math.sqrt(a*a+b*b),mu=100,z=-mu/sm,R=1-Phi(z);
+    document.getElementById("rel-ss-v").textContent=a;
+    document.getElementById("rel-sg-v").textContent=b;
+    document.getElementById("rel-sm").textContent=sm.toFixed(1);
+    document.getElementById("rel-z").textContent=(z<0?"\u2212":"")+Math.abs(z).toFixed(2);
+    document.getElementById("rel-r").textContent=R.toFixed(R>0.9999?6:4);
+    document.getElementById("rel-ppm").textContent=Math.round(1e6*(1-R)).toLocaleString("en-US");
+    var peak=1/(sm*Math.sqrt(2*Math.PI)); // each curve fills the height; a vertical scale leaves the tail fraction unchanged
+    var d="",tail="M"+px(M0)+" "+Y0;
+    for(var i=0;i<=200;i++){var m=M0+(M1-M0)*i/200;
+      var f=Math.exp(-0.5*Math.pow((m-mu)/sm,2))/(sm*Math.sqrt(2*Math.PI));
+      var y=Math.max(8,Y0-H*f/peak);d+=(i?"L":"M")+px(m).toFixed(1)+" "+y.toFixed(1);
+      if(m<=0)tail+=" L"+px(m).toFixed(1)+" "+y.toFixed(1);}
+    var f0=Math.exp(-0.5*Math.pow(mu/sm,2))/(sm*Math.sqrt(2*Math.PI));
+    tail+=" L"+px(0)+" "+Math.max(8,Y0-H*f0/peak).toFixed(1)+" L"+px(0)+" "+Y0+" Z";
+    document.getElementById("rel-curve").setAttribute("d",d);
+    document.getElementById("rel-tail").setAttribute("d",tail);
+    var zl=document.getElementById("rel-zero");zl.setAttribute("x1",px(0));zl.setAttribute("x2",px(0));
+  }
+  ss.addEventListener("input",update);sg.addEventListener("input",update);
+  // arrow keys on a focused slider move the slider, not the deck
+  [ss,sg].forEach(function(el){el.addEventListener("keydown",function(e){e.stopPropagation();});});
+  update();
+})();
+</script>
+</body>
+</html>
