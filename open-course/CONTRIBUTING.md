@@ -1,15 +1,30 @@
 # Contributing to the open course
 
-This applies to people and to AI agent runs alike. Read it, [STYLE.md](STYLE.md),
-[REVISION-GOALS.md](REVISION-GOALS.md) and the model week
-([`docs/weeks/week-02/`](docs/weeks/week-02/index.md), with its
-[PATTERN.md](PATTERN.md)) before changing a page.
+Corrections and improvements are welcome from anyone: an instructor adapting
+the course, a student who found an error, or an AI agent run working for the
+course staff. The same rules apply to all of them.
+
+## Report a problem or ask a question
+
+Open an issue on the
+[repository](https://github.com/ME-EN-372/me-en-372-student-template/issues)
+with the page's address and what is wrong, or with your question about using
+or adapting the course. Everything in an issue is public, so leave out
+student names, grades and anything else from the list at the end of this
+page.
+
+## Before you change a page
+
+Read [STYLE.md](STYLE.md), [REVISION-GOALS.md](REVISION-GOALS.md) and the
+model week ([`docs/weeks/week-02/`](docs/weeks/week-02/index.md), with its
+[PATTERN.md](PATTERN.md)).
 
 ## How a change gets in
 
 1. Branch from `open-course` (never from `main`, which is the student
    template). Name the branch after the work, for example
-   `revise/weeks-03-05`.
+   `revise/weeks-03-05`. From outside the course team, fork the repository
+   with all its branches first.
 2. Change only the files your task names. Two pull requests never edit the
    same file; if you need a change in a file someone else owns, say so in your
    pull request instead.
@@ -41,14 +56,16 @@ Each fact is written in one place. Everything else links to it.
 
 The ledger has one row per page a reader can open (MkDocs pages,
 presentations, tutorial pages). It is split into one CSV file per area so that
-two pull requests revising different areas never edit the same file:
+two pull requests revising different areas never edit the same file. The
+checker decides the file from the page's path:
 
 | Pages | Ledger file |
 |---|---|
-| `docs/weeks/week-NN/**` | `ledger/week-NN.csv` |
-| `docs/labs/**` and the `gitbuilding/lab-NN-*` tutorials | `ledger/labs.csv` |
+| A week's lab pages: `docs/weeks/week-NN/lab-*.md` and `docs/weeks/week-NN/lab/` | `ledger/lab-NN.csv`, NN being the week's number |
+| The rest of `docs/weeks/week-NN/` | `ledger/week-NN.csv` |
+| A lab's tutorial, `gitbuilding/lab-NN-*/` | `ledger/lab-NN.csv`, NN being the lab's number |
 | The other `gitbuilding/` tutorials | `ledger/tutorials.csv` |
-| Any other folder under `docs/`, such as `docs/course/` | `ledger/course.csv`, named after the folder |
+| Any other folder under `docs/`, such as `docs/course/`, `docs/labs/` or the "By week" page `docs/weeks/index.md` | The file named after the folder: `ledger/course.csv`, `ledger/labs.csv`, `ledger/weeks.csv` |
 | Pages directly in `docs/` | `ledger/site.csv` |
 
 A new page needs a new row in its area's file; the checker reports a page
