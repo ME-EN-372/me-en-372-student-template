@@ -24,6 +24,7 @@ AMBER = (184, 79, 50)  # the presentations' --amber
 PHOTOS = [
     ("l39-deck-crank-fracture-photo.jpg", "Pedalarm_Bruch.jpg", "CC BY-SA 3.0", None),
     ("l40-deck-sarj-diagram.jpg", "SARJ_with_callouts.jpg", "public domain", None),
+    ("l40-deck-sts126-spacewalk-photo.jpg", "STS-126_EVA2_02.jpg", "public domain", None),
 ]
 
 
