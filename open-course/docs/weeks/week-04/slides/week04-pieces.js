@@ -380,9 +380,14 @@ Deck.piece("week04-l9-point", function (api) {
   var status = el("p", { "class": "fb", "aria-live": "polite" });
   [pickBox, steps, status, count].forEach(function (n) { ctl.appendChild(n); });
   var Q, wasNarrow = null;
-  // A phone in page view gets the narrow drawings; a turn of the phone redraws.
+  // A phone in page view gets the narrow drawings. The figure's width can
+  // change after the piece starts (the page settling on a phone's width, a
+  // turn of the phone), so watch it and redraw, a frame later, when the
+  // choice changes.
   function narrow() { return !!(api.pages() && fig.clientWidth && fig.clientWidth < 520); }
-  addEventListener("resize", function () { if (Q && narrow() !== wasNarrow) refresh(); });
+  function rewatch() { requestAnimationFrame(function () { if (Q && narrow() !== wasNarrow) refresh(); }); }
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(rewatch).observe(fig);
+  else addEventListener("resize", rewatch);
 
   function axialWord() { return Q.Fa > 0 ? "tension" : "compression"; }
   function hints(k, e) {
