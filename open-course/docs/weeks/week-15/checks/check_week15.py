@@ -321,6 +321,10 @@ check("D40 current ratio as percent", D40, "drew 30 percent more current than it
 check("D40 alt current ratio", D40, "The starboard joint drew about 1.3 times as much", 1.3, 1 + 30 / 100, 1)
 check("D40 fourth of L39's five questions", D39, '<span class="n">4</span><div><p><b>Inside the tolerance you declared, and explained?', 4, 4, 0)
 
+# ------------------------------------------ interactive pieces (slides/week15-pieces.js)
+import check_week15_pieces
+check_week15_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w_ = max(len(r[0]) for r in rows)
 print(f"{'check':<{w_}}  {'where':<46} {'written':>10} {'computed':>12}  result")
