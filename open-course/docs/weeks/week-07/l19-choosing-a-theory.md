@@ -124,7 +124,7 @@ hole, and the tension is a steady load.
 
 **Sanity check.** The steel's $S_y$ and the iron's $S_{ut}$ are close, 260
 and 214 MPa, yet the margins differ by a factor of 2.7: most of the gap is
-$K_t$, which counts in the brittle part only.
+$K_t$, which this example applies to the iron bar only.
 
 ## Example 2: sizing the shaft of a hand winch
 
