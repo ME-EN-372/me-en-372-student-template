@@ -4,12 +4,8 @@
 # line once its link is fixed. Each line: the page on the built site, the link
 # as written in that page (both may use * and ?), then the reason.
 
-course/course-schedule.html ../schedule-thumbs/*  The thumbnails are drawn from the deck specs in scripts/ppt/, not in this repository; docs/course/ is being revised in #22.
 weeks/week-01/start-here.html ../../assessments/figures/teardown-example-elements-labeled.png  The figure is in docs/project/figures/, so the path needs ../../project/figures/; Week 1 is being revised in #19.
 weeks/week-07/lectures/index.html ../../../lab-07-combined-loading/  No tutorial has this name; Week 7 is being revised in #27.
-lab-01-fea-onboarding/05-teardown-teams-then-wrap-up.html ../handouts/product-selection-criteria-sheet.pdf  build_site.py copies it from lab-sheets/handouts/, which is not in this repository.
-lab-11-pressure-vessel-press-fit/index.html 02-stage-b-part-1-the-two-graded-models.html  No page has this name; Lab 11 is being revised in #21.
-lab-03-shear-versus-bending/index.html missing  A site-absolute link GitBuilding cannot follow; Lab 3 is being revised in #21.
 lab-09-analysis-studio/index.html missing  A site-absolute link GitBuilding cannot follow; Lab 9 is being revised in #24.
 lab-10-fea-studio/index.html missing  A site-absolute link GitBuilding cannot follow; Lab 10 is being revised in #24.
 lab-14-showcase-fea-wrap/index.html missing  A site-absolute link GitBuilding cannot follow; Lab 14 is being revised in #24.

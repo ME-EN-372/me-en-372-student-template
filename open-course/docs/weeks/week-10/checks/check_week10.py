@@ -719,6 +719,11 @@ check("D28 vacuum tank hoop (MPa)", D28, r"= -\dfrac{0.101(1506)}{11} = -13.8\ \
       -0.101 * 1506 / 11, 1)
 check("D28 vacuum tank r/t", D28, r"At \(r/t \approx 137\)", 137, 1506 / 11, 0)
 
+# ---------------------------------------------- interactive pieces (checks/check_week10_pieces.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_week10_pieces  # noqa: E402
+check_week10_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<38} {'written':>10} {'computed':>12}  result")
