@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3 pre-class: internal loads, shear and moment diagrams</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+.widget{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#fff}
+.widget{justify-content:center}
+.plotbox{position:relative;width:100%;aspect-ratio:640/262;flex:none}
+.plotbox svg{position:absolute;inset:0;width:100%;height:100%}
+.plotbox .mlab{position:absolute;left:10%;top:56%;font-size:17px;color:#14203f;line-height:1}
+.sliderrow{display:flex;align-items:center;gap:14px;font-size:19px}
+.sliderrow input[type=range]{flex:1;accent-color:#7252a6;height:26px}
+.sliderrow output{font-size:20px;font-weight:700;min-width:3em;font-variant-numeric:tabular-nums}
+.readout{font-size:19px;line-height:1.35;min-height:2.7em}
+.checks{list-style:none;display:flex;flex-direction:column;gap:6px}
+.checks li{font-size:17px;line-height:1.3}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Internal loads: the shear force and bending moment at every cut, and where they are largest</h1>
+  <p class="sub">ME EN 372, Lecture 3, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M30 40 H330" stroke="#14203f" stroke-width="7"/>
+    <path d="M30 44 L18 64 H42 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M250 44 L238 64 H262 Z" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M330 8 V33" stroke="#b84f32" stroke-width="4"/><path d="M322 24 L330 37 L338 24" fill="#b84f32"/>
+    <path d="M30 110 H350" stroke="#b9bfcc" stroke-width="2"/>
+    <path d="M30 110 Q90 92 150 112 T250 170 L330 110" fill="none" stroke="#b84f32" stroke-width="4"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Kansas City, 1981: the question">
+  <h2>Q: One rod detail changed between the drawings and the building. What did it do to the load on a connection?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: ABC News 20/20, July 1981, via postingoldtapes, <a href="https://youtu.be/gKojuChxNt8?t=44">1981 news report on the Hyatt Regency disaster</a>, 0:44 to 1:11.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Kansas City, July 17, 1981. In the Hyatt Regency atrium the fourth-floor walkway hung from the roof on steel rods, and the second-floor walkway hung below it. Both fell: 111 people were killed, and two of the injured died later.</p>
+        <p class="src">National Bureau of Standards, Building Science Series 143 (1982), p. 1, <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf">report</a>.</p></div>
+      <div class="q"><p><b>Q:</b> The drawings showed one long rod through both walkways; the building got two shorter rods. The load on the fourth-floor connection: unchanged, half again as large, or double? Pick one. The Hyatt Regency free body later in this deck answers it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="The idea: the critical section">
+  <h2>The section where the bending moment is largest is where a part is checked and sized first</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l3-deck-countershaft-cad.png"
+        alt="CAD model of a countershaft on two pillow-block bearings, A and B, carrying two V-belt pulleys whose belts run straight down"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Cut a loaded part anywhere and keep one piece. To hold that piece in equilibrium, the cut face carries a <b>shear force</b> \(V\) and a <b>bending moment</b> \(M\), plus an axial force.</p></div>
+      <div class="card"><p>Plotted along the part, \(V(x)\) and \(M(x)\) are the <b>shear and moment diagrams</b>. Stress grows with \(M\), so the section with the largest \(|M|\), the <b>critical section</b>, is where the part is sized.</p></div>
+      <div class="q"><p><b>Q:</b> This countershaft carries two belt pulleys between its bearings. Is the moment largest at a bearing, at a pulley, or midway between the pulleys?</p></div>
+      <div class="frag a" data-step="1"><p>At a pulley. A bearing acts as a simple support and carries no moment, and between point forces \(M\) changes linearly, so its extremes sit at the forces. The countershaft slides later in this deck find which pulley.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Supports and reactions">
+  <h2>A support supplies one reaction for each motion it prevents</h2>
+  <div class="body" style="flex-direction:column;gap:14px">
+    <div class="media-card plain"><div class="build">
+      <img src="../../../assets/figures/l3-deck-supports-step1.png" alt="A roller, a pin and a fixed support, each holding the end of a beam; the roller's single upward reaction is drawn">
+      <img class="frag" data-step="1" src="../../../assets/figures/l3-deck-supports-step2.png" alt="The pin's two reactions, a horizontal and a vertical force">
+      <img class="frag" data-step="2" src="../../../assets/figures/l3-deck-supports-step3.png" alt="The fixed support's three reactions: two forces and a moment">
+    </div></div>
+    <div style="display:flex;gap:16px;flex:0 0 auto;align-items:flex-start">
+      <div class="eqblock" style="flex:1.15">
+        <div class="eq">\(\sum \mathbf{F} = 0, \quad \sum \mathbf{M} = 0\)</div>
+        <p class="gloss">Equilibrium of the whole part, or of any piece cut from it. In a plane: \(\sum F_x = 0\), \(\sum F_y = 0\) and \(\sum M = 0\), three equations.</p>
+        <p class="src">Shigley Eqs. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4/2[data-uuid-b0635ca69905464b94788dd809d7cc5d]/10[data-uuid-d3444aa5fc5a4e85b89bff61d86affbc]/2[data-uuid-b2036881bbce4ebabb52d1c3402094aa]/2[data-uuid-08939917c46948f581371181179ed700]/2/2/4[data-uuid-16e7dc8dd38043888866ac307e4919c1]">(3-1)</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4/2[data-uuid-b0635ca69905464b94788dd809d7cc5d]/10[data-uuid-d3444aa5fc5a4e85b89bff61d86affbc]/2[data-uuid-b2036881bbce4ebabb52d1c3402094aa]/2[data-uuid-08939917c46948f581371181179ed700]/2/4/4[data-uuid-8b3ad7f192f64102a07a7e8634678dbd]">(3-2)</a>, Section 3-1, p. 92</p>
+      </div>
+      <div class="q" style="flex:0.8"><p><b>Q:</b> A roller stops one motion and supplies one force. What does a pin supply?</p></div>
+      <div class="frag a" data-step="1" style="flex:1"><p>Two force components, \(R_x\) and \(R_y\), and no moment: a pin stops the end from moving in any direction but lets it turn.</p></div>
+      <div class="frag card" data-step="2" style="flex:0.85"><p>A fixed support also stops the end from turning, so it adds a moment \(M\): three reactions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Cut: V and M">
+  <h2>Cut a loaded beam anywhere: the cut face carries a shear force \(V\) and a bending moment \(M\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: The Efficient Engineer, <a href="https://youtu.be/C-FEVzI8oe8?t=74">Understanding Shear Force and Bending Moment Diagrams</a>, 1:14 to 1:42.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Cut the beam at \(x\), keep one piece, and apply equilibrium to it. The forces spread over the cut face add up to two resultants:</p>
+        <p class="gloss">\(V\): shear force, the resultant of the internal forces across the beam. \(M\): bending moment, the resultant moment of the internal forces along it.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Shigley Section 3-2, p. 94</a></p></div>
+      <div class="frag card violet"><p>The shear-force and bending-moment diagrams plot \(V\) and \(M\) against \(x\). They show where along the member \(V\) and \(M\) are largest: the critical section.</p></div>
+      <p class="frag mini">Loads in more than one plane add an axial force, a second shear force, a torque and a second bending moment: up to six resultants at a cut.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Sign convention">
+  <h2>Positive shear turns an element clockwise, and positive bending moment sags the beam</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l3-deck-signs-step1.png" alt="A beam cut into a left and a right piece; positive V points down on the left piece's cut face and up on the right piece's">
+        <img class="frag" data-step="1" src="../../../assets/figures/l3-deck-signs-step2.png" alt="Positive M turns counterclockwise on the left piece's cut face and clockwise on the right piece's">
+        <img class="frag" data-step="2" src="../../../assets/figures/l3-deck-signs-step3.png" alt="A sagging beam, M positive, top in compression and bottom in tension; a hogging beam, M negative, top in tension and bottom in compression">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Both cut faces carry the same \(V\) and \(M\), acting opposite ways, as Shigley's Figure 3-3 draws them. A slice cut out between two such faces has \(V\) up on its left face and down on its right: a clockwise turn.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/36[data-uuid-290236abb4fb452fad2e861a94a32512]/4/2[data-uuid-25b57905bbd143b3831680682ea08608]/2[data-uuid-e7625a3206674e99a6b01d4e2e449475]/4/1:13[nti%2Con%20]">Shigley Figure 3-3</a>, Section 3-2, p. 96</p></div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> Over a support a beam curves like a hill. Is \(M\) there positive or negative, and which fibers are in tension?</p></div>
+      <div class="frag a" data-step="2"><p>Negative: the beam hogs, and the top fibers are in tension.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Two differential relations">
+  <h2>Equilibrium of a thin slice ties the load, the shear force and the bending moment together</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 560px">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l3-deck-element-step1.png" alt="A slice of beam dx long with a distributed load q per unit length acting upward on it">
+        <img class="frag" data-step="1" src="../../../assets/figures/l3-deck-element-step2.png" alt="Shear force V up on the left face and V plus dV down on the right face">
+        <img class="frag" data-step="2" src="../../../assets/figures/l3-deck-element-step3.png" alt="Bending moment M clockwise on the left face and M plus dM counterclockwise on the right face">
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">\(\sum F_y = 0\):</p>
+        <div class="eq small">\(V + q\,dx - (V + dV) = 0 \;\Rightarrow\; q = \dfrac{dV}{dx}\)</div>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/20[data-uuid-dbb00178003749e0ae2284a6f37166de]/2[data-uuid-ac8178012aa84c72b01dd9a00c693476]/2[data-uuid-566336259edc4268a7326715054f05fc]/2/2/4[data-uuid-d5364d0a47444df5aec1d7a4a7d4b1b9]">Eq. (3-3)</a>, Section 3-2, p. 96</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <p class="lead">\(\sum M = 0\) about the right face, counterclockwise positive:</p>
+        <div class="eq small">\(-M + (M + dM) - V\,dx - q\,dx\,\dfrac{dx}{2} = 0\)</div>
+        <p class="lead">Drop the \(dx^2\) term, which vanishes faster than the rest:</p>
+        <div class="eq small">\(V = \dfrac{dM}{dx}\)</div>
+        <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/20[data-uuid-dbb00178003749e0ae2284a6f37166de]/2[data-uuid-ac8178012aa84c72b01dd9a00c693476]/2[data-uuid-566336259edc4268a7326715054f05fc]/2/6/4[data-uuid-443826a5d98b405f8e5a711e73399466]">Eq. (3-4)</a>, Section 3-2, p. 96</p>
+      </div>
+      <div class="frag card violet" data-step="3"><p>Shigley's \(q\) is positive upward. A downward load of intensity \(w\) has \(q = -w\), so \(\dfrac{dV}{dx} = -w\) and \(\dfrac{dM}{dx} = V\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Areas under the curves">
+  <h2>Integrated, the change in \(V\) is the area under the load, and the change in \(M\) the area under \(V\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: The Efficient Engineer, <a href="https://youtu.be/C-FEVzI8oe8?t=572">Understanding Shear Force and Bending Moment Diagrams</a>, 9:32 to 10:18.</p>
+    </div>
+    <div class="col narrow">
+      <div class="eqblock">
+        <div class="eq small">\(V_B - V_A = \displaystyle\int_{x_A}^{x_B} q\,dx\)</div>
+        <div class="eq small">\(M_B - M_A = \displaystyle\int_{x_A}^{x_B} V\,dx\)</div>
+        <p class="gloss">\(A\), \(B\): any two sections, at \(x_A\) and \(x_B\), with no point force or couple between them.</p>
+        <p class="src">Shigley Eqs. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/24[data-uuid-14e9811623064029b34a260928fe2a3e]/2[data-uuid-54589b23fd6247178041d3b2290f3498]/2[data-uuid-9bab5f5f61a9401697e7da59caa77b50]/2/2/4[data-uuid-d917b98f65364ea79478adb1bdec6444]">(3-5)</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/24[data-uuid-14e9811623064029b34a260928fe2a3e]/2[data-uuid-54589b23fd6247178041d3b2290f3498]/2[data-uuid-9bab5f5f61a9401697e7da59caa77b50]/2/6/4[data-uuid-14b1948f43f74b0792ab574fe443beb6]">(3-6)</a>, Section 3-2, p. 96</p>
+      </div>
+      <p class="mini">The clip writes the load as \(w\), positive downward, so its first relation reads \(dV/dx = -w\).</p>
+      <div class="q"><p><b>Q:</b> From \(x = 1\) m to \(x = 3\) m a beam carries a constant \(V = +5\) kN. How much does \(M\) change?</p></div>
+      <div class="frag a"><p>\(+10\ \text{kN}\cdot\text{m}\): the area under \(V\), \(5(3 - 1)\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Four shapes">
+  <h2>Each kind of load leaves its own mark: a sloped \(V\), a flat \(V\), a step in \(V\) or a step in \(M\)</h2>
+  <div class="body" style="flex-direction:column;gap:12px">
+    <div class="media-card plain"><div class="build">
+      <img src="../../../assets/figures/l3-deck-shapes-step1.png" alt="Uniform load: V a sloped line, M a parabola">
+      <img class="frag" data-step="1" src="../../../assets/figures/l3-deck-shapes-step2.png" alt="No load: V constant, M a straight line">
+      <img class="frag" data-step="2" src="../../../assets/figures/l3-deck-shapes-step3.png" alt="A point force: V steps down, M has a corner">
+      <img class="frag" data-step="3" src="../../../assets/figures/l3-deck-shapes-step4.png" alt="A clockwise couple: V unchanged, M steps up">
+    </div></div>
+    <div style="display:flex;gap:16px;flex:0 0 auto;align-items:flex-start">
+      <ul class="checks" style="flex:1.2">
+        <li><b>Uniform load:</b> \(V\) a straight line of slope \(q\); \(M\) a parabola.</li>
+        <li class="frag" data-step="1"><b>No load:</b> \(V\) constant; \(M\) a straight line.</li>
+        <li class="frag" data-step="2"><b>Point force:</b> \(V\) steps by the force, the way the force points; \(M\) turns a corner.</li>
+      </ul>
+      <div class="frag q" data-step="2" style="flex:0.8"><p><b>Q:</b> Does a couple applied at a point make \(V\) jump?</p></div>
+      <div class="frag a" data-step="3" style="flex:1"><p>No. A couple has no net force, so \(V\) is unchanged; \(M\) steps instead, upward for a clockwise couple.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Shigley Section 3-2, p. 94</a></p></div>
+      <div class="frag card violet" data-step="3" style="flex:1"><p>\(M\) peaks where \(V\) crosses zero, since there \(dM/dx = V = 0\). Check the steps, the supports and the ends too.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="A shelf bracket: the question">
+  <h2>Q: A shelf bracket carries a load at its tip. Does it bend hardest at the wall, at mid-span or at the tip?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 560px;gap:6px">
+      <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A stainless steel shelf support: a straight arm screwed to the wall through a plate at one end, free at the other, with no brace underneath</div>
+      <p class="credit">Photo: Fructibus, <a href="https://commons.wikimedia.org/wiki/File:Stainless_steel_shelf_support_2017_-_A.jpg">Stainless steel shelf support 2017 - A</a>, CC0, Wikimedia Commons.</p>
+    </div>
+    <div class="col">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l3-deck-bracket-model.png"
+        alt="The bracket arm as a cantilever from the wall, 250 millimeters long, with 200 newtons at the tip; A at the wall, B at mid-span, C at the tip"></div>
+      <div class="card"><p>The arm is screwed to the wall at one end and free at the other, with no brace under it: a cantilever. Model it as a beam fixed at the wall with the shelf's load at the tip.</p></div>
+      <div class="q"><p><b>Q:</b> \(F = 200\ \text{N}\) is about 20 kg of books. Pick A, B or C, and guess how many times harder the worst section works than mid-span.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="The bracket's V and M">
+  <h2>The bracket bends hardest at the wall, where the moment is twice the mid-span value</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l3-deck-bracket-vm-step1.png" alt="The bracket cut at x; the tip piece carries V and M on its cut face and F at the tip; empty axes for V and M">
+        <img class="frag" data-step="1" src="../../../assets/figures/l3-deck-bracket-vm-step2.png" alt="The shear diagram: 200 newtons at every cut">
+        <img class="frag" data-step="2" src="../../../assets/figures/l3-deck-bracket-vm-step3.png" alt="The moment diagram: a straight line from minus 50 newton meters at the wall to zero at the tip">
+        <img class="frag" data-step="3" src="../../../assets/figures/l3-deck-bracket-vm-step4.png" alt="Minus 50 newton meters at the wall and minus 25 at mid-span">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <p class="lead">The tip piece, with \(V\) and \(M\) drawn positive:</p>
+        <div class="eq small">\(\sum F_y = 0:\ V - F = 0\)</div>
+        <div class="eq small">\(V = F = 200\ \text{N}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sum M_{\text{cut}} = 0:\ M + F(l - x) = 0\)</div>
+        <div class="eq small">\(M = -F(l - x)\)</div>
+        <p class="gloss">Moments about the cut, clockwise positive. \(x\): distance from the wall. \(l = 250\ \text{mm}\): the arm's length. \(F\): the tip load.</p>
+      </div>
+      <div class="frag a" data-step="3"><p>A, the wall: \(M = -200(0.250) = -50\ \text{N}\cdot\text{m}\), twice the \(-25\ \text{N}\cdot\text{m}\) at mid-span. The tip carries no moment. Negative: the arm hogs, so the top fibers at the wall are in tension.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="A countershaft: work it">
+  <h2>Q: Where along this countershaft is the bending moment largest, and how large is it?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l3-deck-countershaft-cad.png"
+        alt="CAD model of the countershaft: bearing A, pulley 1, pulley 2 and bearing B from left to right, with both belts running down"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Bearings A and B are 400 mm apart and act as a pin and a roller. Pulley 1, 100 mm from A, is pulled down 1.8 kN by its belt. Pulley 2, 300 mm from A, is pulled down 1.2 kN. The weights are small and neglected.</p></div>
+      <div class="q"><p><b>Q:</b> Sketch \(V\) and \(M\) on paper. Where is \(|M|\) largest, and how large is it?</p></div>
+      <p class="mini">If your \(M\) does not return to zero at B, redo the reactions before going on.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Its reactions, V and M">
+  <h2>The moment peaks at 165 N·m under pulley 1, where the shear changes sign</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l3-deck-countershaft-vm.png"
+        alt="Loading diagram with 1.8 and 1.2 kN down at 0.1 and 0.3 m and reactions 1.65 and 1.35 kN; shear 1.65, then -0.15, then -1.35 kN; moment rising to 165 N·m at 0.1 m, 135 N·m at 0.3 m, zero at B"></div>
+      <p class="credit">Course figure, make_diagrams.py, drawn to Shigley's sign convention.</p>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sum M_A = 0:\ R_B(0.4) - 1.8(0.1) - 1.2(0.3) = 0\)</div>
+        <p class="gloss">\(R_B = 1.35\) kN, and then \(\sum F_y = 0\) gives \(R_A = 1.65\) kN. Forces in kN, distances in m.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(V = 1.65,\ -0.15,\ -1.35\ \text{kN}\)</div>
+        <p class="gloss">\(q = 0\) between the forces, so \(V\) is flat on each span and steps down by each belt pull.</p>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(M_1 = (1.65\ \text{kN})(0.1\ \text{m}) = 165\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">The area under \(V\) from A. Then \(M_2 = 165 + (-0.15\ \text{kN})(200\ \text{mm}) = 135\) N·m, and \(M_B = 135 + (-1.35)(100) = 0\).</p>
+      </div>
+      <div class="frag a" data-step="4"><p>Critical section: under pulley 1, 100 mm from bearing A, with \(M = 165\) N·m. The shaft is sized there first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Five checks">
+  <h2>Five checks catch a wrong diagram before you trust it: closure, steps, slopes, peaks and signs</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l3-deck-countershaft-vm.png" alt="The countershaft loading, shear and moment diagrams"></div>
+      <p class="credit">Course figure, make_diagrams.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Your countershaft moment diagram ends at 20 N·m at bearing B instead of zero. What does that tell you?</p></div>
+      <div class="frag a" data-step="1"><p>A reaction is wrong, so everything built on it is too. Redo the free body and the moment sum first.</p></div>
+      <ol class="checks">
+        <li class="frag" data-step="1"><b>1. Closure:</b> \(V\) and \(M\) return to zero at bearing B.</li>
+        <li class="frag" data-step="2"><b>2. Steps:</b> \(V\) steps down 1.8 kN and 1.2 kN at the pulleys, and up 1.35 kN at B.</li>
+        <li class="frag" data-step="3"><b>3. Slopes:</b> \(dV/dx = q = 0\), so \(V\) is flat; the slope of \(M\) on each span is that span's \(V\).</li>
+        <li class="frag" data-step="4"><b>4. Peaks:</b> \(M\) is largest under pulley 1, where \(V\) changes sign.</li>
+        <li class="frag" data-step="5"><b>5. Signs:</b> \(M\) is positive along the whole shaft: it sags, with the bottom in tension.</li>
+      </ol>
+      <p class="frag src" data-step="1">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/46[data-uuid-c2c7dcb178d948c28daa76bfde39f5e9]/6[data-uuid-20d378426fbc4ca59e00c6fdc5aabe6e]/4/2[data-uuid-9bc3ff66a9b946599c903364731dc412]/4[data-uuid-66d0430f16ab4f05a15474ba36d7bc7a]/2[data-uuid-007edcb218e3428d88c502471629aad7]/3:16[gra%2Cm%5E%3B]">Figure 3-4</a>, Section 3-2, p. 97, stacks the load, shear and moment diagrams the same way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="Spread the books yourself">
+  <h2>Q: Pile the books at midspan or spread them end to end: how much does the largest moment change?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="card widget">
+        <div class="plotbox"><svg id="booksvg" viewBox="0 0 640 262" aria-label="A shelf on two supports carrying books spread over a chosen width, above its bending-moment diagram">
+          <path d="M60 94 L48 114 H72 Z" fill="#fff" stroke="#14203f" stroke-width="2.5"/>
+          <path d="M580 94 L568 110 H592 Z" fill="#fff" stroke="#14203f" stroke-width="2.5"/>
+          <circle cx="574" cy="115" r="4.5" fill="#fff" stroke="#14203f" stroke-width="2"/>
+          <circle cx="586" cy="115" r="4.5" fill="#fff" stroke="#14203f" stroke-width="2"/>
+          <rect x="60" y="86" width="520" height="8" fill="#e8d9b8" stroke="#14203f" stroke-width="1.5"/>
+          <g id="books"></g>
+          <line x1="60" y1="240" x2="580" y2="240" stroke="#b9bfcc" stroke-width="1.5"/>
+          <path id="mref" d="" fill="none" stroke="#b9bfcc" stroke-width="2" stroke-dasharray="5 4"/>
+          <path id="mfill" d="" fill="#b84f32" fill-opacity="0.12" stroke="none"/>
+          <path id="mcurve" d="" fill="none" stroke="#b84f32" stroke-width="4"/>
+          <circle id="mdot" r="6" fill="#b84f32"/>
+          <text id="mlabel" font-size="17" fill="#b84f32" text-anchor="start"></text>
+        </svg><span class="mlab">\(M\) (N·m)</span></div>
+        <div class="sliderrow">
+          <label for="spread">Spread, \(b/l\)</label>
+          <input id="spread" type="range" min="0" max="20" step="1" value="0">
+          <output id="spreadval">0.00</output>
+        </div>
+        <p class="readout" id="bookread"></p>
+        <p class="mini">200 N of books on a 0.8 m shelf. Dashed: the moment with the books piled at midspan.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Same books, same shelf. Commit to a ratio, piled against spread, then move the slider.</p></div>
+      <div class="frag a"><p>Twice as large when piled: 40 N·m against 20 N·m.</p></div>
+      <div class="frag eqblock">
+        <p class="lead">At midspan, from the left half as a free body:</p>
+        <div class="eq small">\(M_{\max} = \dfrac{P}{2}\cdot\dfrac{l}{2} - \dfrac{P}{2}\cdot\dfrac{b}{4} = \dfrac{Pl}{4} - \dfrac{Pb}{8}\)</div>
+        <p class="gloss">\(P\): the books' total weight. \(l\): the span. \(b\): the width they cover, centered. \(b = 0\) gives \(Pl/4\); \(b = l\) gives \(Pl/8\).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Case study: Hyatt Regency">
+  <h2>The free body of the fourth-floor beam shows that the change doubled its connection's load</h2>
+  <div class="body" style="flex-direction:column;gap:10px">
+    <div class="media-card plain"><div class="build">
+      <img src="../../../assets/figures/l3-deck-hyatt-step1.png" alt="As designed, one rod from the roof through both walkway beams, a nut under each; as built, the upper rod ends under the fourth-floor beam and a second rod hangs from that beam to the second floor">
+      <img class="frag" data-step="1" src="../../../assets/figures/l3-deck-hyatt-step2.png" alt="As designed, the fourth-floor beam cut free: its walkway's load W down, the nut's W up">
+      <img class="frag" data-step="2" src="../../../assets/figures/l3-deck-hyatt-step3.png" alt="As built, the fourth-floor beam cut free: its walkway's W and the lower rod's W down, the nut's 2W up">
+    </div></div>
+    <div style="display:flex;gap:16px;flex:0 0 auto;align-items:flex-start">
+      <p class="gloss" style="flex:0.8;border-top:none;padding-top:0">\(W\): the load one walkway puts on one hanger connection. \(N\): the nut's push up on the beam. The dashed line joins each beam to its free body.</p>
+      <div class="frag eqblock" data-step="1" style="flex:1">
+        <p class="lead">As designed, \(\sum F_y = 0\):</p>
+        <div class="eq small">\(N - W = 0\)</div>
+        <div class="eq small">\(N = W\)</div>
+        <p class="gloss">The rod carries the lower walkway straight past this beam to the roof.</p>
+      </div>
+      <div class="frag eqblock" data-step="2" style="flex:1.05">
+        <p class="lead">As built, \(\sum F_y = 0\):</p>
+        <div class="eq small">\(N - W - W = 0\)</div>
+        <div class="eq small">\(N = 2W\)</div>
+      </div>
+      <div class="frag a" data-step="2" style="flex:1.25"><p>Double. Under the design dead and live loads, \(W\) is about 90&nbsp;kN, and the as-built fourth-floor connection had to carry \(2W\), about 180&nbsp;kN.</p>
+        <p class="src">National Bureau of Standards, Building Science Series 143 (1982), p. 226, <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf">report</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Sections 3-1 and 3-2 hold every step of this lecture</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Required: equilibrium and free-body diagrams</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4">Section 3-1, p. 92</a>, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4/2[data-uuid-b0635ca69905464b94788dd809d7cc5d]/20[data-uuid-57f45d621e40499f94820d799839f12e]/2[data-uuid-7a9429a002504dea83e7d9395313c28a]/1:9[e%203%2C%E2%80%931]">Example 3-1, p. 93</a>.</div>
+      <div class="card violet reading"><b>Required: shear force and bending moments in beams</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Section 3-2, p. 94</a>; the sign convention in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/36[data-uuid-290236abb4fb452fad2e861a94a32512]/4/2[data-uuid-25b57905bbd143b3831680682ea08608]/2[data-uuid-e7625a3206674e99a6b01d4e2e449475]/4/1:13[nti%2Con%20]">Figure 3-3, p. 96</a>; Eqs. (3-3) to (3-6), p. 96, the load, shear and moment relations; worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/46[data-uuid-c2c7dcb178d948c28daa76bfde39f5e9]/2[data-uuid-a90079570a30405e822dd271e8097db0]/1:9[e%203%2C%E2%80%932]">Example 3-2, p. 97</a>, a simply supported beam with two loads, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/58[data-uuid-061259420a1640c0abe0f93dff77df4c]/2[data-uuid-92dfef74510c4d139feeee92e362bb36]/1:9[e%203%2C%E2%80%933]">Example 3-3, p. 99</a>.</div>
+      <div class="card reading"><b>Skip: singularity functions</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/126[data-uuid-1b9466531f3646d89742f4a50316f953]!/4/2[data-uuid-aaaf99774ec348cebe9c232c35bf173c]">Section 3-3, p. 100</a>. This course draws the diagrams region by region instead.</div>
+      <div class="card amber reading"><b>Optional: stress</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/128[data-uuid-f35a675932634df49c4b9921201b31d8]!/4">Section 3-4, p. 101</a>, which defines normal and shear stress. Lecture 5 turns \(M\) into a bending stress.</div>
+      <div class="card reading"><b>In class</b><br>
+        A foam beam with grid lines, bent by hand, shows which lines stretch and which shorten. Optional at home: the <a href="https://me-en-372.github.io/machine-design/foam-beam-grid/">foam beam tutorial</a>, about 15 minutes; a kitchen sponge with lines drawn in marker works too.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Cut the member, keep one piece, and equilibrium gives \(V\) and \(M\) at the cut</h1>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
+    <div class="card blue" style="flex:1">
+      <div class="eq">\(q = \dfrac{dV}{dx},\quad V = \dfrac{dM}{dx}\)</div>
+      <p class="mini">Shigley Eqs. (3-3) and (3-4): the slopes of the diagrams. They hold between point forces and couples.</p>
+      <p class="mini">\(V\): shear force. \(M\): bending moment. \(q\): load per unit length, positive upward; a downward load \(w\) gives \(dV/dx = -w\). \(M\) peaks where \(V = 0\).</p>
+    </div>
+    <div class="card violet" style="flex:1.1">
+      <div class="eq small">\(V_B - V_A = \displaystyle\int_{x_A}^{x_B} q\,dx\)</div>
+      <div class="eq small">\(M_B - M_A = \displaystyle\int_{x_A}^{x_B} V\,dx\)</div>
+      <p class="mini">Eqs. (3-5) and (3-6): changes between sections A and B are areas. A point force steps \(V\); a couple steps \(M\).</p>
+    </div>
+    <div class="card green" style="flex:0.9">
+      <div class="eq">\(M = -F(l - x)\)</div>
+      <p class="mini">A cantilever with \(F\) at the tip, \(x\) from the wall: largest at the wall, where it hogs.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">Positive \(V\) turns an element clockwise; positive \(M\) sags the beam. Check closure, steps, slopes, peaks and signs.</p>
+  </section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+// Slide 15: spread the books. P = 200 N over a width b centered on a simply supported
+// span l = 0.8 m. Reactions P/2; M at midspan = Pl/4 - Pb/8 (Pl/4 piled, Pl/8 spread).
+(function(){
+"use strict";
+var input=document.getElementById("spread");
+if(!input)return;
+var P=200, L=0.8, X0=60, X1=580, Y0=240, SCALE=80/40; // px per N*m, 40 N*m drawn 80 px tall
+var NS="http://www.w3.org/2000/svg";
+function px(x){return X0+(X1-X0)*x/L;}
+function M(x,b){
+  var xs=Math.min(x,L-x), a1=L/2-b/2;
+  if(b<=0||xs<=a1)return P*xs/2;
+  return P*xs/2-(P/b)*(xs-a1)*(xs-a1)/2;
+}
+function path(b){
+  var d="";
+  for(var i=0;i<=160;i++){var x=L*i/160;d+=(i?"L":"M")+px(x).toFixed(1)+" "+(Y0-SCALE*M(x,b)).toFixed(1);}
+  return d;
+}
+document.getElementById("mref").setAttribute("d",path(0));
+function draw(){
+  var f=parseInt(input.value,10)/20, b=f*L;
+  var d=path(b);
+  document.getElementById("mcurve").setAttribute("d",d);
+  document.getElementById("mfill").setAttribute("d",d+"L"+px(L)+" "+Y0+"L"+px(0)+" "+Y0+"Z");
+  var mmax=P*L/4-P*b/8, ymax=Y0-SCALE*mmax;
+  var dot=document.getElementById("mdot");dot.setAttribute("cx",px(L/2));dot.setAttribute("cy",ymax);
+  var lab=document.getElementById("mlabel");lab.setAttribute("x",px(L/2)+12);lab.setAttribute("y",ymax-6);
+  lab.textContent=mmax.toFixed(0)+" N·m";
+  // The books: the same total volume, so a narrow pile is tall and a spread row is low.
+  var g=document.getElementById("books");while(g.firstChild)g.removeChild(g.firstChild);
+  var w=Math.max(26,(X1-X0)*f), h=Math.min(70,Math.max(12,1300/w)), n=Math.max(3,Math.round(w/13));
+  var left=px(L/2)-w/2, bw=w/n;
+  var colors=["#b84f32","#166487","#7252a6","#24784c","#c98f00"];
+  for(var i=0;i<n;i++){
+    var r=document.createElementNS(NS,"rect");
+    var hh=h*(0.86+0.14*((i*7)%5)/4);
+    r.setAttribute("x",(left+i*bw).toFixed(1));r.setAttribute("y",(86-hh).toFixed(1));
+    r.setAttribute("width",(bw-1).toFixed(1));r.setAttribute("height",hh.toFixed(1));
+    r.setAttribute("fill",colors[i%5]);r.setAttribute("fill-opacity","0.55");
+    r.setAttribute("stroke","#14203f");r.setAttribute("stroke-width","1");
+    g.appendChild(r);
+  }
+  document.getElementById("spreadval").textContent=f.toFixed(2);
+  document.getElementById("bookread").textContent=
+    (f===0?"Books piled at midspan.":"Books spread over "+b.toFixed(2)+" m, "+Math.round(100*f)+" percent of the span.")+
+    " Largest moment, at midspan: "+mmax.toFixed(0)+" N·m, "+(mmax/(P*L/4)).toFixed(2)+" of the piled value.";
+}
+input.addEventListener("input",draw);
+// The deck turns the page on arrow keys; keep them for the slider while it has focus.
+input.addEventListener("keydown",function(e){e.stopPropagation();});
+draw();
+})();
+</script>
+</body>
+</html>

@@ -1,158 +1,114 @@
-# Lab 2: Chalk in Torsion: Why It Breaks on a 45 Degree Spiral
+# Lab 2: Chalk in torsion, a finite element model against a hand calculation
 
-**Course:** ME EN 372, Machine Design &nbsp;|&nbsp; **Lab #:** 2 of 14 (Th Sep 10) &nbsp;|&nbsp; **Version:** 3.0 (2026-09-09)
-**What this lab certifies:** you can build a finite element model and work a problem based on it
-**Shigley sections:** [§3-12](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4) (torsion, p. 126); [§3-6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4) (Mohr's circle, p. 102)
-**Duration:** 50 min &nbsp;|&nbsp; **Format:** computer lab; pairs at adjacent stations, one report per pair
-**Deliverable:** **Lab 2 report**, written with your partner in the [example format](../../lab-02-chalk-torsion/figures/lab02-report-example-format.pdf). Each partner uploads the report as a PDF, with their own Workbench archive beside it, to `labs/lab-02/` in their own repository, and pastes that folder's link on the Canvas Lab 2 submission, due Wed Sep 16, 5:00 pm Mountain Time
+## Purpose
 
-> *You twisted a crayon on Wed Sep 2 and it broke on a spiral. We discussed why in Lecture 2, pure shear on the cross-section is pure tension on the plane 45 degrees away, and chalk is weak in tension. This lab builds that chalk stick in Ansys, checks the shear stress against the hand equation, and then makes the software draw the 45 degree direction the chalk found on its own.*
+Chalk twisted until it breaks fails on a 45 degree spiral, not straight across.
+In this lab you build that chalk stick as a finite element model in Ansys
+Workbench, check its surface shear stress against the hand value, and make the
+software show the 45 degree direction of the largest tension. Finite element
+analysis (FEA) splits a part into small elements and solves for the stress in
+each; the hand value tells you whether the model is right, and the model shows
+you what the hand value cannot.
 
----
+**Before the session (required):** watch the
+[walkthrough video](https://www.youtube.com/watch?v=HzHSXQVIxHg) (16:50,
+recorded by a teaching assistant) and work the hand calculations below. Every
+click is in the [step-by-step tutorial](../../lab-02-chalk-torsion/index.html);
+this page says what to do and why.
 
-## 1 · Materials & Safety
+**Background (optional):** two testing-machine clips show both kinds of break:
+[a cast iron specimen](https://www.youtube.com/watch?v=E1RY7uMI_jE) (brittle,
+0:47) and [a steel specimen](https://www.youtube.com/watch?v=c1pdKquxLo8)
+(ductile, 3:17), both from iSopromat. Shigley covers torsion in
+[§3-12, p. 126][S3-12] and Mohr's circle in [§3-6, p. 102][S3-6].
 
-**Software / accounts:** Ansys Workbench, with SpaceClaim for the geometry and Mechanical for the solve; CAEDM login; GitHub access. If you would rather sketch in SOLIDWORKS, you may: make the same bar there and import it (right-click **Geometry → Import Geometry**).
+## Hand calculations (in your report)
 
-**No start file.** The video includes instructions on how to create the necessary shapes.
+The model is a solid round bar, $d = 10$ mm and $l = 80$ mm, twisted by
+$T = 1$ N m, with chalk-like $E = 10$ GPa and $\nu = 0.24$.
 
-**The report format:** the [example report](../../labs/figures/lab02-report-example-format.pdf) the video opens with. Write yours in whatever editor you like (the video uses Google Docs, which has an equation editor under Insert → Equation) and export it as a PDF.
+- **H-1.** The largest shear stress at the surface,
+  $\tau_{\max} = Tr/J = 16T/(\pi d^3)$
+  ([Shigley Eqs. (3-37) and (3-40), p. 127][E3-37]), where $r = d/2$ is the
+  bar's outer radius and $J = \pi d^4/32$ its polar second moment of area.
+- **H-2.** For that state of pure shear, the principal stresses and the angle of
+  their planes to the bar's axis.
+- **H-3 (optional).** The angle of twist, $\theta = Tl/(GJ)$
+  ([Eq. (3-35), p. 126][E3-35]), with $G = E/(2(1 + \nu))$.
 
-- No food or drink at the workstations; save to your network home directory or a folder you can find again, not the desktop of a lab machine.
+## What you do, and why
 
----
+1. **Build the bar, 10 mm by 80 mm, and give it $E = 10$ GPa and
+   $\nu = 0.24$.** It is the size of a stick of classroom chalk. $E$ and $\nu$
+   change the twist but not the stress, which depends only on $T$ and $d$.
+2. **Mesh it with hexahedral (brick) elements, starting at 1.5 mm.** Bricks
+   swept along a round bar give a smooth stress at the surface, where the
+   largest stress is; 1.5 mm is a first guess that you test in the decision
+   below.
+3. **Fix one end face.** It stands in for the hand holding one end of the
+   chalk.
+4. **Apply a 1 N m moment about the bar's axis to the other end face.** It is
+   the torque in your hand calculation. In a millimeter unit system it is
+   typed as 1000 N mm; typing 1 makes every stress a thousand times too small,
+   and the model still solves.
+5. **Solve for maximum shear stress, maximum principal stress and the vector
+   principal stress plot.** The first is compared with H-1; the other two
+   show where the tension is and which way it points.
+6. **Make the decision below and record it.** A number read from a model is
+   only as good as where it was read and how fine the mesh was.
+7. **Zoom the vector plot until the tension arrows are plainly visible, and
+   capture it.** The arrows are the evidence for the 45 degree spiral; a plot
+   with arrows too small to see shows nothing.
+8. **Save the project and make a Workbench archive (`.wbpz`).** The archive
+   holds the geometry, mesh and results, so the grader can open your model.
 
-## 2 · Learning Objectives
+## The decision you make: where to read the stress, and whether the mesh is fine enough
 
-By the end of this session you should be able to:
+The model reports one maximum for the whole bar, and that maximum can sit where
+the support or the load is applied, or where the mesh is coarsest. You choose
+the section you read and defend it. Use these criteria:
 
-1. Sketch and pull a solid round bar in SpaceClaim (or import one), mesh it, and apply a fixed support and a moment in Mechanical.
-2. Read the maximum shear stress from the solved model and compare it with $\tau_{\max} = 16T/(\pi d^3)$.
-3. Read the maximum principal stress and its direction, and explain why a brittle bar in torsion breaks on a 45 degree helix while a ductile one tears straight across.
+- **Away from the ends.** Read where the result no longer depends on how the
+  support and the moment are applied. A common rule is at least one diameter
+  from either end face. Probe the shear stress along a line on the surface from
+  one end to the other and say where it is flat.
+- **Independent of the mesh.** Solve again with a different element size (for
+  example 0.75 mm or 3 mm) and compare your reading. If it changes by less than
+  2 percent, the coarser mesh is fine enough for this result.
+- **Stated.** Report the section you chose, both element sizes and both
+  readings, and the model's overall maximum and where it occurs if it is not
+  at your section.
 
----
+More than one section can earn full marks; the points are for the reasons you give.
 
-## 3 · Background (read before lab)
+## Deliverable (required)
 
-At the surface of a round bar in torsion the stress is pure shear, $\tau_{\max} = 16T/(\pi d^3)$ for a solid bar. Rotate the stress element 45 degrees and the same state reads as tension of size $\tau$ along one diagonal and compression along the other: Mohr's circle for pure shear is centered on the origin, so the principal stresses are $\pm\tau$ at $\pm 45$ degrees.
+One report per pair, written together in the
+[example report format](../../labs/figures/lab02-report-example-format.pdf), as a PDF. Each partner uploads it with
+their own Workbench archive to the `labs/lab-02/` folder of their course
+repository and submits the link to that folder. The report is due in the week
+after the lab; the day and time are listed on the
+[Week 3 page](../week-03/index.md). The report contains:
 
-| Direction | Stress there | Fails first in |
-|---|---|---|
-| Straight across (the cross-section) | maximum shear | ductile materials |
-| The 45 degree helix | maximum tension | brittle materials |
+- **Hand calculations:** H-1 and H-2 typed as equations, with units.
+- **Table 1:** your hand shear stress, the model's shear stress at the section
+  you chose, and the percent difference.
+- **The decision:** the section, the two meshes and their readings, and why
+  you trust the number in Table 1.
+- **Figure 1:** the zoomed vector principal plot, with a short explanation
+  under it: why does chalk break on a 45 degree spiral, and why does a ductile
+  bar under the same torque tear straight across?
+- **Conclusion:** what the agreement shows, and what it does not.
 
-Chalk is brittle, far weaker in tension than in shear, so it opens on the plane perpendicular to the maximum tension. That plane is at 45 degrees to the axis, and wrapped around a round bar it traces a helix. A Tootsie Roll is ductile, it yields in shear first and tears straight across.
-
-**Both breaks shown on a testing machine.** The two clips below are from iSopromat's materials-lab series. The first twists a cast iron specimen, brittle like chalk: it fails after a few degrees of twist, and the break face runs at 45 degrees to the axis. The second twists a steel specimen, ductile like the Tootsie Roll: it turns through many revolutions, yields in shear, and tears straight across.
-
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin:1rem 0;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube-nocookie.com/embed/E1RY7uMI_jE" title="Torsion of a cast iron specimen (iSopromat, video lab 7)" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-*[Torsion of a cast iron specimen](https://www.youtube.com/watch?v=E1RY7uMI_jE) (0:47). iSopromat.* Brittle: a few degrees of twist, then a clean break on the 45 degree helix.
-
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin:1rem 0;">
-<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube-nocookie.com/embed/c1pdKquxLo8" title="Torsion of a steel specimen (iSopromat, video lab 8)" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-*[Torsion of a steel specimen](https://www.youtube.com/watch?v=c1pdKquxLo8) (3:17). iSopromat.* Ductile: many turns of twist, then a flat tear across the section.
-
-**The model:** $d = 10$ mm, length 80 mm, $T = 1$ N·m about the axis (1000 N·mm), chalk-like $E = 10$ GPa and $\nu = 0.24$. Targets: $\tau_{\max} = 5.09$ MPa, maximum principal stress 5.09 MPa at 45 degrees, twist 1.16 degrees. The stresses do not depend on $E$ or $\nu$; those change only the twist.
-
----
-
-## 4 · Hand calculations (worked in your report)
-
-**P-1.** For $d = 10$ mm and $T = 1$ N·m, $\tau_{\max} = 16T/(\pi d^3)$ in MPa. This is $\tau = Tr/J$ with $r = d/2$ measured from the centroid and $J = \pi d^4/32$ for a solid round section. A diameter left in millimeters cubed puts the answer off by a factor of one thousand. Two different lengths are in play: the torque is a force times the lever arm it acts on (in Lecture 2, the pedal force times the 170 mm crank), while the stress formula uses the bar's own outer radius, $r = d/2$: Shigley §3-12 writes it as $\tau_{\max} = Tr/J$ with $J = \pi d^4/32$ (Eq. 3-37 and 3-38, p. 127), and $16T/(\pi d^3)$ is the same thing with $r = d/2$ substituted. Here the torque is given, $r = 5$ mm.
-
-**P-2.** For pure shear of size $\tau$: the two principal stresses, and the angle of the principal planes to the axis.
-
----
-
-## 5 · Procedure
-
-Work in pairs; swap driver and navigator at stage B. [The video](https://www.youtube.com/watch?v=HzHSXQVIxHg) (16:50) is the walkthrough; watch it before the session (required).
-
-### Stage A: build the chalk stick and read its shear stress (0-15 min, 4 pts)
-
-1. Start **Workbench**; in the Toolbox double-click **Static Structural**. (A first launch may pop an *ANSYS LICENSE MANAGER MESSAGE* about a license expiring in some days. It is a server notice. Click OK.)
-2. **Tools → Options → Geometry Import**, and set the geometry editor to **SpaceClaim Direct Modeler**, then **OK**. Now double-click **Geometry** and SpaceClaim opens. (SOLIDWORKS route: build the same bar there, save it, right-click **Geometry → Import Geometry → Browse**, and skip to step 4.)
-3. In SpaceClaim, sketch a **circle** on the grid with its center at the origin. Click **Dimension**, click the circle, place the dimension, then click the number and type `10`, and click away: the circle is now 10 mm. SpaceClaim works in millimeters by default. Click **Pull**, grab the face, and **while still holding the mouse button** type `80` and press **Enter**. Close SpaceClaim.
-4. Double-click **Engineering Data**. Structural Steel is the material in the model. Under **Isotropic Elasticity** (you may have to click the expander to see it) change **Young's Modulus** to `1e10` Pa and **Poisson's Ratio** to `0.24`, chalk-like values. Return to the project.
-5. Double-click **Model** to open Mechanical. **Set the unit system to millimeters first** (the **Units** menu, **Metric (mm, kg, N, s, mV, mA)**), because every number below is typed in millimeters and newton-millimeters. Select **Mesh**, set **Element Size** to `1.5`, right-click **Mesh → Generate Mesh**. The cylinder sweeps into hexahedral elements, bricks, which is what you want for reading surface stress. To rotate the view, hold the middle mouse button and drag; to pan, hold Ctrl and the middle button.
-6. Select **Static Structural** in the tree, then either right-click **Insert → Fixed Support** and pick one flat **end face** and **Apply**, or pick the end face first and click **Fixed** on the **Environment** ribbon tab: it lands on the face you already had selected. Either way the support goes on an end cap, not the curved side. To reach the far end, rotate the view.
-7. Right-click **Static Structural → Insert → Moment**, pick the **other end face**, **Apply**. Set **Define By = Components** (it opens in *Vector*, which has no place to type a direction) and type `1000` N·mm into the component along the bar's axis (Y in the video; check the triad in the corner of the graphics window). Typing `1` gives stresses a thousand times too small, and the model still solves.
-8. Right-click **Solution → Insert → Stress → Maximum Shear**, then again **Insert → Stress → Maximum Principal**, then **Insert → Stress → Vector Principal**, and click **Solve**. 
-9. Click **Maximum Shear Stress**. The deformed shape is exaggerated by default; on the **Result** ribbon tab set the scale to **True Scale**. The stress is largest all the way round the outer surface and zero on the axis. The **Maximum** in the details or the legend is the *numerical shear* for Table 1: about **5.15 MPa**.
-
-### Stage B: the 45 degree direction (15-45 min)
-
-*(Swap driver.)*
-
-10. Click **Maximum Principal Stress**: about **5.19 MPa**, equal to the shear to within a percent, largest around the outer surface. Where there is shear stress there is principal stress of the same size, at 45 degrees, as shown in Mohr's circle.
-11. **Vector Principal Stress** is difficult to read by default. On the **Result** ribbon tab, in the **Vectors** group, toggle off **Y Axis** and **Z Axis** so only the maximum principal (red, tension) arrows remain, then **zoom in** on the surface. Every red arrow now sits at **45 degrees to the axis**, all the way round. The bar is in tension along those arrows, and a brittle material opens perpendicular to the tension, so the crack runs along the 45 degree helix the arrows trace. **This is the screenshot your report needs.** Zoom in until the arrows are plainly visible, and capture only the part with its arrows on it.
-12. For the twist, right-click **Solution → Insert → Deformation → Total** and **Solve** again. The moment end moves about 0.10 mm at the surface, a twist of about 1.16 degrees over 80 mm; on **Auto Scale** you can see the bar wind up and swell slightly (Poisson's ratio), then set it back to **True Scale**.
-13. Back in Workbench, on the **Project** tab, **File → Save As** into a folder you can find again (your network home directory, or Downloads), with a name like `Lab_2_chalk_<netid>`. Then **File → Archive**, tick every box in the dialog, and save: that makes one `.wbpz` file that holds the geometry and the results.
-
-### Upload, report and submit (45-50 min, and at home)
-
-14. **Open the folder on GitHub** (required). Your course repository already has `labs/lab-02/`; open it. The video makes a folder by hand and calls it `lab_2`; use `lab-02`.
-15. **Upload the archive** (required). In `labs/lab-02/`, **Add file → Upload files → choose your files**, pick the `.wbpz` you just saved, and **Commit changes**. Clicking the file on GitHub afterwards should offer to download it.
-16. **Write the report with your partner** (required) in the [example format](../../labs/figures/lab02-report-example-format.pdf).
-17. **Download the report as a PDF and upload it** (required) to the same `labs/lab-02/` folder, beside the archive. Each partner uploads the same PDF to their own repository.
-18. **Canvas** (required): open the Lab 2 submission, paste the link to your `labs/lab-02/` folder, and submit.
-
----
-
-## 6 · Data Tables
-
-*Calculated* is the value from your own hand calculation; *numerical* is the finite element analysis (FEA) result Ansys reports.
-
-### Table 1: shear stress at the surface, hand against Ansys
-
-| Calculated shear (P-1), MPa | Numerical shear (Maximum Shear Stress result), MPa | Percent error |
-|---:|---:|---:|
-| | | |
-
-Record beside it, for your own reference, the unit system Mechanical was in and the numbers behind the explanation: the maximum principal stress (about 5.19 MPa) and the angle of the arrows to the axis (45 degrees).
-
----
-
-## 7 · Analysis
-
-**A-1.** *(Table 1, required.)* The percent error between the calculated and the numerical shear.
-
-**A-2.** *(The explanation under Figure 1, required.)* Why does chalk break at 45 degrees? What happens at the crack on the material level, and why does a ductile bar under the same twist tear straight across instead?
-
-**A-3.** *(Conclusion.)* What you learned, and what you are curious about.
-
----
-
-## 8 · Deliverables and scoring
-
-**One report per pair**, written together in the [example format](../../labs/figures/lab02-report-example-format.pdf), exported as a PDF. **Each partner** uploads that PDF, with their own `.wbpz` archive beside it, to `labs/lab-02/` in their own repository. **Canvas:** paste the link to that folder on the Lab 2 submission, and nothing else. The report should contain:
-
-- **Introduction** (required): about three lines on what the lab did.
-- **Hand Calculations** (required): the shear equation, typed as an equation, and **Table 1** (calculated shear, numerical shear, percent error) with A-1 under it.
-- **Ansys Results** (required): **Figure 1**, the zoomed vector principal plot with the arrows plainly visible and only the part in frame, and the A-2 explanation under it.
-- **Conclusion** (required): A-3.
-
-### Scoring (10 points, graded for accuracy)
-
-| Item | Pts |
+| Scoring (10 points, graded for accuracy) | Points |
 |---|---:|
-| Stage A: the bar built as specified, P-1 worked with units, and Table 1 with the numerical shear within a few percent of it | 4 |
-| Stage B: the vector plot zoomed and readable at 45 degrees, a correct explanation about tension planes and the helix, and the conclusion | 6 |
+| H-1 worked with units, and Table 1 within a few percent with the percent difference right | 3 |
+| The decision: a section away from the ends, a second mesh, and a stated reason | 3 |
+| Figure 1 readable at 45 degrees, and a correct explanation (tension on the 45 degree plane, brittle against ductile) | 3 |
+| Conclusion | 1 |
 
----
-
-## 9 · Wrap-up / Debrief Prompts (instructor-led)
-
-- If the stresses do not depend on $E$, why did we enter chalk's modulus? (The twist: about 1.2 degrees here, about twenty times smaller with steel's modulus.)
-- How hard is it to break a real stick? (Take classroom chalk as $d = 9.5$ mm with an ultimate shear strength of about 2 MPa: $T_{ult} = \tau_{ult}\,\pi d^3/16$ is about 0.34 N·m, about 70 N tangential at the surface, which is why two fingers can do it.)
-- Where would you drill a hole in a shaft in torsion if you had to? (Near the center, where the stress is lowest, though a hole adds its own concentration: Lecture 7 on Fri Sep 18.)
-- A Tootsie Roll left in the freezer breaks like chalk. What changed? (The ductile-brittle transition; Lecture 18 on Wed Oct 14 makes it precise.)
-- Why a helix rather than a flat 45 degree cut? (A 45 degree plane meets a cylinder in an ellipse; the maximum tension direction rotates around the circumference, and the surface that stays perpendicular to it everywhere is a helicoid.)
-
----
-
+<!-- shigley-links -->
+[E3-35]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/14[data-uuid-c32ff8312b61439790c131d310f9a93c]/2[data-uuid-2f0da1185ee7449dac48bd95c84715bf]/2[data-uuid-0ada269c47bd47c0bd7707423ddf213e]/2/2/4[data-uuid-7cb609f8fdad489495a2c9235bdc2e02]
+[E3-37]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/26[data-uuid-4a93923b499949a09fc8af8c222f2574]/2[data-uuid-1d3937441fe24ff3a62358ccd036a098]/2[data-uuid-c97fffca52624b56b1d92c99dca74c63]/2/2/4[data-uuid-b0f9e091ab1b4c55a241d923db3a7036]
+[S3-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4
+[S3-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4

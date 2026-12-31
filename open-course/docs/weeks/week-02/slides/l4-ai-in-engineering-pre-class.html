@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4 pre-class: AI in engineering practice and the course AI-use policy</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#f0f3f8;padding:0 4px;border-radius:4px}
+.policy p{font-size:17px;line-height:1.3}
+.policy .card{padding:9px 13px}
+.stmt th{font-size:16px}.stmt td{font-size:17px;line-height:1.3}
+.stmt td:first-child{font-weight:400}
+.sorter{display:flex;flex-direction:column;gap:8px}
+.srow{display:grid;grid-template-columns:1fr auto;column-gap:14px;row-gap:4px;align-items:center;
+  border:1.5px solid var(--rule);border-radius:10px;padding:8px 13px;background:#fff}
+.srow .item{font-size:18px;line-height:1.28}
+.srow .btns{display:flex;gap:6px}
+.srow button{font:inherit;font-size:16px;padding:6px 12px;border-radius:7px;border:1.5px solid var(--rule);
+  background:#f4f6fa;color:#000;cursor:pointer}
+.srow button:hover{border-color:#91a5de}
+.srow .fb{grid-column:1/3;font-size:16px;color:#333;line-height:1.3;display:none}
+.srow.right{border-color:var(--green);background:#eff9f3}
+.srow.wrong{border-color:var(--amber);background:var(--pale-amber)}
+.srow.right .fb,.srow.wrong .fb{display:block}
+.srow button.picked{background:var(--ink);color:#fff;border-color:var(--ink)}
+.score{font-size:17px;color:var(--muted);min-height:1.4em}
+.steps3{display:flex;flex-direction:column;gap:9px}
+.steps3 .step p{font-size:18px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Using AI tools in engineering work, and what the course AI-use policy allows</h1>
+  <p class="sub">ME EN 372, Lecture 4, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M40 150 H250" stroke="#14203f" stroke-width="3"/>
+    <g stroke="#687187" stroke-width="2"><path d="M50 150 L40 162"/><path d="M75 150 L65 162"/><path d="M100 150 L90 162"/><path d="M125 150 L115 162"/><path d="M150 150 L140 162"/><path d="M175 150 L165 162"/><path d="M200 150 L190 162"/><path d="M225 150 L215 162"/><path d="M250 150 L240 162"/></g>
+    <path d="M90 150 V60 H230" fill="none" stroke="#14203f" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="224" y="30" width="12" height="80" fill="#fff" stroke="#14203f" stroke-width="3"/>
+    <path d="M250 60 V100" stroke="#b84f32" stroke-width="4"/><path d="M242 92 L250 106 L258 92" fill="#b84f32"/>
+    <path d="M120 128 C118 100 62 100 60 128" fill="none" stroke="#b84f32" stroke-width="4"/><path d="M52 122 L60 134 L67 121" fill="#b84f32"/>
+    <path d="M290 110 L305 128 L345 70" fill="none" stroke="#24784c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Jasper's crayon: the question">
+  <h2>Q: A crayon does Jasper's spelling test for him and he gets an A-plus. What did it cost him?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Storytime Read Alouds, <a href="https://youtu.be/MyshZ2v8R7E?t=71">Creepy Crayon! by Aaron Reynolds | A Creepy Tales! Read Aloud</a>, 1:11 to 2:02. Book by Aaron Reynolds, illustrated by Peter Brown.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Jasper Rabbit is failing spelling. He watches television instead of studying, then finds a purple crayon that spells every word for him.</p></div>
+      <div class="q"><p><b>Q:</b> Jasper got the grade. What did he lose? Decide before advancing.</p></div>
+      <div class="frag a"><p>The skill the grade was supposed to show. He still cannot spell the words, and he has no way to tell whether the crayon got them right.</p></div>
+      <div class="frag card"><p>He never decided to stop studying. Each night the crayon was simply the easier choice. The deck comes back to how the book ends.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="One good deal at a time">
+  <h2>Each use of an AI tool can be a good deal on its own; the engineering stops on the last rung</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l4-deck-ladder-step1.png" alt="First rung: ask it to explain a concept; you still do the problem">
+        <img class="frag" data-step="1" src="../../../assets/figures/l4-deck-ladder-step2.png" alt="Second rung: ask it to draft or debug code; you still run and test the code">
+        <img class="frag" data-step="2" src="../../../assets/figures/l4-deck-ladder-step3.png" alt="Third rung: ask it to check a calculation you did">
+        <img class="frag" data-step="3" src="../../../assets/figures/l4-deck-ladder-step4.png" alt="Fourth rung: ask it to do the calculation, and nothing checks the answer">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Asking for an explanation is a better textbook. Asking for help with code is what working engineers do. Asking a tool to check a calculation you did yourself is good practice, and this course will ask you to do it.</p></div>
+      <div class="frag card amber" data-step="3"><p>On the fourth rung nobody can tell whether the answer is right, and the skill the course is building never gets built. That rung is the only one the course policy argues with.</p></div>
+      <div class="frag callout" data-step="3"><p>Jasper's crayon is the fourth rung: it did the work, and nothing checked it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="What the tools get right">
+  <h2>A 2025 study put 800 mechanical engineering questions to AI tools and scored them by kind of question</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l4-deck-accuracy-step1.png" alt="Empty bar chart: percent answered correctly for theory, multiple-choice and numerical questions">
+        <img class="frag" data-step="1" src="../../../assets/figures/l4-deck-accuracy-step2.png" alt="Theory questions: ChatGPT answered 83 percent correctly">
+        <img class="frag" data-step="2" src="../../../assets/figures/l4-deck-accuracy-step3.png" alt="Multiple-choice questions: 50 percent">
+        <img class="frag" data-step="3" src="../../../assets/figures/l4-deck-accuracy-step4.png" alt="Numerical problems: 24 percent">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Akolekar and colleagues tested ChatGPT, Gemini and Copilot on undergraduate questions from seven subjects, machine design and strength of materials among them. The bars are ChatGPT's.</p>
+        <p class="src"><a href="https://doi.org/10.1038/s41598-025-93871-z">Akolekar et al., Scientific Reports, March 2025</a></p></div>
+      <div class="q"><p><b>Q:</b> ChatGPT got 83 percent of the theory questions right. Predict its score on the 271 numerical problems before the last bar appears.</p></div>
+      <div class="frag a" data-step="3"><p>24 percent, about one in four. Copilot got 38 percent of them. The errors were in arithmetic, units and assumptions: the work this course grades.</p></div>
+      <div class="frag card" data-step="3"><p>The tools improve every few months, so these numbers will move. Checking an answer against your own work does not depend on them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Case: Hartford Civic Center, 1978">
+  <h2>Hartford Civic Center, 1978: the roof sagged up to twice what the computer model predicted, and it went up anyway</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l4-deck-hartford-step1.png" alt="Elevation of the 360 foot space-frame roof, 21 feet deep, on its columns">
+        <img class="frag" data-step="1" src="../../../assets/figures/l4-deck-hartford-step2.png" alt="The sag the computer model predicted, drawn exaggerated">
+        <img class="frag" data-step="2" src="../../../assets/figures/l4-deck-hartford-step3.png" alt="The sag measured while the roof was lifted: up to twice the prediction">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>A 300 ft by 360 ft steel space-frame arena roof, designed with a computer analysis and jacked up onto four columns.</p></div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> Photos taken during the lift showed up to twice the predicted sag. What should that have told the engineers?</p></div>
+      <div class="frag a" data-step="2"><p>That the model was wrong somewhere. It assumed every top chord was braced against buckling sideways; only the interior ones were. The gap was written off as expected modeling error.</p></div>
+      <div class="frag card amber" data-step="2"><p>On January 18, 1978, under snow, the roof fell hours after a crowd of nearly 5,000 had left. Nobody was hurt. Lecture 37, on Wednesday, December 2, returns to it.</p>
+        <p class="src">Lev Zetlin Associates' 1978 report, via the Penn State failure case study; <a href="https://doi.org/10.1061/(ASCE)0887-3828(2001)15:1(31)">Martin and Delatte, 2001</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide policy" data-menu="The policy: Against, Explore, Adopt">
+  <h2>What you may use depends on what the work certifies: Against, Explore or Adopt</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l4-deck-policy-step1.png" alt="The semester from September to December, with the design project deliverables P1 to P4">
+      </div></div>
+    </div>
+    <div class="col" style="flex:0 0 480px">
+      <div class="card blue"><p><b>Explore:</b> project ideas, research and brainstorming. Any tool; say what you used.</p></div>
+      <div class="card blue"><p><b>Adopt:</b> project analysis, report and figures. You may use AI tools, but you independently validate every calculation the AI produces and record each substantive exchange in an AI Use Statement appendix.</p></div>
+      <div class="q"><p><b>Q:</b> Which parts of the course are closed-AI?</p></div>
+      <div class="frag card amber" data-step="1"><p><b>Against:</b> the exams are closed-AI, closed-internet and proctored. The oral defense of the project is closed-AI too.</p></div>
+      <div class="frag card violet" data-step="2"><p><b>One exception:</b> Exam 1 Part D, the 48-hour take-home, allows Claude through <code>@claude</code> comments on one issue in your own course repository, and nothing else. That issue is your AI-use record for Part D.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Sort the work yourself">
+  <h2>Sort six pieces of this semester's work into Against, Explore or Adopt</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.9">
+      <div class="sorter" id="sorter"></div>
+      <p class="score" id="sortscore"></p>
+    </div>
+    <div class="col narrow" style="flex:0 0 330px">
+      <div class="q"><p><b>Q:</b> Decide each one, then click your choice to check it.</p></div>
+      <div class="frag a"><p><b>Against:</b> Exam 2 and the oral defense.<br><b>Explore:</b> the product brainstorm.<br><b>Adopt:</b> the P3 check, the report's grammar, and Exam 1 Part D, through its one channel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Everyday example: a monitor arm">
+  <h2>A borrowed free body of a monitor arm can look clean and still be missing a reaction</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.45">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l4-deck-arm-step1.png" alt="A monitor arm clamped to a desk, beside its model: a post up from the clamp at A, then an arm out 0.40 meters to a 6 kilogram monitor of weight W">
+        <img class="frag" data-step="1" src="../../../assets/figures/l4-deck-arm-step2.png" alt="The borrowed free body: a pin at the clamp with reactions R x and R y">
+        <img class="frag" data-step="2" src="../../../assets/figures/l4-deck-arm-step3.png" alt="The corrected free body: the clamp supplies R x, R y and a moment M A">
+      </div></div>
+      <p class="credit">Photo: Ben Scholzen, <a href="https://commons.wikimedia.org/wiki/File:Monitor_arm_stand_(1).jpg">Monitor arm stand (1)</a>, CC BY 2.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow" style="flex:0 0 420px">
+      <div class="card"><p>A 6 kg monitor sits 0.40 m out from the desk clamp. You ask an AI tool for the arm's free body, and it returns a pin at the clamp.</p></div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> Can the borrowed free body be in equilibrium?</p></div>
+      <div class="frag a" data-step="2"><p>No. A pin supplies two forces and no moment, so nothing balances \(Wl\). The clamp also holds the post against turning. The force sums give \(R_x = 0\) and \(R_y = W\); the moment sum gives \(M_A\).</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sum M = M_A - Wl = 0\)</div>
+        <div class="eq small">\(M_A = Wl = 58.86(0.40) = 23.5\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(\sum M\): moments about \(A\), counterclockwise positive. \(M_A\): moment the clamp exerts on the post. \(W = mg = 6(9.81) = 58.86\) N: the monitor's weight; the arm's own is left out. \(l\): clamp to the monitor's center of mass, horizontally.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4">Shigley Eqs. (3-1) and (3-2), Section 3-1, p. 92</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="Recording it: the AI Use Statement">
+  <h2>Under Adopt, each substantive AI exchange becomes one row of the AI Use Statement</h2>
+  <div class="body" style="flex-direction:column;gap:14px">
+    <table class="stmt">
+      <tr><th style="width:3%">#</th><th style="width:12%">Tool and version</th><th style="width:22%">Prompt (verbatim)</th><th style="width:16%">Output used</th><th style="width:25%">What I changed or validated</th><th style="width:22%">Why I accepted or rejected it</th></tr>
+      <tr><td>1</td><td>Claude, September 2026</td><td>"Draw the free-body diagram of a desk-clamped monitor arm holding a 6 kg monitor 0.40 m from the clamp."</td><td>The free-body sketch and its equilibrium equations</td><td>Re-derived by hand. With the pin it drew, the moments about the clamp do not sum to zero; the clamp supplies \(M_A = 23.5\ \text{N}\cdot\text{m}\).</td><td>Kept the force balance. Rejected the pin support and re-solved with the clamp holding the post against turning.</td></tr>
+    </table>
+    <div style="display:flex;gap:20px;flex:1;min-height:0">
+      <div class="col">
+        <div class="q"><p><b>Q:</b> The first four columns are bookkeeping. Which two carry the engineering?</p></div>
+        <div class="frag a"><p>The last two: what you changed or validated, and why you accepted or rejected the output. A row that says the output "looked fine" shows no check at all.</p></div>
+      </div>
+      <div class="col">
+        <div class="card blue"><p>The appendix goes in your final project report. It is worth 3 points, graded on completeness and honesty, not on how little AI you used.</p></div>
+        <div class="card"><p>For practice, write your Assignment 0 <code>@claude</code> exchange as a row, with a sentence on what you checked.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Disclosure and citations">
+  <h2>Disclosing AI use is never a violation, and an AI tool is never the source you cite</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.05">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l4-deck-citation-step1.png" alt="Checking a citation, step 1: search the exact title">
+        <img class="frag" data-step="1" src="../../../assets/figures/l4-deck-citation-step2.png" alt="Step 2: find its digital object identifier or the publisher's page; an invented citation stops here">
+        <img class="frag" data-step="2" src="../../../assets/figures/l4-deck-citation-step3.png" alt="Step 3: open it and read the abstract">
+        <img class="frag" data-step="3" src="../../../assets/figures/l4-deck-citation-step4.png" alt="Step 4: cite the paper you read, about a minute per citation">
+      </div></div>
+    </div>
+    <div class="col" style="flex:0 0 500px">
+      <div class="card blue"><p>From the syllabus: "It is never a violation to disclose AI use. It is always a violation to use AI on an open-AI task without disclosing it. AI output is not a citable source: if AI surfaces a reference, read and cite the original source."</p></div>
+      <div class="q"><p><b>Q:</b> An AI tool drafts a paragraph for your report with three journal citations, and one of them does not exist. How do you find which one?</p></div>
+      <div class="frag a" data-step="1"><p>Search each title and look for its digital object identifier (DOI) or the publisher's page. The invented one has neither.</p></div>
+      <div class="frag card amber" data-step="3"><p>A fabricated citation in submitted work is treated as research misconduct, not a formatting slip.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Check a tool's answer: the spindle">
+  <h2>Q: Suppose a tool says the Lecture 2 spindle carries 173 MPa of shear under an 800 N rider. Is it right?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A city bicycle's drivetrain: the rider's shoe on the pedal, the crank arm running to the chainring, and the spindle at the chainring's center</div></div>
+      <p class="credit">Photo: Alfredo Borba, <a href="https://commons.wikimedia.org/wiki/File:Cycling_Amsterdam_03.jpg">Cycling Amsterdam 03</a>, CC BY-SA 4.0, Wikimedia Commons; labels added.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> An 800 N rider stands on a level 170 mm crank; the spindle is a solid 20 mm shaft in pure torsion. Work it yourself before advancing.</p></div>
+      <div class="frag eqblock">
+        <div class="eq small">\(T = Fl = 800(0.170) = 136\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(T\): the torque in the spindle. \(F\): the rider's weight on the pedal. \(l\): the crank length.</p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq small">\(J = \dfrac{\pi d^4}{32} = \dfrac{\pi (20)^4}{32} = 15\,708\ \text{mm}^4\)</div>
+        <div class="eq small">\(\tau_{\max} = \dfrac{Tr}{J} = \dfrac{136\,000(10)}{15\,708} = 86.6\ \text{MPa}\)</div>
+        <p class="gloss">\(J\): polar second-area moment. \(d\): spindle diameter. \(r = d/2 = 10\) mm: the outer radius, where the shear is largest. \(T = 136\,000\ \text{N}\cdot\text{mm}\).</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Shigley Eqs. (3-37) and (3-38), Section 3-12, p. 126</a></p>
+      </div>
+      <div class="frag a"><p>No, it is exactly double the 87 MPa found in Lecture 2: the second-area moment \(I = \pi d^4/64\) in place of \(J\) gives 173 MPa. Right units, believable size; only your own number catches it.</p></div>
+    </div>
+  </div>
+</section>
+<!-- 12 -->
+<section class="slide" data-menu="The habit: solve first, then check">
+  <h2>Solve it first, then check the tool against a case you can work by hand</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.2">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: MEchanicsSimplified, <a href="https://youtu.be/n9JmBa8ZOw8?t=471">Design Process, CAE Tools, and Engineering Ethics | Machine Design - Lecture 1</a>, 7:51 to 8:19.</p>
+    </div>
+    <div class="col" style="flex:0 0 440px">
+      <div class="steps3">
+        <div class="step"><span class="n">1</span><p>Work it yourself: the free body, the equations, the numbers.</p></div>
+        <div class="step"><span class="n">2</span><p>Let the tool attack it: ask it to solve the problem or to find your error.</p></div>
+        <div class="step"><span class="n">3</span><p>Reconcile every difference with a check you trust: units, a limiting case, forces and moments that sum to zero.</p></div>
+      </div>
+      <div class="frag">
+        <p class="mini" style="margin-bottom:4px">How Jasper's book ends:</p>
+        <div class="media-card dark" style="height:215px;flex:none">
+          <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+        </div>
+        <p class="credit">Clip: Storytime Read Alouds, <a href="https://youtu.be/MyshZ2v8R7E?t=471">Creepy Crayon!</a>, 7:51 to 8:06.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Reading">
+  <h2>Read the policy itself, then Shigley on design tools, free bodies and torsion</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card violet reading"><b>Required: the course AI-use policy</b><br>
+        The course <a href="../../../course/ai-use-policy.html">AI-use policy</a>, which carries the AI Use Statement format.</div>
+      <div class="card blue reading"><b>Design tools and the engineer who uses them</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/40[data-uuid-02be862b1f82472b8ca9a9811285478b]!/4">Section 1-4, p. 8</a>, design tools and resources; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/42[data-uuid-bf486003fd774fb2bde2ebc4f4feff5f]!/4/2[data-uuid-d2fec8d9c23f4721b46a8fa419b928f4]/4[data-uuid-c7fc2109abf941c1ac825decd6997aea]/1:780[ty%20%2Cof%20]">Section 1-5, p. 9</a>, the design engineer's professional responsibilities.</div>
+      <div class="card amber reading"><b>Checking a free body and a torsion answer</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4">Section 3-1, p. 92</a>, equilibrium and free-body diagrams, Eqs. (3-1) and (3-2); <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, torsion, Eqs. (3-37) and (3-38).</div>
+      <div class="card reading"><b>In class</b><br>
+        A discussion built on your Assignment 0 <code>@claude</code> exchange. Optional: bring one example where an AI tool helped you and one where it misled you.</div>
+      <p class="mini">The Shigley links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Solve it first, check what the tool gives you, and say what you used</h1>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:22px;max-width:1180px">
+    <div class="card amber" style="grid-column:span 2"><p><b>Against:</b> the exams and the oral defense are closed-AI. Exam 1 Part D allows only Claude through <code>@claude</code> in your own course repository.</p></div>
+    <div class="card blue" style="grid-column:span 2"><p><b>Adopt</b>, for project analysis, report and figures: independently validate every calculation the AI produces, and record each substantive exchange in the AI Use Statement.</p></div>
+    <div class="card green" style="grid-column:span 2"><p><b>Disclosure:</b> never a violation to disclose; always a violation to use AI on an open-AI task without disclosing it. Cite the original source, never the tool.</p></div>
+    <div class="card violet" style="grid-column:span 3">
+      <div class="eq small">\(\sum \mathbf{F} = 0,\qquad \sum \mathbf{M} = 0\)</div>
+      <p class="mini">Any free body, yours or borrowed: the forces and the moments about any point both sum to zero. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/122[data-uuid-f42e40e3b3574b09a8e7eda67255c657]!/4">Shigley Eqs. (3-1) and (3-2), Section 3-1, p. 92</a>.</p>
+    </div>
+    <div class="card violet" style="grid-column:span 3">
+      <div class="eq small">\(\tau_{\max} = \dfrac{Tr}{J},\qquad J = \dfrac{\pi d^4}{32}\)</div>
+      <p class="mini">A solid round shaft in torsion: \(T\) the torque, \(r\) the outer radius, \(J\) the polar second-area moment, not \(I\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Shigley Eqs. (3-37) and (3-38), Section 3-12, p. 126</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+// Slide 7: sort the semester's work into the policy's three postures. The postures and the
+// feedback lines follow the syllabus and the AI Use Policy page.
+(function(){
+"use strict";
+var box=document.getElementById("sorter");
+if(!box)return;
+var CHOICES=["Against","Explore","Adopt"];
+var ITEMS=[
+  ["Exam 2, November 18 to 21, in the Testing Center","Against",
+   "Closed-AI, closed-internet and proctored."],
+  ["Brainstorming which product your team buys for the teardown","Explore",
+   "Project ideation: any tool, and say what you used."],
+  ["Asking an AI tool to check your P3 hand calculation","Adopt",
+   "Project analysis: validate it yourself and record it in the AI Use Statement."],
+  ["Your individual oral defense of the project","Against",
+   "Closed-AI: printed copies of your project deliverables only."],
+  ["Exam 1 Part D, the take-home, October 8 to 10","Adopt",
+   "Adopt through one channel: Claude via @claude in your own repository, and nothing else."],
+  ["Tightening the grammar of your P4 report's methods section","Adopt",
+   "Report writing: grammar and structure help is fine; AI-written paragraphs and invented citations are not."]
+];
+var answered=0,right=0;
+ITEMS.forEach(function(it){
+  var row=document.createElement("div");row.className="srow";
+  var item=document.createElement("div");item.className="item";item.textContent=it[0];
+  var btns=document.createElement("div");btns.className="btns";
+  var fb=document.createElement("div");fb.className="fb";
+  var done=false;
+  CHOICES.forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.textContent=c;
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      btns.querySelectorAll("button").forEach(function(x){x.classList.remove("picked");});
+      b.classList.add("picked");
+      var ok=(c===it[1]);
+      row.classList.toggle("right",ok);row.classList.toggle("wrong",!ok);
+      fb.textContent=(ok?"Right. ":"It is "+it[1]+". ")+it[2];
+      if(!done){done=true;answered++;if(ok)right++;}
+      document.getElementById("sortscore").textContent=
+        "First tries right: "+right+" of "+answered+(answered<ITEMS.length?" so far.":".");
+    });
+    btns.appendChild(b);
+  });
+  row.appendChild(item);row.appendChild(btns);row.appendChild(fb);box.appendChild(row);
+});
+})();
+</script>
+</body>
+</html>

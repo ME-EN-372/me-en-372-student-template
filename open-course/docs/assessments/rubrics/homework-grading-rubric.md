@@ -12,7 +12,7 @@
 > spot-checked by TAs.
 > **Authority:** the *binding* checklist for each set is that week's solution
 > guide (e.g.
-> [`homework-1-solutions.md`](../../weeks/week-02/homework/homework-1-solutions.md)),
+> [`homework-1-solutions.md`](../../weeks/week-02/homework-1-key.md)),
 > authored from
 > `homework-solution-template.md`.
 > This file is the generic framework those guides instantiate.

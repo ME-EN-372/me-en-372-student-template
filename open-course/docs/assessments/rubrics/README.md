@@ -9,7 +9,7 @@ authority actually lives.
 - [`homework-grading-rubric.md`](homework-grading-rubric.md) frames the 13
   self-graded 100-point problem sets. The *binding* per-set checklist is always
   the week's released solution guide (first instance:
-  [`homework-1-solutions.md`](../../weeks/week-02/homework/homework-1-solutions.md),
+  [`homework-1-solutions.md`](../../weeks/week-02/homework-1-key.md),
   skeleton in
   `homework-solution-template.md`).
 - [`lab-writeup-rubric.md`](../../labs/lab-writeup-rubric.md) is the 10-point dimension frame

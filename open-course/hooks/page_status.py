@@ -76,6 +76,16 @@ def _item(entry: dict, prefix: str = "") -> str:
     return label
 
 
+def _clock(value) -> str:
+    """"17:00" (front matter, 24-hour) as "5:00 pm"."""
+    text = str(value)
+    if text.isdigit():  # YAML reads an unquoted 17:00 as minutes past midnight
+        hours, minutes = divmod(int(text), 60)
+    else:
+        hours, minutes = (int(x) for x in text.split(":")[:2])
+    return f"{(hours - 1) % 12 + 1}:{minutes:02d} {'am' if hours < 12 else 'pm'}"
+
+
 def week_plan(meta: dict, prefix: str = "") -> str:
     """The meetings and due items of one week, as a markdown table."""
     rows = ["| Day | Meeting | Due |", "|---|---|---|"]
@@ -83,7 +93,7 @@ def week_plan(meta: dict, prefix: str = "") -> str:
     for m in meta.get("meetings") or []:
         days.setdefault(m["day"], [[], []])[0].append(_item(m, prefix))
     for d in meta.get("due") or []:
-        days.setdefault(d["day"], [[], []])[1].append(f"{_item(d, prefix)}, {d['time']}" if d.get("time") else _item(d, prefix))
+        days.setdefault(d["day"], [[], []])[1].append(f"{_item(d, prefix)}, {_clock(d['time'])}" if d.get("time") else _item(d, prefix))
     for day, (meetings, due) in days.items():
         rows.append(f"| {day} | {'<br>'.join(meetings)} | {'<br>'.join(due)} |")
     note = f"\n\n*As taught: {meta['as_taught']}. Times are Mountain Time.*" if meta.get("as_taught") else ""

@@ -1,33 +1,76 @@
-# Lab 2 Key: Chalk in Torsion (Th Sep 10)
+# Lab 2 key
 
-**Student sheet:** [`../lab-02-chalk-torsion.md`](lab-2.md)
-**Replaced:** the Ansys 2D truss lab, on 2026-09-04 at the instructor's direction; its sheet is kept at `../retired/lab-02-2d-truss.md` and its key at `lab-02-2d-truss-key-retired.md`.
+For [Lab 2](lab-2.md). Model: solid round bar, $d = 10$ mm, $l = 80$ mm,
+$T = 1$ N m, $E = 10$ GPa, $\nu = 0.24$.
 
-## Expected values
+## Reference numbers
 
-Model: solid round bar, d = 10 mm, L = 80 mm, T = 1 N·m, E = 10 GPa, nu = 0.24, 1.5 mm hexahedral mesh.
+| Quantity | Hand | Ansys Workbench, 1.5 mm hexahedral mesh | CalculiX, independent check |
+|---|---:|---:|---:|
+| Largest shear stress at the surface | 5.09 MPa | about 5.15 MPa (1.1 percent high) | 5.10 MPa at mid-length |
+| Largest principal stress | 5.09 MPa | about 5.19 MPa (1.9 percent high) | 5.10 MPa at mid-length |
+| Angle of the tension arrows to the axis | 45 degrees | 45 degrees, all the way round | |
+| Angle of twist of the loaded end | 1.16 degrees | 1.16 degrees | 1.16 degrees |
 
-| Quantity | Hand | Reference run (2024 R1) |
-|---|---:|---:|
-| Maximum shear stress at the surface | 5.093 MPa | 5.154 MPa (1.2 % high) |
-| Maximum principal stress | 5.093 MPa | 5.186 MPa |
-| Angle of maximum principal arrows to the axis | 45 degrees | 45 degrees, all the way round |
-| Twist of the free end | 1.16 degrees | 0.1011 mm at r = 5 mm, which is 1.16 degrees |
-| von Mises (not asked for; students misread it as the shear) | 8.82 MPa | 8.93 MPa |
-| P-3, chalk fracture torque, d = 9.5 mm, tau_ult = 2 MPa | 0.34 N·m | measured diameter varies 9.3 to 9.8 mm; accept 0.31 to 0.37 N·m |
+**Hand values.**
 
-Reference run and solved archives: sibling repository a private course repository, `outputs/torsion-001/wb_mech_result.txt`, `ansys/workbench/torsion_chalk_gui.wbpz` and `torsion_chalk_wb.wbpz`.
+1. $\tau_{\max} = \dfrac{16T}{\pi d^3} = \dfrac{16(1000\ \text{N mm})}{\pi (10\ \text{mm})^3} = 5.09\ \text{MPa}$
+2. Pure shear: $\sigma_1 = +5.09$ MPa and $\sigma_2 = -5.09$ MPa, on planes at
+   $\pm 45$ degrees to the axis.
+3. $G = \dfrac{E}{2(1 + \nu)} = \dfrac{10\,000}{2(1.24)} = 4032\ \text{MPa}$,
+   $J = \dfrac{\pi d^4}{32} = 981.7\ \text{mm}^4$, and
+   $\theta = \dfrac{Tl}{GJ} = \dfrac{(1000)(80)}{(4032)(981.7)} = 0.0202\ \text{rad} = 1.16°$.
 
-## Grading guide (10 pts; accuracy against this table, not completion)
+The CalculiX run is [ccx_lab2_torsion.py](checks/ccx_lab2_torsion.py): quadratic
+hexahedral elements (C3D20R), 8192 elements and 35 169 nodes, the loaded face
+tied to a rigid body carrying the 1000 N mm moment.
 
-| Item | Pts | Full marks | Typical deductions |
-|---|---:|---|---|
-| Stage A | 4 | 10 × 80 mm bar; P-1 = 5.09 MPa worked with units shown; FEA within 3 % of it; the unit system Mechanical was in named in the sheet's Table 6-0 | −2 if the FEA value is off by a factor of 1000 and not diagnosed in A-1 (the moment typed as 1 on a mm-kg-N system); −1 for P-1 with no units; −1 for no unit system named |
-| Stage B: plot and paragraph | 3 | Vector plot zoomed with only the maximum principal arrows shown; paragraph says pure shear is tension at 45 degrees, chalk is tension-governed so it opens perpendicular to the arrows, a constant angle wrapping a cylinder is a helix, a ductile bar yields in shear on the cross-section | −1 for an unzoomed three-color plot; −1 if the paragraph says the model "simulates the crack"; −1 if the ductile case is missing |
-| Stage B: hand values | 3 | P-2 (plus and minus tau at plus and minus 45 degrees) and P-3 (about 0.34 N·m for d = 9.5 mm) worked; T_ult in Table 6-1; A-2 says stress is independent of E and the twist is not. No bench chalk-breaking in this lab (the class already did the demo), so there is no measured diameter to record | −1 per missing item |
+## The decision: acceptable answers
 
-The exit question carries no points; an absent or bad-faith answer holds the submission at incomplete. A good answer: the agreement proves the model solves the torsion idealisation correctly (verification); it proves nothing about the chalk's strength or flaws (no validation); one measurement wanted is the actual fracture torque of a few sticks, or the scatter in tau_ult.
+**Where to read.** Any section at least one diameter (10 mm) from both end
+faces is acceptable, and mid-length, 40 mm from the support, is the natural
+choice. The strongest reports probe the surface from end to end and find the
+shear nearly flat along the whole bar: a round bar's cross sections stay plane
+in torsion, so a fixed end face and a moment spread over the other face
+disturb the field very little. In the CalculiX run the surface shear at
+mid-length is 5.10 MPa, and the largest value anywhere (5.11 MPa) sits along a
+seam of the mesh, the same at every section, rather than at an end. A report that reads the overall
+maximum, says where it is, and explains why it differs from the mid-length
+value also earns full marks. A report that copies the overall maximum without
+saying where it came from earns the table row but not the decision row.
 
-## Exit question, model answer
+**The mesh check.** Any second element size with both readings reported earns
+the row. Halving the 1.5 mm size should move the reading by well under
+2 percent, which shows 1.5 mm is fine enough; a much coarser mesh can move it
+by more, and saying so, with the percent change, is a correct answer too.
 
-Verification, not validation: the model and the hand equation solve the same idealisation, so agreement was expected and says the build is right. It does not say chalk fails at 2 MPa, or that a real stick has the flaw population and the section this bar has. Before trusting 0.34 N·m: break several sticks on a torque wrench or a known lever arm and read the spread.
+**Why the model reads 1 to 2 percent high.** The model reports stress at
+nodes, averaged from the elements around each node, and a finite mesh only
+approximates the round surface; both effects shrink as the mesh is refined.
+The hand formula itself is exact for this bar.
+
+## Figure 1 and the explanation
+
+Full marks need a plot zoomed until the tension arrows are plainly at 45
+degrees, with only the bar in the frame, and an explanation that says: the
+surface is in pure shear, which is the same state as tension and compression
+of equal size on planes at 45 degrees; chalk is brittle and much weaker in
+tension, so it opens perpendicular to the tension arrows; a crack that keeps a
+constant 45 degree angle around a round bar is a helix; a ductile bar yields
+in shear first, on the cross section, and tears straight across.
+
+## Common errors
+
+- **The moment typed as 1 instead of 1000 N mm:** every stress a thousand times
+  too small. The 5 MPa hand value catches it.
+- **The radius and the diameter swapped:** $d$ in place of $r$ in $Tr/J$
+  doubles the stress; the radius in $\pi d^4/32$ makes $J$ sixteen times too
+  small.
+- **Reading the von Mises stress as the shear stress:** for pure shear von
+  Mises is $\sqrt{3}\,\tau = 8.8$ MPa, not 5.1 MPa.
+- **The moment about the wrong axis:** the stress is not uniform around the
+  surface, which is the tell.
+- **Concluding that the model proves chalk breaks at a given torque.** The
+  agreement shows the model solves the same idealized problem as the hand
+  formula (verification). It says nothing about the strength or flaws of real
+  chalk; breaking several sticks with a known torque would.
