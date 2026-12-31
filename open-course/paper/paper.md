@@ -65,7 +65,8 @@ The course has 9 learning outcomes: free-body and shear and moment diagrams;
 static and fatigue combined loading; deflection of structural members; static
 failure theories; stress analysis of components; buckling prediction; finite
 element analysis; structured problem solving; and real-world applications and
-technical communication. Topics follow Shigley chapters 1 to 8 and 19.
+technical communication. Topics follow Shigley chapters 1 to 8, 11, 14 and
+19; chapters 11 and 14, on bearings and gears, supply one section each.
 
 Counted on 31 December 2026 by `paper/count_course.py`, the open copy covers
 15 weeks: 40 lectures with 39 interactive presentations, 25 of them with
