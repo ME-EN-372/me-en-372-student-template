@@ -186,8 +186,15 @@ window.MathJax = {
 };
 </script>
 <script id="MathJax-script" async
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+        src="{home}assets/vendor/mathjax/tex-mml-chtml.js"></script>
 </head>"""
+
+# MathJax is served from the course site itself (docs/assets/vendor/mathjax/,
+# published by MkDocs at /assets/vendor/mathjax/), and the theme's web font is
+# left to the reader's own fonts, so a tutorial page asks no other server for
+# anything. copy_vendor() also puts MathJax in _site/ for a tutorials-only build.
+MATHJAX_SRC = REPO / "docs" / "assets" / "vendor" / "mathjax"
+WEB_FONT_IMPORT = re.compile(r"""@import\s+url\(["']?https://fonts\.googleapis\.com/[^)]*\)\s*;?\n?""")
 
 # Text that means a page needs the math engine. Deliberately the same span
 # definition scripts/math_markdown.py uses, imported rather than re-guessed, so
@@ -995,6 +1002,23 @@ def unpublish_internal_pages() -> int:
     return removed
 
 
+def copy_vendor() -> None:
+    """Serve MathJax from the site, and drop the theme's Google Fonts import."""
+    if MATHJAX_SRC.is_dir():
+        dest = SITE / "assets" / "vendor" / "mathjax"
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(MATHJAX_SRC, dest)
+    stripped = 0
+    for css in SITE.rglob("*.css"):
+        text = css.read_text(encoding="utf-8")
+        new = WEB_FONT_IMPORT.sub("", text)
+        if new != text:
+            css.write_text(new, encoding="utf-8")
+            stripped += 1
+    print(f"removed the web font import from {stripped} style sheets")
+
+
 def post_process_pages():
     """Add the light color-scheme meta and a hub bar to every generated page.
 
@@ -1022,7 +1046,7 @@ def post_process_pages():
         if "MathJax-script" not in text and "</head>" in text:
             marked = mark_math(text)
             if marked != text:
-                text = marked.replace("</head>", MATHJAX, 1)
+                text = marked.replace("</head>", MATHJAX.replace("{home}", home), 1)
                 mathed += 1
 
         # Money is written `\$15` in the markdown so it cannot be mistaken for
@@ -1165,6 +1189,7 @@ def main() -> int:
         "".join(f"{old} {new} 301\n" for old, new in LEGACY_REDIRECTS), encoding="utf-8"
     )
     post_process_pages()
+    copy_vendor()
     unpublish_internal_pages()
     print(f"built {len(built)}/{len(slugs)} tutorials into {SITE}")
 
