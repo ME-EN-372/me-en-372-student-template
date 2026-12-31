@@ -137,6 +137,7 @@ counts the load levels.
 | $\epsilon_f$ | true strain at fracture: at least 0.05 for a ductile material | none | Week 7, L19 | same ([§5-3, p. 259][S5-3]) |
 | $n$, $n_d$ | factor of safety; design factor | none | Week 1, L1 | same ([§1-11, p. 15][S1-11]) |
 | $n_f$, $n_y$ | fatigue factor of safety; factor of safety against yielding on the first cycle | none | Week 8, L22 | same |
+| $\mu$, $\hat\sigma$ | mean and standard deviation of a quantity, as $\mu_S$ and $\hat\sigma_S$ for a strength | as the quantity | Week 10, L26 | same ([§1-12, p. 18][S1-12]) |
 
 ### Stress concentration and fatigue
 
@@ -230,7 +231,7 @@ Shigley's. The rule the course follows for each:
   needs two of these says which.
 - **$f$**: the fraction of $S_{ut}$ reached at $10^3$ cycles in the S-N
   line, and the coefficient of friction in a press fit or a thread. The
-  coefficient of friction is never written $\mu$.
+  coefficient of friction is never written $\mu$, which in L26 is a mean.
 - **$D$**: the larger diameter at a shoulder, and the damage in Miner's rule,
   $D = \sum n_i/N_i$, only there.
 - **$F$ and $P$**: every force is $F$, except Shigley's $P$ for the external
@@ -247,6 +248,8 @@ Shigley's. The rule the course follows for each:
   stress is written $F_i/A_t$.
 - **$p$**: a pressure. A thread's pitch, also $p$ in Shigley, appears only in
   thread geometry.
+- **$\hat\sigma$**: a standard deviation, always written with its hat, so
+  it never reads as a stress.
 - **$\sigma_0$**: the nominal stress at a notch; the course does not write it
   $\sigma_{\text{nom}}$.
 - **$\sigma_a$ and $\sigma_{ar}$**: $\sigma_a$ is the alternating stress at the
@@ -270,6 +273,7 @@ Shigley's. The rule the course follows for each:
 <!-- shigley-links -->
 [F3-3]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/36[data-uuid-290236abb4fb452fad2e861a94a32512]/4/2[data-uuid-25b57905bbd143b3831680682ea08608]/2[data-uuid-e7625a3206674e99a6b01d4e2e449475]/4/1:13[nti%2Con%20]
 [S1-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4
+[S1-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4
 [S3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4
 [S3-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4
 [S3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4
