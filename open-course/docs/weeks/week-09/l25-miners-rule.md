@@ -103,8 +103,7 @@ and render: [make_cad_figures.py](figures/make_cad_figures.py)
 fillet $S_e = 200$ MPa with every Marin factor applied, and $f = 0.868$,
 read from Shigley's chart of $f$ against $S_{ut}$ ([§6-8, p. 316][S6-8]). The
 fit above gives 0.8686 at 87.0 kpsi, which makes the life 0.2 percent longer.
-The
-fully reversed bending stresses at the fillet, with $K_f$ included, and the
+The fully reversed bending stresses at the fillet, with $K_f$ included, and the
 revolutions in one year of service are:
 
 | Duty | $\sigma_{ar}$ (MPa) | Revolutions per year, $n_i$ |
