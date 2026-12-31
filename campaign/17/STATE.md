@@ -301,8 +301,32 @@ finished and checked.
   - **#36 open (draft)**, head `campaign-17/part-8`: the vehicle for the
     rest of this leg. First commit: Week 4 sigma_t (hoop) and sigma_0,
     tau_0 (nominal).
-  - 18:33: #27's run has ended (last commit 17:02) and #27 is marked
-    ready; merged-tree check of open-course + #27 running.
+  - 18:29: **#27 merged** (merge commit a635a23, app token, so the site
+    rebuilt) after open-course + #27 passed everything (0 broken).
+  - 18:29 steering (sgbaird): all ten revision runs have ended; #24 and #27
+    are ours to review and merge; #24 needs the Week 10 Lab 9 line.
+  - 18:37: **#24 merged** (merge commit da763da, job token: no rebuild).
+    Before merging, open-course was merged into `revise/project` and one
+    commit added (996471999): Week 10's Lab 9 line -> `../week-09/lab-9.md`,
+    six known-broken lines that matched nothing removed. That tree passed:
+    checker 0 errors and 0 warnings, every check script, check_project.py,
+    link check 0 broken and 0 known. **All nine run PRs (#19-#27) are now
+    merged.**
+  - #36 (part-8) so far: Week 4 sigma_t and sigma_0; notation page records
+    Week 4's F_a (axial force where a transverse F acts; its CAD figures
+    need CadQuery); L7 tip radius r; L2 F_n (deck and wheel figure);
+    pieces for Weeks 5, 6, 7, 13 and the Week 7 clips; Weeks 5-7 AI-use
+    line and grading sentence on HW4-6, sigma_0 in L19, density in words,
+    L15 stiffness F/delta; Week 1 L2 sigma_A, sigma_B (figures regenerated,
+    the as-taught can figure's label patched to sigma_3); after #24: Week 7
+    P2 and Week 15 P4a/P4 due lines, defense days, the policy's defense
+    row, tutorial titles, examiners' notes linked from adapt.md.
+  - Issue 16's cold read reached Week 1, Week 11, Week 14, Labs 3, 5, 8,
+    the project, the exams and the paper (comments on each PR); its Week 2
+    and course-page findings were never posted (Week 2 redone this leg).
+    **Not read yet: Weeks 3-10, 12, 13, 15; Labs 1, 2, 11, 12, 13.**
+  - Helpers (18:40): Week 4 piece (branch `campaign-17/pieces-week-04`
+    from part-8) and Week 2 piece fixes (`campaign-17/week02-pieces-fix`).
 
 ## Next (leg 3, in order; rewritten at the end of leg 2)
 
