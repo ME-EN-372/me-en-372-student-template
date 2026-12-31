@@ -154,7 +154,7 @@ def bolt_mohr():
     fig.savefig(ASSETS / "l2-ex1-bolt-element.png", dpi=200, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print("wrote l2-ex1-bolt-element.png")
-    for step in (1, 2, 3):
+    for step in (3,):      # the page figure; the presentation draws its own frames
         fig = plt.figure(figsize=(12, 4.4))
         ax1 = fig.add_axes([0.0, 0.05, 0.27, 0.9])
         ax2 = fig.add_axes([0.29, 0.0, 0.42, 1.0])
@@ -190,13 +190,10 @@ def bolt_mohr():
             ], rot=phi)
             ax3.plot([0, 2.5], [0, 0], color=GRAY, ls="--", lw=1.2)
             ax3.add_patch(Arc((0, 0), 3.0, 3.0, theta1=0, theta2=phi, color=INK, lw=1.4))
-        name = "l2-ex1-bolt-mohr.png" if step == 3 else None
-        deck = f"l2-ex1-bolt-mohr-step{step}.png"
-        if name:
-            fig.savefig(HERE / name, dpi=200, bbox_inches="tight", facecolor="white")
-        fig.savefig(ASSETS / deck, dpi=200, bbox_inches="tight", facecolor="white")
+        name = "l2-ex1-bolt-mohr.png"
+        fig.savefig(HERE / name, dpi=200, bbox_inches="tight", facecolor="white")
         plt.close(fig)
-        print("wrote", name or "", deck)
+        print("wrote", name)
 
 
 # ------------------------------------------- L2 Example 2: the layer plane
@@ -240,7 +237,301 @@ def layer_mohr():
     save(fig, "l2-ex2-layer-mohr.png", deck="l2-ex2-layer-mohr.png")
 
 
+# ======================================== L2 presentation: deck build frames
+# Each slide's frames share one canvas size (no tight crop), so a later frame
+# lines up exactly over an earlier one in the deck.
+def deck_save(fig, name):
+    fig.savefig(ASSETS / name, dpi=200, facecolor="white")
+    plt.close(fig)
+    print("wrote", name)
+
+
+def deck_axial():
+    """Slide 3: a bar pulled through its centroid, then with the load offset
+    e = h/6, where the far side just reaches zero and the near side doubles:
+    sigma = (F/A)(1 + 12 e y / h^2)."""
+    h, Lb, e, L0 = 2.0, 6.0, 2.0 / 6, 1.0
+    for step in (1, 2):
+        fig = plt.figure(figsize=(6.4, 3.0))
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_xlim(-2.7, 10.1); ax.set_ylim(-3.0, 3.0)
+        ax.set_aspect("equal"); ax.axis("off")
+        ax.add_patch(Rectangle((0, -h / 2), Lb, h, fc="#e8edf3", ec=INK, lw=1.6))
+        ax.plot([-0.4, Lb + 0.2], [0, 0], color=GRAY, lw=1.0, ls="--")
+        ax.plot([4.3, 4.3], [0.02, 1.55], color=GRAY, lw=0.9)
+        ax.text(4.3, 1.62, "centroid", ha="center", va="bottom", color=INK, fontsize=12)
+        ax.annotate("", xy=(-2.3, -h / 2), xytext=(-2.3, h / 2),
+                    arrowprops=dict(arrowstyle="<->", color=INK, lw=1.0))
+        ax.text(-2.45, 0, r"$h$", ha="right", va="center", fontsize=14)
+        y_load = 0.0 if step == 1 else e
+        arrow(ax, (0, y_load), (-1.7, y_load), RED, lw=2.6, ms=18)
+        ax.text(-1.0, y_load + 0.22, r"$F$", color=RED, fontsize=15, ha="center")
+        ys = np.linspace(-0.9, 0.9, 9)
+        if step == 1:
+            lens = np.full_like(ys, L0)
+        else:
+            lens = L0 * (1 + 12 * e * ys / h ** 2)
+            ax.plot([0, Lb], [e, e], color=RED, lw=1.0, ls=":")
+            ax.plot([0.7, 1.1], [e, e], color=INK, lw=0.8)
+            ax.annotate("", xy=(0.9, -0.55), xytext=(0.9, 0),
+                        arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0,
+                                        shrinkA=0, shrinkB=0, mutation_scale=9))
+            ax.annotate("", xy=(0.9, e), xytext=(0.9, e + 0.55),
+                        arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0,
+                                        shrinkA=0, shrinkB=0, mutation_scale=9))
+            ax.text(1.1, -0.42, r"$e = h/6$", va="center", fontsize=13)
+        for y, L in zip(ys, lens):
+            if L > 0.12:
+                arrow(ax, (Lb, y), (Lb + L, y), VIOLET, lw=1.6, ms=10)
+        top = L0 * (1 + 12 * (e if step == 2 else 0) * (h / 2) / h ** 2)
+        bot = L0 * (1 - 12 * (e if step == 2 else 0) * (h / 2) / h ** 2)
+        ax.plot([Lb + bot, Lb + top], [-h / 2, h / 2], color=VIOLET, lw=1.4)
+        ax.plot([Lb, Lb], [-h / 2, h / 2], color=VIOLET, lw=1.4)
+        if step == 1:
+            ax.text(Lb + L0 + 0.2, 0, r"$F/A$", color=VIOLET, va="center", fontsize=15)
+        else:
+            ax.text(Lb + top + 0.15, h / 2, r"$2F/A$", color=VIOLET, va="center", fontsize=15)
+            ax.text(Lb + 0.2, -h / 2 - 0.3, r"$0$", color=VIOLET, va="center", fontsize=15)
+        deck_save(fig, f"l2-deck-axial-load-step{step}.png")
+
+
+def deck_torsion():
+    """Slide 4: tau = T r / J grows linearly from zero on the axis to its
+    largest at the surface, r = d/2."""
+    for step in (1, 2, 3):
+        fig = plt.figure(figsize=(6.4, 3.4))
+        a1 = fig.add_axes([0.0, 0.0, 0.5, 1.0])
+        a2 = fig.add_axes([0.56, 0.12, 0.4, 0.76])
+        a1.set_xlim(-2.3, 2.3); a1.set_ylim(-2.45, 2.45)
+        a1.set_aspect("equal"); a1.axis("off")
+        a1.add_patch(Circle((0, 0), 1.6, fc="#e8edf3", ec=INK, lw=1.8))
+        a1.plot(0, 0, "o", color=INK, ms=3)
+        a1.add_patch(Arc((0, 0), 4.1, 4.1, theta1=200, theta2=330, color=RED, lw=2.0))
+        th = math.radians(330)
+        tip = np.array([2.05 * math.cos(th), 2.05 * math.sin(th)])
+        tangent = np.array([-math.sin(th), math.cos(th)])     # counterclockwise
+        arrow(a1, tuple(tip - 0.3 * tangent), tuple(tip), RED, lw=2.0, ms=14)
+        a1.text(0, -2.38, r"$T$", color=RED, ha="center", fontsize=16)
+        arrow(a2, (0, 0), (1.18, 0), INK, lw=1.2, ms=10)
+        arrow(a2, (0, 0), (0, 1.28), INK, lw=1.2, ms=10)
+        a2.text(1.2, 0.02, r"$r$", ha="left", va="bottom", fontsize=15)
+        a2.text(0.04, 1.28, r"$\tau$", ha="left", va="top", fontsize=15)
+        a2.text(0, -0.06, r"$0$", ha="center", va="top", fontsize=13)
+        a2.plot([1.0, 1.0], [-0.02, 0.02], color=INK, lw=1.2)
+        a2.text(1.0, -0.06, r"$d/2$", ha="center", va="top", fontsize=13)
+        a2.set_xlim(-0.32, 1.32); a2.set_ylim(-0.25, 1.32); a2.axis("off")
+        if step >= 2:
+            for k in range(1, 6):
+                r = 1.6 * k / 5
+                arrow(a1, (r, 0), (r, 0.16 + 0.9 * k / 5), BLUE, lw=1.8, ms=10)
+            a1.plot([0, 1.6], [0, 0], color=INK, lw=1.0)
+            a1.plot([0, 1.6], [0.16, 1.06], color=BLUE, lw=1.0, ls="--")
+            a1.text(0.8, -0.2, r"$r$", ha="center", va="top", fontsize=14)
+        if step >= 3:
+            a2.plot([0, 1.0], [0, 1.0], color=BLUE, lw=2.4)
+            a2.plot(1.0, 1.0, "o", color=BLUE, ms=7)
+            a2.plot([0, 1.0], [1.0, 1.0], color=GRAY, lw=0.9, ls=":")
+            a2.text(-0.04, 1.0, r"$\tau_{\max}$", ha="right", va="center", fontsize=13, color=BLUE)
+        deck_save(fig, f"l2-deck-torsion-shear-step{step}.png")
+
+
+def deck_pure_shear():
+    """Slide 14: pure shear of 87 MPa on Mohr's circle, the element turned
+    45 degrees, and the 45 degree helix on the bar."""
+    tau = 87.0
+    for step in (1, 2, 3, 4):
+        fig = plt.figure(figsize=(6.4, 3.1))
+        a1 = fig.add_axes([0.0, 0.0, 0.5, 1.0])
+        a2 = fig.add_axes([0.52, 0.0, 0.48, 1.0])
+        a1.axhline(0, color=INK, lw=1.2); a1.axvline(0, color=INK, lw=1.2)
+        a1.add_patch(Circle((0, 0), tau, fill=False, ec=VIOLET, lw=2.4))
+        a1.plot(0, -tau, "o", color=RED, ms=8); a1.plot(0, tau, "o", color=BLUE, ms=8)
+        a1.text(6, -tau - 6, r"$x\ (0,\ 87^{\,\mathrm{ccw}})$", color=RED, va="top", fontsize=12)
+        a1.text(6, tau + 6, r"$y\ (0,\ 87^{\,\mathrm{cw}})$", color=BLUE, va="bottom", fontsize=12)
+        a1.text(128, -6, r"$\sigma$", va="top", ha="right", fontsize=14)
+        a1.text(4, 128, r"$\tau^{\,\mathrm{cw}}$", va="top", fontsize=13)
+        a1.text(4, -128, r"$\tau^{\,\mathrm{ccw}}$", va="bottom", fontsize=13)
+        a1.set_xlim(-130, 130); a1.set_ylim(-132, 132)
+        a1.set_aspect("equal"); a1.axis("off")
+        a2.set_xlim(-2.6, 2.6); a2.set_ylim(-2.5, 2.5)
+        a2.set_aspect("equal"); a2.axis("off")
+        if step >= 2:
+            a1.plot([tau, -tau], [0, 0], "o", color=VIOLET, ms=7)
+            a1.text(tau + 4, 8, r"$\sigma_1$", color=VIOLET, fontsize=14)
+            a1.text(-tau - 4, 8, r"$\sigma_2$", color=VIOLET, fontsize=14, ha="right")
+            a1.add_patch(Arc((0, 0), 70, 70, theta1=-90, theta2=0, color=INK, lw=1.6))
+            a1.text(28, -40, r"$2\phi_p$", fontsize=13)
+        if step == 1 or step == 2:
+            element(a2, 0.0, 0.0, tau, [
+                (r"$\tau_{xy} = 87$", (0.3, 1.55), dict(color=BLUE, fontsize=13)),
+            ], h=0.7)
+            a2.plot([-2.4, 2.4], [0, 0], color=GRAY, lw=1.0, ls="--", zorder=0)
+        if step == 3:
+            element(a2, tau, -tau, 0.0, [
+                (r"$\sigma_1 = +87$", (0.75, 1.75), dict(color=RED, fontsize=13)),
+                (r"$\sigma_2 = -87$", (-2.55, 1.75), dict(color=RED, fontsize=13)),
+            ], h=0.6, rot=45.0)
+            a2.plot([-2.4, 2.4], [0, 0], color=GRAY, lw=1.0, ls="--", zorder=0)
+            a2.add_patch(Arc((0, 0), 2.2, 2.2, theta1=0, theta2=45, color=INK, lw=1.3))
+            a2.text(1.2, 0.3, r"$45^\circ$", fontsize=13)
+        if step == 4:
+            a2.add_patch(Rectangle((-2.2, -0.75), 4.4, 1.5, fc="#e8edf3", ec=INK, lw=1.6))
+            from matplotlib.patches import Ellipse
+            a2.add_patch(Ellipse((-2.2, 0), 0.36, 1.5, fc="#d5dce5", ec=INK, lw=1.4))
+            a2.add_patch(Ellipse((2.2, 0), 0.36, 1.5, fill=False, ec=INK, lw=1.4))
+            for x0 in (-1.4, 0.0, 1.4):
+                a2.plot([x0 - 0.55, x0 + 0.55], [0.55, -0.55], color=INK, lw=2.4)
+            arrow(a2, (0.1, 0.1), (0.85, 0.85), VIOLET, lw=2.2, ms=13)
+            arrow(a2, (-0.1, -0.1), (-0.85, -0.85), VIOLET, lw=2.2, ms=13)
+            a2.text(0.9, 0.95, r"$\sigma_1$", color=VIOLET, fontsize=14)
+            a2.plot([0.0, 1.05], [0.0, 0.0], color=GRAY, lw=1.0, ls="--")
+            a2.add_patch(Arc((0, 0), 1.2, 1.2, theta1=0, theta2=45, color=INK, lw=1.2))
+            a2.text(0.66, 0.08, r"$45^\circ$", fontsize=12)
+            arrow(a2, (-2.45, -1.55), (-1.65, -1.55), INK, lw=1.4, ms=10)
+            a2.text(-1.55, -1.55, r"$x$ (axis)", va="center", fontsize=12)
+        deck_save(fig, f"l2-deck-pure-shear-step{step}.png")
+
+
+BOLT_LIM = (-100, 400, -205, 205)
+
+
+def bolt_state():
+    F, T, d = 30000.0, 35000.0, 12.0
+    sx = F / (math.pi * d ** 2 / 4)
+    txy = 16 * T / (math.pi * d ** 3)
+    C, R = sx / 2, math.hypot(sx / 2, txy)
+    phi = 0.5 * math.degrees(math.atan2(2 * txy, sx))
+    return sx, txy, C, R, phi
+
+
+def mohr_axes(ax, lim):
+    ax.axhline(0, color=INK, lw=1.2)
+    ax.axvline(0, color=INK, lw=1.2)
+    ax.text(lim[1], -0.03 * (lim[3] - lim[2]), r"$\sigma$ (MPa)", ha="right", va="top")
+    ax.text(0.02 * (lim[1] - lim[0]), lim[3], r"$\tau^{\,\mathrm{cw}}$", va="top")
+    ax.text(0.02 * (lim[1] - lim[0]), lim[2], r"$\tau^{\,\mathrm{ccw}}$", va="bottom")
+    ax.set_xlim(lim[0], lim[1]); ax.set_ylim(lim[2], lim[3])
+    ax.set_aspect("equal"); ax.axis("off")
+
+
+def bolt_element(ax, sx, txy):
+    ax.set_xlim(-2.6, 3.6); ax.set_ylim(-2.7, 2.7)
+    ax.set_aspect("equal"); ax.axis("off")
+    element(ax, sx, 0, txy, [
+        (rf"$\sigma_x = {sx:.0f}$", (1.25, 0.3), dict(color=RED, fontsize=12, va="bottom")),
+        (rf"$\tau_{{xy}} = {txy:.0f}$", (0.0, 1.85), dict(color=BLUE, fontsize=12, ha="center")),
+    ])
+    arrow(ax, (-2.4, -2.3), (-1.6, -2.3), INK, lw=1.4, ms=10)
+    arrow(ax, (-2.4, -2.3), (-2.4, -1.5), INK, lw=1.4, ms=10)
+    ax.text(-1.5, -2.35, r"$x$", va="center"); ax.text(-2.45, -1.35, r"$y$", ha="center")
+
+
+def deck_bolt_circle():
+    """Slide 10: Mohr's circle for the bolt shank built one step at a time."""
+    sx, txy, C, R, phi = bolt_state()
+    s1, s2 = C + R, C - R
+    for step in (1, 2, 3, 4):
+        fig = plt.figure(figsize=(7.2, 5.0))
+        a1 = fig.add_axes([0.0, 0.28, 0.3, 0.44])
+        a2 = fig.add_axes([0.3, 0.0, 0.7, 1.0])
+        bolt_element(a1, sx, txy)
+        mohr_axes(a2, BOLT_LIM)
+        a2.plot(sx, -txy, "o", color=RED, ms=9)
+        a2.text(sx + 8, -txy - 8, rf"$x\ ({sx:.0f},\ {txy:.0f}^{{\,\mathrm{{ccw}}}})$", color=RED, fontsize=13, va="top")
+        if step >= 2:
+            a2.plot(0, txy, "o", color=BLUE, ms=9)
+            a2.text(8, txy + 10, rf"$y\ (0,\ {txy:.0f}^{{\,\mathrm{{cw}}}})$", color=BLUE, fontsize=13)
+            a2.plot([sx, 0], [-txy, txy], color=GRAY, lw=1.3)
+            a2.plot(C, 0, "o", color=INK, ms=6)
+            a2.text(C + 6, 10, rf"$C = {C:.0f}$", fontsize=13)
+        if step >= 3:
+            a2.add_patch(Circle((C, 0), R, fill=False, ec=VIOLET, lw=2.4))
+            a2.plot([C, C], [0, R], color=VIOLET, lw=1.0, ls=":")
+            a2.text(C + 8, R * 0.55, rf"$R = {R:.0f}$", color=VIOLET, fontsize=13)
+        if step >= 4:
+            a2.plot([s1, s2], [0, 0], "o", color=VIOLET, ms=8)
+            a2.text(s1 + 5, 10, rf"$\sigma_1 = {s1:.0f}$", color=VIOLET, fontsize=13)
+            a2.text(s2 - 5, 10, rf"$\sigma_2 = {s2:.0f}$", color=VIOLET, fontsize=13, ha="right")
+            a2.plot(C, R, "o", color=VIOLET, ms=7)
+            a2.text(C, R + 9, rf"$\tau = R = {R:.0f}$", color=VIOLET, fontsize=13, ha="center")
+        deck_save(fig, f"l2-deck-bolt-circle-step{step}.png")
+
+
+def deck_bolt_angle():
+    """Slide 11: 2 phi_p on the circle, phi_p on the part."""
+    sx, txy, C, R, phi = bolt_state()
+    s1, s2 = C + R, C - R
+    for step in (1, 2):
+        fig = plt.figure(figsize=(7.2, 5.0))
+        a2 = fig.add_axes([0.0, 0.0, 0.62, 1.0])
+        a1 = fig.add_axes([0.63, 0.52, 0.37, 0.46])
+        a3 = fig.add_axes([0.63, 0.02, 0.37, 0.46])
+        mohr_axes(a2, (-150, 400, -205, 205))
+        a2.add_patch(Circle((C, 0), R, fill=False, ec=VIOLET, lw=2.4))
+        a2.plot(sx, -txy, "o", color=RED, ms=9)
+        a2.text(sx - 6, -txy - 14, r"$x$", color=RED, fontsize=14, va="top", ha="center")
+        a2.plot(0, txy, "o", color=BLUE, ms=9)
+        a2.text(8, txy + 10, r"$y$", color=BLUE, fontsize=14)
+        a2.plot([sx, 0], [-txy, txy], color=GRAY, lw=1.3)
+        a2.plot([C, s1], [0, 0], color=VIOLET, lw=1.3)
+        a2.plot([s1, s2], [0, 0], "o", color=VIOLET, ms=8)
+        a2.text(s1 + 5, 10, rf"$\sigma_1 = {s1:.0f}$", color=VIOLET, fontsize=13)
+        a2.text(s2 - 5, 10, rf"$\sigma_2 = {s2:.0f}$", color=VIOLET, fontsize=13, ha="right")
+        a2.add_patch(Arc((C, 0), 110, 110, theta1=-2 * phi, theta2=0, color=INK, lw=1.8))
+        a2.text(C + 62, -34, rf"$2\phi_p = {2 * phi:.1f}^\circ$", fontsize=13)
+        bolt_element(a1, sx, txy)
+        a3.set_xlim(-2.6, 3.6); a3.set_ylim(-2.7, 2.7)
+        a3.set_aspect("equal"); a3.axis("off")
+        if step == 2:
+            element(a3, s1, s2, 0.0, [
+                (rf"$\sigma_1 = {s1:.0f}$", (1.6, 1.0), dict(color=RED, fontsize=12)),
+                (rf"$\sigma_2 = {s2:.0f}$", (-2.55, 2.1), dict(color=RED, fontsize=12)),
+                (rf"$\phi_p = {phi:.1f}^\circ$", (1.3, -0.75), dict(fontsize=12)),
+            ], rot=phi)
+            a3.plot([0, 2.5], [0, 0], color=GRAY, ls="--", lw=1.2)
+            a3.add_patch(Arc((0, 0), 3.0, 3.0, theta1=0, theta2=phi, color=INK, lw=1.4))
+        deck_save(fig, f"l2-deck-bolt-angle-step{step}.png")
+
+
+def deck_slider_background(name, sx, sy, txy):
+    """Background for the turn-the-element widget. Pixel layout must match the
+    widget's script: viewBox 1000 x 460, element center (190, 235), sigma = 0
+    at (650, 230), 2 px per MPa, screen y down, clockwise shear up."""
+    fig = plt.figure(figsize=(10, 4.6))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 1000); ax.set_ylim(460, 0); ax.axis("off")
+    MX, MY, MS = 650, 230, 2.0
+    ax.plot([15, 365], [235, 235], color="#b9b6d3", lw=1.6, ls=(0, (6, 5)))
+    arrow(ax, (428, MY), (945, MY), INK, lw=1.4, ms=12)
+    ax.plot([MX, MX], [12, 445], color=INK, lw=1.4)
+    ax.text(848, 252, r"$\sigma$ (MPa)", va="top", fontsize=17)
+    ax.text(MX - 8, 14, r"$\tau^{\,\mathrm{cw}}$", ha="right", va="top", fontsize=17)
+    ax.text(MX - 8, 444, r"$\tau^{\,\mathrm{ccw}}$", ha="right", va="bottom", fontsize=17)
+    C = (sx + sy) / 2
+    R = math.hypot((sx - sy) / 2, txy)
+    ax.add_patch(Circle((MX + MS * C, MY), MS * R, fill=False, ec="#b9a9d6", lw=2.0))
+    xp = (MX + MS * sx, MY + MS * txy)
+    yp = (MX + MS * sy, MY - MS * txy)
+    ax.plot(*xp, "o", color=RED, ms=7)
+    ax.plot(*yp, "o", color=BLUE, ms=7)
+    ax.text(xp[0] - 14, xp[1] - 8, r"$x$", color=RED, fontsize=19, ha="right", va="bottom")
+    ax.text(yp[0] + 12, yp[1] + 8, r"$y$", color=BLUE, fontsize=19, va="top")
+    arrow(ax, (32, 429), (86, 429), INK, lw=1.4, ms=11)
+    arrow(ax, (30, 431), (30, 375), INK, lw=1.4, ms=11)
+    ax.text(96, 429, r"$x$", va="center", fontsize=18)
+    ax.text(30, 365, r"$y$", ha="center", va="bottom", fontsize=18)
+    fig.savefig(ASSETS / name, dpi=200, facecolor="white")
+    plt.close(fig)
+    print("wrote", name)
+
+
 if __name__ == "__main__":
     net_section()
     bolt_mohr()
     layer_mohr()
+    deck_axial()
+    deck_torsion()
+    deck_pure_shear()
+    deck_bolt_circle()
+    deck_bolt_angle()
+    deck_slider_background("l2-deck-slider-mixed.png", -60.0, 0.0, -40.0)

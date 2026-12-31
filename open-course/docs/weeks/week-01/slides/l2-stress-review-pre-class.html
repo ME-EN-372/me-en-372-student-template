@@ -166,12 +166,12 @@ a{color:inherit}
 
 <!-- 3 -->
 <section class="slide" data-menu="Axial stress">
-  <h2>Axial stress is \(F/A\), the same everywhere on the cut, only when the load passes through the centroid</h2>
+  <h2>Axial stress: a pull \(F\) spread over the cross section</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-axial-step1.png" alt="A bar pulled by F along its centroidal axis; on a cut, the stress arrows are all the same length">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-axial-step2.png" alt="The same bar pulled by F offset a distance e from the centroid; on the cut the stress grows toward the load's side">
+        <img src="../../../assets/figures/l2-deck-axial-load-step1.png" alt="A bar of depth h pulled by F along its centroid; on the cut every stress arrow is F over A">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-axial-load-step2.png" alt="The same bar pulled by F a distance e of h over 6 from the centroid; on the cut the stress rises from 0 on the far side to 2 F over A on the load's side">
       </div></div>
     </div>
     <div class="col narrow">
@@ -182,7 +182,7 @@ a{color:inherit}
       </div>
       <div class="card"><p>It also needs a straight bar of one material, cut away from the ends and from holes or shoulders.</p></div>
       <div class="q"><p><b>Q:</b> Which breaks \(\sigma = F/A\): compression instead of tension, aluminum instead of steel, or a load offset from the centroid?</p></div>
-      <div class="frag a" data-step="1"><p>The offset load. The bar bends as well as stretches, so the stress is larger on the load's side. Compression or another metal changes the number, not the uniform spread.</p></div>
+      <div class="frag a" data-step="1"><p>The offset load. The bar bends as well as stretches, so the stress is larger on the load's side. An offset \(e\) of only \(h/6\), where \(h\) is the bar's depth, doubles it there and takes the far side to zero. Compression or another metal changes the number, not the uniform spread.</p></div>
     </div>
   </div>
 </section>
@@ -193,9 +193,9 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-torsion-step1.png" alt="A round cross section carrying a torque T, beside empty axes of shear stress against distance from the axis">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-torsion-step2.png" alt="Along one radius the shear arrows grow from zero at the axis to their longest at the surface">
-        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-torsion-step3.png" alt="The shear stress rises in a straight line from zero at the axis to its largest at the surface radius r">
+        <img src="../../../assets/figures/l2-deck-torsion-shear-step1.png" alt="A round cross section carrying a torque T, beside empty axes of shear stress tau against the distance r from the axis, out to the surface at d over 2">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-torsion-shear-step2.png" alt="Along one radius the shear arrows grow in proportion to r, from zero at the axis to their longest at the surface">
+        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-torsion-shear-step3.png" alt="On the axes, tau rises in a straight line from zero at the axis to tau max at r equal to d over 2">
       </div></div>
     </div>
     <div class="col narrow">
@@ -279,7 +279,7 @@ a{color:inherit}
       <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>An M12 bolt with a plain shank 12.0 mm across. Take \(x\) along the axis and \(y\) around the circumference. Nothing acts on the outer face, so the element is in plane stress.</p>
+      <div class="card"><p>An M12 bolt with a plain shank 12.0 mm across. Take \(x\) along the axis and \(y\) around the circumference. Tension is positive, and \(\tau_{xy}\) is positive when it acts in \(+y\) on the \(+x\) face. Nothing acts on the outer face, so the element is in plane stress.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Shigley Section 3-5, p. 101</a></p></div>
       <div class="q"><p><b>Q:</b> Work out \(\sigma_x\) and \(\tau_{xy}\) before advancing. Where on the shank are they largest?</p></div>
       <div class="frag eqblock" data-step="1">
@@ -342,7 +342,7 @@ a{color:inherit}
         </div>
         <div class="staterow">
           <button type="button" class="on" data-state="spindle">Pure shear, \(\tau_{xy} = 87\) MPa</button>
-          <button type="button" data-state="mixed">\(\sigma_x = 80\), \(\sigma_y = -20\), \(\tau_{xy} = 40\) MPa</button>
+          <button type="button" data-state="mixed">\(\sigma_x = -60\), \(\sigma_y = 0\), \(\tau_{xy} = -40\) MPa</button>
         </div>
         <p class="readout">On the turned face: \(\sigma =\) <span id="sval">0</span> MPa, \(\tau =\) <span id="tval">87</span> MPa, <span id="tdir">counterclockwise</span>. Violet: that face on the circle.</p>
       </div>
@@ -362,85 +362,76 @@ a{color:inherit}
 
 <!-- 10 -->
 <section class="slide" data-menu="Mohr's circle, step by step">
-  <h2>Mohr's circle for plane stress: plot the \(x\) and \(y\) faces, and the circle through them holds every other face</h2>
+  <h2>Mohr's circle: the circle through the \(x\) and \(y\) faces holds every other face</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-mohr-step1.png" alt="Axes of normal stress sigma and shear tau, clockwise shear up; the x face plotted at 80 and 40 counterclockwise">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-mohr-step2.png" alt="The y face at minus 20 and 40 clockwise; the line between the two faces crosses the sigma axis at the center C">
-        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-mohr-step3.png" alt="The circle through both faces, centered on C">
-        <img class="frag" data-step="3" src="../../../assets/figures/l2-deck-mohr-step4.png" alt="The principal stresses 94 and minus 34 where the circle crosses the axis, and the largest in-plane shear 64 at the top">
+        <img src="../../../assets/figures/l2-deck-bolt-circle-step1.png" alt="The bolt shank's element beside axes of normal stress sigma and shear tau, clockwise shear up; the x face plotted below the axis at 265 and 103 counterclockwise">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-bolt-circle-step2.png" alt="The y face above the axis at 0 and 103 clockwise; the line between the two faces crosses the sigma axis at the center C, 133">
+        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-bolt-circle-step3.png" alt="The circle through both faces, centered on C, with radius R of 168">
+        <img class="frag" data-step="3" src="../../../assets/figures/l2-deck-bolt-circle-step4.png" alt="The principal stresses 301 and minus 35 where the circle crosses the axis, and the largest in-plane shear, 168, at the top">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A mixed state: \(\sigma_x = 80\), \(\sigma_y = -20\), \(\tau_{xy} = 40\) MPa. Shear that turns the element clockwise is plotted up.</p>
+      <div class="card"><p>The bolt shank from slide 7: \(\sigma_x = 265\), \(\sigma_y = 0\), \(\tau_{xy} = 103\) MPa. Clockwise shear is plotted up.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Shigley Section 3-6, p. 102</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/18[data-uuid-f28628dbc4004e53999e5711364693ef]/4/2[data-uuid-a32f37b29fa844fca38917ffb31c41e5]/4">Figure 3-12, p. 106</a></p></div>
+      <div class="q"><p><b>Q:</b> The \(x\) face's shear turns the element counterclockwise. Above or below the axis? And the \(y\) face?</p></div>
+      <div class="frag a" data-step="1"><p>Below, at (265, 103). The \(y\) face's shear turns it clockwise: above, at (0, 103).</p></div>
       <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(C = \dfrac{\sigma_x + \sigma_y}{2} = 30\ \text{MPa}\)</div>
-        <p class="gloss">\(C\): the center, on the \(\sigma\) axis.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a></p>
+        <div class="eq small">\(C = \dfrac{\sigma_x + \sigma_y}{2} = 133\ \text{MPa}\)</div>
       </div>
       <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2} = 64\ \text{MPa}\)</div>
-        <p class="gloss">\(R\): the radius, \(\sqrt{50^2 + 40^2}\).</p>
+        <div class="eq small">\(R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2} = 168\ \text{MPa}\)</div>
+        <p class="gloss">\(C\): the center, on the \(\sigma\) axis. \(R\): the radius.</p>
       </div>
       <div class="frag eqblock" data-step="3">
-        <div class="eq small">\(\sigma_1, \sigma_2 = C \pm R = 94,\ -34\ \text{MPa}\)</div>
-        <div class="eq small">\(\tau_{\max,\,\text{in-plane}} = R = 64\ \text{MPa}\)</div>
-        <p class="gloss">\(\sigma_1\), \(\sigma_2\): the principal stresses, where the circle crosses the axis. \(R\) is also the largest in-plane shear, at the top of the circle.</p>
+        <div class="eq small">\(\sigma_1, \sigma_2 = C \pm R = 301,\ -35\ \text{MPa}\)</div>
+        <div class="eq small">\(\tau_{\max,\,\text{in-plane}} = R = 168\ \text{MPa}\)</div>
+        <p class="gloss">Where the circle crosses the axis; \(R\) is the largest in-plane shear. Ranked with the free surface's zero (L8), \(-35\) MPa is \(\sigma_3\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a></p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 11 -->
-<section class="slide" data-menu="The angle, doubled">
-  <h2>Angles double on the circle, so the principal directions sit 19.3 degrees from \(x\) on the part</h2>
+<section class="slide" data-menu="The bolt's principal directions">
+  <h2>From the circle back to the bolt: the principal directions</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-principal-step1.png" alt="Mohr's circle with the x face and sigma 1 marked, beside the element with sigma x 80, sigma y minus 20 and tau x y 40">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-principal-step2.png" alt="On the circle, the angle 2 phi p runs counterclockwise from the x face to sigma 1">
-        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-principal-step3.png" alt="The element turned 19.3 degrees counterclockwise carries sigma 1 of 94 and sigma 2 of minus 34 megapascals and no shear">
+        <img src="../../../assets/figures/l2-deck-bolt-angle-step1.png" alt="The shank's Mohr's circle with the angle 2 phi p of 37.9 degrees running counterclockwise from the x face to sigma 1, beside the shank element">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-bolt-angle-step2.png" alt="Below the shank element, the element turned 18.9 degrees counterclockwise, carrying sigma 1 of 301 and sigma 2 of minus 35 megapascals and no shear">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> \(x\) and \(\sigma_1\) are 38.7 degrees apart on the circle. How far apart are they on the part?</p></div>
+      <div class="q"><p><b>Q:</b> On the circle, \(\sigma_1\) is 37.9 degrees counterclockwise from the \(x\) face. How far from \(x\), and which way, does \(\sigma_1\) act on the bolt?</p></div>
       <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y} = \dfrac{80}{100}, \quad 2\phi_p = 38.7^\circ\)</div>
-        <p class="gloss">\(\phi_p\): the angle from \(x\) to a principal direction. Counterclockwise on this circle is counterclockwise on the part.</p>
+        <div class="eq small">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y} = \dfrac{2(103)}{265} = 0.778\)</div>
+        <div class="eq small">\(2\phi_p = 37.9^\circ\)</div>
+        <p class="gloss">Principal direction. \(\phi_p\): the angle from \(x\) to a principal direction. Counterclockwise on this circle is counterclockwise on the part.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/6[data-uuid-7e376cf8afc944c68a9fcaf1819e46cc]/2[data-uuid-ef55bb9b65824fd08c8860843d6ab380]/2[data-uuid-7553d3b8377f4b30b2a0b1174fbc0145]/2/2/4[data-uuid-5293d669ca144cf5886a8a594c64aafe]">Shigley Eq. (3-13), p. 104</a></p>
       </div>
-      <div class="frag a" data-step="2"><p>Half as far: \(\phi_p = 19.3^\circ\) counterclockwise from \(x\). Those faces carry 94 and \(-34\) MPa and no shear.</p></div>
-      <div class="frag q" data-step="3"><p><b>Q:</b> So 90 degrees on the circle is how many degrees on the part?</p></div>
-      <div class="frag a" data-step="4"><p>45 degrees. The faces of largest shear sit 45 degrees from the principal directions.</p></div>
+      <div class="frag a" data-step="1"><p>Half as far: \(\phi_p = 18.9^\circ\) counterclockwise from \(x\). Those faces carry 301 and \(-35\) MPa and no shear.</p></div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> So 90 degrees on the circle is how many degrees on the part?</p></div>
+      <div class="frag a" data-step="3"><p>45 degrees. The faces of largest shear sit 45 degrees from the principal directions.</p></div>
     </div>
   </div>
 </section>
+
 <!-- 12 -->
-<section class="slide" data-menu="The bolt shank on Mohr's circle">
-  <h2>While the wrench is on, the shank carries 301 MPa on planes 18.9 degrees from its axis, 13 percent above \(F/A\)</h2>
+<section class="slide" data-menu="The bolt shank: what the torque adds">
+  <h2>Q: While the wrench turns, how much does the torque add to the largest normal stress in the shank?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-ex1-bolt-mohr-step1.png" alt="The shank element: sigma x of 265 and tau x y of 103 megapascals">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-ex1-bolt-mohr-step2.png" alt="Mohr's circle for the shank: the x face at 265 and 103 counterclockwise, the y face at 0 and 103 clockwise, center 133 and radius 168">
-        <img class="frag" data-step="2" src="../../../assets/figures/l2-ex1-bolt-mohr-step3.png" alt="The circle crosses the axis at sigma 1 of 301 and sigma 2 of minus 35; the principal element is turned 18.9 degrees counterclockwise">
-      </div></div>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l2-ex1-bolt.png" alt="CAD model of a hex bolt with a plain 12 millimeter shank clamping two flanges, cut away to show the shank, with the nut on the far side"></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Draw the circle for \(\sigma_x = 265\), \(\sigma_y = 0\), \(\tau_{xy} = 103\) MPa. Find \(\sigma_1\), \(\sigma_2\) and \(\phi_p\) before advancing.</p></div>
-      <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(C = 265/2 = 133\ \text{MPa}\)</div>
-        <div class="eq small">\(R = \sqrt{133^2 + 103^2} = 168\ \text{MPa}\)</div>
-      </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\sigma_1, \sigma_2 = C \pm R = 301,\ -35\ \text{MPa}\)</div>
-        <div class="eq small">\(\tan 2\phi_p = \dfrac{2(103)}{265}, \quad \phi_p = 18.9^\circ\)</div>
-      </div>
-      <div class="frag a" data-step="2"><p>A preload calculation alone sees 265 MPa. The torque from the wrench adds 13 percent while the wrench is on. The threads are worse again, with less area and a notch at each root.</p></div>
-      <div class="frag q" data-step="3"><p><b>Q:</b> Check: what is \(\sigma_1 + \sigma_2\), and why must it be that?</p></div>
-      <div class="frag a" data-step="4"><p>266, which is \(\sigma_x + \sigma_y = 265\) to rounding: the sum of the normal stresses on any two perpendicular faces is the same.</p></div>
+      <div class="card"><p>A preload calculation alone sees \(\sigma_x = F/A = 265\) MPa. Slides 10 and 11 found \(\sigma_1\) with the torque's shear included.</p></div>
+      <div class="q"><p><b>Q:</b> By what percent does \(\sigma_1\) exceed \(F/A\), and on what planes does it act?</p></div>
+      <div class="frag a"><p>13 percent: \(\sigma_1 = 301\) MPa against 265 MPa, on planes 18.9 degrees from the axis, for as long as the wrench is on. The threads are worse again, with less area and a notch at each root.</p></div>
+      <div class="frag q"><p><b>Q:</b> Check: what is \(\sigma_1 + \sigma_2\), and why must it be that?</p></div>
+      <div class="frag a"><p>266, which is \(\sigma_x + \sigma_y = 265\) to rounding: the sum of the normal stresses on any two perpendicular faces is the same.</p></div>
     </div>
   </div>
 </section>
@@ -457,13 +448,14 @@ a{color:inherit}
       <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A PLA link, strap 12 by 8 mm, carries 480 N. Printed tilted, its layer normal is at \(\phi = 30^\circ\) from the axis.</p></div>
+      <div class="card"><p>A PLA (polylactic acid) link, strap 12 by 8 mm, carries 480 N. Its layer normal is tilted \(\phi = 30^\circ\) from the axis.</p></div>
       <div class="q"><p><b>Q:</b> What normal and shear stress act across the layers?</p></div>
       <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\sigma_x = 480/96 = 5.0\ \text{MPa}, \quad C = R = 2.5\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_x = 480/96 = 5.0\ \text{MPa}\)</div>
+        <div class="eq small">\(C = R = 2.5\ \text{MPa}\)</div>
         <div class="eq small">\(\sigma = 2.5 + 2.5\cos 60^\circ = 3.75\ \text{MPa}\)</div>
         <div class="eq small">\(\tau = -2.5\sin 60^\circ = -2.17\ \text{MPa}\)</div>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/14[data-uuid-fc4a7f3ba99d4b7c88c4fe12d03facfd]/2[data-uuid-bb96403b10f74cee9a60d36b566b3200]/2[data-uuid-4e70643c0ad741c696e309f332960a6a]/2/2/4[data-uuid-807fc713f4e64c40b8fd8c7dd67ad883]">Shigley Eq. (3-8), p. 103</a></p>
+        <p class="gloss">Axial stress; the center and radius, each \(\sigma_x/2\); the layer face at \(2\phi = 60^\circ\), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/14[data-uuid-fc4a7f3ba99d4b7c88c4fe12d03facfd]/2[data-uuid-bb96403b10f74cee9a60d36b566b3200]/2[data-uuid-4e70643c0ad741c696e309f332960a6a]/2/2/4[data-uuid-807fc713f4e64c40b8fd8c7dd67ad883]">Shigley Eq. (3-8), p. 103</a></p>
       </div>
       <div class="frag a" data-step="1"><p>3.75 MPa pulls the layers apart and 2.17 MPa slides them, clockwise on the element. Printed lying flat, \(\phi = 90^\circ\), the layers carry neither.</p></div>
       <div class="frag q" data-step="2"><p><b>Q:</b> Which layer angle puts the most shear along the layers?</p></div>
@@ -475,14 +467,14 @@ a{color:inherit}
 
 <!-- 14 -->
 <section class="slide" data-menu="Pure torsion on Mohr's circle">
-  <h2>A shaft in pure torsion carries \(\sigma_1 = \tau\) on the same 45 degree plane the chalk broke on</h2>
+  <h2>Pure torsion on Mohr's circle: a circle centered on the origin</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-deck-pure-torsion-step1.png" alt="Mohr's circle for pure shear: centered on the origin, radius 87, with the x face at the bottom and the y face at the top">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-pure-torsion-step2.png" alt="Sigma 1 and sigma 2 at plus and minus 87, 90 degrees around the circle from the x face; beside it the element in pure shear">
-        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-pure-torsion-step3.png" alt="The element turned 45 degrees: sigma 1 of plus 87 in tension on one diagonal, sigma 2 of minus 87 in compression on the other">
-        <img class="frag" data-step="3" src="../../../assets/figures/l2-deck-pure-torsion-step4.png" alt="On the bar, sigma 1 runs at 45 degrees to the axis, and a crack across it winds around the bar as a helix">
+        <img src="../../../assets/figures/l2-deck-pure-shear-step1.png" alt="Mohr's circle for pure shear: centered on the origin, radius 87, with the x face at the bottom and the y face at the top; beside it the element in pure shear">
+        <img class="frag" data-step="1" src="../../../assets/figures/l2-deck-pure-shear-step2.png" alt="Sigma 1 and sigma 2 at plus and minus 87, 90 degrees around the circle from the x face">
+        <img class="frag" data-step="2" src="../../../assets/figures/l2-deck-pure-shear-step3.png" alt="The element turned 45 degrees: sigma 1 of plus 87 in tension on one diagonal, sigma 2 of minus 87 in compression on the other">
+        <img class="frag" data-step="3" src="../../../assets/figures/l2-deck-pure-shear-step4.png" alt="A bar seen from the side: sigma 1 at 45 degrees to its axis, and crack lines across sigma 1 winding around the bar">
       </div></div>
     </div>
     <div class="col narrow">
@@ -493,7 +485,7 @@ a{color:inherit}
         <p class="gloss">\(2\phi_p = 90^\circ\) on the circle, so \(\phi_p = 45^\circ\) on the part.</p>
       </div>
       <div class="frag a" data-step="2"><p>At 45 degrees: tension on one diagonal, compression on the other, each as large as the shear.</p></div>
-      <div class="frag card" data-step="3"><p>With the free surface's zero, the three principal stresses are 87, 0 and \(-87\) MPa. The largest shear is still 87 MPa, on the cross section.</p>
+      <div class="frag card" data-step="3"><p>Ranked with the free surface's zero, as L8 does: \(\sigma_1 = 87\), \(\sigma_2 = 0\) and \(\sigma_3 = -87\) MPa. The largest shear is still 87 MPa, on the cross section.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a></p></div>
     </div>
   </div>
@@ -577,21 +569,34 @@ a{color:inherit}
 <!-- 19 -->
 <section class="slide title-slide" data-menu="Summary">
   <h1>Find the critical point, then read its principal stresses off Mohr's circle</h1>
-  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
-    <div class="card blue" style="flex:1">
-      <div class="eq">\(\sigma = \dfrac{F}{A},\quad \tau = \dfrac{Tr}{J}\)</div>
-      <p class="mini">Axial stress, Shigley Section 3-9: the load through the centroid, away from holes and shoulders. Torsion, Eq. (3-37): round sections only, largest at the surface; \(16T/(\pi d^3)\) for a solid shaft, Eq. (3-40).</p>
+  <div style="display:grid;grid-template-columns:0.8fr 1fr 1.35fr;gap:12px;margin-top:16px;max-width:1190px">
+    <div class="card blue">
+      <div class="eq" style="font-size:20px">\(\sigma = \dfrac{F}{A}\)</div>
+      <p class="mini">Axial stress, Shigley <span style="white-space:nowrap">Section 3-9</span>: the load through the centroid, away from holes and shoulders.</p>
     </div>
-    <div class="card violet" style="flex:1.45">
-      <div class="eq" style="font-size:21px;white-space:nowrap">\(\sigma_1, \sigma_2 = C \pm R,\quad C = \dfrac{\sigma_x + \sigma_y}{2},\quad R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
-      <p class="mini">Principal stresses, Eq. (3-14), for any plane stress state. \(R\) is the largest in-plane shear. Eq. (3-8) gives the stress on a face at any angle \(\phi\): a weld, a glue line, a print layer.</p>
+    <div class="card blue">
+      <div class="eq" style="font-size:20px">\(\tau = \dfrac{Tr}{J}\)</div>
+      <div class="eq" style="font-size:20px">\(J = \dfrac{\pi d^4}{32}\)</div>
+      <div class="eq" style="font-size:20px">\(\tau_{\max} = \dfrac{16T}{\pi d^3}\)</div>
+      <p class="mini">Torsional shear, <span style="white-space:nowrap">Eq. (3-37)</span>; polar second moment of a solid round section, <span style="white-space:nowrap">Eq. (3-38)</span>; surface shear of a solid shaft, <span style="white-space:nowrap">Eq. (3-40)</span>. Round sections only.</p>
     </div>
-    <div class="card green" style="flex:0.9">
-      <div class="eq">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}\)</div>
-      <p class="mini">Principal direction, Eq. (3-13), counterclockwise from \(x\). Angles double on the circle; check which principal stress it gives with Eq. (3-8).</p>
+    <div class="card violet">
+      <div class="eq" style="font-size:18px">\(\sigma = C + \dfrac{\sigma_x - \sigma_y}{2}\cos 2\phi + \tau_{xy}\sin 2\phi\)</div>
+      <div class="eq" style="font-size:18px">\(\tau = -\dfrac{\sigma_x - \sigma_y}{2}\sin 2\phi + \tau_{xy}\cos 2\phi\)</div>
+      <p class="mini">Stress on a face turned \(\phi\) from \(x\), <span style="white-space:nowrap">Eq. (3-8)</span> and the shear equation beside it: a weld, a glue line, a print layer.</p>
+    </div>
+    <div class="card violet" style="grid-column:1 / span 2">
+      <div class="eq" style="font-size:20px">\(C = \dfrac{\sigma_x + \sigma_y}{2}\)</div>
+      <div class="eq" style="font-size:20px">\(R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
+      <div class="eq" style="font-size:20px">\(\sigma_1, \sigma_2 = C \pm R\)</div>
+      <p class="mini">Center, radius and principal stresses, <span style="white-space:nowrap">Eq. (3-14)</span>, for any plane stress state. \(R\) is the largest in-plane shear.</p>
+    </div>
+    <div class="card green">
+      <div class="eq" style="font-size:20px">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}\)</div>
+      <p class="mini">Principal direction, <span style="white-space:nowrap">Eq. (3-13)</span>, counterclockwise from \(x\). Angles double on the circle; check which principal stress it gives with <span style="white-space:nowrap">Eq. (3-8)</span>.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">Tension positive; \(\tau_{xy}\) positive in \(+y\) on the \(+x\) face; on Mohr's circle, clockwise shear is plotted up.</p>
+  <p class="sub" style="font-size:17px">Tension positive; \(\tau_{xy}\) positive in \(+y\) on the \(+x\) face; on Mohr's circle, clockwise shear is plotted up.</p>
 </section>
 
 <div id="prog"></div>
@@ -698,7 +703,7 @@ addEventListener("hashchange",function(){if(readHash())render();});
 "use strict";
 var input=document.getElementById("phi");
 if(!input)return;
-var STATES={spindle:{sx:0,sy:0,t:87},mixed:{sx:80,sy:-20,t:40}};
+var STATES={spindle:{sx:0,sy:0,t:87},mixed:{sx:-60,sy:0,t:-40}};
 var state=STATES.spindle;
 var EX=190,EY=235,H=55,K=0.9,GAP=26,MX=650,MY=230,MS=2.0;
 var NS="http://www.w3.org/2000/svg";
