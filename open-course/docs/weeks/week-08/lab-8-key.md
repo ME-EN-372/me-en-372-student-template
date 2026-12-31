@@ -1,166 +1,125 @@
-# Lab 8 Key: Shaft with Keyway: Kt from FEA vs. Charts (Th Oct 22)
+# Lab 8 key
 
-Instructor/TA answer key for `./lab-08-shaft-keyway-kt.md`.
-Default model: stepped shaft Ø32 → Ø25 mm, end-milled keyseat 8 × 4 mm with r = 0.5 mm
-bottom fillet (r/d = 0.02), T = 60 N·m on the free face, fixed Ø32 face.
+For [Lab 8](lab-8.md). Model: the start file `lab08-keyseat-shaft.step`, a
+steel shaft stepped from 32 mm to $d = 25$ mm, with an end-milled keyseat in
+the 25 mm section 8 mm wide, 4 mm deep and 32 mm long (rounded ends of 4 mm
+radius, centered 50 mm from the free end) and floor fillets of $r = 0.5$ mm. $T = 60$ N m on the 25 mm end face, the 32 mm end
+face fixed, $E = 200$ GPa, $\nu = 0.3$, $S_{ut} = 600$ MPa.
 
-**Deliverable:** Lab 8 writeup (written per pair, committed by each partner in their own repository), link submitted on
-the Canvas lab writeup submission, due Wed Oct 28, 5:00 pm MT. Canvas: 10 pts +
-up to 2.5 extra credit, graded for accuracy against the rubric below (two-stage lab
-structure, issue 149; adopted 2026-08-20, remaining labs converted on PR 168).
+## Reference numbers
 
----
+Peak maximum shear stress on the keyseat's floor fillets, from a result scoped
+to those faces, quadratic tetrahedra, 3 mm elements away from the keyseat:
 
-## 1 · Expected results (hand-calc benchmarks)
+| Fillet element size | Ansys Workbench, Fall 2026 | $K_{ts}$ | CalculiX, independent check | $K_{ts}$ |
+|---|---:|---:|---:|---:|
+| 3 mm, no refinement | 45.13 MPa (9 960 elements) | 2.31 | 41.87 MPa (14 552 elements) | 2.14 |
+| 0.30 mm | 48.48 MPa (29 040 elements) | 2.48 | 47.95 MPa (23 964 elements) | 2.45 |
+| 0.20 mm | 48.72 MPa (45 773 elements) | 2.49 | 48.71 MPa (37 212 elements) | 2.49 |
+| 0.133 mm | not run | | 47.95 MPa (73 353 elements) | 2.45 |
 
-### Nominal shear stress (P-1)
+| Quantity | Hand | Ansys Workbench, Fall 2026 | CalculiX |
+|---|---:|---:|---:|
+| Nominal shear stress on the 25 mm section, $\tau_\text{nom}$ | 19.56 MPa | within 0.05 percent, away from the keyseat | 19.57 MPa between the step and the keyseat |
+| $K_{ts}$ | 3.0 (chart) | 2.49 | 2.45 to 2.49 |
+| Peak at the fillet | 58.7 MPa (chart) | 48.72 MPa | 47.95 to 48.71 MPa |
+| $K_{fs}$ with $q = 0.7$ | 2.40 (chart) | 2.04 | 2.02 to 2.04 |
 
-Gross-section, unnotched Ø25 shaft:
+**Hand values.**
 
-```
-τ_nom = 16 T / (π d³) = 16(60 000 N·mm) / (π · 25³ mm³)
-      = 960 000 / 49 087 = 19.56 MPa  ≈ 19.6 MPa
-```
+1. $\tau_\text{nom} = \dfrac{16T}{\pi d^3} = \dfrac{16(60\,000\ \text{N mm})}{\pi (25\ \text{mm})^3} = 19.56\ \text{MPa}$
+2. Chart: $K_{ts} = 3.0$ for an end-milled keyseat in torsion at
+   $r/d = 0.02$, so $\tau_\max = 3.0(19.56) = 58.7$ MPa.
+3. Notch sensitivity in shear from the chart in §6-10 at $r = 0.5$ mm and
+   $S_{ut} = 600$ MPa: $q \approx 0.7$ (accept a legible reading from 0.65 to
+   0.75). $K_{fs} = 1 + 0.7(3.0 - 1) = 2.40$ with the chart, and
+   $K_{fs} = 1 + 0.7(2.49 - 1) = 2.04$ with the model.
+4. Percent difference, with the chart as the hand value:
+   $100\,\lvert 2.49 - 3.0 \rvert / 3.0 = 17.0$ percent, the model below the
+   chart. The $q$ step scales only $K_{ts} - 1$, so the gap in $K_{fs}$ is $q$
+   times the gap in $K_{ts}$: $2.40 - 2.04 = 0.36 \approx 0.7(0.51)$, a
+   difference of about 15 percent.
 
-(Equivalent in SI base units: 960 / (π · 1.5625e-5 m³) = 19.56 MPa.)
+The CalculiX run is [ccx_lab8_keyseat.py](../../labs/checks/ccx_lab8_keyseat.py):
+the start file meshed by gmsh in quadratic tetrahedra (C3D10), graded from
+3 mm down to the fillet size on the four floor-fillet faces, the 25 mm end face
+tied to a rigid body carrying the 60 000 N mm moment, one thread. The reaction
+moment at the fixed face is 60 000 N mm. The hand values are recomputed by
+[check_lab8.py](../../labs/checks/check_lab8.py).
 
-### Chart prediction (P-2, P-3)
+## Where the peak sits, and why the model reads below the chart
 
-- Kts (end-milled keyseat, torsion, r/d = 0.02, Shigley Table 7-1) = **3.0**.
-- Committed prediction: τ_max,pred = 3.0 × 19.56 = **58.7 MPa ≈ 59 MPa** at the keyseat
-  bottom fillet.
+**Location.** On the floor fillets along the straight sides of the keyseat,
+highest at mid-length and the same on both sides, falling toward the rounded
+ends: in the CalculiX run about 48 MPa at mid-length and at most 42 MPa on the
+rounded ends. Mid-length is farthest from both ends, where the section is most
+like a long keyseat. A pair that reports "on the floor
+fillet" is right; mid-length on the straight part is the full answer.
 
-### Notch sensitivity → Kf (P-5, Step 8)
+**The gap to 3.0 is not the mesh.** Two solvers agree within about 1 percent,
+and from 0.30 mm on the readings change by under 2 percent from mesh to mesh.
+A second way: the same cross section solved as two-dimensional torsion (a
+keyseat long enough that its ends do not matter, in the same script) gives
+$K_{ts} = 2.57$, so the short length of this keyseat lowers the model's value
+by only 3 to 5 percent. The rest is the chart: Shigley's 3.0 is a rounded first
+estimate for end-milled keyseats in general, and the factor depends on the
+keyseat's width, depth and fillet. Accept any cause that names a geometric
+difference between this keyseat and the chart's, says which way it moves the
+factor, and does not blame the mesh after a converged ladder.
 
-For r = 0.5 mm (≈ 0.02 in) and S_ut = 600 MPa (~87 ksi), Shigley Fig. 6-26/6-27 gives
-q(shear) ≈ **0.65-0.75** (accept anything students legibly read in that band; q ≈ 0.7 is
-the nominal value).
+## The decision: acceptable answers
 
-- Kfs,chart = 1 + q(Kts − 1) = 1 + 0.7(3.0 − 1) = **2.4** (band 2.3-2.5).
-- Kfs,FEA example: if Kts,FEA = 2.7, Kfs,FEA = 1 + 0.7(1.7) = **2.19**.
+**Settled.** Three fillet sizes at a constant ratio, each reading scoped to the
+fillet, and the last two changes each under the stated tolerance with the peak
+in the same place. Both reference runs meet a 3 percent tolerance from 0.30 mm
+on (Ansys $+0.5$ percent from 0.30 to 0.20 mm; CalculiX $+1.6$ then $-1.6$
+percent). A reading that wanders by a percent or two, rather than climbing, is
+settled: the wander comes from the unstructured mesh. The jump from the 3 mm
+mesh is large ($+7.4$ percent in Ansys), which is why one refinement is not
+enough. A pair that reports the 3 mm value, or refines once, does not earn the
+settled part.
 
-  **The A-4 answer, stated precisely.** Kf = 1 + q(Kt − 1) scales only the (Kt − 1)
-  part by q < 1, so the *absolute* gap between two Kf values is exactly q times the gap
-  between the two Kt values: here 0.7 × 0.3 = 0.21, and 2.40 − 2.19 = 0.21. The
-  *relative* gap shrinks too, but by how much depends on which value you divide by, so
-  quote the denominator. Against the chart values, (2.7 − 3.0)/3.0 = −10.0% becomes
-  (2.19 − 2.40)/2.40 = −8.75%. An earlier version of this key said "compresses a 10%
-  disagreement to ~9%" without saying which denominator, which reads like a universal
-  rule and is not one.
+**Which $K_{ts}$.** Each of these earns full marks with its reasons:
 
-### A-3 answer: the net-section approximation
+- **The chart's 3.0:** conservative; the fillet an end mill leaves is seldom
+  specified or inspected, so the model's exact 0.5 mm radius may not be the
+  part's; a fatigue failure of a shaft is costly.
+- **The model's 2.49:** converged, and it is this keyseat; acceptable when the
+  pair says the fillet radius would be specified on the drawing and inspected.
+- **A value between**, or the model's value with a stated margin, with the
+  reason.
 
-The student sheet fixes one convention so the answer is unique, because "the net
-section" of a keyed shaft is not a single thing (subtract the keyseat from J, take an
-effective diameter, or solve Saint-Venant torsion for the real profile, and you get
-three different numbers). The stated approximation is **d_eff = d − t = 25 − 4.0 =
-21 mm**, and it is labeled in the sheet as a deliberately simple approximation rather
-than the true keyed-section torsion solution.
+What does not earn the row: a choice with no reason; calling the model "more
+accurate" without the convergence evidence; carrying $K_{ts}$ rather than
+$K_{fs}$ into the fatigue check. An overestimated $K_{ts}$ is the conservative
+error for fatigue; an underestimated one predicts a longer life than the shaft
+has.
 
-- τ_nom,net = 16T/(π d_eff³) = 16(60 000)/(π × 21³) = 960 000/29 094 = **33.0 MPa**
-- With a converged τ_max of 58.67 MPa: Kts,net = 58.67/33.0 = **1.78**
-- Against the chart's 3.0 that is **40.7% low**, and against a gross-section Kts of 3.0
-  it is the same 40.7% reduction.
+## Figure 1 and the explanation
 
-**Grade the sign first.** A smaller section carries a larger nominal stress, so dividing
-the same peak by it gives a *smaller* Kts. A student who says a net-section convention
-would make their Kts look better has the direction backwards, and that is the error A-3
-exists to catch.
+Full marks need the scoped plot zoomed until the fillet's colors are readable,
+the probed peak labeled with its value, and an explanation that puts the peak
+on the floor fillet at mid-length and names a specific reason for the gap to
+the chart (above).
 
-### FEA acceptance bands
+## Common errors
 
-**The bands are stated in Kts and the stresses are derived from them**, so that the two
-cannot drift apart. With τ_nom = 19.56 MPa, τ = Kts × 19.56.
-
-| Quantity | Expected converged value | Accept (no deduction) | Investigate |
-|---|---:|---|---|
-| Coarse (3 mm global) τ_max | often 30-45 MPa, frequently NOT at the keyseat | any value, location noted | n/a |
-| **Kts,FEA = τ_max/τ_nom** (the primary band) | **2.40 to 3.22**, that is 20% below to 7% above the chart's 3.0 | **2.40 to 3.63** with a stated cause | < 2.2 or > 4 |
-| Converged τ_max at the keyseat fillet | **47 to 63 MPa** (= 19.56 × 2.40 to 3.22) | **47 to 71 MPa** (= 19.56 × 2.40 to 3.63) | outside band |
-| Convergence trend | Kts climbs 15-30% from coarse to converged | **≥ 3 fillet sizes at a constant 1.5 refinement ratio, and the last *two* steps both < 3%** | fewer than 3 rows, or only one step under 3% |
-
-Two things an earlier version of this table got wrong, worth knowing because both make a
-TA's arithmetic disagree with the printed band. It described the expected range as
-"10-20% of 3.0", which would be 2.4 to 2.7 on the low side or 3.3 to 3.6 on the high
-side, while printing 2.4 to 3.2, whose top end is 6.7% *above* 3.0 rather than 10 to 20%
-away from it. And the stress band 47-63 MPa corresponds to Kts 2.40-3.22 while the
-no-deduction stress top of 71 MPa corresponds to Kts 3.63, neither of which matched the
-Kts row. Deriving the stresses from the Kts band, as above, keeps them consistent.
-
-Cross-checks a TA can do at a glance:
-
-- **Shoulder fillet does not govern:** at the Ø25 section, shoulder Kts ≈ 1.3 gives
-  τ ≈ 1.3 × 19.6 ≈ 25 MPa, well under the ~59 MPa keyseat peak. If a pair reports the
-  peak at the step, they probed the wrong raiser or have a keyseat meshing problem.
-- **Ø32 section is quiet:** τ_nom there = 16(60 000)/(π·32³) = 9.3 MPa.
-- **von Mises trap number:** a pair that probed von Mises instead of max shear will
-  report "Kt ≈ 5.2" (√3 × 3.0). Seeing ≈ 5 tells you which one they did.
-- **Unit-slip number:** τ_nom off by 10³ (N·m vs N·mm mix) → 0.0196 or 19 560 MPa on the
-  pooled sheet. Instantly visible; use as a live catch.
-
-Peak location (P-4): bottom fillet of the keyseat, near the **semicircular end** region
-(where torsional shear flow turns the corner), not mid-length of the straight slot and
-not the top edge. Accept "bottom fillet" as correct; the end-region subtlety is a bonus
-observation.
-
-Teardown-shaft teams: recompute τ_nom for their d and T on the spot (16T/πd³ takes
-30 seconds) and check their chart lookup is at *their* r/d; agreement band widens to
-±25% because fillet radius is usually assumed, and that assumption must appear in their
-reconciliation.
-
----
-
-## 2 · Setup gotchas & common student errors
-
-| Symptom the TA sees | Root cause | Fix |
-|---|---|---|
-| "FEA Kt ≈ 5.2, chart must be wrong" | Probing von Mises in pure torsion (σ_vM = √3τ) | Insert Maximum Shear Stress result; recompute |
-| Peak stress at the fixed face or moment face | Singularity/load-application artifact | Probe the keyseat fillet specifically; peaks at BCs are non-physical |
-| Kts suspiciously **low** (well under 2.4) with a "net-section" τ_nom | Divided by a nominal computed on the reduced section. A smaller section gives a **larger** τ_nom, so the same peak divided by it yields a **smaller** Kts | Chart convention is gross section 16T/πd³ with d = 25 mm, τ_nom = 19.56 MPa. Note the direction: a net-section nominal cannot produce Kts ≈ 3.5-4, which an earlier version of this row claimed. A pair reporting 3.5-4 has read von Mises (√3 × 3.0 ≈ 5.2 is the full version of that error) or probed a boundary face |
-| Kts,FEA ≈ 2.0-2.2 that "converged" | Refinement stopped too early; fillet needs ≥ 3 elements across r = 0.5 mm (element size ≤ ~0.15 mm) | Push to 0.10 mm local sizing; Kt typically climbs 15-30% from coarse |
-| τ_nom off by ×10³ | N·m vs N·mm mixed | Redo P-1 with one unit system carried through |
-| Coarse-mesh peak not at keyseat at all | Expected, 3 mm global mesh can't see a 0.5 mm fillet | That's the Step-3 teachable moment, not an error |
-| Teardown team still in CAD at :20 | Over-scoping geometry edits | Enforce the 10-min cap; run the default model, carry real dims to the writeup hand calc |
-
-Software traps: Moment load must be applied to the *face* (scoped via remote point is
-fine); students who apply a force couple at nodes create local artifacts. Sphere-of-
-influence radius should cover the whole fillet, not one patch.
-
----
-
-## 3 · Grading guide (10 pts + 2.5 EC; accuracy, not completion)
-
-Same table as the sheet's instructor notes, which is the authoritative copy:
-
-| Item | Pts | What full marks requires |
-|---|---:|---|
-| Stage A demo model | 4 | Plain bar returns 50.0 MPa; notched peak read from a scoped result, not the legend; both ratios computed; reconciliation compares the stress factor against the life factor and gets the direction right |
-| Stage B: keyseat + reconciliation | 4 | Three fillet sizes at the constant 1.5 ratio with % changes; max-shear result against the gross-section nominal; peak location noted and compared to P-4; A-1 cause defensible; q → Kf step done with both Kfs values |
-| Stage B: part 2 | 2 | Comet option: Kt, q, Kf and the applied alternating stress all reported, and the paragraph separates what a static proof test measures from what it does not. Everyday option: r and d measured, right chart and right family curve, q sourced, and the proposed geometry change quantified rather than asserted |
-| Extra credit: other part-2 task | +2.5 | Same standard as the chosen task |
-
-Accuracy means the numbers and the reasoning are right, not that %diff is 0.0:
-an outlier %diff whose cause is correctly diagnosed earns the stage B points in
-full; an unexplained perfect table copied from a neighbor does not. The exit
-question gates the submission (incomplete without it) and carries no separate
-points.
-
----
-
-## 4 · Timing plan (50 min)
-
-| Time | Phase | Notes |
-|---|---|---|
-| −5 min | Stations up, start file open, projector on the empty pooled sheet | TA spot-checks logins |
-| 0-12 | **Stage A: paper-clip demo model** | One 2D sketch solved twice; the second solve is an edit-and-re-solve. The plain-bar step is the self-check, so do not let pairs skip it: a plain bar that does not return 50 MPa has a loads or supports error that stage B would inherit |
-| 12-14 | Partners state committed τ_max | No committed prediction → the student commits one now, before solving, and the writeup grade notes it |
-| 14-20 | Stage B BCs + coarse solve | Circulate: many pairs will find the coarse peak *not* at the fillet, leave it as the teachable moment |
-| 20-33 | Fillet refinement, convergence table, Kt extraction | Enforce max-shear (not von Mises) for the Kts comparison. Keep all three ladder runs: the sheet's convergence rule needs two successive changes, and dropping to two runs makes the claim unsupportable |
-| 33-39 | Chart reconciliation + q → Kf closing step | This is the L21 tie-in, do not let it get squeezed out |
-| 39-43 | Pooled histogram reveal | Narrate the cloud vs. the 3.0 line |
-| 43-46 | **Stage B part 2 launch** | Pairs choose the Comet's fatigue half or their own notch and set it up; finishing happens after lab |
-| 46-50 | **Individual exit question** | On the Canvas lab writeup submission before leaving; do not skip when running behind |
-
-The sheet's instructor notes carry this same table plus a paragraph on what the
-two-stage conversion cost this lab and which block to cut first when a section
-runs late. Read that before the first section, not during it.
+- **Reading von Mises instead of maximum shear.** The fillet is in pure shear,
+  where von Mises is $\sqrt{3}$ times the maximum shear: about 84 MPa and a
+  "factor" near 4.3.
+- **Dividing by a net-section nominal.** On a 21 mm diameter ($25 - 4$ mm),
+  $16T/(\pi d^3) = 33.0$ MPa and the same peak gives 1.48. A smaller section
+  carries a larger nominal, so this lowers the factor; it never raises it.
+- **Reading the overall maximum.** The step's inside corner is sharp in the
+  start file, so once the mesh there is refined the largest value in the model
+  moves to it: in CalculiX about 26 MPa with 3 mm elements there, then 34, 61
+  and 86 MPa at 1, 0.3 and 0.1 mm. It never settles, as the corner in
+  [Lab 5](../week-05/lab-5.md) did not. The supports are quiet (the 32 mm
+  section carries only 9.33 MPa), but they are not the comparison either.
+- **The torque typed as 60 instead of 60 000 N mm:** every stress a thousand
+  times too small, $\tau_\text{nom} = 0.0196$ MPa. The hand value catches it.
+- **Stopping at the 3 mm mesh:** 2.31 in Ansys, low by 7 percent, and the peak
+  may not even be on the fillet.
+- **Treating agreement with the chart as the goal.** A converged model is the
+  better number for this keyseat; the decision is whether the part will match
+  it.
