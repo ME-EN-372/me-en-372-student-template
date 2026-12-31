@@ -4,6 +4,3 @@
 # line once its link is fixed. Each line: the page on the built site, the link
 # as written in that page (both may use * and ?), then the reason.
 
-lab-09-analysis-studio/index.html missing  A site-absolute link GitBuilding cannot follow; Lab 9 is being revised in #24.
-lab-10-fea-studio/index.html missing  A site-absolute link GitBuilding cannot follow; Lab 10 is being revised in #24.
-lab-14-showcase-fea-wrap/index.html missing  A site-absolute link GitBuilding cannot follow; Lab 14 is being revised in #24.

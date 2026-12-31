@@ -9,7 +9,7 @@ meetings:
   - {day: Fri, item: "L28: thick-walled cylinders", page: l28-thick-walled-cylinders.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L26, L27 and L28 presentations", required: true}
-  - {day: Wed, time: "17:00", item: "Lab 9 submission (topology optimization)", page: ../week-09/lab/index.md, required: true}
+  - {day: Wed, time: "17:00", item: "Lab 9 submission", page: ../week-09/lab-9.md, required: true}
   - {day: Thu, time: "17:00", item: "Lab 10 submission", page: lab-10.md, required: true}
   - {day: Fri, time: "17:00", item: "Homework 9", page: homework-9.md, required: true}
 ---

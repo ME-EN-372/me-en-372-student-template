@@ -1,18 +1,48 @@
-# Project P3: Analysis Plan, Hand Calcs & Preliminary FEA
+# P3: Analysis plan, hand calculations and preliminary model
 
-One submission per team: the analysis plan, hand calculations, and preliminary finite element analysis (FEA) model for one load-bearing component. You idealize the component at Lab 9 (Thu Oct 29) and build the model at Lab 10 (Thu Nov 5). The model does not have to be converged or agree with the hand calculations, but you declare the agreement tolerance before you compare them. The full brief is under P3 in section 6 of the Final Design Project page.
+**Required, one submission per team.** Which component qualifies and the limits
+on the model are in the [brief](index.md#how-the-deliverables-connect); the
+points are in the [rubric](rubric.md#p3-analysis-plan-29-points). The scope your
+team posted at [Lab 9](../weeks/week-09/lab-9.md) and the model built at
+[Lab 10](../weeks/week-10/lab-10.md) are the starting points. Hand in two files:
 
-**What to upload (required):** two files. One PDF of [`project/p3-analysis.md`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/project/p3-analysis.md) from your team repository, filled in, and the preliminary FEA model as a single archive (in Ansys Workbench, File then Archive, which writes a `.wbpz`). Zip the two together if that is easier. Canvas takes files here, not a link to the repository.
+- one PDF with the six parts below, in this order;
+- the preliminary model as one archive (in Ansys Workbench, File, then
+  Archive, which writes a `.wbpz` file).
 
-**How it is graded (29 points):**
+The PDF has these parts, in the structured problem-solving format used in the
+homework (given, find, sketch, assumptions, equations, solution with units,
+sanity check):
 
-| Element | Pts |
-|---|---:|
-| Idealization: geometry, supports, and load case, with every simplification stated | 5 |
-| Failure-mode hypothesis: at least two modes your component can actually reach, each with the criterion it is checked by and why. Static yielding is always one; eliminating a mode earns the same credit as checking one, if the reason is specific to your component | 4 |
-| Hand calculations at the critical section, in the structured problem-solving format throughout, covering the minimum calculation set | 8 |
-| Checks: a static factor of safety against yielding or fracture, always, plus the second mode from your hypothesis, each against its own criterion | 5 |
-| Sanity and units check, plus a sensitivity check that varies the two inputs with the largest effect over the ranges you stated and reports what each does to n | 3 |
-| Preliminary FEA model built at Lab 10: geometry, material with its source, loads and boundary conditions, mesh with element count, and one first-pass result for your quantity of interest | 4 |
+1. **Load cases.** Normal operation, worst credible service (usually stall, jam
+   or end of travel) and overload (from a source you can point to, such as a
+   standard's test load or full body weight), each with its magnitude,
+   direction, point of application and source; and the governing case, with
+   the reason.
+2. **Idealization.** The geometry and supports, sketched with dimensions, and
+   every simplification ("the fillet is a sharp corner in the hand
+   calculation", "the housing is rigid").
+3. **Failure-mode hypothesis.** Static yielding or fracture, and at least one
+   more mode the component can reach, each checked with its criterion or ruled
+   out with a reason specific to this component. "The load is applied once at
+   assembly and never cycles" is a reason; "fatigue does not apply" is not.
+4. **Hand calculations** at the critical section: reactions and internal loads;
+   section properties; nominal stresses; the stress concentration factor with
+   its source; the combined stress and its criterion; each factor of safety
+   beside a target design factor with its source; and a sources table giving
+   every input's value, units, tier and citation, or its range if assumed.
+5. **Checks, sanity and sensitivity.** The factor of safety for each mode, a
+   reason the numbers are plausible, and the factor of safety at each end of
+   the stated ranges of the two inputs with the largest effect.
+6. **Preliminary model.** A table of the geometry as modeled, the material and
+   its source, the loads, the supports and why they match the real part, and
+   the element type and count; the quantity of interest with its first-pass
+   value and a screenshot; and the agreement tolerance with its reason, written
+   before you compare the two numbers. The model does not have to be converged
+   or agree with the hand calculation yet; diagnosing the difference is P4's
+   job.
 
-**One person submits for the whole team**, and the grade goes to everyone in it, so join your team before you submit.
+The quantity of interest is the one P4 converges and compares, so it must be
+something a mesh can converge: a stress over a named region at least one wall
+thickness from any sharp inside corner, point load or fixed edge; a displacement
+at a named point; or a reaction at a support that statics alone does not fix.
