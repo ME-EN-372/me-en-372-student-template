@@ -1,6 +1,6 @@
 # Hosting options for the open course
 
-We recommend keeping the course on GitHub Pages, with each student's progress saved in their own browser, because it is free, needs no account, and runs the interactive presentations unchanged. Every learning platform compared below fails at least one of those three, and Canvas Lite caps a course at 50 learners.
+We recommend keeping the course on GitHub Pages, where it has been live since 2026-12-31 at <https://me-en-372.github.io/me-en-372-student-template/>, with each student's progress saved in their own browser, because it is free, needs no account, and runs the interactive presentations unchanged. Every learning platform compared below fails at least one of those three, and Canvas Lite caps a course at 50 learners.
 
 If a platform were chosen, this site would shrink to a page pointing to it. Sources were read on 2026-12-31.
 
@@ -17,9 +17,9 @@ If a platform were chosen, this site would shrink to a page pointing to it. Sour
 
 ## GitHub Pages with progress saved in the browser
 
-A site may be up to 1 GB, with soft limits of 100 GB of bandwidth a month and 10 builds an hour, the last waived for a custom GitHub Actions workflow like this site's ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). The site's MkDocs build measured 108.9 MB on 2026-12-31, so 100 GB covers more than 900 complete downloads. The [terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) bar online businesses, e-commerce and commercial software services. Free accounts publish from public repositories ([setup](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)), where Actions is free ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)); [Reusing and adapting the course](adapt.md) has the steps to turn the site on.
+A site may be up to 1 GB, with soft limits of 100 GB of bandwidth a month and 10 builds an hour, the last waived for a custom GitHub Actions workflow like this site's ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). The whole built site, MkDocs pages and tutorials, measured 204 MB on 2026-12-31, a fifth of the 1 GB limit, and 100 GB covers about 490 complete downloads a month. The [terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) bar online businesses, e-commerce and commercial software services. Free accounts publish from public repositories ([setup](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)), where Actions is free ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)); [Reusing and adapting the course](adapt.md) has the steps to turn the site on.
 
-The site runs no analytics, but GitHub logs visitors' Internet Protocol (IP) addresses for security ([about Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages)), and each page MkDocs generates loads fonts from Google and its math library from jsDelivr; the theme's [privacy plugin](https://squidfunk.github.io/mkdocs-material/plugins/privacy/) can copy those into the site.
+The site runs no analytics, and since 2026-12-31 it serves its own fonts and math library, so a page contacts no other server unless it embeds a YouTube video. GitHub logs visitors' Internet Protocol (IP) addresses for security ([about Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages)).
 
 Progress sits in [local storage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage), tied to one browser and one site address. Private browsing clears it when the last private tab closes, and Safari's tracking prevention deletes it after seven days of browser use without a click or tap on the site ([storage limits](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)), so the export file is the backup.
 
@@ -62,4 +62,3 @@ This would change if the course needed grades recorded on a server or certificat
 - Whether Coursera's free module needs an account, and whether a partner can keep a course free.
 - Whether edX.org runs partners' own JavaScript.
 - Udemy's free-course rules: its help pages blocked automated reading.
-- The built size of the GitBuilding tutorials, which the 108.9 MB leaves out.
