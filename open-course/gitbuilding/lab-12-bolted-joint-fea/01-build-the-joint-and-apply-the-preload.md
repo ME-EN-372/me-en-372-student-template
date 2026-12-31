@@ -31,8 +31,8 @@ and 9 on this model with a 10 kN preload and a fixed support; this lab uses
    **Solution → Insert → Stress → Equivalent (von-Mises)**, and **Solve**.
 8. Click the **Force Reaction**: its total is the contact force between the
    plates, and it should equal the 26 100 N preload. (The Bolt Pretension
-   probe of the next page can read a Working Load of 0 N in step 1, the step
-   that defines the pretension, so this contact force is the check.)
+   probe of the next page can read a Working Load of 0 N in load step 1, the
+   load step that defines the pretension, so this contact force is the check.)
 9. Click **Equivalent Stress**, click an axis on the triad so the view lines up
    with the bolt, and insert a **Section Plane** through the middle of the bolt
    (video 2:21). Use **Probe** on the result toolbar to read the stress in the

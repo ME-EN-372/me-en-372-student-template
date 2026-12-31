@@ -89,8 +89,8 @@ check("H-1 proof load F_p (N)", KEY, r"= 34\,800\ \text{N}", 34800, F_p, 0)
 check("H-1 preload F_i (kN)", KEY, r"= 26.1\ \text{kN}$", 26.1, F_i / 1000, 1)
 check("H-1 area A_d (mm2)", KEY, r"= 78.54\ \text{mm}^2", 78.54, A_d, 2)
 check("H-1 shank stress (MPa)", KEY, r"= 332\ \text{MPa}", 332, sigma, 0)
-check("table: shank stress (MPa)", KEY, "| Shank stress at mid-grip, step 1 | 332 MPa", 332, sigma, 0)
-check("table: preload (kN)", KEY, "| Contact force between the plates, step 1 | 26.1 kN", 26.1, F_i / 1000, 1)
+check("table: shank stress (MPa)", KEY, "| Shank stress at mid-grip, load step 1 | 332 MPa", 332, sigma, 0)
+check("table: preload (kN)", KEY, "| Contact force between the plates, load step 1 | 26.1 kN", 26.1, F_i / 1000, 1)
 check("preload with ISO 898-1's 580 MPa (kN)", KEY, "$F_i = 25.2$ kN; a report", 25.2, 0.75 * A_t * 580 / 1000, 1)
 
 # ------------------------------------------------------------ H-2: bolt stiffness

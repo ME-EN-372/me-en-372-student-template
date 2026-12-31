@@ -74,23 +74,24 @@ the same steel.
    displacements, which settle on a coarser mesh than stresses do; the contact
    pressure is a stress, which is why step 8 asks for the threshold you read
    it to.
-5. **In step 1, apply a Bolt Pretension of $F_i$ (H-1) to the shank. In steps
-   2 to 7, set it to Lock and apply the external load $P$ in six equal steps
-   up to 12 kN: equal and opposite forces of $P$ on the two plates' outer
-   faces, pulling them apart, each spread over the face you load.** Lock keeps the shortening that step 1 produced, so the bolt's force
+5. **In load step 1 of the analysis, apply a Bolt Pretension of $F_i$ (H-1)
+   to the shank. In load steps 2 to 7, set it to Lock and apply the external
+   load $P$ in six equal steps up to 12 kN: equal and opposite forces of $P$
+   on the two plates' outer faces, pulling them apart, each spread over the
+   face you load.** Lock keeps the shortening that load step 1 produced, so the bolt's force
    can change with the external load; left on Load, the bolt's force stays at
    $F_i$ and the model reports $C = 0$.
-6. **Solve step 1 alone first and check the preload: the contact force
+6. **Solve load step 1 alone first and check the preload: the contact force
    between the plates equals $F_i$, and a section through the bolt, as in the
    video, shows the shank stress of H-1.** With no external load, the plates'
    clamping force balances the bolt's tension; if either number is off, the
    sweep will be too.
 7. **Solve all steps, read the bolt's Working Load at each, and fit the slope
-   of bolt force against external load over steps 2 to 7.** The slope is $C$
-   for your model. Step 1 is left out of the fit because the pretension is
-   imposed there, and Ansys reports its Working Load as zero in that step; the
-   contact force of step 6 is the check there.
-8. **Plot the contact pressure on the plate interface at step 1 and at step 7,
+   of bolt force against external load over load steps 2 to 7.** The slope is
+   $C$ for your model. Load step 1 is left out of the fit because the
+   pretension is imposed there, and Ansys reports its Working Load as zero in
+   that load step; the contact force read in step 6 above is the check there.
+8. **Plot the contact pressure on the plate interface at load steps 1 and 7,
    and mark the outer diameter of the clamped zone: where the pressure falls to
    a value you state as zero.** The clamped zone is the region Shigley's member
    stiffness stands in for, and $C$ holds only while it stays closed. Compare
@@ -132,14 +133,14 @@ folder. If the folder's README asks for the Fall 2026 screenshots, this report r
 listed on the [Week 13 page](../week-13/index.md). The report contains:
 
 - **Hand calculations:** H-1 to H-4 typed as equations, with units.
-- **Table 1:** the preload check (the contact force at step 1 against $F_i$,
-  and the shank stress against H-1), the bolt's force at each step (at 12 kN
+- **Table 1:** the preload check (the contact force at load step 1 against $F_i$,
+  and the shank stress against H-1), the bolt's force at each load step (at 12 kN
   against $F_b$ from H-4), and $C$ from your model against both hand values of
   H-4, with the percent differences as the lab report format defines them.
 - **The decision:** the two faces you loaded, $C$ for each, which one the hand
   value checks and why, and what it means for a real joint.
-- **Figure 1:** the contact pressure on the plate interface at step 1 and at
-  step 7, with the load on the face you chose for Table 1, the clamped zone's
+- **Figure 1:** the contact pressure on the plate interface at load steps 1
+  and 7, with the load on the face you chose for Table 1, the clamped zone's
   outer diameter marked and the threshold stated, and under it: where the part
   of the external load that does not reach the bolt goes, and what changes
   once the plates separate, at $P_0$ from H-4.

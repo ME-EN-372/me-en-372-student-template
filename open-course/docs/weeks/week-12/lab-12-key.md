@@ -10,19 +10,21 @@ to 12 kN.
 
 | Quantity | Hand | Ansys Workbench, Fall 2026 | CalculiX, independent check |
 |---|---:|---:|---:|
-| Contact force between the plates, step 1 | 26.1 kN | 22.5 kN for a 22.5 kN preload | 26.2 kN |
-| Shank stress at mid-grip, step 1 | 332 MPa | not recorded | 332 MPa |
+| Contact force between the plates, load step 1 | 26.1 kN | 22.5 kN for a 22.5 kN preload | 26.2 kN |
+| Shank stress at mid-grip, load step 1 | 332 MPa | not recorded | 332 MPa |
 | Bolt stiffness $k_b$ | 677 kN/mm (plain rod), 555 kN/mm (threaded bolt) | not recorded | 506 kN/mm |
 | Member stiffness $k_m$ | 2117 kN/mm | not recorded | 2035 kN/mm |
 | $C$, load on the 11 to 16 mm annulus | 0.242 (plain rod), 0.208 (threaded bolt) | 0.205 | 0.194 |
 | $C$, load on the 16 to 30 mm ring | | 0.058 | 0.047 |
 | $C$, load on the whole outer face | | 0.011 | 0.030 |
 | Bolt force at $P = 12$ kN, annulus | 29.0 kN (plain rod), 28.6 kN (threaded bolt) | 28.6 kN (from 0.205) | 28.4 kN |
-| Outer diameter of the clamped zone, step 1 | 29.9 mm (a 30 degree cone) | 43 to 46 mm | 37 mm |
+| Outer diameter of the clamped zone, load step 1 | 29.9 mm (a 30 degree cone) | 43 to 46 mm | 37 mm |
 
-The Ansys values are the Fall 2026 runs on this start file (Ansys 2024 R1):
-the three values of $C$ from the as-taught handout, and the contact force and
-clamped-zone diameter from a preload-only run at 22.5 kN.
+The Ansys values are the course's Fall 2026 reference runs on this start
+file (Ansys 2024 R1): the three values of $C$ from the as-taught handout, and
+the contact force and clamped-zone diameter from a preload-only run at 22.5 kN.
+The Fall 2026 class ran the preload step only, as in the teaching assistant's
+video, so no class results exist for the load sweep.
 
 **Hand values.**
 
@@ -50,9 +52,9 @@ The CalculiX run is [ccx_lab12_bolted_joint.py](../../labs/checks/ccx_lab12_bolt
 and [check_lab12.py](../../labs/checks/check_lab12.py) recomputes every hand
 value on this page and the handout. The CalculiX model is a quarter of the
 joint in 7668 quadratic tetrahedra, 2 mm near the bolt, with the preload put
-across a cut through the shank in step 1 and held in steps 2 to 7, as the Load
+across a cut through the shank in load step 1 and held in load steps 2 to 7, as the Load
 and the Lock do in Ansys. Its $k_m$ and $k_b$ are the preload over the plates'
-shortening and over the bolt's stretch at step 1; its contact force, from the
+shortening and over the bolt's stretch at load step 1; its contact force, from the
 stresses on the interface, is within half a percent of the bolt force. Each
 load case takes 11 to 16 minutes on one core.
 
@@ -110,23 +112,23 @@ or the joint's separation) earns part of the row.
 Full marks need both contact-pressure plots with the clamped zone's outer
 diameter marked, and an explanation that says: the bolt's force rises by $C P$
 and the plates' clamping force falls by $(1 - C)P$, which shows as lower
-contact pressure at step 7 (on the annulus, about 16.4 kN of the 26.1 kN is
+contact pressure at load step 7 (on the annulus, about 16.4 kN of the 26.1 kN is
 left); and once the clamping force reaches zero, at $P_0$, the plates separate
-and the bolt carries every further newton. At step 1 the
+and the bolt carries every further newton. At load step 1 the
 clamped zone is wider than the 30 degree cone's 29.9 mm in both programs
 (37 mm where the CalculiX pressure ends, 43 to 46 mm in the Fall 2026 Ansys
 run); its edge depends on the pressure taken as zero and on the mesh, so a
 report that states its threshold earns the mark at any diameter from 30 to
-46 mm. By step 7 the zone keeps its size with the load on the annulus, and
+46 mm. By load step 7 the zone keeps its size with the load on the annulus, and
 shrinks to under 30 mm across with the load on the ring or the whole face.
 
 ## Common errors
 
 - **The plate pair left Bonded:** the whole interface carries pressure, with
   no open rim, and the plates look stiffer.
-- **The pretension left on Load in steps 2 to 7:** the bolt's force stays at
+- **The pretension left on Load in load steps 2 to 7:** the bolt's force stays at
   26.1 kN and $C$ reads 0.
-- **The Working Load read in step 1:** it read 0 N in the Fall 2026 run, in
+- **The Working Load read in load step 1:** it read 0 N in the Fall 2026 run, in
   the step that defines the pretension; the contact force is the check there.
 - **The pretension's Adjustment read as a force:** it is the shortening, in
   mm.
