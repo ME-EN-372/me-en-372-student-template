@@ -113,8 +113,8 @@ revolutions in one year of service are:
 4. Empty hook: $180 < S_e = 200$ MPa, so $N_3$ is infinite and adds nothing.
 5. Damage in one year:
    $\dfrac{5000}{17\,600} + \dfrac{50\,000}{151\,000} = 0.284 + 0.332 = 0.616$.
-6. **Result: life $= 1/0.616 = 1.62$ years.** The half-load lifts do slightly
-   more damage than the full-load ones, though their stress is a quarter lower,
+6. **Result: life $= 1/0.616 = 1.62$ years.** The half-load revolutions do
+   slightly more damage than the full-load ones, though their stress is a quarter lower,
    because there are ten times as many. With measured sums at failure from 0.7
    to 2.2, the axle could crack in a little over a year; it should be
    inspected well before then, or redesigned.
@@ -169,17 +169,18 @@ reversed stress. Drawn by [make_diagrams.py](figures/make_diagrams.py).*
 
 ## Check yourself
 
-**1.** In Example 1, the crane is assigned lighter work and makes only 2,500
-full-load lifts a year. What is the predicted life?
+**1.** In Example 1, the crane is assigned lighter work, and the axle makes
+only 2,500 revolutions a year at full load. What is the predicted life?
 
 ??? note "Answer"
     Damage per year $= 2500/17\,600 + 0.332 = 0.142 + 0.332 = 0.474$, so the
-    life is $1/0.474 = 2.11$ years. Halving the full-load lifts does not
-    halve the damage: the half-load lifts, which already did more of it, are
-    unchanged.
+    life is $1/0.474 = 2.11$ years. Halving the full-load revolutions does
+    not halve the damage: the half-load revolutions, which already did more
+    of it, are unchanged.
 
-**2.** In Example 1, lighter rigging lowers the half-load stress from 260 to
-230 MPa. What is the predicted life?
+**2.** In Example 1, the half-load work is done with lighter loads, which
+lowers that duty's stress from 260 to 230 MPa; the other two duties are
+unchanged. What is the predicted life?
 
 ??? note "Answer"
     $N_2 = (230/1356)^{-7.22} = 365\,000$, so the half-load damage drops to
