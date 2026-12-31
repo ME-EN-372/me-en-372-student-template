@@ -170,7 +170,61 @@ def second(label: str, value: float, expected: float, rel: float = 1e-9):
         fail(f"{label}: {value} against {expected}")
 
 
-LAB_CHECKS: list = []  # filled in below, one function per lab key
+def lab9() -> None:
+    """Lab 9 key: the load examples and the pencil-sharpener crank shaft."""
+    key = WEEKS / "week-09" / "lab-9-key.md"
+    P, rpm = 120.0, 1500.0                     # W, rev/min
+    T_motor = P / (rpm * 2 * math.pi / 60)     # N m
+    check("Lab 9 nameplate torque (N m)", key, r"$T = P/\omega = 0.764$", 0.764, T_motor, 3)
+    second("Lab 9 nameplate torque, T = 9.549 P/n", 60 / (2 * math.pi) * P / rpm, T_motor)
+    W = 4.2 * 9.81
+    check("Lab 9 handle load (N)", key, r"$4.2 \times 9.81 = 41.2$", 41.2, W, 1)
+    check("Lab 9 design load, factor 2 (N)", key, r"the design load is $82.4$", 82.4, 2 * W, 1)
+
+    F, R, a, L, d, dr, b = 60.0, 45.0, 20.0, 30.0, 6.0, 5.4, 4.0   # N, mm
+    T = F * R
+    Rn, Rf = F * (a + L) / L, F * a / L
+    Mb, Mg = F * a, F * (a - b)
+    check("Lab 9 torque (N mm)", key, r"= 2700\ \text{N mm}$", 2700, T, 0)
+    check("Lab 9 near reaction (N)", key, r"60(50)/30 = 100$ N", 100, Rn, 0)
+    check("Lab 9 far reaction (N)", key, r"60(20)/30 = 40$ N", 40, Rf, 0)
+    second("Lab 9 vertical equilibrium, R_near - R_far - F", Rn - Rf - F, 0.0)
+    check("Lab 9 moment at near bushing (N mm)", key, r"$M = Fa = 1200$ N mm", 1200, Mb, 0)
+    check("Lab 9 moment at groove (N mm)", key, r"$M = 60(20 - 4) = 960$ N mm", 960, Mg, 0)
+    check("Lab 9 groove moment, far side (N mm)", key, r"$40(34) - 100(4) = 960$", 960,
+          Rf * (L + b) - Rn * b, 0)
+    second("Lab 9 groove moment, both sides agree", Rf * (L + b) - Rn * b, Mg)
+
+    def stresses(M, dia):
+        k = math.pi * dia ** 3
+        sig, tau = 32 * M / k, 16 * T / k
+        return sig, tau, math.sqrt(sig ** 2 + 3 * tau ** 2), 16 / k * math.sqrt(4 * M ** 2 + 3 * T ** 2)
+
+    sg, tg, vg, vg2 = stresses(Mg, dr)
+    _, _, vb, vb2 = stresses(Mb, d)
+    check("Lab 9 bending stress at groove (MPa)", key, r"= 62.1$ MPa", 62.1, sg, 1)
+    check("Lab 9 shear stress at groove (MPa)", key, r"= 87.3$ MPa", 87.3, tg, 1)
+    check("Lab 9 von Mises at groove (MPa)", key, r"3\tau^2} = 164$ MPa", 164, vg, 0)
+    check("Lab 9 von Mises in the table (MPa)", key, r"$\sigma' = 164$ MPa at the groove root", 164, vg, 0)
+    second("Lab 9 von Mises at groove, (16/pi d^3) sqrt(4M^2 + 3T^2)", vg2, vg)
+    check("Lab 9 von Mises at bushing face (MPa)", key, r"the same formula gives $124$ MPa", 124, vb, 0)
+    second("Lab 9 von Mises at bushing, second formula", vb2, vb)
+    second("Lab 9 the groove governs (1 if so)", float(vg > vb), 1.0)
+    n = 250 / vg
+    check("Lab 9 factor of safety", key, r"$n = S_y/\sigma' = 250/164 = 1.5$", 1.5, n, 1)
+    check("Lab 9 factor of safety in the table", key, r"$n = 1.5$ with the assumed", 1.5, n, 1)
+    check("Lab 9 n at S_y = 170 MPa", key, r"from 1.0 to 2.4", 1.0, 170 / vg, 1)
+    check("Lab 9 n at S_y = 400 MPa", key, r"from 1.0 to 2.4", 2.4, 400 / vg, 1)
+    second("Lab 9 n scales with S_y: n(400)/n(170)", (400 / vg) / (170 / vg), 400 / 170)
+    M_arm, t, w = F * 40, 3.0, 8.0
+    Z = t * w ** 2 / 6
+    check("Lab 9 crank arm moment (N mm)", key, r"$M = 2400$ N mm", 2400, M_arm, 0)
+    check("Lab 9 crank arm section modulus (mm^3)", key, r"$32\ \text{mm}^3$", 32, Z, 0)
+    check("Lab 9 crank arm stress (MPa)", key, r"$\sigma = 75.0$ MPa", 75.0, M_arm / Z, 1)
+    second("Lab 9 crank arm stress, Mc/I", M_arm * (w / 2) / (t * w ** 3 / 12), M_arm / Z)
+
+
+LAB_CHECKS = [lab9]  # one function per lab key with numbers
 for fn in LAB_CHECKS:
     fn()
 
