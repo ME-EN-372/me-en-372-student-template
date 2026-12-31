@@ -61,8 +61,9 @@ $$
 \sigma_r = \frac{p_i r_i^2 - p_o r_o^2 + r_i^2 r_o^2 (p_o - p_i)/r^2}{r_o^2 - r_i^2}
 $$
 
-When the end caps carry the axial load (closed ends), the longitudinal stress
-away from the caps is uniform:
+When end caps are fixed to the tube (closed ends), the pressure on the caps
+pulls or pushes on the wall, and the longitudinal stress away from the caps
+is uniform:
 
 $$
 \sigma_l = \frac{p_i r_i^2 - p_o r_o^2}{r_o^2 - r_i^2}
@@ -144,7 +145,8 @@ model and render: [make_cad_figures.py](figures/make_cad_figures.py)
 **Given.** An aluminum tube holds electronics on a lander at about 2000 m
 depth, where the seawater pressure is $p_o = 20$ MPa; inside is air at
 atmospheric pressure, so $p_i = 0$. The tube has $r_i = 60$ mm and
-$r_o = 75$ mm, and its end caps carry the axial load. The alloy has
+$r_o = 75$ mm, and it is closed by end caps fixed to it, so the seawater
+pushing on the caps compresses the wall along its axis. The alloy has
 $S_y = 276$ MPa.
 
 **Find.** Where the wall is most highly stressed, and its factor of safety
