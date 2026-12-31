@@ -76,7 +76,14 @@ finished and checked.
    `campaign/17/drafts/` (docs/instructors is #15's until its run ends).
 5. [leg 1] Chalk/taffy embeds on the activities page and Lab 2.
 6. [leg 2+] Move drafts into docs/instructors with ledger rows. Review and
-   merge the nine PRs as they become ready. Add pieces to each merged week.
+   merge the nine PRs as they become ready. Add pieces to each merged week
+   (Weeks 1, 11, 14 staged in leg 1 as patches in `campaign/17/pieces/`).
+   Pieces still to design, one line each (from the decks' topics): W3 where
+   tau = VQ/Ib peaks and depth vs bending stress; W4 critical point of a
+   shaft section; W5 superposition and ruler deflection; W6 rank von Mises;
+   W7 theory choice with chalk and taffy; W8 Goodman point; W9 Miner's rule;
+   W10 hoop vs axial; W12 bolt joint constant C; W15 mesh convergence and the
+   singularity at a sharp corner; W13 none planned.
 7. [late legs] Whole-course read; dead links; keys linked; remove campaign/17.
 
 ## Log
@@ -120,3 +127,54 @@ finished and checked.
   build `mkdocs build -d ../_site && (cd gitbuilding && python build_site.py
   --skip-pdf --skip-bom-check)` in a scratch copy (the build writes `_site/`
   folders that are not gitignored).
+- Leg 1, second half (after 14:00 UTC):
+  - The site asks no other server for fonts or math: MathJax 3.2.2 vendored
+    in `docs/assets/vendor/mathjax/` (Apache 2.0, LICENSE kept), Material
+    `font: false`, and `build_site.py` points tutorials at the same copy and
+    strips the Google Fonts import. Checked with outside requests blocked:
+    252 equations on Week 2 L3 and 35 on ruler-buckling step 7, 0 errors.
+  - Scratch merge of this branch with all nine PR branches (heads at 14:15
+    UTC): `git merge-tree` finds one conflict only, #25's README.md and
+    docs/instructors/adapt.md against e8fb84f (keep sgbaird's live-site
+    wording; #25 also still links `pages-workflow.yml`). Every check script
+    passes (14 scripts). Full build: 8 broken links, all from #21 and #24
+    deleting `weeks/week-NN/lab/index.md` and `lab-N-model-writeup.md`
+    pages that week indexes on #19 (weeks 3, 4), #20 (week 9), #23 (week 11)
+    and #27 (week 7) still link, plus #19's L1 link to
+    `../week-03/l7-stress-concentrations.md` (no such page). Posted on #19,
+    #20, #21, #23, #24, #25, #27 at about 14:25 UTC. Also on #24: Labs 10
+    and 14 link `/fea-validation-project/` and `/learning-portfolio/` as
+    markdown (GitBuilding makes them "missing"; write them as `<a href>`).
+    #27's week-07 lectures row still links `lab-07-combined-loading`.
+  - Cold read (#16) posts per-PR comments and its summary on #16 at about
+    18:18 UTC. Its first-hour findings on Week 2 and the course pages are in
+    that summary: read it in leg 2 and settle what touches Week 2.
+- Credentials: `GH_TOKEN` (the app token) works for the first 60 minutes of
+  a leg only; after that use `GH_TOKEN=$GH_JOB_TOKEN`. The job token cannot
+  open a pull request, and pushes or merges made with it do not start the
+  Pages workflow, so the site does not rebuild. Merge in a leg's first hour.
+
+## Next (leg 2, in order)
+
+1. First hour, with the app token (`gh` default): push the branch; then
+   publish the finished parts. `git checkout -B campaign-17/part-1
+   claude/issue-17-20261231-1303 && git rm -rq campaign/17 && git commit -m
+   "..." && git push -f origin campaign-17/part-1`, rerun the checks listed
+   above on that tree, `gh pr create --base open-course --head
+   campaign-17/part-1`, merge it (squash), watch the Pages run (`gh run list
+   --workflow pages.yml`), open the live Week 2 L3 deck, then merge
+   `origin/open-course` back into the campaign branch so #18's diff shrinks.
+   (`campaign-17/part-1` from leg 1 is stale; recreate it as above.)
+2. Read #17 and #16 (cold-read summary) for new comments.
+3. As each run's PR is marked ready (or its run ends, about 19:05 UTC Dec
+   31): read it fully, build it, run every check, settle the cold read's
+   findings and the link findings above, then merge (first hour of a leg,
+   so the site rebuilds). After #21 and #24 merge, remove the matching lines
+   from `tools/known-broken-links.txt` (the link check warns on unused ones).
+4. After a week merges, apply its staged pieces patch (if any), rerun its
+   checks and tests, and add the chalk/taffy clips to Week 1 L2 (slide 14,
+   chalk) and Week 7 L17 to L19 after #19 and #27 merge.
+5. After #25 merges or its run ends: move the three drafts into
+   `docs/instructors/` with `ledger/instructors.csv` rows and nav entries;
+   in assistant-options, drop the sentence saying pages load MathJax from a
+   third-party server (they no longer do).
