@@ -121,7 +121,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Intermediate columns: Johnson's parabola, and loads off the centroid</h1>
-  <p class="sub">ME EN 372, Lecture 37, pre-class for Wednesday, December 2</p>
+  <p class="sub">ME EN 372, Lecture 37, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <path d="M40 20 V160 H370" fill="none" stroke="#14203f" stroke-width="3"/>
@@ -137,12 +137,12 @@ a{color:inherit}
   <h2>Q: One steel rod is ten times as long as the other. Is it a hundred times weaker as a column?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l37-deck-two-rods.png"
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l37-deck-two-rods.png"
         alt="Two pinned steel rods of 10 millimeter diameter under axial loads P, one 100 millimeters long and one 1000 millimeters long"></div>
     </div>
     <div class="col narrow">
       <div class="card"><p>Euler's load goes as \(1/l^2\), so ten times the length should mean a hundredth of the load.</p></div>
-      <div class="q"><p><b>Q:</b> A hundred times weaker, fewer, or more? Pick one before advancing.</p></div>
+      <div class="q"><p><b>Q:</b> A hundred times weaker, fewer, or more? Pick one.</p></div>
       <div class="frag a"><p>Fewer: 27 times. The long rod buckles at 1.00 kN, as Euler says. Euler promises the short rod 100 kN, but squashing it takes only 29.1 kN; it carries 27.0 kN.</p></div>
     </div>
   </div>
@@ -171,9 +171,9 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../../assets/figures/l37-deck-curve-step1.png" alt="Euler's curve for 1018 cold-drawn steel; the short rod's Euler stress, 1277 megapascals, is off the chart">
-        <img class="frag" data-step="1" src="../../../../assets/figures/l37-deck-curve-step2.png" alt="The short rod reaches the 370 megapascal yield strength first">
-        <img class="frag" data-step="2" src="../../../../assets/figures/l37-deck-curve-step3.png" alt="Euler's curve, the yield strength, and the short rod at 370 megapascals">
+        <img src="../../../assets/figures/l37-deck-curve-step1.png" alt="Euler's curve for 1018 cold-drawn steel; the short rod's Euler stress, 1277 megapascals, is off the chart">
+        <img class="frag" data-step="1" src="../../../assets/figures/l37-deck-curve-step2.png" alt="The short rod reaches the 370 megapascal yield strength first">
+        <img class="frag" data-step="2" src="../../../assets/figures/l37-deck-curve-step3.png" alt="Euler's curve, the yield strength, and the short rod at 370 megapascals">
       </div></div>
     </div>
     <div class="col narrow">
@@ -194,17 +194,17 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../../assets/figures/l37-deck-curve-step3.png" alt="Euler's curve and the yield strength">
-        <img class="frag" data-step="1" src="../../../../assets/figures/l37-deck-curve-step4.png" alt="Euler's curve kept only to the right of the transition, where it reaches half the yield strength at slenderness 105">
-        <img class="frag" data-step="2" src="../../../../assets/figures/l37-deck-curve-step5.png" alt="Johnson's parabola from the yield strength at zero slenderness down to the transition">
-        <img class="frag" data-step="3" src="../../../../assets/figures/l37-deck-curve-step6.png" alt="Euler's curve right of the transition and Johnson's parabola left of it">
+        <img src="../../../assets/figures/l37-deck-curve-step3.png" alt="Euler's curve and the yield strength">
+        <img class="frag" data-step="1" src="../../../assets/figures/l37-deck-curve-step4.png" alt="Euler's curve kept only to the right of the transition, where it reaches half the yield strength at slenderness 105">
+        <img class="frag" data-step="2" src="../../../assets/figures/l37-deck-curve-step5.png" alt="Johnson's parabola from the yield strength at zero slenderness down to the transition">
+        <img class="frag" data-step="3" src="../../../assets/figures/l37-deck-curve-step6.png" alt="Euler's curve right of the transition and Johnson's parabola left of it">
       </div></div>
     </div>
     <div class="col narrow">
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\dfrac{C\pi^2E}{(l/k)_1^2} = \dfrac{S_y}{2}\)</div>
         <div class="eq small">\(\left(\dfrac{l}{k}\right)_1 = \left(\dfrac{2\pi^2CE}{S_y}\right)^{1/2} = 105\)</div>
-        <p class="gloss">Shigley puts the transition where Euler's stress is \(S_y/2\), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Eq. (4-45), Section 4-12, p. 221</a>. Here \(C = 1\), \(E = 207\ \text{GPa}\), \(S_y = 370\ \text{MPa}\).</p>
+        <p class="gloss">Shigley puts the transition where Euler's stress is \(S_y/2\), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Section 4-12, p. 221</a>. Here \(C = 1\), \(E = 207\ \text{GPa}\), \(S_y = 370\ \text{MPa}\).</p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(\dfrac{P_{cr}}{A} = S_y - b\left(\dfrac{l}{k}\right)^2\)</div>
@@ -212,7 +212,7 @@ a{color:inherit}
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq">\(\dfrac{P_{cr}}{A} = S_y - \left(\dfrac{S_y\,l}{2\pi k}\right)^2\dfrac{1}{CE}\)</div>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4">Shigley Eq. (4-48), Section 4-13, pp. 221 to 222</a>, the J. B. Johnson formula</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4">Shigley Section 4-13, pp. 221 to 222</a>, the J. B. Johnson formula</p>
       </div>
     </div>
   </div>
@@ -224,8 +224,8 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../../assets/figures/l37-deck-curve-step6.png" alt="Euler's curve right of the transition and Johnson's parabola left of it">
-        <img class="frag" data-step="2" src="../../../../assets/figures/l37-deck-curve-step7.png" alt="The 100 millimeter rod on the parabola at 343 megapascals">
+        <img src="../../../assets/figures/l37-deck-curve-step6.png" alt="Euler's curve right of the transition and Johnson's parabola left of it">
+        <img class="frag" data-step="2" src="../../../assets/figures/l37-deck-curve-step7.png" alt="The 100 millimeter rod on the parabola at 343 megapascals">
       </div></div>
     </div>
     <div class="col narrow">
@@ -246,7 +246,7 @@ a{color:inherit}
   <h2>One comparison decides the formula: \(l/k\) against the transition \((l/k)_1\)</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../../assets/figures/l37-deck-decision.png"
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l37-deck-decision.png"
         alt="Find k and l over k about the weak axis; compare with the transition; above it use Euler, below it use Johnson"></div>
     </div>
     <div class="col narrow">
@@ -258,20 +258,19 @@ a{color:inherit}
 </section>
 
 <!-- 8 -->
-<section class="slide" data-menu="Predict: the ruler grips">
-  <h2>Predict the ruler's four grips before class: the clamps change the length as well as \(C\)</h2>
+<section class="slide" data-menu="The ruler's four grips">
+  <h2>Clamping a ruler's ends changes its length as well as \(C\)</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../../assets/figures/l37-deck-ruler-grips-step1.png" alt="Four 12-inch steel rulers: V-grooves at both ends; clamps at both ends; a clamp below and a V-groove above; a clamp below and a free top">
-        <img class="frag" data-step="1" src="../../../../assets/figures/l37-deck-ruler-grips-step2.png" alt="Their buckled shapes and loads: 4.6, 26.6, 11.0 and 1.4 pounds">
+        <img src="../../../assets/figures/l37-deck-ruler-grips-step1.png" alt="Four 12-inch steel rulers: V-grooves at both ends; clamps at both ends; a clamp below and a V-groove above; a clamp below and a free top">
+        <img class="frag" data-step="1" src="../../../assets/figures/l37-deck-ruler-grips-step2.png" alt="Their buckled shapes and loads: 4.6, 26.6, 11.0 and 1.4 pounds">
       </div></div>
     </div>
     <div class="col narrow">
       <div class="card"><p style="font-size:16px">The 12-inch steel ruler of Lecture 36: \(\pi^2EI = 666\ \text{lbf}\cdot\text{in}^2\). Each clamp holds 1 in of ruler, so \(l\) is 12 in between two V-grooves, 10 in between two clamps, and 11 in with one clamp. Theoretical \(C\) from <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Table 4-3</a>.</p></div>
-      <div class="q"><p><b>Q:</b> Rank the four grips, and predict fixed-fixed over fixed-free. Commit to a number before advancing.</p></div>
+      <div class="q"><p><b>Q:</b> Rank the four grips, and estimate the ratio of fixed-fixed to fixed-free.</p></div>
       <div class="frag a" data-step="1"><p>26.6, 11.0, 4.6 and 1.4 lbf. The ratio is 19.4, not the 16 from \(C\) alone, because the fixed-fixed ruler is also the shortest.</p></div>
-      <p class="frag mini" data-step="2">In class on Wednesday, December 2, the same four grips are loaded on a kitchen scale.</p>
     </div>
   </div>
 </section>
@@ -280,7 +279,7 @@ a{color:inherit}
 <section class="slide" data-menu="Drywall studs">
   <h2>A thin-walled steel stud can buckle three ways; Euler and Johnson see only one</h2>
   <div class="body" style="flex-direction:column;gap:12px">
-    <div class="media-card plain" style="flex:1"><img class="media" src="../../../../assets/figures/l37-deck-stud-modes.png"
+    <div class="media-card plain" style="flex:1"><img class="media" src="../../../assets/figures/l37-deck-stud-modes.png"
         alt="Cross sections of a lipped steel channel: as built; local, the web wrinkles; distortional, a flange and its lip rotate; global, the whole section moves"></div>
     <div style="display:flex;gap:14px">
       <div class="card" style="flex:1"><p style="font-size:16px">Cold-formed steel drywall studs and strut channel are open, thin-walled sections: a web, two flanges and small lips, bent from sheet about 1 mm thick.</p></div>
@@ -314,12 +313,12 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../../assets/figures/l37-deck-section-race-step1.png" alt="Three sections of about 4 square inches drawn to scale: a 3.5 inch tube with a 0.41 inch wall, a cross of two 4.25 by 0.5 inch plates, and an I-section with 3 by 0.5 inch flanges and a 2 by 0.5 inch web">
-        <img class="frag" data-step="1" src="../../../../assets/figures/l37-deck-section-race-step2.png" alt="Their smallest radii of gyration: 1.10, 0.90 and 0.75 inches">
+        <img src="../../../assets/figures/l37-deck-section-race-step1.png" alt="Three sections of about 4 square inches drawn to scale: a 3.5 inch tube with a 0.41 inch wall, a cross of two 4.25 by 0.5 inch plates, and an I-section with 3 by 0.5 inch flanges and a 2 by 0.5 inch web">
+        <img class="frag" data-step="1" src="../../../assets/figures/l37-deck-section-race-step2.png" alt="Their smallest radii of gyration: 1.10, 0.90 and 0.75 inches">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Rank them before advancing. Buckling uses \(I\) about the weakest axis.</p></div>
+      <div class="q"><p><b>Q:</b> Rank them. Buckling uses \(I\) about the weakest axis.</p></div>
       <table class="frag" data-step="1" style="font-size:16px">
         <thead><tr><th>Section</th><th>\(I_{\min}\) (\(\text{in}^4\))</th><th>\(l/k\)</th><th>\(P_{cr}\) (kip)</th></tr></thead>
         <tbody>
@@ -329,7 +328,7 @@ a{color:inherit}
         </tbody>
       </table>
       <div class="frag a" data-step="2"><p>The tube, by half again over the cross: it keeps its area far from every axis. An open cross also twists more easily than a closed tube.</p></div>
-      <p class="frag mini" data-step="2">\(P_{cr} = \pi^2EI_{\min}/l^2\), \(E = 30.0\ \text{Mpsi}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4">Table A-5</a>, Appendix A), \(l = 180\ \text{in}\), \(C = 1\); all three are Euler columns.</p>
+      <p class="frag mini" data-step="2">\(P_{cr} = \pi^2EI_{\min}/l^2\), \(E = 30.0\ \text{Mpsi}\) (Table A-5, Appendix A), \(l = 180\ \text{in}\), \(C = 1\); all three are Euler columns.</p>
     </div>
   </div>
 </section>
@@ -340,20 +339,20 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../../assets/figures/l37-deck-secant-step1.png" alt="Axes of load against midspan deflection for the 1000 millimeter rod, with its Euler load of 1.00 kilonewtons">
-        <img class="frag" data-step="1" src="../../../../assets/figures/l37-deck-secant-step2.png" alt="Perfectly centered: no deflection until the Euler load, then it bows">
-        <img class="frag" data-step="2" src="../../../../assets/figures/l37-deck-secant-step3.png" alt="Load 0.5 millimeters off center: deflection from the start, growing toward the Euler load">
-        <img class="frag" data-step="3" src="../../../../assets/figures/l37-deck-secant-step4.png" alt="Load 2 millimeters off center: larger deflection at every load">
+        <img src="../../../assets/figures/l37-deck-secant-step1.png" alt="Axes of load against midspan deflection for the 1000 millimeter rod, with its Euler load of 1.00 kilonewtons">
+        <img class="frag" data-step="1" src="../../../assets/figures/l37-deck-secant-step2.png" alt="Perfectly centered: no deflection until the Euler load, then it bows">
+        <img class="frag" data-step="2" src="../../../assets/figures/l37-deck-secant-step3.png" alt="Load 0.5 millimeters off center: deflection from the start, growing toward the Euler load">
+        <img class="frag" data-step="3" src="../../../assets/figures/l37-deck-secant-step4.png" alt="Load 2 millimeters off center: larger deflection at every load">
       </div></div>
     </div>
     <div class="col narrow">
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(\delta = e\left[\sec\left(\sqrt{\dfrac{P}{EI}}\,\dfrac{l}{2}\right) - 1\right]\)</div>
-        <p class="gloss">\(e\): eccentricity, how far the load sits off the centroid. \(\delta\): midspan deflection. Pinned ends. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/192[data-uuid-6ea507763ce94891a705dffc2421d40d]!/4">Shigley Eq. (4-51), Section 4-14, p. 223</a>.</p>
+        <p class="gloss">\(e\): eccentricity, how far the load sits off the centroid. \(\delta\): midspan deflection. Pinned ends. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/192[data-uuid-6ea507763ce94891a705dffc2421d40d]!/4">Shigley Section 4-14, p. 223</a>.</p>
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq small">\(\dfrac{P}{A} = \dfrac{S_y}{1 + \dfrac{ec}{k^2}\sec\left(\dfrac{l}{2k}\sqrt{\dfrac{P}{AE}}\right)}\)</div>
-        <p class="gloss">The secant column formula, Eq. (4-54): the load at which the most compressed fiber reaches \(S_y\). \(c\): distance from the centroid to that fiber. \(ec/k^2\): the eccentricity ratio.</p>
+        <p class="gloss">The secant column formula: the load at which the most compressed fiber reaches \(S_y\). \(c\): distance from the centroid to that fiber. \(ec/k^2\): the eccentricity ratio.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/192[data-uuid-6ea507763ce94891a705dffc2421d40d]!/4">Shigley Section 4-14, pp. 223 to 226</a></p>
       </div>
       <div class="frag q" data-step="4"><p><b>Q:</b> At Hartford the diagonals met each top chord below its node. What did that offset do?</p></div>
@@ -379,9 +378,9 @@ a{color:inherit}
     </div>
     <div class="col">
       <div class="card blue reading"><b>Intermediate-length columns</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4">Section 4-13, pp. 221 to 222</a>: the J. B. Johnson formula, Eq. (4-48).</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4">Section 4-13, pp. 221 to 222</a>: the J. B. Johnson formula.</div>
       <div class="card violet reading"><b>Columns with eccentric loading</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/192[data-uuid-6ea507763ce94891a705dffc2421d40d]!/4">Section 4-14, pp. 223 to 226</a>: the secant column formula, Eqs. (4-51) to (4-54), with worked Examples 4-16 to 4-19.</div>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/192[data-uuid-6ea507763ce94891a705dffc2421d40d]!/4">Section 4-14, pp. 223 to 226</a>: the secant column formula, with worked examples.</div>
       <div class="card amber reading"><b>Struts</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/194[data-uuid-c10fccc87b4b41b69b21bd6ffed3af82]!/4">Section 4-15, pp. 226 to 227</a>: short compression members.</div>
       <div class="card reading"><b>The transition and the end-condition constants</b><br>
@@ -412,8 +411,8 @@ a{color:inherit}
       <p class="mini">Secant formula for a known eccentricity \(e\). \(c\): centroid to the outer fiber.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">Shigley Eqs. (4-45) and (4-44), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Section 4-12</a>; (4-48), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4">Section 4-13</a>; (4-54), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/192[data-uuid-6ea507763ce94891a705dffc2421d40d]!/4">Section 4-14</a>.</p>
-  <p class="sub" style="font-size:18px;margin-top:6px">For the Week 14 check-in, read this before Monday, November 30 at noon.</p>
+  <p class="sub" style="font-size:18px">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/188[data-uuid-1239bccdd87b46279dca86c722820065]!/4">Section 4-12</a>, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4">Section 4-13</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/192[data-uuid-6ea507763ce94891a705dffc2421d40d]!/4">Section 4-14</a>, pp. 218 to 226.</p>
+  <p class="sub" style="font-size:18px;margin-top:6px">Find \(l/k\) about the weak axis first; an offset load needs the secant formula.</p>
 </section>
 
 <div id="prog"></div>

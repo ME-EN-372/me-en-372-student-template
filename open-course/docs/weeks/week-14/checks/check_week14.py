@@ -119,6 +119,7 @@ check("L36 Ex1 A (mm^2)", L36, r"= 21.99\ \text{mm}^2$, where", 21.99, A, 2)
 check("L36 Ex1 k (mm)", L36, r"= 2.50\ \text{mm}$, so", 2.50, k, 2)
 check("L36 Ex1 l/k", L36, "$l/k = 250/2.50 = 100$", 100, l / k, 0)
 check("L36 Ex1 transition", L36, r"(207\,000)}{460}\right)^{1/2} = 94.2$", 94.2, trans(1, Sy), 1)
+check("L36 Ex1 margin over the transition (%)", L36, "It is only 6 percent above the transition", 6, (100 / trans(1, Sy) - 1) * 100, 0)
 check("L36 Ex1 P_cr (N)", L36, r"= 4490\ \text{N}$", 4490, Pcr, -1)
 check("L36 Ex1 n", L36, r"= \dfrac{4490}{1600} = 2.81$", 2.81, Pcr / P, 2)
 check("L36 Ex1 stress at buckling (MPa)", L36, "$4490/21.99 = 204$ MPa", 204, Pcr / A, 0)
@@ -409,6 +410,170 @@ check("P4 d^4 scaling (kN)", KEY, r"$12.0\ \text{kN} \times (16/15.56)^4 = 13.41
 check("P4 answer n", KEY, "**$n = 3.35$**, at", 3.35, P16 / P4_, 2)
 check("P4 answer 15 mm", KEY, "The 15 mm rod gives only 2.59.", 2.59, P15 / P4_, 2)
 second("P4 yield is not the limit: S_y/(P/A) > n_d", float(Sy4 / (P4_ / (pi * 64)) > nd4), 1.0)
+
+# ------------------------------------------------ presentations
+D36 = "slides/l36-euler-columns-pre-class.html"
+D37 = "slides/l37-johnson-columns-pre-class.html"
+D38 = "slides/l38-buckling-design-pre-class.html"
+
+# L36 scaffold tube: 48.3 mm by 3.2 mm, 2.5 m between braces, pins
+Do, t = 48.3, 3.2
+A = pi * (Do ** 2 - (Do - 2 * t) ** 2) / 4
+I = pi * (Do ** 4 - (Do - 2 * t) ** 4) / 64
+k = math.sqrt(I / A)
+Psc = pi ** 2 * E * I / 2500 ** 2
+check("L36 deck scaffold A (mm^2)", D36, r"\(A = 453\ \text{mm}^2", 453, A, 0)
+check("L36 deck scaffold I (1e5 mm^4)", D36, r"I = 1.16 \times 10^{5}\ \text{mm}^4\)", 1.16, I / 1e5, 2)
+check("L36 deck scaffold P_cr (kN)", D36, r"\(= 37.9\ \text{kN}\)", 37.9, Psc / 1000, 1)
+check("L36 deck scaffold P_cr in answer (kN)", D36, "None. Both tubes buckle at 37.9 kN", 37.9, Psc / 1000, 1)
+check("L36 deck squash 235 (kN)", D36, "107 kilonewtons for the 235 megapascal steel, 161 for the 355", 107, A * 235 / 1000, 0)
+check("L36 deck squash 355 (kN)", D36, "107 kilonewtons for the 235 megapascal steel, 161 for the 355", 161, A * 355 / 1000, 0)
+check("L36 deck scaffold k (mm)", D36, r"\(k = 16.0\ \text{mm}\) and \(l/k = 156\)", 16.0, k, 1)
+check("L36 deck scaffold l/k", D36, r"\(k = 16.0\ \text{mm}\) and \(l/k = 156\)", 156, 2500 / k, 0)
+check("L36 deck transition 235", D36, "Yes: 156 is above both transitions, 132 and 107", 132, trans(1, 235.0), 0)
+check("L36 deck transition 355", D36, "Yes: 156 is above both transitions, 132 and 107", 107, trans(1, 355.0), 0)
+check("L36 deck curve figure transitions", D36, "half of each at slenderness 132 and 107", 132, trans(1, 235.0), 0)
+# L36 ruler: 1.000 by 0.030 in, 12 in, E = 30.0 Mpsi
+Ir = 1.000 * 0.030 ** 3 / 12
+Pr = pi ** 2 * 30.0e6 * Ir / 12 ** 2
+check("L36 deck ruler I (1e-6 in^4)", D36, r"= 2.25 \times 10^{-6}\ \text{in}^4\)", 2.25, Ir / 1e-6, 2)
+check("L36 deck ruler P_cr (lbf)", D36, r"= 4.63\ \text{lbf} = 2.10\ \text{kg}\)", 4.63, Pr, 2)
+check("L36 deck ruler P_cr (kg)", D36, r"= 4.63\ \text{lbf} = 2.10\ \text{kg}\)", 2.10, Pr * 4.4482216 / 9.80665, 2)
+check("L36 deck ruler stress (psi)", D36, r"The stress is \(4.63/0.030 = 154\ \text{psi}\)", 154, Pr / 0.030, 0)
+second("L36 deck ruler stress under 1 percent of 24 kpsi", float(Pr / 0.030 < 0.01 * 24000), 1.0)
+check("L36 deck ruler C = 4 (lbf)", D36, "theoretical C of 4: 18.5 pounds", 18.5, 4 * Pr, 1)
+check("L36 deck ruler C = 1.2 (lbf)", D36, "recommended C of 1.2: 5.6 pounds", 5.6, 1.2 * Pr, 1)
+check("L36 deck ruler pinned (lbf)", D36, "pinned ends: 4.6 pounds", 4.6, Pr, 1)
+check("L36 deck fixed-fixed over fixed-free", D36, r"\(4 / (1/4) = 16\) times", 16, 4 / 0.25, 0)
+check("L36 deck effective length fixed-pinned", D36, r"<td>\(0.71l\)</td>", 0.71, 1 / math.sqrt(2), 2)
+# L36 Quebec chord idealization
+Aq, Iq, lq, Eq, Syq = 0.1315, 6.09e-3, 17.0, 200e9, 210e6
+kq = math.sqrt(Iq / Aq)
+Pq = pi ** 2 * Eq * Iq / lq ** 2
+check("L36 deck Quebec Euler (MN)", D36, r"\(= 41.6\ \text{MN}\)", 41.6, Pq / 1e6, 1)
+check("L36 deck Quebec squash (MN)", D36, r"\(A S_y = 27.6\ \text{MN}\)", 27.6, Aq * Syq / 1e6, 1)
+check("L36 deck Quebec Euler stress (MPa)", D36, "At 41.6 MN the stress would be 316 MPa", 316, Pq / Aq / 1e6, 0)
+check("L36 deck Quebec l/k", D36, r"At \(l/k = 79\), below \((l/k)_1 = 137\)", 79, lq / kq, 0)
+check("L36 deck Quebec transition", D36, r"At \(l/k = 79\), below \((l/k)_1 = 137\)", 137, trans(1, 210.0, 200000.0), 0)
+check("L36 deck second mode", D36, r"The load goes up by \(n^2 = 4\)", 4, 2 ** 2, 0)
+
+# L37 two rods: d = 10 mm, l = 100 and 1000 mm, 1018 CD
+A10 = pi * 10 ** 2 / 4
+I10 = pi * 10 ** 4 / 64
+Plong = pi ** 2 * E * I10 / 1000 ** 2
+Jshort = johnson(370.0, 100.0, 2.5, 1)
+check("L37 deck long rod (kN)", D37, "The long rod buckles at 1.00 kN", 1.00, Plong / 1000, 2)
+check("L37 deck short rod Euler (kN)", D37, "Euler promises the short rod 100 kN", 100, pi ** 2 * E * I10 / 100 ** 2 / 1000, 0)
+check("L37 deck short rod squash (kN)", D37, "squashing it takes only 29.1 kN", 29.1, A10 * 370 / 1000, 1)
+check("L37 deck short rod Johnson (kN)", D37, "it carries 27.0 kN", 27.0, Jshort * A10 / 1000, 1)
+check("L37 deck ratio", D37, "Fewer: 27 times", 27, Jshort * A10 / Plong, 0)
+check("L37 deck short rod Euler stress (MPa)", D37, r"= \pi^2(207\,000)/40^2 = 1277\ \text{MPa}", 1277, euler_stress(40, 1), 0)
+check("L37 deck transition 105", D37, r"{S_y}\right)^{1/2} = 105\)", 105, trans(1, 370.0), 0)
+check("L37 deck Johnson 343 (MPa)", D37, r"\(= 343\ \text{MPa}\)", 343, Jshort, 0)
+check("L37 deck A (mm^2)", D37, r"\(A = \pi d^2/4 = 78.5\ \text{mm}^2\)", 78.5, A10, 1)
+check("L37 deck P_cr 27.0 (kN)", D37, r"\(P_{cr} = 343(78.5) = 27.0\ \text{kN}\)", 27.0, Jshort * A10 / 1000, 1)
+second("L37 deck Johnson b matches the tangent condition",
+       (370.0 / (2 * pi)) ** 2 / E, (370.0 - euler_stress(trans(1, 370.0), 1)) / trans(1, 370.0) ** 2, 1e-12)
+# L37 Quebec by Johnson
+Jq = Syq / 1e6 - (Syq / 1e6 * lq / (2 * pi * kq)) ** 2 / 200000.0
+check("L37 deck Quebec Johnson (MPa)", D37, r"Johnson: \(P_{cr}/A = 175\ \text{MPa}\)", 175, Jq, 0)
+check("L37 deck Quebec Johnson (MN)", D37, r"\(P_{cr} = 23.0\ \text{MN}\)", 23.0, Jq * Aq, 1)
+# L37 ruler grips: pi^2 EI = 666 lbf in^2; clamps hold 1 in
+EI = pi ** 2 * 30.0e6 * Ir
+check("L37 deck ruler pi^2 EI", D37, r"\(\pi^2EI = 666\ \text{lbf}\cdot\text{in}^2\)", 666, EI, 0)
+g = [EI / 144, 4 * EI / 100, 2 * EI / 121, 0.25 * EI / 121]
+check("L37 deck grips pinned (lbf)", D37, "26.6, 11.0, 4.6 and 1.4 lbf", 4.6, g[0], 1)
+check("L37 deck grips fixed-fixed (lbf)", D37, "26.6, 11.0, 4.6 and 1.4 lbf", 26.6, g[1], 1)
+check("L37 deck grips fixed-pinned (lbf)", D37, "26.6, 11.0, 4.6 and 1.4 lbf", 11.0, g[2], 1)
+check("L37 deck grips fixed-free (lbf)", D37, "26.6, 11.0, 4.6 and 1.4 lbf", 1.4, g[3], 1)
+check("L37 deck grips ratio", D37, "The ratio is 19.4, not the 16", 19.4, g[1] / g[3], 1)
+# L37 three sections, 15 ft, E = 30 Mpsi
+def sec(Imin, A):
+    return Imin, 180 / math.sqrt(Imin / A), pi ** 2 * 30e6 * Imin / 180 ** 2 / 1000
+tube = sec(pi * (3.5 ** 4 - 2.68 ** 4) / 64, pi * (3.5 ** 2 - 2.68 ** 2) / 4)
+cross = sec(0.5 * 4.25 ** 3 / 12 + 4.25 * 0.5 ** 3 / 12 - 0.5 ** 4 / 12, 2 * 4.25 * 0.5 - 0.25)
+ibeam = sec(2 * 0.5 * 3 ** 3 / 12 + 2 * 0.5 ** 3 / 12, 2 * 3 * 0.5 + 2 * 0.5)
+for name, v, txt in (("tube", tube, "<td>Tube</td><td>4.83</td><td>163</td><td>44.2</td>"),
+                     ("cross", cross, "<td>Cross</td><td>3.24</td><td>200</td><td>29.6</td>"),
+                     ("I", ibeam, "<td>I-section</td><td>2.27</td><td>239</td><td>20.8</td>")):
+    w = [float(x) for x in txt.replace("</td>", "").split("<td>")[2:]]
+    check(f"L37 deck {name} I_min (in^4)", D37, txt, w[0], v[0], 2)
+    check(f"L37 deck {name} l/k", D37, txt, w[1], v[1], 0)
+    check(f"L37 deck {name} P_cr (kip)", D37, txt, w[2], v[2], 1)
+check("L37 deck tube k (in)", D37, "smallest radii of gyration: 1.10, 0.90 and 0.75 inches", 1.10, 180 / tube[1], 2)
+check("L37 deck cross k (in)", D37, "smallest radii of gyration: 1.10, 0.90 and 0.75 inches", 0.90, 180 / cross[1], 2)
+check("L37 deck I k (in)", D37, "smallest radii of gyration: 1.10, 0.90 and 0.75 inches", 0.75, 180 / ibeam[1], 2)
+check("L37 deck areas (in^2)", D37, "Three sections of about 4 square inches", 4, pi * (3.5 ** 2 - 2.68 ** 2) / 4, 0)
+second("L37 deck tube over cross is about 1.5", round(tube[2] / cross[2], 1), 1.5)
+second("L37 deck all three are Euler columns", float(min(tube[1], cross[1], ibeam[1]) > math.sqrt(2 * pi ** 2 * 30e6 / 36000)), 1.0)
+check("L37 deck Hartford dead load", D37, r"\(23\ \text{lb/ft}^2\) against an assumed 18", 23, 23, 0)
+second("L37 deck Hartford underestimate over 20 percent", float(23 / 18 - 1 > 0.20), 1.0)
+
+# L38 hood prop rod: 1 m, 100 N, n = 3, pinned, steel
+dh = (64 * 300 * 1000 ** 2 / (pi ** 3 * E)) ** 0.25
+n8 = pi ** 2 * E * (pi * 8 ** 4 / 64) / 1000 ** 2 / 100
+n6 = pi ** 2 * E * (pi * 6 ** 4 / 64) / 1000 ** 2 / 100
+check("L38 deck hood Euler d (mm)", D38, "The Euler load sets 7.4 mm", 7.4, dh, 1)
+check("L38 deck hood n 8 mm", D38, r"gives \(n = 4.1\) (6 mm gives only 1.3)", 4.1, n8, 1)
+check("L38 deck hood n 6 mm", D38, r"gives \(n = 4.1\) (6 mm gives only 1.3)", 1.3, n6, 1)
+check("L38 deck hood strength-only d (mm)", D38, "would allow a rod 1.0 mm thick", 1.0, math.sqrt(4 * 300 / 370 / pi), 1)
+check("L38 deck hood stress (MPa)", D38, "in the 8 mm rod the stress is 2.0 MPa", 2.0, 100 / (pi * 64 / 4), 1)
+second("L38 deck hood is a long column", float(4000 / dh > trans(1, 370.0)), 1.0)
+# L38 push rod: 5000 lbf, 24 in, n_d = 2.5, 1018 CD 54 kpsi, 30 Mpsi
+Es, Sys = 30e6, 54000.0
+Pcr = 12500.0
+dp = (64 * Pcr * 24 ** 2 / (pi ** 3 * Es)) ** 0.25
+check("L38 deck push rod d (in)", D38, r"\right)^{1/4} = 0.839\ \text{in}\)", 0.839, dp, 3)
+check("L38 deck push rod d in heading (in)", D38, "needs a diameter of at least 0.839 in", 0.839, dp, 3)
+check("L38 deck push rod l/k", D38, "Yes. \\(l/k = 24/(0.839/4) = 114\\)", 114, 96 / dp, 0)
+check("L38 deck push rod transition", D38, "/54\\,000)^{1/2} = 105\\)", 105, trans(1, Sys, Es), 0)
+def n_bar(d, C):
+    k = d / 4
+    lk = 24 / k
+    if lk >= trans(C, Sys, Es):
+        P = C * pi ** 2 * Es * (pi * d ** 4 / 64) / 24 ** 2
+    else:
+        P = johnson(Sys, 24, k, C, Es) * pi * d ** 2 / 4
+    return P / 5000
+bars = [5 / 8, 11 / 16, 3 / 4, 13 / 16, 7 / 8, 15 / 16, 1.0]
+listed = [0.77, 1.13, 1.60, 2.20, 2.96, 3.89, 4.92]
+for d, w in zip(bars, listed):
+    check(f"L38 deck push rod n at {d:.4f} in", D38, "0.77, 1.13, 1.60, 2.20, 2.96, 3.89 and 4.92", w, n_bar(d, 1), 2)
+check("L38 deck 7/8 P_cr (lbf)", D38, r"\(n = 14\,790/5000 = 2.96\)", 14790, n_bar(7 / 8, 1) * 5000, -1)
+check("L38 deck 15/16 l/k", D38, r"\(l/k = 102\) and 96, below 105", 102, 96 / (15 / 16), 0)
+check("L38 deck 1 in l/k", D38, r"\(l/k = 102\) and 96, below 105", 96, 96 / 1.0, 0)
+check("L38 deck C = 4 transition", D38, "<td>Theoretical, \\(C = 4\\)</td><td>209</td>", 209, trans(4, Sys, Es), 0)
+dE4 = (64 * Pcr * 24 ** 2 / (pi ** 3 * 4 * Es)) ** 0.25
+dJ4 = 2 * math.sqrt(Pcr / (pi * Sys) + Sys * 24 ** 2 / (pi ** 2 * 4 * Es))
+check("L38 deck C = 4 Euler d (in)", D38, "Euler gives 0.593 in", 0.593, dE4, 3)
+check("L38 deck C = 4 its l/k", D38, r"\(l/k = 162 &lt; 209\)", 162, 96 / dE4, 0)
+check("L38 deck C = 4 Johnson d (in)", D38, "Johnson gives 0.632 in", 0.632, dJ4, 3)
+check("L38 deck C = 1.2 transition", D38, "<td>Recommended, \\(C = 1.2\\)</td><td>115</td>", 115, trans(1.2, Sys, Es), 0)
+dE12 = (64 * Pcr * 24 ** 2 / (pi ** 3 * 1.2 * Es)) ** 0.25
+check("L38 deck C = 1.2 Euler d (in)", D38, "Euler, 0.802 in", 0.802, dE12, 3)
+check("L38 deck C = 1.2 its l/k", D38, r"\(l/k = 120 &gt; 115\)", 120, 96 / dE12, 0)
+check("L38 deck 11/16 on C = 4", D38, "n equals 3.12, above the design factor", 3.12, n_bar(11 / 16, 4), 2)
+check("L38 deck 13/16 on C = 1.2", D38, "13/16 inch bar rated on the recommended C of 1.2: n equals 2.64", 2.64, n_bar(13 / 16, 1.2), 2)
+check("L38 deck 11/16 if C = 1.2", D38, "n equals 1.35, well under 2.5", 1.35, n_bar(11 / 16, 1.2), 2)
+# L38 spaghetti: 1.9 mm, 10 in, E = 3.3 GPa
+Isp = pi * 1.9 ** 4 / 64
+Psp = pi ** 2 * 3300 * Isp / 254 ** 2
+check("L38 deck spaghetti P_cr (N)", D38, r"= 0.323\ \text{N} \approx 33\ \text{g}", 0.323, Psp, 3)
+check("L38 deck spaghetti (g)", D38, r"= 0.323\ \text{N} \approx 33\ \text{g}", 33, Psp / 9.80665 * 1000, 0)
+check("L38 deck spaghetti half (g)", D38, "it takes about 132 g: four times", 132, 4 * 33, 0)
+check("L38 deck seven loose (g)", D38, "7 times 33 g, about 230 g", 230, 7 * 33, -1)
+Ib = 7 * Isp + 6 * (pi * 1.9 ** 2 / 4) * 0 + (pi * 1.9 ** 2 / 4) * 3 * 1.9 ** 2
+check("L38 deck bundle I ratio", D38, "is 7.9 times larger", 7.9, Ib / (7 * Isp), 1)
+check("L38 deck bundle (kg)", D38, "about 1.8 kg", 1.8, Psp * Ib / Isp / 9.80665, 1)
+second("L38 deck bundle I = 55 strands' worth", Ib / Isp, 55.0, 1e-9)
+# L38 soda can: R = 33, t = 0.10, 122 mm, E = 71.7 GPa
+Ic = pi * 33 ** 3 * 0.10
+check("L38 deck can as a column (kN)", D38, "As an Euler column it would take 537 kN", 537, pi ** 2 * 71700 * Ic / 122 ** 2 / 1000, 0)
+check("L38 deck can shell stress (MPa)", D38, r"at \(0.6Et/R = 130\ \text{MPa}\)", 130, 0.6 * 71700 * 0.10 / 33, 0)
+check("L38 deck can shell load (kN)", D38, "or 2.7 kN", 2.7, 0.6 * 71700 * 0.10 / 33 * 2 * pi * 33 * 0.10 / 1000, 1)
+second("L38 deck thin-wall I = pi R^3 t is within 1 percent",
+       pi * ((33.05) ** 4 - (32.95) ** 4) / 4 / Ic, 1.0, 0.01)
+check("L38 deck half thickness", D38, "It divides it by four", 4, (1 / 0.5) ** 2, 0)
 
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
