@@ -12,9 +12,9 @@ to a unit left in mm.
 ## Problem 1 (20 points)
 
 **Answer:** $\sigma = 105.9$ MPa and $n = 2.08$, so the arm does not take a
-permanent bend. The arms can take a loaded bar of up to **249.4 kg** set
-down on them suddenly at $n = 1.5$. The stress is largest where the arm meets
-its sleeve, in tension on the top face and in compression on the bottom face.
+permanent bend. The arms can catch a loaded bar of up to **249.4 kg** at
+$n = 1.5$. The stress is largest where the arm meets its sleeve, in tension
+on the top face and in compression on the bottom face.
 
 **Assumptions.**
 
@@ -38,8 +38,8 @@ its sleeve, in tension on the top face and in compression on the bottom face.
 1. Design force on each arm, with the bar against the stop at
    $a = 500$ mm from the sleeve:
    $F = 2\left(\dfrac{180\ \text{kg}}{2}\right)(9.81\ \text{m/s}^2) = 1765.8\ \text{N}$.
-2. Reactions at the sleeve's face: a force $R = 1765.8$ N up and a moment
-   $M_R = Fa = (1765.8\ \text{N})(500\ \text{mm}) = 882\,900\ \text{N mm}$,
+2. Reactions at the sleeve's face: a force of 1765.8 N up, and a moment
+   $Fa = (1765.8\ \text{N})(500\ \text{mm}) = 882\,900\ \text{N mm}$,
    counterclockwise for the arm drawn reaching to the right.
 3. $V = 1765.8$ N from the sleeve to the bar, and $M = -F(a - x)$, with $x$
    measured from the sleeve, so $|M|$ is largest at the sleeve:

@@ -43,11 +43,11 @@ the sleeves. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/hw2-p1-safety-arm.step)).*
 
-Will an arm take a permanent bend when the 180 kg bar is set down on the arms
-this way, and what is the heaviest loaded bar, bar and plates together, the
-arms can take that way while keeping a factor of safety of 1.5 against a
-permanent bend? Say where along the arm the stress is largest, and which face
-is in tension there.
+Will an arm take a permanent bend when the 180 kg bar comes down on the arms,
+and what is the heaviest loaded bar, bar and plates together, the arms can
+catch while keeping a factor of safety of 1.5 against a permanent bend? Say
+where along the arm the stress is largest, and which face is in tension
+there.
 
 ## Problem 2: Solid bar or tube for a roof-rack crossbar? (25 points, about 15 minutes)
 
