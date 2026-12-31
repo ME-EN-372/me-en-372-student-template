@@ -32,7 +32,7 @@ counting the cycles to failure. Plotted on log-log axes, the **fatigue
 strength** $S_f$ against the **cycles to failure** $N$ is the **S-N diagram**.
 Each point on a spinning specimen goes from tension to equal compression once
 per turn: a **fully reversed** cycle, with **stress amplitude** $\sigma_a$ and
-**midrange (mean) stress** $\sigma_m = 0$. Lecture 22 adds a mean stress.
+**midrange (mean) stress** $\sigma_m = 0$. [Lecture 22](l22-goodman.md) adds a mean stress.
 
 For steels the curve bends at a knee near $10^6$ cycles and levels off: below
 the **endurance limit** the specimens do not fail. Aluminum alloys show no
@@ -52,7 +52,7 @@ S_e' = \begin{cases} 0.5\,S_{ut} & S_{ut} \le 1400\ \text{MPa} \\ 700\ \text{MPa
 $$
 
 **Endurance limit of the part**, $S_e$: $S_e'$ corrected for the part's
-surface, size, type of loading, temperature and reliability. Lecture 21 finds
+surface, size, type of loading, temperature and reliability. [Lecture 21](l21-marin-notch.md) finds
 it; in this lecture $S_e$ is given.
 
 **The S-N line between $10^3$ and $10^6$ cycles** ([§6-8, p. 316][S6-8]): a
@@ -106,7 +106,7 @@ and a steel part whose $\sigma_{ar}$ is below $S_e$ has an infinite life in
 this model. The life equation applies for $S_e < \sigma_{ar} < f S_{ut}$. Keep
 four or five figures in $a$ and $b$: $1/b$ is near $-8$, so a small rounding
 in $b$ moves $N$ a lot. The line is a median: lives at one stress scatter by a
-factor of ten or more (Lecture 26).
+factor of ten or more ([Lecture 26](../week-10/l26-reliability.md)).
 
 ## Example 1: a strain-gauged bracket on a generator
 

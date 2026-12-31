@@ -108,7 +108,7 @@ $S_{ut}$ in kpsi (1 kpsi = 6.895 MPa) and $r$ in inches. Neuber's $a$ is not
 the constant $a$ of Lecture 20's S-N line.
 
 **When they apply.** The surface and size factors hold for steels; $k_c = 0.59$
-is for torsion alone (Lecture 23 combines loads with $k_c = 1$). The factors
+is for torsion alone ([Lecture 23](../week-09/l23-combined-fatigue.md) combines loads with $k_c = 1$). The factors
 correct the strength; $K_f$ corrects the stress. Apply $K_f$ once, to the
 stress, and leave $S_e$ alone. With no notch, $K_f = 1$.
 
