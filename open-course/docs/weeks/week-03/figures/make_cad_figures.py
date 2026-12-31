@@ -195,7 +195,7 @@ def pump_handle():
 
     def ann(ax):
         force(ax, (600, 0, zc + 150), (0, 0, -120), "150 N")
-        leader(ax, (0, -24, zc), (-30, -60, -130), "fulcrum", ha="center",
+        leader(ax, (0, -24, zc), (120, -60, -170), "fulcrum", ha="left",
                va="top")
         leader(ax, (-75, -17, zc), (-170, -60, zc + 130), "rod pin",
                ha="right", va="bottom")
