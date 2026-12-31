@@ -167,7 +167,7 @@ comparison.
 
 1. Loads at the bearing: $T = (6000\ \text{N})(35\ \text{mm}) = 210\ \text{N m}$,
    $M = (6000\ \text{N})(15\ \text{mm}) = 90\ \text{N m}$ and $V = 6.0$ kN.
-2. Point A, the outer fiber in the plane of the chain pull:
+2. Point A, the outer fiber on the tension side, in the plane of the chain pull:
    $\sigma_x = 32M/(\pi d^3) = 58.7$ MPa and $\tau_{xy} = 16T/(\pi d^3) = 68.4$ MPa,
    so $C = 29.3$ MPa, $R = 74.5$ MPa, $\sigma_1 = 103.8$ MPa,
    $\sigma_3 = -45.1$ MPa and $\tau_{\max} = 74.5$ MPa.
