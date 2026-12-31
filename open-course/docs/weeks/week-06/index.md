@@ -5,13 +5,13 @@ as_taught: Mon Oct 5 to Fri Oct 9, 2026
 meetings:
   - {day: Mon, item: "L14: combined loading and deflection, worked", page: l14-combined-loading.md}
   - {day: Wed, item: "L15: statically indeterminate members", page: l15-indeterminate.md}
-  - {day: Thu, item: "Exam 1, in class, in the lab slot; the take-home opens at 4:00 pm", page: ../../course/course-schedule.md}
+  - {day: Thu, item: "Exam 1, in class, in your section's lab slot (2:00 or 3:00 pm); the take-home opens at 4:00 pm", page: ../../assessments/index.md}
   - {day: Fri, item: "L16: von Mises stress", page: l16-von-mises.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L14 to L16 presentations", required: true}
   - {day: Wed, time: "17:00", item: "Lab 5 deliverable", page: ../week-05/lab-5.md, required: true}
   - {day: Fri, time: "17:00", item: "Homework 5", page: homework-5.md, required: true}
-  - {day: Sat, time: "19:00", item: "Exam 1 take-home", page: ../../course/course-schedule.md, required: true}
+  - {day: Sat, time: "19:00", item: "Exam 1 take-home", page: ../../assessments/index.md, required: true}
 ---
 
 # Week 6: Combined loading and deflection; statically indeterminate members; von Mises stress
@@ -40,10 +40,9 @@ due:
   Example 2 of L16.
 
 Symbols and sign conventions for the whole course are on the
-[notation page](../../course/notation.md). Exam 1's slot times, take-home
-window, scope and points are in the
-[course schedule](../../course/course-schedule.md), and the
-[exams page](../../assessments/index.md) has its format and practice exam.
+[notation page](../../course/notation.md). Exam 1's format, scope, points
+and practice exam are on the [exams page](../../assessments/index.md); its
+days are above.
 
 ## Lectures
 
