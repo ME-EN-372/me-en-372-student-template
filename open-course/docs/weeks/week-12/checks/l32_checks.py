@@ -121,7 +121,7 @@ def run(check, second):
     check("Ex2 D/d", L32, r"$d = 20$ mm to $D = 24$ mm with a fillet radius $r = 1.6$ mm, so $D/d = 1.2$",
           1.2, 24 / 20, 1)
     check("Ex2 r/d", L32, r"and $r/d = 0.08$. At those ratios", 0.08, r_mm / d2, 2)
-    check("Ex2 R_A (N)", L32, r"$R_A = P(25)/102 = 147.06$ N", 147.06, RA, 2)
+    check("Ex2 R_A (N)", L32, r"$R_A = F(25)/102 = 147.06$ N", 147.06, RA, 2)
     check("Ex2 fillet distance from A (mm)", L32, "92 mm from A, is", 92, span - 10, 0)
     check("Ex2 M at fillet (N mm)", L32, r"(92\ \text{mm}) = 13\,529$ N mm", 13529, Mf, 0)
     check("Ex2 sigma_a (MPa)", L32, r"$\sigma_a = 32(13\,529)/[\pi(20)^3] = 17.23$ MPa", 17.23, sig_a, 2)

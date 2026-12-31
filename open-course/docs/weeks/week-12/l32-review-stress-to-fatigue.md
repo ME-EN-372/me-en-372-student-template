@@ -166,7 +166,7 @@ and the fatigue check of Example 2 comes next.
 
 **Given.** The arbor runs in two ball bearings whose centers are 102 mm
 apart. The V-belt pulley is overhung 25 mm beyond bearing B, and the belt
-pulls on it with $P = 600$ N (both strands together, in one direction). The
+pulls on it with $F = 600$ N (both strands together, in one direction). The
 blade is outboard of bearing A, so the torque passes the fillet; the blade's
 forces are small next to the belt pull and are neglected. At full
 load the arbor carries a steady torque $T = 3.0$ N m. The section checked is
@@ -187,7 +187,7 @@ criterion, and the factor of safety against yielding on the first cycle.
 **Solution.**
 
 1. Moment at the fillet. Moments about bearing B give the reaction at
-   bearing A, $R_A = P(25)/102 = 147.06$ N, and the moment at the fillet,
+   bearing A, $R_A = F(25)/102 = 147.06$ N, and the moment at the fillet,
    92 mm from A, is $M = (147.06\ \text{N})(92\ \text{mm}) = 13\,529$ N mm.
 2. Stresses. The belt pulls in one direction while the shaft turns, so a
    point on the fillet sees fully reversed bending:
