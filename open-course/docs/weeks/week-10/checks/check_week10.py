@@ -589,7 +589,10 @@ check("D26 log N at 10 percent", D26, r"\(\log_{10} N = 1.146 - 1.282(0.12) = 0.
 check("D26 N at 10 percent (cycles)", D26, r"\(N = 10^{0.992} = 9.8\)", 9.8, 10**logN10, 1)
 check("D26 carabiner z", D26, r"\(z = \dfrac{30 - 33}{1} = -3\)", -3, (30 - 33) / 1, 0)
 check("D26 carabiner p_f", D26, r"\(p_f = \Phi(-3) = 0.00135\)", 0.00135, norm.cdf(-3), 5)
-check("D26 carabiner 1 in", D26, "About 1 in 741: out of 100", 741, 1 / norm.cdf(-3), 0)
+check("D26 carabiner 1 in", D26, "About 1 in 741. Of the 100", 741, 1 / norm.cdf(-3), 0)
+check("D26 carabiner, at least one of 100 breaks (percent)", D26, "at least one breaks is 12.6 percent", 12.6, 100 * (1 - (1 - norm.cdf(-3)) ** 100), 1)
+check("D26 carabiner, at least one of 100, 1 in", D26, "12.6 percent, about 1 in 8.", 8, 1 / (1 - (1 - norm.cdf(-3)) ** 100), 0)
+second("D26 carabiner, expected number of 100 under one half, so none is most likely", 100 * norm.cdf(-3) < 0.5 and (1 - norm.cdf(-3)) ** 100 > 0.5, True)
 check("D26 k_e at 99 percent", D26, r"\(= 1 - 0.08(2.326) = 0.814\)", 0.814, ke(0.99), 3)
 check("D26 99 percent cost (percent of S_e)", D26, "99 percent costs 18.6 percent", 18.6,
       (1 - TABLE_6_4[0.99]) * 100, 1)
@@ -640,14 +643,21 @@ check("D27 option (c), sigma_t/E (microstrain, 3 figures)", D27, "or (c) 1380 mi
       stc / Ea * 1e6, -1)
 check("D27 strain ratio", D27, "The strain ratio is 5 to 1", 5, (stc - nua * slc) / (slc - nua * stc), 0)
 for ratio, txt, val in ((10, r"is 5.0 percent below the exact bore stress", 5.0),
-                        (20, "at 20, 2.5 percent", 2.5)):
+                        (20, "At 20 the average formula is 2.5 percent low", 2.5)):
     exact_r = lame(1.0, 0, ratio, ratio + 1, ratio)[0]
     check(f"D27 thin-wall error at r_i/t = {ratio} (percent)", D27, txt, val, (1 - ratio / exact_r) * 100, 1)
+check("D27 mean-diameter error at r_i/t = 10 is within 0.3 percent", D27, "is within 0.3 percent. At 20", 0.3,
+      0.3 if err_md < 0.3 else err_md, 1)
 check("D27 can r_i/t", D27, r"The can, at \(r_i/t = 330\)", 330, dc / 2 / tc, 0)
 check("D27 bucket cylinder bore (MPa)", D27, "Too low: 50 MPa against 61.7 MPa at the bore, 19 percent", 61.7, st_b, 1)
 check("D27 bucket cylinder gap (percent)", D27, "Too low: 50 MPa against 61.7 MPa at the bore, 19 percent", 19,
       (1 - thin_av / st_b) * 100, 0)
 check("D27 bucket cylinder, finite element value (MPa)", D27, "reports 61.7 MPa at the bore", 61.7, st_b, 1)
+check("D27 bucket cylinder, mean-diameter formula (MPa)", D27, "gives 60.0 MPa, 2.7 percent low", 60.0, thin_md, 1)
+check("D27 bucket cylinder, mean-diameter gap (percent)", D27, "gives 60.0 MPa, 2.7 percent low", 2.7,
+      (1 - thin_md / st_b) * 100, 1)
+check("D27 bucket cylinder, radial stress at the bore (MPa)", D27, r"the radial stress, \(-20\) MPa at the bore", -20,
+      sr_b, 0)
 
 # ---------------------------------------------- L28 presentation
 D28 = "slides/l28-thick-walled-cylinders-pre-class.html"
@@ -666,8 +676,10 @@ check("D28 thin n", D28, "would read 7.5 instead of 5.2", 7.5, Sy3 / vm3_thin, 1
 st10l, sr10l = lame(1.0, 0, 10, 11, 10)
 vm10l = vm3(st10l, sr10l, sigma_l(1.0, 0, 10, 11))
 vm10t = vm2(1.0 * 21 / 2, 1.0 * 20 / 4)
-check("D28 slider r_i/t = 10, hoop (percent)", D28, "The hoop stress is off by only 0.2 percent", 0.2,
+check("D28 slider r_i/t = 10, hoop (percent)", D28, "The mean-diameter hoop stress is off by only 0.2 percent", 0.2,
       (1 - 10.5 / st10l) * 100, 1)
+check("D28 slider r_i/t = 10, average formula (percent)", D28, r"the average formula, \(p\,r_i/t\), is 5 percent low", 5,
+      (1 - 10 / st10l) * 100, 0)
 check("D28 slider r_i/t = 10, von Mises (percent)", D28, "still 9 percent low", 9, (1 - vm10t / vm10l) * 100, 0)
 st_ext, _ = lame(0, 30.0, ri3, ro3, ri3)
 st_exto, _ = lame(0, 30.0, ri3, ro3, ro3)
