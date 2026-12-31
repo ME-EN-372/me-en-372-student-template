@@ -170,7 +170,7 @@ a{color:inherit}
       <p class="credit">Course figure, make_deck_figures.py.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p><b>What you already know.</b> <a href="../../week-01/index.html">Week 1</a> drew Mohr's circle for a stress element, and <a href="../../week-04/index.html">Week 4</a> found the critical point of a part loaded several ways at once. <a href="../../week-05/l11-deflection.html">L11</a> and <a href="../../week-05/l12-deflection-design.html">L12</a> found how far a shaft deflects, overhang included.</p></div>
+      <div class="card"><p><b>What you already know.</b> <a href="../../week-01/l2-axial-torsion-mohr.html">L2</a> drew Mohr's circle for a stress element, and <a href="../../week-04/l8-critical-point.html">L8</a> found the critical point of a part loaded several ways at once. <a href="../../week-05/l11-deflection.html">L11</a> and <a href="../../week-05/l12-deflection-design.html">L12</a> found how far a shaft deflects, overhang included.</p></div>
       <div class="frag card blue" data-step="1"><p>Draw the part with its loads and reactions once.</p></div>
       <div class="frag card violet" data-step="2"><p>The moment and torque diagrams give the stress at every section.</p></div>
       <div class="q"><p><b>Q:</b> Which of the two diagrams also gives the shaft's sideways deflection?</p></div>
@@ -212,8 +212,8 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="card"><p>A paddle has to clear its bowl, a cutting tool sets a diameter, a gear has to stay in mesh. Each sets the point where the deflection is checked.</p></div>
-      <div class="q"><p><b>Q:</b> A lathe tool cuts to a fixed radius from the line of centers, and the bar under it has been pushed a distance \(\delta\) away from the tool. How far off is the diameter?</p></div>
-      <div class="frag a"><p>Oversize by \(2\delta\). The tool leaves the surface at its fixed radius from the line of centers, but the bar's own axis has moved \(\delta\) away, so the radius about that axis comes out \(\delta\) too large all the way around.</p></div>
+      <div class="q"><p><b>Q:</b> A lathe tool cuts to a fixed radius from the line of centers, and the bar under it has been pushed a distance \(|y|\) away from the tool. How far off is the diameter?</p></div>
+      <div class="frag a"><p>Oversize by \(2|y|\). The tool leaves the surface at its fixed radius from the line of centers, but the bar's own axis has moved \(|y|\) away, so the radius about that axis comes out \(|y|\) too large all the way around.</p></div>
     </div>
   </div>
 </section>
@@ -235,7 +235,7 @@ a{color:inherit}
       <div class="eqblock">
         <div class="eq">\(\tau = \dfrac{Tr}{J} = \dfrac{16 T}{\pi d^3}\)</div>
         <p class="src">Torsional shear at the surface: Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a></p>
-        <p class="gloss">\(M\): bending moment and \(T\): torque at the section. \(d\): diameter. \(c = r = d/2\), \(I = \pi d^4/64\), \(J = \pi d^4/32\). Both hold for a solid round section in the elastic range, away from shoulders, keyways and holes, which raise the stress (<a href="../../week-03/index.html">Week 3</a>).</p>
+        <p class="gloss">\(M\): bending moment and \(T\): torque at the section. \(d\): diameter. \(c = r = d/2\), \(I = \pi d^4/64\), \(J = \pi d^4/32\). Both hold for a solid round section in the elastic range, away from shoulders, keyways and holes, which raise the stress (<a href="../../week-03/l7-stress-concentrations.html">L7</a>).</p>
       </div>
       <div class="card"><p>With \(x\) along the shaft axis: \(\sigma_x = \sigma\), \(\sigma_y = 0\) and \(\tau_{xy} = \pm\tau\), the sign following the direction of the torque.</p></div>
       <div class="q"><p><b>Q:</b> Double the diameter and keep \(M\) and \(T\). By what factor do both stresses fall?</p></div>

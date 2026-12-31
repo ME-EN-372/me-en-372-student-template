@@ -8,9 +8,9 @@ worked [Example 3-4, p. 104][X3-4]; [§3-12, p. 126][S3-12], torsion; and
 
 ## What you already know
 
-[Week 1](../week-01/index.md) drew Mohr's circle for a stress element, and
-[Week 4](../week-04/index.md) found the critical point of a part loaded
-several ways at once.
+[L2](../week-01/l2-axial-torsion-mohr.md) drew Mohr's circle for a stress
+element, and [L8](../week-04/l8-critical-point.md) found the critical point
+of a part loaded several ways at once.
 [L11](../week-05/l11-deflection.md) and
 [L12](../week-05/l12-deflection-design.md) found how far a beam or shaft
 deflects, including a shaft that overhangs its bearing. This lecture puts the
@@ -53,7 +53,7 @@ $$
 
 Here $c = r = d/2$, $I = \pi d^4/64$ and $J = \pi d^4/32$. Both apply to a
 solid round section in the elastic range, away from shoulders, keyways and
-holes, which raise the stress ([Week 3](../week-03/index.md)).
+holes, which raise the stress ([L7](../week-03/l7-stress-concentrations.md)).
 
 **Mohr's circle for that element.** With $x$ along the shaft axis,
 $\sigma_x = \sigma$, $\sigma_y = 0$ and $\tau_{xy} = \pm\tau$ (the sign

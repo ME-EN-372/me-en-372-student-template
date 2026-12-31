@@ -62,7 +62,7 @@ days are above.
 
 ## Homework
 
-- [Homework 5](homework-5.md): four problems: a column fixed at both ends, a
+- [Homework 5](homework-5.md): four problems: a post fixed at both ends, a
   fan shaft that bends and twists, a closet rod with a middle bracket, and a
   propped joist. [Key](homework-5-key.md).
 
