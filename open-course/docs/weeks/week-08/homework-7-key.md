@@ -92,14 +92,14 @@ cycle the notch root reaches 113.2 MPa, so $n_y = 3.45$: no yield.
   stress-concentration factor in axial loading is $K_f = 1.6$, applied to the
   stress in the rod body", on both $\sigma_a$ and $\sigma_m$, as in
   [Lecture 22](l22-goodman.md).
-- Marin factors: "used with its cold-drawn surface" (surface), axial loading
+- Marin factors: "so its surface is machined" (surface), axial loading
   (size and load), "room temperature", "90 percent reliability".
 - Criterion: "a fatigue factor of safety of at least 2.0 by the modified
   Goodman criterion".
 
 **Solution.**
 
-1. $S_e' = 0.5(470) = 235\ \text{MPa}$; cold-drawn, $k_a = 3.04(470)^{-0.217} = 0.800$;
+1. $S_e' = 0.5(470) = 235\ \text{MPa}$; machined, $k_a = 3.04(470)^{-0.217} = 0.800$;
    axial, $k_b = 1$ and $k_c = 0.85$; $k_d = 1$; $k_e = 0.897$.
    $S_e = (0.800)(1)(0.85)(1)(0.897)(235) = 143.3\ \text{MPa}$.
 2. In the rod body, $\sigma_a = K_f F_a/A$ and $\sigma_m = K_f F_m/A$.

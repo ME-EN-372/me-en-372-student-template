@@ -49,15 +49,15 @@ A vibrating screen in a gravel plant hangs from four steel rods, one at each
 corner. The screen's weight puts a steady 11 kN of tension in each rod, and
 its exciter shakes it up and down so that the tension in each rod swings by
 7 kN either way, about 15 times a second, for as long as the plant runs. Each
-rod is AISI 1020 cold-drawn steel, $S_{ut} = 470$ MPa and $S_y = 390$ MPa
-([Table A-20, p. 1074][TA-20]), used with its cold-drawn surface. At its top
-the rod steps up to a forged eye through a shoulder fillet; with this fillet,
-the fatigue stress-concentration factor in axial loading is $K_f = 1.6$,
-applied to the stress in the rod body of diameter $d$. The screen runs at room
+rod is turned from AISI 1020 cold-drawn bar, $S_{ut} = 470$ MPa and
+$S_y = 390$ MPa ([Table A-20, p. 1074][TA-20]), so its surface is machined. At
+its top the rod steps up, through a shoulder fillet, to a head that rests on
+the frame; with this fillet, the fatigue stress-concentration factor in axial
+loading is $K_f = 1.6$, applied to the stress in the rod body of diameter $d$. The screen runs at room
 temperature, and the plant asks for 90 percent reliability and a fatigue
 factor of safety of at least 2.0 by the modified Goodman criterion.
 
-![CAD model of a vibrating screen: an inclined screen box with a mesh deck and an exciter on top, hanging by four round rods with forged eyes from an overhead steel frame](figures/hw7-p2-screen.png)
+![CAD model of a vibrating screen: an inclined screen box with a mesh deck and an exciter on top, hanging by four round rods whose heads rest on an overhead steel frame](figures/hw7-p2-screen.png)
 
 *The screen and its four hanger rods. CAD model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)

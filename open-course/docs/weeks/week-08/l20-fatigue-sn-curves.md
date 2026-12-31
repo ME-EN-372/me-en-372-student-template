@@ -101,15 +101,16 @@ factor of ten or more (Lecture 26).
 
 ## Example 1: a strain-gauged bracket on a generator
 
-![CAD model of a bent steel bracket bolted by two bolts to a generator housing, holding a cylindrical air-cleaner canister on its outer end, with a strain gauge on the top face of the arm near the bolts](figures/l20-ex1-bracket.png)
+![CAD model of a bent steel bracket bolted by two bolts to a generator housing, holding a cylindrical air-cleaner canister on its outer end, with a strain gauge on the top face of the arm at its root](figures/l20-ex1-bracket.png)
 
 *Bracket on the generator housing, with the strain gauge near its root. CAD
 model and render: [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l20-ex1-bracket.step)).*
 
 **Given.** A steel bracket bolted to a diesel generator holds the engine's
-air-cleaner canister. A strain gauge on the top face of the bracket, along its
-length and 20 mm from the bolt holes, reads a fully reversed strain amplitude
+air-cleaner canister. A strain gauge on the top face of the arm, along its
+length at the root of the arm, where the bending stress is largest, reads a
+fully reversed strain amplitude
 of $300 \times 10^{-6}$ at 30 Hz, once per engine revolution. The bracket is
 hot-rolled AISI 1020 steel: $S_{ut} = 380$ MPa and $S_y = 210$ MPa
 ([Table A-20, p. 1074][TA-20]), $E = 207$ GPa. Its endurance limit, corrected

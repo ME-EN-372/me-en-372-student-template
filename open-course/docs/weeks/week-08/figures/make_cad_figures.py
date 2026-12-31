@@ -481,6 +481,10 @@ def screen():
     top = 2000.0
     beams = box(-1000, 1000, -500, -400, top, top + 140).union(
         box(-1000, 1000, 400, 500, top, top + 140))
+    for x in (-700, 700):
+        for y in (-1, 1):
+            hx, hy, _hz = placed_point(x, y * 441, 280)
+            beams = beams.cut(cyl_z(12, top - 10, top + 150, hx, hy))
     posts = None
     for x in (-960, 960):
         for y in (-450, 450):
@@ -490,9 +494,9 @@ def screen():
     for x in (-700, 700):
         for y in (-1, 1):
             px, py, pz = placed_point(x, y * 441, 280)
-            rod = cyl_z(10, pz - 30, top - 70, px, py)
-            eye = cyl_x(28, px - 14, px + 14).translate((0, py, top - 40)).cut(
-                cyl_x(12, px - 20, px + 20).translate((0, py, top - 40)))
+            rod = cyl_z(10, pz - 30, top + 140, px, py)
+            eye = cyl_z(14, top + 140, top + 150, px, py).union(
+                cyl_z(20, top + 150, top + 178, px, py))
             nut = hexagon_z(30, pz - 50, pz - 20, px, py)
             rods = rod if rods is None else rods.union(rod)
             eyes = eye if eyes is None else eyes.union(eye)
@@ -505,7 +509,7 @@ def screen():
     def ann(ax):
         px, py, pz = placed_point(700, -441, 280)
         leader(ax, (px, py, 1600), (1450, 500, 1500), "hanger rod", ha="left")
-        leader(ax, (px, py, top - 40), (1450, 500, 2250), "forged eye", ha="left")
+        leader(ax, (px, py, top + 170), (1450, 500, 2350), "head", ha="left")
         qx, qy, qz = placed_point(0, -330, 450)
         leader(ax, (qx, qy, qz), (-900, -800, 1900), "exciter", ha="right")
         rx, ry, rz = placed_point(-500, -406, 200)
