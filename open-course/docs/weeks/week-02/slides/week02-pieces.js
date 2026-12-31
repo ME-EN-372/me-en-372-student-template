@@ -305,6 +305,8 @@ function choiceGroup(name, options, picked, onPick) {
 // Feedback and solutions are built only from this file's own text and numbers,
 // never from what a student typed, so they may carry subscript markup.
 function rich(text) { return String(text).replace(/\b([RM])_([AB12])\b/g, "$1<sub>$2</sub>"); }
+// A locked step is dimmed and out of reach of the mouse and the keyboard.
+function lock(node, on) { node.classList.toggle("locked", !!on); node.inert = !!on; }
 function setFb(node, ok, text) { node.innerHTML = rich(text); node.className = "fb " + (ok === null ? "" : ok ? "ok" : "no"); }
 
 /* ================================================================ L3 pieces */
@@ -514,7 +516,7 @@ Deck.piece("week02-l3-shaft", function (api) {
     s1.inp.value = st.ra ? st.ra.text : ""; s2.inp.value = st.m ? st.m.text : ""; loc.value = st.loc || "";
     setFb(fb1, st.ra ? st.ra.ok : null, st.ra ? st.ra.fb : "");
     setFb(fb2, st.m ? st.m.ok : null, st.m ? st.m.fb : "");
-    step2.classList.toggle("locked", !(st.ra && st.ra.ok));
+    lock(step2, !(st.ra && st.ra.ok));
     sol.hidden = true; sol.textContent = "";
     count.textContent = "Solved so far: " + (st.solved || 0) + ".";
   }
@@ -528,7 +530,7 @@ Deck.piece("week02-l3-shaft", function (api) {
     var text = r.ok ? "Right: R_A = " + fmt(P.RA, 3) + " kN, and R_B = " + fmt(P.RB, 3) + " kN." : r.hint;
     st.ra = { text: s1.inp.value, ok: r.ok, fb: text }; st.tries = (st.tries || 0) + 1; api.save();
     setFb(fb1, r.ok, text);
-    step2.classList.toggle("locked", !r.ok);
+    lock(step2, !r.ok);
     if (r.ok) s2.inp.focus();
   });
   s2.btn.addEventListener("click", function () {
@@ -673,7 +675,7 @@ Deck.piece("week02-l4-arm", function (api) {
     setFb(fb1, st.hand ? st.hand.ok : null, st.hand ? st.hand.fb : "");
     verdict.querySelectorAll("input").forEach(function (i) { i.checked = i.value === st.verdict; i.parentNode.classList.toggle("picked", i.checked); });
     setFb(fb2, st.verdict ? st.verdictOk : null, st.verdict ? st.verdictFb : "");
-    step2.classList.toggle("locked", !(st.hand && st.hand.ok) && !st.shown);
+    lock(step2, !(st.hand && st.hand.ok) && !st.shown);
     sol.hidden = true;
     count.textContent = "Checked so far: " + (st.solved || 0) + ".";
   }
@@ -684,7 +686,7 @@ Deck.piece("week02-l4-arm", function (api) {
     var text = r.ok ? "Right: M = W l = " + fmt(A.W, 1) + "(" + fmt(A.l, 2) + ") = " + fmt(A.M, 1) + " N·m. Now check the tool." : r.hint;
     st.hand = { text: inp.value, ok: r.ok, fb: text }; api.save();
     setFb(fb1, r.ok, text);
-    step2.classList.toggle("locked", !r.ok && !st.shown);
+    lock(step2, !r.ok && !st.shown);
   });
   inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); btn.click(); } });
   function judge(v) {
@@ -703,7 +705,7 @@ Deck.piece("week02-l4-arm", function (api) {
     st.shown = true; api.save();
     sol.hidden = false;
     sol.textContent = "W = m g = " + fmt(A.m, 1) + "(9.81) = " + fmt(A.W, 1) + " N. M = W l = " + fmt(A.W, 1) + "(" + fmt(A.l, 2) + ") = " + fmt(A.M, 1) + " N·m.";
-    step2.classList.remove("locked");
+    lock(step2, false);
   });
   again.addEventListener("click", function () { api.nextProblem(); st.shown = false; st.verdict = null; st.verdictFb = ""; api.save(); setup(); inp.focus(); });
   setup();

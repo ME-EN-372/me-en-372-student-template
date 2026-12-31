@@ -63,8 +63,8 @@ html.deck-pages .step-btn[hidden]{display:none}
   border:1.5px solid #91a5de;background:#f4f6fa;color:#000;cursor:pointer}
 .deck-tools button:hover{background:#e6ebf4}
 .pp-fixed{display:none}
-html.deck-pages .pp-fixed{display:block;position:fixed;top:8px;right:8px;z-index:50;min-height:40px;
-  box-shadow:0 1px 4px rgba(0,0,0,.18)}
+html.deck-pages .pp-fixed{display:block;position:fixed;bottom:10px;right:10px;z-index:50;min-height:40px;
+  font-size:14px;padding:6px 11px;opacity:.92;box-shadow:0 1px 5px rgba(0,0,0,.25)}
 .jump button.has-piece::after{content:" (interactive)";color:#7252a6;font-size:13px}
 
 /* ------------------------------------------------------------ 2. pieces */
