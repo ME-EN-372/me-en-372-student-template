@@ -50,7 +50,7 @@ out the bending that the pedal force also causes); the steel stays elastic.
 
 ![CAD model of a bicycle bottom bracket: a 20 mm spindle with a crank on each end, the chainring on the right, a 600 N downward force on the left pedal, and the 170 mm crank length dimensioned](figures/hw1-p2-crank.png)
 
-*Bottom bracket, cranks horizontal. CAD model and render:
+*Bottom bracket, cranks horizontal. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/hw1-p2-crank.step)).*
 
