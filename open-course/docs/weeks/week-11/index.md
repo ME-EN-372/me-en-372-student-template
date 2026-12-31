@@ -64,7 +64,8 @@ Symbols and sign conventions for the whole course are on the
 
 - [Homework 10](homework-10.md): four problems on a sprocket's press fit, a
   C-clamp's curved frame, a bench vise's screw and a stem bolt's preload.
-  [Key](homework-10-key.md).
+  [Key](homework-10-key.md). It falls due with the project's
+  [P3 analysis plan](../../project/p3-analysis.md), so plan the week for both.
 
 ## Lab
 
