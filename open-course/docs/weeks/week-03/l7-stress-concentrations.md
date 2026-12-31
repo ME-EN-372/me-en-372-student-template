@@ -179,8 +179,8 @@ strength instead.
 
 ![CAD model of a flat steel tie bar welded at each end to a frame bracket, with a hole drilled through the middle of its width for a cable clip](figures/l7-ex1-tie-bar.png)
 
-*Flat tie bar in a machine frame, with a drilled hole for a cable clip. CAD
-model and render: [make_cad_figures.py](figures/make_cad_figures.py)
+*Flat tie bar in a machine frame, with a drilled hole for a cable clip.
+Computer-aided design (CAD) model and render: [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l7-ex1-tie-bar.step)).*
 
 **Given.** A flat steel tie bar in a machine frame is 60 mm wide and 6 mm

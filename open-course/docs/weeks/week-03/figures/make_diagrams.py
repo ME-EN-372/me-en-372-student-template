@@ -1170,6 +1170,56 @@ def strips_frames():
     return [round(c[1], 4) for c in cases], round(cases[2][1] / cases[0][1], 1)
 
 
+def ellipse_frame():
+    """L7 deck, the elliptical hole: a plate under a remote stress sigma with
+    an elliptical hole of half-length a across the pull and half-height b
+    along it, the peak at the tip, and the tip radius labeled r = b^2/a, the
+    notch root radius r of the notation page. Replaces the as-taught frame,
+    which labeled the tip radius rho. Same canvas and layout."""
+    x0, x1, y_t, y_b = 78.0, 970.0, 131.0, 635.0      # the plate
+    xc, yc, ea, eb = 524.0, 384.0, 213.0, 53.0         # ellipse center, half-axes
+    with plt.rc_context({"mathtext.fontset": "cm"}):
+        fig, ax = px_canvas(1088, 748)
+        ax.add_patch(Rectangle((x0, y_t), x1 - x0, y_b - y_t, fc=D_FILL,
+                               ec=D_INK, lw=2.2, zorder=2))
+        for x in np.linspace(155.0, 893.0, 7):         # the remote stress
+            px_arrow(ax, (x, y_t), (x, 44.0), D_RUST, lw=2.2, ms=16)
+            px_arrow(ax, (x, y_b), (x, 722.0), D_RUST, lw=2.2, ms=16)
+        ax.text(1000, 75, r"$\sigma$", ha="center", va="center", fontsize=22,
+                color=D_RUST)
+        th = np.linspace(0, 2 * np.pi, 241)
+        ax.add_patch(Polygon(np.column_stack([xc + ea * np.cos(th),
+                                              yc + eb * np.sin(th)]),
+                             closed=True, fc="white", ec=D_INK, lw=2.6,
+                             zorder=3))
+        # b: center to the top of the ellipse
+        px_arrow(ax, (xc, yc), (xc, yc - eb), D_INK, lw=1.4, ms=12,
+                 style="<|-|>", z=5)
+        ax.text(xc - 22, yc - eb / 2, r"$b$", ha="right", va="center",
+                fontsize=22, color=D_INK)
+        # a: center to the tip, dimensioned below the hole
+        y_dim = 476.0
+        for x in (xc, xc + ea):
+            ax.plot([x, x], [446.0, 490.0], color=D_GRAY, lw=1.2, zorder=4)
+        px_arrow(ax, (xc, y_dim), (xc + ea, y_dim), D_INK, lw=1.4, ms=12,
+                 style="<|-|>", z=5)
+        ax.text(xc + ea / 2, y_dim + 32, r"$a$", ha="center", va="center",
+                fontsize=22, color=D_INK)
+        # the peak at the tip, and the tip radius
+        ax.add_patch(plt.Circle((xc + ea, yc), 11.0, fc=D_RUST, ec="none",
+                                zorder=6))
+        ax.text(xc + ea + 20, yc - 36, r"$\sigma_{\mathrm{max}}$", ha="left",
+                va="center", fontsize=22, color=D_RUST)
+        ax.plot([xc + ea + 6, 810.0], [yc + 10, 474.0], color=D_GRAY, lw=1.4,
+                zorder=4)
+        ax.text(850, 503, "tip radius", ha="center", va="center", fontsize=15,
+                color=D_INK)
+        ax.text(850, 554, r"$r = b^2/a$", ha="center", va="center",
+                fontsize=19, color=D_INK)
+        save_frame(fig, "l7-deck-ellipse.png")
+    return ea, eb, round(eb ** 2 / ea, 2)
+
+
 if __name__ == "__main__":
     print("pump section:", pump_section())
     print("axle M_step, s_step, s_mid:", axle_stress())
@@ -1186,3 +1236,4 @@ if __name__ == "__main__":
     print("L7 flights frames, pressure difference (psi):", flights_frames())
     print("L5 ruler frames, Z flat and on edge (mm^3):", ruler_frames())
     print("L5 strips frames, peaks / (F l), cantilever / midspan:", strips_frames())
+    print("L7 ellipse frame, half-axes a, b and tip radius b^2/a (px):", ellipse_frame())

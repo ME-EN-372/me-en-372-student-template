@@ -34,7 +34,7 @@ for twice the static weight. Leave out the weight of the bar itself.
 ![CAD model of a barbell resting on the two J-hooks of a squat rack, with a stack of plates on each end outside the hooks](figures/hw2-p1-barbell.png)
 
 *The barbell on the rack's J-hooks: hooks 1.10 m apart, the plates' weight
-0.20 m outside each hook. CAD model and render:
+0.20 m outside each hook. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/hw2-p1-barbell.step)).*
 
