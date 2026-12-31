@@ -190,7 +190,7 @@ $T = 180$ N m. What is $n_f$?
     finite life: the alternating stress is the expensive one.
 
 **3.** Why is an axial alternating stress divided by 0.85 before it enters
-$\sigma_a'$, while a torsional one is not multiplied by the torsion load
+$\sigma_a'$, while a torsional one is not divided by the torsion load
 factor 0.59?
 
 ??? note "Answer"
