@@ -510,8 +510,17 @@ check("D22 Soderberg", D22, "Soderberg gives 1.14 and Gerber 1.36", 1.14, 1 / (1
 A_, B_ = (100 / 690) ** 2, 150 / 213
 gerber = (-B_ + math.sqrt(B_ * B_ + 4 * A_)) / (2 * A_)
 check("D22 Gerber", D22, "Soderberg gives 1.14 and Gerber 1.36", 1.36, gerber, 2)
-check("D22 fully reversed n_f", D22, "falls from 1.42 to 1.09", 1.42, 213 / 150, 2)
-check("D22 zero-to-max n_f", D22, "falls from 1.42 to 1.09", 1.09, 1 / (150 / 213 + 150 / 690), 2)
+# The slider on this slide computes with the unrounded S_e of its script
+# (var SE=212.6, part of the unchanged engine), so the answer quotes what
+# the slider shows.
+_se_line = next(l for l in (WEEK / D22).read_text().splitlines() if "var SE=" in l)
+SE_SLIDER = float(_se_line.split("var SE=")[1].split(",")[0])
+check("D22 fully reversed n_f", D22, "falls from 1.42 to 1.08", 1.42, SE_SLIDER / 150, 2)
+check("D22 zero-to-max n_f", D22, "falls from 1.42 to 1.08", 1.08, 1 / (150 / SE_SLIDER + 150 / 690), 2)
+second("D22 slider S_e rounds to the card's 213 MPa", round(SE_SLIDER), 213, 0)
+# Second way: the machined 40 mm 1050 shaft of L21, S_e = k_a k_b (0.5 S_ut).
+second("D22 slider S_e is the L21 shaft's (k_a k_b 0.5 S_ut)", SE_SLIDER,
+       3.04 * 690 ** -0.217 * (40 / 7.62) ** -0.107 * 0.5 * 690, 0.05)
 check("D22 pen spring R", D22, "R = 4/10 = 0.4", 0.4, 4 / 10, 1)
 check("D22 pen spring mean", D22, "(10 + 4)/2 = 7", 7, (10 + 4) / 2, 0)
 check("D22 pen spring amplitude", D22, "(10 - 4)/2 = 3", 3, (10 - 4) / 2, 0)
