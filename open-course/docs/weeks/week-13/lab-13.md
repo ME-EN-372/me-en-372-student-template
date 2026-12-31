@@ -18,9 +18,9 @@ minutes) and work the hand calculations below. Every click is in the
 what to do and why. Lab 13 meets in [Week 14](../week-14/index.md).
 
 **Background (optional):** Shigley covers Euler columns and their end
-conditions in [§4-12, p. 218][S4-12], the limit of Euler's formula in
-[§4-13, p. 221][S4-13], and columns loaded off their axis in
-[§4-14, p. 223][S4-14].
+conditions in [§4-12, p. 218][S4-12], shorter columns, where Euler's formula
+no longer applies, in [§4-13, p. 221][S4-13], and columns loaded off their
+axis in [§4-14, p. 223][S4-14].
 
 ![The I-beam's cross-section, and the first buckled shape for each pair of supports](../../labs/figures/lab13-section-and-supports.png)
 
@@ -53,8 +53,8 @@ $\nu = 0.3$ and a yield strength $S_y = 250$ MPa. Symbols follow the
   of that load to the pinned one.
 - **H-4.** Show that Euler's formula applies: $l/k$ exceeds the transition
   slenderness $(l/k)_1 = \left(2\pi^2 C E / S_y\right)^{1/2}$
-  ([§4-13, p. 221][S4-13]), which is the same as a critical stress
-  $P_\text{cr}/A$ below $S_y/2$.
+  ([§4-12, p. 218][S4-12] and [§4-13, p. 221][S4-13]), which is the same as a
+  critical stress $P_\text{cr}/A$ below $S_y/2$.
 
 ## What you do, and why
 
