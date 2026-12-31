@@ -355,6 +355,10 @@ second("L11 deck tip deflection ratio by the formula", (1 * 2.0 ** 3 / 3) / (1 *
 check("L12 deck gauge reading at 2.9 GPa (mm)", D12, "Suppose the gauge reads 10.2 mm", 10.2, yac * 3.2 / 2.9, 1)
 second("L12 deck 10.2 mm lies in the modulus range", float(yac * 3.2 / 3.3 < 10.2 < yac * 3.2 / 2.8), 1.0)
 
+# ---------------------------------------------- interactive pieces (slides/week05-pieces.js)
+import check_week05_pieces  # noqa: E402
+check_week05_pieces.run(check, second, rows)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<30} {'written':>10} {'computed':>12}  result")
