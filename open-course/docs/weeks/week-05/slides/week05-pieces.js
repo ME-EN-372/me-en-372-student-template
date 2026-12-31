@@ -159,6 +159,14 @@ function lock(node, on) {
 function setFb(node, ok, html) { node.innerHTML = html; node.className = "fb " + (ok === null ? "" : ok ? "ok" : "no"); }
 function hideStep(node, on) { lock(node, on); node.hidden = !!on; }
 function fbEl() { return el("p", { "class": "fb", "aria-live": "polite" }); }
+/* Deck.parseNumber stops at an "e", so "2.44e-9" would read as 2.44. Read
+   scientific notation here ("2.44e-9", "2.44E-9", "2.44 x 10^-9"), and
+   leave everything else to the engine. */
+function readNumber(text) {
+  var t = String(text || "").replace(/\u2212/g, "-").replace(/\s+/g, "").replace(/,(?=\d*[eExX\u00d7*])/, ".");
+  var m = /^(-?(?:\d+\.?\d*|\.\d+))(?:[eE]|[xX\u00d7*]10\^?)([+-]?\d+)/.exec(t);
+  return m ? parseFloat(m[1] + "e" + m[2]) : Deck.parseNumber(text);
+}
 function mistakes(map, hints) { return Object.keys(map).map(function (k) { return { value: map[k], hint: hints[k], kind: k }; }); }
 
 /* The pump shaft, side view: bearing A (pin) and B (roller), the impeller at
@@ -183,30 +191,30 @@ function drawOverhang(svg, o) {
   svgEl("path", { d: "M" + XB + " " + (Y0 + 5) + " l-12 16 h24 Z", fill: "#fff", stroke: INK, "stroke-width": 2.2 }, svg);
   svgEl("circle", { cx: XB - 6, cy: Y0 + 26, r: 4, fill: "#fff", stroke: INK, "stroke-width": 1.8 }, svg);
   svgEl("circle", { cx: XB + 6, cy: Y0 + 26, r: 4, fill: "#fff", stroke: INK, "stroke-width": 1.8 }, svg);
-  svgText(svg, xA, Y0 + 50, "A", { "text-anchor": "middle", "font-weight": 700 });
-  svgText(svg, XB, Y0 + 50, "B", { "text-anchor": "middle", "font-weight": 700 });
+  svgText(svg, xA, Y0 + 52, "A", { "text-anchor": "middle", "font-weight": 700, "font-size": 20 });
+  svgText(svg, XB, Y0 + 52, "B", { "text-anchor": "middle", "font-weight": 700, "font-size": 20 });
   // The wear ring, then the impeller, stopped at the ring if it reaches it.
   svgEl("rect", { x: xC - 17, y: Y0 - R - C - 9, width: 34, height: 9, fill: "#c4cad6" }, svg);
   svgEl("rect", { x: xC - 17, y: Y0 + R + C, width: 34, height: 9, fill: "#c4cad6" }, svg);
   var rubs = o.share >= 1;
   var yc = Math.min(Y0 + C, py(o.yC));
   svgEl("rect", { x: xC - 6, y: yc - R, width: 12, height: 2 * R, rx: 3, fill: rubs ? RED : VIOLET }, svg);
-  svgText(svg, xC + 22, yc + 6, "C", { "font-weight": 700 });
-  svgText(svg, xC + 22, Y0 + R + C + 9, "wear ring", { "font-size": 14, fill: MUTED });
+  svgText(svg, xC + 22, yc + 7, "C", { "font-weight": 700, "font-size": 20 });
+  svgText(svg, xC + 22, Y0 + R + C + 10, "wear ring", { "font-size": 17, fill: MUTED });
   // The water's push on the impeller.
   svgEl("line", { x1: xC, y1: 6, x2: xC, y2: Y0 - R - C - 24, stroke: RED, "stroke-width": 4 }, svg);
   svgEl("path", { d: "M" + (xC - 7) + " " + (Y0 - R - C - 26) + " l7 13 l7 -13 Z", fill: RED }, svg);
-  svgSym(svg, xC - 10, 24, "F", " = 600 N", { "text-anchor": "end", fill: RED });
+  svgSym(svg, xC - 10, 26, "F", " = 600 N", { "text-anchor": "end", fill: RED, "font-size": 20 });
   // Dimensions.
   var yd = 268;
   [[xA, XB, "l", " = " + o.l + " mm"], [XB, xC, "a", " = " + o.a + " mm"]].forEach(function (m) {
     svgEl("line", { x1: m[0], y1: yd, x2: m[1], y2: yd, stroke: MUTED, "stroke-width": 1.5 }, svg);
     svgEl("line", { x1: m[0], y1: yd - 6, x2: m[0], y2: yd + 6, stroke: MUTED, "stroke-width": 1.5 }, svg);
     svgEl("line", { x1: m[1], y1: yd - 6, x2: m[1], y2: yd + 6, stroke: MUTED, "stroke-width": 1.5 }, svg);
-    svgSym(svg, (m[0] + m[1]) / 2, yd - 8, m[2], m[3], { "text-anchor": "middle", "font-size": 16 });
+    svgSym(svg, (m[0] + m[1]) / 2, yd - 8, m[2], m[3], { "text-anchor": "middle", "font-size": 19 });
   });
-  svgText(svg, 8, 24, "Deflection and clearance", { "font-size": 14, fill: MUTED });
-  svgText(svg, 8, 42, "share one exaggerated scale.", { "font-size": 14, fill: MUTED });
+  svgText(svg, 6, 22, "Deflection and clearance", { "font-size": 16, fill: MUTED });
+  svgText(svg, 6, 42, "share one exaggerated scale.", { "font-size": 16, fill: MUTED });
 }
 
 /* The acrylic beam: simple supports, the force at midspan, the gauge under
@@ -222,27 +230,27 @@ function drawGauge(svg, P) {
   svgEl("circle", { cx: X1 + 6, cy: Y + 27, r: 4, fill: "#fff", stroke: INK, "stroke-width": 1.6 }, svg);
   svgEl("line", { x1: XM, y1: 8, x2: XM, y2: Y - 12, stroke: RED, "stroke-width": 4 }, svg);
   svgEl("path", { d: "M" + (XM - 7) + " " + (Y - 14) + " l7 13 l7 -13 Z", fill: RED }, svg);
-  svgSym(svg, XM + 12, 28, "F", " = " + P.F + " N", { fill: RED });
+  svgSym(svg, XM + 12, 30, "F", " = " + P.F + " N", { fill: RED, "font-size": 20 });
   // The dial gauge under midspan, its plunger on the beam.
   svgEl("line", { x1: XM, y1: Y + 9, x2: XM, y2: Y + 30, stroke: INK, "stroke-width": 3 }, svg);
   svgEl("circle", { cx: XM, cy: Y + 52, r: 21, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, svg);
   svgEl("line", { x1: XM, y1: Y + 52, x2: XM + 12, y2: Y + 42, stroke: RED, "stroke-width": 2.5 }, svg);
-  svgText(svg, XM + 30, Y + 58, "dial gauge", { "font-size": 15, fill: MUTED });
+  svgText(svg, XM + 30, Y + 59, "dial gauge", { "font-size": 17, fill: MUTED });
   var yd = 182;
   svgEl("line", { x1: X0, y1: yd, x2: X1, y2: yd, stroke: MUTED, "stroke-width": 1.5 }, svg);
   svgEl("line", { x1: X0, y1: yd - 6, x2: X0, y2: yd + 6, stroke: MUTED, "stroke-width": 1.5 }, svg);
   svgEl("line", { x1: X1, y1: yd - 6, x2: X1, y2: yd + 6, stroke: MUTED, "stroke-width": 1.5 }, svg);
-  svgSym(svg, XM, yd - 8, "l", " = " + P.l + " mm", { "text-anchor": "middle", "font-size": 16 });
+  svgSym(svg, XM, yd - 8, "l", " = " + P.l + " mm", { "text-anchor": "middle", "font-size": 19 });
   // The section, 2.2 px per mm, with the load direction above it.
-  var SX = 492, SY = 96, k = 2.2, w = k * P.b, t = k * P.h;
-  svgText(svg, SX, 22, "Section", { "text-anchor": "middle", "font-size": 15, fill: MUTED });
+  var SX = 478, SY = 96, k = 2, w = k * P.b, t = k * P.h;
+  svgText(svg, SX, 22, "Section", { "text-anchor": "middle", "font-size": 17, fill: MUTED });
   svgEl("line", { x1: SX, y1: 34, x2: SX, y2: SY - t / 2 - 14, stroke: RED, "stroke-width": 2.5 }, svg);
   svgEl("path", { d: "M" + (SX - 5) + " " + (SY - t / 2 - 15) + " l5 10 l5 -10 Z", fill: RED }, svg);
   svgEl("rect", { x: SX - w / 2, y: SY - t / 2, width: w, height: t, fill: "#dff0f7", stroke: INK, "stroke-width": 1.5 }, svg);
   svgEl("line", { x1: SX - w / 2, y1: SY + t / 2 + 12, x2: SX + w / 2, y2: SY + t / 2 + 12, stroke: MUTED, "stroke-width": 1.5 }, svg);
-  svgSym(svg, SX, SY + t / 2 + 32, "b", " = " + P.b + " mm", { "text-anchor": "middle", "font-size": 16 });
+  svgSym(svg, SX, SY + t / 2 + 34, "b", " = " + P.b + " mm", { "text-anchor": "middle", "font-size": 18 });
   svgEl("line", { x1: SX + w / 2 + 10, y1: SY - t / 2, x2: SX + w / 2 + 10, y2: SY + t / 2, stroke: MUTED, "stroke-width": 1.5 }, svg);
-  svgSym(svg, SX + w / 2 + 16, SY + 6, "h", " = " + P.h + " mm", { "font-size": 16 });
+  svgSym(svg, SX + w / 2 + 16, SY + 6, "h", " = " + P.h + " mm", { "font-size": 18 });
 }
 
 /* ================================================================ L12 pieces */
@@ -263,18 +271,19 @@ Deck.piece("week05-l12-overhang", function (api) {
   var span = sliderRow("l", "Bearing span, <i>l</i>", 100, 400, st.l || PUMP.l);
   var over = sliderRow("a", "Overhang, <i>a</i>", 40, 200, st.a || PUMP.a);
   var reset = el("button", { type: "button" }, "Back to Example 1: 200 mm and 120 mm");
+  var badge = el("span", { "class": "badge" }, "Done");
+  var foot = el("div", { "class": "row" });
+  foot.appendChild(reset); foot.appendChild(badge);
   var sliders = el("div", { "class": "piece-step" });
-  [span.row, over.row, reset].forEach(function (n) { sliders.appendChild(n); });
+  [span.row, over.row].forEach(function (n) { sliders.appendChild(n); });
   sliders.style.display = "flex"; sliders.style.flexDirection = "column"; sliders.style.gap = "6px";
-  reset.style.alignSelf = "flex-start";
-  var LABEL = { spread: "spread the bearings", short: "shorten the overhang", either: "either, about equally" };
-  var pred = choiceGroup(api.id + "-pred", [["spread", "Spread the bearings"], ["short", "Shorten the overhang"], ["either", "Either, about equally"]],
+  var LABEL = { spread: "spread the bearings", short: "shorten the overhang" };
+  var pred = choiceGroup(api.id + "-pred", [["spread", "Spread the bearings"], ["short", "Shorten the overhang"]],
     st.prediction, function (v) { st.prediction = v; api.save(); unlock(); update(); });
   var fb = fbEl();
-  var badge = el("span", { "class": "badge" }, "Done");
-  [svg, read, sliders].forEach(function (n) { fig.appendChild(n); });
-  [pred, fb, badge].forEach(function (n) { ctl.appendChild(n); });
-  function unlock() { lock(sliders, !st.prediction); }
+  [svg, read, sliders, foot].forEach(function (n) { fig.appendChild(n); });
+  [pred, fb].forEach(function (n) { ctl.appendChild(n); });
+  function unlock() { lock(sliders, !st.prediction); lock(reset, !st.prediction); }
   function update() {
     var l = parseInt(span.inp.value, 10), a = parseInt(over.inp.value, 10);
     var o = overhang(l, a);
@@ -290,8 +299,7 @@ Deck.piece("week05-l12-overhang", function (api) {
       var right = st.prediction === "short";
       setFb(fb, right, (right ? "As you predicted: " : "You chose " + LABEL[st.prediction] + ". ") +
         "shortening the overhang helps, and spreading the bearings makes it worse. From Example 1, a span 50 mm " +
-        "longer moves the impeller 16 percent more, and an overhang 50 mm shorter moves it 71 percent less. " +
-        "The impeller's deflection grows with the span and with the square of the overhang.");
+        "longer moves the impeller 16 percent more; an overhang 50 mm shorter moves it 71 percent less.");
       api.done();
     } else if (!st.triedL && !st.triedA) {
       setFb(fb, null, "Now move bearing A away from B with the span slider, then shorten the overhang, and watch the impeller.");
@@ -379,7 +387,7 @@ Deck.piece("week05-l12-gauge", function (api) {
     count.textContent = "Solved so far: " + (st.solved || 0) + ".";
   }
   s1.btn.addEventListener("click", function () {
-    var r = Deck.classify(Deck.parseNumber(s1.inp.value), P.I, mistakes(P.mistakesI, I_HINT), {
+    var r = Deck.classify(readNumber(s1.inp.value), P.I, mistakes(P.mistakesI, I_HINT), {
       units: "Off by a factor of 1000: give I in mm⁴, with b and h in mm.",
       sign: "I is positive.",
       generic: "For a rectangle, I = b h³/12, with h the depth in the direction of the load."
@@ -391,7 +399,7 @@ Deck.piece("week05-l12-gauge", function (api) {
     if (r.ok) s2.inp.focus();
   });
   s2.btn.addEventListener("click", function () {
-    var r = Deck.classify(Deck.parseNumber(s2.inp.value), P.y, mistakes(P.mistakesY, Y_HINT), {
+    var r = Deck.classify(readNumber(s2.inp.value), P.y, mistakes(P.mistakesY, Y_HINT), {
       units: "Off by a factor of 1000: E = 3.2 GPa is 3200 N/mm², and the reading is in mm.",
       sign: "The gauge reads the size of the deflection: enter it as a positive number.",
       generic: "Simple supports with the force at midspan: |y| = F l³/(48EI), every length in mm and E in N/mm²."
