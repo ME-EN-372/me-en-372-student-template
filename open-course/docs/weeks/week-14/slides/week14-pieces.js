@@ -202,7 +202,7 @@ function sliderRow(id, label, min, max, step, value) {
    comparison, and the tube. */
 function drawScaffold(svg, m) {
   clear(svg);
-  var X0 = 64, X1 = 548, Y0 = 282, Y1 = 18, XM = 200, YM = 420;
+  var X0 = 64, X1 = 548, Y0 = 282, Y1 = 30, XM = 200, YM = 420;
   svg.setAttribute("viewBox", "0 0 560 330");
   var px = function (lk) { return X0 + (X1 - X0) * lk / XM; };
   var py = function (s) { return Y0 - (Y0 - Y1) * s / YM; };
@@ -218,7 +218,7 @@ function drawScaffold(svg, m) {
   svgEl("line", { x1: X0, y1: Y0, x2: X1, y2: Y0, stroke: AXIS, "stroke-width": 1.5 }, svg);
   svgEl("line", { x1: X0, y1: Y0, x2: X0, y2: Y1, stroke: AXIS, "stroke-width": 1.5 }, svg);
   svgText(svg, X1, Y0 + 44, "slenderness ratio, l/k", { "text-anchor": "end", "font-size": 16 });
-  svgText(svg, X0 + 8, Y1 + 4, "P_cr/A, MPa", { "font-size": 16 });
+  svgText(svg, 8, 16, "P_cr/A, MPa", { "font-size": 16 });
   // Euler: dashed where the steel yields first, solid where it governs.
   var lkTop = Math.sqrt(PI * PI * E / YM), off = [], on = [], lk;
   for (lk = lkTop; lk <= XM + 0.01; lk += 1) {
@@ -425,8 +425,8 @@ function cHint(ends, Cw) {
    triangle, a free end nothing at all. */
 function drawProp(svg, q) {
   clear(svg);
-  svg.setAttribute("viewBox", "0 0 230 330");
-  var x = 92, top = 58, bot = 280;
+  svg.setAttribute("viewBox", "0 0 256 340");
+  var x = 100, top = 96, bot = 290;
   function clamp(y, below) {
     var y0 = below ? y : y - 18;
     svgEl("rect", { x: x - 34, y: y0, width: 68, height: 18, fill: "#e3e7ef", stroke: INK, "stroke-width": 2 }, svg);
@@ -455,8 +455,8 @@ function drawProp(svg, q) {
   svgText(svg, x + 60, (top + bot) / 2 + 5, "l = " + q.l + " mm", { "font-size": 15 });
   var bottomName = q.ends === "pinned" ? "pinned" : "clamped";
   var topName = { "pinned": "pinned", "fixed-pinned": "pinned", "fixed-fixed": "clamped", "fixed-free": "free" }[q.ends];
-  svgText(svg, x, 322, bottomName, { "text-anchor": "middle", "font-size": 15, fill: MUTED });
-  svgText(svg, x - 26, top + (q.ends === "fixed-free" ? 4 : -12), topName, { "text-anchor": "end", "font-size": 15, fill: MUTED });
+  svgText(svg, x, 332, bottomName, { "text-anchor": "middle", "font-size": 15, fill: MUTED });
+  svgText(svg, x - 40, top + (q.ends === "fixed-free" ? 5 : -6), topName, { "text-anchor": "end", "font-size": 15, fill: MUTED });
 }
 
 Deck.piece("week14-l38-prop", function (api) {
@@ -464,7 +464,7 @@ Deck.piece("week14-l38-prop", function (api) {
   var wrap = el("div", { style: "display:flex;gap:16px;align-items:flex-start" });
   var svg = svgEl("svg", { role: "img" });
   svg.style.flex = "0 0 34%"; svg.style.maxHeight = "100%";
-  var side = el("div", { style: "flex:1;display:flex;flex-direction:column;gap:10px;min-width:0" });
+  var side = el("div", { style: "flex:1;display:flex;flex-direction:column;gap:10px" });
   var head = el("p", { "class": "read" });
   var row = el("div", { "class": "row" });
   var lab = el("label", { "for": api.id + "-d" }); lab.innerHTML = "Smallest diameter, <i>d</i> =";
