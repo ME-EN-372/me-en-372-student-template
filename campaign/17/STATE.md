@@ -405,6 +405,36 @@ finished and checked.
     line (set by sgbaird). HW8's Fri 8:00 pm matches the as-taught
     due-date list.
 
+  - 20:05: merged into part-8 and pushed (head 8706389), each checked:
+    Weeks 10 and 12 cold read (merge 0d47f98: L27/L28 credit von Mises
+    to L16, L28 links L29, CAD spelled out, L32 five Marin factors (no
+    k_f), L33/L34 link their lectures, Week 12 and L32 link the exams
+    page for Exam 2's coverage); Week 4 cold read (merge d8d2fc2: L8
+    cites §3-6 for Mohr's circle, c is to the outer fiber, L9 rev/min,
+    L10's shear names, the L10 deck's Lab 8 pointer, the L9 deck's key
+    checks point to Shigley §7-7 and Lab 8, Lab 4 key example). Every L10
+    number recomputed and matching. My follow-ups: L32 tau_max upright;
+    notation rows for L34's bolt group (V, e, F', F''_j, r_j), Lab 12's
+    fit constants A, B, the distances b and s, the belt pulls F_1, F_2;
+    Exam 2 practice A6 taught in L8 (L8 Example 2 is the air tank); the
+    L13 deck's c to the outer fiber; the L8 deck's tutorial link made
+    relative. Every week has now had a cold read.
+  - HW1 P2 item closed: no lecture holds the bicycle spindle any more
+    (L2's examples are a bolt shank and a printed link; the deck's slider
+    state named "spindle" is a bare pure-shear element at 87 MPa).
+  - Deck figure credits (STYLE rule 4): 183 of 468 deck slides with
+    images carry no credit line; most are the course's own matplotlib
+    diagrams. Left for a later leg (optional).
+  - Helpers (20:00): cold reads of the course-wide pages
+    (`campaign-17/coldread-course-pages`) and the activity sheets
+    (`campaign-17/coldread-activities`).
+  - For the instructor (from the Weeks 4, 10, 12 reads): HW9 P3 (a
+    hydraulic cylinder barrel, like L27 Ex 2 and L28 Ex 1) and HW11 P2
+    (L34 Example 1's bolt, so sigma_i and S_a are the lecture's numbers)
+    against goal 2; HW3 P3 writes the wind force's height as h (a
+    section's depth on the notation page), in a CadQuery figure; Lab 4
+    key's session timing repeats the tutorial's.
+
 ## Next (leg 3, in order; rewritten at the end of leg 2)
 
 Credentials: the app token (`gh` default, and the token in the remote URL)
