@@ -302,13 +302,13 @@ $\tau_{\max} = 24.9$ MPa. What did they compute, and what is the right value?
 | Belt pulls | $F_1 - F_2 = \dfrac{T}{r_p}$ | loads a belt puts on its pulley | ratio $F_1/F_2$ known from the belt's grip |
 | Outer-fiber stresses | $\sigma_x = \dfrac{F_a}{A} \pm \dfrac{32M}{\pi d^3}$, $\tau_{xy} = \dfrac{16T}{\pi d^3}$ | the element at A, on both sides | solid round shaft, elastic |
 | Transverse shear | $\tau_V = \dfrac{4V}{3A}$ | the element at B | solid round shaft ([Table 3-1, p. 121][T3-1]) |
-| Feature | $K_t \sigma_{\text{nom}}$, $K_{ts} \tau_{\text{nom}}$ | peak stress at a fillet, keyway or hole | factor for that feature and load ([§3-13, p. 136][S3-13]) |
+| Feature | $K_t \sigma_0$, $K_{ts} \tau_0$ | peak stress at a fillet, keyway or hole | factor for that feature and load ([§3-13, p. 136][S3-13]) |
 | Largest shear | $\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | comparing candidate points | all three principal stresses ranked |
 
 Symbols: $H$ power, $\omega$ speed, $r_p$ pitch radius, $F_t$ and $F_r$
 tangential and radial gear forces, $F_1$ and $F_2$ tight-side and slack-side
-belt pulls, $F_a$ axial force, $\sigma_{\text{nom}}$
-and $\tau_{\text{nom}}$ nominal stresses from the formulas above, $K_t$ and
+belt pulls, $F_a$ axial force, $\sigma_0$
+and $\tau_0$ nominal stresses from the formulas above, $K_t$ and
 $K_{ts}$ stress-concentration factors; the rest as in Lecture 8.
 
 <!-- shigley-links -->
