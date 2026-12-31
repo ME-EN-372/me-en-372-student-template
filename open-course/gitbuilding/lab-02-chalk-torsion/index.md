@@ -5,7 +5,7 @@
 **Format:** computer lab; pairs at adjacent stations, one report per pair  
 **What this lab certifies:** you can build a finite element model and work a problem based on it  
 **Shigley:** [§3-12](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4) (torsion, p. 126); [§3-6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4) (Mohr's circle, p. 102)  
-**Deliverable:** **Lab 2 report**, written with your partner in the [example format](/lab-02-chalk-torsion/figures/lab02-report-example-format.pdf). Each partner uploads the report as a PDF, with their own Workbench archive beside it, to `labs/lab-02/` in their own repository, and pastes that folder's link on the Canvas Lab 2 submission, due Wed Sep 16, 5:00 pm Mountain Time
+**Deliverable:** **Lab 2 report**, written with your partner in the [example format](figures/lab02-report-example-format.pdf). Each partner uploads the report as a PDF, with their own Workbench archive beside it, to `labs/lab-02/` in their own repository, and pastes that folder's link on the Canvas Lab 2 submission, due Wed Sep 16, 5:00 pm Mountain Time
 
 > *You twisted a crayon on Wed Sep 2 and it broke on a spiral. We discussed why in Lecture 2, pure shear on the cross-section is pure tension on the plane 45 degrees away, and chalk is weak in tension. This lab builds that chalk stick in Ansys, checks the shear stress against the hand equation, and then makes the software draw the 45 degree direction the chalk found on its own.*
 

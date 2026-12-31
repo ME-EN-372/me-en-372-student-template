@@ -38,6 +38,10 @@ what netlify.toml should pass once the reported list is empty.
 PDF extras (ruler-buckling only) need weasyprint; they are skipped with a
 warning if it is missing, so a plain `pip install gitbuilding pyyaml` is
 enough for a local HTML-only build.
+
+A full build ends with tools/check_links.py over the site the Pages workflow
+uploads (the MkDocs pages in ../../_site, with these tutorials copied in) and
+fails on a broken link. Run `mkdocs build -d ../_site` in open-course/ first.
 """
 
 import argparse
@@ -138,9 +142,11 @@ REFERENCE_BLOCK = (
     "product you take apart.",
 )
 
+# On the course site {home} is the course home page, which reaches every
+# tutorial through its week's lab; the tutorial gallery page is not published.
 HUB_BAR = (
     '<div class="hub-bar">'
-    '<a href="{home}">&#8592; All ME EN 372 hands-on tutorials</a>'
+    '<a href="{home}">&#8592; ME EN 372 course home</a>'
     "</div>"
 )
 
@@ -182,8 +188,15 @@ window.MathJax = {
 };
 </script>
 <script id="MathJax-script" async
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+        src="{home}assets/vendor/mathjax/tex-mml-chtml.js"></script>
 </head>"""
+
+# MathJax is served from the course site itself (docs/assets/vendor/mathjax/,
+# published by MkDocs at /assets/vendor/mathjax/), and the theme's web font is
+# left to the reader's own fonts, so a tutorial page asks no other server for
+# anything. copy_vendor() also puts MathJax in _site/ for a tutorials-only build.
+MATHJAX_SRC = REPO / "docs" / "assets" / "vendor" / "mathjax"
+WEB_FONT_IMPORT = re.compile(r"""@import\s+url\(["']?https://fonts\.googleapis\.com/[^)]*\)\s*;?\n?""")
 
 # Text that means a page needs the math engine. Deliberately the same span
 # definition scripts/math_markdown.py uses, imported rather than re-guessed, so
@@ -961,6 +974,12 @@ ORPHAN_FIXES = {
 }
 
 
+# A link written site-absolute ("/everyday-examples/", "/ruler-buckling/")
+# leaves the site when it is served from a subpath, as GitHub Pages serves this
+# one from /me-en-372-student-template/. post_process_pages() makes each one
+# relative to its page, which also works for deploy previews at any path.
+SITE_ABSOLUTE = re.compile(r"""(\s(?:href|src)=["'])/(?!/)""")
+
 INTERNAL_PAGE = re.compile(r"(-context|^edison-|^tooling-survey)", re.I)
 
 
@@ -985,6 +1004,23 @@ def unpublish_internal_pages() -> int:
     return removed
 
 
+def copy_vendor() -> None:
+    """Serve MathJax from the site, and drop the theme's Google Fonts import."""
+    if MATHJAX_SRC.is_dir():
+        dest = SITE / "assets" / "vendor" / "mathjax"
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(MATHJAX_SRC, dest)
+    stripped = 0
+    for css in SITE.rglob("*.css"):
+        text = css.read_text(encoding="utf-8")
+        new = WEB_FONT_IMPORT.sub("", text)
+        if new != text:
+            css.write_text(new, encoding="utf-8")
+            stripped += 1
+    print(f"removed the web font import from {stripped} style sheets")
+
+
 def post_process_pages():
     """Add the light color-scheme meta and a hub bar to every generated page.
 
@@ -999,8 +1035,12 @@ def post_process_pages():
     mathed = 0
     moneyed = 0
     orphans = 0
+    relinked = 0
     for page in SITE.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
+        # Depth below _site decides how far the site root is: /slug/page.html -> ../
+        depth = len(page.relative_to(SITE).parts) - 1
+        home = "../" * depth if depth else "./"
 
         if 'name="color-scheme"' not in text and "<head>" in text:
             text = text.replace("<head>", COLOR_SCHEME_META, 1)
@@ -1008,7 +1048,7 @@ def post_process_pages():
         if "MathJax-script" not in text and "</head>" in text:
             marked = mark_math(text)
             if marked != text:
-                text = marked.replace("</head>", MATHJAX, 1)
+                text = marked.replace("</head>", MATHJAX.replace("{home}", home), 1)
                 mathed += 1
 
         # Money is written `\$15` in the markdown so it cannot be mistaken for
@@ -1021,9 +1061,6 @@ def post_process_pages():
             moneyed += 1
 
         if "hub-bar" not in text and "<body>" in text:
-            # Depth below _site decides how far "home" is: /slug/page.html -> ../
-            depth = len(page.relative_to(SITE).parts) - 1
-            home = "../" * depth if depth else "./"
             text = text.replace(
                 "<body>", "<body>\n" + HUB_BAR.format(home=home), 1
             ).replace("</head>", HUB_BAR_CSS + "</head>", 1)
@@ -1034,11 +1071,15 @@ def post_process_pages():
                 text = text.replace(broken, fixed)
             orphans += 1
 
+        text, n = SITE_ABSOLUTE.subn(lambda m: m.group(1) + home, text)
+        relinked += 1 if n else 0
+
         page.write_text(text, encoding="utf-8")
     print(f"injected hub bar into {bars} pages")
     print(f"loaded the math engine on {mathed} pages carrying equations")
     print(f"unescaped the currency convention on {moneyed} pages")
     print(f"repaired GitBuilding-orphaned links on {orphans} pages")
+    print(f"made site-absolute links relative on {relinked} pages")
 
 
 def copy_thumbnails(manifest: dict, built: set) -> dict:
@@ -1150,8 +1191,23 @@ def main() -> int:
         "".join(f"{old} {new} 301\n" for old, new in LEGACY_REDIRECTS), encoding="utf-8"
     )
     post_process_pages()
+    copy_vendor()
     unpublish_internal_pages()
     print(f"built {len(built)}/{len(slugs)} tutorials into {SITE}")
+
+    # The link check, over the site as the Pages workflow uploads it: the MkDocs
+    # pages it has already built into ../../_site, with these tutorials copied
+    # in. A broken link fails this step, so the deploy waits for the fix.
+    mkdocs_site = REPO.parent / "_site"
+    if args.only:
+        pass
+    elif mkdocs_site.is_dir():
+        sys.path.insert(0, str(REPO / "tools"))
+        import check_links  # noqa: E402
+        if check_links.main([str(mkdocs_site), str(SITE)]):
+            failed.append("the link check (tools/check_links.py)")
+    else:
+        print(f"link check skipped: no MkDocs build at {mkdocs_site} (run mkdocs build -d ../_site first)")
     if failed:
         print(f"FAILED: {', '.join(failed)}", file=sys.stderr)
         return 1
