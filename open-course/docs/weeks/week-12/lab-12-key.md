@@ -18,7 +18,7 @@ to 12 kN.
 | $C$, load on the 16 to 30 mm ring | | 0.058 | 0.047 |
 | $C$, load on the whole outer face | | 0.011 | 0.030 |
 | Bolt force at $P = 12$ kN, annulus | 29.0 kN (plain rod), 28.6 kN (threaded bolt) | 28.6 kN (from 0.205) | 28.4 kN |
-| Outer diameter of the clamped zone, load step 1 | 29.9 mm (a 30 degree cone) | 43 to 46 mm | 37 mm |
+| Outer diameter of the clamped zone, load step 1 | 29.9 mm (a 30 degree cone) | 43 to 46 mm (22.5 kN preload) | 37 mm |
 
 The Ansys values are not class results: the Fall 2026 class modeled the
 preload only, at the video's 10 kN, and handed in one screenshot. They come

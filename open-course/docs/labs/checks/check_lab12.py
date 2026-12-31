@@ -224,7 +224,7 @@ for case, text in (("annulus", "| 0.205 | "), ("ring", "| 0.058 | "), ("face", "
         check("CalculiX bolt force at 12 kN (kN)", KEY, "| 28.4 kN |", 28.4, res["fb"][-1] / 1000, 1)
         check("CalculiX C, annulus, to four places (run on this machine)", KEY, "there against 0.1942", 0.1942,
               slope, 4)
-        check("CalculiX clamped-zone diameter, step 1 (mm)", KEY, "| 43 to 46 mm | 37 mm |", 37,
+        check("CalculiX clamped-zone diameter, step 1 (mm)", KEY, "| 43 to 46 mm (22.5 kN preload) | 37 mm |", 37,
               res["diam"][1]["closed"], 0)
         second("annulus: the clamped zone keeps its size by step 7 (within 1.5 mm)",
                abs(res["diam"][7]["closed"] - res["diam"][1]["closed"]) < 1.5, True)
