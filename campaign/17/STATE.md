@@ -345,6 +345,27 @@ finished and checked.
   - Helpers (18:50): Week 4 piece; cold read of Weeks 3 and 5 (branch
     `campaign-17/coldread-weeks-03-05`, brief in tools17/coldread-brief.md,
     not in the repo). Still unread: Weeks 4, 6-10, 12; Labs 1, 2, 11, 12.
+  - 19:35: part-8 also has the Weeks 3 and 5 cold read (merge 981a360:
+    L12's two block forces, CAD and CNC spelled out, Lab 3 lengths, a
+    dangling "that factor"); notation rows for shear flow f = VQ/I, the cut
+    height y_1 with A', y-bar' and the centroid y-bar, the ellipse
+    half-axes a, b, and D first used in L5 (3943756); the Week 4 piece
+    (merge b04c50c: L9 slide 15, a seeded pump shaft, pick the governing
+    point, then sigma_x, tau_xy, tau_max; the L9 deck now on the shared
+    engine; check_week04 491 checks 0 mismatches; test_week04_pieces
+    desktop, phone, scripts off, offline ok; numbers rechecked by hand on
+    two screenshots); CAD spelled out on L1, HW1, L3 (b51ac5d). Labs 1, 11
+    and 12 read by me: numbers agree, no change.
+  - ledger_touch.py compares against the local `origin/open-course`: fetch
+    it first, then check `git diff --stat -- open-course/ledger`.
+  - Helpers (19:25): cold reads of Weeks 6 and 7
+    (`campaign-17/coldread-weeks-06-07`) and Weeks 8 and 9
+    (`campaign-17/coldread-weeks-08-09`). Still unread: Weeks 4, 10, 12
+    and Lab 2.
+  - Open from the Weeks 3 and 5 read (next leg or instructor): L13's
+    Example 1 is HW2 Problem 1 with new numbers (goal 2); deck figures lack
+    credit lines (STYLE rule 4); Lab 3's self-study class plot; Lab 3
+    repeats the hand-in steps.
 
 ## Next (leg 3, in order; rewritten at the end of leg 2)
 
