@@ -125,10 +125,11 @@ a{color:inherit}
 <body>
 <div id="stage">
 
+
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
-  <h1>Transverse shear: the stress a shear force makes, and where in a beam it peaks</h1>
-  <p class="sub">ME EN 372, Lecture 6, pre-class for Wednesday, September 16</p>
+  <h1>Transverse shear: where a part's shear stress peaks, and the force a joint must carry</h1>
+  <p class="sub">ME EN 372, Lecture 6, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <rect x="40" y="20" width="60" height="140" fill="#fff" stroke="#14203f" stroke-width="3"/>
@@ -142,18 +143,18 @@ a{color:inherit}
 </section>
 
 <!-- 2 -->
-<section class="slide" data-menu="A bridge joint: the question">
-  <h2>Q: This concrete bridge cracked at a joint near its end, not at midspan. What was the joint failing to carry?</h2>
+<section class="slide" data-menu="A pallet stringer: the question">
+  <h2>Q: A crate sits on a wooden pallet in a rack. Is the pallet's stringer limited by bending or by shear?</h2>
   <div class="body">
-    <div class="col" style="flex:0 0 560px">
-      <div class="media-card plain"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The sloping concrete base of diagonal member 11 where it meets the bridge deck, with spalled concrete and cracks along the joint</div></div>
-      <p class="credit">Photo: FIGG Bridge Engineers, March 15, 2018, reproduced as Figure 26, p. 38, of National Transportation Safety Board (NTSB), <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf">Pedestrian Bridge Collapse Over SW 8th Street, Miami, Florida</a>, report HAR-19/02.</p>
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l6-ex1-pallet.png"
+        alt="CAD model of a wooden pallet resting on the front and back beams of a pallet rack, with a crated machine on two skids that cross all three stringers near the rack beams"></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
-    <div class="col">
-      <div class="card"><p>The Florida International University (FIU) pedestrian bridge in Miami: a 174-foot concrete truss span, set on its piers over an eight-lane road on March 10, 2018. The deck was cast first; the diagonals were cast on top of it after it had hardened.</p></div>
-      <div class="card"><p>This is the foot of one diagonal, photographed on the morning of March 15. That afternoon the span fell.</p></div>
-      <div class="q"><p><b>Q:</b> Bending stress in a span is largest near midspan. What load did this joint, near the end, have to carry across the plane between the two pours?</p></div>
-      <div class="frag a"><p>Shear. The diagonal pushed along the deck, and that push had to cross the joint as a shear force. These slides build the tool for a shear stress on a plane, then come back to this joint.</p></div>
+    <div class="col narrow">
+      <div class="card"><p>Each of the three stringers, 45 mm wide and 95 mm deep, spans 900 mm between the rack beams. A 1200 kg crate rests on two skids, each 150 mm from a rack beam. The pallet maker allows 8.0 MPa in bending and 0.75 MPa in shear along the grain.</p></div>
+      <div class="q"><p><b>Q:</b> Bending or shear: which check comes closer to its allowable? Pick one before advancing.</p></div>
+      <div class="frag a"><p>Shear: 92 percent of its allowable, against 54 percent for bending. The skids sit close to the supports, so the shear force is large while the moment stays small. This deck builds the shear formula, then works the stringer.</p></div>
     </div>
   </div>
 </section>
@@ -215,8 +216,8 @@ a{color:inherit}
     <div class="col narrow">
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\sigma_x = -\dfrac{My}{I}\)</div>
-        <p class="gloss">The bending stress of Lecture 5. \(y\): distance from the neutral axis, up positive. \(I\): second-area moment of the whole section.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/18[data-uuid-da513cc59863478bbbad737d7997e316]/2[data-uuid-0f1bd71849da4bbe8e09d9d2065bb0c3]/2[data-uuid-d15a75735f144b96be45e8d748bfa271]/2/2/4[data-uuid-4fd0dca44c4a42d5b626d05cf4d834e9]">Shigley Eq. (3-27), Section 3-10, p. 114</a></p>
+        <p class="gloss">The bending stress of L5. \(y\): distance from the neutral axis, up positive. \(I\): second-area moment of the whole section.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
         <p class="lead">Net push on the block above the cut, from its two end faces:</p>
@@ -247,13 +248,13 @@ a{color:inherit}
         <p class="lead">Divide by \(b\,dx\) and use \(dM/dx = V\):</p>
         <div class="eq">\(\tau = \dfrac{V}{Ib}\displaystyle\int_{y_1}^{c} y\,dA\)</div>
         <p class="gloss">\(\tau\): transverse shear stress on the cut, and, since shear stresses on perpendicular planes are equal, on the cross section at that height. \(V\): shear force at the section. \(I\): second-area moment of the whole section about the neutral axis. \(b\): width at the cut.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/22[data-uuid-a8016023c3b649a39cd5a543b055308e]/2[data-uuid-c0b299ac8e5343b8af486ea8a77b9de4]/2[data-uuid-3593b135cf8f4516ab969a22f43c332f]/2/2/4[data-uuid-ddb079de8c144e529d3bcf8b05f2d797]">Shigley Eq. (3-32), Section 3-11, p. 119</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Shigley Section 3-11, p. 119</a></p>
       </div>
       <div class="frag eqblock" data-step="1">
         <p class="lead">Shigley names the integral \(Q\):</p>
         <div class="eq small">\(Q = \displaystyle\int_{y_1}^{c} y\,dA \qquad \Longrightarrow \qquad \tau = \dfrac{VQ}{Ib}\)</div>
         <p class="gloss">\(Q\): first moment, about the neutral axis, of the area beyond the cut.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/26[data-uuid-18e5a6259b0246e09915dbae6a6799d2]/2[data-uuid-87b3e87974454f99a8027bd98af00311]/2[data-uuid-01bf851e336e4666b10409fc4cb6df06]/2/2/4[data-uuid-b7ed53e7d0464ef99a866b0d456467bb]">Shigley Eq. (3-33), p. 119</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/32[data-uuid-aff01aacf9704a2a997b907a654be18f]/2[data-uuid-6b28fa4af75f45f592d3398c33543884]/2[data-uuid-e4791d2024104f3a9c748211a58fd8df]/2/2/4[data-uuid-38823ab08e0143bfb599bcd058979ae4]">Eq. (3-34), p. 120</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Shigley Section 3-11, pp. 119 to 120</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(Q = \bar{y}'A'\)</div>
@@ -338,7 +339,7 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> An I-beam 200 mm deep has 100 by 10 mm flanges and an 8 mm web. What share of \(V\) does the web carry?</p></div>
-      <div class="frag a"><p>About 96 percent, from \(\tau = VQ/(Ib)\) with \(b = 8\) mm in the web and 100 mm in the flanges, summed over each part. The flanges are 58 percent of the area and carry 4 percent of \(V\).</p></div>
+      <div class="frag a"><p>About 96 percent, from \(\tau = VQ/(Ib)\) with \(b = 8\) mm in the web and 100 mm in the flanges, summed over each part. The flanges are 58 percent of the area and carry 4 percent of \(V\): they are there for the bending.</p></div>
       <div class="frag eqblock">
         <div class="eq small">\(\tau_{\max} \approx \dfrac{V}{A_{\text{web}}}\)</div>
         <p class="gloss">\(A_{\text{web}}\): area of the web. For this beam, with the web taken between the flanges, it comes within 5 percent of the exact peak.</p>
@@ -349,65 +350,31 @@ a{color:inherit}
 </section>
 
 <!-- 10 -->
-<section class="slide" data-menu="Everyday: a floor joist">
-  <h2>The floor joists in many houses are wooden I-beams, with the web glued into a groove in each flange</h2>
+<section class="slide" data-menu="The pallet stringer worked">
+  <h2>The stringer's critical point is at mid-depth between a rack beam and the nearer skid, where \(V\) is largest</h2>
   <div class="body">
-    <div class="col" style="flex:0 0 430px">
-      <div class="media-card plain"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A short length of wood I-joist: solid lumber flanges top and bottom and an oriented strand board web whose edges sit in grooves in the flanges</div></div>
-      <p class="credit">Photo: A woodperson, <a href="https://commons.wikimedia.org/wiki/File:I-joist_03.jpg">I-joist 03</a>, CC BY-SA 4.0, Wikimedia Commons.</p>
-    </div>
     <div class="col">
-      <div class="card"><p>The flanges are solid lumber, far from the neutral axis, where they carry the bending. The web is a thin panel of oriented strand board, and it carries the shear force. The glue lines where the web meets the flanges must pass that shear from one to the other.</p></div>
-      <div class="q"><p><b>Q:</b> Joist makers' charts allow the largest holes through the web near midspan, for pipes and ducts, and keep holes away from the supports. Why?</p></div>
-      <div class="frag a"><p>The web carries the shear force, and on a floor with its load spread evenly \(V\) is largest at the supports and falls to zero at midspan. A hole near midspan removes web where it has little shear to carry.</p></div>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l6-ex1-stringer-vm.png"
+        alt="Loading diagram of one stringer with 1962 N at 150 mm from each support, the shear diagram at 1962 N from each support to its skid and zero between the skids, and the moment diagram rising to 294 N m between the skids"></div>
+    </div>
+    <div class="col" style="flex:0 0 545px">
+      <div class="eqblock">
+        <div class="eq small">\(P = (1200)(9.81)/6 = 1962\ \text{N}\)</div>
+        <p class="gloss">Each skid on each stringer: three stringers, two skids. \(V = 1962\) N out to each skid, and \(M = 1962(150) = 294\,300\ \text{N}\cdot\text{mm}\) between the skids.</p>
+      </div>
+      <div class="q"><p><b>Q:</b> Work out \(\sigma\) between the skids and \(\tau_{\max}\) near a support before advancing.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma = M/Z = 294\,300/67\,690 = 4.35\ \text{MPa}\), ratio 0.54</div>
+        <div class="eq small">\(\tau_{\max} = 3V/(2A) = 3(1962)/[2(4275)] = 0.688\ \text{MPa}\), ratio 0.92</div>
+        <p class="gloss">\(Z = 45(95)^2/6\) in mm³ and \(A = 45(95)\) in mm². Each ratio is the stress over its allowable, 8.0 or 0.75 MPa.</p>
+      </div>
+      <div class="frag a" data-step="2"><p>Both are below 1, so the stringers carry the crate. Shear governs, at mid-depth of each stringer between a rack beam and the nearer skid, where wood splits along its grain.</p></div>
+      <div class="frag card" data-step="3"><p>The two ratios are equal with the skids \(e = 3Z\sigma_{\text{allow}}/(2A\tau_{\text{allow}}) = 253\) mm from the supports. Farther in, bending governs.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 11 -->
-<section class="slide" data-menu="Where along the beam">
-  <h2>Along a beam, transverse shear follows the shear diagram and bending follows the moment diagram</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l6-deck-udl-step1.png" alt="A simply supported beam with a uniform load w, above empty axes for shear force and bending moment">
-        <img class="frag" data-step="1" src="../../../assets/figures/l6-deck-udl-step2.png" alt="The shear diagram: w l over 2 at the left support, falling linearly to minus w l over 2 at the right">
-        <img class="frag" data-step="2" src="../../../assets/figures/l6-deck-udl-step3.png" alt="The moment diagram: a parabola, zero at the supports and w l squared over 8 at midspan">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="q"><p><b>Q:</b> On a simply supported beam carrying a uniform load, where along the beam is the transverse shear stress largest?</p></div>
-      <div class="frag a" data-step="1"><p>At the supports, where \(V = wl/2\). At midspan \(V = 0\), and no transverse shear stress acts on that section at all.</p></div>
-      <div class="frag card" data-step="2"><p>Midspan is where \(M\), and the bending stress, peak: the slope of the moment diagram is \(V\), and it is zero there. Shear peaks at the ends and bending in the middle, so check each at its own section.</p></div>
-      <div class="frag card violet" data-step="2"><p>The foam blocks of Lecture 3 (Wednesday, September 9) showed this: squares skew where \(V\) acts and stretch where \(M\) acts.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 12 -->
-<section class="slide" data-menu="The Lecture 3 beam at B">
-  <h2>At B on the Lecture 3 beam, the same 50 by 100 mm section carries a 6 kN shear force beside its 96 MPa bending stress</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l6-deck-worked-step1.png" alt="The Lecture 3 overhanging beam: pin at A, roller at B 4 meters along, 2 kilonewtons per meter on AB and 4 kilonewtons at C; and the 50 by 100 millimeter section at B">
-        <img class="frag" data-step="1" src="../../../assets/figures/l6-deck-worked-step2.png" alt="The bending stress at B: 96 megapascals, tension at the top and compression at the bottom">
-        <img class="frag" data-step="2" src="../../../assets/figures/l6-deck-worked-step3.png" alt="The transverse shear stress at B, drawn to the same scale: a thin parabola peaking at 1.8 megapascals at the neutral axis">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="card"><p>At B the diagrams from Lecture 3, on Wednesday, September 9, give \(|V| = 6\) kN and <span style="white-space:nowrap">\(|M| = 8\ \text{kN}\cdot\text{m}\)</span>. Lecture 5, on Monday, September 14, put a 50 by 100 mm section on edge there and found <span style="white-space:nowrap">\(\sigma = 96\) MPa</span>.</p></div>
-      <div class="q"><p><b>Q:</b> Write down a guess, then work it: what fraction of 96 MPa is the peak transverse shear stress?</p></div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\tau_{\max} = \dfrac{3V}{2A} = \dfrac{3(6000)}{2(5000)} = 1.8\ \text{MPa}\)</div>
-        <p class="gloss">\(A = 50(100) = 5000\ \text{mm}^2\). The long way agrees: \(Q = 50(50)(25) = 62\,500\ \text{mm}^3\), \(I = 4.17 \times 10^{6}\ \text{mm}^4\), \(\tau = VQ/(Ib) = 1.8\) MPa.</p>
-      </div>
-      <div class="frag a" data-step="2"><p>1.9 percent. The two peaks also sit at different points of the section: bending at the top and bottom, shear at the neutral axis. This slender beam's problem is bending.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 13 -->
 <section class="slide" data-menu="When shear governs: a slider">
   <h2>Shorten a wooden beam and shear takes over: a Douglas-fir 2x12 under a center load</h2>
   <div class="body">
@@ -440,95 +407,110 @@ a{color:inherit}
         <p class="gloss">\(h = 286\) mm: depth (a 2x12 is 38 by 286 mm). \(l\): span. Clear Douglas-fir: 7.8 MPa in shear along the grain, 85 MPa in bending, <a href="https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf">Wood Handbook, Table 5-3a</a>.</p>
       </div>
       <div class="q"><p><b>Q:</b> At what span does the 2x12 switch from shear-governed to bending-governed?</p></div>
-      <div class="frag a"><p>At \(l = h/(2 \times 0.092) = 1.56\) m, about 5.4 depths. The 1.2 m span the slider starts at is governed by shear.</p></div>
-      <div class="frag card"><p>Shear also governs where the part is weak in shear: thin webs, wood along its grain, and glued, welded or fastened joints. For a slender beam, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/98[data-uuid-9dd1118ecfd84d1cb86087d3fc8e3d76]/4/2[data-uuid-3e372b68fcb741b7962970bc73d902d9]/4/1:23[s%20m%2Caxi]">Shigley Section 3-11, p. 122</a>, takes transverse shear as negligible beside bending once the length is more than about 10 times the depth.</p></div>
+      <div class="frag a"><p>At \(l = h/(2 \times 0.0918) = 1.56\) m, about 5.4 depths. The 1.2 m span the slider starts at is governed by shear.</p></div>
+      <div class="frag card"><p>Shear also governs where the part is weak in shear: thin webs, wood along its grain, and glued, welded or fastened joints. For a slender beam, transverse shear is small beside bending: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/98[data-uuid-9dd1118ecfd84d1cb86087d3fc8e3d76]/4/2[data-uuid-3e372b68fcb741b7962970bc73d902d9]/4/1:23[s%20m%2Caxi]">Shigley Figure 3-23, p. 122</a>, plots the ratio for a cantilever.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="The welds of a box boom">
+  <h2>Q: The four welds of an excavator's box boom hold its flanges to its webs. What force does each weld carry?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l6-ex2-boom.png" alt="CAD model of a length of a compact excavator's boom: a box welded from a top and a bottom flange plate and two side web plates, with a fillet weld along each corner where a web meets a flange">
+        <img class="frag" data-step="1" src="../../../assets/figures/l6-ex2-section.png" alt="The box section with the top flange shaded as the area beyond the welds, its centroid 144 mm above the neutral axis, and the shear stress in the webs, largest at the neutral axis">
+      </div></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Flanges 200 by 12 mm, webs 10 mm thick, the box 300 mm deep. At this section the shear force is 40 kN.</p></div>
+      <div class="q"><p><b>Q:</b> The welds hold the top flange on. Which area goes into \(Q\)?</p></div>
+      <div class="frag a" data-step="1"><p>The flange, the area beyond the joint: \(Q = (2400)(144) = 345\,600\ \text{mm}^3\), with \(I = 134.6 \times 10^{6}\ \text{mm}^4\) for the whole box.</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(f = \dfrac{VQ}{I} = \dfrac{40\,000(345\,600)}{134.6 \times 10^{6}}\)</div>
+        <div class="eq small">\(f = 102.7\ \text{N/mm}\)</div>
+        <p class="gloss">\(f\): shear flow, the force per unit length of boom that crosses the joint. Two welds share it: 51.3 N/mm each.</p>
+      </div>
+      <div class="frag card" data-step="3"><p>At the neutral axis, \(b = 20\) mm: \(\tau_{\max} = 7.96\) MPa, near \(V/A_{\text{web}} = 7.25\) MPa. The weld force follows \(V\), not \(M\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Everyday: a floor joist">
+  <h2>The floor joists in many houses are wooden I-beams, with the web glued into a groove in each flange</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 430px">
+      <div class="media-card plain"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A short length of wood I-joist: solid lumber flanges top and bottom and an oriented strand board web whose edges sit in grooves in the flanges</div></div>
+      <p class="credit">Photo: A woodperson, <a href="https://commons.wikimedia.org/wiki/File:I-joist_03.jpg">I-joist 03</a>, CC BY-SA 4.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col">
+      <div class="card"><p>The flanges are solid lumber, far from the neutral axis, where they carry the bending. The web is a thin panel of oriented strand board, and it carries the shear force. The glue lines where the web meets the flanges must pass that shear from one to the other.</p></div>
+      <div class="q"><p><b>Q:</b> Joist makers' charts allow the largest holes through the web near midspan, for pipes and ducts, and keep holes away from the supports. Why?</p></div>
+      <div class="frag a"><p>The web carries the shear force, and on a floor with its load spread evenly \(V\) is largest at the supports and falls to zero at midspan. A hole near midspan removes web where it has little shear to carry.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 14 -->
-<section class="slide" data-menu="A glue line">
-  <h2>Build the 50 by 100 mm section from two glued boards, and the glue line carries 90 N on every millimeter</h2>
+<section class="slide" data-menu="Case: the FIU bridge">
+  <h2>Q: A concrete footbridge cracked at a joint near its end, not at midspan. What was the joint failing to carry?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l6-deck-glue-step1.png" alt="The 50 by 100 millimeter section made of two 50 by 50 boards, glued at mid-height on the neutral axis">
-        <img class="frag" data-step="1" src="../../../assets/figures/l6-deck-glue-step2.png" alt="The top board is the area beyond the glue line, with its centroid 25 millimeters above the neutral axis">
-        <img class="frag" data-step="2" src="../../../assets/figures/l6-deck-glue-step3.png" alt="A side view of the glue line, which passes 90 newtons on every millimeter of beam length">
-      </div></div>
+      <div class="media-card plain"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: NTSB drawing of the north end of the span: diagonal member 11 and vertical member 12 meeting the deck at node 11/12, with the mapped cracks running through the deck and diaphragm below them</div></div>
+      <p class="credit">Figure: National Transportation Safety Board (NTSB), <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf">Pedestrian Bridge Collapse Over SW 8th Street, Miami, Florida</a>, report HAR-19/02, Figure 33, p. 93.</p>
     </div>
-    <div class="col narrow">
-      <div class="card"><p>Same beam, same section at B, \(|V| = 6\) kN. The glue line sits on the neutral axis, where the transverse shear stress is largest.</p></div>
-      <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(Q = \bar{y}'A' = (25)(50)(50) = 62\,500\ \text{mm}^3\)</div>
+    <div class="col" style="flex:0 0 540px">
+      <div class="card"><p>The Florida International University (FIU) footbridge in Miami was a concrete truss. Its deck was cast first; the end diagonal, member 11, was cast onto the hardened deck: a cold joint.</p></div>
+      <div class="q"><p><b>Q:</b> Bending peaks near midspan. What did this joint, near the end, have to carry across the plane between the two pours?</p></div>
+      <div class="frag a"><p>Shear. The diagonal pushed along the deck, and that push had to cross the joint as a shear force: the box boom's check, the force that must cross a joined plane against what the plane can carry.</p></div>
+      <div class="frag metrics" style="grid-template-columns:1fr 1fr">
+        <div class="metric"><strong>978 kips</strong><span>4350 kN, the shear force the design used (p. 119)</span></div>
+        <div class="metric"><strong>1806 to 1846 kips</strong><span>8030 to 8210 kN, four federal analyses after the collapse (p. 77)</span></div>
       </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\tau b = \dfrac{VQ}{I} = \dfrac{6000(62\,500)}{4.17 \times 10^{6}} = 90\ \text{N/mm}\)</div>
-        <p class="gloss">\(\tau b\): the force per unit length of beam that crosses the glue line, the shear flow. Over \(b = 50\) mm the glue sees \(\tau = 1.8\) MPa.</p>
-      </div>
-      <div class="frag q" data-step="3"><p><b>Q:</b> Join the boards with screws 100 mm apart instead. What must each screw carry?</p></div>
-      <div class="frag a" data-step="4"><p>\(90\ \text{N/mm} \times 100\ \text{mm} = 9\) kN per screw, many times the roughly 1 kN a common wood screw carries sideways. A joint on the neutral axis is sized by this force per length, not by the bending stress.</p></div>
+      <div class="frag card"><p>Cracks at the joint were judged no safety concern on the morning of the collapse. That afternoon the span fell onto open lanes, and six people died.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 15 -->
-<section class="slide" data-menu="Case study: the FIU bridge">
-  <h2>At the FIU bridge, the joint under member 11 had to pass nearly twice the shear force its design assumed</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: NTSB drawing of the north end of the span: diagonal member 11 and vertical member 12 meeting the deck at node 11/12, with the mapped cracks running through the deck and diaphragm below them</div></div>
-      <p class="credit">Figure: NTSB, <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf">report HAR-19/02</a>, Figure 33, p. 93.</p>
-    </div>
-    <div class="col narrow">
-      <div class="card"><p>Member 11, the end diagonal, was cast onto the hardened deck: a cold joint. Its push along the deck had to cross that plane as shear.</p></div>
-      <div class="metrics" style="grid-template-columns:1fr 1fr">
-        <div class="metric"><strong>978 kips</strong><span>4350 kN, the shear force the design used (p. 119)</span></div>
-        <div class="metric"><strong>1806 to 1846 kips</strong><span>8030 to 8210 kN, four federal analyses after the collapse (p. 77)</span></div>
-      </div>
-      <div class="card"><p>The design also overstated what the joint could carry. Cracks there were called no safety concern at a 9:00 a.m. meeting on March 15; at 1:46 p.m. the span fell onto open lanes, and six people died.</p></div>
-      <div class="frag card violet"><p>The same check as the glued boards: the force that must cross a joined plane, against what that plane can carry.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 16 -->
 <section class="slide" data-menu="Shigley reading">
   <h2>Shigley Section 3-11 derives the transverse shear formula and tabulates its peak for common sections</h2>
   <div class="body">
     <div class="col">
-      <div class="card blue reading"><b>Shear stresses for beams in bending</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>: the derivation, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/22[data-uuid-a8016023c3b649a39cd5a543b055308e]/2[data-uuid-c0b299ac8e5343b8af486ea8a77b9de4]/2[data-uuid-3593b135cf8f4516ab969a22f43c332f]/2/2/4[data-uuid-ddb079de8c144e529d3bcf8b05f2d797]">Eq. (3-32), p. 119</a>, to <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/32[data-uuid-aff01aacf9704a2a997b907a654be18f]/2[data-uuid-6b28fa4af75f45f592d3398c33543884]/2[data-uuid-e4791d2024104f3a9c748211a58fd8df]/2/2/4[data-uuid-38823ab08e0143bfb599bcd058979ae4]">Eq. (3-34), p. 120</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/46[data-uuid-e991d14502e148ab8ccc8de566e0a50c]/4/2[data-uuid-3f35401ca7224071931252f3e9faecae]/4/1:23[ess%2Ces%20]">Figure 3-22, p. 120</a>, the parabola in a rectangle; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Table 3-1, p. 121</a>, the peak for rectangular, circular, thin-walled round and I-beam sections.</div>
-      <div class="card violet reading"><b>When it matters next to bending, and two worked examples</b><br>
+      <div class="card blue reading"><b>Required: shear stresses for beams in bending</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, pp. 118 to 122</a>: the derivation and the shear formula; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/46[data-uuid-e991d14502e148ab8ccc8de566e0a50c]/4/2[data-uuid-3f35401ca7224071931252f3e9faecae]/4/1:23[ess%2Ces%20]">Figure 3-22, p. 120</a>, the parabola in a rectangle; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Table 3-1, p. 121</a>, the peak for rectangular, circular, thin-walled round and I-beam sections.</div>
+      <div class="card violet reading"><b>Optional: when shear matters beside bending, and two worked examples</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/98[data-uuid-9dd1118ecfd84d1cb86087d3fc8e3d76]/4/2[data-uuid-3e372b68fcb741b7962970bc73d902d9]/4/1:23[s%20m%2Caxi]">Figure 3-23, p. 122</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/106[data-uuid-112ff0686cbd45f390c0cfcee3e7d6a1]/2[data-uuid-39c0c4edff10440482a327a878669361]/1:9[e%203%2C%E2%80%939]">Example 3-9, p. 123</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/110[data-uuid-07e81c93d4cd4a358e0c525278303dd4]/2[data-uuid-87885e8b445944efb93b353dedf2b952]/1:10[%203%E2%80%93%2C10]">Example 3-10, p. 124</a>.</div>
-      <div class="card amber reading"><b>Where the shear force comes from</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Section 3-2, p. 94</a>, shear force and bending moments in beams, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/20[data-uuid-dbb00178003749e0ae2284a6f37166de]/2[data-uuid-ac8178012aa84c72b01dd9a00c693476]/2[data-uuid-566336259edc4268a7326715054f05fc]/2/6/4[data-uuid-443826a5d98b405f8e5a711e73399466]">Eq. (3-4), p. 96</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a>, the bending stress it sits beside.</div>
-      <div class="card reading"><b>In Lab 3 on Thursday, September 17</b><br>
+      <div class="card amber reading"><b>Optional: where the shear force comes from</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Section 3-2, p. 94</a>, shear force and bending moments in beams, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4/2[data-uuid-bb26e482cf40414dbcfd3cb98e703a1a]/20[data-uuid-dbb00178003749e0ae2284a6f37166de]/2[data-uuid-ac8178012aa84c72b01dd9a00c693476]/2[data-uuid-566336259edc4268a7326715054f05fc]/2/6/4[data-uuid-443826a5d98b405f8e5a711e73399466]">Eq. (3-4), p. 96</a>, \(V = dM/dx\).</div>
+      <div class="card reading"><b>Lab 3</b><br>
         A finite element model draws this parabola through a beam's depth, then compares three beam lengths to find where shear stops mattering.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
 </section>
 
-<!-- 17 -->
+<!-- 16 -->
 <section class="slide title-slide" data-menu="Summary">
-  <h1>Transverse shear follows the shear force and peaks at the neutral axis</h1>
+  <h1>Transverse shear follows the shear force and peaks at the neutral axis, where bending stress is zero</h1>
   <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
     <div class="card blue" style="flex:1.2">
       <div class="eq">\(\tau = \dfrac{VQ}{Ib},\quad Q = \bar{y}'A'\)</div>
-      <p class="mini">\(\tau\): transverse shear stress at the cut. \(V\): shear force. \(I\): second-area moment of the section. \(b\): width at the cut. \(A'\): area beyond the cut; \(\bar{y}'\): distance from the neutral axis to its centroid.</p>
+      <p class="mini">Transverse shear stress at a cut through the section. \(V\): shear force. \(b\): width at the cut. \(A'\): area beyond the cut; \(\bar{y}'\): from the neutral axis to its centroid. Straight beam, one linear elastic material. Shigley Section 3-11.</p>
     </div>
     <div class="card violet" style="flex:1">
       <div class="eq">\(\tau_{\max} = \dfrac{3V}{2A}\)</div>
-      <p class="mini">Rectangle, at the neutral axis; zero at the top and bottom. \(A\): area. An I-beam: about \(V/A_{\text{web}}\).</p>
+      <p class="mini">Rectangle, at the neutral axis; zero at the top and bottom. An I-beam or a box: about \(V/A_{\text{web}}\). Shigley Table 3-1.</p>
     </div>
     <div class="card green" style="flex:1">
-      <div class="eq">\(\tau b = \dfrac{VQ}{I}\)</div>
-      <p class="mini">Force per unit length across a glue line, weld or row of fasteners, with \(Q\) taken for the area beyond the joint.</p>
+      <div class="eq">\(f = \dfrac{VQ}{I}\)</div>
+      <p class="mini">Shear flow: the force per unit length across a glue line, weld or row of fasteners, with \(Q\) for the area beyond the joint.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">Shear governs short, deep beams, thin webs, wood along its grain, and joined planes; in a slender beam it is a few percent of bending.</p>
-  <p class="sub" style="font-size:18px;margin-top:6px">For the Week 3 check-in, read this before Monday, September 14 at noon.</p>
+  <p class="sub" style="font-size:18px">Check shear in short, deep parts, thin webs, wood along its grain, and joined planes; in a slender part it is a few percent of bending.</p>
 </section>
 
 <div id="prog"></div>

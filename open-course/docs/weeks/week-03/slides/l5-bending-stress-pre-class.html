@@ -131,8 +131,8 @@ a{color:inherit}
 
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
-  <h1>Bending stress: from the moment at a section to the stress in each fiber</h1>
-  <p class="sub">ME EN 372, Lecture 5, pre-class for Monday, September 14</p>
+  <h1>Bending stress: find the section where \(M/Z\) peaks, then its farthest fiber</h1>
+  <p class="sub">ME EN 372, Lecture 5, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <path d="M20 60 Q140 110 260 60" fill="none" stroke="#14203f" stroke-width="30" stroke-linecap="butt" opacity=".18"/>
@@ -145,38 +145,35 @@ a{color:inherit}
 </section>
 
 <!-- 2 -->
-<section class="slide" data-menu="A foam beam: the question">
-  <h2>Q: Bend a foam beam with a grid drawn on it. Which lines change length, and which stay straight?</h2>
+<section class="slide" data-menu="A pump handle: the question">
+  <h2>Q: This cast iron pump handle is a T. Should its flange be on top, as drawn, or underneath?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card dark"><div class="build">
-        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A block of foam held in two hands and bent into a U, with a line along its middle and transverse lines drawn at equal spacing</div>
-        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
-      </div></div>
-      <p class="credit">Clip: Engineering Models, <a href="https://youtu.be/BthnS6LJt8s?t=13">Beam Bending Model</a>, 0:13 to 0:42.</p>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l5-ex1-pump-handle.png"
+        alt="CAD model of a cast iron pitcher pump on a post, with its T-section handle pinned to the pump head at a fulcrum; the plunger rod hangs from a pin just in front of the fulcrum and the hand pushes down at the far end of the handle"></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A block of foam rubber with a line drawn along the middle of its depth and transverse lines at equal spacing. The hands bend it so it sags: the middle drops below the ends.</p></div>
-      <div class="q"><p><b>Q:</b> Which lines get longer, which get shorter, and do the transverse lines stay straight? Pick before advancing.</p></div>
-      <div class="frag a" data-step="2"><p>The transverse lines stay straight and only tilt. The top face shortens, the bottom face stretches, and the line along the middle keeps its length: it lies on the <b>neutral axis</b>.</p></div>
-      <p class="frag mini" data-step="2">The narrator notes that the middle line does change length a little: foam rubber is not linear elastic, and it is a bit stiffer in tension than in compression. A beam of one linear elastic material bends as drawn from here on.</p>
+      <div class="card"><p>The hand pushes down at the end of the handle, and the handle pivots on a pin at the pump head. Gray cast iron breaks at about 140 MPa in tension but carries 560 MPa in compression.</p></div>
+      <div class="q"><p><b>Q:</b> Flange on top or flange underneath: which way up gives the larger factor of safety against fracture? Pick one before advancing.</p></div>
+      <div class="frag a"><p>Flange on top, with about twice the factor of safety of the handle turned over. The slides that follow build the two tools that show why: the neutral axis and the farthest fiber.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 3 -->
 <section class="slide" data-menu="Plane sections stay plane">
-  <h2>Cross-sections stay flat, so a fiber's strain grows in proportion to its distance from the neutral axis</h2>
+  <h2>Cross sections stay flat, so a fiber's strain grows in proportion to its distance from the neutral axis</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l5-deck-plane-step1.png" alt="A straight piece of beam with two neighboring cross-sections drawn across it, the neutral axis dashed along its middle, and a fiber at height y above the neutral axis">
-        <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-plane-step2.png" alt="The piece bent so it sags: the two cross-sections stay straight and turn about the center of curvature O above the beam, radius rho, angle d theta between them">
+        <img src="../../../assets/figures/l5-deck-plane-step1.png" alt="A straight piece of beam with two neighboring cross sections drawn across it, the neutral axis dashed along its middle, and a fiber at height y above the neutral axis">
+        <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-plane-step2.png" alt="The piece bent so it sags: the two cross sections stay straight and turn about the center of curvature O above the beam, radius rho, angle d theta between them">
         <img class="frag" data-step="2" src="../../../assets/figures/l5-deck-plane-step3.png" alt="The neutral axis between the sections keeps its length rho d theta; the fiber at height y is shorter, (rho minus y) d theta">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="card"><p>Plane cross-sections of the beam remain plane during bending: the foam's transverse lines stayed straight. Section 3-10 lists this among the assumptions behind the bending formula.</p>
+      <div class="card"><p>Bending theory assumes that plane cross sections of a beam remain plane as it bends: lines drawn across a bent rubber eraser stay straight and only tilt.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></p></div>
       <div class="frag eqblock" data-step="2">
         <p class="lead">Between the two sections:</p>
@@ -185,168 +182,72 @@ a{color:inherit}
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq">\(\epsilon_x = \dfrac{(\rho - y)\,d\theta - \rho\,d\theta}{\rho\,d\theta} = -\dfrac{y}{\rho}\)</div>
-        <p class="gloss">\(\epsilon_x\): normal strain along the beam. Negative above the axis: under a sagging moment the top shortens. No material property has entered yet.</p>
+        <p class="gloss">\(\epsilon_x\): normal strain along the beam. Negative above the axis: under a sagging moment the top shortens.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 4 -->
-<section class="slide" data-menu="Neutral axis at the centroid">
-  <h2>Hooke's law makes the stress linear too, and the force balance puts the neutral axis through the centroid</h2>
+<section class="slide" data-menu="The neutral axis and sigma = -My/I">
+  <h2>The neutral axis runs through the centroid, and the moment balance gives <span style="white-space:nowrap">\(\sigma_x = -My/I\)</span></h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l5-deck-centroid-step1.png" alt="A T-shaped cross-section with a thin strip of area dA in its flange, at height y above a dashed neutral axis">
+        <img src="../../../assets/figures/l5-deck-centroid-step1.png" alt="A T-shaped cross section with a thin strip of area dA in its flange, at height y above a dashed neutral axis">
         <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-centroid-step2.png" alt="Beside the section, the stress grows linearly from the neutral axis: pushes above it, pulls below it">
         <img class="frag" data-step="2" src="../../../assets/figures/l5-deck-centroid-step3.png" alt="The neutral axis runs through the centroid, above mid-height, so the top fiber sits closer to it than the bottom fiber">
       </div></div>
     </div>
     <div class="col narrow">
       <div class="eqblock">
-        <div class="eq">\(\sigma_x = E\epsilon_x = -\dfrac{E}{\rho}\,y\)</div>
-        <p class="gloss">\(E\): modulus of elasticity. Hooke's law holds while the material stays linear elastic. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/136[data-uuid-05073590fdd842b5a7d846d6b4a0245b]!/4/2[data-uuid-5c7a1bc3a2a9439584e5878b995ec1d2]/20[data-uuid-4aeafc8f29cc4d84ba18c7784864fc21]/2[data-uuid-feff3286990148dead8c093a3840ebab]/2[data-uuid-8030c1fe62dd4c51b4a6fc7d423e08a6]/2/4/4[data-uuid-148d8e4e91134f668677e241aaf87f7d]">Shigley Eq. (3-20), Section 3-8, p. 112</a></span></p>
+        <div class="eq small">\(\sigma_x = E\epsilon_x = -\dfrac{E}{\rho}\,y\)</div>
+        <p class="gloss">\(E\): modulus of elasticity, while the material stays linear elastic. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/136[data-uuid-05073590fdd842b5a7d846d6b4a0245b]!/4">Shigley Section 3-8, p. 112</a></span></p>
       </div>
-      <div class="q"><p><b>Q:</b> This T-section has its flange on top. Is the neutral axis at mid-height?</p></div>
+      <div class="q"><p><b>Q:</b> This T has its flange on top. Is the neutral axis at mid-height?</p></div>
       <div class="frag eqblock" data-step="1">
-        <p class="lead">Pure bending carries no net axial force:</p>
-        <div class="eq">\(\displaystyle\int \sigma_x\,dA = -\frac{E}{\rho}\int y\,dA = 0\)</div>
-        <p class="gloss">\(dA\): a strip of the section at height \(y\). The first moment \(\int y\,dA\) is zero only about an axis through the centroid.</p>
+        <div class="eq small">\(\displaystyle\int \sigma_x\,dA = -\frac{E}{\rho}\int y\,dA = 0\)</div>
+        <p class="gloss">Bending alone carries no net axial force, and \(\int y\,dA = 0\) only about an axis through the centroid.</p>
       </div>
-      <div class="frag a" data-step="2"><p>No. The neutral axis runs through the centroid, which the flange pulls above mid-height, so the distances from it to the top and to the bottom fibers differ.</p></div>
+      <div class="frag a" data-step="2"><p>No. It runs through the centroid, which the flange pulls above mid-height, so the top fiber is closer to it than the bottom fiber.</p></div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(M = \dfrac{E}{\rho}\displaystyle\int y^2\,dA = \dfrac{EI}{\rho} \;\Rightarrow\; \sigma_x = -\dfrac{My}{I}\)</div>
+        <p class="gloss">\(M\): bending moment, positive when it sags the part. \(I = \int y^2\,dA\): second moment of area about the neutral axis, mm⁴. \(E\) drops out. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></span></p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 5 -->
-<section class="slide" data-menu="The moment balance: I and sigma">
-  <h2>The moment balance gives the second-area moment \(I\) and the bending stress <span style="white-space:nowrap">\(\sigma_x = -My/I\)</span></h2>
-  <div class="body">
-    <div class="col" style="flex:0 0 520px">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l5-deck-moment-sum.png"
-        alt="The cut face of a beam under a sagging moment: stresses push into the face above the neutral axis and pull away below it; a strip at height y above the axis carries the force sigma x dA; together they make the moment M"></div>
-      <div class="frag card" data-step="4"><p class="mini"><b>Section 3-10's assumptions:</b> pure bending; one isotropic, homogeneous material obeying Hooke's law; a straight beam of constant section with an axis of symmetry in the plane of bending; plane sections stay plane; and a beam that fails by bending rather than by crushing, wrinkling or sidewise buckling.</p></div>
-    </div>
-    <div class="col">
-      <div class="frag eqblock" data-step="1">
-        <p class="lead">The stresses add up to the moment at the section:</p>
-        <div class="eq small">\(\displaystyle M = -\int y\,\sigma_x\,dA = \frac{E}{\rho}\int y^2\,dA\)</div>
-        <p class="gloss">Each strip's force \(\sigma_x\,dA\) times its lever arm \(y\). \(M\): bending moment, positive when it sags the beam. A sagging \(M\) puts compression, negative \(\sigma_x\), at positive \(y\), hence the minus sign.</p>
-      </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\displaystyle I = \int y^2\,dA, \qquad \frac{1}{\rho} = \frac{M}{EI}\)</div>
-        <p class="gloss">\(I\): second-area moment of the section about the neutral axis, in \(\text{mm}^4\). <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/22[data-uuid-b393023c3f4c403ab8bf45dbe8b8054c]/2[data-uuid-d06c3cd50f0242f48c58d98c1b1e8a8e]/2[data-uuid-db12ebba3cac4c628fe93dd676c9eecc]/2/2/4[data-uuid-2bb88b48e4a445708e56ea7b980547e1]">Shigley Eq. (3-28), Section 3-10, p. 114</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4/2[data-uuid-c0fe2eb5cd614bbfaaa4beab1f4d3154]/6[data-uuid-7da25ef874677b75fd5ffaf5728386f7]/16[data-uuid-b9ffb0d8a60f4dbd80a6e5faaa447218]/2[data-uuid-382495305f09424b9e443c4c089b22fc]/2[data-uuid-1759a5c32ebb4c658700a7f484f7fbcd]/2/2/4[data-uuid-92d22a9690ea44c99a15d1c54aa6cc1e]">Eq. (4-8), Section 4-3, p. 182</a></span></p>
-      </div>
-      <div class="frag eqblock" data-step="3">
-        <div class="eq">\(\sigma_x = -\dfrac{My}{I}\)</div>
-        <p class="gloss">Substitute \(E/\rho = M/I\) into \(\sigma_x = -Ey/\rho\). \(E\) has dropped out: for one linear elastic material, the bending stress does not depend on which material. Deflection does (Lecture 11, on Monday, September 28).</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/18[data-uuid-da513cc59863478bbbad737d7997e316]/2[data-uuid-0f1bd71849da4bbe8e09d9d2065bb0c3]/2[data-uuid-d15a75735f144b96be45e8d748bfa271]/2/2/4[data-uuid-4fd0dca44c4a42d5b626d05cf4d834e9]">Shigley Eq. (3-27), Section 3-10, p. 114</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 -->
-<section class="slide" data-menu="Zero at the axis, largest at the surfaces">
-  <h2>Bending stress is zero at the neutral axis and largest at the fibers farthest from it</h2>
+<section class="slide" data-menu="Largest at the farthest fiber">
+  <h2>Bending stress is zero at the neutral axis and largest at the farthest fiber: <span style="white-space:nowrap">\(\sigma_{\max} = M/Z\)</span></h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l5-deck-profile-step1.png" alt="A short piece of beam bent into a sag by moments M at its ends">
         <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-profile-step2.png" alt="The stress across its depth: compression at the top, zero at the neutral axis, tension at the bottom, largest at the distance c from the axis">
-        <img class="frag" data-step="2" src="../../../assets/figures/l5-deck-profile-step3.png" alt="Below it, a hogging piece: the profile flips, tension at the top and compression at the bottom">
+        <img class="frag" data-step="3" src="../../../assets/figures/l5-deck-profile-step3.png" alt="Below it, a hogging piece: the profile flips, tension at the top and compression at the bottom">
       </div></div>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Under a sagging moment, which face is in tension, and where on the section is the stress largest?</p></div>
-      <div class="frag a" data-step="1"><p>The bottom face is in tension and the top in compression. The size of the stress is largest at the fibers farthest from the neutral axis, a distance \(c\) from it.</p></div>
-      <div class="frag eqblock" data-step="1">
-        <div class="eq">\(\sigma_{\max} = \dfrac{Mc}{I}\)</div>
-        <p class="gloss">\(c\): distance from the neutral axis to the outermost fiber. If the section is not symmetric about the axis, check both faces.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/26[data-uuid-db43db164ee842bf8024f094f962d7b6]/2[data-uuid-3f958176cf2d48bfbaad89f0b633f9e6]/2[data-uuid-6cc78b24a1bc4950a3da0f230cfa6c38]/2/2/4[data-uuid-71bd5174bbce400485cc0349db2d666c]">Shigley Eq. (3-29a), Section 3-10, p. 114</a></p>
-      </div>
-      <div class="frag card" data-step="2"><p>A hogging moment, \(M &lt; 0\), puts the top in tension. Over the support of the overhanging beam from Lecture 3, on Wednesday, September 9, <span style="white-space:nowrap">\(M = -8\ \text{kN}\cdot\text{m}\)</span>, so its top fibers pull.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 -->
-<section class="slide" data-menu="Section modulus">
-  <h2>The section modulus \(Z = I/c\) rolls the geometry into one number, so \(\sigma_{\max} = M/Z\)</h2>
-  <div class="body">
-    <div class="col" style="flex:0 0 480px">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l5-deck-rect.png"
-        alt="A rectangular cross-section b wide and h deep, the neutral axis through its middle, c equal to h over 2"></div>
-    </div>
-    <div class="col">
-      <div class="eqblock">
-        <div class="eq">\(\sigma_{\max} = \dfrac{M}{Z}, \qquad Z = \dfrac{I}{c}\)</div>
-        <p class="gloss">\(Z\): section modulus, in \(\text{mm}^3\). One load number over one geometry number. The Week 3 check-in, the Efficient Engineer clip and many steel tables write \(S\) for the same quantity.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/36[data-uuid-c48a70972277491fb38128ba1fc0b3dd]/2[data-uuid-e5ec7187db2047cb863687fcbcecce8b]/2[data-uuid-2b9c433bb87c4c03b409d433a2d0afbc]/2/2/4[data-uuid-408db42042284f2f8856ed726deb2900]">Shigley Eq. (3-29b), Section 3-10, p. 114</a></p>
-      </div>
-      <div class="frag eqblock">
-        <p class="lead">For a rectangle, \(I = bh^3/12\) and \(c = h/2\):</p>
-        <div class="eq">\(Z = \dfrac{bh^3/12}{h/2} = \dfrac{bh^2}{6}\)</div>
-        <p class="gloss">\(b\): width. \(h\): depth, measured in the direction of the load. \(I\) of a rectangle: Shigley Table A-18, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4">Appendix A</a>.</p>
-      </div>
-      <div class="frag callout"><p>Width enters once and depth squared: twice as wide halves the stress, twice as deep quarters it.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 -->
-<section class="slide" data-menu="A plank: the question">
-  <h2>Q: Lay a timber flat or stand it on edge under the same moment. How much does the stress change?</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card dark">
-        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
-      </div>
-      <p class="credit">Clip: The Efficient Engineer, <a href="https://youtu.be/Bls5KnQOWkY?t=21">Understanding the Area Moment of Inertia</a>, 0:21 to 0:47.</p>
-    </div>
-    <div class="col narrow">
-      <div class="card"><p>The Lecture 3 overhanging beam carried <span style="white-space:nowrap">\(M = -8\ \text{kN}\cdot\text{m}\)</span> over its support. Give it a 50 by 100 mm timber.</p></div>
-      <div class="q"><p><b>Q:</b> Laid flat instead of on edge, the peak stress is larger by a factor of 2, 4 or 8? Commit before advancing.</p></div>
-      <div class="frag a"><p>2. Most people say 4, remembering that \(I\) goes with the depth cubed. The arithmetic shows what \(c\) does.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 9 -->
-<section class="slide" data-menu="The plank worked">
-  <h2>The peak stress is 96 MPa on edge and 192 MPa laid flat: \(I\) changes by 4, but \(c\) by 2</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l5-deck-timber-step1.png" alt="The 50 by 100 millimeter timber on edge and laid flat, drawn to the same scale">
-        <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-timber-step2.png" alt="On edge: the stress runs linearly to 96 megapascals, tension at the top">
-        <img class="frag" data-step="2" src="../../../assets/figures/l5-deck-timber-step3.png" alt="Flat: the stress runs to 192 megapascals, twice as much">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="frag eqblock" data-step="1">
-        <p class="lead">On edge, \(b = 50\), \(h = 100\) mm:</p>
-        <div class="eq small">\(Z = \dfrac{50(100)^2}{6} = 83.3 \times 10^{3}\ \text{mm}^3\)</div>
-        <div class="eq small">\(\sigma_{\max} = \dfrac{8 \times 10^{6}\ \text{N}\cdot\text{mm}}{83.3 \times 10^{3}\ \text{mm}^3} = 96\ \text{MPa}\)</div>
-      </div>
+      <div class="frag a" data-step="1"><p>The bottom face pulls and the top pushes. The stress is largest at the fiber farthest from the neutral axis, a distance \(c\) from it.</p></div>
       <div class="frag eqblock" data-step="2">
-        <p class="lead">Flat, \(b = 100\), \(h = 50\) mm:</p>
-        <div class="eq small">\(Z = 41.7 \times 10^{3}\ \text{mm}^3, \quad \sigma_{\max} = 192\ \text{MPa}\)</div>
-        <p class="gloss">\(I\) falls by 4, from \(4.17 \times 10^{6}\) to \(1.04 \times 10^{6}\ \text{mm}^4\), but \(c\) halves too, from 50 to 25 mm, so \(Z\) falls by 2.</p>
+        <div class="eq">\(\sigma_{\max} = \dfrac{Mc}{I} = \dfrac{M}{Z}, \quad Z = \dfrac{I}{c}\)</div>
+        <p class="gloss">\(Z\): section modulus, mm³, which depends only on the shape. Rectangle \(bh^2/6\), with \(h\) the depth in the direction of the load; solid round \(\pi d^3/32\). <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></span></p>
       </div>
-      <div class="frag card amber" data-step="3"><p>Structural lumber is designed for roughly 10 to 20 MPa in bending, so neither orientation works: this beam needs a deeper section or steel.</p></div>
-      <p class="frag mini" data-step="3">A moment in \(\text{N}\cdot\text{mm}\) over \(Z\) in \(\text{mm}^3\) gives MPa with no conversion.</p>
+      <div class="frag card" data-step="3"><p>A hogging moment, \(M &lt; 0\), puts the top in tension. If the section is not symmetric about the neutral axis, the two faces carry different stresses: check both.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 10 -->
-<section class="slide" data-menu="Resize the timber yourself">
-  <h2>Resize the timber yourself: the stress falls in proportion to the width and to the depth squared</h2>
+<!-- 6 -->
+<section class="slide" data-menu="Resize the section yourself">
+  <h2>Resize the section yourself: the stress falls in proportion to the width and to the depth squared</h2>
   <div class="body">
     <div class="col wide">
       <div class="card widget">
-        <svg id="secsvg" viewBox="0 0 640 350" aria-label="The cross-section drawn to scale with the bending stress across its depth">
+        <svg id="secsvg" viewBox="0 0 640 350" aria-label="The cross section drawn to scale with the bending stress across its depth">
           <line x1="30" y1="175" x2="430" y2="175" stroke="#b9bfcc" stroke-width="1.5" stroke-dasharray="6 5"/>
           <rect id="secrect" x="0" y="0" width="10" height="10" fill="#e8d9b8" stroke="#14203f" stroke-width="2.5"/>
           <line id="profline" x1="410" y1="0" x2="410" y2="0" stroke="#14203f" stroke-width="2"/>
@@ -369,78 +270,37 @@ a{color:inherit}
       </div>
     </div>
     <div class="col narrow">
-      <div class="card"><p><span style="white-space:nowrap">\(M = -8\ \text{kN}\cdot\text{m}\)</span>, the Lecture 3 beam over its support; the section is drawn to scale.</p></div>
-      <div class="q"><p><b>Q:</b> From 50 by 100 on edge, which lowers the stress more: doubling the width or doubling the depth? Try both.</p></div>
-      <div class="frag a"><p>Doubling the depth: 24 MPa, against 48 MPa for doubling the width.</p></div>
-      <div class="frag q"><p><b>Q:</b> At 50 mm wide, how deep must the timber be to bring the stress down to 15 MPa?</p></div>
-      <div class="frag a"><p>\(h = \sqrt{6M/(b\,\sigma)} = \sqrt{6(8 \times 10^{6})/(50 \times 15)} = 253\ \text{mm}\).</p></div>
+      <div class="card"><p>A rectangular bar under a hogging moment of <span style="white-space:nowrap">\(8\ \text{kN}\cdot\text{m}\)</span>, so its top is in tension. The section is drawn to scale.</p></div>
+      <div class="q"><p><b>Q:</b> From 50 by 100 mm, which lowers the stress more: doubling the width or doubling the depth? Try both.</p></div>
+      <div class="frag a"><p>Doubling the depth: 24 MPa, against 48 MPa for doubling the width. Width enters \(Z = bh^2/6\) once and depth squared.</p></div>
+      <div class="frag q"><p><b>Q:</b> At 50 mm wide, how deep must the bar be to bring the stress down to 100 MPa?</p></div>
+      <div class="frag a"><p>\(h = \sqrt{6M/(b\,\sigma)} = \sqrt{6(8 \times 10^{6})/(50 \times 100)} = 98\ \text{mm}\). The slider's 100 mm gives 96 MPa.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 11 -->
+<!-- 7 -->
 <section class="slide" data-menu="A ruler at your desk">
   <h2>Q: Bend a ruler flat, then on edge, with the same push. How much lower is the stress on edge?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l5-deck-ruler-step1.png" alt="The cross-section of a 30 by 3 millimeter ruler, flat and on edge, bending about a horizontal axis in both, with the 30 millimeter width and 3 millimeter thickness marked">
+        <img src="../../../assets/figures/l5-deck-ruler-step1.png" alt="The cross section of a 30 by 3 millimeter ruler, flat and on edge, bending about a horizontal axis in both, with the 30 millimeter width and 3 millimeter thickness marked">
         <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-ruler-step2.png" alt="Flat, Z is 45 cubic millimeters; on edge, 450">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="card"><p>Try it with a plastic ruler at your desk: hold the ends and bend it flat, then turn it on edge and push the same way. A 30 cm ruler is about 30 mm wide and 3 mm thick; measure yours.</p></div>
+      <div class="card"><p>Try it with a plastic ruler: hold the ends and bend it flat, then turn it on edge and push the same way. A 30 cm ruler is about 30 mm wide and 3 mm thick; measure yours.</p></div>
       <div class="q"><p><b>Q:</b> For the same bending moment, how many times lower is the peak stress on edge? Estimate before advancing.</p></div>
-      <div class="frag a" data-step="1"><p>Ten times. \(Z = bh^2/6\): flat, \(30(3)^2/6 = 45\ \text{mm}^3\); on edge, \(3(30)^2/6 = 450\ \text{mm}^3\).</p></div>
-      <div class="frag card" data-step="2"><p>\(I = bh^3/12\) grows more, by \((30/3)^2 = 100\), which is why the ruler hardly bends on edge. Push hard and it kinks sideways instead: the sidewise buckling that Section 3-10 assumes away.</p></div>
+      <div class="frag a" data-step="1"><p>Ten times. Flat, \(Z = 30(3)^2/6 = 45\ \text{mm}^3\); on edge, \(Z = 3(30)^2/6 = 450\ \text{mm}^3\).</p></div>
+      <div class="frag card" data-step="2"><p>\(I = bh^3/12\) grows by \((30/3)^2 = 100\), which is why the ruler hardly bends on edge. Push hard and it kinks sideways instead: the sidewise buckling that the bending formula assumes away.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 12 -->
-<section class="slide" data-menu="Everyday example: a springboard">
-  <h2>A springboard needs its depth over the fulcrum, where its bending moment peaks</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l5-deck-board-step1.png" alt="A springboard 4.9 meters long: a hinge at the back, a fulcrum 1.6 meters along, and the diver's weight F at the tip 3.3 meters past the fulcrum, above empty moment axes">
-        <img class="frag" data-step="1" src="../../../assets/figures/l5-deck-board-step2.png" alt="The moment diagram: zero at the hinge, minus 2.27 kilonewton meters over the fulcrum, zero at the tip">
-        <img class="frag" data-step="2" src="../../../assets/figures/l5-deck-board-step3.png" alt="The board drawn with the depth that keeps the peak stress the same everywhere: deepest over the fulcrum, thin toward both ends">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="q"><p><b>Q:</b> A 70 kg diver stands at the tip. Where along the board does it need the most depth?</p></div>
-      <div class="frag a" data-step="1"><p>Over the fulcrum: \(M = -(687\ \text{N})(3.3\ \text{m}) = -2.27\ \text{kN}\cdot\text{m}\), falling to zero at the tip and at the hinge. It hogs there, so the top of the board is in tension.</p></div>
-      <div class="frag eqblock" data-step="2">
-        <p class="lead">For the same \(\sigma_{\max}\) everywhere, \(Z = bh^2/6\) must follow \(|M|\):</p>
-        <div class="eq small">\(h \propto \sqrt{|M|}\)</div>
-        <p class="gloss">With a constant width \(b\), halfway from the tip to the fulcrum the board needs only \(\sqrt{0.5} = 0.71\) of the depth over the fulcrum. A bounce scales every moment by the same factor, so the shape stays the same.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 13 -->
-<section class="slide" data-menu="Case study: a tanker's hull">
-  <h2>Q: A tanker's hull is a beam. Tied up in calm water, which part of it was in tension?</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The tanker Schenectady at its fitting-out pier, cracked through the deck and down the sides just aft of its bridge, its bow and stern settled lower than the middle</div></div>
-      <p class="credit">Photo: United States government, <a href="https://commons.wikimedia.org/wiki/File:TankerSchenectady.jpg">TankerSchenectady.jpg</a>, public domain, Wikimedia Commons. Deck stress: Navy Board of Investigation, <a href="https://archive.org/details/DTIC_AD0636332">Design and Methods of Construction of Welded Steel Merchant Vessels</a>, 1946, Figure 1.29.</p>
-    </div>
-    <div class="col narrow">
-      <div class="card"><p>The T2 tanker <i>Schenectady</i>, new, at its fitting-out pier in Portland, Oregon, on January 16, 1943. The hull was hogging: bending with its middle up and its ends down.</p></div>
-      <div class="q"><p><b>Q:</b> Deck or bottom: which was in tension?</p></div>
-      <div class="frag a"><p>The deck. Hogging is a negative \(M\), so the fibers above the neutral axis stretch, and the deck is the fiber farthest above it. The Board of Investigation computed 9,900 psi (68 MPa) of tension in the deck. The hull cracked across the deck and down both sides.</p>
-        <img class="hullfig" src="../../../assets/figures/l5-deck-hull.png" alt="The hull drawn as a hogging beam: the deck in tension, the bottom in compression"></div>
-      <p class="frag mini">Why 68 MPa broke new steel is Lecture 18, on Wednesday, October 14.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 14 -->
-<section class="slide" data-menu="Where a strip breaks">
-  <h2>A strip breaks where its moment peaks, on the face in tension, not necessarily under the load</h2>
+<!-- 8 -->
+<section class="slide" data-menu="Which section is critical">
+  <h2>A part breaks at the section where \(M/Z\) peaks, on the face in tension, not necessarily under the load</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -452,48 +312,125 @@ a{color:inherit}
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Clamp one end of a strip and push down on its free tip. Where does it break?</p></div>
       <div class="frag a" data-step="2"><p>At the clamp, on the top face. The moment is largest there, \(Fl\), and a cantilever pushed down at its tip hogs, so the top is in tension.</p></div>
-      <div class="frag card" data-step="2"><p>Find the section where \(|M|\) peaks, then the fiber farthest from the neutral axis on the tension side.</p></div>
-      <div class="frag card violet" data-step="3"><p>In class on Wednesday, September 16 and Friday, September 18, the <a href="https://me-en-372.github.io/me-en-372-student-template/beam-bending-kit/">configurable beam-bending kit</a> (Activity 1.1) loads a plastic ruler as a beam.</p></div>
+      <div class="frag card" data-step="3"><p>These strips have one section all along, so the critical section is where \(|M|\) peaks. A machine part changes section: a step, a boss, a hole. Then compare \(M/Z\) on each side of every change.</p></div>
+      <div class="frag card violet" data-step="3"><p>On the critical section, the critical point is the farthest fiber. The material decides which face matters: steel is about as strong in compression as in tension; gray cast iron is much weaker in tension.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 15 -->
+<!-- 9 -->
+<section class="slide" data-menu="The pump handle worked">
+  <h2>Flange on top, the critical point is the flange face where the T meets the boss: <span style="white-space:nowrap">\(n = 5.9\)</span></h2>
+  <div class="body">
+    <div class="col">
+      <div class="media-card plain" style="flex:0 0 165px"><img class="media" src="../../../assets/figures/l5-ex1-section.png"
+        alt="The T-section with its centroid 10.86 mm below the flange face, and the bending stress across the depth for the hogging moment: 23.6 MPa tension at the flange face and 45.9 MPa compression at the stem tip, beside the same section turned over"></div>
+      <div style="display:flex;gap:22px;flex:1;min-height:0">
+        <div class="col">
+          <div class="card"><p>The T: a flange 32 by 8 mm on a stem 8 by 24 mm. It starts at the end of the cast boss, 560 mm from the hand's 150 N push.</p></div>
+          <div class="eqblock">
+            <div class="eq small">\(M = -(150)(560) = -84\,000\ \text{N}\cdot\text{mm}\)</div>
+            <p class="gloss">\(M\) is larger at the fulcrum, but the boss there is far larger than the T. \(M &lt; 0\): the top is in tension.</p>
+          </div>
+          <div class="frag eqblock" data-step="1">
+            <div class="eq small">\(\bar{y} = \dfrac{256(4) + 192(20)}{448} = 10.86\ \text{mm}, \quad I = 38\,670\ \text{mm}^4\)</div>
+            <p class="gloss">\(\bar{y}\): centroid, down from the flange face. \(I\) by the parallel-axis theorem, rectangle by rectangle.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="frag eqblock" data-step="2">
+            <div class="eq small">\(\sigma_{\text{flange}} = 84\,000(10.86)/38\,670 = 23.6\ \text{MPa}\)</div>
+            <div class="eq small">\(\sigma_{\text{stem}} = 84\,000(21.14)/38\,670 = 45.9\ \text{MPa}\)</div>
+          </div>
+          <div class="frag a" data-step="3"><p>Flange on top, the flange face pulls: \(n = 140/23.6 = 5.9\); the stem tip pushes: \(n = 560/45.9 = 12\). Turned over, the stem tip pulls: \(n = 140/45.9 = 3.0\).</p></div>
+          <div class="frag q" data-step="4"><p><b>Q:</b> The T meets the boss at an abrupt change of section, so 23.6 MPa is a nominal stress. Why is no \(K_t\) applied to it?</p></div>
+          <div class="frag a" data-step="5"><p>Gray cast iron's graphite flakes already act as notches in its tensile test, so the 140 MPa includes their effect. <span class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4">Shigley Section 5-2, p. 257</a></span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="A hand-truck axle">
+  <h2>Q: The moment in a hand-truck axle peaks between the frame brackets. Is that where its stress peaks?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l5-ex2-hand-truck-axle.png" alt="CAD model of a hand truck's axle assembly: two wheels on a stepped steel axle, with the frame's two axle brackets bearing on the axle inboard of the wheels">
+        <img class="frag" data-step="1" src="../../../assets/figures/l5-ex2-axle-stress.png" alt="Bending moment along the axle, rising from zero at each wheel to 108 N m at the brackets and constant between them; below it the bending stress M/Z, which rises to 126.8 MPa at each step on the 15 mm diameter, drops where the diameter grows to 22 mm, and reaches 103.3 MPa between the brackets">
+      </div></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Each wheel pushes up 1.2 kN. The brackets sit 90 mm inboard of the wheel centers. The axle is 22 mm across between two steps and 15 mm through each hub; each step is 35 mm from a wheel center.</p></div>
+      <div class="q"><p><b>Q:</b> Between the brackets, or at a step? Decide before advancing.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma = \dfrac{M}{Z} = \dfrac{32M}{\pi d^3}\)</div>
+        <div class="eq small">\(\sigma_{\text{mid}} = 32(108\,000)/[\pi (22)^3] = 103.3\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_{\text{step}} = 32(42\,000)/[\pi (15)^3] = 126.8\ \text{MPa}\)</div>
+        <p class="gloss">\(M = 1.2(90) = 108\ \text{N}\cdot\text{m}\) between the brackets and \(1.2(35) = 42\ \text{N}\cdot\text{m}\) at a step, in N·mm above.</p>
+      </div>
+      <div class="frag a" data-step="2"><p>At each step, on the bottom fiber of the 15 mm end. The moment there is 39 percent of the peak, but \(Z\) goes with \(d^3\), and \((22/15)^3 = 3.2\). The 126.8 MPa is nominal: the step's fillet raises the local peak above it, which is L7.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Case: a tanker's hull">
+  <h2>Q: A tanker's hull is a beam. Tied up in calm water, which part of it was in tension?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: The tanker Schenectady at its fitting-out pier, cracked through the deck and down the sides just aft of its bridge, its bow and stern settled lower than the middle</div></div>
+      <p class="credit">Photo: United States government, <a href="https://commons.wikimedia.org/wiki/File:TankerSchenectady.jpg">TankerSchenectady.jpg</a>, public domain, Wikimedia Commons. Deck stress: Navy Board of Investigation, <a href="https://archive.org/details/DTIC_AD0636332">Design and Methods of Construction of Welded Steel Merchant Vessels</a>, 1946, Figure 1.29.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The T2 tanker <i>Schenectady</i>, new, at its fitting-out pier in Portland, Oregon, in 1943. The hull was hogging: bending with its middle up and its ends down.</p></div>
+      <div class="q"><p><b>Q:</b> Deck or bottom: which was in tension?</p></div>
+      <div class="frag a"><p>The deck. Hogging is a negative \(M\), so the fibers above the neutral axis stretch, and the deck is the fiber farthest above it. The Board of Investigation computed 9,900 psi (68 MPa) of tension in the deck. The hull cracked across the deck and down both sides.</p>
+        <img class="hullfig" src="../../../assets/figures/l5-deck-hull.png" alt="The hull drawn as a hogging beam: the deck in tension, the bottom in compression"></div>
+      <p class="frag mini">Why 68 MPa broke new steel comes up in Week 7, with brittle failure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
 <section class="slide" data-menu="Shigley reading">
   <h2>Shigley Section 3-10 holds the bending formula, its assumptions and two worked examples</h2>
   <div class="body">
     <div class="col">
-      <div class="card blue reading"><b>Normal stresses for beams in bending</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, pp. 114 to 118</a>: the assumptions, Eqs. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/18[data-uuid-da513cc59863478bbbad737d7997e316]/2[data-uuid-0f1bd71849da4bbe8e09d9d2065bb0c3]/2[data-uuid-d15a75735f144b96be45e8d748bfa271]/2/2/4[data-uuid-4fd0dca44c4a42d5b626d05cf4d834e9]">(3-27)</a>, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/22[data-uuid-b393023c3f4c403ab8bf45dbe8b8054c]/2[data-uuid-d06c3cd50f0242f48c58d98c1b1e8a8e]/2[data-uuid-db12ebba3cac4c628fe93dd676c9eecc]/2/2/4[data-uuid-2bb88b48e4a445708e56ea7b980547e1]">(3-28)</a>, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/26[data-uuid-db43db164ee842bf8024f094f962d7b6]/2[data-uuid-3f958176cf2d48bfbaad89f0b633f9e6]/2[data-uuid-6cc78b24a1bc4950a3da0f230cfa6c38]/2/2/4[data-uuid-71bd5174bbce400485cc0349db2d666c]">(3-29a)</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/36[data-uuid-c48a70972277491fb38128ba1fc0b3dd]/2[data-uuid-e5ec7187db2047cb863687fcbcecce8b]/2[data-uuid-2b9c433bb87c4c03b409d433a2d0afbc]/2/2/4[data-uuid-408db42042284f2f8856ed726deb2900]">(3-29b)</a>, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/28[data-uuid-2e03b7ce21b8452da29ad7847b3fa62d]/4/2[data-uuid-8ceabc0f1f054df992254166aa893e40]/4/1:21[cco%2Crdi]">Figure 3-18, p. 114</a>, the bending stresses drawn zero at the axis and largest at the surfaces.</div>
-      <div class="card violet reading"><b>Worked examples</b><br>
+      <div class="card blue reading"><b>Required: normal stresses for beams in bending</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, pp. 114 to 118</a>: the assumptions, the bending stress and the section modulus, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/28[data-uuid-2e03b7ce21b8452da29ad7847b3fa62d]/4/2[data-uuid-8ceabc0f1f054df992254166aa893e40]/4/1:21[cco%2Crdi]">Figure 3-18, p. 114</a>, the bending stress drawn zero at the neutral axis and largest at the surfaces.</div>
+      <div class="card violet reading"><b>Optional: worked examples</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/42[data-uuid-bc96f85f165e4767aae599bcf7b98691]/2[data-uuid-84603d68c9354afaa27c4b5aa8fc0b39]/1:9[e%203%2C%E2%80%937]">Example 3-7, p. 115</a>, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/44[data-uuid-4354706c12a7446a9202e2f9fef3caa5]/16[data-uuid-47e954709ee34be58e12560b34000c30]/2[data-uuid-82cf05c33c67470d99b5a5bae1c85b01]/1:9[e%203%2C%E2%80%938]">Example 3-8, p. 117</a>.</div>
-      <div class="card amber reading"><b>Hooke's law and curvature</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/136[data-uuid-05073590fdd842b5a7d846d6b4a0245b]!/4">Section 3-8, p. 112</a>, elastic strain; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4">Section 4-3, p. 182</a>, \(1/\rho = M/EI\).</div>
-      <div class="card reading"><b>In class on Wednesday, September 16 and Friday, September 18</b><br>
-        The configurable beam-bending kit (Activity 1.1), with a plastic ruler as the beam. Lecture 6, on Wednesday, September 16, takes up transverse shear stress, largest at the neutral axis, where the bending stress is zero (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>).</div>
+      <div class="card amber reading"><b>Optional: strain and curvature</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/136[data-uuid-05073590fdd842b5a7d846d6b4a0245b]!/4">Section 3-8, p. 112</a>, elastic strain; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/170[data-uuid-198ceb5bd3284d31a87875efe20c860a]!/4">Section 4-3, p. 182</a>, deflection due to bending, where \(1/\rho = M/EI\) returns in Week 5.</div>
+      <div class="card reading"><b>Next: L6</b><br>
+        Transverse shear stress, largest at the neutral axis, where the bending stress is zero (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>).</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
 </section>
 
-<!-- 16 -->
+<!-- 13 -->
 <section class="slide title-slide" data-menu="Summary">
-  <h1>Bending stress runs linearly across the depth, from zero at the neutral axis to its peak at the outer fibers</h1>
+  <h1>Find the section where \(M/Z\) peaks, then the farthest fiber on the side that fails first</h1>
   <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
     <div class="card blue" style="flex:1">
       <div class="eq">\(\sigma_x = -\dfrac{My}{I}\)</div>
-      <p class="mini">\(M\): bending moment, sagging positive. \(y\): distance from the neutral axis, which runs through the centroid, positive up.</p>
+      <p class="mini">Bending stress at height \(y\) from the neutral axis, which runs through the centroid. For a straight part of one linear elastic material, loaded in a plane of symmetry of its section. Shigley Section 3-10.</p>
     </div>
-    <div class="card violet" style="flex:1">
-      <div class="eq">\(I = \displaystyle\int y^2\,dA\)</div>
-      <p class="mini">Second-area moment about the neutral axis. Rectangle: \(bh^3/12\).</p>
-    </div>
-    <div class="card green" style="flex:1.1">
+    <div class="card green" style="flex:1">
       <div class="eq">\(\sigma_{\max} = \dfrac{Mc}{I} = \dfrac{M}{Z}\)</div>
-      <p class="mini">\(c\): distance to the outermost fiber. \(Z = I/c\): section modulus; rectangle \(bh^2/6\).</p>
+      <p class="mini">The largest stress on a section, at distance \(c\). \(Z = I/c\): rectangle \(bh^2/6\), solid round \(\pi d^3/32\). Compare \(M/Z\) along a part whose section changes; check both faces of an unsymmetric section.</p>
+    </div>
+    <div class="card violet" style="flex:1.1">
+      <div class="eq" style="font-size:21px">\(\bar{y} = \dfrac{\sum A_i y_i}{\sum A_i}\)</div>
+      <div class="eq" style="font-size:21px">\(I = \sum\left(I_i + A_i\,\Delta y_i^2\right)\)</div>
+      <p class="mini">Centroid and second moment of a section built from rectangles. \(\Delta y_i\): from each piece's centroid to the centroid of the whole section.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 3 check-in, read this before Monday, September 14 at noon.</p>
+  <p class="sub" style="font-size:18px">\(M\) positive when it sags the part; \(y\) positive up; tension positive. A material weaker in tension puts its farthest fiber on the compression side.</p>
 </section>
 
 <div id="prog"></div>
