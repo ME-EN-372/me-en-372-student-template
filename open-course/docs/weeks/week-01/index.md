@@ -57,10 +57,10 @@ Symbols and sign conventions for the whole course are on the
 ## Lab
 
 - [Lab 1: FEA onboarding](lab-1.md): the finite element analysis (FEA)
-  software, your team, your course
-  repository and a first finite element model. Clicks are in the
+  software, your team, your course repository and a first finite element
+  model. Clicks are in the
   [step-by-step tutorial](../../lab-01-fea-onboarding/index.html).
-  [Key](lab-1-key.md). [Example submission](lab-1-model-writeup.md).
+  [Key](lab-1-key.md).
 
 ## Getting set up
 
