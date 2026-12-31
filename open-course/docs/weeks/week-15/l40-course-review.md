@@ -71,7 +71,7 @@ first step toward a professional engineering license in the United States,
 covers mechanics of materials and machine design among its topics; its
 current specification is on [ncees.org](https://ncees.org/exams/fe-exam/).
 The machine-design topics this course did not teach are mostly elements:
-springs, bearings and gears.
+springs, gears, and bearings beyond the rating life above.
 
 ## Example 1: a closet rod that sags
 
