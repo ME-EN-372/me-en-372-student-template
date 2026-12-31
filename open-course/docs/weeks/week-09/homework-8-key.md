@@ -23,7 +23,7 @@ it can repeat indefinitely is about **303 N**.
   It peaks at the neutral axis, where the bending stress is zero.
 - $S_e$ as given: "$S_e = 243$ MPa including every Marin factor, with the size
   factor of a round that does not rotate."
-- Goodman: "Use the modified Goodman line for fatigue throughout."
+- Goodman: "Use the modified Goodman line for fatigue throughout".
 
 **Solution.**
 
@@ -88,7 +88,7 @@ $n_f = 1.44$; the shoulder has $n_f = 1.89$.
   and the groove's "based on the 24 mm diameter".
 - $S_e$ as given for each diameter: "$S_e = 213$ MPa at 20 mm and
   $S_e = 209$ MPa at 24 mm."
-- Groove factors as given: "take $K_f = 5.0$ and $K_{fs} = 3.0$."
+- Groove factors as given: "take $K_f = 5.0$ and $K_{fs} = 3.0$".
 
 **Solution.**
 
@@ -148,7 +148,7 @@ give $n_f = 1.16 < 1.5$, and 25 mm gives $n_f = 1.68$.
   in phase with the bending."
 - The moment at the fillet comes from the overhung force alone: the fillet is
   "between the pulley seat and the drive-side bearing, 40 mm from the plane
-  of the radial force."
+  of the radial force".
 - Stresses on $d$: "with the stresses based on the smaller diameter $d$."
   Fillet factors as given: "For the fillet take $K_f = 1.55$ and
   $K_{fs} = 1.30$."
@@ -157,7 +157,7 @@ give $n_f = 1.16 < 1.5$, and 25 mm gives $n_f = 1.68$.
   torsion carried by von Mises); $k_d = 1$, $k_e$ for 99 percent and no
   others, from "at 99 percent reliability and room temperature, with no other
   Marin effects."
-- Goodman: "Use the modified Goodman line for fatigue throughout."
+- Goodman: "Use the modified Goodman line for fatigue throughout".
 
 **Solution.**
 
@@ -222,7 +222,7 @@ three stress levels on the S-N line (figure below).
 - Local stresses: "converted to local stress with $K_f$ included", so the
   stresses go straight onto the S-N line of the part.
 - Goodman for the midrange stress: "Use the modified Goodman line for
-  fatigue throughout."
+  fatigue throughout".
 - Below $S_e$, no damage: "A cycle whose equivalent fully reversed stress is
   below $S_e$ does no damage."
 - The block repeats: "Every weekend repeats the same mix."
