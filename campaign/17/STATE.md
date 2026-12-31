@@ -226,33 +226,35 @@ finished and checked.
     #20); L15's ruler widget script is dead code; Week 5 wrote its own
     number reader (engine now reads "2.44e-9", 267c71b).
 
-## Next (leg 2, in order)
+## Next (leg 3, in order; rewritten at the end of leg 2)
 
-1. First hour, with the app token (`gh` default): push the branch; then
-   publish the finished parts. `git checkout -B campaign-17/part-1
-   claude/issue-17-20261231-1303 && git rm -rq campaign/17 && git commit -m
-   "..." && git push -f origin campaign-17/part-1`, rerun the checks listed
-   above on that tree, `gh pr create --base open-course --head
-   campaign-17/part-1 --body-file <copy of campaign/17/drafts/part-1-pr-body.md>`
-   (copy it out before the `git rm`; update it if more has landed), merge it
-   (squash), watch the Pages run (`gh run list
-   --workflow pages.yml`), open the live Week 2 L3 deck, then merge
-   `origin/open-course` back into the campaign branch so #18's diff shrinks.
-   (`campaign-17/part-1` from leg 1 is stale; recreate it as above.)
-2. Read #17 and #16 (cold-read summary) for new comments.
-3. As each run's PR is marked ready (or its run ends, about 19:05 UTC Dec
-   31): read it fully, build it, run every check, settle the cold read's
-   findings and the link findings above, then merge (first hour of a leg,
-   so the site rebuilds). After #21 and #24 merge, remove the matching lines
-   from `tools/known-broken-links.txt` (the link check warns on unused ones).
-4. After a week merges, apply its staged pieces patch (if any), rerun its
-   checks and tests. Clips (Part 4), after #19 and #27 merge: Week 1 L2's
-   slide "Chalk pulled apart breaks flat across; chalk twisted breaks on a
-   45 degree spiral" shows a withheld-clip box crediting our own
-   youtu.be/6IcgO29wcUk: embed it there (question first). Week 7 L17's
-   slide "Q: Twist a stick of chalk and a room-temperature Tootsie Roll
-   until each fails. Where does each one break?" is the place for both the
-   chalk and the taffy (youtu.be/JV3UbXFfEoI) clips.
-5. After #25 merges or its run ends: move the three drafts into
-   `docs/instructors/` with `ledger/instructors.csv` rows and nav entries;
-   assistant-options no longer mentions MathJax (checked in leg 1).
+Credentials: the app token (`gh` default, and the token in the remote URL)
+works for a leg's first 60 minutes only, and only it can open a pull
+request or start the Pages workflow (a push or merge made with it rebuilds
+the site). After that use `GH_TOKEN=$GH_JOB_TOKEN gh ...` and
+`/home/runner/tools17/push.sh`-style pushes
+(`git push https://x-access-token:$GH_JOB_TOKEN@github.com/ME-EN-372/me-en-372-student-template.git <refspec>`).
+Merges made with the job token do not rebuild the site until the next
+app-token push.
+
+1. First hour: read #17 and every run PR for news. Check which runs ended
+   (`gh run list --status in_progress`). For each run PR, diff its head
+   against the SHA its merge review read (table below) and settle the open
+   findings; merge the ready ones with a MERGE COMMIT (not squash), oldest
+   first, rerunning the merged-tree checks between merges if a later PR
+   touches the same files. Merging within the first hour rebuilds the site.
+2. After a week's run PR merges, merge its piece branch and clip branch into
+   `campaign-17/part-3` (PR #30, a draft opened in leg 2 as the vehicle):
+   `git merge origin/campaign-17/pieces-weeks-...` (they contain the run's
+   commits, so after a merge-commit merge of the run PR they merge cleanly
+   except for later edits to the same lines: check_weekNN.py's last lines and
+   ledger rows). Rerun check_weekNN.py, test_weekNN_pieces.py, the checker
+   and the full build; then merge #30 (app token if still in the first
+   hour) and open the next vehicle PR while the app token works.
+3. Labs 10 and 14 (#24, restarted run): review and merge when marked ready.
+4. Then delete the known-broken-links.txt lines that match nothing (the
+   build warns), rerun count_course.py and update paper.md (13 mismatches
+   in the combined tree at 15:35, including facts re-homed by #22 and #24),
+   and start the whole-course read as a student (Weeks 1 to 15 in order,
+   then labs, project, exams): contradictions, repeated text, uneven
+   notation, dead links, every homework and lab key linked.
