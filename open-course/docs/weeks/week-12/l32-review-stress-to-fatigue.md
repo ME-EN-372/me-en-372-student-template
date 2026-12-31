@@ -260,17 +260,17 @@ blocks will it last?
 
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
-| Stresses on a shaft's surface, [§3-10][S3-10], [§3-12][S3-12] | $\sigma = \dfrac{F}{A} \pm \dfrac{32M}{\pi d^3}$, $\tau = \dfrac{16T}{\pi d^3}$ | the stress element at the worst point | solid round section; nominal stresses |
-| Mohr's circle, [§3-6][S3-6] | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$, $\sigma_A, \sigma_B = C \pm R$ | in-plane principal stresses | plane stress |
-| Largest shear stress, [§3-7][S3-7] | $\tau_{max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | the largest of the three circles | principal stresses ordered, the free surface's zero included |
-| Distortion energy, [§5-5][S5-5] | $\sigma' = \sqrt{\sigma_x^2 + 3\tau_{xy}^2}$, $n = S_y/\sigma'$ | static factor of safety | ductile material; $\sigma_y = 0$ |
-| Maximum shear stress, [§5-4][S5-4] | $n = \dfrac{S_y}{\sigma_1 - \sigma_3}$ | a slightly conservative static factor | ductile material |
-| Notch sensitivity, [§6-10][S6-10] | $q = \dfrac{1}{1 + \sqrt{a}/\sqrt{r}}$, $K_f = 1 + q(K_t - 1)$ | the fatigue stress-concentration factor | steels; $\sqrt{a}$ from $S_{ut}$ in kpsi, $r$ in inches |
-| Endurance limit, [§6-8][S6-8], [§6-9][S6-9] | $S_e = k_a k_b k_c k_d k_e k_f\, S_e'$, $S_e' = 0.5S_{ut}$, $k_a = aS_{ut}^{\,b}$, $k_b = (d/7.62)^{-0.107}$ | the part's endurance limit | steel with $S_{ut} \le 1400$ MPa; $k_b$ for rotating round parts, $d$ in mm |
-| Von Mises fluctuating stresses, [§6-16][S6-16] | $\sigma_a' = \sqrt{(K_f\sigma_a)^2 + 3(K_{fs}\tau_a)^2}$, and $\sigma_m'$ the same with midrange parts | combined bending and torsion in fatigue | $k_c = 1$ with these |
+| Stresses on a shaft's surface, [§3-10, p. 114][S3-10], [§3-12, p. 126][S3-12] | $\sigma = \dfrac{F}{A} \pm \dfrac{32M}{\pi d^3}$, $\tau = \dfrac{16T}{\pi d^3}$ | the stress element at the worst point | solid round section; nominal stresses |
+| Mohr's circle, [§3-6, p. 102][S3-6] | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$, $\sigma_A, \sigma_B = C \pm R$ | in-plane principal stresses | plane stress |
+| Largest shear stress, [§3-7, p. 109][S3-7] | $\tau_{max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | the largest of the three circles | principal stresses ordered, the free surface's zero included |
+| Distortion energy, [§5-5, p. 261][S5-5] | $\sigma' = \sqrt{\sigma_x^2 + 3\tau_{xy}^2}$, $n = S_y/\sigma'$ | static factor of safety | ductile material; $\sigma_y = 0$ |
+| Maximum shear stress, [§5-4, p. 259][S5-4] | $n = \dfrac{S_y}{\sigma_1 - \sigma_3}$ | a slightly conservative static factor | ductile material |
+| Notch sensitivity, [§6-10, p. 332][S6-10] | $q = \dfrac{1}{1 + \sqrt{a}/\sqrt{r}}$, $K_f = 1 + q(K_t - 1)$ | the fatigue stress-concentration factor | steels; $\sqrt{a}$ from $S_{ut}$ in kpsi, $r$ in inches |
+| Endurance limit, [§6-8, p. 316][S6-8], [§6-9, p. 321][S6-9] | $S_e = k_a k_b k_c k_d k_e k_f\, S_e'$, $S_e' = 0.5S_{ut}$, $k_a = aS_{ut}^{\,b}$, $k_b = (d/7.62)^{-0.107}$ | the part's endurance limit | steel with $S_{ut} \le 1400$ MPa; $k_b$ for rotating round parts, $d$ in mm |
+| Von Mises fluctuating stresses, [§6-16, p. 359][S6-16] | $\sigma_a' = \sqrt{(K_f\sigma_a)^2 + 3(K_{fs}\tau_a)^2}$, and $\sigma_m'$ the same with midrange parts | combined bending and torsion in fatigue | $k_c = 1$ with these |
 | Modified Goodman, [§6-13, p. 345][S6-13] | $\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}$ | fatigue factor of safety | infinite life; $\sigma_m' \ge 0$ |
 | First-cycle yield, [§7-4, p. 392][S7-4] | $n_y = S_y/\sigma'_{max}$, $\sigma'_{max} = \sqrt{[K_f(\sigma_m + \sigma_a)]^2 + 3[K_{fs}(\tau_m + \tau_a)]^2}$ | yielding on the first cycle | ductile shaft |
-| Miner's rule, [§6-17][S6-17] | $D = \sum \dfrac{n_i}{N_i}$ | life under blocks of different amplitude | failure predicted at $D = 1$; cycles below $S_e$ add nothing |
+| Miner's rule, [§6-17, p. 363][S6-17] | $D = \sum \dfrac{n_i}{N_i}$ | life under blocks of different amplitude | failure predicted at $D = 1$; cycles below $S_e$ add nothing |
 
 Symbols: $F$ axial force (N), $A$ area (mm²), $M$ bending moment (N mm), $T$
 torque (N mm), $d$ diameter (mm), $\sigma_x$ and $\tau_{xy}$ stresses on the

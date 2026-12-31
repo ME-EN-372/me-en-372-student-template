@@ -89,7 +89,7 @@ $K$ is the torque coefficient (a capital $K$; a lowercase $k$ with a
 subscript is a stiffness on the [notation page](../../course/notation.md)).
 It lumps the thread friction, the friction under the nut and the thread
 geometry into one number. It depends on the plating and the lubrication of
-the threads and the nut face; Shigley Table 8-15, in [§8-8][S8-8], lists it
+the threads and the nut face; Shigley Table 8-15, in [§8-8, p. 461][S8-8], lists it
 for common conditions, and 0.20 is used when nothing else is known.
 
 **Choosing the preload** ([§8-9, p. 464][S8-9]), with $A_t$ the
@@ -225,7 +225,7 @@ load and not closer to 100 percent?
 | Self-locking | $\pi f d_m > l$ | does the screw hold its load when let go | static load, no vibration |
 | Bolt torque | $T = K F_i d$ | wrench setting for a preload | $K$ for the actual thread condition |
 | Proof load | $F_p = A_t S_p$ | the largest tension with no permanent set | $A_t$ from Table 8-1, $S_p$ from Table 8-11 |
-| Preload target | $F_i = 0.75 F_p$ (reused), $0.90 F_p$ (permanent) | choosing the preload | Shigley's recommendation, [§8-9][S8-9] |
+| Preload target | $F_i = 0.75 F_p$ (reused), $0.90 F_p$ (permanent) | choosing the preload | Shigley's recommendation, [§8-9, p. 464][S8-9] |
 
 Symbols: $d$ major diameter, $p$ pitch, $l$ lead, $d_m$ mean diameter,
 $\lambda$ lead angle, $F$ axial load, $f$ and $f_c$ thread and collar

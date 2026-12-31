@@ -51,7 +51,7 @@ $$
 r_n = \frac{1}{2}\left(r_c + \sqrt{r_c^2 - \frac{d^2}{4}}\right)
 $$
 
-Shigley's Table 3-4, in [§3-18][S3-18], gives $r_n$ for other sections.
+Shigley's Table 3-4, in [§3-18, p. 146][S3-18], gives $r_n$ for other sections.
 
 **Offset of the neutral axis** from the centroid, and the distances from it
 to the two fibers:

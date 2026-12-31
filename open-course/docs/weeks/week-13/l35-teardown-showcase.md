@@ -231,12 +231,12 @@ lives compare?
 
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
-| Lewis bending stress, [§14-1][S14-1] | $\sigma = \dfrac{K_v W^t}{F m Y}$ | the bending stress at a gear tooth's root | spur teeth; the whole load at the tip of one tooth; metric module |
+| Lewis bending stress, [§14-1, p. 758][S14-1] | $\sigma = \dfrac{K_v W^t}{F m Y}$ | the bending stress at a gear tooth's root | spur teeth; the whole load at the tip of one tooth; metric module |
 | Transmitted load | $W^t = \dfrac{2T}{d}$, $d = mN$ | the tooth load from the torque | $W^t$ at the pitch circle |
 | Velocity factor, cut or milled teeth | $K_v = \dfrac{6.1 + V}{6.1}$ | the dynamic allowance in the Lewis stress | $V = \pi d n/60$ in m/s |
-| Peak stress at a notch, [§3-13][S3-13] | $\sigma_{max} = K_t \sigma_0$ | ranking notches | linear elastic; $\sigma_0$ at the root diameter |
+| Peak stress at a notch, [§3-13, p. 136][S3-13] | $\sigma_{max} = K_t \sigma_0$ | ranking notches | linear elastic; $\sigma_0$ at the root diameter |
 | Bending and torsion of a round shaft | $\sigma_0 = \dfrac{32M}{\pi d^3}$, $\tau_0 = \dfrac{16T}{\pi d^3}$ | nominal stresses at a section | solid round section |
-| Bearing lives, [§11-3][S11-3] | $\dfrac{L_A}{L_B} = \left(\dfrac{R_B}{R_A}\right)^3$ | comparing two lives | two identical ball bearings at the same reliability; the exponent is 10/3 for roller bearings |
+| Bearing lives, [§11-3, p. 594][S11-3] | $\dfrac{L_A}{L_B} = \left(\dfrac{R_B}{R_A}\right)^3$ | comparing two lives | two identical ball bearings at the same reliability; the exponent is 10/3 for roller bearings |
 
 Symbols: $W^t$ transmitted load (N), $T$ torque (N m), $d$ pitch or shaft
 diameter (mm), $N$ number of teeth, $m$ module (mm), $F$ face width (mm),
