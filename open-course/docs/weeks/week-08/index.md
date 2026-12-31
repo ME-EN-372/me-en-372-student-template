@@ -67,7 +67,7 @@ Symbols for the whole course are on the
 - [Lab 8: Shaft with a keyway](lab-8.md): the stress-concentration factor of
   a keyway from a finite element model, against the chart value. Clicks are in
   the [step-by-step tutorial](../../lab-08-shaft-keyway-kt/index.html).
-  [Key](lab-8-key.md).
+  [Key](lab-8-key.md) and [model writeup](lab-8-model-writeup.md).
 
 <!-- shigley-links -->
 [S6-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/236[data-uuid-193b2aed98154eeea0a8bd7b9498eb22]!/4
