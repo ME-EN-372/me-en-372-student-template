@@ -84,7 +84,7 @@ second way. Example 2 below is written in it.
 ![CAD model of the front of a boat trailer on a slope: a winch on a post at the front, its strap running down to the bow eye of a boat that rests on two sloping bunks](figures/l1-ex1-winch.png)
 
 *The bow of a boat on its trailer, with the bunks sloping 10 degrees and the
-winch strap hooked to the bow eye. CAD model and render:
+winch strap hooked to the bow eye. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l1-ex1-winch.step)).*
 

@@ -39,7 +39,7 @@ applying?
 
 **P-5.** Shigley's recommended preload for a **nonpermanent connection**, one
 you expect to take apart and reuse, is
-*F*<sub>i</sub> = 0.75 *F*<sub>p</sub> ([§8-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4)). For the Grade 8 bolt with dry
+*F*<sub>i</sub> = 0.75 *F*<sub>p</sub> ([§8-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4), p. 464). For the Grade 8 bolt with dry
 threads, what wrench torque (in ft·lb) does that correspond to? This is the
 number a drawing note like "TORQUE TO XX FT-LB" encodes.
 
@@ -47,15 +47,15 @@ number a drawing note like "TORQUE TO XX FT-LB" encodes.
 
 The entire torque-tension chain, strength from the grade marking, area from
 the thread designation, preload from the torque spec, and the friction factor
-in between, is Shigley [§8-6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4) to [§8-10](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/318[data-uuid-b1a25e2ca1ae44ddbcbd8f52dd7f5bbd]!/4/2[data-uuid-31e273ce91b345a8a2d907be05e04a44]/10[data-uuid-d785c4641a4b42048aedc80426bf72a6]/2[data-uuid-f1044231a6fc4e6b95ca545ae43686b8]) compressed into one line of algebra.
+in between, is Shigley [§8-6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4), p. 455 to [§8-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4), p. 464 compressed into one line of algebra.
 Every prediction here takes under a minute, which is exactly why bolted-joint
 specs are done by calculation and *verified* by instrumented tests like
-today's, not the other way around.
+this one, not the other way around.
 
 ## Reading
 
 - Shigley [§8-1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4) to [§8-3](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/304[data-uuid-fceb5f06e1a04d079af2188b30562545]!/4) (thread standards and definitions, where
   *A*<sub>t</sub> comes from).
-- Shigley [§8-6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4) to [§8-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4) (bolt strength, tension joints, preload
+- Shigley [§8-6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4) to [§8-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4) (bolt strength, tension joints, torque, preload
   recommendations).
-- Shigley [§8-10](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/318[data-uuid-b1a25e2ca1ae44ddbcbd8f52dd7f5bbd]!/4/2[data-uuid-31e273ce91b345a8a2d907be05e04a44]/10[data-uuid-d785c4641a4b42048aedc80426bf72a6]/2[data-uuid-f1044231a6fc4e6b95ca545ae43686b8]) and Table 8-15 (torque, tension relation and *K* values).
+- Shigley [§8-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4), p. 461, and its Table 8-15 (the torque-tension relation and *K* values).

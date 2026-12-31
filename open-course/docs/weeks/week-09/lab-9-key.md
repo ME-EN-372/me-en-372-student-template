@@ -22,7 +22,7 @@ worksheet's quality is graded again in P3, so grade it for completeness here.
 ## The decisions: acceptable answers
 
 **The load.** Acceptable: a measurement of the product; a nameplate with the
-conversion shown (a 120 W motor at 1500 rpm gives $T = P/\omega = 0.764$ N m at
+conversion shown (a 120 W motor at 1500 rev/min gives $T = H/\omega = 0.764$ N m at
 rated speed, and a stall torque needs its own source or an assumed range); a
 weighed product with a stated multiplier, written as a product, not a sum (a
 4.2 kg mixer lifted by its handle is $4.2 \times 9.81 = 41.2$ N, and with an
@@ -72,7 +72,7 @@ through the cutter's gear at the far end.
 The numbers behind the last row:
 
 1. Torque: $T = FR = (60\ \text{N})(45\ \text{mm}) = 2700\ \text{N mm}$.
-2. Reactions, from moments about each bushing: $R_{\text{near}} = F(a + L)/L = 60(50)/30 = 100$ N and $R_{\text{far}} = Fa/L = 60(20)/30 = 40$ N, where $a$ is the knob offset and $L$ the bushing spacing. They differ by $F$, as they must.
+2. Reactions, from moments about each bushing: $R_{\text{near}} = F(a + l)/l = 60(50)/30 = 100$ N and $R_{\text{far}} = Fa/l = 60(20)/30 = 40$ N, where $a$ is the knob offset and $l$ the bushing spacing. They differ by $F$, as they must.
 3. Bending moment at the near bushing: $M = Fa = 1200$ N mm. At the groove, 4 mm outboard: $M = 60(20 - 4) = 960$ N mm; from the other side of the cut, $40(34) - 100(4) = 960$ N mm.
 4. At the groove root, $d_r = 5.4$ mm: $\sigma = 32M/(\pi d_r^3) = 62.1$ MPa and $\tau = 16T/(\pi d_r^3) = 87.3$ MPa.
 5. Von Mises stress, $\sigma' = \sqrt{\sigma^2 + 3\tau^2} = 164$ MPa. At the bushing face, with $d = 6.0$ mm and the larger moment, the same formula gives $124$ MPa, so the groove governs.

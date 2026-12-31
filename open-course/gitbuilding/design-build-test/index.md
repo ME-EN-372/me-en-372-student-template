@@ -39,22 +39,21 @@ hand calculations, FEA verification, and physical test results.
 - [Understanding the Finite Element Method](https://www.youtube.com/watch?v=GHjopp47vvQ). The Efficient Engineer: if you model before you build.
 
 
-## Relationship to the semester-long competition (Cross-Cutting Activity 2)
+## Relationship to the semester-long competition
 
-This two-session mini competition is the compact sibling of **Cross-Cutting
-Activity 2: Design-Build-Test Competition**. A semester-long team project
+This two-session mini competition is the compact sibling of the
+**Design-Build-Test Competition**, a semester-long team project
 touching almost every skill in the course, in which students design a
 load-bearing structure (balsa truss bridge or 3D-printed bracket), predict
 its strength with hand calculations **and** FEA, fabricate it with BYU
-Prototyping Lab resources, and test it to failure in a class competition,
-with the full analysis documentation serving in place of a traditional exam.
+Prototyping Lab resources, and test it to failure in a class competition.
 The semester version stages four individually completed checkpoints across
 the semester, seals a numerical prediction before test day, runs a 50-minute
 test-day order for ~15 teams, and grades **prediction quality and diagnosis
 above maximum load**. The individual checkpoints mean it *supplements*
 rather than replaces individual assessment of the course outcomes. The
-printable semester handout is
-the competition lab sheet (instructor copy);
+semester version has its own
+[competition lab sheet](https://me-en-372.github.io/me-en-372-student-template/activities/design-build-test-competition-lab.html);
 this guide's checkpoint structure (C-1 to C-4), test-day flow, and
 discrepancy diagnosis are the same skills at mini scale, so running this
 activity first is a low-cost rehearsal for the semester project.
@@ -63,16 +62,16 @@ activity first is a low-cost rehearsal for the semester project.
 
 You will design and fabricate a balsa cantilever bracket inside a fixed
 envelope, predict its stiffness and failure load by hand
-(*P*<sub>fail,hand</sub>) and by FEA (*P*<sub>fail,FEA</sub>), seal an
+(*F*<sub>fail,hand</sub>) and by FEA (*F*<sub>fail,FEA</sub>), seal an
 individual prediction, then load the bracket to failure at a class loading
-station and measure *P*<sub>fail,meas</sub>. The learning goal is the full
+station and measure *F*<sub>fail,meas</sub>. The learning goal is the full
 accountability loop: **predict → build → test → explain the discrepancy**, 
 computing the percent error of both models and producing a *ranked*
 explanation of why they missed.
 
 > **Scoring quantities:**
-> - **Strength-to-weight** = *P*<sub>fail,meas</sub> / *m*, where *m* is the specimen mass (N/g)
-> - **Prediction error** = |*P*<sub>fail,pred</sub> − *P*<sub>fail,meas</sub>| / *P*<sub>fail,meas</sub> × 100 %
+> - **Strength-to-weight** = *F*<sub>fail,meas</sub> / *m*, where *m* is the specimen mass (N/g)
+> - **Prediction error** = |*F*<sub>fail,pred</sub> − *F*<sub>fail,meas</sub>| / *F*<sub>fail,meas</sub> × 100 %
 > - **Which prediction counts:** the team's prediction error is computed from the **mean** of its members' committed C-4 values, not from whichever member happened to land closest. Scoring the best individual would reward a team for spreading its guesses, and a team of four would get more chances to land close than a team of three. The team's C-4 **spread** is reported alongside, because a team that agreed with itself and was right has done something a team that covered the range has not.
 > - Awards: (a) best prediction, (b) best strength-to-weight, (c) best failure diagnosis. Separate categories, and recognition-only; the graded work is the analysis.
 

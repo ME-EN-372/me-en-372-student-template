@@ -6,11 +6,11 @@ meetings:
   - {day: Mon, item: "L32: review from stress state to fatigue life", page: l32-review-stress-to-fatigue.md}
   - {day: Wed, item: "L33: joint stiffness and load sharing", page: l33-joint-stiffness.md}
   - {day: Wed to Sat, item: "Exam 2, in the Testing Center", page: ../../assessments/index.md}
-  - {day: Thu, item: "Lab 12: bolted-joint model, pretension and contact", page: lab-12.md}
+  - {day: Thu, item: "Lab 12: a bolted joint under preload", page: lab-12.md}
   - {day: Fri, item: "L34: bolt fatigue and bolt patterns", page: l34-bolt-fatigue-and-patterns.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L32 to L34 presentations", required: true}
-  - {day: Wed, time: "17:00", item: "Lab 11 write-up", page: ../week-11/lab-11.md, required: true}
+  - {day: Wed, time: "17:00", item: "Lab 11 report", page: ../week-11/lab-11.md, required: true}
   - {day: Fri, time: "17:00", item: "Homework 11", page: homework-11.md, required: true}
 ---
 
@@ -28,9 +28,9 @@ due:
 ## Read before class
 
 - For L32 (required): no new reading. Bring your questions on stress at a
-  point, failure theories and fatigue. Exam 2 also covers the pressure
-  vessels, press and shrink fits and curved beams of Weeks 10 and 11; the
-  [assessments page](../../assessments/index.md) has the course's rubrics.
+  point, failure theories and fatigue. Exam 2 covers more than L32 reviews:
+  the [exams page](../../assessments/index.md) lists every topic on it, with
+  its format and length.
 - For L33 (required): Shigley [§8-4, p. 448][S8-4], fastener stiffness;
   [§8-5, p. 451][S8-5], member stiffness; [§8-7, p. 459][S8-7], the external
   load; and [§8-9, p. 464][S8-9], the statically loaded joint with preload.
@@ -65,7 +65,7 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 12: Bolted-joint model, pretension and contact](lab-12.md): a finite
+- [Lab 12: A bolted joint under preload](lab-12.md): a finite
   element model of a preloaded bolted joint checked against the hand values.
   Clicks are in the
   [step-by-step tutorial](../../lab-12-bolted-joint-fea/index.html).

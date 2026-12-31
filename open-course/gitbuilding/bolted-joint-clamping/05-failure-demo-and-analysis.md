@@ -117,8 +117,8 @@ margin shrinks, and leave the statistics out unless you have them.
 
 - **Primary text:** Shigley's *Mechanical Engineering Design* (11th ed.), 
   [§8-1](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4) to [§8-3](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/304[data-uuid-fceb5f06e1a04d079af2188b30562545]!/4) (threads), [§8-6](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4) (bolt strength, Tables 8-9 to 8-11), [§8-7](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/312[data-uuid-8814e3a81c994b3a96da36048072cbeb]!/4) to
-  [§8-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4) (stiffness, external load, preload), [§8-10](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/318[data-uuid-b1a25e2ca1ae44ddbcbd8f52dd7f5bbd]!/4/2[data-uuid-31e273ce91b345a8a2d907be05e04a44]/10[data-uuid-d785c4641a4b42048aedc80426bf72a6]/2[data-uuid-f1044231a6fc4e6b95ca545ae43686b8]) and Table 8-15
-  (torque, tension).
+  [§8-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4) (stiffness, external load, preload), [§8-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4), p. 461, and Table 8-15
+  (torque and tension).
 - **BYU Prototyping Lab upgrades:** CNC-machined bolt-test fixture with an
   integrated load cell; 3D-printed thick- vs. thin-flange joint models to
   show how the joint stiffness ratio *C* redistributes external load between
@@ -126,8 +126,5 @@ margin shrinks, and leave the statistics out unless you have them.
 
 ## Cross-references
 
-- Activity 5.2 in `hands-on-activities.md` (Bolted Joint Clamping Force Lab).
-- Tier-2 items 19-20 and Tier-3 items 22-25 in
-  `hands-on-activities-bill-of-materials.md`.
 - Companion tutorials on vessels, fits and joints: the Soda Can Pressure Vessel lab and the Press Fit
   Demonstration.

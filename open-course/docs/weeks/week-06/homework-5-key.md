@@ -20,14 +20,15 @@ takes two thirds of the load.
   at the top, so neither end can move", and "the floor and the beam do not
   deflect".
 - Uniform elastic bar, axial load only: "A steel tube post, 50 mm outside
-  diameter with a 4 mm wall", "Take $E = 207$ GPa", and "the load is far too
-  small to buckle the post".
+  diameter with a 4 mm wall", "Take $E = 207$ GPa", "the load is far too
+  small to buckle the post", and "Treat the 12 kN as acting along the post's
+  axis".
 
 **Solution.**
 
 1. Free body: the ceiling pulls up with $R_t$, the floor pushes up with $R_b$,
-   and statics gives only $R_t + R_b = 12$ kN. One compatibility condition is
-   needed.
+   and statics gives only $R_t + R_b = F$, the bracket's $F = 12$ kN. One
+   compatibility condition is needed.
 2. Compatibility: the bracket moves down by $\delta$. The upper part
    ($a = 0.8$ m) stretches by $\delta$ and the lower part ($b = 1.6$ m)
    shortens by $\delta$:

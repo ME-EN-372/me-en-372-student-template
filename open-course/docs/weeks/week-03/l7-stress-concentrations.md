@@ -151,11 +151,11 @@ $$
 1913):
 
 $$
-K_t = 1 + \frac{2a}{b} = 1 + 2\sqrt{\frac{a}{\rho}}
+K_t = 1 + \frac{2a}{b} = 1 + 2\sqrt{\frac{a}{r}}
 $$
 
 Here $a$ is the half-axis of the ellipse across the load, $b$ the half-axis
-along it, and $\rho = b^2/a$ the radius at the end of the long axis.
+along it, and $r = b^2/a$ the radius at the end of the long axis.
 
 Kirsch's result is exact for linear elasticity. Heywood's is a fit to the
 exact solution for a hole in a strip; the course's CalculiX model,
@@ -179,8 +179,8 @@ strength instead.
 
 ![CAD model of a flat steel tie bar welded at each end to a frame bracket, with a hole drilled through the middle of its width for a cable clip](figures/l7-ex1-tie-bar.png)
 
-*Flat tie bar in a machine frame, with a drilled hole for a cable clip. CAD
-model and render: [make_cad_figures.py](figures/make_cad_figures.py)
+*Flat tie bar in a machine frame, with a drilled hole for a cable clip.
+Computer-aided design (CAD) model and render: [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l7-ex1-tie-bar.step)).*
 
 **Given.** A flat steel tie bar in a machine frame is 60 mm wide and 6 mm
@@ -248,12 +248,12 @@ drilling, and whether the drilled skin stays elastic there.
 
 **Solution.**
 
-1. Before drilling, $a = 12$ mm and $\rho = 0.01$ mm:
+1. Before drilling, $a = 12$ mm and $r = 0.01$ mm:
    $K_t = 1 + 2\sqrt{12/0.01} = 70.28$, so $\sigma_{\max} = (70.28)(50) = 3514\ \text{MPa}$.
    No metal carries that. The tip yields and, under the next load cycles,
    the crack grows; the elastic number only shows how sharp the tip is.
 2. After drilling, each end of the opening is the hole's edge, so the tip
-   radius is $\rho = r_h = 3$ mm and the half-length grows to
+   radius is $r = r_h = 3$ mm and the half-length grows to
    $a = 12\ \text{mm} + r_h = 15$ mm: $K_t = 1 + 2\sqrt{15/3} = 5.47$, so
    $\sigma_{\max} = (5.472)(50) = 273.6\ \text{MPa}$. The ellipse is a rough
    model of a slit with a round hole at each end, and it grows rougher as
@@ -310,12 +310,12 @@ of fillet radius to small diameter, and the same type of load. One has a
 | Nominal stress, shaft with a fillet | $\sigma_0 = \dfrac{32M}{\pi d^3}$ | the bending stress on the smaller diameter | shoulder fillet, bending |
 | Small hole, wide plate (Kirsch) | $\sigma_{\max} = 3\sigma$ | a quick value for a small hole; a hole in a strip peaks higher, as in Example 1 | hole small next to the width, tension |
 | Hole in a strip (Heywood) | $K_t = 2 + \left(1 - \dfrac{d}{w}\right)^3$ | $K_t$ for a central hole without the chart | net-section $\sigma_0$; $d/w$ up to 0.5 |
-| Elliptical hole (Inglis) | $K_t = 1 + 2\sqrt{\dfrac{a}{\rho}}$ | how sharpness raises the peak; cracks and slots | wide plate, tension across the long axis |
+| Elliptical hole (Inglis) | $K_t = 1 + 2\sqrt{\dfrac{a}{r}}$ | how sharpness raises the peak; cracks and slots | wide plate, tension across the long axis |
 
 Symbols: $\sigma_{\max}$, $\tau_{\max}$ peak stresses and $\sigma_0$, $\tau_0$
 nominal stresses (MPa); $F$ force (N); $M$ bending moment (N mm); $w$, $t$
 width and thickness of a plate, $d$ hole or small diameter, $a$ and $b$
-half-axes of an ellipse, $\rho$ tip radius (mm). Shigley
+half-axes of an ellipse, $r$ tip radius (mm). Shigley
 [§3-13, p. 136][S3-13], with worked [Example 3-16, p. 137][X3-16], and the
 charts of [Table A-15, p. 1060][TA-15].
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deck="week04-l9">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -124,7 +124,24 @@ a{color:inherit}
 .readout{font-size:18px;line-height:1.35;min-height:2.7em}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:0 0 auto}
 .trio .card p{font-size:17px}
+/* Page view (phones, short windows, and scripts off): the grids stack, and
+   slide 11's plot scales with the page. */
+:is(html:not(.deck-js), html.deck-pages) .trio,
+:is(html:not(.deck-js), html.deck-pages) [style*="grid-template-columns"]{grid-template-columns:1fr!important;width:auto!important;max-width:100%!important}
+:is(html:not(.deck-js), html.deck-pages) .media-card[style*="flex"]{flex:none!important}
+:is(html:not(.deck-js), html.deck-pages) .plotbox{width:100%;max-width:640px;height:auto;aspect-ratio:640/370}
+:is(html:not(.deck-js), html.deck-pages) .plotbox svg{width:100%;height:100%}
+:is(html:not(.deck-js), html.deck-pages) .axlab{font-size:15px;white-space:nowrap}
+:is(html:not(.deck-js), html.deck-pages) .sliderrow{flex-wrap:wrap;gap:4px 12px}
+:is(html:not(.deck-js), html.deck-pages) .sliderrow label{min-width:0;flex:1 0 100%}
 </style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
 </head>
 <body>
 <div id="stage">
@@ -366,7 +383,7 @@ a{color:inherit}
       <div class="card"><p>A test rig turns a hub against a keyed shaft until the joint gives. The mixer's gear drives its shaft the same way, through a key or a flat.</p></div>
       <div class="q"><p><b>Q:</b> The clip shows the joint failing in two ways. What are they?</p></div>
       <div class="frag a"><p>First the key shears across, between the hub and the shaft. In the second test the key crushes the wall of the shaft's keyseat instead.</p></div>
-      <div class="frag card"><p>The steps above checked the mixer shaft's body. A key gets its own checks, for shear and for crushing, in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Shigley Section 7-7, p. 412</a>, later in the course.</p></div>
+      <div class="frag card"><p>The steps above checked the mixer shaft's body. A key gets its own checks, for shear and for crushing, in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Shigley Section 7-7, p. 412</a>, and <a href="../../week-08/lab-8.html">Lab 8</a> finds the stress concentration at the keyseat it sits in.</p></div>
     </div>
   </div>
 </section>
@@ -390,8 +407,8 @@ a{color:inherit}
             <circle id="s1dot" r="6" fill="#7252a6"/>
             <circle id="s3dot" r="6" fill="#7252a6"/>
           </svg>
-          <span class="axlab" style="left:540px;top:192px">\(\sigma\) (MPa)</span>
-          <span class="axlab" style="left:108px;top:2px">\(\tau^{\,\text{cw}}\)</span>
+          <span class="axlab" style="left:84.4%;top:51.9%">\(\sigma\) (MPa)</span>
+          <span class="axlab" style="left:16.9%;top:0.5%">\(\tau^{\,\text{cw}}\)</span>
         </div>
         <div class="sliderrow">
           <label for="overhang">Overhang \(L\), mm</label>
@@ -482,6 +499,25 @@ a{color:inherit}
 </section>
 
 <!-- 15 -->
+<section class="slide" data-menu="Your own shaft: which point">
+  <h2>Q: On your own pump shaft, which point at the bearing governs: the top, the bottom or the side?</h2>
+  <div class="body piece" data-piece="week04-l9-point">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l9-ex2-pump-shaft.png" alt="Example 2's pump shaft: a 20 millimeter shaft with an open impeller overhung 60 millimeters beyond its bearing, a radial force on the impeller and an axial force along the shaft">
+        <p>With scripts on, this slide gives you a pump shaft like Example 2's, with your own diameter, overhang, forces and torque. You pick the point at the bearing that you expect to govern, enter σ<sub>x</sub>, τ<sub>xy</sub> and τ<sub>max</sub> there, and get a hint aimed at the step that went wrong.</p>
+      </div>
+    </div>
+    <div class="col narrow" style="flex:0 0 500px">
+      <div class="q"><p><b>Q:</b> Which point has the largest \(\tau_{\max}\)? Pick it, then enter its stresses.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>The outer fiber where \(F_a/A\) has the sign of the bending stress, unless the overhang is short: the side governs in about one shaft in five here, all with overhangs under \(0.94d\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
 <section class="slide" data-menu="Shigley reading">
   <h2>Shigley Section 3-12 turns power into torque, and Section 13-14 turns torque into gear forces</h2>
   <div class="body">
@@ -499,7 +535,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 16 -->
+<!-- 17 -->
 <section class="slide title-slide" data-menu="Summary">
   <h1>Loads, section, element, circle, rank: the same five steps for any mix of loads</h1>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;width:1180px;max-width:1180px">
@@ -527,97 +563,8 @@ a{color:inherit}
 </div>
 <div id="blank"></div>
 
-<script>
-(function(){
-"use strict";
-var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
-
-var slides=[].slice.call(document.querySelectorAll(".slide"));
-var si=0,fi=0;
-// Each click reveals one step. Elements that share a data-step value (a build
-// frame and the card that explains it) reveal together; without data-step,
-// fragments reveal one at a time in page order.
-function steps(n){
-  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
-  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
-  var keys=[],groups={};
-  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
-    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
-  keys.sort(function(a,b){return a-b;});
-  return keys.map(function(k){return groups[k];});
-}
-function manageVideos(){
-  // A video plays from its data-start time once it is on screen: on entering
-  // the slide, or, inside a fragment, on the click that reveals it.
-  document.querySelectorAll("video").forEach(function(v){
-    var frag=v.closest(".frag");
-    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
-    if(!visible){v.pause();v.removeAttribute("data-started");return;}
-    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
-      v.setAttribute("data-end-bound","1");
-      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
-    }
-    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
-      v.setAttribute("data-started","1");
-      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
-      var request=v.play();
-      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
-    }
-  });
-}
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
-  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
-  var done=si+(steps(si).length?fi/steps(si).length:1);
-  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
-  manageVideos();
-}
-function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
-function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
-function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
-function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
-function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
-  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
-  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
-
-addEventListener("keydown",function(e){
-  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
-  var k=e.key;
-  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
-  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
-  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
-  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
-  else if(k==="m"||k==="M"){go(0);}
-  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
-  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
-  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
-});
-document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
-
-var jm=document.getElementById("jumpmenu");
-slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
-  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
-
-slides.forEach(function(slide,i){
-  if(slide.classList.contains("title-slide"))return;
-  var nav=document.createElement("div");nav.className="nav";
-  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
-  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
-  // The slide number sits between the arrows, small and gray, without the
-  // click step (the address bar carries 4.1; the reader only needs 4).
-  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
-  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
-});
-
-// Links open in a new tab, so following one never loses the place in the deck.
-document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
-readHash();render();
-addEventListener("hashchange",function(){if(readHash())render();});
-})();
-</script>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week04-pieces.js"></script>
 <script>
 // Slide 11: move the gear along the shaft or change the shaft diameter. The mixer shaft with
 // W_t = 300 N at r = 20 mm: M = W_t L at bearing 2, T = W_t r, and at point A, the top of that section

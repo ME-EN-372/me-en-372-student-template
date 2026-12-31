@@ -5,11 +5,11 @@ as_taught: Mon Oct 12 to Fri Oct 16, 2026
 meetings:
   - {day: Mon, item: "L17: static failure of ductile parts", page: l17-ductile-failure.md}
   - {day: Wed, item: "L18: static failure of brittle parts", page: l18-brittle-failure.md}
-  - {day: Thu, item: "Lab 7: project studio, model your component", page: lab-7.md}
+  - {day: Thu, item: "Lab 7: project studio, choose and model your component", page: lab-7.md}
   - {day: Fri, item: "L19: choosing a failure theory", page: l19-choosing-a-theory.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L17 to L19 presentations", required: true}
-  - {day: Wed, time: "17:00", item: "P2: teardown package, one per team, 20 points: element inventory, teardown video, load-path free-body diagrams, photographs and safety record", page: ../../project/index.md, required: true}
+  - {day: Wed, time: "17:00", item: "P2: teardown package", page: ../../project/p2-teardown.md, required: true}
   - {day: Fri, time: "17:00", item: "Homework 6", page: homework-6.md, required: true}
 ---
 
@@ -66,9 +66,11 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 7: Project studio, model your component](lab-7.md): each team picks
-  the component its project analysis rides on and builds its geometry.
-  Clicks are in the [step-by-step tutorial](../../lab-07-project-studio/index.html).
+- [Lab 7: Project studio, choose and model your component](lab-7.md): each
+  team picks the component its project analysis rides on and builds its
+  geometry. Clicks are in the
+  [step-by-step tutorial](../../lab-07-project-studio/index.html).
+  [Key](lab-7-key.md).
 
 <!-- shigley-links -->
 [S2-18]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/108[data-uuid-60288314b6cf4da98d75081eccbf2e4c]!/4

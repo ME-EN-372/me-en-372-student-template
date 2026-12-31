@@ -2,11 +2,10 @@
 
 **Pre-class (required):** step through the
 [L32 presentation](slides/l32-exam-review-pre-class.html){target=_blank}, which
-follows one bicycle crank spindle through every step on this page. Exam 2 is
-cumulative: besides the chain on this page, it covers the pressure vessels,
-press and shrink fits and curved beams of Weeks 10 and 11, which this review
-does not repeat. Its window is on the [Week 12 page](index.md), and the
-[assessments page](../../assessments/index.md) has the course's rubrics.
+follows one bicycle crank spindle through every step on this page. Exam 2
+covers more than this review: the [exams page](../../assessments/index.md)
+lists every topic on it, with its format and length, and its window is on the
+[Week 12 page](index.md).
 
 ## What you already know
 
@@ -14,7 +13,7 @@ Every tool on this page has been taught: the stress at a point and Mohr's
 circle ([Week 1](../week-01/index.md); Shigley [§3-6, p. 102][S3-6] and
 [§3-7, p. 109][S3-7]), stress concentration ([Week 3](../week-03/index.md);
 [§3-13, p. 136][S3-13]), the static failure theories
-([Weeks 6 and 7](../week-07/index.md); [§5-4, p. 259][S5-4],
+([Weeks 6](../week-06/index.md) and [7](../week-07/index.md); [§5-4, p. 259][S5-4],
 [§5-5, p. 261][S5-5] and [§5-9, p. 275][S5-9]), and fatigue, from the
 endurance limit to cumulative damage ([Weeks 8](../week-08/index.md) and
 [9](../week-09/index.md); [§6-8, p. 316][S6-8] to [§6-17, p. 363][S6-17]).
@@ -65,7 +64,7 @@ $$
 C = \frac{\sigma_x}{2}, \qquad
 R = \sqrt{\left(\frac{\sigma_x}{2}\right)^2 + \tau_{xy}^2}, \qquad
 \sigma_A, \sigma_B = C \pm R, \qquad
-\tau_{max} = \frac{\sigma_1 - \sigma_3}{2}.
+\tau_{\max} = \frac{\sigma_1 - \sigma_3}{2}.
 $$
 
 Distortion energy and maximum shear stress ([§5-5, p. 261][S5-5],
@@ -81,7 +80,7 @@ Fatigue ([§6-9, p. 321][S6-9], [§6-10, p. 332][S6-10],
 
 $$
 K_f = 1 + q(K_t - 1), \qquad q = \frac{1}{1 + \sqrt{a}/\sqrt{r}}, \qquad
-S_e = k_a k_b k_c k_d k_e k_f\, S_e',
+S_e = k_a k_b k_c k_d k_e\, S_e',
 $$
 
 $$
@@ -101,7 +100,7 @@ $$
 in bending, and $0.190 - 2.51(10^{-3})S_{ut} + 1.35(10^{-5})S_{ut}^2 - 2.67(10^{-8})S_{ut}^3$
 in torsion. $K_{ts}$ and $K_{fs}$ are the torsional factors. $S_e'$ is the
 rotating-beam endurance limit, $0.5S_{ut}$ for steels up to 1400 MPa
-([§6-8, p. 316][S6-8]), and $k_a$ to $k_f$ are the Marin factors. Miner's rule
+([§6-8, p. 316][S6-8]), and $k_a$ to $k_e$ are the Marin factors. Miner's rule
 ([§6-17, p. 363][S6-17]) sums the damage $D = \sum n_i/N_i$, where $n_i$
 cycles are applied at a level whose life is $N_i$; failure is predicted at
 $D = 1$.
@@ -110,7 +109,8 @@ $D = 1$.
 
 ![CAD model of a small outboard motor's lower unit: the gearcase with its torpedo and skeg, the 20 mm propeller shaft leaving the gearcase at the aft bearing, labeled section S, and a three-blade propeller on its hub](figures/l32-ex1-outboard-shaft.png)
 
-*The lower unit of a small outboard motor. CAD model and render:
+*The lower unit of a small outboard motor. Computer-aided design (CAD)
+model and render:
 [make_l32_figures.py](figures/make_l32_figures.py)
 ([STEP file](figures/l32-ex1-outboard-shaft.step)).*
 
@@ -142,7 +142,7 @@ and by maximum shear stress.
    $\sigma_A = -15.12 + 41.08 = 25.96$ MPa and
    $\sigma_B = -15.12 - 41.08 = -56.20$ MPa.
 4. Ordered with the surface's zero: $\sigma_1 = 25.96$, $\sigma_2 = 0$,
-   $\sigma_3 = -56.20$ MPa, and $\tau_{max} = (25.96 + 56.20)/2 = 41.08$ MPa.
+   $\sigma_3 = -56.20$ MPa, and $\tau_{\max} = (25.96 + 56.20)/2 = 41.08$ MPa.
 5. Distortion energy:
    $\sigma' = \sqrt{30.24^2 + 3(38.20)^2} = 72.7$ MPa and
    $n = 490/72.7 = 6.74$. Maximum shear stress:
@@ -166,7 +166,7 @@ and the fatigue check of Example 2 comes next.
 
 **Given.** The arbor runs in two ball bearings whose centers are 102 mm
 apart. The V-belt pulley is overhung 25 mm beyond bearing B, and the belt
-pulls on it with $P = 600$ N (both strands together, in one direction). The
+pulls on it with $F = 600$ N (both strands together, in one direction). The
 blade is outboard of bearing A, so the torque passes the fillet; the blade's
 forces are small next to the belt pull and are neglected. At full
 load the arbor carries a steady torque $T = 3.0$ N m. The section checked is
@@ -178,8 +178,8 @@ $K_{ts} = 1.41$ in torsion (Figures A-15-9 and A-15-8 in
 $S_{ut} = 630$ MPa and $S_y = 530$ MPa ([Table A-20, p. 1074][TA-20]),
 machined, so $k_a = aS_{ut}^{\,b}$ with $a = 3.04$ MPa and $b = -0.217$
 (Table 6-2 in [§6-9, p. 321][S6-9]). Size factor
-$k_b = (d/7.62)^{-0.107}$ with $d$ in mm; $k_c = k_d = k_e = k_f = 1$
-(bending, room temperature, 50 percent reliability, no other effects).
+$k_b = (d/7.62)^{-0.107}$ with $d$ in mm; $k_c = k_d = k_e = 1$
+(bending, room temperature, 50 percent reliability).
 
 **Find.** The fatigue factor of safety at the fillet by the Goodman
 criterion, and the factor of safety against yielding on the first cycle.
@@ -187,7 +187,7 @@ criterion, and the factor of safety against yielding on the first cycle.
 **Solution.**
 
 1. Moment at the fillet. Moments about bearing B give the reaction at
-   bearing A, $R_A = P(25)/102 = 147.06$ N, and the moment at the fillet,
+   bearing A, $R_A = F(25)/102 = 147.06$ N, and the moment at the fillet,
    92 mm from A, is $M = (147.06\ \text{N})(92\ \text{mm}) = 13\,529$ N mm.
 2. Stresses. The belt pulls in one direction while the shaft turns, so a
    point on the fillet sees fully reversed bending:
@@ -218,7 +218,7 @@ its stiffness and its bearings more than by its strength.
 
 ## Check yourself
 
-**1.** In Example 1, $\tau_{max}$ came out equal to the radius $R$ of Mohr's
+**1.** In Example 1, $\tau_{\max}$ came out equal to the radius $R$ of Mohr's
 circle. Show that this holds at every point on the surface of a shaft,
 whatever axial, bending and torsional loads it carries.
 
@@ -227,7 +227,7 @@ whatever axial, bending and torsional loads it carries.
     $\sigma_A\sigma_B = (C + R)(C - R) = C^2 - R^2 = -\tau_{xy}^2$, which is
     never positive. The two in-plane principal stresses have opposite signs,
     so the free surface's zero lies between them: $\sigma_1 = \sigma_A$,
-    $\sigma_3 = \sigma_B$ and $\tau_{max} = (\sigma_A - \sigma_B)/2 = R$. In
+    $\sigma_3 = \sigma_B$ and $\tau_{\max} = (\sigma_A - \sigma_B)/2 = R$. In
     Example 1, $(25.96)(-56.20) = -1459$ and $38.20^2 = 1459$.
 
 **2.** A second belt is added to the saw of Example 2, and the belt pull
@@ -262,11 +262,11 @@ blocks will it last?
 |---|---|---|---|
 | Stresses on a shaft's surface, [§3-10, p. 114][S3-10], [§3-12, p. 126][S3-12] | $\sigma = \dfrac{F}{A} \pm \dfrac{32M}{\pi d^3}$, $\tau = \dfrac{16T}{\pi d^3}$ | the stress element at the worst point | solid round section; nominal stresses |
 | Mohr's circle, [§3-6, p. 102][S3-6] | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$, $\sigma_A, \sigma_B = C \pm R$ | in-plane principal stresses | plane stress |
-| Largest shear stress, [§3-7, p. 109][S3-7] | $\tau_{max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | the largest of the three circles | principal stresses ordered, the free surface's zero included |
+| Largest shear stress, [§3-7, p. 109][S3-7] | $\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | the largest of the three circles | principal stresses ordered, the free surface's zero included |
 | Distortion energy, [§5-5, p. 261][S5-5] | $\sigma' = \sqrt{\sigma_x^2 + 3\tau_{xy}^2}$, $n = S_y/\sigma'$ | static factor of safety | ductile material; $\sigma_y = 0$ |
 | Maximum shear stress, [§5-4, p. 259][S5-4] | $n = \dfrac{S_y}{\sigma_1 - \sigma_3}$ | a slightly conservative static factor | ductile material |
 | Notch sensitivity, [§6-10, p. 332][S6-10] | $q = \dfrac{1}{1 + \sqrt{a}/\sqrt{r}}$, $K_f = 1 + q(K_t - 1)$ | the fatigue stress-concentration factor | steels; $\sqrt{a}$ from $S_{ut}$ in kpsi, $r$ in inches |
-| Endurance limit, [§6-8, p. 316][S6-8], [§6-9, p. 321][S6-9] | $S_e = k_a k_b k_c k_d k_e k_f\, S_e'$, $S_e' = 0.5S_{ut}$, $k_a = aS_{ut}^{\,b}$, $k_b = (d/7.62)^{-0.107}$ | the part's endurance limit | steel with $S_{ut} \le 1400$ MPa; $k_b$ for rotating round parts, $d$ in mm |
+| Endurance limit, [§6-8, p. 316][S6-8], [§6-9, p. 321][S6-9] | $S_e = k_a k_b k_c k_d k_e\, S_e'$, $S_e' = 0.5S_{ut}$, $k_a = aS_{ut}^{\,b}$, $k_b = (d/7.62)^{-0.107}$ | the part's endurance limit | steel with $S_{ut} \le 1400$ MPa; $k_b$ for rotating round parts, $d$ in mm |
 | Von Mises fluctuating stresses, [§6-16, p. 359][S6-16] | $\sigma_a' = \sqrt{(K_f\sigma_a)^2 + 3(K_{fs}\tau_a)^2}$, and $\sigma_m'$ the same with midrange parts | combined bending and torsion in fatigue | $k_c = 1$ with these |
 | Modified Goodman, [§6-13, p. 345][S6-13] | $\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}$ | fatigue factor of safety | infinite life; $\sigma_m' \ge 0$ |
 | First-cycle yield, [§7-4, p. 392][S7-4] | $n_y = S_y/\sigma'_{max}$, $\sigma'_{max} = \sqrt{[K_f(\sigma_m + \sigma_a)]^2 + 3[K_{fs}(\tau_m + \tau_a)]^2}$ | yielding on the first cycle | ductile shaft |

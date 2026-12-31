@@ -5,7 +5,7 @@ as_taught: Mon Nov 2 to Fri Nov 6, 2026
 meetings:
   - {day: Mon, item: "L26: reliability and statistics in design", page: l26-reliability.md}
   - {day: Wed, item: "L27: pressure vessels, thin and thick walls", page: l27-pressure-vessels.md}
-  - {day: Thu, item: "Lab 10: finite element analysis studio (project lab 3)", page: lab-10.md}
+  - {day: Thu, item: "Lab 10: finite element studio", page: lab-10.md}
   - {day: Fri, item: "L28: thick-walled cylinders", page: l28-thick-walled-cylinders.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L26, L27 and L28 presentations", required: true}
@@ -64,7 +64,7 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 10: Finite element analysis studio](lab-10.md): each team's
+- [Lab 10: Finite element studio](lab-10.md): each team's
   preliminary finite element model of its project component, with a mesh it
   can defend. Clicks are in the
   [step-by-step tutorial](../../lab-10-fea-studio/index.html).

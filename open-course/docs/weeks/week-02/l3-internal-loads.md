@@ -83,7 +83,7 @@ $V$, so $M$ is flat exactly where $V$ crosses zero.
 ![CAD model of a countershaft on two pillow-block bearings, A and B, with V-belt pulley 1 near bearing A and a smaller pulley 2 near bearing B; both belts run straight down](figures/l3-ex1-countershaft.png)
 
 *Countershaft on pillow-block bearings A and B, with two V-belt pulleys. Both
-belts run down to motors below. CAD model and render:
+belts run down to motors below. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l3-ex1-countershaft.step)).*
 

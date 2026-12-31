@@ -6,9 +6,9 @@
    its own Python version. The bottom half draws the pieces and wires them
    to ../../../assets/deck/deck.js, which saves their state in the browser.
 
-   Units: forces in N, lengths in mm inside the generators; shown in kN, m
-   and N m. Shigley's convention: loads positive upward, positive V turns a
-   slice clockwise, positive M sags the member. */
+   Units: forces in N, lengths in mm inside the generators; shown in kN, mm
+   or m, and N m. Shigley's convention: loads positive upward, positive V
+   turns a slice clockwise, positive M sags the member. */
 (function (global) {
 "use strict";
 
@@ -185,8 +185,77 @@ function belt(dir, b) {
    over a width b on a 0.8 m shelf; M at midspan = Pl/4 - Pb/8. */
 function books(f) { var P = 200, l = 0.8; return P * l / 4 - P * (f * l) / 8; }
 
+/* ================================================================ printed lines
+   Every number in a worked line is one a student can reproduce from the
+   numbers printed beside it. check_week02.py recomputes each result from the
+   printed factors, for every problem number.
+
+   fixed(v, d) prints v to d decimals as a calculator rounds it: v is read at
+   12 significant digits, then a tie rounds away from zero. toFixed rounds the
+   binary value instead, so 80.55 (stored as 80.5499...) would print 80.5.
+   For values from 1e-6 to 1e12, and zero. */
+function fixed(v, d) {
+  var a = Math.abs(v), s = a < 1e-6 ? "0" : a.toPrecision(12);
+  var i = s.indexOf("."), whole = i < 0 ? s : s.slice(0, i), frac = i < 0 ? "" : s.slice(i + 1);
+  while (frac.length <= d) frac += "0";
+  var n = Number(whole + frac.slice(0, d)) + (frac.charAt(d) >= "5" ? 1 : 0);
+  var t = String(n);
+  while (t.length <= d) t = "0" + t;
+  if (d) t = t.slice(0, t.length - d) + "." + t.slice(t.length - d);
+  return (v < 0 && n !== 0 ? "−" : "") + t;
+}
+// A force in N, printed in kN: 1500 is "1.5 kN", 1250 is "1.25 kN".
+function kN(n) { return fixed(n / 1000, n % 100 === 0 ? 1 : 2) + " kN"; }
+
+/* The monitor arm's hand calculation. W carries two decimals, as on the L4
+   presentation's slide 8 (58.86 N), so W l gives the printed M. */
+function armLines(A) {
+  var W = fixed(A.W, 2), M = "M = W l = " + W + "(" + fixed(A.l, 2) + ") = " + fixed(A.M, 1) + " N·m.";
+  return { right: "Right: " + M + " Now check the tool.",
+           solution: "W = m g = " + fixed(A.m, 1) + "(9.81) = " + W + " N. " + M };
+}
+
+/* The shaft's worked solution, one string per step. Lengths are in mm, as in
+   the problem, so kN times mm gives N·m with no factor of 1000. */
+function shaftLines(P) {
+  function mm(x) { return fixed(x, x % 1 ? 1 : 0) + " mm"; }
+  var RA = fixed(P.RA, 3), RB = fixed(P.RB, 3), M1 = fixed(P.M1, 1), M2 = fixed(P.M2, 1);
+  return [
+    "1. Moments about B: R_A (" + mm(P.L) + ") = (" + kN(P.F1) + ")(" + mm(P.L - P.a) + ") + (" + kN(P.F2) + ")(" +
+      mm(P.L - P.b) + "), so R_A = " + RA + " kN. Then R_B = " + fixed((P.F1 + P.F2) / 1000, 1) + " − " + RA + " = " + RB + " kN.",
+    "2. M under pulley 1 = R_A a = (" + RA + " kN)(" + mm(P.a) + ") = " + M1 + " N·m (kN times mm is N·m).",
+    "3. M under pulley 2 = R_B (L − b) = (" + RB + " kN)(" + mm(P.L - P.b) + ") = " + M2 + " N·m.",
+    "4. The larger, " + (P.where === "p1" ? M1 : M2) + " N·m, is under pulley " + (P.where === "p1" ? 1 : 2) + ": the critical section."
+  ];
+}
+
+/* The critical-section piece's shear diagram, in the drawing's units (520
+   wide; the shaft runs from x = 40 to 480, the axis is at y = 205). Each
+   span's step stands at least 12 above or below the axis, so a small V
+   still sits clearly on its own side, and carries its value: above a step
+   that is up, below one that is down. A label wider than its span (a first
+   or last span of a tenth of the shaft) ends at the span's inner end. */
+var SHEAR = { X0: 40, X1: 480, axis: 205, tall: 50, least: 12, font: 16 };
+function shearSteps(c) {
+  var V = c.V_L.map(function (v) { return v / c.L; });                    // N, whole numbers
+  var big = Math.max.apply(null, V.map(Math.abs));
+  var xs = [0].concat(c.loads.map(function (l) { return l.x; }), [c.L]);
+  var px = function (x) { return SHEAR.X0 + (SHEAR.X1 - SHEAR.X0) * x / c.L; };
+  return V.map(function (v, k) {
+    var h = SHEAR.tall * v / big;
+    if (Math.abs(h) < SHEAR.least) h = v < 0 ? -SHEAR.least : SHEAR.least;
+    var x0 = px(xs[k]), x1 = px(xs[k + 1]), y = SHEAR.axis - h, narrow = x1 - x0 < 80;
+    var first = k === 0, last = k === V.length - 1;
+    return { x0: x0, x1: x1, y: y, V: v, label: kN(v),
+             lx: narrow && first ? x1 - 3 : narrow && last ? x0 + 3 : (x0 + x1) / 2,
+             anchor: narrow && first ? "end" : narrow && last ? "start" : "middle",
+             ly: h > 0 ? y - 6 : y + 18 };
+  });
+}
+
 var W2 = { mulberry32: mulberry32, stream: stream, solveBeam: solveBeam, shaft: shaft, critical: critical,
-           sections: sections, criticalVerdict: criticalVerdict, arm: arm, belt: belt, books: books };
+           sections: sections, criticalVerdict: criticalVerdict, arm: arm, belt: belt, books: books,
+           fixed: fixed, kN: kN, armLines: armLines, shaftLines: shaftLines, shearSteps: shearSteps, SHEAR: SHEAR };
 if (typeof module !== "undefined" && module.exports) module.exports = W2;
 global.W2 = W2;
 if (typeof document === "undefined" || !global.Deck) return;
@@ -201,7 +270,6 @@ function svgEl(tag, attrs, parent) {
 }
 function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 function fmt(v, d) { var s = (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d); return s.replace("-", "−"); }
-function kN(n) { return fmt(n / 1000, n % 100 === 0 ? 1 : 2) + " kN"; }
 function el(tag, attrs, text) {
   var e = document.createElement(tag);
   Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
@@ -212,13 +280,16 @@ var INK = "#14203f", GRID = "#b9bfcc", RED = "#b84f32", BLUE = "#166487", VIOLET
 
 /* Draws a beam's loading, shear and moment diagrams into an SVG of width 520.
    spec: {L (mm), loads [{x, P}], V (kN per span), M (N m at each load),
-          showM, labels, marker (x in mm) } */
+          showM, labels, marker (x in mm), steps (shearSteps(c): the shear
+          drawn with a value on each span, in place of V) } */
 function drawBeam(svg, spec) {
   clear(svg);
   var X0 = 40, X1 = 480, W = X1 - X0;
   var px = function (x) { return X0 + W * x / spec.L; };
-  var showM = spec.showM !== false, sketch = spec.only === "loads";
-  var H = sketch ? 170 : showM ? 400 : 270;
+  var showM = spec.showM !== false, sketch = spec.only === "loads", steps = spec.steps;
+  // Labeled shear steps need room above and below, so the diagrams sit lower.
+  var VY = steps ? SHEAR.axis : 200, MY = steps ? 352 : 330;
+  var H = sketch ? 170 : showM ? (steps ? 436 : 400) : (steps ? 286 : 270);
   svg.setAttribute("viewBox", "0 0 520 " + H);
   // Loading: the shaft, a pin at A, a roller at B, arrows for the loads.
   svgEl("rect", { x: X0, y: 64, width: W, height: 8, fill: "#e3e7ef", stroke: INK, "stroke-width": 1.5 }, svg);
@@ -251,21 +322,29 @@ function drawBeam(svg, spec) {
     });
     return { px: px, H: H };
   }
-  // Shear: a step plot on its own axis.
-  var vmax = Math.max.apply(null, spec.V.map(Math.abs).concat([0.001]));
-  var VY = 200, VS = 52 / vmax;
-  t = svgEl("text", { x: 6, y: VY - 52, "font-size": 16, fill: BLUE }, svg); t.textContent = "V";
+  // Shear: a step plot on its own axis, to scale unless labeled steps are given.
+  if (!steps) {
+    var vmax = Math.max.apply(null, spec.V.map(Math.abs).concat([0.001])), VS = 52 / vmax;
+    var xs = [0].concat(spec.loads.map(function (l) { return l.x; }), [spec.L]);
+    steps = spec.V.map(function (v, k) { return { x0: px(xs[k]), x1: px(xs[k + 1]), y: VY - VS * v }; });
+  }
+  // With labeled steps the axis names sit beside their axes, clear of the labels.
+  t = svgEl("text", { x: 6, y: spec.steps ? VY + 6 : VY - 52, "font-size": 16, fill: BLUE }, svg); t.textContent = "V";
   svgEl("line", { x1: X0, y1: VY, x2: X1, y2: VY, stroke: GRID, "stroke-width": 1.5 }, svg);
-  var xs = [0].concat(spec.loads.map(function (l) { return l.x; }), [spec.L]);
-  var d = "M" + px(0) + " " + VY;
-  spec.V.forEach(function (v, k) { d += " L" + px(xs[k]) + " " + (VY - VS * v) + " L" + px(xs[k + 1]) + " " + (VY - VS * v); });
-  d += " L" + px(spec.L) + " " + VY;
+  var d = "M" + X0 + " " + VY;
+  steps.forEach(function (s) { d += " L" + s.x0 + " " + s.y + " L" + s.x1 + " " + s.y; });
+  d += " L" + X1 + " " + VY;
   svgEl("path", { d: d + " Z", fill: BLUE, "fill-opacity": 0.12, stroke: "none" }, svg);
   svgEl("path", { d: d, fill: "none", stroke: BLUE, "stroke-width": 3 }, svg);
+  steps.forEach(function (s) {
+    if (!s.label) return;
+    var lab = svgEl("text", { x: s.lx, y: s.ly, "font-size": SHEAR.font, "text-anchor": s.anchor, fill: BLUE }, svg);
+    lab.textContent = s.label;
+  });
   if (showM) {
     var mmax = Math.max.apply(null, spec.M.map(Math.abs).concat([0.001]));
-    var MY = 330, MS = 52 / mmax;
-    t = svgEl("text", { x: 6, y: MY - 52, "font-size": 16, fill: RED }, svg); t.textContent = "M";
+    var MS = 52 / mmax;
+    t = svgEl("text", { x: 6, y: spec.steps ? MY + 6 : MY - 52, "font-size": 16, fill: RED }, svg); t.textContent = "M";
     svgEl("line", { x1: X0, y1: MY, x2: X1, y2: MY, stroke: GRID, "stroke-width": 1.5 }, svg);
     var pts = [[0, 0]].concat(spec.loads.map(function (l, j) { return [l.x, spec.M[j]]; }), [[spec.L, 0]]);
     var md = pts.map(function (q, i) { return (i ? "L" : "M") + px(q[0]) + " " + (MY - MS * q[1]); }).join(" ");
@@ -398,15 +477,19 @@ Deck.piece("week02-l3-critical", function (api) {
     draw();
   }
   function draw() {
-    var V = c.V_L.map(function (v) { return v / (c.L * 1000); });
+    var steps = shearSteps(c);
     var M = c.M_L.map(function (v) { return v / (c.L * 1000); });
     var done = committed !== null && committed !== undefined;
-    var g = drawBeam(svg, { L: c.L, loads: c.loads, V: V, M: M, showM: done, marker: sel === null ? null : secs[sel].x });
-    // The tap target covers the loading and shear diagrams.
-    var hit = svgEl("rect", { x: 0, y: 0, width: 520, height: 270, fill: "transparent" }, svg);
+    var g = drawBeam(svg, { L: c.L, loads: c.loads, steps: steps, M: M, showM: done, marker: sel === null ? null : secs[sel].x });
+    svg.setAttribute("aria-label", "A shaft on two bearings with its loads and its shear diagram. V on each span from A to B: " +
+      steps.map(function (s) { return s.label; }).join(", ") + ".");
+    // The tap target covers the loading and shear diagrams, labels included.
+    var hit = svgEl("rect", { x: 0, y: 0, width: 520, height: SHEAR.axis + SHEAR.tall + 25, fill: "transparent" }, svg);
     hit.addEventListener("click", function (e) {
-      var box = svg.getBoundingClientRect();
-      var x = (e.clientX - box.left) * 520 / box.width;
+      // Window to drawing units. The drawing keeps its proportions and is
+      // centered in its box, which can be wider than it once M is shown.
+      var box = svg.getBoundingClientRect(), sc = Math.min(box.width / 520, box.height / g.H);
+      var x = (e.clientX - box.left - (box.width - 520 * sc) / 2) / sc;
       var bestK = 0, bestD = 1e9;
       secs.forEach(function (s, k) { var d0 = Math.abs(g.px(s.x) - x); if (d0 < bestD) { bestD = d0; bestK = k; } });
       sel = bestK; draw(); picker.focus();
@@ -556,13 +639,8 @@ Deck.piece("week02-l3-shaft", function (api) {
   });
   [s1, s2].forEach(function (s) { s.inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); s.btn.click(); } }); });
   showSol.addEventListener("click", function () {
-    var L = P.L / 1000, a = P.a / 1000, b = P.b / 1000, F1 = P.F1 / 1000, F2 = P.F2 / 1000;
     sol.hidden = false;
-    sol.innerHTML = rich("1. Moments about B: R_A (" + fmt(L, 3) + ") = " + fmt(F1, 1) + "(" + fmt(L - a, 3) + ") + " + fmt(F2, 1) + "(" + fmt(L - b, 3) +
-      "), so R_A = " + fmt(P.RA, 3) + " kN. Then R_B = " + fmt(F1 + F2, 1) + " − " + fmt(P.RA, 3) + " = " + fmt(P.RB, 3) + " kN. " +
-      "2. M under pulley 1 = R_A a = " + fmt(P.RA, 3) + "(" + fmt(a, 3) + ") = " + fmt(P.M1, 1) + " N·m (kN times m is kN·m; times 1000 gives N·m). " +
-      "3. M under pulley 2 = R_B (L − b) = " + fmt(P.RB, 3) + "(" + fmt(L - b, 3) + ") = " + fmt(P.M2, 1) + " N·m. " +
-      "4. The larger, " + fmt(P.Mmax, 1) + " N·m, is under pulley " + (P.where === "p1" ? 1 : 2) + ": the critical section.");
+    sol.innerHTML = shaftLines(P).map(rich).join("<br>");
   });
   again.addEventListener("click", function () { api.nextProblem(); api.save(); setup(); s1.inp.focus(); });
   setup();
@@ -672,7 +750,8 @@ Deck.piece("week02-l4-arm", function (api) {
     head.textContent = "Problem " + p + ": a " + fmt(A.m, 1) + " kg monitor sits " + fmt(A.l, 2) + " m out from the desk clamp. Work the moment at the clamp yourself first.";
     says.textContent = "Then you ask an AI tool, and it says the moment at the clamp is " + fmt(A.says, A.says < 10 ? 2 : 1) + " N·m.";
     inp.value = st.hand ? st.hand.text : "";
-    setFb(fb1, st.hand ? st.hand.ok : null, st.hand ? st.hand.fb : "");
+    // A right answer saved by an earlier version of this file gets the current worked line.
+    setFb(fb1, st.hand ? st.hand.ok : null, st.hand ? (st.hand.ok ? armLines(A).right : st.hand.fb) : "");
     verdict.querySelectorAll("input").forEach(function (i) { i.checked = i.value === st.verdict; i.parentNode.classList.toggle("picked", i.checked); });
     setFb(fb2, st.verdict ? st.verdictOk : null, st.verdict ? st.verdictFb : "");
     lock(step2, !(st.hand && st.hand.ok) && !st.shown);
@@ -683,7 +762,7 @@ Deck.piece("week02-l4-arm", function (api) {
     var v = Deck.parseNumber(inp.value);
     var mk = Object.keys(A.mistakes).map(function (k) { return { value: A.mistakes[k], hint: HINT[k], kind: k }; });
     var r = Deck.classify(v, A.M, mk, { sign: "Give the size of the moment.", generic: "Treat the arm as a cantilever fixed at the clamp: M is the monitor's weight times its horizontal distance from the clamp." });
-    var text = r.ok ? "Right: M = W l = " + fmt(A.W, 1) + "(" + fmt(A.l, 2) + ") = " + fmt(A.M, 1) + " N·m. Now check the tool." : r.hint;
+    var text = r.ok ? armLines(A).right : r.hint;
     st.hand = { text: inp.value, ok: r.ok, fb: text }; api.save();
     setFb(fb1, r.ok, text);
     lock(step2, !r.ok && !st.shown);
@@ -704,7 +783,7 @@ Deck.piece("week02-l4-arm", function (api) {
   showSol.addEventListener("click", function () {
     st.shown = true; api.save();
     sol.hidden = false;
-    sol.textContent = "W = m g = " + fmt(A.m, 1) + "(9.81) = " + fmt(A.W, 1) + " N. M = W l = " + fmt(A.W, 1) + "(" + fmt(A.l, 2) + ") = " + fmt(A.M, 1) + " N·m.";
+    sol.textContent = armLines(A).solution;
     lock(step2, false);
   });
   again.addEventListener("click", function () { api.nextProblem(); st.shown = false; st.verdict = null; st.verdictFb = ""; api.save(); setup(); inp.focus(); });

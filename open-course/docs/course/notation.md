@@ -88,27 +88,31 @@ $i$ counts the load levels.
 |---|---|---|---|---|
 | $x$, $y$ | position along a member from its left end; the upward coordinate, and in $\sigma_x = -My/I$ the distance from the neutral axis | mm or m | Week 2, L3 | same |
 | $l$ | length: of a span, a shaft, a fit or a column | mm or m | Week 1, L2 | same |
-| $a$ | distance from a support or an end to a load | mm or m | Week 1, L2 | same ([Table A-9][TA-9]) |
+| $a$; $b$; $s$ | distance from a support or an end to a load; a second such distance where a page needs two (L9 Example 1's pulley overhang); an overhang from a support or a section to an end force (L10, Homework 3 Problem 1) | mm or m | Week 1, L2; Week 4, L9; Week 4, L10 | same for $a$ and $b$ ([Table A-9][TA-9]); $s$ is a course symbol |
 | $F$ | a point force, the axial force in a bar, or the normal force on a curved beam's section | N | Week 1, L2 | same |
+| $F_a$ (Week 4) | the axial force on a shaft that also carries a transverse force $F$ | N | Week 4, L8 | course symbol |
 | $P$, $P_{cr}$ | the external tensile load on a bolted joint; the axial load on a column and its critical (buckling) value | N | Week 12, L33; Week 14, L36 | same ([§8-7, p. 459][S8-7]; [§4-12, p. 218][S4-12]) |
 | $q$ | load intensity: distributed load per unit length, positive upward | N/m | Week 2, L3 | same ([§3-2, p. 94][S3-2]) |
-| $m$, $g$, $W$ | mass; acceleration of gravity, 9.81 m/s²; weight, $W = mg$ | kg, m/s², N | Week 1, L1 | same |
+| $m$, $g$, $W$ | mass; acceleration of gravity, 9.81 m/s²; weight, $W = mg$ | kg, m/s², N | Week 1, L1; Week 2, L4 for $W$ | same |
 | $F_t$, $F_r$; $r_p$ | the tangential and radial parts of a gear's force at its pitch circle; the pitch radius | N; mm | Week 4, L9 | writes the two parts $W_t$ and $W_r$ in its gear chapters, as L9 says |
 | $R_A$, $R_B$ | support reaction at point A or B | N | Week 2, L3 | numbers them $R_1$, $R_2$ in its examples |
 | $V_A$, $V_B$, $M_A$, $M_B$, $x_A$, $x_B$ | a quantity at a named point: the shear, the moment or the position at A or B; at a fixed support A, $M_A$ is the moment the support carries | as the quantity | Week 2, L3 | same in [§3-2][S3-2]; numbers a fixed end's moment $M_1$ in its examples |
-| $V$, $M$, $T$ | internal shear force; internal bending moment; torque | N; N m; N m | Week 2, L3; Week 1, L2 for $T$ | same ([Figure 3-3][F3-3]) |
+| $V$, $M$, $T$ | internal shear force; internal bending moment; torque | N; N m; N m | Week 2, L3; Week 1, Lab 1 for $M$; Week 1, L2 for $T$ | same ([Figure 3-3][F3-3]) |
 | $H$, $\omega$ | power a shaft transmits; its angular speed, so $T = H/\omega$ | W; rad/s | Week 4, L9 | same |
-| $M_0$ | a concentrated couple applied to a beam, a load rather than an internal moment | N m | Week 2, L3 | course symbol; L3 describes the couple in words |
+| $M_0$ | a concentrated couple applied to a beam, a load rather than an internal moment | N m | Exam 1 practice; L3 in words | course symbol; L3 describes the couple in words |
 | $A$ | cross-sectional area | mm² | Week 1, L2 | same |
-| $d$, $D$ | diameter; at a shoulder, $d$ is the smaller diameter and $D$ the larger | mm | Week 1, L2; Week 3, L7 | same ([Table A-15, p. 1060][TA-15]) |
+| $d$, $D$ | diameter; at a shoulder, $d$ is the smaller diameter and $D$ the larger | mm | Week 1, L2; Week 3, L5 | same ([Table A-15, p. 1060][TA-15]) |
 | $d_o$, $d_i$ | outside and inside diameter of a tube or a vessel | mm | Week 1, L2 | same |
 | $r$ | radius: the radial distance in a shaft, a cylinder or a curved beam; the fillet or notch radius in a stress-concentration chart | mm | Week 1, L2 | same for a cylinder, a curved beam and a chart; in torsion it writes the radial distance $\rho$ ([§3-12, p. 126][S3-12]) |
-| $b$, $h$, $t$; $b_i$, $h_i$ | width and depth of a rectangular section, $h$ in the plane of bending; thickness of a wall or plate; inside width and depth of a rectangular tube | mm | Week 3, L5 | same |
+| $b$, $h$, $t$; $b_i$, $h_i$ | width and depth of a rectangular section, $h$ in the plane of bending; thickness of a wall or plate; inside width and depth of a rectangular tube | mm | Week 1, Lab 1; Week 3, L5 for $h$ | same |
 | $w$ | width of a plate in a stress-concentration chart, as in $d/w$ | mm | Week 3, L7 | same ([Table A-15, p. 1060][TA-15]) |
-| $c$ | distance from the neutral axis to the outer fiber | mm | Week 3, L5 | same ([§3-10, p. 114][S3-10]) |
-| $I$, $J$ | second moment of area; polar second moment of area | mm⁴ | Week 3, L5; Week 1, L2 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
+| $c$ | distance from the neutral axis to the outer fiber | mm | Week 1, Lab 1 | same ([§3-10, p. 114][S3-10]) |
+| $I$, $J$ | second moment of area; polar second moment of area | mm⁴ | Week 1, Lab 1; Week 1, L2 | same ([§3-10, p. 114][S3-10]; [§3-12, p. 126][S3-12]) |
 | $I_x$, $I_y$; $I_{\text{net}}$; $I_{\min}$ | second moment about the x or the y axis; second moment of the section left at a hole; the smallest second moment of the case the page names (a section's weak-axis value for buckling, or the least value that meets a deflection limit) | mm⁴ | Week 13, Lab 13; Week 1, Lab 1; Week 14, L37 | a subscript names the axis in Shigley too ([§3-10, p. 114][S3-10]); $I_{\text{net}}$ and $I_{\min}$ are course symbols |
 | $Q$, $Z$ | first moment of area, for transverse shear; section modulus $I/c$ | mm³ | Week 3, L6; Week 3, L5 | same |
+| $y_1$ (cut); $A'$, $\bar{y}'$; $\bar{y}$ | the height of a cut above the neutral axis (not the deflection $y_1$ of Week 5); the area beyond the cut and the distance of its centroid from the neutral axis; the height of a section's centroid | mm; mm²; mm; mm | Week 3, L6; Week 3, L5 | same ([§3-11, p. 118][S3-11]) |
+| $f$ (shear flow) | shear force per unit length along a joint, $f = VQ/I$ | N/mm | Week 3, L6 | course symbol; Shigley writes $q$, which the course keeps for the load intensity ([§3-11, p. 118][S3-11]) |
+| $a$, $b$ (ellipse) | the half-axes of an elliptical hole, across and along the load | mm | Week 3, L7 | course symbols, after Inglis (1913) |
 | $k$ | radius of gyration of a column's section, $k = \sqrt{I/A}$ | mm | Week 13, Lab 13; Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
 
 ### Stress, strain and deflection
@@ -118,11 +122,11 @@ $i$ counts the load levels.
 | $\sigma$, $\tau$ | normal stress, positive in tension; shear stress | MPa | Week 1, L2 | same |
 | $\sigma_x$, $\sigma_y$, $\tau_{xy}$; $\sigma_z$, $\tau_{yz}$, $\tau_{zx}$ | stress components on the $x$ and $y$ faces of an element; the components that a general (three-dimensional) state adds | MPa | Week 1, L2; Week 4, L10 | same ([§3-6, p. 102][S3-6]; [§3-7, p. 109][S3-7]) |
 | $\sigma_A$, $\sigma_B$ | the two in-plane principal stresses of plane stress, $\sigma_A \ge \sigma_B$ | MPa | Week 1, L2 | same in Chapter 5; [§3-6][S3-6] writes them $\sigma_1$, $\sigma_2$ |
-| $\sigma_1$, $\sigma_2$, $\sigma_3$ | the three principal stresses, ordered $\sigma_1 \ge \sigma_2 \ge \sigma_3$ | MPa | Week 4, L8 | same ([§3-7, p. 109][S3-7]) |
+| $\sigma_1$, $\sigma_2$, $\sigma_3$ | the three principal stresses, ordered $\sigma_1 \ge \sigma_2 \ge \sigma_3$ | MPa | Week 1, L2 | same ([§3-7, p. 109][S3-7]) |
 | $I_1$, $I_2$, $I_3$ | stress invariants: the coefficients of the cubic $\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0$ whose roots are the principal stresses | MPa, MPa², MPa³ | Week 4, L10 | writes the cubic's coefficients out in full ([§3-7, p. 109][S3-7]) |
 | $\phi$, $\phi_p$ | rotation of a stress element, counterclockwise positive; the angle from $x$ to a principal direction | degrees | Week 1, L2 | same ([§3-6, p. 102][S3-6]) |
 | $C$, $R$ | center and radius of Mohr's circle | MPa | Week 1, L2 | course symbols; Shigley writes the center and radius out in full ([§3-6, p. 102][S3-6]) |
-| $\tau_{\max}$; $\tau_i$ | the largest shear stress of the case the page names: $(\sigma_1 - \sigma_3)/2$ at a point, $Tr/J$ at a shaft's surface, or the neutral-axis value in transverse shear; the torsional shear stress at a tube's inside surface | MPa | Week 1, L2 | same |
+| $\tau_{\max}$; $\tau_i$ | the largest shear stress of the case the page names: $(\sigma_1 - \sigma_3)/2$ at a point, $Tr/J$ at a shaft's surface, or the neutral-axis value in transverse shear; the torsional shear stress at a tube's inside surface | MPa | Week 1, L2; Exam 1 practice for $\tau_i$ | same |
 | $\tau_V$ | the part of a shear stress that the shear force $V$ causes, added to the torsional part at a point | MPa | Week 4, L8 | course symbol |
 | $\sigma'$ | von Mises stress | MPa | Week 6, L16 | same ([§5-5, p. 261][S5-5]) |
 | $\sigma_0$, $\tau_0$ | nominal stress at a notch, as the stress-concentration chart defines it | MPa | Week 1, Lab 1; Week 3, L7 | same ([§3-13, p. 136][S3-13]) |
@@ -139,10 +143,10 @@ $i$ counts the load levels.
 
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
-| $S_y$ | yield strength | MPa | Week 1, L2 | same ([Table A-20, p. 1074][TA-20]) |
+| $S_y$ | yield strength | MPa | Week 1, L1 | same ([Table A-20, p. 1074][TA-20]) |
 | $S_{ut}$, $S_{uc}$ | ultimate strength in tension and in compression, $S_{uc}$ written as a positive number | MPa | Week 7, L17; L18 | same |
 | $S_{sy}$ | shear yield strength | MPa | Week 6, L16 | same |
-| $\epsilon_f$ | true strain at fracture: at least 0.05 for a ductile material | none | Week 7, L19 | same ([§5-3, p. 259][S5-3]) |
+| $\epsilon_f$ | true strain at fracture: at least 0.05 for a ductile material | none | Week 7, L19, in words; the equation sheet | same ([§5-3, p. 259][S5-3]) |
 | $n$, $n_d$ | factor of safety; design factor | none | Week 1, L1 | same ([§1-11, p. 15][S1-11]) |
 | $n_f$, $n_y$ | fatigue factor of safety; factor of safety against yielding on the first cycle | none | Week 8, L22 | same |
 | $\mu$, $\hat\sigma$; $z$, $\Phi(z)$ | mean and standard deviation of a quantity, as $\mu_S$ and $\hat\sigma_S$ for a strength; the standard normal variable and the probability below it | as the quantity; none | Week 10, L26 | same ([§1-12, p. 18][S1-12]) |
@@ -180,8 +184,9 @@ $i$ counts the load levels.
 | $F_n$ | normal force on a fit's interface, $F_n = 2\pi R l p$ | N | Week 11, Lab 11 | course symbol |
 | $\delta_o$, $\delta_i$, $\delta_d$ | growth of the hub's bore; change of the shaft's radius (negative); diametral interference $2\delta$ | mm | Week 11, L29 | same |
 | $E_o$, $\nu_o$; $E_i$, $\nu_i$ | modulus and Poisson's ratio of the outer member (the hub) and of the inner member (the shaft) of a fit | GPa, none | Week 11, L29 | same |
-| $f$ (friction) | coefficient of friction | none | Week 11, L29 | same |
+| $f$ (friction) | coefficient of friction | none | Week 1, L1 | same |
 | $r_c$, $r_n$, $e$ | radius of the centroidal axis and of the neutral axis of a curved beam; $e = r_c - r_n$ | mm | Week 11, L30 | same ([§3-18, p. 146][S3-18]) |
+| $e$ (load) | the eccentricity of a load: the distance from its line of action to the centroid of the section it bends, as for L18's arbor press | mm | Week 7, L18 | same as a column's eccentricity ([§4-14, p. 223][S4-14]) |
 | $c_i$, $c_o$; $\sigma_i$, $\sigma_o$ | distance from the neutral axis to the inner and outer fibers; the stress there | mm; MPa | Week 11, L30 | same |
 
 ### Bolted joints and columns
@@ -199,16 +204,21 @@ $i$ counts the load levels.
 | $L$, $L_T$ | a bolt's length under its head and its threaded length; the grip is $l$ | mm | Week 12, L33 | same ([§8-4, p. 448][S8-4]) |
 | $F_b$, $F_m$ | the bolt's tension and the members' force under an external load $P$: $F_b = CP + F_i$, $F_m = (1 - C)P - F_i$ | N | Week 12, L33 | same ([§8-7, p. 459][S8-7]) |
 | $\sigma_i$ (bolt) | a bolt's preload stress, $F_i/A_t$, in L34 only | MPa | Week 12, L34 | same ([§8-11, p. 468][S8-11]) |
+| $V$, $e$ (bolt group); $F'$, $F''_j$; $r_j$ | a load in the plane of a bolted joint, and the perpendicular distance from the bolt group's centroid to its line of action, so $M = Ve$; the primary shear on each bolt, $V/N$, and the secondary shear on bolt $j$, $Mr_j/\sum r^2$; bolt $j$'s distance from the centroid | N; mm; N; N; mm | Week 12, L34 | the method of [§8-12, p. 475][S8-12] |
 | $P_0$; $n_L$, $n_0$, $n_p$ | the external load at which the joint separates; the load factor against the bolt reaching its proof load, the factor against separation, and the bolt's whole tension against its proof load, $n_p = S_pA_t/(CP + F_i)$ | N; none | Week 12, L33 | same ([§8-9, p. 464][S8-9]) |
 | $C$ (joint) | joint constant, $C = k_b/(k_b + k_m)$ | none | Week 12, L33 | same ([§8-7, p. 459][S8-7]) |
 | $C$ (column) | end-condition constant of a column | none | Week 14, L36 | same ([§4-12, p. 218][S4-12]) |
+| $K$ (column) | effective-length factor, $K = 1/\sqrt{C}$, in the ruler-buckling activity only | none | Ruler-buckling activity | course symbol, from steel design practice; L36 writes $C$ |
 | $l/k$; $(l/k)_1$ | slenderness ratio of a column; its value where the Euler and Johnson curves meet, $(l/k)_1 = (2\pi^2 CE/S_y)^{1/2}$ | none | Week 13, Lab 13 | same ([§4-12, p. 218][S4-12]; [§4-13, p. 221][S4-13]) |
 | $\sigma_c$; $e$ (column) | the largest compressive stress in an eccentrically loaded column, from the secant formula; the eccentricity of its load | MPa; mm | Week 14, L37 | same ([§4-14, p. 223][S4-14]) |
 
-### Rolling bearings (L40)
+### Gears and rolling bearings (L35, L40)
 
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
+| $W^t$ | a gear's transmitted (tangential) load at the pitch circle in the Lewis equation; L9's $F_t$ | N | Week 13, L35 | same ([§14-1, p. 758][S14-1]) |
+| $F$ (gear), $m$, $N$ (gear), $Y$ | a gear tooth's face width; the module, pitch diameter per tooth; the number of teeth; the Lewis form factor | mm; mm; none; none | Week 13, L35 | same ([§14-1, p. 758][S14-1]) |
+| $K_v$, $V$, $n$ (gear) | the velocity factor; the pitch-line velocity; the gear's speed | none; m/s; rev/min | Week 13, L35 | same ([§14-1, p. 758][S14-1]) |
 | $C_{10}$, $L_{10}$ | a rolling bearing's catalog load rating; the rating life that goes with it, the revolutions that 90 percent of identical bearings reach | N; rev | Week 15, L40 | same ([§11-2, p. 593][S11-2]; [§11-3, p. 594][S11-3]) |
 | $F_D$, $L_D$ | the design load on a bearing; its life at that load, $L_D = (C_{10}/F_D)^a L_{10}$, with $a = 3$ for a ball bearing | N; rev | Week 15, L40 | same ([§11-3, p. 594][S11-3]) |
 
@@ -272,11 +282,18 @@ Shigley's. The rule the course follows for each:
 - **$D$**: the larger diameter at a shoulder, and the damage in Miner's rule,
   $D = \sum n_i/N_i$, only there.
 - **$F$ and $P$**: every force is $F$, except Shigley's $P$ for the external
-  load on a bolted joint and the axial load on a column.
+  load on a bolted joint and the axial load on a column. L35's Lewis equation
+  keeps Shigley's gear symbols ([§14-1, p. 758][S14-1]): $W^t$ the
+  transmitted load (L9's $F_t$), $F$ the face width, $m$ the module, $N$ the
+  number of teeth, $Y$ the form factor, $K_v$ the velocity factor, $V$ the
+  pitch-line velocity and $n$ the speed in rev/min. L35 names each where it
+  appears. A belt's two pulls are $F_1$ on the tight side and $F_2$ on the
+  slack side (L9).
 - **$F_a$ and $F_m$**: in fatigue, the alternating and midrange force. On
   bolted-joint pages $F_m$ is the members' force and $F_b$ the bolt's, as in
-  [§8-7][S8-7]; the two uses never meet on one page. An axial force is $F$,
-  never $F_a$.
+  [§8-7][S8-7]. An axial force is $F$, except in Week 4's combined loading,
+  where a transverse force $F$ acts on the same shaft and the axial force is
+  $F_a$. No page uses two of these meanings.
 - **$L$**: a bolt's length under its head (L33). Every other length is $l$.
   In the bearing examples of L35 and L40, $L$ is a life in revolutions, as
   in $FL^{1/a}$ = constant ([§11-3, p. 594][S11-3]).
@@ -286,12 +303,15 @@ Shigley's. The rule the course follows for each:
   and a stress, only there.
 - **$A$ and $B$**: $A$ is an area. In a thick-walled cylinder $A$ and $B$ are
   the two constants of the solution ([§3-14, p. 138][S3-14]), only in those
-  equations. On a stress, the subscripts $A$ and $B$ name the in-plane
+  equations, and in Lab 12's fit for the members' stiffness,
+  $k_m = EdA\exp(Bd/l)$, they are the fit's two constants
+  ([§8-5, p. 451][S8-5]). On a stress, the subscripts $A$ and $B$ name the in-plane
   principal stresses, so the stress at a point labeled A is described in
   words ("$\sigma_x$ at point A"). On a reaction, a shear, a moment or a
   position, a point's letter names the point ($R_A$, $V_A$, $M_B$, $x_B$).
-- **$e$**: $r_c - r_n$ in a curved beam, and the eccentricity of the load on
-  a column; the two never meet on one page.
+- **$e$**: $r_c - r_n$ in a curved beam, and the eccentricity of a load (L18's
+  arbor press, L34's bolt group, a column); the meanings never meet on one
+  page.
 - **$\sigma_i$**: the stress at a curved beam's inner fiber (Week 11, L30).
   In Week 12's L34 only, as in [§8-11, p. 468][S8-11], it is a bolt's
   preload stress, $\sigma_i = F_i/A_t$; the two never meet on one page.
@@ -338,6 +358,7 @@ Shigley's. The rule the course follows for each:
 [S1-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/54[data-uuid-7bfd6d67c3f44fa0b061110350638fc4]!/4
 [S1-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/56[data-uuid-17c146aefb0e4d8c8bc4215ff068ebb4]!/4
 [S3-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4
+[S3-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4
 [S3-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4
 [S3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4
 [S3-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4
@@ -359,6 +380,7 @@ Shigley's. The rule the course follows for each:
 [S8-6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4
 [S8-7]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/312[data-uuid-8814e3a81c994b3a96da36048072cbeb]!/4
 [S8-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4
+[S8-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/322[data-uuid-1d9effdcd4394434b0f3ee194a205060]!/4
 [S8-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4
 [TA-15]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]
 [TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]
@@ -374,3 +396,4 @@ Shigley's. The rule the course follows for each:
 [S4-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4
 [S11-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4
 [S11-3]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4
+[S14-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/484[data-uuid-b979f3e631bf4c8e985301754e894ea3]!/4

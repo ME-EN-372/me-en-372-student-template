@@ -71,16 +71,17 @@ the shallowest that works; the 80 mm bar moves 3.84 mm.
   wall plate adds nothing to its stiffness."
 - The load on one bar: "Each bar carries the water pressure on a 500 mm wide
   strip of wall", and "full of water (density 1000 kg/m³)", so the pressure
-  grows linearly from zero at the surface to $\rho g H$ at the floor.
+  grows linearly from zero at the surface to the density times $gH$ at the
+  floor.
 - The method: no case in [Table A-9, p. 1047][TA-9] has a load that grows
   linearly with depth, so the deflection comes from integration.
 
 **Solution.** Take $x$ up from the floor and $y$ outward, the way the water
 pushes.
 
-1. Load per unit height on one bar: $q(x) = \rho g s (H - x) = q_0 (1 - x/H)$,
-   with $s = 0.5$ m the spacing and
-   $q_0 = \rho g s H = (1000)(9.81)(0.5)(1.2) = 5886\ \text{N/m} = 5.886\ \text{N/mm}$.
+1. Load per unit height on one bar, the pressure at depth $H - x$ times the
+   spacing $s = 0.5$ m: $q(x) = q_0 (1 - x/H)$, with $q_0$ the density times
+   $g s H$: $q_0 = (1000)(9.81)(0.5)(1.2) = 5886\ \text{N/m} = 5.886\ \text{N/mm}$.
 2. Moment at height $x$, from the part of the bar above the cut (load
    $q_0 (H - x)^2/(2H)$ acting $(H - x)/3$ above the cut):
    $M(x) = \dfrac{q_0 (H - x)^3}{6H}$, bending the bar outward.

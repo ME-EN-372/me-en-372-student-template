@@ -5,7 +5,7 @@
 # Chalk & Tootsie Roll: Brittle vs. Ductile Failure
 
 **Course:** ME EN 372, Machine Design  
-**Activity:** 2.2 · Builds: stress and fatigue-life analysis · Shigley [§3-9](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4) (torsion), [§5-2](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4) to [§5-5](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4) & [§5-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/220[data-uuid-9d503cb763314b82989f68b3fc9b0e5c]!/4) (ductile and brittle static failure)  
+**Activity:** 2.2 · Builds: stress and fatigue-life analysis · Shigley [§3-12](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4), p. 126 (torsion), [§5-2](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/208[data-uuid-fad1c3aa5578477d8370913b02ff3857]!/4), p. 257 to [§5-5](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4), p. 261 and [§5-8](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/220[data-uuid-9d503cb763314b82989f68b3fc9b0e5c]!/4), p. 274 (ductile and brittle static failure)  
 **Duration:** 20 min (whole-lecture demonstration with individual hands-on)  
 **Group size:** individual specimens, discuss in pairs
 
@@ -71,17 +71,17 @@ failure. The physical intuition behind Shigley's [Chapter 5](https://byu.vitalso
 
 > **Pure torsion of a round bar:**
 >
-> $$\tau = \frac{T c}{J}$$
+> $$\tau_{\max} = \frac{T r}{J}$$
 >
 > where:
 >
-> - $\tau$ = shear stress at the surface (psi)
+> - $\tau_{\max}$ = shear stress at the surface (psi)
 > - $T$ = applied torque (lb·in)
-> - $c$ = outer radius (in)
+> - $r$ = outer radius (in)
 > - $J$ = polar second moment of area, $\pi d^4 / 32$ for a solid round (in⁴)
 >
 > On the surface element this pure-shear state gives principal stresses
-> $\sigma_1 = +\tau$ and $\sigma_3 = -\tau$ acting at **45°** to the axis, 
+> $\sigma_1 = +\tau_{\max}$ and $\sigma_3 = -\tau_{\max}$ acting at **45°** to the axis:
 > the key geometric fact this whole demo turns on.
 
 

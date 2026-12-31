@@ -55,7 +55,8 @@ $$
 W^t = \frac{2T}{d}, \qquad d = mN
 $$
 
-$W^t$ is the transmitted (tangential) load at the pitch circle, $T$ the torque
+$W^t$ is the transmitted (tangential) load at the pitch circle (L9's $F_t$),
+$T$ the torque
 on the gear, $d$ its pitch diameter, $N$ its number of teeth and $m$ the
 module (pitch diameter per tooth, in mm). Here $F$ is the **face width** of
 the tooth, as in Shigley, not a force. $Y$ is the Lewis form factor, a number
@@ -74,7 +75,7 @@ The peak stress at a notch is the nominal stress at the notch's root diameter
 times the stress-concentration factor ([§3-13, p. 136][S3-13]):
 
 $$
-\sigma_{max} = K_t\,\sigma_0, \qquad \sigma_0 = \frac{32M}{\pi d^3}
+\sigma_{\max} = K_t\,\sigma_0, \qquad \sigma_0 = \frac{32M}{\pi d^3}
 $$
 
 A rolling bearing fails by fatigue of its races, so its life falls steeply as
@@ -102,8 +103,8 @@ render: [make_cad_figures.py](figures/make_cad_figures.py)
 **Given.** A 15-tooth steel pinion drives a 60-tooth gear on the cutter shaft.
 Counted and measured on the bench: module $m = 1.25$ mm (from the outside
 diameters) and face width $F = 10$ mm. The teeth are taken to be the
-standard spur-tooth form of Table 14-2, with a 20° pressure angle (Example 2
-says what that is) and cut profiles. A pinion with this few teeth is usually
+standard spur-tooth form of Table 14-2, with a 20° pressure angle (defined in
+[L9](../week-04/l9-full-pipeline.md)) and cut profiles. A pinion with this few teeth is usually
 cut with a modified profile, so the standard form factor is an estimate for
 it. With the cutters working through a full stack of paper, the pinion
 carries $T = 4.0$ N m at
@@ -235,7 +236,7 @@ lives compare?
 | Lewis bending stress, [§14-1, p. 758][S14-1] | $\sigma = \dfrac{K_v W^t}{F m Y}$ | the bending stress at a gear tooth's root | spur teeth; the whole load at the tip of one tooth; metric module |
 | Transmitted load | $W^t = \dfrac{2T}{d}$, $d = mN$ | the tooth load from the torque | $W^t$ at the pitch circle |
 | Velocity factor, cut or milled teeth | $K_v = \dfrac{6.1 + V}{6.1}$ | the dynamic allowance in the Lewis stress | $V = \pi d n/60$ in m/s |
-| Peak stress at a notch, [§3-13, p. 136][S3-13] | $\sigma_{max} = K_t \sigma_0$ | ranking notches | linear elastic; $\sigma_0$ at the root diameter |
+| Peak stress at a notch, [§3-13, p. 136][S3-13] | $\sigma_{\max} = K_t \sigma_0$ | ranking notches | linear elastic; $\sigma_0$ at the root diameter |
 | Bending and torsion of a round shaft | $\sigma_0 = \dfrac{32M}{\pi d^3}$, $\tau_0 = \dfrac{16T}{\pi d^3}$ | nominal stresses at a section | solid round section |
 | Bearing lives, [§11-3, p. 594][S11-3] | $\dfrac{L_A}{L_B} = \left(\dfrac{R_B}{R_A}\right)^3$ | comparing two lives | two identical ball bearings at the same reliability; the exponent is 10/3 for roller bearings |
 

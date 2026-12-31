@@ -7,8 +7,10 @@ Serves open-course/docs on a local port and checks, in this order:
 
 1. desktop slide view, keyboard only: each piece answered, with the numbers
    on screen compared with week02_pieces_ref.py for the student's problem;
-2. progress: a reload resumes at the last slide; export, reset and import
-   round-trip through a file;
+2. progress: a reload resumes at the last slide; the panel keeps Tab and
+   Shift+Tab inside it, and Escape closes it and gives the focus back; the
+   reset confirmation names the problem number it replaces; export, reset
+   and import round-trip through a file;
 3. a phone (390 x 844, touch) in portrait and landscape: page view, the
    pieces answered by tapping;
 4. scripts off: every slide reads as one page, answers and fallbacks shown;
@@ -146,6 +148,16 @@ def desktop(browser, base: str, shots: Path):
     expect(piece.locator(".fb")).to_contain_text("Right.")
     best_m = c["M_L"][c["best"]] / (c["L"] * 1000)
     expect(piece.locator("svg")).to_contain_text(f"{best_m:.0f}".replace("-", "−") + " N·m")
+    # Each span's V is labeled with its value, in the drawing and for screen readers.
+    labels = [st["label"] for st in ref.shear_steps(c)]
+    drawn = piece.locator("svg text").all_text_contents()
+    assert all(lab in drawn for lab in labels), (labels, drawn)
+    assert ", ".join(labels) in piece.locator("svg").get_attribute("aria-label")
+    # With M shown the drawing no longer fills its box's width; a click still lands where aimed.
+    box, H = piece.locator("svg").bounding_box(), float(piece.locator("svg").get_attribute("viewBox").split()[3])
+    s = min(box["width"] / 520, box["height"] / H)
+    page.mouse.click(box["x"] + (box["width"] - 520 * s) / 2 + 40 * s, box["y"] + (box["height"] - H * s) / 2 + 68 * s)
+    expect(piece.locator(".tap")).to_contain_text("Chosen: at bearing A.")
     page.screenshot(path=str(shots / "desktop-l3-critical.png"))
 
     # Your own shaft: a swapped reaction gets its own hint, then the right answers.
@@ -170,6 +182,9 @@ def desktop(browser, base: str, shots: Path):
     page.fill("#week02-l3-shaft-m", num(s["Mmax"]))
     page.keyboard.press("Enter")
     expect(piece.locator(".fb").nth(1)).to_contain_text(f"Right: {s['Mmax']:.0f} N·m")
+    piece.get_by_role("button", name="Show the worked solution").click()
+    shown = piece.locator("div.read").last.inner_text().splitlines()
+    assert shown == [t.replace("R_A", "RA").replace("R_B", "RB") for t in ref.shaft_lines(s)], shown
     page.screenshot(path=str(shots / "desktop-l3-shaft.png"))
 
     # Books: choose 2, then spread them end to end.
@@ -197,7 +212,7 @@ def desktop(browser, base: str, shots: Path):
     expect(piece.locator(".fb").nth(0)).to_contain_text("mass in kilograms times the reach")
     page.fill("#week02-l4-arm-m", num(a["M"]))
     page.keyboard.press("Enter")
-    expect(piece.locator(".fb").nth(0)).to_contain_text(f"Right: M = W l")
+    expect(piece.locator(".fb").nth(0)).to_have_text(ref.arm_lines(a)["right"])
     tab_to(page, "e.name === 'week02-l4-arm-v'")
     if a["tool"] != "right":
         page.keyboard.press("ArrowRight")                  # accept -> reject
@@ -224,6 +239,36 @@ def desktop(browser, base: str, shots: Path):
     expect(panel).to_contain_text("Interactive pieces done here: 4 of 4")
     expect(panel).to_contain_text(f"Your problem number is {SEED}")
     page.screenshot(path=str(shots / "desktop-progress-panel.png"))
+    # Tab and Shift+Tab cycle through the panel's buttons and never reach the slide behind it.
+    inside = "document.getElementById('progress-panel').contains(document.activeElement)"
+    active = "document.activeElement.textContent"
+    names = panel.get_by_role("button").all_inner_texts()
+    assert page.evaluate(active) == names[0], page.evaluate(active)
+    seen = []
+    for _ in range(len(names) + 2):
+        page.keyboard.press("Tab")
+        assert page.evaluate(inside), "Tab left the progress panel"
+        seen.append(page.evaluate(active))
+    assert seen[:len(names)] == names[1:] + names[:1], seen
+    seen = []
+    for _ in range(len(names) + 2):
+        page.keyboard.press("Shift+Tab")
+        assert page.evaluate(inside), "Shift+Tab left the progress panel"
+        seen.append(page.evaluate(active))
+    back = names[::-1]
+    start = back.index(seen[0])
+    assert seen[:len(names)] == back[start:] + back[:start], seen
+    # Escape closes it and gives the focus back to the button that opened it.
+    page.keyboard.press("Escape")
+    expect(panel).to_be_hidden()
+    page.evaluate("Deck.go(0)")
+    tab_to(page, "!!e.closest('.deck-tools')")
+    page.keyboard.press("Enter")
+    expect(panel).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(panel).to_be_hidden()
+    assert page.evaluate("!!document.activeElement.closest('.deck-tools')"), page.evaluate(active)
+    page.keyboard.press("p")
     with page.expect_download() as dl:
         panel.get_by_role("button", name="Export progress to a file").click()
     saved = shots / "progress-export.json"
@@ -232,10 +277,13 @@ def desktop(browser, base: str, shots: Path):
     assert data["format"] == "me-en-372-progress" and data["seed"] == SEED, data
     assert all(data["pieces"][k]["done"] for k in ("week02-l3-belt", "week02-l3-critical", "week02-l3-shaft",
                                                    "week02-l3-books", "week02-l4-arm")), data["pieces"]
-    page.once("dialog", lambda d: d.accept())
+    # The reset confirmation says the problem number changes too.
+    asked: list[str] = []
+    page.once("dialog", lambda d: (asked.append(d.message), d.accept()))
     panel.get_by_role("button", name="Reset all progress").click()
     page.wait_for_load_state("load")
     page.wait_for_function("window.deckReady === true")
+    assert asked and f"new problem number in place of {SEED}" in asked[0], asked
     after = page.evaluate(f"JSON.parse(localStorage.getItem('{KEY}'))")
     assert after["pieces"] == {} and after["decks"].get("week02-l3", {}).get("slide", 0) == 0, after
     page.keyboard.press("p")
@@ -276,7 +324,8 @@ def phone(browser, base: str, shots: Path):
         secs = ref.sections(c)
         right = [s for s in secs if ref.verdict(c, s) == "right"][0]
         crit = page.locator('[data-piece="week02-l3-critical"]')
-        crit.scroll_into_view_if_needed()
+        # The drawing can be taller than a landscape phone's screen: bring its top into view.
+        crit.locator("svg").evaluate("e => e.scrollIntoView({block: 'start'})")
         box = crit.locator("svg").bounding_box()
         x = box["x"] + (40 + 440 * right["x"] / c["L"]) * box["width"] / 520
         y = box["y"] + 68 * box["width"] / 520

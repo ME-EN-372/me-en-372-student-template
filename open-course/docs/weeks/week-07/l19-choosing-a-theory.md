@@ -10,9 +10,8 @@ and read Shigley [§5-11, p. 278][S5-11], selection of failure criteria, and
 [L17](l17-ductile-failure.md) gave two theories for ductile parts, maximum
 shear stress (MSS) and distortion energy (DE), and
 [L18](l18-brittle-failure.md) two for brittle parts, brittle Coulomb-Mohr
-(BCM) and modified Mohr (MM). [Week 3](../week-03/index.md) found the
-stress-concentration factor $K_t$, the ratio
-of the peak stress at a hole, fillet or groove to the nominal stress there.
+(BCM) and modified Mohr (MM). [L7](../week-03/l7-stress-concentrations.md)
+found the stress-concentration factor $K_t$, the ratio of the peak stress at a hole, fillet or groove to the nominal stress there.
 This lecture puts the choices in order.
 
 ## The idea: the material chooses the theory
@@ -55,11 +54,11 @@ notch; that is fatigue, from Week 8.
 **Stress concentration.**
 
 $$
-\sigma_{\max} = K_t\, \sigma_{\text{nom}}
+\sigma_{\max} = K_t\, \sigma_0
 $$
 
 is compared with $S_{ut}$ for a brittle part; for a ductile part under a
-steady load, $\sigma_{\text{nom}}$ is compared with $S_y$.
+steady load, $\sigma_0$ is compared with $S_y$.
 
 **Sizing a solid round shaft.** For a section carrying a bending moment $M$
 and a torque $T$, with design factor $n_d$, substituting
@@ -104,9 +103,9 @@ hole, and the tension is a steady load.
 **Solution.**
 
 1. Net section: $A = (50 - 20)(15) = 450\ \text{mm}^2$, so
-   $\sigma_{\text{nom}} = 12\,000/450 = 26.67$ MPa.
+   $\sigma_0 = 12\,000/450 = 26.67$ MPa.
 2. Steel: ductile, so DE (here a single tensile stress, so $\sigma' =
-   \sigma_{\text{nom}}$), with $K_t$ left out:
+   \sigma_0$), with $K_t$ left out:
    $n = 260/26.67 = 9.75$.
 3. Gray iron: brittle, so a fracture theory with $K_t$ applied. The peak
    stress at the hole edge is $2.2 \times 26.67 = 58.7$ MPa, a single tensile
@@ -134,9 +133,9 @@ $K_t$, which this example applies to the iron bar only.
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l19-ex2-winch.step)).*
 
-**Given.** The pinion shaft of a hand winch runs in two bearings 120 mm
-apart, which act as simple supports. The pinion sits at midspan, and the gear
-mesh pushes it with a resultant 1.5 kN; the crank applies $T = 40$ N m between
+**Given.** The pinion shaft of a hand winch runs in two bearings
+$l = 120$ mm apart, which act as simple supports. The pinion sits at midspan,
+and the gear mesh pushes it with a resultant $F = 1.5$ kN; the crank applies $T = 40$ N m between
 the crank and the pinion. The shaft is cold-drawn 1018 steel, $S_y = 370$ MPa
 ([Table A-20, p. 1074][TA-20]). The design factor is $n_d = 2.5$, and the
 shaft is stocked in 16, 18 and 20 mm.
@@ -208,8 +207,8 @@ by both theories.
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
 | Ductile or brittle | ductile if the elongation at fracture is at least about 5 percent | choosing the family of theory | the material as used |
-| Stress concentration, brittle | $\sigma_{\max} = K_t\, \sigma_{\text{nom}}$, compared with $S_{ut}$ | fracture at a notch | brittle, any load |
-| Stress concentration, ductile | $\sigma_{\text{nom}}$ compared with $S_y$ | yielding at a notch | ductile, one steady load |
+| Stress concentration, brittle | $\sigma_{\max} = K_t\, \sigma_0$, compared with $S_{ut}$ | fracture at a notch | brittle, any load |
+| Stress concentration, ductile | $\sigma_0$ compared with $S_y$ | yielding at a notch | ductile, one steady load |
 | Shaft diameter, DE | $d = \left(\dfrac{32\, n_d}{\pi S_y}\sqrt{M^2 + \tfrac{3}{4}T^2}\right)^{1/3}$ | sizing a shaft for bending and torsion | ductile, steady loads, solid round |
 | Shaft diameter, MSS | $d = \left(\dfrac{32\, n_d}{\pi S_y}\sqrt{M^2 + T^2}\right)^{1/3}$ | same, conservative | same |
 

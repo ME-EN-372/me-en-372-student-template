@@ -116,8 +116,8 @@ describes the setup (optional).
 
 ![CAD model of the nip rollers of a laminating machine: a solid 40 mm lower roller running in pillow-block bearings A and B, with the upper roller pressing on it along its whole length](figures/l11-ex1-roller.png)
 
-*Nip rollers of a laminating machine. CAD model and render:
-[make_cad_figures.py](figures/make_cad_figures.py)
+*Nip rollers of a laminating machine. Computer-aided design (CAD) model and
+render: [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l11-ex1-roller.step)).*
 
 **Given.** The lower roller is solid steel, $d = 40$ mm, and runs in bearings
@@ -189,8 +189,9 @@ and whether it meets the limit.
 
 1. Section: $I = \dfrac{b h^3 - (b - 2t)(h - 2t)^3}{12} = \dfrac{80(160)^3 - 70(150)^3}{12} = 7.619 \times 10^6\ \text{mm}^4$,
    with $b$ the width, $h$ the height and $t$ the wall.
-2. Own weight as a uniform load: $A = 80(160) - 70(150) = 2300\ \text{mm}^2$, so
-   $q = -\rho g A = -(7850)(9.81)(2300 \times 10^{-6}) = -177\ \text{N/m} = -0.177\ \text{N/mm}$.
+2. Own weight as a uniform load: $A = 80(160) - 70(150) = 2300\ \text{mm}^2$, and
+   $q$ is the steel's density (7850 kg/m³) times $gA$, downward:
+   $q = -(7850)(9.81)(2300 \times 10^{-6}) = -177\ \text{N/m} = -0.177\ \text{N/mm}$.
 3. Tip force alone (cantilever, end force):
    $y_1 = -\dfrac{F l^3}{3EI} = -\dfrac{(1500)(3000)^3}{3(207\,000)(7.619 \times 10^6)} = -8.56\ \text{mm}$.
 4. Own weight alone (cantilever, uniform load):

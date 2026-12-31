@@ -2,8 +2,9 @@
 
 One lab meets each Thursday. In a finite element lab a pair builds a model of
 a part in Ansys Workbench, checks it against a hand calculation, and makes one
-decision about the model that the report defends. The project labs are working
-sessions for the [design project](../project/index.md).
+decision about the model that its report, or for Labs 1 and 5 a shorter
+deliverable, defends. The project labs are working sessions for the
+[design project](../project/index.md).
 
 Each finite element lab has a handout (the purpose, the hand calculations, the
 steps and why, the decision, the deliverable and its points), a key (the
@@ -27,6 +28,8 @@ The project labs: [Lab 4](../weeks/week-04/lab-4.md),
 [Lab 10](../weeks/week-10/lab-10.md) and [Lab 14](../weeks/week-14/lab-14.md).
 There is no Lab 6: the first exam takes that Thursday.
 
-Each week page lists the day and time its lab meets and when its deliverable is
-due. Each key links the script that recomputes every number in its handout and
-key, and the independent CalculiX model of the lab's part.
+Each week page lists the day its lab meets and when its deliverable is due; the
+[Fall 2026 semester calendar](../course/fall-2026-semester-calendar.md) gives
+the lab sections' times. Each key links the script that recomputes every
+number in its handout and key, and the independent CalculiX model of the
+lab's part.

@@ -52,8 +52,8 @@ bearings that both hold a shaft axially fight its thermal growth.
 
 **Axial members.** A bar of length $l$, area $A$ and modulus $E$ under an
 axial force $F$ changes length by $\delta = F l/(AE)$
-([§4-2, p. 181][S4-2]), so it acts as a spring of stiffness
-$k = AE/l$. Free to grow, a bar warmed by $\Delta T$ lengthens by
+([§4-2, p. 181][S4-2]), so it acts as a spring whose stiffness, force per
+unit stretch, is $F/\delta = AE/l$. Free to grow, a bar warmed by $\Delta T$ lengthens by
 $\delta = \alpha\, \Delta T\, l$, where $\alpha$ is the coefficient of
 thermal expansion ([§3-17, p. 145][S3-17]). Held rigidly at both ends, it
 cannot grow, and the stress is
@@ -238,7 +238,7 @@ statics give, and what is the extra condition?
 
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
-| Axial stiffness | $k = \dfrac{AE}{l}$ | a bar as a spring | uniform bar, elastic |
+| Axial stiffness | $\dfrac{F}{\delta} = \dfrac{AE}{l}$ | a bar as a spring | uniform bar, elastic |
 | Free thermal growth | $\delta = \alpha\, \Delta T\, l$ | how much a part tries to grow | uniform temperature change |
 | Fully restrained thermal stress | $\sigma = -E \alpha\, \Delta T$ | stress when growth is prevented | rigid supports, elastic |
 | Springs in series | $F = \dfrac{\alpha\, \Delta T\, l}{1/k_s + 1/k_h}$ | force when the supports give | shaft and supports elastic |

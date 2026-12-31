@@ -12,7 +12,7 @@ before the first ruler is loaded, and never revise them afterwards.
 lets the ruler bend most easily, the one with the small *h*). Take
 $E_{\mathrm{steel}} = 30 \times 10^6$ psi.
 
-**P-3.** Using your *I* from P-2 and the **per-test unsupported length** *L*
+**P-3.** Using your *I* from P-2 and the **per-test unsupported length** *l*
 from the Setup page (12.0, 10.0, 11.0, 11.0 in for pinned-pinned, fixed-fixed,
 fixed-pinned, fixed-free respectively, the C-clamps consume 1 in of grip at
 each end they hold), compute the theoretical $P_{\mathrm{cr}}$ for each of the
@@ -34,8 +34,8 @@ approximates this column? Justify in one sentence.
 Once you have seen your first buckling failure, you start spotting the geometry
 everywhere. Each example below is a slender compression member that fails by
 *instability*, bowing sideways, well below the load that would crush the
-material. Watch for the **slenderness ratio** $L / r$ (longer + thinner =
-buckles sooner) and the **mode shape** (which of today's four end conditions it
+material. Watch for the **slenderness ratio** $l / k$ (longer + thinner =
+buckles sooner) and the **mode shape** (which of this lab's four end conditions it
 most resembles).
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.6em;margin:1em 0;">
@@ -53,10 +53,10 @@ In 1907 the south anchor arm of the Quebec Bridge cantilever truss collapsed
 during construction, killing 75 workers. The lower **compression chords**, 
 long, slender, built-up steel members, were undersized for the dead load of
 the growing structure. They buckled laterally, exactly as Euler's formula
-predicts: $P_{\mathrm{cr}} = \pi^2 E I / (K L)^2$. The design span had been
+predicts: $P_{\mathrm{cr}} = C\pi^2 E I / l^2$. The design span had been
 extended without re-checking $P_{\mathrm{cr}}$ for the heavier load, and the
 Royal Commission identified inadequate cross-sectional area and insufficient
-lateral stiffness as proximate causes. Today's lab is a hands-on, room-scale
+lateral stiffness as proximate causes. This lab is a hands-on, room-scale
 version of the same calculation those engineers got wrong.
 
 *Reference:* Report of the Royal Commission on the Quebec Bridge Inquiry,

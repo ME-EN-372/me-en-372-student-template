@@ -189,7 +189,7 @@ when you let go.
 - Collar friction adds: "through a thrust collar of mean diameter 30 mm" and
   "a friction coefficient of 0.15 for both the thread and the collar."
 - Hand force: "The handle is turned by a hand 200 mm from the screw's axis",
-  so $P = T/(200\ \text{mm})$.
+  so the hand force is $F_h = T/(200\ \text{mm})$.
 
 **Solution.**
 
@@ -197,7 +197,7 @@ when you let go.
 2. $T_R = \dfrac{F d_m}{2}\,\dfrac{l + \pi f d_m}{\pi d_m - f l} = \dfrac{(4000)(19.5)}{2}\,\dfrac{5 + \pi(0.15)(19.5)}{\pi(19.5) - (0.15)(5)} = (39\,000)\dfrac{14.189}{60.511} = 9145\ \text{N mm}$
 3. $T_c = \dfrac{F f_c d_c}{2} = \dfrac{(4000)(0.15)(30)}{2} = 9000\ \text{N mm}$
 4. $T = T_R + T_c = 18\,145\ \text{N mm} = 18.1\ \text{N m}$
-5. $P = \dfrac{T}{200\ \text{mm}} = \dfrac{18\,145}{200} = 90.7\ \text{N}$
+5. $F_h = \dfrac{T}{200\ \text{mm}} = \dfrac{18\,145}{200} = 90.7\ \text{N}$
 6. Self-locking: $\pi f d_m = \pi(0.15)(19.5) = 9.19$ mm $> l = 5$ mm, so the
    thread alone holds the jaw. The torque to loosen it, thread only, is
    $T_L = (39\,000)\dfrac{9.189 - 5}{61.261 + 0.75} = 2635\ \text{N mm}$,
@@ -217,7 +217,7 @@ is low, as a self-locking screw's must be. And 90.7 N is a firm one-hand push.
 | $d_m = 19.5$ mm and $l = 5$ mm | 3 |
 | $T_R = 9.15$ N m from the square-thread equation | 6 |
 | $T_c = 9.00$ N m and $T = 18.1$ N m | 4 |
-| $P = 90.7$ N | 4 |
+| $F_h = 90.7$ N | 4 |
 | Self-locking, with the reason ($\pi f d_m > l$, or $\phi > \lambda$) | 5 |
 
 ## Problem 4 (15 points)

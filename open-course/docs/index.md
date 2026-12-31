@@ -16,7 +16,7 @@ components.
 - **Revised:** the same course, revised page by page after Fall 2026. Each
   page says at the top which edition it is in and whether a person has checked
   it. [Week 2](weeks/week-02/index.md) was the first revised week and is the
-  model for the rest.
+  model for the rest. Every week has since been revised.
 
 Several labs ran differently from their handouts in Fall 2026. From Lab 5 on,
 the finite element labs ran in a shorter form: students followed a walkthrough
@@ -30,43 +30,55 @@ and press fit. The student template keeps the
 ## How the site is organized
 
 - **[By week](weeks/index.md):** the semester in order. Each week has its
-  lectures and, when the week had them, its homework with the key, its lab
-  with the tutorial and the key, and extra resources.
+  Shigley reading and its lectures and, when the week had them, its homework
+  with the key and its lab with the tutorial and the key.
 - **[By topic](topics/index.md):** the same material grouped by subject, with
   the Shigley sections each topic follows.
+- **[Thursday labs](labs/index.md):** every lab's handout, the finite element
+  labs' keys and tutorials, and the format of a lab report.
+- **[Hands-on activities](activities/index.md):** short experiments with cheap
+  materials, each with a prediction to write down before the test.
 - **[Design project](project/index.md):** the product teardown project and its
   assignments.
+- **[Assessments](assessments/index.md):** the exams' format and coverage, the
+  practice exams with keys, the equation sheet and the rubrics.
 - **[Course](course/index.md):** policies, notation and the schedule.
 - **[For instructors](instructors/adapt.md):** how to reuse and adapt the
-  course, how pages are checked, and how the course was made.
+  course, how pages are checked, how the course was made, the options for
+  hosting it and for a course assistant, and the demonstrations still to
+  film.
 
 ## What each item is
 
 | Item | What you will find |
 |---|---|
-| Lecture | An interactive presentation that runs in the browser (arrow keys step through it, and each question hides its answer until you click); revised weeks add a page per lecture that explains the idea before the worked examples |
+| Lecture | A page that explains the idea before the worked examples, and an interactive presentation that runs in the browser (arrow keys step through it, and each question hides its answer until you click); L1 has only its page |
 | Homework | The problem set and the key, with figures |
 | Lab | The handout, the step-by-step tutorial, and the key with the reference results |
 | Project | The product teardown project and its rubrics |
-| Rubrics and exams | How homework, pre-class check-ins and lab write-ups were graded; the [assessments page](assessments/index.md) also has the exam material the open copy holds |
+| Rubrics and exams | How homework, pre-class check-ins and lab reports were graded; the [assessments page](assessments/index.md) also has the exam material the open copy holds |
 
 ## Working through it on your own
 
 You need no account. Start at [Week 1](weeks/week-01/index.md) and go in
 order.
 
-- **Your progress stays in your browser.** Each presentation saves your
-  answers and gives you your own problem numbers, and its "Your progress"
-  panel exports, imports and resets them. Course pages offer to take you back
+- **Your progress stays in your browser.** Every week has at least one
+  presentation with interactive pieces: slides that wait for your prediction
+  or answer, some with numbers set by your own problem number. Those
+  presentations save your answers, and their "Your progress" panel exports,
+  imports and resets them. Course pages offer to take you back
   to the page or presentation you opened last. Your progress is not sent
   anywhere.
 - **Do:** the lectures and their presentations, the homework (each week page
   links the key; check your work against it after you have done it), and the
   labs if you have Ansys Workbench (each tutorial shows every click).
 - **Skip or adapt:** the pre-class check-ins, Assignment 0, the course
-  repository and its AI assistant, and the submission links and due times.
-  They belonged to the class enrolled in Fall 2026. Where a page asks you to
-  hand something in, keep it for yourself and compare it with the key.
+  repository and its AI assistant, the oral defense, and the submission links
+  and due times. They belonged to the class enrolled in Fall 2026. Where a
+  page asks you to hand something in, keep it for yourself and compare it
+  with the key. The design project, written for a team, can be done alone
+  and checked against its [rubric](project/rubric.md).
 - **The textbook links** open the publisher's reader through BYU and need a
   BYU login. Each one also gives the section and page, so you can find the
   same place in any copy of Shigley.

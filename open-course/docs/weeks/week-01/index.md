@@ -4,7 +4,7 @@ title: "Course introduction; axial and torsional stress, and Mohr's circle"
 as_taught: Mon Aug 31 to Fri Sep 4, 2026
 meetings:
   - {day: Wed, item: "L1: course introduction, stress, strength and the factor of safety", page: l1-course-introduction.md}
-  - {day: Thu, item: "Lab 1: finite element analysis (FEA) onboarding", page: lab-1.md}
+  - {day: Thu, item: "Lab 1: finite element onboarding", page: lab-1.md}
   - {day: Fri, item: "L2: axial and torsional stress, and Mohr's circle", page: l2-axial-torsion-mohr.md}
 due:
   - {day: Wed, time: "17:00", item: "Assignment 0, part 1: your GitHub username", required: true}
@@ -56,7 +56,7 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 1: FEA onboarding](lab-1.md): the finite element analysis (FEA)
+- [Lab 1: Finite element onboarding](lab-1.md): the finite element analysis (FEA)
   software, your team, your course repository and a first finite element
   model. Clicks are in the
   [step-by-step tutorial](../../lab-01-fea-onboarding/index.html).

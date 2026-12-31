@@ -73,7 +73,8 @@ $$
 $$
 
 Here $\sigma_z$ is the normal stress on the $z$ face, $\tau_{yz}$ and
-$\tau_{zx}$ the shear stresses on the planes that involve $z$, $\lambda$ a
+$\tau_{zx}$ the two shear stresses on the $z$ face, along $y$ and along $x$
+(they pair with the shears along $z$ on the $y$ and $x$ faces), $\lambda$ a
 principal stress, and $I_1$, $I_2$ and $I_3$ the **stress invariants**: the
 same numbers whichever directions $x$, $y$ and $z$ are chosen. Units are MPa,
 MPa² and MPa³.
@@ -325,14 +326,14 @@ $\tau_{\max}$.
 | Characteristic equation | $\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0$ | the three principal stresses | always ([§3-7, p. 109][S3-7]) |
 | Invariants | $I_1 = \sigma_x + \sigma_y + \sigma_z$, $I_2$ and $I_3$ as above | checking a rotation or a root | the same in every frame |
 | Direction with no shear | $\sigma_z$ principal; the others are $C \pm R$ | free surfaces, pressurized bores, and any direction with no shear | $\tau_{yz} = \tau_{zx} = 0$ |
-| Thick-walled cylinder, at the bore | $\sigma_\theta = p\,\dfrac{r_o^2 + r_i^2}{r_o^2 - r_i^2}$, $\sigma_r = -p$, $\sigma_l = p\,\dfrac{r_i^2}{r_o^2 - r_i^2}$ | hoop, radial and axial stress at the bore | internal pressure only, closed ends ([§3-14, p. 138][S3-14]; Week 10 derives them) |
+| Thick-walled cylinder, at the bore | $\sigma_t = p\,\dfrac{r_o^2 + r_i^2}{r_o^2 - r_i^2}$, $\sigma_r = -p$, $\sigma_l = p\,\dfrac{r_i^2}{r_o^2 - r_i^2}$ | hoop, radial and axial stress at the bore | internal pressure only, closed ends ([§3-14, p. 138][S3-14]; Week 10 derives them) |
 | Torsion of a tube | $\tau = \dfrac{Tr}{J}$, $J = \dfrac{\pi (d_o^4 - d_i^4)}{32}$ | shear at radius $r$ | hollow round section, elastic ([Eq. (3-37), p. 127][E3-37]) |
 | Largest shear | $\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | the biggest Mohr's circle | all three ranked |
 | Transverse against bending | $\dfrac{\tau_V}{\sigma_x} = \dfrac{d}{6s}$ | when the neutral axis can govern | solid round shaft, end force at overhang $s$ |
 
 Symbols: $\lambda$ a principal stress, $I_1$, $I_2$, $I_3$ stress invariants,
 $p$ internal pressure, $r_i$ and $r_o$ inner and outer radii, $d_i$ and $d_o$
-inner and outer diameters, $\sigma_\theta$, $\sigma_r$ and $\sigma_l$ hoop,
+inner and outer diameters, $\sigma_t$, $\sigma_r$ and $\sigma_l$ hoop,
 radial and axial stress, $s$ overhang from the support to the force; the rest
 as in Lectures 8 and 9.
 

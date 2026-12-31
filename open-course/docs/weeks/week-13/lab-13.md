@@ -129,7 +129,7 @@ has the clicks. This part is not graded.
 One report per pair, in the course's [lab report format](../../labs/lab-writeup-rubric.md),
 as a PDF. Each partner uploads it with their own Workbench archive to the
 `labs/lab-13/` folder of their course repository and submits the link to that
-folder. If the folder's README asks for the Fall 2026 screenshots, this report replaces them. The report is due in the week after the lab; the day and time are
+folder. If you started from the student template, its `labs/lab-13/README.md` asks for the screenshots the Fall 2026 class handed in; this report replaces them. The report is due in the week after the lab; the day and time are
 listed on the [Week 15 page](../week-15/index.md). It contains:
 
 - **Hand calculations:** H-1 to H-4 typed as equations, with units.

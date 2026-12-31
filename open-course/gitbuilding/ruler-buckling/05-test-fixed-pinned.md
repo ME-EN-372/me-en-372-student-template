@@ -4,7 +4,7 @@
 [kitchen scale]:Parts.yaml#KitchenScale
 [push board]:Parts.yaml#PushBoard
 
-# Test 3: Fixed-Pinned (K ≈ 0.7, L = 11.0 in)
+# Test 3: Fixed-Pinned (C = 2, l = 11.0 in)
 
 <p><strong>🎬 Demo video, Test 3 (fixed-pinned)</strong></p>
 
@@ -20,9 +20,9 @@
 near the fixed (clamped) base, match this as you load.*
 
 Theoretical $P_{\mathrm{cr}}$ ratio relative to pinned-pinned, accounting for
-both *K* and the per-test *L*: $(12 / (0.7 \cdot 11))^2 \approx \mathbf{2.43}$ (the equal-$L$
-shortcut $1/0.7^2 \approx 2.04$ would understate the ratio because *L* drops from 12
-in to 11 in here). Unsupported length $L$ = **11.0 in** (one C-clamp
+both $C$ and the per-test $l$: $2(12/11)^2 \approx \mathbf{2.38}$ ($C = 2$ alone
+would understate the ratio because $l$ drops from 12
+in to 11 in here). Unsupported length $l$ = **11.0 in** (one C-clamp
 consumes 1 in at the base; the V-groove sits at the tip).
 
 1. Reuse the [C-clamp]{Qty: 1, Cat: tool} on the **bottom 1.0 in** of the
@@ -33,7 +33,7 @@ consumes 1 in at the base; the V-groove sits at the tip).
    (two pencils taped to the underside of the [push board]{Qty: 1, Cat: tool},
    groove facing down. See Test 1 for assembly). There is no free-standing
    surface to mount the top V-groove at this height, so the taped push-board
-   fixture is the most stable option. Unsupported length $L$ = **11.0 in**.
+   fixture is the most stable option. Unsupported length $l$ = **11.0 in**.
 3. Press **straight down** on the push board with a smooth, monotonic motion.
    Apply load slowly. Record the **peak stable scale reading at
    the moment the midpoint reaches the 5 mm tick** on the deflection gauge.

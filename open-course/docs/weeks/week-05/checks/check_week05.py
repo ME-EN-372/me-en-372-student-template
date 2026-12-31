@@ -97,7 +97,7 @@ q2 = -7850 * g * A2 * 1e-6 / 1000                    # N/mm
 y1 = -F * lj ** 3 / (3 * E * I2)
 y2 = q2 * lj ** 4 / (8 * E * I2)
 check("Ex2 I (1e6 mm^4)", L11, r"= 7.619 \times 10^6\ \text{mm}^4$,", 7.619, I2 / 1e6, 3)
-check("Ex2 area (mm^2)", L11, r"= 2300\ \text{mm}^2$, so", 2300, A2, 0)
+check("Ex2 area (mm^2)", L11, r"= 2300\ \text{mm}^2$, and", 2300, A2, 0)
 check("Ex2 own weight (N/m)", L11, r"= -177\ \text{N/m}", -177, q2 * 1000, 0)
 check("Ex2 own weight (N/mm)", L11, r"= -0.177\ \text{N/mm}$.", -0.177, q2, 3)
 check("Ex2 tip force part (mm)", L11, r"= -8.56\ \text{mm}$.", -8.56, y1, 2)
@@ -363,6 +363,10 @@ second("L12 deck 11.5 mm lies above the modulus range", float(11.5 > yac * 3.2 /
 second("L12 deck 3 percent thinner at 2.8 GPa reaches 11.5 mm", float(yac * 3.2 / 2.8 / 0.97 ** 3 > 11.5), 1.0)
 check("L12 deck 3 percent thinner at 2.8 GPa (mm)", D12, "with the low modulus that makes 11.6 mm", 11.6, yac * 3.2 / 2.8 / 0.97 ** 3, 1)
 check("L12 deck reading tested above (mm)", D12, "Suppose the gauge reads 11.5 mm, outside that range", 11.5, 11.5, 1)
+
+# ---------------------------------------------- interactive pieces (slides/week05-pieces.js)
+import check_week05_pieces  # noqa: E402
+check_week05_pieces.run(check, second, rows)
 
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)

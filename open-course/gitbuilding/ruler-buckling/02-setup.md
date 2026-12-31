@@ -112,14 +112,14 @@ test, only the fixturing changes.
 > clamp tends to tip as the column bows, the loader **steadies the clamp body
 > with the free hand**, no furniture-mounting point is required.
 
-## Standard unsupported lengths *L*
+## Standard unsupported lengths *l*
 
-Every group uses the **same nominal unsupported length** *L* per test, the
+Every group uses the **same nominal unsupported length** *l* per test, the
 distance between the inside faces of the bottom and top fixtures (i.e., the
 portion of the ruler that is actually free to buckle). With a 12.0 in ruler
 and a 1.0 in grip in each C-clamp:
 
-| Test | End conditions | Bottom grip | Top grip | **Unsupported *L*** |
+| Test | End conditions | Bottom grip | Top grip | **Unsupported *l*** |
 |---|---|---:|---:|---:|
 | 1 | Pinned-Pinned | V-groove (≈ 0 in) | V-groove (≈ 0 in) | **12.0 in** |
 | 2 | Fixed-Fixed   | C-clamp on lowest 1.0 in | C-clamp on highest 1.0 in | **10.0 in** |
@@ -127,8 +127,8 @@ and a 1.0 in grip in each C-clamp:
 | 4 | Fixed-Free    | C-clamp on lowest 1.0 in | Free | **11.0 in** |
 
 Align the inside edge of the bottom C-clamp with the **1.0 in tick** on the
-ruler so every pair clamps identically; use these *L* values in your Euler
-calculation $P_{\mathrm{cr}} = \pi^2 E I / (K L)^2$.
+ruler so every pair clamps identically; use these *l* values in your Euler
+calculation $P_{\mathrm{cr}} = C\pi^2 E I / l^2$.
 
 ## Measure the ruler
 
@@ -136,8 +136,8 @@ Record the geometry of your ruler in your [worksheet]{Qty: 1, Cat: tool}
 ([`scratch/ruler-buckling.md`](https://github.com/ME-EN-372/me-en-372-student-template/tree/main/scratch), laid out like the PDF)
 **before** loading anything:
 
-- $L_{\mathrm{total}}$ = ruler total length (nominal 12 in)
-- $L$ = unsupported length per test (from the table above:
+- ruler total length (nominal 12 in)
+- $l$ = unsupported length per test (from the table above:
   12.0, 10.0, 11.0, 11.0 in)
 - $b$ = ruler width (in)
 - $h$ = ruler thickness (in)

@@ -5,7 +5,7 @@ as_taught: Mon Sep 14 to Fri Sep 18, 2026
 meetings:
   - {day: Mon, item: "L5: bending stress", page: l5-bending-stress.md}
   - {day: Wed, item: "L6: transverse shear", page: l6-transverse-shear.md}
-  - {day: Thu, item: "Lab 3: shear versus bending", page: lab-3.md}
+  - {day: Thu, item: "Lab 3: shear against bending", page: lab-3.md}
   - {day: Fri, item: "L7: stress concentrations", page: l7-stress-concentrations.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L5, L6 and L7 presentations", required: true}
@@ -64,10 +64,11 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 3: Shear versus bending](lab-3.md): finite element models of a
+- [Lab 3: Shear against bending](lab-3.md): finite element models of a
   cantilever from very short to very long, to find how short a beam has to be
   before its shear stress matters. Clicks are in the
   [step-by-step tutorial](../../lab-03-shear-versus-bending/index.html).
+  [Key](lab-3-key.md).
 
 <!-- shigley-links -->
 [F3-18]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/28[data-uuid-2e03b7ce21b8452da29ad7847b3fa62d]/4/2[data-uuid-8ceabc0f1f054df992254166aa893e40]/4/1:21[cco%2Crdi]

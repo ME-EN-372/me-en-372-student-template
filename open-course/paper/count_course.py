@@ -158,8 +158,11 @@ def count() -> tuple[dict, list[str]]:
     lab_tutorials = [p for p in tutorials() if re.match(r"lab-\d\d-", p.name)]
     agree("labs", len(handouts), len(lab_tutorials), "the lab tutorials")
 
-    # Project labs: a handout whose title names the project; second way, the tutorial slug.
-    project = [n for n, p in handouts.items() if "Project" in h1(p)]
+    # Project labs: the labs the labs index names in its "The project labs:" sentence;
+    # second way, the tutorial slug.
+    labs_index = (DOCS / "labs" / "index.md").read_text(encoding="utf-8")
+    named = labs_index.split("The project labs:", 1)[-1].split("\n\n", 1)[0] if "The project labs:" in labs_index else ""
+    project = sorted({int(n) for n in re.findall(r"\[Lab (\d+)\]", named)} & set(handouts))
     agree("project labs", len(project), len([p for p in lab_tutorials if PROJECT_SLUG.search(p.name)]),
           "tutorial slugs with studio, bazaar or showcase")
     c["finite element labs"] = c["labs"] - c["project labs"]
@@ -230,12 +233,13 @@ PHRASES = {
 # Facts about the course that are not counts: the phrase in paper.md, and the
 # page in the course that states it (a regular expression that must match there).
 FACTS = [
-    ("three 50-minute lectures", "docs/course/course-schedule.md", r"Lectures meet Mon, Wed, Fri 12:00 to 12:50 pm"),
-    ("a Thursday lab", "docs/course/course-schedule.md", r"labs meet Thursdays"),
-    ("at least three distinct machine elements", "docs/project/product-selection-criteria-sheet.md",
-     r"at least \*\*3 distinct machine elements\*\*"),
-    ("15 dollars or less before tax", "docs/project/product-selection-criteria-sheet.md", r"\\\$15 or less, excluding tax"),
-    ("each student defends orally", "docs/project/oral-defense-rubric.md", r"defends their team's project individually"),
+    ("three 50-minute lectures", "docs/course/fall-2026-semester-calendar.md",
+     r"Monday, Wednesday and Friday, 12:00 to 12:50 pm"),
+    ("a Thursday lab", "docs/course/fall-2026-semester-calendar.md", r"\*\*Labs:\*\* Thursdays"),
+    ("at least three distinct machine elements", "docs/project/index.md",
+     r"at least \*\*three distinct machine elements\*\*"),
+    ("15 dollars or less before tax", "docs/project/index.md", r"\\\$15 or less before tax"),
+    ("each student defends orally", "docs/project/oral-defense-rubric.md", r"Every student defends the team's project alone"),
     ("recorded by a teaching assistant", "docs/weeks/week-02/lab-2.md", r"recorded by a teaching assistant"),
     ("Ansys Workbench", "docs/weeks/week-02/lab-2.md", r"Ansys\s+Workbench"),
 ]

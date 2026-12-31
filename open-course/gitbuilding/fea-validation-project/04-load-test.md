@@ -11,7 +11,7 @@
 
 With the [digital caliper]{Qty: 1, Cat: tool}, measure and record: arm width,
 arm thickness (three places, FDM thickness wanders), hole diameter, and
-hole-to-tab distance. Recompute your hand δ and σ with the **as-printed**
+hole-to-tab distance. Recompute your hand *y* and σ with the **as-printed**
 dimensions; note thickness enters *I* as *h*³, so a 0.2 mm thin print on a
 6 mm arm is already a ~10 % stiffness error. This corrected hand value rides
 next to the committed one, the commitment does not get edited.
@@ -100,7 +100,7 @@ next to the committed one, the commitment does not get edited.
 > **What this shows:** the fixture *is* a boundary condition made of steel
 > and plywood. If the clamps allow the tab to lift even slightly, your
 > "fixed" support is partially pinned and measured deflection runs high, 
-> the same *K*-factor lesson as the ruler-buckling lab, now in the FEA
+> the same end-condition (*C*) lesson as the ruler-buckling lab, now in the FEA
 > validation context. And the three-cycle repeat with mean ± spread is the
 > difference between a measurement and an anecdote: you cannot diagnose a
 > 15 % model error with a ±30 % measurement.

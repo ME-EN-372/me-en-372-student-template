@@ -265,7 +265,7 @@ st_r = p * ri ** 2 * (1 + ro ** 2 / rr ** 2) / (ro ** 2 - ri ** 2)
 second("L16 Ex2 hoop stress averages p ri/t (equilibrium)", np.trapezoid(st_r, rr) / (ro - ri), p * ri / (ro - ri), 1e-6)
 # Check yourself
 pdeep = 1025 * 9.81 * 11000 / 1e6
-check("L16 Q1 pressure (MPa)", L16, r"$\sigma_1 = \sigma_2 = \sigma_3 = -110.6$ MPa (from", -110.6, -pdeep, 1)
+check("L16 Q1 pressure (MPa)", L16, r"$\sigma_1 = \sigma_2 = \sigma_3 = -110.6$ MPa (the", -110.6, -pdeep, 1)
 second("L16 Q1 hydrostatic sigma' is zero", vm3(-pdeep, -pdeep, -pdeep), 0.0)
 check("L16 Q2 shear yield (MPa)", L16, r"$\tau = S_y/\sqrt{3} = 370/\sqrt{3} = 214$ MPa, which is $0.577\,S_y$.", 214, Sy / math.sqrt(3), 0)
 check("L16 Q3 pressure for n = 2 (MPa)", L16, r"$p = 25 \times 3.74/2 = 46.8$ MPa. A relief valve", 46.8, p * (Sy2 / vmc) / 2, 1)
@@ -366,6 +366,10 @@ check("HW P1 span (m)", HW, "A steel tube post, 50 mm outside diameter with a 4 
 check("HW P2 bearing spacing (mm)", HW, "diameter, runs in bearings A and B, 400 mm apart, which act as simple", 400, 400, 0)
 check("HW P3 rod length (m)", HW, "A closet rod is a steel tube, 25 mm outside diameter with a 1.5 mm wall, 1.2 m", 1.2, lr / 1000, 1)
 check("HW P4 span (m)", HW, "set on edge. It spans 1.6 m: one end is bolted between steel plates fixed to", 1.6, lj / 1000, 1)
+
+# ---------------------------------------------- interactive pieces (slides/week06-pieces.js)
+import check_week06_pieces  # noqa: E402
+check_week06_pieces.run(check, second, rows)
 
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<30} {'written':>10} {'computed':>12}  result")

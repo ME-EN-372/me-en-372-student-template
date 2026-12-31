@@ -7,16 +7,19 @@ supports than statics needs, and the von Mises stress against yield.
 
 **What every problem must show (required).** A sketch, with a free-body diagram
 wherever there is a body to cut free; the governing equations written in
-symbols before numbers go in; the answer boxed, with units; and a one-line
-sanity check. **Problem 4 must be worked in the full structured format:**
+symbols before numbers go in; the answer boxed, with units; a one-line sanity check; and a last line
+saying what you asked an AI tool and what you used from its answer, or
+"None." ([AI-use policy](../../course/ai-use-policy.md)). **Problem 4 must be worked in the full structured format:**
 Given, Find, Sketch, Assumptions, Equations, Solve, Sanity check.
 
 Find every indeterminate reaction from a compatibility condition, as in
 [L15](l15-indeterminate.md). You may check it against the fixed-support cases
 of Shigley [Table A-9, p. 1047][TA-9], and use that table's determinate cases
 anywhere. Neglect stress concentrations throughout. The
-[notation page](../../course/notation.md) lists the symbols. Grading and
-corrections follow the [syllabus](../../course/syllabus.md).
+[notation page](../../course/notation.md) lists the symbols. The [homework grading
+rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
+checklist is scored; corrections to graded work are each instructor's policy,
+as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: How does a post fixed at both ends share a load? (20 points, about 12 minutes)
 
@@ -25,7 +28,8 @@ between a concrete floor and a steel ceiling beam. It is welded to a base plate
 at the bottom and to the beam at the top, so neither end can move. A hoist
 bracket clamped to the post 0.8 m below the ceiling carries 12 kN downward.
 Take $E = 207$ GPa; the floor and the beam do not deflect, and the load is
-far too small to buckle the post.
+far too small to buckle the post. Treat the 12 kN as acting along the post's
+axis.
 
 ![A vertical tube post fixed at the floor and at a ceiling beam, 2.4 m tall, with a collar 0.8 m below the ceiling carrying 12 kN downward](figures/hw5-p1-column.png)
 

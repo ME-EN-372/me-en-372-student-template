@@ -9,9 +9,10 @@ vessels.
 
 You can cut a body free and write equilibrium, find the principal stresses at
 a point, and turn strain into stress with Hooke's law in two directions
-([Shigley §3-8, p. 112][S3-8]). In Week 7 the distortion-energy theory
-combined several stresses into one von Mises stress $\sigma'$ to compare with
-$S_y$ ([§5-5, p. 261][S5-5]). This lecture applies those tools to tanks,
+([Shigley §3-8, p. 112][S3-8]). In Week 6,
+[L16](../week-06/l16-von-mises.md) combined several stresses into one von
+Mises stress $\sigma'$ to compare with $S_y$, by the distortion-energy theory
+([§5-5, p. 261][S5-5]). This lecture applies those tools to tanks,
 tubes and hydraulic cylinders: **how thick must the wall be to hold the
 pressure?**
 
@@ -103,7 +104,7 @@ value, on the unsafe side.
 
 ![CAD model of a barbecue propane cylinder: a steel shell with domed ends, a girth weld around its middle, a foot ring at the bottom, and a protective collar around the valve at the top](figures/l27-ex1-propane.png)
 
-*A barbecue propane cylinder. CAD model and render:
+*A barbecue propane cylinder. Computer-aided design (CAD) model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l27-ex1-propane.step)).*
 

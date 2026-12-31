@@ -8,8 +8,9 @@ and read Shigley [§7-4, p. 392][S7-4].
 
 From L23 you can combine the bending and torsional stresses at one point into
 $\sigma_a'$ and $\sigma_m'$ and find $n_f$ with the modified Goodman line. From
-Week 2 you can draw a shaft's moment diagram, and from Week 8 you can read
-$K_t$ for a shoulder or a groove from a chart and turn it into $K_f$. This
+Week 2 you can draw a shaft's moment diagram, from Week 3 you can read $K_t$
+for a shoulder or a groove from a chart, and from Week 8 you can turn it into
+$K_f$. This
 lecture answers two design questions: **where along a shaft will it crack
 first, and how large must it be so that it does not?**
 
@@ -92,7 +93,8 @@ diameter:
   first-pass $K_f = 2.14$ and $K_{fs} = 3.0$ (Table 7-1 in [§7-4][S7-4], p. 398,
   with $q = 1$).
 
-Use 50 percent reliability ($k_e = 1$) and $k_d = k_f = 1$.
+Use 50 percent reliability ($k_e = 1$), room temperature ($k_d = 1$) and no
+other effects.
 
 **Find.** Which feature governs, and its fatigue factor of safety.
 
@@ -118,7 +120,7 @@ though its moment is smaller. Drawn by
 5. Keyseat: $\sigma_a' = (2.14)(45.3) = 96.9$ MPa,
    $\sigma_m' = \sqrt{3}(3.0)(22.6) = 117.6$ MPa, and
    $1/n_f = 96.9/204 + 117.6/630 = 0.475 + 0.187$, so $n_f = 1.51$.
-6. Yield at the keyseat: $\sigma_{max}' = \sqrt{96.9^2 + 117.6^2} = 152.4$ MPa,
+6. Yield at the keyseat: $\sigma_{\max}' = \sqrt{96.9^2 + 117.6^2} = 152.4$ MPa,
    so $n_y = 530/152.4 = 3.48$ (the quick check gives 2.47).
 7. **Result: the keyseat governs, with $n_f = 1.51$**, although its moment is
    20 percent smaller than the shoulder's. The steady torque matters there
@@ -160,7 +162,7 @@ $n_d = 2.0$. The bar stock comes in 40,
 6. Choose **$d = 42$ mm**, the smallest stock size above 41.9 mm. Check it:
    $k_b = 0.833$, $S_e = 187.1$ MPa, and the criterion gives $n_f = 2.02$.
    First cycle: $\sigma_a' = 58.8$ MPa, $\sigma_m' = 107.2$ MPa,
-   $\sigma_{max}' = 122.3$ MPa and $n_y = 490/122.3 = 4.01$.
+   $\sigma_{\max}' = 122.3$ MPa and $n_y = 490/122.3 = 4.01$.
 7. **Result: 42 mm at the keyseat**, with $n_f = 2.02$. With a real keyseat
    drawing, $K_f$ comes from its own fillet radius.
 

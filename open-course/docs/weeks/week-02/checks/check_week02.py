@@ -163,8 +163,10 @@ second("P4 closure at the tip (N m)", MBd + (Ay + By) * (xC - xB), 0.0, 1e-9)
 # ---------------------------------------------- L4 monitor arm
 m, g, la = 6.0, 9.81, 0.40
 Wm = m * g
-check("L4 weight (N)", L4, r"= 58.9\ \text{N}", 58.9, Wm, 1)
-check("L4 moment at the clamp (N m)", L4, r"= 23.5\ \text{N m}", 23.5, Wm * la, 1)
+check("L4 weight (N)", L4, r"= 58.86\ \text{N}", 58.86, Wm, 2)
+check("L4 moment at the clamp (N m)", L4, r"(58.86\ \text{N})(0.40\ \text{m}) = 23.5\ \text{N m}", 23.5, Wm * la, 1)
+check("L4 moment from the printed W and l (N m)", L4, r"(58.86\ \text{N})(0.40\ \text{m}) = 23.5\ \text{N m}",
+      23.5, 58.86 * 0.40, 1)
 check("L4 the tool's wrong answer (N m)", L4, "it answers 2.4 N m", 2.4, m * la, 1)
 
 # ---------------------------------------------- Lab 2
@@ -299,6 +301,135 @@ else:
     second("Critical-section piece: problems where they differ", diff_crit, 0)
     second("Monitor-arm piece: problems where they differ", diff_arm, 0)
     second("Belt and books pieces: states where they differ", diff_fixed, 0)
+
+# ---------------------------------------------- printed lines (slides/week02-pieces.js)
+# Every number a piece prints in a worked line, recomputed in exact fractions
+# from the numbers printed beside it, for every problem number 0 to 9999: the
+# monitor arm's hand calculation, the shaft's worked solution, and the
+# critical-section piece's shear labels against its printed loads. A printed
+# result must be the exact one rounded to the printed decimals, a tie away
+# from zero, as a calculator rounds. The lines checked are Node's when Node
+# runs, and must then match week02_pieces_ref.py's to the character.
+import re
+from fractions import Fraction
+
+NUM = r"(−?\d+(?:\.\d+)?)"
+
+
+def val(text):
+    return Fraction(text.replace("−", "-"))
+
+
+def rounds_to(printed, exact):
+    """True when the printed number is `exact` rounded to its own decimals."""
+    d = len(printed.split(".")[1]) if "." in printed else 0
+    n = math.floor(abs(exact) * 10 ** d + Fraction(1, 2))
+    return val(printed) == (n if exact >= 0 else -n) / Fraction(10) ** d
+
+
+ARM_RIGHT = re.compile(rf"Right: M = W l = {NUM}\({NUM}\) = {NUM} N·m\. Now check the tool\.")
+ARM_SOL = re.compile(rf"W = m g = {NUM}\(9\.81\) = {NUM} N\. M = W l = {NUM}\({NUM}\) = {NUM} N·m\.")
+SHAFT_STEPS = [
+    re.compile(rf"1\. Moments about B: R_A \({NUM} mm\) = \({NUM} kN\)\({NUM} mm\) \+ \({NUM} kN\)\({NUM} mm\), "
+               rf"so R_A = {NUM} kN\. Then R_B = {NUM} − {NUM} = {NUM} kN\."),
+    re.compile(rf"2\. M under pulley 1 = R_A a = \({NUM} kN\)\({NUM} mm\) = {NUM} N·m \(kN times mm is N·m\)\."),
+    re.compile(rf"3\. M under pulley 2 = R_B \(L − b\) = \({NUM} kN\)\({NUM} mm\) = {NUM} N·m\."),
+    re.compile(rf"4\. The larger, {NUM} N·m, is under pulley ([12]): the critical section\."),
+]
+
+
+def arm_printed_ok(a, lines):
+    r, s = ARM_RIGHT.fullmatch(lines["right"]), ARM_SOL.fullmatch(lines["solution"])
+    if not (r and s):
+        return False
+    W, l, M = r.groups()
+    m_, W1, W2, l2, M2 = s.groups()
+    return (val(m_) == Fraction(round(a["m"] * 2), 2) and val(l) == Fraction(round(a["l"] * 20), 20)
+            and rounds_to(W1, val(m_) * Fraction("9.81")) and W == W1 == W2 and l == l2 and M == M2
+            and rounds_to(M, val(W) * val(l)))
+
+
+def shaft_printed_ok(s, lines):
+    ms = [rx.fullmatch(t) for rx, t in zip(SHAFT_STEPS, lines)]
+    if len(lines) != 4 or not all(ms):
+        return False
+    L_, F1_, La, F2_, Lb, RA, S, RA1, RB = ms[0].groups()
+    RA2, a_, M1 = ms[1].groups()
+    RB3, Lb3, M2 = ms[2].groups()
+    Mx, k = ms[3].groups()
+    L0, a0, b0 = Fraction(s["L"]), Fraction(s["a"]), Fraction(s["b"])        # mm, exact halves
+    larger = "1" if val(M1) > val(M2) else "2"
+    return (val(L_) == L0 and val(La) == L0 - a0 and val(Lb) == L0 - b0 and val(a_) == a0 and Lb3 == Lb
+            and val(F1_) == Fraction(s["F1"], 1000) and val(F2_) == Fraction(s["F2"], 1000)
+            and rounds_to(RA, (val(F1_) * val(La) + val(F2_) * val(Lb)) / val(L_))       # kN mm / mm = kN
+            and rounds_to(S, val(F1_) + val(F2_)) and RA1 == RA2 == RA and RB3 == RB
+            and rounds_to(RB, val(S) - val(RA))
+            and rounds_to(M1, val(RA2) * val(a_)) and rounds_to(M2, val(RB3) * val(Lb3))   # kN mm = N m
+            and val(Mx) == max(val(M1), val(M2)) and k == larger and (k == "1") == (s["where"] == "p1"))
+
+
+def shear_labels_ok(c, steps):
+    """Each span's printed V is its exact V rounded, and follows from the loads
+    as the diagram prints them: V = R_A on the first span, each force steps V
+    by its own printed size and direction, and the last span's V is -R_B."""
+    ms = [re.fullmatch(rf"{NUM} kN", st["label"]) for st in steps]
+    if len(steps) != len(c["V_L"]) or not all(ms):
+        return False
+    V = [val(m_.group(1)) for m_ in ms]                                       # kN
+    P = [val(ref.kN(abs(Pn)).split()[0]) * (1 if Pn > 0 else -1) for _, Pn in c["loads"]]   # kN, up positive
+    X, Lm = [Fraction(x) / 1000 for x, _ in c["loads"]], Fraction(c["L"]) / 1000              # m
+    RA = -sum(p * (Lm - x) for p, x in zip(P, X)) / Lm
+    RB = -sum(p * x for p, x in zip(P, X)) / Lm
+    return (all(rounds_to(m_.group(1), Fraction(v) / c["L"] / 1000) for m_, v in zip(ms, c["V_L"]))
+            and V[0] == RA and V[-1] == -RB and all(V[k + 1] - V[k] == P[k] for k in range(len(P))))
+
+
+# Glyph advances of DejaVu Sans, in ems: wider than Source Sans Pro, Segoe UI,
+# Helvetica or Arial, the fonts the deck asks for, so a label that fits here fits.
+EM = {**dict.fromkeys("0123456789", 0.636), ".": 0.318, " ": 0.318, "k": 0.579, "N": 0.748, "−": 0.838, "V": 0.684}
+
+
+def text_box(x, y, text, font, anchor):
+    w = sum(EM[ch] for ch in text) * font
+    left = {"start": x, "middle": x - w / 2, "end": x - w}[anchor]
+    return left, y - 0.8 * font, left + w, y + 0.1 * font
+
+
+def shear_drawing_ok(steps):
+    """Every step at least 12 units from the axis on its own side; every label
+    inside the drawing, over its own span, under the loads' labels (which end
+    at y = 128) and clear of the other labels and of the axis name V."""
+    sh = ref.SHEAR
+    boxes = [text_box(6, sh["axis"] + 6, "V", 16, "start")]
+    for k, st in enumerate(steps):
+        h = sh["axis"] - st["y"]
+        b = text_box(st["lx"], st["ly"], st["label"], sh["font"], st["anchor"])
+        lo, hi = (0 if k == 0 else st["x0"]), (520 if k == len(steps) - 1 else st["x1"])
+        if not (abs(h) >= sh["least"] - 1e-9 and (h > 0) == (st["V"] > 0)
+                and lo <= b[0] and b[2] <= hi and b[1] >= 131 and (b[3] < st["y"] if h > 0 else b[1] > st["y"])):
+            return False
+        boxes.append(b)
+    return not any(p[0] < q[2] + 2 and q[0] < p[2] + 2 and p[1] < q[3] and q[1] < p[3]
+                   for i, p in enumerate(boxes) for q in boxes[i + 1:])
+
+
+if node is not None:
+    arm_lines, shaft_lines, shear = js["armLines"], js["shaftLines"], js["shear"]
+    second("Printed lines: problems where JavaScript and Python print differently",
+           sum(arm_lines[p] != ref.arm_lines(ref.arm(p)) or shaft_lines[p] != ref.shaft_lines(ref.shaft(p))
+               or not same(shear[p], ref.shear_steps(ref.critical(p))) for p in range(10000)), 0)
+else:
+    arm_lines = [ref.arm_lines(ref.arm(p)) for p in range(10000)]
+    shaft_lines = [ref.shaft_lines(ref.shaft(p)) for p in range(10000)]
+    shear = [ref.shear_steps(ref.critical(p)) for p in range(10000)]
+second("Monitor-arm piece: problems whose hand calculation does not reproduce",
+       sum(not arm_printed_ok(ref.arm(p), arm_lines[p]) for p in range(10000)), 0)
+second("Shaft piece: problems whose worked solution does not reproduce",
+       sum(not shaft_printed_ok(ref.shaft(p), shaft_lines[p]) for p in range(10000)), 0)
+second("Critical-section piece: problems whose shear labels do not follow from the loads",
+       sum(not shear_labels_ok(ref.critical(p), shear[p]) for p in range(10000)), 0)
+second("Critical-section piece: problems with a step too near the axis or a label out of place",
+       sum(not shear_drawing_ok(shear[p]) for p in range(10000)), 0)
 
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)

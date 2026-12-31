@@ -39,14 +39,15 @@ by $\sigma_x$, $\sigma_y$ and $\tau_{xy}$ on a small square element
 ([§3-5, p. 101][S3-5]). Turn the square by an angle $\phi$ and the same state
 of stress shows different numbers on its faces. Two directions, 90 degrees
 apart, carry the largest and smallest normal stress and no shear: the
-**principal directions**, with the **principal stresses** $\sigma_1$ and
-$\sigma_2$. The largest in-plane shear acts on faces 45 degrees from them.
+**principal directions**, with the in-plane **principal stresses** $\sigma_A$
+and $\sigma_B$. The largest in-plane shear acts on faces 45 degrees from them.
 
 A designer needs the turned element for two reasons. Many parts have a weak
 plane at an angle to the load: a weld, a glue line, the grain of wood, the
 layers of a 3D print. And the failure theories of Week 7 compare the
 principal stresses, not $\sigma_x$ and $\tau_{xy}$, with the material's
-strength. A brittle material cracks across $\sigma_1$, which is why chalk
+strength. A brittle material cracks across $\sigma_A$, the largest tension,
+which is why chalk
 twisted to failure breaks on a 45 degree helix (Lab 2).
 
 ## The equations
@@ -108,11 +109,11 @@ $$
 R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}
 $$
 
-The principal stresses, where the circle crosses the $\sigma$ axis
+The in-plane principal stresses, where the circle crosses the $\sigma$ axis
 ([Eq. (3-14), p. 104][E3-14]):
 
 $$
-\sigma_1,\ \sigma_2 = C \pm R
+\sigma_A,\ \sigma_B = C \pm R
 $$
 
 The largest in-plane shear, at the top and bottom of the circle:
@@ -137,12 +138,12 @@ centroid and the cut to be away from ends, holes and shoulders. $\tau = Tr/J$
 holds for round sections (solid or hollow) in the elastic range; any other
 section warps and needs its own formula. The transformation equations and
 Mohr's circle hold for any plane stress state, elastic or not. At a free
-surface the third principal stress is zero. This lecture keeps Shigley's
-names for the two in the plane, $\sigma_1$ and $\sigma_2$; when all three
-are ranked $\sigma_1 \ge \sigma_2 \ge \sigma_3$, as on the notation page
-and in [L8](../week-04/l8-critical-point.md), a negative in-plane value is
-called $\sigma_3$. The largest shear overall can exceed $R$ when the two
-in-plane values have the same sign ([§3-7, p. 109][S3-7]); L8 covers that
+surface the third principal stress is zero. The course calls the two
+in the plane $\sigma_A \ge \sigma_B$ (Shigley's [§3-6, p. 102][S3-6] writes them
+$\sigma_1$ and $\sigma_2$) and keeps $\sigma_1 \ge \sigma_2 \ge \sigma_3$ for all three
+ranked with that zero, as on the notation page and in
+[L8](../week-04/l8-critical-point.md). The largest shear overall can exceed
+$R$ when $\sigma_A$ and $\sigma_B$ have the same sign ([§3-7, p. 109][S3-7]); L8 covers that
 case.
 
 ## Example 1: a bolt shank during tightening
@@ -176,27 +177,27 @@ and their direction, and the largest in-plane shear.
    face is free: plane stress.
 4. Mohr's circle: $C = \dfrac{265.3 + 0}{2} = 132.6\ \text{MPa}$ and
    $R = \sqrt{132.6^2 + 103.2^2} = 168.0\ \text{MPa}$.
-5. Principal stresses: $\sigma_1 = C + R = 300.7\ \text{MPa}$ and
-   $\sigma_2 = C - R = -35.4\ \text{MPa}$. The largest in-plane shear is
+5. Principal stresses: $\sigma_A = C + R = 300.7\ \text{MPa}$ and
+   $\sigma_B = C - R = -35.4\ \text{MPa}$. The largest in-plane shear is
    $R = 168.0$ MPa. Ranked with the free surface's zero, the three are
-   300.7, 0 and $-35.4$ MPa, so L8 would call the last one $\sigma_3$.
+   $\sigma_1 = 300.7$, $\sigma_2 = 0$ and $\sigma_3 = -35.4$ MPa.
 6. Direction: $\tan 2\phi_p = \dfrac{2(103.2)}{265.3 - 0} = 0.778$, so
    $2\phi_p = 37.9°$ and $\phi_p = 18.9°$ counterclockwise from the axis.
    Eq. (3-8) with $2\phi = 37.9°$ gives
    $132.6 + 132.6\cos 37.9° + 103.2\sin 37.9° = 300.6$ MPa, which is
-   $\sigma_1$ to rounding, so that direction carries $\sigma_1$, not
-   $\sigma_2$.
+   $\sigma_A$ to rounding, so that direction carries $\sigma_A$, not
+   $\sigma_B$.
 
 ![The shank element with 265 MPa tension along x and 103 MPa shear, Mohr's circle with center 133 and radius 168 MPa crossing the axis at 301 and -35 MPa, and the principal element turned 18.9 degrees counterclockwise](figures/l2-ex1-bolt-mohr.png)
 
 *The shank element, its Mohr's circle (clockwise shear plotted up) and the
 principal element. Drawn by [make_diagrams.py](figures/make_diagrams.py).*
 
-**Sanity check.** $\sigma_1 + \sigma_2 = 300.7 - 35.4 = 265.3$ MPa
+**Sanity check.** $\sigma_A + \sigma_B = 300.7 - 35.4 = 265.3$ MPa
 $= \sigma_x + \sigma_y$, which catches a slip in $C$ or $R$.
 
 **The critical result:** while the wrench is on, the largest normal stress in
-the shank is $\sigma_1 = 301$ MPa, 13 percent above the $F/A$ that a
+the shank is $\sigma_A = 301$ MPa, 13 percent above the $F/A$ that a
 preload calculation alone gives, on planes turned 18.9 degrees from the axis.
 The threads are worse again, with less area and a notch at each root;
 Chapter 8 sizes bolts on the threaded section.
@@ -254,12 +255,12 @@ link carries the load along its layers and none across them.
 ## Check yourself
 
 **1.** In Example 1, a lubricated thread lets the same 30 kN preload be
-reached with only $T = 20$ N m in the shank. What is $\sigma_1$ now?
+reached with only $T = 20$ N m in the shank. What is $\sigma_A$ now?
 
 ??? note "Answer"
     $\tau_{xy} = 16(20\,000)/(\pi \cdot 12^3) = 58.9$ MPa, $C$ is still
     132.6 MPa, and $R = \sqrt{132.6^2 + 58.9^2} = 145.1$ MPa, so
-    $\sigma_1 = 277.8$ MPa: 5 percent above $F/A$ instead of 13 percent.
+    $\sigma_A = 277.8$ MPa: 5 percent above $F/A$ instead of 13 percent.
 
 **2.** A solid steel shaft 30 mm in diameter is replaced by a tube with the
 same outside diameter and a 20 mm bore, carrying the same torque. How much
@@ -290,13 +291,14 @@ first face land on Mohr's circle, and what stresses act on it?
 | Surface shear, solid shaft, Eq. (3-40) | $\tau_{\max} = \dfrac{16T}{\pi d^3}$ | shortcut for a solid round shaft | as Eq. (3-37) |
 | Stress on a turned face, Eq. (3-8) and p. 103 | $\sigma = C + \dfrac{\sigma_x - \sigma_y}{2}\cos 2\phi + \tau_{xy}\sin 2\phi$; $\tau = -\dfrac{\sigma_x - \sigma_y}{2}\sin 2\phi + \tau_{xy}\cos 2\phi$ | the stresses on a weld, glue line or layer at angle $\phi$ | plane stress |
 | Principal directions, Eq. (3-13) | $\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}$ | the angle from $x$ to a principal direction; check which one with Eq. (3-8) | plane stress |
-| Principal stresses, Eq. (3-14) | $\sigma_1, \sigma_2 = C \pm R$ | largest and smallest normal stress in the plane | plane stress |
+| In-plane principal stresses, Eq. (3-14) | $\sigma_A, \sigma_B = C \pm R$ | largest and smallest normal stress in the plane | plane stress |
 | Mohr's circle center and radius | $C = \dfrac{\sigma_x + \sigma_y}{2}$, $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ | drawing the circle; $R$ is the largest in-plane shear | plane stress; the absolute largest shear needs the third principal stress (L8) |
 
 Symbols: $F$ axial force, $A$ area, $T$ torque, $r$ radius from the axis,
 $J$ polar second moment of area, $d$ diameter, $\sigma$ and $\tau$ normal
 and shear stress, $\phi$ angle of the turned face, $\phi_p$ principal angle,
-$C$ and $R$ center and radius of Mohr's circle. All are on the
+$C$ and $R$ center and radius of Mohr's circle, $\sigma_A$ and $\sigma_B$
+the in-plane principal stresses. All are on the
 [notation page](../../course/notation.md).
 
 <!-- shigley-links -->

@@ -180,7 +180,7 @@ Depot, in store, a few dollars each.
 *Photo: Riaz, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Slotted_mass_set_with_hanger_01.jpg), cropped.*
 
 **Hooked or slotted masses, 100 g to 500 g, 1 set per kit.** The load. Not a
-hardware-store item: Home Science Tools or Amazon by mail, or borrow a set from
+hardware-store item: Flinn Scientific or Amazon by mail, or borrow a set from
 the physics stockroom. Bundles of steel washers work the same way: weigh each
 bundle on the pocket scale (under 200 g, its capacity), label it, and add them up.
 

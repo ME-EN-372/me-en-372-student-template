@@ -45,7 +45,7 @@ detail:
 You will physically realize each of the four standard Euler end conditions on a
 12-inch steel ruler, measure the critical buckling load $P_{\mathrm{cr}}$ in
 each case with a flat-platform digital [kitchen scale]{Qty: 1, Cat: tool}, and
-compare your measurements to the theoretical $1 / K^2$ ratios.
+compare your measurements to the theoretical ratios.
 
 ![Four standard Euler column end conditions, drawn as schematic columns with their first buckling mode shapes (dashed red)](images/euler-end-conditions.svg)
 
@@ -53,24 +53,24 @@ compare your measurements to the theoretical $1 / K^2$ ratios.
 
 **Figure 1.** The four standard Euler column end conditions, in the same
 order the lab will measure them:
-**(a)** fixed-fixed, $K = 0.5$, $P_{\mathrm{cr}} \times 4.0$;
-**(b)** fixed-pinned, $K \approx 0.7$, $P_{\mathrm{cr}} \times 2.04$;
-**(c)** pinned-pinned, $K = 1.0$, $P_{\mathrm{cr}} \times 1.0$ (reference);
-**(d)** fixed-free (cantilever), $K = 2.0$, $P_{\mathrm{cr}} \times 0.25$.
-Ratios are relative to the pinned-pinned baseline.
+**(a)** fixed-fixed, $C = 4$, $P_{\mathrm{cr}} \times 4$;
+**(b)** fixed-pinned, $C = 2$, $P_{\mathrm{cr}} \times 2$;
+**(c)** pinned-pinned, $C = 1$, $P_{\mathrm{cr}} \times 1$ (reference);
+**(d)** fixed-free (cantilever), $C = 1/4$, $P_{\mathrm{cr}} \times 0.25$.
+Ratios are relative to the pinned-pinned baseline, for columns of equal length.
 Dashed red curves show the first buckling mode shape.
 
 > **Euler's formula:**
 >
-> $$P_{\mathrm{cr}} = \frac{\pi^2 E I}{(K L)^2}$$
+> $$P_{\mathrm{cr}} = \frac{C \pi^2 E I}{l^2}$$
 >
 > where:
 >
 > - $P_{\mathrm{cr}}$ = critical (Euler) buckling load (lb)
 > - $E$ = Young's modulus of the column material (30 × 10⁶ psi for steel)
 > - $I$ = second moment of area of the cross-section about the buckling axis (in⁴); for a rectangular ruler of width $b$ and thickness $h$, $I = b h^3 / 12$ about the thin axis
-> - $K$ = effective-length factor (depends on end conditions: 0.5, 0.7, 1.0, 2.0; see figure above)
-> - $L$ = unsupported length of the column (in)
+> - $C$ = end-condition constant (4, 2, 1 and 1/4 in theory; see figure above). Shigley uses $C$, as [L36](https://me-en-372.github.io/me-en-372-student-template/weeks/week-14/l36-euler-columns.html) does. Some references write an effective-length factor $K = 1/\sqrt{C}$ instead.
+> - $l$ = unsupported length of the column (in)
 
 ## FEA: the four mode shapes, simulated
 
@@ -129,9 +129,9 @@ full numeric comparison live in `docs/fea/buckling/`.
   touch there acts as a lateral brace and raises the load you are trying to
   measure.
 - **Check the capacity printed on your scale before the first test.** On a
-  15 kg / 33 lb scale, the largest predicted load here, about 26 lb
+  15 kg / 33 lb scale, the largest predicted load here, about 26.6 lbf
   (fixed-fixed), is within range: stop at 30 lb. The supplier row in the
-  parts list buys a 10 kg / 22 lb scale, and on that one the 26 lb
+  parts list buys a 10 kg / 22 lb scale, and on that one the 26.6 lbf
   fixed-fixed prediction is over-range: stop at 20 lb and observe the
   fixed-fixed case qualitatively instead of loading it to a reading. If the
   reading passes the ceiling with no bow, release and check that the ends

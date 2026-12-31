@@ -1,6 +1,7 @@
 # Lab 8 key
 
-For [Lab 8](lab-8.md). Model: the start file `lab08-keyseat-shaft.step`, a
+For [Lab 8](lab-8.md). Model: the start file
+[`lab08-keyseat-shaft.step`](https://github.com/ME-EN-372/me-en-372-student-template/blob/main/labs/geometry/lab08-keyseat-shaft.step), a
 steel shaft stepped from 32 mm to $d = 25$ mm, with an end-milled keyseat in
 the 25 mm section 8 mm wide, 4 mm deep and 32 mm long (rounded ends of 4 mm
 radius, centered 50 mm from the free end) and floor fillets of $r = 0.5$ mm. $T = 60$ N m on the 25 mm end face, the 32 mm end
@@ -33,7 +34,7 @@ the fillet is refined the two solvers agree within about 1 percent.
 | Nominal shear stress on the 25 mm section, $\tau_0$ | 19.56 MPa | within 0.05 percent, away from the keyseat | 19.57 MPa between the step and the keyseat |
 | $K_{ts}$ | 3.0 (table) | 2.49 | 2.45 to 2.49 |
 | Peak at the fillet | 58.7 MPa (table) | 48.72 MPa | 47.95 to 48.71 MPa |
-| $K_{fs}$ with $q = 0.7$ | 2.40 (table) | 2.04 | 2.02 to 2.04 |
+| $K_{fs}$ with $q_s = 0.7$ | 2.40 (table) | 2.04 | 2.02 to 2.04 |
 
 **Hand values.**
 
@@ -41,12 +42,12 @@ the fillet is refined the two solvers agree within about 1 percent.
 2. Table of first estimates (§7-4): $K_{ts} = 3.0$ for an end-milled keyseat in torsion at
    $r/d = 0.02$, so $\tau_\max = 3.0(19.56) = 58.7$ MPa.
 3. Notch sensitivity in shear from the chart in §6-10 at $r = 0.5$ mm and
-   $S_{ut} = 600$ MPa: $q \approx 0.7$ (accept a legible reading from 0.65 to
+   $S_{ut} = 600$ MPa: $q_s \approx 0.7$ (accept a legible reading from 0.65 to
    0.75). $K_{fs} = 1 + 0.7(3.0 - 1) = 2.40$ with the table's $K_{ts}$, and
    $K_{fs} = 1 + 0.7(2.49 - 1) = 2.04$ with the model.
 4. Percent difference, with the table's value as the hand value:
    $100\,\lvert 2.49 - 3.0 \rvert / 3.0 = 17.0$ percent, the model below the
-   table. The $q$ step scales only $K_{ts} - 1$, so the gap in $K_{fs}$ is $q$
+   table. The $q_s$ step scales only $K_{ts} - 1$, so the gap in $K_{fs}$ is $q_s$
    times the gap in $K_{ts}$: $2.40 - 2.04 = 0.36 \approx 0.7(0.51)$, a
    difference of about 15 percent.
 

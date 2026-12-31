@@ -91,9 +91,35 @@ $$
 with the radial stress, between $-p$ inside and zero outside, neglected. These
 apply when the wall is thin compared with the radius.
 
-The chalk-and-candy twist test in the
-[chalk and Tootsie Roll tutorial](../../chalk-tootsie-failure/index.html)
-shows the two families failing under the same load (optional).
+**Chalk and taffy.** A stick of chalk and a piece of taffy, a ductile candy,
+are each twisted until they break. Where does each one break: straight across
+the axis, or on a 45° spiral?
+
+<details class="demo-video" markdown>
+<summary>Play the video: breaking chalk under tension and torsion (BYU Machine Design, on YouTube)</summary>
+<iframe src="https://www.youtube-nocookie.com/embed/6IcgO29wcUk" title="Breaking chalk under tension and torsion" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;max-width:640px;aspect-ratio:16/9;border:0"></iframe>
+
+[Open it on YouTube](https://youtu.be/6IcgO29wcUk).
+</details>
+
+<details class="demo-video" markdown>
+<summary>Play the video: a Mamba Taffy breaks flat whether in tension or in torsion (BYU Machine Design, on YouTube)</summary>
+<iframe src="https://www.youtube-nocookie.com/embed/JV3UbXFfEoI" title="A Mamba Taffy breaks flat whether in tension or in torsion" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;max-width:640px;aspect-ratio:16/9;border:0"></iframe>
+
+[Open it on YouTube](https://youtu.be/JV3UbXFfEoI).
+</details>
+
+??? note "Answer"
+    The chalk breaks on a 45° spiral and the taffy straight across. The
+    surface of a twisted bar is in pure shear: the largest tension acts at
+    45° to the axis, and the largest shear acts on planes across the axis and
+    along it. Chalk is brittle and separates across the largest tension.
+    Taffy is ductile: it yields by shear and separates on the plane across
+    the axis. That is why the theories in this lecture work with shear
+    stress, and those in [L18](l18-brittle-failure.md) with normal stress.
+
+The [chalk and Tootsie Roll tutorial](../../chalk-tootsie-failure/index.html)
+runs the same test step by step (optional).
 
 ## Example 1: a shop air receiver
 

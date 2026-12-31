@@ -30,8 +30,8 @@ The critical point inside it comes from where each stress is largest:
 | torque $T$ | $\tau = Tr/J$ | the whole outer surface |
 | shear force $V$ | $\tau = VQ/(Ib)$ | the neutral axis; zero at the outer fibers |
 
-Here $A$ is the area, $c$ the distance from the neutral axis to the point,
-$I$ the second moment of area, $r$ the radius of the point, $J$ the polar
+Here $A$ is the area, $c$ the distance from the neutral axis to the outer
+fiber, $I$ the second moment of area, $r$ the radius of the point, $J$ the polar
 second moment of area, $Q$ the first moment about the neutral axis of the area
 beyond the point, and $b$ the width of the section there (Lectures 5 and 6).
 
@@ -57,8 +57,9 @@ shaft's axis and $y$ around the circumference. The outer surface carries no
 load, so the stresses on the face normal to it are zero. That direction is
 therefore a principal direction with a principal stress of zero, and the two
 in-plane principal stresses come from Mohr's circle for $\sigma_x$, $\sigma_y$
-and $\tau_{xy}$ ([§3-5, p. 101][S3-5]). This is plane stress, but the third
-principal stress, zero, still counts when you look for the largest shear.
+and $\tau_{xy}$ ([§3-6, p. 102][S3-6]). This is plane stress
+([§3-5, p. 101][S3-5]), but the third principal stress, zero, still counts
+when you look for the largest shear.
 
 The sign of $\tau_{xy}$ follows the torque's direction and the side of the
 shaft. Reversing it mirrors the principal directions and leaves the principal
@@ -93,8 +94,8 @@ Two cases cover almost every point on an unloaded surface:
 
 ## The equations
 
-Normal stress at a point of a section carrying an axial force and a bending
-moment ([§3-9, p. 112][S3-9]; [§3-10, p. 114][S3-10]):
+Normal stress at the outer fibers of a section carrying an axial force and a
+bending moment ([§3-9, p. 112][S3-9]; [§3-10, p. 114][S3-10]):
 
 $$
 \sigma_x = \frac{F_a}{A} \pm \frac{M c}{I}
@@ -135,7 +136,7 @@ are ranked as $\sigma_1 \ge \sigma_2 \ge \sigma_3$.
 
 Here $F_a$ is the axial force (N), $A$ the area (mm²), $M$ the bending moment
 (N mm), $I$ the second moment of area about the neutral axis (mm⁴), $c$ the
-distance from the neutral axis to the point (mm), $T$ the torque (N mm), $r$
+distance from the neutral axis to the outer fiber (mm), $T$ the torque (N mm), $r$
 the radius of the point (mm), $J$ the polar second moment of area (mm⁴), $V$
 the shear force (N), $d$ the diameter (mm), and $\tau_V$ the transverse shear
 stress. With forces in N and lengths in mm, stresses come out in MPa. The
@@ -296,7 +297,7 @@ point A. What is wrong?
 
 | Name | Equation | Used for | Applies when |
 |---|---|---|---|
-| Axial and bending stress | $\sigma_x = \dfrac{F_a}{A} \pm \dfrac{Mc}{I}$ | normal stress at a point of the section | straight member, constant section, elastic |
+| Axial and bending stress | $\sigma_x = \dfrac{F_a}{A} \pm \dfrac{Mc}{I}$ | normal stress at the outer fibers | straight member, constant section, elastic |
 | Bending, solid round | $\sigma = \dfrac{32M}{\pi d^3}$ | stress at the outer fiber | as above |
 | Torsion, Shigley Eq. (3-37) | $\tau = \dfrac{Tr}{J}$ | shear at radius $r$ | round section, elastic |
 | Torsion at the surface, Eq. (3-40) | $\tau = \dfrac{16T}{\pi d^3}$ | shear at the surface of a solid round shaft | as Eq. (3-37) |
@@ -306,7 +307,7 @@ point A. What is wrong?
 
 Symbols: $F_a$ axial force, $M$ bending moment, $T$ torque, $V$ shear force,
 $A$ area, $I$ second moment of area, $J$ polar second moment of area, $c$
-distance from the neutral axis, $r$ radius, $d$ diameter, $C$ and $R$ center
+distance from the neutral axis to the outer fiber, $r$ radius, $d$ diameter, $C$ and $R$ center
 and radius of the in-plane circle, $\sigma_1 \ge \sigma_2 \ge \sigma_3$ the
 principal stresses.
 

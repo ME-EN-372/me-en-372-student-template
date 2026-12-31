@@ -22,7 +22,7 @@ their use is disclosed. Every assessment has one of three postures:
 | Design project: engineering analysis (free-body diagrams, calculations, finite element setup) | Adopt | Ask a tool to suggest a free-body diagram, an equation, a mesh strategy, or to check your hand calculation. You must then derive, compute and validate the result yourself, and the AI Use Statement shows the prompt, the output and your validation. | Submit an AI calculation without your own derivation, units check, sanity check and comparison with a hand calculation or a limiting case. |
 | Design project: written report | Adopt | Use a tool for grammar, structure suggestions, or an outline you then rewrite, and ask it for other phrasings of one paragraph at a time. | Submit AI paragraphs verbatim, have a tool write the abstract, discussion or conclusions, or cite a source a tool invented. |
 | Design project: figures, plots and computer-aided design (CAD) | Adopt | Ask a tool for plot styles or for boilerplate plotting or CAD scripting code. | Submit an AI image or schematic as your own engineering figure. Like any outside image, it needs a caption and a credit. |
-| Oral defense of the project | Against | Bring printed copies of your project deliverables. | Use any device, or notes other than those printed deliverables. |
+| Oral defense of the project | Against | Bring what the [oral defense page](../project/oral-defense-rubric.md#format) lists. | Use any AI tool. |
 
 The window for the Exam 1 take-home part is on the
 [Week 6 page](../weeks/week-06/index.md). The pre-class check-ins, short

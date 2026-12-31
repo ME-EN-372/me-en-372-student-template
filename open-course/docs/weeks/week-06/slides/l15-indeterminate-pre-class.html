@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deck="week06-l15">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -123,6 +123,13 @@ svg{display:block}
 /* Links take the color of the text around them; .reading keeps its blue. */
 a{color:inherit}
 </style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
 </head>
 <body>
 <div id="stage">
@@ -185,7 +192,7 @@ a{color:inherit}
   <div class="body">
     <div class="col" style="flex:0 0 540px">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l15-deck-chuck-release-step1.png" alt="A beam built in at one end and supported at the other, a distance l away, with a force F at a distance a from the built-in end and the support force R">
+        <img src="../../../assets/figures/l15-deck-chuck-release-step1.png" alt="A beam built in at one end and supported at the other, a distance l away, with a force F at a distance a from the built-in end and the support force R_B">
         <img class="frag" data-step="1" src="../../../assets/figures/l15-deck-chuck-release-step2.png" alt="The support removed: the cantilever bends under F, and its free end moves F a squared times 3 l minus a, over 6 E I">
         <img class="frag" data-step="2" src="../../../assets/figures/l15-deck-chuck-release-step3.png" alt="The cantilever under R_B alone at its free end B, which moves back by R_B l cubed over 3 E I">
       </div></div>
@@ -218,8 +225,8 @@ a{color:inherit}
     </div>
     <div class="col">
       <div class="eqblock">
-        <div class="eq small">\(\delta = \dfrac{F l}{AE}, \qquad k = \dfrac{AE}{l}\)</div>
-        <p class="gloss">A bar of length \(l\), area \(A\) and modulus \(E\) under an axial force \(F\) changes length by \(\delta\): a spring of stiffness \(k\).</p>
+        <div class="eq small">\(\delta = \dfrac{F l}{AE}, \qquad \dfrac{F}{\delta} = \dfrac{AE}{l}\)</div>
+        <p class="gloss">A bar of length \(l\), area \(A\) and modulus \(E\) under an axial force \(F\) changes length by \(\delta\): a spring of stiffness \(F/\delta\).</p>
         <p class="src">Shigley <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/168[data-uuid-0f9d708f4a3f42d8852d3a6762e20f19]!/4/2[data-uuid-fb3f960131214b679126d881d15fd9b5]/8[data-uuid-06ab1fd1358e4b6faac03bcae660bccc]/11:62[ing%2C%20co]">Section 4-2, p. 181</a></p>
       </div>
       <div class="frag eqblock" data-step="1">
@@ -232,7 +239,7 @@ a{color:inherit}
         <p class="gloss">Held rigidly at both ends: compressive for a rise in temperature.</p>
       </div>
       <div class="q"><p><b>Q:</b> A longer bar of the same steel, between the same rigid walls, is warmed by the same amount. More stress, less, or the same?</p></div>
-      <div class="frag a" data-step="3"><p>The same. It tries to grow more, but it is also softer, \(k = AE/l\), and the two cancel: \(\sigma = -E\alpha\,\Delta T\) for any length or area.</p></div>
+      <div class="frag a" data-step="3"><p>The same. It tries to grow more, but it is also softer, \(AE/l\), and the two cancel: \(\sigma = -E\alpha\,\Delta T\) for any length or area.</p></div>
     </div>
   </div>
 </section>
@@ -257,7 +264,7 @@ a{color:inherit}
       </div>
       <div class="card"><p><b>Stiffness decides who carries the load.</b> In a determinate member the reactions follow from the loads and the geometry alone. In an indeterminate one, a stiffer path takes more of the load.</p></div>
       <div class="q"><p><b>Q:</b> Which takes most of the growth: the stiffer spring or the softer one?</p></div>
-      <div class="frag a" data-step="2"><p>The softer. The same force \(F\) passes through both, so each gives \(F/k\), and the smaller \(k\) gives more. A soft housing stretches and keeps the force down.</p></div>
+      <div class="frag a" data-step="2"><p>The softer. The same force \(F\) passes through both, so each stretches \(F/k_s\) or \(F/k_h\), and the smaller stiffness gives more. A soft housing stretches and keeps the force down.</p></div>
     </div>
   </div>
 </section>
@@ -367,6 +374,24 @@ a{color:inherit}
   </div>
 </section>
 
+<section class="slide" data-menu="Work your own shaft's thrust">
+  <h2>Q: On your own shaft held at both bearings, what thrust would a rigid housing give, and what does the real housing give?</h2>
+  <div class="body piece" data-piece="week06-l15-thrust">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l15-deck-shaft-cad.png" alt="CAD model of a steel shaft in two ball bearings in one housing, each bearing held between a shoulder on the shaft and a cover on the housing">
+        <p>With scripts on, this slide gives you a shaft with your own numbers, checks the thrust with a rigid housing and with the housing given, and gives a hint aimed at the step that went wrong.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Work it on paper, then enter both thrusts.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>Rigid: \(F_{\text{rigid}} = E\alpha\,\Delta T\,A\), the upper bound. Real: the shaft and the housing share the free growth as springs in series, \(F = \alpha\,\Delta T\,l/(1/k_s + 1/k_h)\) with \(k_s = AE/l\).</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- 12 -->
 <section class="slide" data-menu="Example 2: a chuck and a tailstock">
   <h2>Example 2: the lathe bar of L14, now gripped in a chuck at one end and held by a tailstock center at the other</h2>
@@ -392,7 +417,7 @@ a{color:inherit}
   <div class="body">
     <div class="col" style="flex:0 0 540px">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l15-deck-chuck-release-step1.png" alt="The bar as a beam built in at the chuck, supported by the tailstock center 400 mm away, with the cutting force F at a from the chuck and the tailstock force R">
+        <img src="../../../assets/figures/l15-deck-chuck-release-step1.png" alt="The bar as a beam built in at the chuck, supported by the tailstock center 400 mm away, with the cutting force F at a from the chuck and the tailstock force R_B">
         <img class="frag" data-step="1" src="../../../assets/figures/l15-deck-chuck-release-step2.png" alt="The tailstock removed: the bar bends as a cantilever under F, and its free end moves">
         <img class="frag" data-step="2" src="../../../assets/figures/l15-deck-chuck-release-step3.png" alt="The cantilever under R_B alone, whose free end B moves back by R_B l cubed over 3 E I">
       </div></div>
@@ -418,7 +443,7 @@ a{color:inherit}
   <div class="body">
     <div class="col" style="flex:0 0 540px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l15-deck-chuck-release-step1.png"
-        alt="The bar built in at the chuck and supported by the tailstock center, with the cutting force F at a from the chuck and the tailstock force R"></div>
+        alt="The bar built in at the chuck and supported by the tailstock center, with the cutting force F at a from the chuck and the tailstock force R_B"></div>
       <p class="credit">Course figure, make_deck_figures.py.</p>
     </div>
     <div class="col">
@@ -539,7 +564,7 @@ a{color:inherit}
   <table style="font-size:15px;margin-top:16px;max-width:1184px">
     <thead><tr><th style="padding:5px 9px">Name</th><th style="padding:5px 9px">Equation</th><th style="padding:5px 9px">Used for</th><th style="padding:5px 9px">Applies when</th></tr></thead>
     <tbody>
-      <tr><td style="padding:4px 9px">Axial stiffness</td><td style="padding:4px 9px;white-space:nowrap">\(k = \dfrac{AE}{l}\)</td><td style="padding:4px 9px">a bar as a spring</td><td style="padding:4px 9px">uniform bar, elastic</td></tr>
+      <tr><td style="padding:4px 9px">Axial stiffness</td><td style="padding:4px 9px;white-space:nowrap">\(\dfrac{F}{\delta} = \dfrac{AE}{l}\)</td><td style="padding:4px 9px">a bar as a spring</td><td style="padding:4px 9px">uniform bar, elastic</td></tr>
       <tr><td style="padding:4px 9px">Free thermal growth</td><td style="padding:4px 9px;white-space:nowrap">\(\delta = \alpha\,\Delta T\,l\)</td><td style="padding:4px 9px">how much a part tries to grow</td><td style="padding:4px 9px">uniform temperature change</td></tr>
       <tr><td style="padding:4px 9px">Fully restrained thermal stress</td><td style="padding:4px 9px;white-space:nowrap">\(\sigma = -E\alpha\,\Delta T\)</td><td style="padding:4px 9px">stress when growth is prevented</td><td style="padding:4px 9px">rigid supports, elastic</td></tr>
       <tr><td style="padding:4px 9px">Springs in series</td><td style="padding:4px 9px;white-space:nowrap">\(F = \dfrac{\alpha\,\Delta T\,l}{1/k_s + 1/k_h}\)</td><td style="padding:4px 9px">force when the supports give</td><td style="padding:4px 9px">shaft and supports elastic</td></tr>
@@ -554,97 +579,8 @@ a{color:inherit}
 </div>
 <div id="blank"></div>
 
-<script>
-(function(){
-"use strict";
-var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
-
-var slides=[].slice.call(document.querySelectorAll(".slide"));
-var si=0,fi=0;
-// Each click reveals one step. Elements that share a data-step value (a build
-// frame and the card that explains it) reveal together; without data-step,
-// fragments reveal one at a time in page order.
-function steps(n){
-  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
-  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
-  var keys=[],groups={};
-  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
-    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
-  keys.sort(function(a,b){return a-b;});
-  return keys.map(function(k){return groups[k];});
-}
-function manageVideos(){
-  // A video plays from its data-start time once it is on screen: on entering
-  // the slide, or, inside a fragment, on the click that reveals it.
-  document.querySelectorAll("video").forEach(function(v){
-    var frag=v.closest(".frag");
-    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
-    if(!visible){v.pause();v.removeAttribute("data-started");return;}
-    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
-      v.setAttribute("data-end-bound","1");
-      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
-    }
-    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
-      v.setAttribute("data-started","1");
-      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
-      var request=v.play();
-      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
-    }
-  });
-}
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
-  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
-  var done=si+(steps(si).length?fi/steps(si).length:1);
-  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
-  manageVideos();
-}
-function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
-function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
-function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
-function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
-function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
-  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
-  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
-
-addEventListener("keydown",function(e){
-  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
-  var k=e.key;
-  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
-  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
-  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
-  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
-  else if(k==="m"||k==="M"){go(0);}
-  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
-  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
-  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
-});
-document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
-
-var jm=document.getElementById("jumpmenu");
-slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
-  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
-
-slides.forEach(function(slide,i){
-  if(slide.classList.contains("title-slide"))return;
-  var nav=document.createElement("div");nav.className="nav";
-  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
-  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
-  // The slide number sits between the arrows, small and gray, without the
-  // click step (the address bar carries 4.1; the reader only needs 4).
-  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
-  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
-});
-
-// Links open in a new tab, so following one never loses the place in the deck.
-document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
-readHash();render();
-addEventListener("hashchange",function(){if(readHash())render();});
-})();
-</script>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week06-pieces.js"></script>
 <script>
 // Slide 9: move a 100 g weight along a propped ruler, 280 mm between the clamp and
 // the prop. The prop's share is Shigley Table A-9, fixed and simple supports with an

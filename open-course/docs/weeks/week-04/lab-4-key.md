@@ -42,8 +42,8 @@ the student for the first mechanical part to go.
 > force over a much larger area.
 
 Three tables, a part on the load path, two reasons from the criteria, and the
-owners' view: 10 points. "All the products were interesting, and team 9's clamp
-was the best" names tables and nothing else: 3 points.
+owners' view: 10 points. "Team 3's screwdriver and team 9's clamp were the
+most interesting" names two tables and nothing else: 3 points.
 
 ## Common errors
 

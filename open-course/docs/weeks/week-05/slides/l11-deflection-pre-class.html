@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-deck="week05-l11">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -110,6 +110,13 @@ th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
 .reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
 svg{display:block}
 </style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
 </head>
 <body>
 <div id="stage">
@@ -135,12 +142,12 @@ svg{display:block}
     <div class="col" style="flex:0 0 470px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l11-deck-gear-train-cad.png"
         alt="A CAD model of a reverted spur gear train: the input shaft and the output shaft share one axis, with a small gap between their ends inside a center bearing housing, and the countershaft behind them carries two gears, one meshing with the gear on each of those shafts"></div>
-      <p class="credit">Course figure, make_opener_figures.py: a CAD model of a gear train like the one in the clip.</p>
+      <p class="credit">Course figure, make_opener_figures.py: a computer-aided design (CAD) model of a gear train like the one in the clip.</p>
     </div>
     <div class="col">
       <div class="frag" data-step="1" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px">
         <div class="media-card dark">
-          <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+          <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d1d5db;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
         </div>
         <p class="credit">Clip: Kelly Crittenden, <a href="https://youtu.be/TLYvDjn06tU?t=2778">shaft deflection lecture on YouTube</a>, 46:18 to 46:50; model view at 5:35.</p>
       </div>
@@ -255,7 +262,7 @@ svg{display:block}
     </div>
     <div class="col">
       <div class="media-card dark">
-        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d1d5db;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
       </div>
       <p class="credit"><a href="https://youtu.be/MvBqCeZllpQ?t=391">Understanding the Deflection of Beams</a>, The Efficient Engineer, 6:31 to 6:57.</p>
       <div class="q"><p><b>Q:</b> Same beam, same load. Which support case deflects least?</p></div>
@@ -446,8 +453,8 @@ svg{display:block}
           <div class="eq small">\(\begin{aligned} I &amp;= \dfrac{b h^3 - (b - 2t)(h - 2t)^3}{12} \\[3pt] &amp;= \dfrac{80(160)^3 - 70(150)^3}{12} = 7.619 \times 10^6\ \text{mm}^4 \end{aligned}\)</div>
           <p class="mini">\(b\): width. \(h\): height. \(t\): wall.</p></div></div>
         <div class="frag step" data-step="2"><span class="n">2</span><div>
-          <div class="eq small">\(\begin{aligned} q &amp;= -\rho g A = -(7850)(9.81)(2300 \times 10^{-6}) \\ &amp;= -177\ \text{N/m} = -0.177\ \text{N/mm} \end{aligned}\)</div>
-          <p class="mini">Own weight as a uniform load. \(A = 80(160) - 70(150) = 2300\ \text{mm}^2\). \(\rho\): density of steel. \(g\): 9.81 m/s².</p></div></div>
+          <div class="eq small">\(\begin{aligned} q &amp;= -(7850)(9.81)(2300 \times 10^{-6}) \\ &amp;= -177\ \text{N/m} = -0.177\ \text{N/mm} \end{aligned}\)</div>
+          <p class="mini">Own weight as a uniform load. \(A = 80(160) - 70(150) = 2300\ \text{mm}^2\). 7850 kg/m³: the density of steel. \(g\): 9.81 m/s².</p></div></div>
       </div>
       <div class="col" style="gap:8px">
         <div class="frag step" data-step="3"><span class="n">3</span><div>
@@ -461,6 +468,25 @@ svg{display:block}
       </div>
     </div>
     <div class="frag a" data-step="6"><p><b>Critical result:</b> 9.70 mm at the tip, inside the limit of \(l/250 = 12.0\) mm. The boom's own weight adds 1.14 mm, 12 percent of the total and half of the 2.30 mm margin.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-menu="A longer boom: the question">
+  <h2>Q: Would the jib crane's boom still pass the \(l/250\) limit if it reached 20 percent farther, to 3.6&nbsp;m?</h2>
+  <div class="body piece" data-piece="week05-l11-boom">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <img src="../../../assets/figures/l11-deck-jib-superposition.png" alt="Superposition of two cantilever cases: the 1.5 kN tip force gives -8.56 mm at the tip, the 0.177 N/mm own weight gives -1.14 mm, and both together give -9.70 mm">
+        <p>With scripts on, a slider changes the boom's reach and redraws the two parts of the tip deflection, added, against the limit.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The same tube, hoist and load as Example 2, with only the reach \(l\) changed. At 3.0 m the tip moves 9.70 mm against a limit of 12.0 mm.</p></div>
+      <div class="q"><p><b>Q:</b> With 20 percent more reach, does the tip still stay inside \(l/250\)? Pick one, then slide the reach to 3.6&nbsp;m.</p></div>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>No. At 3.6 m the tip force gives 14.79 mm and the own weight 2.36 mm, 17.15 mm in all, past the 14.4 mm limit. The two parts grow as \(l^3\) and \(l^4\) and the limit only as \(l\), so this boom passes up to about 3.3 m.</p></div>
+    </div>
   </div>
 </section>
 
@@ -521,92 +547,7 @@ svg{display:block}
 </div>
 <div id="blank"></div>
 
-<script>
-(function(){
-"use strict";
-var stage=document.getElementById("stage");
-function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
-
-var slides=[].slice.call(document.querySelectorAll(".slide"));
-var si=0,fi=0;
-// Each click reveals one step. Elements that share a data-step value (a build
-// frame and the card that explains it) reveal together; without data-step,
-// fragments reveal one at a time in page order.
-function steps(n){
-  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
-  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
-  var keys=[],groups={};
-  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
-    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
-  keys.sort(function(a,b){return a-b;});
-  return keys.map(function(k){return groups[k];});
-}
-function manageVideos(){
-  // A video plays from its data-start time once it is on screen: on entering
-  // the slide, or, inside a fragment, on the click that reveals it.
-  document.querySelectorAll("video").forEach(function(v){
-    var frag=v.closest(".frag");
-    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
-    if(!visible){v.pause();v.removeAttribute("data-started");return;}
-    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
-      v.setAttribute("data-started","1");
-      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
-      var request=v.play();
-      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
-    }
-  });
-}
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
-  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
-  var done=si+(steps(si).length?fi/steps(si).length:1);
-  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
-  manageVideos();
-}
-function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
-function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
-function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
-function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
-function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
-  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
-  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
-
-addEventListener("keydown",function(e){
-  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
-  var k=e.key;
-  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
-  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
-  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
-  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
-  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
-  else if(k==="m"||k==="M"){go(0);}
-  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
-  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
-  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
-});
-document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
-
-var jm=document.getElementById("jumpmenu");
-slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
-  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
-
-slides.forEach(function(slide,i){
-  if(slide.classList.contains("title-slide"))return;
-  var nav=document.createElement("div");nav.className="nav";
-  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
-  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
-  // The slide number sits between the arrows, small and gray, without the
-  // click step (the address bar carries 4.1; the reader only needs 4).
-  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
-  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
-});
-
-// Links open in a new tab, so following one never loses the place in the deck.
-document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
-readHash();render();
-addEventListener("hashchange",function(){if(readHash())render();});
-})();
-</script>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week05-pieces.js"></script>
 </body>
 </html>

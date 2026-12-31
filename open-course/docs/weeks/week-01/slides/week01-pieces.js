@@ -357,7 +357,7 @@ Deck.piece("week01-l2-can", function (api) {
     } else if (phi === 45) {
       setFb(fb, null, "The largest tension, +τ, at 45°: chalk cracks across this direction. A thin wall fails another way. Find the largest compression.");
     } else if (st.found) {
-      setFb(fb, null, "The crests run at 45°, along σ1, and σ2 squeezes across them at 135°.");
+      setFb(fb, null, "The crests run at 45°, along σ1, and σ3 squeezes across them at 135°.");
     } else {
       setFb(fb, null, "Turn the element until its face carries the largest compression: a thin wall buckles under compression.");
     }

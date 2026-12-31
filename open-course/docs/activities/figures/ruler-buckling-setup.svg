@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" font-family="sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" font-family="sans-serif" font-size="13">
   <title>Ruler buckling lab: physical setup for each end condition</title>
   <desc>Schematic of how to physically realize each of the four Euler end conditions using a 12-inch metal ruler, a desk surface, hand grip and binder/C-clamp boundary fixtures.</desc>
 
@@ -25,7 +25,7 @@
     <!-- load -->
     <line x1="60" y1="0" x2="60" y2="18" stroke="#c0392b" stroke-width="3" marker-end="url(#arrRB)"/>
     <text x="60" y="235" text-anchor="middle" font-size="11" fill="#444">C-clamps at both ends</text>
-    <text x="60" y="250" text-anchor="middle" font-size="11" fill="#444">K = 0.5</text>
+    <text x="60" y="250" text-anchor="middle" font-size="11" fill="#444">C = 4</text>
   </g>
 
   <defs>
@@ -45,7 +45,7 @@
     <line x1="60" y1="-5" x2="60" y2="9" stroke="#c0392b" stroke-width="3" marker-end="url(#arrRB)"/>
     <text x="60" y="235" text-anchor="middle" font-size="11" fill="#444">C-clamp bottom,</text>
     <text x="60" y="250" text-anchor="middle" font-size="11" fill="#444">point load (notch/finger) top</text>
-    <text x="60" y="265" text-anchor="middle" font-size="11" fill="#444">K ≈ 0.7</text>
+    <text x="60" y="265" text-anchor="middle" font-size="11" fill="#444">C = 2</text>
   </g>
 
   <!-- Pinned-Pinned -->
@@ -58,7 +58,7 @@
     <line x1="60" y1="0" x2="60" y2="14" stroke="#c0392b" stroke-width="3" marker-end="url(#arrRB)"/>
     <text x="60" y="235" text-anchor="middle" font-size="11" fill="#444">Knife-edge or notch</text>
     <text x="60" y="250" text-anchor="middle" font-size="11" fill="#444">at both ends</text>
-    <text x="60" y="265" text-anchor="middle" font-size="11" fill="#444">K = 1.0</text>
+    <text x="60" y="265" text-anchor="middle" font-size="11" fill="#444">C = 1</text>
   </g>
 
   <!-- Fixed-Free (cantilever) -->
@@ -67,13 +67,12 @@
     <rect x="0" y="200" width="120" height="14" fill="url(#deskpat)" stroke="#666"/>
     <rect x="40" y="186" width="40" height="14" fill="#777" stroke="#333"/>
     <rect x="55" y="20" width="10" height="170" fill="#bbb" stroke="#333"/>
-    <!-- free top: lateral load arrow horizontal -->
-    <line x1="40" y1="20" x2="55" y2="20" stroke="#c0392b" stroke-width="3" marker-end="url(#arrRB)"/>
-    <text x="35" y="15" text-anchor="end" font-size="11" fill="#c0392b">P</text>
+    <!-- free top: axial load arrow, pressed straight down -->
+    <line x1="60" y1="0" x2="60" y2="16" stroke="#c0392b" stroke-width="3" marker-end="url(#arrRB)"/>
+    <text x="70" y="8" font-size="11" fill="#c0392b">P</text>
     <text x="60" y="235" text-anchor="middle" font-size="11" fill="#444">C-clamp bottom only;</text>
-    <text x="60" y="250" text-anchor="middle" font-size="11" fill="#444">top free (apply lateral P)</text>
-    <text x="60" y="265" text-anchor="middle" font-size="11" fill="#444">K = 2.0</text>
+    <text x="60" y="250" text-anchor="middle" font-size="11" fill="#444">top free (push down)</text>
+    <text x="60" y="265" text-anchor="middle" font-size="11" fill="#444">C = 1/4</text>
   </g>
 
-  <text x="20" y="305" font-size="12" fill="#444">Apply axial load very slowly. The critical load P_cr is the load at which lateral deflection of the ruler grows rapidly and is no longer recovered when you back off slightly.</text>
 </svg>

@@ -218,7 +218,7 @@ a{color:inherit}
       <p class="credit">Clip: BYU Machine Design, <a href="https://youtu.be/JPdHLSSYpQc">Photoelasticity: stress concentration at a notch</a>, slowed down and looped.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A clear plastic strip with a semicircular notch in each edge, loaded at its ends by a clamp, between two polarizing filters. Each colored band is a line of constant \(\sigma_1 - \sigma_2\), the difference of the principal stresses. Where the bands pack close together, the stress changes quickly.</p></div>
+      <div class="card"><p>A clear plastic strip with a semicircular notch in each edge, loaded at its ends by a clamp, between two polarizing filters. Each colored band is a line of constant \(\sigma_A - \sigma_B\), the difference of the two in-plane principal stresses. Where the bands pack close together, the stress changes quickly.</p></div>
       <div class="q"><p><b>Q:</b> Besides the notches, where else do the bands crowd, and why there?</p></div>
       <div class="frag a"><p>At the clamp's jaws. Each jaw pushes its force into a small patch of plastic, so the stress there changes quickly too: a concentrated load raises the local stress the way a notch does.</p></div>
       <div class="frag card violet"><p>The <a href="../l7-stress-concentrations.html#photoelasticity-seeing-the-peak" target="_blank">L7 page</a> has this clip and a second one, on a plate with a fillet.</p></div>
@@ -233,7 +233,7 @@ a{color:inherit}
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l7-ex1-tie-bar.png"
         alt="CAD model of a flat steel tie bar welded at each end to a frame bracket, with a hole drilled through the middle of its width for a cable clip"></div>
-      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+      <p class="credit">Computer-aided design (CAD) model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
       <div class="card"><p>The bar is 60 mm wide and 6 mm thick and carries a steady 18 kN. The hole is in the middle of its width.</p></div>
@@ -360,11 +360,12 @@ a{color:inherit}
 
 <!-- 12 -->
 <section class="slide" data-menu="A sharp notch: the ellipse">
-  <h2>The sharper the tip, the higher the peak: an ellipse gives \(K_t = 1 + 2\sqrt{a/\rho}\)</h2>
+  <h2>The sharper the tip, the higher the peak: an ellipse gives \(K_t = 1 + 2\sqrt{a/r}\)</h2>
   <div class="body">
     <div class="col">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l7-deck-ellipse.png"
-        alt="An elliptical hole of half-length a across the pull and half-height b along it, in a plate under a remote stress sigma; the peak stress is at the tip, whose radius is rho"></div>
+        alt="An elliptical hole of half-length a across the pull and half-height b along it, in a plate under a remote stress sigma; the peak stress is at the tip, whose radius is r"></div>
+      <p class="credit">Course figure, <a href="../figures/make_diagrams.py">make_diagrams.py</a>.</p>
     </div>
     <div class="col">
       <div class="eqblock">
@@ -373,12 +374,12 @@ a{color:inherit}
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/228[data-uuid-8c6e6ebdde694346b1e098d1b962b004]!/4">Shigley Section 5-12, p. 278</a></p>
       </div>
       <div class="frag eqblock">
-        <p class="lead">The tip radius of an ellipse is \(\rho = b^2/a\), so \(b = \sqrt{a\rho}\) and \(2a/b = 2\sqrt{a/\rho}\):</p>
-        <div class="eq">\(K_t = \dfrac{\sigma_{\max}}{\sigma} = 1 + 2\sqrt{\dfrac{a}{\rho}}\)</div>
+        <p class="lead">The tip radius of an ellipse is \(r = b^2/a\), so \(b = \sqrt{ar}\) and \(2a/b = 2\sqrt{a/r}\):</p>
+        <div class="eq">\(K_t = \dfrac{\sigma_{\max}}{\sigma} = 1 + 2\sqrt{\dfrac{a}{r}}\)</div>
       </div>
-      <div class="frag card"><p>A round hole has \(\rho = a\): \(K_t = 3\), Kirsch's value. A notch 1 mm deep with a tip radius of 0.05 mm: \(K_t = 1 + 2\sqrt{20} = 9.9\).</p></div>
+      <div class="frag card"><p>A round hole has \(r = a\): \(K_t = 3\), Kirsch's value. A notch 1 mm deep with a tip radius of 0.05 mm: \(K_t = 1 + 2\sqrt{20} = 9.9\).</p></div>
       <div class="frag q"><p><b>Q:</b> Which matters more for the peak: the length of a notch or the radius at its tip?</p></div>
-      <div class="frag a"><p>Both enter as \(a/\rho\), but the radius can shrink almost to nothing: a crack is a notch with a tip radius of a few hundredths of a millimeter or less.</p></div>
+      <div class="frag a"><p>Both enter as \(a/r\), but the radius can shrink almost to nothing: a crack is a notch with a tip radius of a few hundredths of a millimeter or less.</p></div>
     </div>
   </div>
 </section>
@@ -443,8 +444,8 @@ a{color:inherit}
     </div>
     <div class="card amber" style="flex:1.1">
       <div class="eq" style="font-size:21px">\(\sigma_{\max} = 3\sigma\)</div>
-      <div class="eq" style="font-size:21px">\(K_t = 1 + 2\sqrt{a/\rho}\)</div>
-      <p class="mini">Small round hole in a wide plate, Kirsch; elliptical hole of half-length \(a\) and tip radius \(\rho\), Inglis.</p>
+      <div class="eq" style="font-size:21px">\(K_t = 1 + 2\sqrt{a/r}\)</div>
+      <p class="mini">Small round hole in a wide plate, Kirsch; elliptical hole of half-length \(a\) and tip radius \(r\), Inglis.</p>
     </div>
     <div class="card green" style="flex:1">
       <p class="mini" style="color:#14203f;font-size:17px">Ductile part, one static load: \(K_t\) is not usually applied; check \(\sigma_0\) against \(S_y\). Brittle part, gray cast iron excepted, or a load that repeats: apply it.</p>

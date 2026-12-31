@@ -193,8 +193,8 @@ average.
 pressure. Does it yield?
 
 ??? note "Answer"
-    No. $\sigma_1 = \sigma_2 = \sigma_3 = -110.6$ MPa (from
-    $\rho g h$ with $\rho = 1025\ \text{kg/m}^3$), so every difference in
+    No. $\sigma_1 = \sigma_2 = \sigma_3 = -110.6$ MPa (the
+    seawater's density, $1025\ \text{kg/m}^3$, times $g$ times the depth), so every difference in
     Eq. (5-12) is zero and $\sigma' = 0$. Hydrostatic pressure changes the
     ball's volume slightly and its shape not at all.
 

@@ -97,8 +97,8 @@ $F_a$ the axial force, positive in tension, and $K_t$ and $K_{ts}$ the
 stress-concentration factors in normal and in shear stress. The other symbols
 are as in Lecture 8 and on the [notation page](../../course/notation.md).
 
-**When they apply.** $T = H/\omega$ needs $\omega$ in rad/s (multiply revolutions per minute, rpm, by
-$2\pi/60$). The gear forces are for spur gears; a helical gear adds an axial
+**When they apply.** $T = H/\omega$ needs $\omega$ in rad/s (multiply a speed
+in revolutions per minute, rev/min, by $2\pi/60$). The gear forces are for spur gears; a helical gear adds an axial
 force. The belt relation is the torque balance on the pulley, so it holds for
 any belt. The stress formulas carry the conditions of Lecture 8.
 
@@ -117,7 +117,7 @@ tub. The drum and its wet laundry, $m = 40$ kg, have their center of mass
 $a = 180$ mm in front of the drum-side bearing. A pulley with a pitch radius
 $r_p = 150$ mm sits $b = 30$ mm beyond the other bearing and takes a belt from
 the motor below. In the wash, the motor delivers $H = 400$ W to the drum at
-50 rpm, and the belt's tight side pulls three times as hard as its slack side,
+50 rev/min, and the belt's tight side pulls three times as hard as its slack side,
 $F_1 = 3F_2$. Assume:
 
 - Both belt spans pull straight down, parallel to the weight.
@@ -213,7 +213,7 @@ the bearing housing. CAD model and render:
 ([STEP file](figures/l9-ex2-pump-shaft.step)).*
 
 **Given.** A solid steel shaft, $d = 20$ mm, driven by a motor delivering
-3.8 kW at 1450 rpm. The impeller is centered 60 mm beyond the bearing nearer
+3.8 kW at 1450 rev/min. The impeller is centered 60 mm beyond the bearing nearer
 to it. At the duty point, uneven pressure around the impeller pushes it down
 with a radial force $F_r = 500$ N, and the axial thrust pulls it away from
 the motor with $F_a = 2.5$ kN. The bearing at the motor end takes the thrust,
@@ -302,13 +302,13 @@ $\tau_{\max} = 24.9$ MPa. What did they compute, and what is the right value?
 | Belt pulls | $F_1 - F_2 = \dfrac{T}{r_p}$ | loads a belt puts on its pulley | ratio $F_1/F_2$ known from the belt's grip |
 | Outer-fiber stresses | $\sigma_x = \dfrac{F_a}{A} \pm \dfrac{32M}{\pi d^3}$, $\tau_{xy} = \dfrac{16T}{\pi d^3}$ | the element at A, on both sides | solid round shaft, elastic |
 | Transverse shear | $\tau_V = \dfrac{4V}{3A}$ | the element at B | solid round shaft ([Table 3-1, p. 121][T3-1]) |
-| Feature | $K_t \sigma_{\text{nom}}$, $K_{ts} \tau_{\text{nom}}$ | peak stress at a fillet, keyway or hole | factor for that feature and load ([§3-13, p. 136][S3-13]) |
+| Feature | $K_t \sigma_0$, $K_{ts} \tau_0$ | peak stress at a fillet, keyway or hole | factor for that feature and load ([§3-13, p. 136][S3-13]) |
 | Largest shear | $\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}$ | comparing candidate points | all three principal stresses ranked |
 
 Symbols: $H$ power, $\omega$ speed, $r_p$ pitch radius, $F_t$ and $F_r$
 tangential and radial gear forces, $F_1$ and $F_2$ tight-side and slack-side
-belt pulls, $F_a$ axial force, $\sigma_{\text{nom}}$
-and $\tau_{\text{nom}}$ nominal stresses from the formulas above, $K_t$ and
+belt pulls, $F_a$ axial force, $\sigma_0$
+and $\tau_0$ nominal stresses from the formulas above, $K_t$ and
 $K_{ts}$ stress-concentration factors; the rest as in Lecture 8.
 
 <!-- shigley-links -->

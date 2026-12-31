@@ -342,7 +342,7 @@ groups:
         placements: ["Lab 3"]
         thumbnail: thumb.png
       - slug: lab-04-teardown-bazaar
-        title: "Lab 4: Teardown Bazaar (Project Lab 1)"
+        title: "Lab 4: Teardown bazaar"
         blurb: "Bring your torn-down product to the bazaar, staff a table, and walk the room to see what everyone else found inside theirs."
         activity: "Lab 4"
         status: published
@@ -367,7 +367,7 @@ groups:
       # sheet is in lab-sheets/thursday-labs/retired/; /lab-07-combined-loading/
       # 301s to the studio (build_site.py LEGACY_REDIRECTS).
       - slug: lab-07-project-studio
-        title: "Lab 7: Project Studio, Model Your Component"
+        title: "Lab 7: Project studio, choose and model your component"
         blurb: "Sit with your team, pick the component your project analysis rides on, start its geometry, and write down the loads it carries."
         activity: "Lab 7"
         status: published
@@ -382,7 +382,7 @@ groups:
         placements: ["Lab 8"]
         thumbnail: thumb.png
       - slug: lab-09-analysis-studio
-        title: "Lab 9: Analysis Studio (Project Lab 2)"
+        title: "Lab 9: Analysis studio, idealize your component"
         blurb: "Pick the component your project grade rides on, do a first-pass hand calculation, and get the scope signed off before you leave."
         activity: "Lab 9"
         status: published
@@ -390,7 +390,7 @@ groups:
         placements: ["Lab 9"]
         thumbnail: thumb.png
       - slug: lab-10-fea-studio
-        title: "Lab 10: FEA Studio (Project Lab 3)"
+        title: "Lab 10: Finite element studio, build your component's model"
         blurb: "Turn your project component into a running Ansys model with a mesh you can defend to a TA."
         activity: "Lab 10"
         status: published
@@ -422,7 +422,7 @@ groups:
         placements: ["Lab 13"]
         thumbnail: thumb.png
       - slug: lab-14-showcase-fea-wrap
-        title: "Lab 14: Showcase Part 2 & FEA Validation Wrap (Project Lab 4)"
+        title: "Lab 14: Showcase, part 2, and the finite element wrap-up"
         blurb: "Watch the showcase videos, finish the reconciliation between your model and your hand numbers, and close out the course."
         activity: "Lab 14"
         status: published

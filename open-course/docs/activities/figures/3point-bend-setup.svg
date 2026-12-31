@@ -30,11 +30,11 @@
   <line x1="400" y1="190" x2="400" y2="200" stroke="#5a3b1c" stroke-width="0.7"/>
   <line x1="440" y1="190" x2="440" y2="200" stroke="#5a3b1c" stroke-width="0.7"/>
 
-  <text x="300" y="183" text-anchor="middle" fill="#5a3b1c" font-style="italic">Graham cracker (b × h × L)</text>
+  <text x="300" y="183" text-anchor="middle" fill="#5a3b1c" font-style="italic">Graham cracker (b × h × length)</text>
 
   <!-- Load P arrow at midspan -->
   <line x1="300" y1="70" x2="300" y2="185" stroke="#c0392b" stroke-width="3" marker-end="url(#arrowR)"/>
-  <text x="312" y="100" fill="#c0392b" font-weight="bold">P</text>
+  <text x="312" y="100" fill="#c0392b" font-weight="bold">F</text>
 
   <!-- Arrow head -->
   <defs>
@@ -55,12 +55,12 @@
   <line x1="160" y1="125" x2="440" y2="125" stroke="#222" stroke-width="1" marker-start="url(#arrowB)" marker-end="url(#arrowB)"/>
   <line x1="160" y1="120" x2="160" y2="195" stroke="#222" stroke-width="0.7" stroke-dasharray="3 2"/>
   <line x1="440" y1="120" x2="440" y2="195" stroke="#222" stroke-width="0.7" stroke-dasharray="3 2"/>
-  <text x="300" y="118" text-anchor="middle" fill="#222" font-weight="bold">L (span)</text>
+  <text x="300" y="118" text-anchor="middle" fill="#222" font-weight="bold"><tspan font-style="italic">l</tspan> (span)</text>
 
   <!-- L/2 indicator -->
   <line x1="300" y1="138" x2="300" y2="185" stroke="#222" stroke-width="0.7" stroke-dasharray="3 2"/>
-  <text x="230" y="155" text-anchor="middle" fill="#222" font-size="12">L/2</text>
-  <text x="370" y="155" text-anchor="middle" fill="#222" font-size="12">L/2</text>
+  <text x="230" y="155" text-anchor="middle" fill="#222" font-size="12"><tspan font-style="italic">l</tspan>/2</text>
+  <text x="370" y="155" text-anchor="middle" fill="#222" font-size="12"><tspan font-style="italic">l</tspan>/2</text>
 
   <text x="20" y="20" font-weight="bold" fill="#222">Three-Point Bending: Setup</text>
 </svg>

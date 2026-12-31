@@ -5,7 +5,7 @@ as_taught: Mon Nov 30 to Fri Dec 4, 2026
 meetings:
   - {day: Mon, item: "L36: Euler columns and end conditions", page: l36-euler-columns.md}
   - {day: Wed, item: "L37: intermediate columns and eccentric loads", page: l37-intermediate-columns.md}
-  - {day: Thu, item: "Lab 13: buckling finite element analysis", page: ../week-13/lab-13.md}
+  - {day: Thu, item: "Lab 13: buckling of an I-beam", page: ../week-13/lab-13.md}
   - {day: Fri, item: "L38: buckling design", page: l38-buckling-design.md}
 due:
   - {day: Mon, time: "12:00", item: "Pre-class check-in on the L36, L37 and L38 presentations", required: true}
@@ -60,7 +60,7 @@ Symbols and sign conventions for the whole course are on the
 
 ## Lab
 
-- [Lab 13: Buckling finite element analysis](../week-13/lab-13.md): an
+- [Lab 13: Buckling of an I-beam](../week-13/lab-13.md): an
   eigenvalue buckling model checked against the Euler load, and a nonlinear
   model of an imperfect column. Clicks are in the
   [step-by-step tutorial](../../lab-13-buckling-fea/index.html).

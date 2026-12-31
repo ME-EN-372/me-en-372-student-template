@@ -1,12 +1,14 @@
 """Python versions of the Week 2 interactive pieces' arithmetic.
 
 They mirror slides/week02-pieces.js line for line (same random stream, same
-draw order, same integer scaling), so check_week02.py can recompute every
-problem a student can be given and compare it with the JavaScript run under
-Node. Units: forces in N and lengths in mm inside the generators.
+draw order, same integer scaling, the same printed worked lines and shear
+labels), so check_week02.py can recompute every problem a student can be
+given and compare it with the JavaScript run under Node. Units: forces in N
+and lengths in mm inside the generators.
 """
 from __future__ import annotations
 
+from decimal import ROUND_HALF_UP, Context, Decimal
 from itertools import combinations
 
 M32 = 0xFFFFFFFF
@@ -177,3 +179,69 @@ def belt(direction: str, b: float) -> dict:
 def books(f: float) -> float:
     P, l = 200, 0.8
     return P * l / 4 - P * (f * l) / 8
+
+
+# ---------------------------------------------------------------- printed lines
+def fixed(v: float, d: int) -> str:
+    """fixed() in week02-pieces.js: v read at 12 significant digits (as
+    JavaScript's toPrecision(12) reads it, a tie away from zero), then
+    rounded to d decimals, a tie away from zero, with a minus sign U+2212."""
+    a = abs(v)
+    s = Decimal(0) if a < 1e-6 else Context(prec=12, rounding=ROUND_HALF_UP).create_decimal_from_float(a)
+    q = s.quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)
+    return ("\u2212" if v < 0 and q != 0 else "") + f"{q:.{d}f}"
+
+
+def kN(n: float) -> str:
+    """A force in N, printed in kN."""
+    return fixed(n / 1000, 1 if n % 100 == 0 else 2) + " kN"
+
+
+def arm_lines(a: dict) -> dict:
+    W = fixed(a["W"], 2)
+    M = f"M = W l = {W}({fixed(a['l'], 2)}) = {fixed(a['M'], 1)} N·m."
+    return {"right": f"Right: {M} Now check the tool.",
+            "solution": f"W = m g = {fixed(a['m'], 1)}(9.81) = {W} N. {M}"}
+
+
+def shaft_lines(s: dict) -> list[str]:
+    def mm(x):
+        return fixed(x, 1 if x % 1 else 0) + " mm"
+    RA, RB, M1, M2 = fixed(s["RA"], 3), fixed(s["RB"], 3), fixed(s["M1"], 1), fixed(s["M2"], 1)
+    p1 = s["where"] == "p1"
+    L, a, b = s["L"], s["a"], s["b"]
+    return [
+        f"1. Moments about B: R_A ({mm(L)}) = ({kN(s['F1'])})({mm(L - a)}) + ({kN(s['F2'])})({mm(L - b)}), "
+        f"so R_A = {RA} kN. Then R_B = {fixed((s['F1'] + s['F2']) / 1000, 1)} \u2212 {RA} = {RB} kN.",
+        f"2. M under pulley 1 = R_A a = ({RA} kN)({mm(a)}) = {M1} N·m (kN times mm is N·m).",
+        f"3. M under pulley 2 = R_B (L \u2212 b) = ({RB} kN)({mm(L - b)}) = {M2} N·m.",
+        f"4. The larger, {M1 if p1 else M2} N·m, is under pulley {1 if p1 else 2}: the critical section.",
+    ]
+
+
+SHEAR = {"X0": 40, "X1": 480, "axis": 205, "tall": 50, "least": 12, "font": 16}
+
+
+def shear_steps(c: dict) -> list[dict]:
+    """shearSteps() in week02-pieces.js: each span's step and label as drawn."""
+    L = c["L"]
+    V = [v / L for v in c["V_L"]]
+    big = max(abs(v) for v in V)
+    xs = [0] + [x for x, _ in c["loads"]] + [L]
+
+    def px(x):
+        return SHEAR["X0"] + (SHEAR["X1"] - SHEAR["X0"]) * x / L
+
+    out = []
+    for k, v in enumerate(V):
+        h = SHEAR["tall"] * v / big
+        if abs(h) < SHEAR["least"]:
+            h = -SHEAR["least"] if v < 0 else SHEAR["least"]
+        x0, x1 = px(xs[k]), px(xs[k + 1])
+        y = SHEAR["axis"] - h
+        narrow, first, last = x1 - x0 < 80, k == 0, k == len(V) - 1
+        out.append({"x0": x0, "x1": x1, "y": y, "V": v, "label": kN(v),
+                    "lx": x1 - 3 if narrow and first else x0 + 3 if narrow and last else (x0 + x1) / 2,
+                    "anchor": "end" if narrow and first else "start" if narrow and last else "middle",
+                    "ly": y - 6 if h > 0 else y + 18})
+    return out

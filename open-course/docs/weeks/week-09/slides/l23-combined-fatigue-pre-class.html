@@ -391,9 +391,9 @@ a{color:inherit}
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Which term uses up more of the margin, the alternating or the midrange?</p></div>
       <div class="frag eqblock" data-step="2">
-        <div class="eq">\(\dfrac{1}{n} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
+        <div class="eq">\(\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
         <div class="eq small">\(= \dfrac{129}{224} + \dfrac{137}{690} = 0.577 + 0.199\)</div>
-        <p class="gloss">\(n\): fatigue factor of safety, here 1.29.</p>
+        <p class="gloss">\(n_f\): fatigue factor of safety, here 1.29.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, p. 339</a>; for shafts, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Section 7-4, p. 392</a></p>
       </div>
       <div class="frag a" data-step="2"><p>The alternating bending: 0.577 of the budget against 0.199 for the torque.</p></div>
@@ -417,15 +417,15 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col" style="flex:0 0 440px">
-      <div class="q"><p><b>Q:</b> Which drops \(n\) further: twice the torque, or twice the bending moment? Pick one, then move the sliders.</p></div>
+      <div class="q"><p><b>Q:</b> Which drops \(n_f\) further: twice the torque, or twice the bending moment? Pick one, then move the sliders.</p></div>
       <div class="slider-row"><label for="gm-M">\(M\), N·m</label><input id="gm-M" type="range" min="0" max="240" step="6" value="120"><span class="val" id="gm-Mv">120</span></div>
       <div class="slider-row"><label for="gm-T">\(T\), N·m</label><input id="gm-T" type="range" min="0" max="360" step="9" value="180"><span class="val" id="gm-Tv">180</span></div>
       <div class="readout">
         <div class="metric"><strong id="gm-sa">129</strong><span>\(\sigma_a'\), MPa</span></div>
         <div class="metric"><strong id="gm-sm">137</strong><span>\(\sigma_m'\), MPa</span></div>
-        <div class="metric"><strong id="gm-n">1.29</strong><span>\(n\)</span></div>
+        <div class="metric"><strong id="gm-n">1.29</strong><span>\(n_f\)</span></div>
       </div>
-      <div class="frag a"><p>Twice the torque: \(n = 1.03\). Twice the bending: \(n = 0.74\), below 1. Alternating stress is charged against \(S_e = 224\ \text{MPa}\), midrange against \(S_{ut} = 690\ \text{MPa}\).</p></div>
+      <div class="frag a"><p>Twice the torque: \(n_f = 1.03\). Twice the bending: \(n_f = 0.74\), below 1. Alternating stress is charged against \(S_e = 224\ \text{MPa}\), midrange against \(S_{ut} = 690\ \text{MPa}\).</p></div>
     </div>
   </div>
 </section>
@@ -487,8 +487,8 @@ a{color:inherit}
     </div>
     <div class="card green" style="flex:0.9">
       <p class="mini"><b>Modified Goodman</b></p>
-      <div class="eq small">\(\dfrac{1}{n} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
-      <p class="mini">For: the fatigue factor of safety \(n\). Applies when: \(S_e\) is the bending endurance limit, \(k_c = 1\); \(S_{ut}\), ultimate strength.</p>
+      <div class="eq small">\(\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
+      <p class="mini">For: the fatigue factor of safety \(n_f\). Applies when: \(S_e\) is the bending endurance limit, \(k_c = 1\); \(S_{ut}\), ultimate strength.</p>
     </div>
   </div>
   <p class="sub" style="font-size:18px">First-cycle yield: \(n_y = S_y/\sigma_{\max}'\), with \(\sigma_{\max}' = \sqrt{(K_f(\sigma_a+\sigma_m))^2 + 3(K_{fs}(\tau_a+\tau_m))^2}\); the quick check \(S_y/(\sigma_a' + \sigma_m')\) never overstates it.</p>

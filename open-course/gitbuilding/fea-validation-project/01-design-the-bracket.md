@@ -26,20 +26,20 @@ be pooled onto one class plot.
    FEA earn its keep.
 6. **Free choice:** width and thickness profile, taper, cutouts, this is
    where teams trade mass against stiffness and strength.
-7. **Measurement gate:** before you print, compute δ at the 2 kg service
+7. **Measurement gate:** before you print, compute the tip deflection *y* at the 2 kg service
    load and *F*<sub>fail</sub> from your own geometry, and check both
    against the instruments you will actually use:
 
    | Quantity | Must be | Because |
    |---|---|---|
-   | δ at 2 kg service load | **between 0.25 mm and 5 mm** | The dial indicator resolves 0.001 in (0.025 mm), so 0.25 mm is ten graduations, the least that gives a meaningful reading. Above 5 mm the arm is deflecting enough that small-deflection beam theory starts to drift and the string angle changes |
+   | *y* at 2 kg service load | **between 0.25 mm and 5 mm** | The dial indicator resolves 0.001 in (0.025 mm), so 0.25 mm is ten graduations, the least that gives a meaningful reading. Above 5 mm the arm is deflecting enough that small-deflection beam theory starts to drift and the string angle changes |
    | *F*<sub>fail</sub>, predicted | **between 50 N and 400 N** | The hanging scale is rated 110 lb (490 N), so 400 N leaves margin below its rating. Below 50 N the bracket fails almost as soon as you start pulling and you cannot control the approach |
 
    Rules 1 to 6 do **not** guarantee this on their own, which is why this
    rule exists. A design can satisfy every rule above and still fail the
    gate: a plain 20 mm × 8 mm arm spanning the 60 mm to the hole computes
    to about 0.55 mm and 178 N, which passes, but the same arm at 9 mm
-   thick already reaches about 225 N, and a stiffer profile can push δ
+   thick already reaches about 225 N, and a stiffer profile can push *y*
    below 0.1 mm, four graduations on the indicator, which fails the gate.
 
    If your design fails the gate, change the geometry now. A bracket
@@ -58,8 +58,8 @@ hole, in PLA (*E* ≈ 3.0 GPa, σ<sub>ult</sub> ≈ 50 MPa bulk):
 - Service load 2 kg → *F* ≈ 19.6 N; *M* = 19.6 × 60 ≈ 1180 N·mm
 - σ = *M c* / *I* ≈ 1180 × 3/360 ≈ **9.8 MPa** → predicted static factor
   ≈ 5 against bulk strength
-- δ = *F L*³/(3 *E I*) = 19.6 × 60³/(3 × 3000 × 360) ≈ **1.3 mm**
-- Failure pull ≈ σ<sub>ult</sub> *I*/(*c* *L*) ≈ 50 × 360/(3 × 60) ≈
+- *y* = *F l*³/(3 *E I*) = 19.6 × 60³/(3 × 3000 × 360) ≈ **1.3 mm**
+- Failure pull ≈ σ<sub>ult</sub> *I*/(*c* *l*) ≈ 50 × 360/(3 × 60) ≈
   **100 N (~10 kg)**
 
 This example passes the rule-7 gate: 1.3 mm sits inside the 0.25 to 5 mm

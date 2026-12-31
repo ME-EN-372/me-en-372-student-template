@@ -69,9 +69,10 @@ technical communication. Topics follow Shigley chapters 1 to 8 and 19.
 
 Counted on 31 December 2026 by `paper/count_course.py`, the open copy covers
 15 weeks: 40 lectures with 39 interactive presentations; 13 Thursday lab
-handouts (8 for finite element labs and 5 for project labs), with keys for 11
-of them; 44 step-by-step tutorials; and keys for 9 homework sets. It holds no
-exam papers yet. Of its 447 pages, 39 have been revised.
+handouts (8 for finite element labs and 5 for project labs), with keys for 13
+of them; 44 step-by-step tutorials; and keys for 12 homework sets. It holds 2
+practice exams with their keys but no exam papers. Of its 416 pages, 277 have
+been revised.
 
 # Instructional design
 

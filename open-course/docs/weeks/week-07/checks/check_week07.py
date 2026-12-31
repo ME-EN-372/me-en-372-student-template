@@ -205,7 +205,7 @@ w, tl, dh, Fl, Kt = 50.0, 15.0, 20.0, 12000.0, 2.2
 An = (w - dh) * tl
 sn = Fl / An
 check("L19 Ex1 net area (mm^2)", L19, r"1. Net section: $A = (50 - 20)(15) = 450\ \text{mm}^2$, so", 450, An, 0)
-check("L19 Ex1 nominal stress (MPa)", L19, r"$\sigma_{\text{nom}} = 12\,000/450 = 26.67$ MPa.", 26.67, sn, 2)
+check("L19 Ex1 nominal stress (MPa)", L19, r"$\sigma_0 = 12\,000/450 = 26.67$ MPa.", 26.67, sn, 2)
 check("L19 Ex1 steel n", L19, "   $n = 260/26.67 = 9.75$.", 9.75, 260 / sn, 2)
 check("L19 Ex1 steel n as written", L19, "   $n = 260/26.67 = 9.75$.", 9.75, 260 / 26.67, 2)
 check("L19 Ex1 peak (MPa)", L19, r"stress at the hole edge is $2.2 \times 26.67 = 58.7$ MPa, a single tensile", 58.7, Kt * sn, 1)
@@ -382,6 +382,10 @@ check("Deck L18 compression face at most (MPa)", D18, "either way, at most 475 M
       M_fl * 1e6 * c_st / I_T, 0)
 second("Deck L18 T-section I by the parallel-axis theorem about the flange face",
        bf * tf**3 / 3 + ts * hs**3 / 12 + As_ * (tf + hs / 2)**2 - (Af + As_) * ybar**2, I_T, 1e-6)
+
+# ------------------------------------------------ interactive pieces, slides/week07-pieces.js
+from check_week07_pieces import check_pieces  # noqa: E402
+check_pieces(check, second, rows)
 
 w_ = max(len(r[0]) for r in rows)
 print(f"{'check':<{w_}}  {'where':<30} {'written':>10} {'computed':>12}  result")
