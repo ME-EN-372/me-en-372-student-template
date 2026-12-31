@@ -129,7 +129,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Threads, torque and preload: what a wrench setting buys</h1>
-  <p class="sub">ME EN 372, Lecture 31, pre-class for Friday, November 13</p>
+  <p class="sub">ME EN 372, Lecture 31, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <rect x="60" y="70" width="270" height="34" fill="#edf7fb" stroke="#14203f" stroke-width="3"/>
@@ -160,8 +160,8 @@ a{color:inherit}
 </section>
 
 <!-- 3 -->
-<section class="slide" data-menu="Tightening stretches the bolt">
-  <h2>Tightening stretches the bolt, and that stretch is what clamps the joint</h2>
+<section class="slide" data-menu="What a joint needs from its bolt">
+  <h2>Q: A torque wrench reads torque. What does a bolted joint actually need from the bolt?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card dark">
@@ -170,9 +170,9 @@ a{color:inherit}
       <p class="credit">Clip: TopTool, <a href="https://youtu.be/l9bXWozG_Rw?t=18">Understanding Preload: The Science of Bolted Joints</a>, 0:18 to 0:48.</p>
     </div>
     <div class="col narrow">
-      <p class="gloss" style="border-top:none">Preload \(F_i\): the tension in the bolt after tightening, before any external load is applied. The clamped parts carry the same force in compression.</p>
-      <div class="q"><p><b>Q:</b> A torque wrench reads torque. What does the joint actually need from the bolt?</p></div>
+      <div class="q"><p><b>Q:</b> Torque, tension or twist?</p></div>
       <div class="frag a"><p>Tension. Torque is only a proxy for it, and a poor one, because friction takes most of the torque. So design the tension first and compute the wrench setting from it last.</p></div>
+      <p class="frag gloss">Preload \(F_i\): the tension in the bolt after tightening, before any external load is applied. The clamped parts carry the same force in compression.</p>
     </div>
   </div>
 </section>
@@ -188,17 +188,18 @@ a{color:inherit}
         <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-thread-step3.png" alt="The mean diameter d_m, halfway up the thread">
         <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-thread-step4.png" alt="The thread with its major diameter, pitch and mean diameter">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <p class="gloss" style="border-top:none">\(d\): major diameter, the size a bolt is named by (12 mm for an M12).</p>
       <div class="frag eqblock" data-step="1">
-        <div class="eq">\(l = np\)</div>
-        <p class="gloss">\(p\): pitch, crest to crest. \(l\): lead, how far the nut advances in one turn. \(n\): number of thread starts.</p>
+        <div class="eq">\(l = (\text{number of starts})\,p\)</div>
+        <p class="gloss">\(p\): pitch, crest to crest. \(l\): lead, how far the nut advances in one turn; \(l = p\) for a single-start thread.</p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq">\(d_m = d - p/2\)</div>
         <p class="gloss">\(d_m\): mean diameter of a square thread, where the thread load is taken to act.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4">Shigley Section 8-1, p. 434</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Figure 8-3, Section 8-2, p. 438</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4">Shigley Section 8-1, p. 434</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, p. 438</a></p>
       </div>
       <div class="frag q" data-step="3"><p><b>Q:</b> A two-start thread has \(p = 5\) mm. How far does the nut advance per turn?</p></div>
       <div class="frag a" data-step="4"><p>\(l = 2p = 10\) mm. Power screws often use several starts to move faster.</p></div>
@@ -217,6 +218,7 @@ a{color:inherit}
         <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-incline-step3.png" alt="Lowering: friction f N now acts up the slope, and P_L pulls the other way">
         <img class="frag" data-step="4" src="../../../assets/figures/l31-deck-incline-step4.png" alt="The lowering free body">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="frag eqblock" data-step="1">
@@ -231,7 +233,7 @@ a{color:inherit}
       <div class="frag eqblock" data-step="3">
         <p class="gloss" style="border-top:none">Lowering reverses the friction, so every \(fN\) term changes sign and \(P_L\) replaces \(P_R\).</p>
       </div>
-      <p class="frag src" data-step="4"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, Figure 8-6, pp. 438 to 440</a></p>
+      <p class="frag src" data-step="4"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a></p>
     </div>
   </div>
 </section>
@@ -243,6 +245,7 @@ a{color:inherit}
     <div class="col" style="flex:0 0 540px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l31-deck-incline-raise.png"
         alt="The raising free body on the unwrapped thread"></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col">
       <div class="frag eqblock">
@@ -256,7 +259,8 @@ a{color:inherit}
       <div class="frag eqblock">
         <div class="eq">\(T_L = \dfrac{Fd_m}{2}\left(\dfrac{\pi f d_m - l}{\pi d_m + fl}\right)\)</div>
         <p class="gloss">\(T_L\): torque to lower the load, from the lowering balance the same way.</p>
-        <p class="src">Shigley Eqs. (8-1) and (8-2), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, p. 440</a></p>
+        <p class="gloss">Both are for a square thread. For an Acme or trapezoidal thread, replace \(f\) by \(f\sec\alpha\), with \(\alpha\) half the thread angle.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a></p>
       </div>
     </div>
   </div>
@@ -264,50 +268,52 @@ a{color:inherit}
 
 <!-- 7 -->
 <section class="slide" data-menu="Self-locking">
-  <h2>A screw holds its load by itself when friction beats the lead angle</h2>
+  <h2>Q: When does a screw hold its load with no torque on it at all?</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l31-deck-incline-lower.png"
         alt="The lowering free body on the unwrapped thread"></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Look at the numerator of \(T_L\). When must you turn the handle to lower the load, rather than hold it back?</p></div>
       <div class="frag a" data-step="1"><p>When \(T_L &gt; 0\), which needs \(\pi f d_m &gt; l\):</p>
         <div class="eq">\(f &gt; \tan\lambda\)</div>
         <p>The screw is then self-locking: the load cannot turn it. If \(T_L &lt; 0\), the load spins the screw down on its own.</p></div>
-      <p class="frag src" data-step="1">Shigley Eq. (8-3), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, p. 440</a></p>
+      <p class="frag src" data-step="1"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a></p>
       <div class="frag card" data-step="2"><p>The friction that holds the load is the same friction that costs torque on the way up. A car jack is meant to be inefficient.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 8 -->
-<section class="slide" data-menu="Worked example: the torque">
-  <h2>A 5 kN load on a 25 mm square-thread screw takes 15.5 N·m to raise</h2>
+<section class="slide" data-menu="A screw jack's torque">
+  <h2>A screw jack lifting 5 kN on a 25 mm square thread takes 15.5 N·m to turn</h2>
   <div class="body">
     <div class="col wide">
-      <div class="card"><p>Square thread, \(d = 25\) mm, \(p = 5\) mm, single start, so \(l = 5\) mm and \(d_m = 22.5\) mm. \(F = 5\) kN, \(f = f_c = 0.08\), collar mean diameter \(d_c = 35\) mm.</p></div>
+      <div class="card"><p>A screw jack. Square thread, \(d = 25\) mm, \(p = 5\) mm, single start, so \(l = 5\) mm and \(d_m = 22.5\) mm. \(F = 5\) kN, \(f = f_c = 0.08\), collar mean diameter \(d_c = 35\) mm.</p></div>
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l31-deck-screw-budget-step1.png" alt="Of the raising torque, 3.98 newton meters is the useful lift">
-        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-screw-budget-step2.png" alt="Thread friction adds 4.55 newton meters">
-        <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-screw-budget-step3.png" alt="Collar friction adds 7.00 newton meters, for 15.5 in all">
+        <img src="../../../assets/figures/l31-deck-jack-budget-step1.png" alt="Of the torque to raise the load, 3.98 newton meters is the useful lift">
+        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-jack-budget-step2.png" alt="Thread friction adds 4.55 newton meters, for T R of 8.53 at the thread">
+        <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-jack-budget-step3.png" alt="Collar friction adds 7.00 newton meters, for T R plus T c of 15.5 in all">
       </div></div>
+      <p class="credit">Course figure, make_deck_figures_w11.py.</p>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> How much of the raising torque actually lifts the load?</p></div>
+      <div class="q"><p><b>Q:</b> How much of the torque on the screw actually lifts the load?</p></div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(T_0 = \dfrac{Fl}{2\pi} = \dfrac{5000(0.005)}{2\pi} = 3.98\ \text{N}\cdot\text{m}\)</div>
         <p class="gloss">\(T_0\): the raising torque with no friction at all (\(f = f_c = 0\)).</p>
       </div>
       <div class="frag eqblock" data-step="2">
-        <p class="gloss" style="border-top:none">Eq. (8-1) gives 8.53 N·m at the thread, of which 4.55 N·m is friction.</p>
+        <p class="gloss" style="border-top:none">The raising-torque equation gives \(T_R = 8.53\) N·m at the thread, of which 4.55 N·m is friction.</p>
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq small">\(T_c = \dfrac{Ff_cd_c}{2} = 7.00\ \text{N}\cdot\text{m}\)</div>
         <p class="gloss">\(T_c\): friction torque of the collar, the thrust face the screw bears on.</p>
       </div>
-      <div class="frag a" data-step="4"><p>\(e = T_0/T_R = 3.98/15.5 = 0.26\). A quarter lifts the load; the collar alone takes more than the lift.</p></div>
-      <p class="frag src" data-step="4">Shigley Eqs. (8-4) and (8-6), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, pp. 440 to 441</a></p>
+      <div class="frag a" data-step="4"><p>About a quarter. The efficiency is \(e = T_0/(T_R + T_c) = 3.98/15.5 = 0.26\), and the collar alone takes more than the lift.</p></div>
+      <p class="frag src" data-step="4"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a></p>
     </div>
   </div>
 </section>
@@ -319,9 +325,10 @@ a{color:inherit}
     <div class="col wide">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l31-deck-incline-lower.png"
         alt="The lowering free body on the unwrapped thread"></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Compare \(f\) with \(\tan\lambda\) for the screw on the last slide. Commit before advancing.</p></div>
+      <div class="q"><p><b>Q:</b> The screw jack on the last slide, with \(f = 0.08\). Does it hold, and with how much to spare?</p></div>
       <div class="frag eqblock">
         <div class="eq">\(\tan\lambda = \dfrac{l}{\pi d_m} = \dfrac{5}{\pi(22.5)} = 0.0707\)</div>
       </div>
@@ -332,15 +339,16 @@ a{color:inherit}
 </section>
 
 <!-- 10 -->
-<section class="slide" data-menu="Try it: a 3D printer's lead screw">
-  <h2>Try it: does a 3D printer's gantry slide down when the motor lets go?</h2>
+<section class="slide" data-menu="A 3D printer's lead screw">
+  <h2>Q: Does a 3D printer's gantry slide down its lead screw when the motor lets go?</h2>
   <div class="body">
     <div class="col" style="flex:0 0 360px">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l31-deck-lead-screw.png"
         alt="A vertical lead screw turned by a motor, with a nut carrying the gantry and its weight F"></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col">
-      <div class="q"><p><b>Q:</b> Two lead screws of 8 mm diameter, one with a 2 mm lead and one with an 8 mm lead. Which holds the gantry with the power off? Predict, then set the sliders.</p></div>
+      <div class="q"><p><b>Q:</b> Two lead screws of 8 mm diameter, one with a 2 mm lead and one with an 8 mm lead. Which holds the gantry with the power off? Decide, then try both on the sliders.</p></div>
       <div class="card">
         <div class="slider"><label>lead, \(l\)</label><input id="l31-lead" type="range" min="1" max="12" step="0.5" value="2"><output id="l31-lead-out">2 mm</output></div>
         <div class="slider"><label>friction, \(f\)</label><input id="l31-f" type="range" min="0.05" max="0.30" step="0.01" value="0.15"><output id="l31-f-out">0.15</output></div>
@@ -350,14 +358,15 @@ a{color:inherit}
         </div>
         <p class="verdict" id="l31-verdict"></p>
       </div>
-      <p class="mini">\(d_m = 7\) mm, \(F = 30\) N of gantry (assumed). The thread is trapezoidal, so \(f\) becomes \(f\sec\alpha\) with \(\alpha = 14.5^\circ\), as for an Acme thread in Shigley Eq. (8-5), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, p. 440</a>.</p>
-      <p class="mini">In class on Friday, November 13: a scissor jack lifts 20 kg, and its measured torque and its grip when released test these equations.</p>
+      <p class="mini">\(d_m = 7\) mm and \(F = 20\) N of gantry, both assumed. The thread is metric trapezoidal, so \(f\) becomes \(f\sec\alpha\) with \(\alpha = 15^\circ\), half its 30° thread angle (an Acme thread has \(\alpha = 14.5^\circ\)). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Shigley Section 8-2, p. 438</a>.</p>
+      <div class="frag a"><p>The 2 mm lead holds: \(\tan\lambda = 0.091\) is below \(f\sec\alpha = 0.155\). The 8 mm lead, a four-start thread, slides: \(\tan\lambda = 0.364\), so with the power off the gantry's weight turns the screw.</p></div>
+      <p class="mini">In class: a scissor jack lifts 20 kg, and its measured torque and its grip when released test these equations.</p>
     </div>
   </div>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
     var lead = document.getElementById("l31-lead"), fr = document.getElementById("l31-f");
-    var dm = 7, F = 30, sec = 1 / Math.cos(14.5 * Math.PI / 180);
+    var dm = 7, F = 20, sec = 1 / Math.cos(15 * Math.PI / 180);
     function tex(id, s) { try { katex.render(s, document.getElementById(id)); } catch (e) { document.getElementById(id).textContent = s; } }
     function update() {
       var l = parseFloat(lead.value), f = parseFloat(fr.value), fs = f * sec;
@@ -393,16 +402,17 @@ a{color:inherit}
         <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-k-budget-step2.png" alt="Thread friction adds 0.079">
         <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-k-budget-step3.png" alt="Only 0.023 of K stretches the bolt; K is 0.20 in all">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="eqblock">
         <div class="eq">\(T = K F_i d\)</div>
         <p class="gloss">\(T\): wrench torque. \(K\): torque coefficient. \(F_i\): preload. \(d\): nominal diameter.</p>
-        <p class="src">Shigley Eq. (8-27), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4">Section 8-8, p. 461</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4">Shigley Section 8-8, p. 461</a></p>
       </div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(K = \dfrac{d_m}{2d}\left(\dfrac{\tan\lambda + f\sec\alpha}{1 - f\tan\lambda\sec\alpha}\right) + 0.625f_c\)</div>
-        <p class="gloss">Eq. (8-26): the raising torque with a collar, divided by \(F_i d\). \(d_m\): the pitch diameter, 10.86 mm here. \(\alpha = 30^\circ\): half the thread angle. \(f_c\): friction under the nut face, whose mean diameter \(1.25d\) gives the \(0.625\). Here an M12 × 1.75 with \(f = f_c = 0.15\).</p>
+        <p class="gloss">The raising torque with a collar, divided by \(F_i d\). \(d_m\): the pitch diameter, 10.86 mm here. \(\alpha = 30^\circ\): half the thread angle. \(f_c\): friction under the nut face, whose mean diameter \(1.25d\) gives the \(0.625\). Here an M12 × 1.75 with \(f = f_c = 0.15\).</p>
       </div>
       <div class="frag a" data-step="3"><p>Only \(l/(2\pi d) = 0.023\) of \(K = 0.20\) stretches the bolt. The other 88 percent is friction, under the nut face and in the threads.</p></div>
     </div>
@@ -411,23 +421,22 @@ a{color:inherit}
 
 <!-- 12 -->
 <section class="slide" data-menu="The lug nut, answered">
-  <h2>100 N·m on a dry M12 stud gives 41.7 kN of preload, and anti-seize raises it to 69.4 kN</h2>
+  <h2>100 N·m on a dry, zinc-plated M12 stud gives 41.7 kN of preload</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l31-deck-lug-preload-step1.png" alt="Zinc-plated, K equals 0.20: preload 41.7 kilonewtons">
         <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-lug-preload-step2.png" alt="The same 100 newton meters: 27.8, 41.7, 46.3 and 69.4 kilonewtons for K of 0.30, 0.20, 0.18 and 0.12">
-        <img class="frag" data-step="3" src="../../../assets/figures/l31-deck-lug-preload-step3.png" alt="The stud's proof load, 73.1 kilonewtons, just above the anti-seize preload">
       </div></div>
+      <p class="credit">Course figure.</p>
     </div>
     <div class="col narrow">
       <div class="eqblock">
         <div class="eq small">\(F_i = \dfrac{T}{Kd} = \dfrac{100}{0.20(0.012)} = 41.7\ \text{kN}\)</div>
-        <p class="gloss">\(K\) values from Shigley Table 8-15, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4">Section 8-8, pp. 461 to 463</a>.</p>
+        <p class="gloss">Given \(K\) from Table 8-15, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4">Shigley Section 8-8, p. 461</a>: 0.30 with a black finish, 0.20 zinc-plated, 0.18 lubricated, 0.12 with anti-seize.</p>
       </div>
       <div class="frag q" data-step="1"><p><b>Q:</b> Same 100 N·m, but with anti-seize on the studs. Same clamp force?</p></div>
-      <div class="frag a" data-step="3"><p>No: \(K = 0.12\) gives 69.4 kN, 95 percent of the stud's proof load. A torque spec holds only for the surface condition it was written for.</p></div>
-      <p class="frag mini" data-step="3">Proof load \(F_p = A_tS_p = 88.1(830) = 73.1\) kN: class 10.9, \(S_p\) from Table 8-11 (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4">Section 8-6, pp. 455 to 458</a>); \(A_t\) for M12 × 1.5 from the formula under Table 8-1.</p>
+      <div class="frag a" data-step="2"><p>No: \(K = 0.12\) gives 69.4 kN, two-thirds more than dry, from the same wrench setting. A torque spec holds only for the thread and surface condition it was written for.</p></div>
     </div>
   </div>
 </section>
@@ -443,7 +452,7 @@ a{color:inherit}
       <p class="credit">Clip: Fastenal, <a href="https://youtu.be/WyjluDk1IZQ?t=109">Torque Tension Testing: Cheetos Training</a>, 1:49 to 2:27.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A 3/8 in grade 5 bolt in a tension tester. The torque table says 31 lbf·ft gives 5,000 lbf of clamp. On the reused, dry bolt it gave 1,500 lbf.</p></div>
+      <div class="card"><p>From the clip: a 3/8 in grade 5 bolt in a tension tester. The torque table says 31 lbf·ft gives 5,000 lbf of clamp. On the reused, dry bolt it gave 1,500 lbf.</p></div>
       <div class="q"><p><b>Q:</b> What value of \(K\) does each result imply?</p></div>
       <div class="frag a"><p>\(K = T/(F_id)\): the table assumes \(K = 0.20\). The reused bolt needed 60 lbf·ft to reach 5,000 lbf (\(K = 0.38\)), and at the table's 31 lbf·ft it behaved like \(K = 0.66\). Worn, dry threads raised the friction, and the wrench cannot tell.</p></div>
     </div>
@@ -456,24 +465,25 @@ a{color:inherit}
   <div class="body">
     <div class="col" style="flex:0 0 480px">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l31-deck-design-order-step1.png" alt="Choose the bolt: M10 by 1.5, class 8.8">
-        <img class="frag" data-step="1" src="../../../assets/figures/l31-deck-design-order-step2.png" alt="Proof load 34.8 kilonewtons">
-        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-design-order-step3.png" alt="Preload 26.1 kilonewtons">
-        <img class="frag" data-step="4" src="../../../assets/figures/l31-deck-design-order-step4.png" alt="Wrench setting 52 newton meters">
+        <img src="../../../assets/figures/l31-deck-preload-order-step1.png" alt="Choose the bolt: M10 by 1.5, class 10.9">
+        <img class="frag" data-step="1" src="../../../assets/figures/l31-deck-preload-order-step2.png" alt="Proof load 48.1 kilonewtons">
+        <img class="frag" data-step="2" src="../../../assets/figures/l31-deck-preload-order-step3.png" alt="Preload 36.1 kilonewtons">
+        <img class="frag" data-step="4" src="../../../assets/figures/l31-deck-preload-order-step4.png" alt="Wrench setting 72 newton meters">
       </div></div>
+      <p class="credit">Course figure, make_deck_figures_w11.py.</p>
     </div>
     <div class="col">
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(F_p = A_tS_p\)</div>
-        <p class="gloss">\(F_p\): proof load. \(A_t\): tensile-stress area (Table 8-1: 58.0 mm² for M10 × 1.5). \(S_p\): proof strength, the stress a bolt carries without a permanent set (600 MPa, the course's class 8.8 value; Table 8-11 lists it for M16 to M36).</p>
+        <p class="gloss">\(F_p\): proof load. \(A_t\): tensile-stress area, given as 58.0 mm² for M10 × 1.5 in Table 8-1, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4">Section 8-1, p. 434</a>. \(S_p\): proof strength, the stress a bolt carries without a permanent set, given as 830 MPa for property class 10.9 in Table 8-11, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4">Section 8-6, p. 455</a>.</p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq">\(F_i = 0.75F_p\) nonpermanent, \(\ 0.90F_p\) permanent</div>
         <p class="gloss">Nonpermanent: a joint that will be taken apart again.</p>
-        <p class="src">Shigley Eqs. (8-31) and (8-32), <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4">Section 8-9, p. 465</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4">Shigley Section 8-9, p. 464</a></p>
       </div>
       <div class="frag q" data-step="3"><p><b>Q:</b> This M10 holds a cover that is removed for service. What wrench torque should the drawing give, dry and zinc-plated?</p></div>
-      <div class="frag a" data-step="4"><p>\(T = KF_id = 0.20(26.1 \times 10^3)(0.010) = 52\ \text{N}\cdot\text{m}\), and the drawing states the surface condition with it.</p></div>
+      <div class="frag a" data-step="4"><p>\(T = KF_id = 0.20(36.1 \times 10^3)(0.010) = 72\ \text{N}\cdot\text{m}\), and the drawing states the surface condition with it.</p></div>
     </div>
   </div>
 </section>
@@ -493,14 +503,14 @@ a{color:inherit}
       </svg>
     </div>
     <div class="col">
-      <div class="card blue reading"><b>Thread standards and definitions</b><br>
+      <div class="card blue reading"><b>Required: thread standards and definitions</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4">Section 8-1, pp. 434 to 437</a>, with Table 8-1 for the tensile-stress areas.</div>
-      <div class="card violet reading"><b>The mechanics of power screws</b><br>
+      <div class="card violet reading"><b>Required: the mechanics of power screws</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4">Section 8-2, pp. 438 to 445</a>: the raising and lowering torques, self-locking, the collar and the efficiency.</div>
-      <div class="card amber reading"><b>Relating bolt torque to bolt tension</b><br>
+      <div class="card amber reading"><b>Required: relating bolt torque to bolt tension</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/314[data-uuid-311e31e17819488b96c91aec7925a719]!/4">Section 8-8, pp. 461 to 463</a>, with Table 8-15 for \(K\).</div>
-      <div class="card reading"><b>Bolt strength and the preload targets</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4">Section 8-6, pp. 455 to 458</a> (Table 8-11), and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4">Section 8-9, pp. 464 to 466</a>.</div>
+      <div class="card reading"><b>Required: the preload targets</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/316[data-uuid-86882a4bc4c840c5b08eda75c16cb19e]!/4">Section 8-9, p. 464</a>, as far as the recommended preload. Optional: bolt strength, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4">Section 8-6, pp. 455 to 458</a>, with the proof strengths in Table 8-11.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
@@ -509,21 +519,40 @@ a{color:inherit}
 <!-- 16 -->
 <section class="slide title-slide" data-menu="Summary">
   <h1>Design the tension; friction decides how much torque it costs</h1>
-  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
-    <div class="card blue" style="flex:1.3">
-      <div class="eq small">\(T_R = \dfrac{Fd_m}{2}\left(\dfrac{l + \pi f d_m}{\pi d_m - fl}\right) + \dfrac{Ff_cd_c}{2}\)</div>
-      <p class="mini">Raising torque with the collar. \(F\): load. \(d_m\): mean diameter. \(l\): lead. \(f\), \(f_c\): thread and collar friction. \(d_c\): collar diameter.</p>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin-top:22px;max-width:1180px">
+    <div class="card blue">
+      <p class="mini"><b>Raising and lowering torque</b></p>
+      <div class="eq small">\(T_R = \dfrac{Fd_m}{2}\left(\dfrac{l + \pi f d_m}{\pi d_m - fl}\right)\)</div>
+      <div class="eq small">\(T_L = \dfrac{Fd_m}{2}\left(\dfrac{\pi f d_m - l}{\pi d_m + fl}\right)\)</div>
+      <p class="mini">Torque at the thread to move the load \(F\) against itself or with itself. Square thread; for Acme or trapezoidal, \(f\sec\alpha\) in place of \(f\).</p>
     </div>
-    <div class="card violet" style="flex:1">
+    <div class="card amber">
+      <p class="mini"><b>Collar torque</b></p>
+      <div class="eq small">\(T_c = \dfrac{Ff_cd_c}{2}\)</div>
+      <p class="mini">Friction at a thrust collar of mean diameter \(d_c\). Add it to \(T_R\) or \(T_L\).</p>
+    </div>
+    <div class="card violet">
+      <p class="mini"><b>Self-locking</b></p>
       <div class="eq small">\(f &gt; \tan\lambda = \dfrac{l}{\pi d_m}\)</div>
-      <p class="mini">Self-locking. Efficiency \(e = Fl/(2\pi T_R)\).</p>
+      <p class="mini">The load cannot turn the screw by itself. \(l\): the lead, not the pitch, for a thread with several starts.</p>
     </div>
-    <div class="card green" style="flex:1">
-      <div class="eq small">\(T = KF_id, \quad F_i = 0.75F_p\)</div>
-      <p class="mini">\(K \approx 0.20\) dry and zinc-plated. \(F_p = A_tS_p\). About 90 percent of \(T\) is friction.</p>
+    <div class="card">
+      <p class="mini"><b>Efficiency</b></p>
+      <div class="eq small">\(e = \dfrac{T_0}{T_R + T_c}, \quad T_0 = \dfrac{Fl}{2\pi}\)</div>
+      <p class="mini">The share of the input torque that lifts the load. A self-locking square thread stays below one half.</p>
+    </div>
+    <div class="card green">
+      <p class="mini"><b>Torque and preload</b></p>
+      <div class="eq small">\(T = KF_id\)</div>
+      <p class="mini">The wrench setting for a preload \(F_i\) on a bolt of diameter \(d\). \(K\): torque coefficient, 0.20 zinc-plated, from Table 8-15. About 90 percent of \(T\) is friction.</p>
+    </div>
+    <div class="card">
+      <p class="mini"><b>Proof load and preload target</b></p>
+      <div class="eq small">\(F_p = A_tS_p, \quad F_i = 0.75F_p\)</div>
+      <p class="mini">For a joint taken apart again; \(0.90F_p\) for a permanent one. \(A_t\): tensile-stress area. \(S_p\): proof strength.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 11 check-in, read this before Monday, November 9 at noon.</p>
+  <p class="sub" style="font-size:18px">Choose the preload from the proof load first; the wrench setting comes last, with its surface condition.</p>
 </section>
 
 <div id="prog"></div>
