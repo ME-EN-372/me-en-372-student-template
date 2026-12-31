@@ -204,6 +204,8 @@ of 291,000.
 
 **Answer:** replace the axle after **53 race weekends**. The damage per
 weekend is 0.00938, so Miner's rule would predict failure after about 107.
+The count is sensitive to rounding: with $b$ carried to four figures it is
+53, and with $b$ rounded to $-0.131$ it is 52. Either earns full credit.
 
 **Given.** $S_{ut} = 630$ MPa, $S_y = 530$ MPa, $S_e = 220$ MPa at the
 critical section, $f = 0.862$. Per weekend: landings 60 to 470 MPa, 150

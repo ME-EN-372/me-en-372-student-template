@@ -33,7 +33,7 @@ the peak moment. The check therefore runs over a list of features
 
 To **size** a new shaft, the diameters and fillet radii are not known yet,
 and so neither are $K_t$ and $k_b$. Start from first-pass factors for typical features
-([Table 7-1, p. 398][T7-1]), take $q = 1$, which is conservative, and guess
+(Table 7-1 in [§7-4][S7-4], p. 398), take $q = 1$, which is conservative, and guess
 $k_b$. Solve for $d$, recompute $k_b$ at that diameter, and repeat; then
 choose a stock size and check it with the real factors.
 
@@ -87,7 +87,7 @@ diameter:
 - the **shoulder fillet** ($D/d = 1.2$, $r/d = 0.1$), where $M = 150$ N m,
   $K_t = 1.63$, $K_{ts} = 1.34$, $q = 0.83$ and $q_s = 0.87$;
 - the **end of the end-milled keyseat**, where $M = 120$ N m; take the
-  first-pass $K_f = 2.14$ and $K_{fs} = 3.0$ ([Table 7-1, p. 398][T7-1],
+  first-pass $K_f = 2.14$ and $K_{fs} = 3.0$ (Table 7-1 in [§7-4][S7-4], p. 398,
   with $q = 1$).
 
 Use 50 percent reliability ($k_e = 1$) and $k_d = k_f = 1$.
@@ -135,7 +135,7 @@ lifts the chain of buckets. CAD model and render:
 **Given.** At the sprocket's end-milled keyseat the shaft carries
 $M = 200$ N m from the chain pull and the sprocket's weight, fixed in
 direction while it turns, and a steady torque $T = 300$ N m from the drive.
-Take the first-pass $K_f = 2.14$ and $K_{fs} = 3.0$ ([Table 7-1, p. 398][T7-1],
+Take the first-pass $K_f = 2.14$ and $K_{fs} = 3.0$ (Table 7-1 in [§7-4][S7-4], p. 398,
 $q = 1$). The shaft is machined from AISI 1040 cold-drawn steel,
 $S_{ut} = 590$ MPa and $S_y = 490$ MPa ([Table A-20, p. 1074][TA-20]), and
 must have $n_f = 2.0$ at 50 percent reliability. The bar stock comes in 40,
@@ -219,5 +219,4 @@ $q$, $q_s$ notch sensitivities; $n$ design factor of safety; $d$ diameter
 <!-- shigley-links -->
 [S6-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
-[T7-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4/2[data-uuid-a6e988fe7a39420e9e4941e3ecff63f0]/8[data-uuid-c95c6a41d85446cda0cdfad764471f38]/26[data-uuid-c6d586a3282b4b838e7c85e0bc07ab8d]/2[data-uuid-e3b4241f4f934700a15ed4c2e174a153]
 [TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]

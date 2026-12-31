@@ -31,7 +31,7 @@ due:
   modes. Review the modified Goodman line in [§6-12, p. 339][S6-12].
 - For L24 (required): Shigley [§7-4, p. 392][S7-4], shaft design for stress,
   with the first-pass stress-concentration factors in
-  [Table 7-1, p. 398][T7-1].
+  Table 7-1 in [§7-4][S7-4], p. 398.
 - For L25 (required): Shigley [§6-17, p. 363][S6-17], cumulative fatigue
   damage. Review the S-N line between $10^3$ and $10^6$ cycles in
   [§6-8, p. 316][S6-8].
@@ -71,4 +71,3 @@ Symbols and sign conventions for the whole course are on the
 [S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
 [S6-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
-[T7-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4/2[data-uuid-a6e988fe7a39420e9e4941e3ecff63f0]/8[data-uuid-c95c6a41d85446cda0cdfad764471f38]/26[data-uuid-c6d586a3282b4b838e7c85e0bc07ab8d]/2[data-uuid-e3b4241f4f934700a15ed4c2e174a153]

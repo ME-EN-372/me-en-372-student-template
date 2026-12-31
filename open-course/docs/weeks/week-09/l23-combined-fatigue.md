@@ -113,7 +113,7 @@ from the origin is $n_f$. Drawn by [make_diagrams.py](figures/make_diagrams.py).
 
 1. Endurance limit at the fillet: $S_e' = 0.5(690) = 345$ MPa;
    machined surface $k_a = 3.04(690)^{-0.217} = 0.736$
-   ([Table 6-2, p. 323][T6-2]); rotating, so
+   (Table 6-2 in [§6-9][S6-9], p. 323); rotating, so
    $k_b = (25/7.62)^{-0.107} = 0.881$; bending load factor $k_c = 1$. Then
    $S_e = (0.736)(0.881)(345\ \text{MPa}) = 224$ MPa.
 2. Nominal stresses:
@@ -227,5 +227,4 @@ of safety, $M$ bending moment (N m), $T$ torque (N m), $d$ diameter (mm).
 [S6-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4
 [S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4
-[T6-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/18[data-uuid-3be8169f4d1d469da4ee84016b41f854]/28[data-uuid-8346e37113b243fea852d53c499effd5]/2[data-uuid-3791f8d64d6343f18c7c54f567899ca5]/2[data-uuid-a3a816c33a674ed29fcb7802f13e5eb6]/2/2/4[data-uuid-421add8fc749429498f22a065cb543a7]
 [TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]
