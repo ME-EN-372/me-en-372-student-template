@@ -325,132 +325,167 @@ def housing():
            size=(8.5, 4.6), max_edge=25)
 
 
-# ------------------------------------------- Homework 9, Problem 1: ramp
-def ramp():
-    """A folding motorcycle loading ramp: two aluminum C-channel rails, 2.0 m
-    long, 300 mm apart, from the ground to a pickup's tailgate."""
-    ang = np.degrees(np.arctan2(700, 1875))
-
-    def rail(yc):
-        r = box(0, 2000, yc - 20, yc + 20, 0, 60).cut(box(-1, 2001, yc - 17, yc + 17, 4, 61))
-        return r.rotate((0, 0, 0), (0, 1, 0), -ang)
-
-    rails = rail(-150).union(rail(150))
-    cross = None
-    for s in (150, 700, 1300, 1850):
-        c = box(s - 15, s + 15, -150, 150, 0, 8).rotate((0, 0, 0), (0, 1, 0), -ang)
-        cross = c if cross is None else cross.union(c)
-    bed = box(1875, 2600, -700, 700, 0, 700)
-    ground = box(-200, 1875, -500, 500, -12, 0)
-    parts = [(ground, "#e6e3dc", 1.0), (bed, "#5d6470", 1.0),
-             (rails, "#c9ced6", 1.0), (cross, "#9aa3ad", 1.0)]
-    save_cad(parts[2:], "hw9-p1-ramp")
-    mid = np.array([1000 * np.cos(np.radians(ang)), 0, 1000 * np.sin(np.radians(ang)) + 60])
-
-    def ann(ax):
-        force(ax, mid + np.array([0, -150, 330]), (0, 0, -290), "wheel load")
-        leader(ax, mid + np.array([300, -170, 40]), mid + np.array([500, -650, -400]), "rail")
-        leader(ax, (2000, -700, 690), (1700, -900, 1000), "pickup, tailgate end", ha="right")
-        return np.array([-200, -900, -20]), np.array([2600, 700, 1050])
-
-    render(parts, "hw9-p1-ramp", elev=18, azim=-62, annotate=ann, size=(9, 4.6),
-           max_edge=80)
-
-
-# ------------------------------------ Homework 9, Problem 2: extinguisher
-def extinguisher():
-    """A stored-pressure fire extinguisher: a welded steel shell 150 mm
-    inside diameter with a domed bottom and top, a neck and a valve."""
-    ro = 76.0
-    pts = [(0, -40)]
-    for k in range(1, 16):
-        a = np.pi / 2 * k / 15
-        pts.append((ro * np.sin(a), -40 * np.cos(a)))
-    pts.append((ro, 380))
-    for k in range(1, 16):
-        a = np.pi / 2 * k / 15
-        pts.append((ro * np.cos(a), 380 + 45 * np.sin(a)))
-    shell = cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0, 0), (0, 1, 0))
-    seam = box(-2, 2, -ro - 2, -ro + 1, 0, 380)
-    neck = cyl_z(22, 420, 450)
-    valve = box(-20, 20, -18, 45, 450, 505).union(cyl_z(9, 505, 520, y=0))
-    lever = box(-14, 14, -10, 130, 512, 520)
-    handle = box(-14, 14, -10, 110, 470, 478)
-    gauge = cyl_x(14, 20, 30, y=10, z=480)
-    foot = tube_z(70, 74, -70, -20)
-    parts = [(shell, "#c0392b", 1.0), (seam, "#7b241c", 1.0), (neck, DARK, 1.0),
-             (valve, "#9aa3ad", 1.0), (lever, "#6b7280", 1.0),
-             (handle, "#6b7280", 1.0), (gauge, "#f4f6f7", 1.0), (foot, "#2c3e50", 1.0)]
-    save_cad(parts, "hw9-p2-extinguisher")
+# ---------------------------- Homework 9, Problem 1: post-hole digger
+def post_hole_digger():
+    """A tractor-mounted post-hole digger: a boom from the three-point hitch,
+    a right-angle gearbox, a driveshaft from the power take-off, and a 230 mm
+    auger joined to the gearbox's output shaft by a shear bolt."""
+    tube = cyl_z(38, 0, 1180)
+    helix = cq.Wire.makeHelix(pitch=230, height=920, radius=76.5)
+    flight = (cq.Workplane("XZ").center(76.5, 0).rect(77, 6)
+              .sweep(cq.Workplane().add(helix), isFrenet=True)
+              .translate((0, 0, 80)))
+    point = cq.Workplane("XY").circle(38).workplane(offset=-90).circle(4).loft().translate((0, 0, 0))
+    collar = cyl_z(48, 1100, 1180)
+    shaft = cyl_z(26, 1180, 1260)
+    bolt = rod((-70, 0, 1140), (70, 0, 1140), 8)
+    head = rod((-80, 0, 1140), (-62, 0, 1140), 13)
+    nut = rod((58, 0, 1140), (74, 0, 1140), 13)
+    gearbox = (box(-110, 110, -110, 110, 1260, 1450)
+               .union(cyl_x(60, -190, -110, z=1355)))
+    boom = box(-1500, 60, -45, 45, 1450, 1540)
+    post = box(-1560, -1470, -60, 60, 900, 1700)
+    drive = (rod((-1480, 0, 1300), (-1290, 0, 1308), 22)
+             .union(rod((-410, 0, 1346), (-190, 0, 1355), 22)))
+    guard = rod((-1300, 0, 1308), (-400, 0, 1346), 36)
+    parts = [(tube, STEEL, 1.0), (flight, "#d98c2b", 1.0), (point, DARK, 1.0),
+             (collar, "#9aa3ad", 1.0), (shaft, DARK, 1.0), (bolt, "#b08d57", 1.0),
+             (head, "#b08d57", 1.0), (nut, "#b08d57", 1.0), (gearbox, "#c0392b", 1.0),
+             (boom, "#c0392b", 1.0), (post, "#7b241c", 1.0), (drive, DARK, 1.0),
+             (guard, "#e0b33a", 1.0)]
+    save_cad(parts, "hw9-p1-post-hole-digger")
 
     def ann(ax):
-        leader(ax, (0, -ro, 200), (-120, -300, 140), "long seam weld", ha="right")
-        leader(ax, (ro * 0.7, -ro * 0.7, 300), (150, -300, 330), "shell, 150 mm inside")
-        return np.array([-330, -320, -80]), np.array([360, 140, 540])
+        leader(ax, (66, -20, 1140), (420, -500, 900), "shear bolt")
+        leader(ax, (80, -110, 1400), (420, -500, 1650), "gearbox")
+        leader(ax, (60, -100, 500), (420, -500, 400), "auger")
+        leader(ax, (-850, -30, 1330), (-900, -500, 1000), "driveshaft", ha="right")
+        return np.array([-1600, -520, -100]), np.array([800, 150, 1750])
 
-    render(parts, "hw9-p2-extinguisher", elev=12, azim=-70, annotate=ann,
-           size=(6, 6.4))
-
-
-# --------------------------------------- Homework 9, Problem 3: common rail
-def common_rail():
-    """A diesel common rail: a forged tube 10 mm bore and 26 mm outside,
-    300 mm long, with four injector outlets, an inlet, a pressure sensor at
-    one end and a relief valve at the other."""
-    tube = quarter_cut(tube_x(5, 13, 0, 300), 20, 60, big=60)
-    body = tube
-    for x in (45, 115, 185, 255):
-        body = body.union(cyl_z(8, 0, 24, x=x).cut(cyl_z(2, -1, 30, x=x)))
-    inlet = rod((150, 0, 0), (150, 0, -24), 8).cut(rod((150, 0, 1), (150, 0, -30), 2))
-    sensor = cyl_x(10, -22, 0).union(cyl_x(7, -45, -22))
-    relief = cyl_x(11, 300, 318).union(cyl_x(8, 318, 335))
-    tabs = box(80, 100, -32, 32, -14, -8).union(box(200, 220, -32, 32, -14, -8))
-    parts = [(body, "#9aa3ad", 1.0), (inlet, "#9aa3ad", 1.0), (sensor, "#2c3e50", 1.0),
-             (relief, "#b08d57", 1.0), (tabs, "#6b7280", 1.0)]
-    save_cad(parts, "hw9-p3-rail")
-
-    def ann(ax):
-        leader(ax, (40, -4, 4), (60, -90, 95), "bore, 10 mm")
-        leader(ax, (230, -13, 0), (200, -90, -60), "rail, 26 mm outside", ha="right")
-        leader(ax, (185, 0, 24), (235, -60, 95), "injector outlet")
-        return np.array([-80, -110, -70]), np.array([360, 40, 110])
-
-    render(parts, "hw9-p3-rail", elev=24, azim=-62, annotate=ann, size=(12, 5.4),
-           max_edge=6, tol=0.15)
+    render(parts, "hw9-p1-post-hole-digger", elev=14, azim=-62, annotate=ann,
+           size=(10, 6.4), max_edge=60, tol=0.6)
 
 
-# --------------------------------------- Homework 9, Problem 4: hitch ball
-def hitch_ball():
-    """A trailer hitch: a square receiver bar, a ball mount and a 50 mm ball.
-    The ball's neck is 25 mm across, 45 mm below the ball's center."""
-    shank = box(-260, 0, -25, 25, -25, 25).cut(box(-270, 10, -21, 21, -21, 21))
-    mount = box(-20, 150, -32, 32, 5, 25).union(box(-20, 0, -32, 32, -25, 25))
-    collar = cyl_z(32, 25, 37, x=110)
-    neck = cyl_z(12.5, 37, 52, x=110)
-    ball = cq.Workplane("XY").sphere(25.4).translate((110, 0, 82))
-    stud = cyl_z(12.5, -10, 5, x=110)
-    nut = cyl_z(21, -30, -10, x=110)
-    pin = rod((-200, -40, 0), (-200, 40, 0), 7)
-    parts = [(shank, "#3d4450", 1.0), (mount, "#2f3640", 1.0), (collar, STEEL, 1.0),
-             (neck, STEEL, 1.0), (ball, "#d7dce2", 1.0), (stud, STEEL, 1.0),
-             (nut, "#9aa3ad", 1.0), (pin, "#9aa3ad", 1.0)]
-    save_cad(parts, "hw9-p4-hitch-ball")
+# --------------------------------- Homework 9, Problem 2: water tank
+def water_tank():
+    """A welded steel water tank 12 m across inside: five plate rings 2.5 m
+    tall on a concrete ring foundation, a conical roof with a vent, an
+    overflow pipe and a ladder. The wall is drawn 10 mm thick; the problem
+    asks for the real thicknesses."""
+    ri, t, h = 6000.0, 10.0, 2500.0
+    parts, shown = [], []
+    for k in range(5):
+        col = "#c9ced6" if k % 2 == 0 else "#b3bac4"
+        parts.append((tube_z(ri, ri + t, k * h, (k + 1) * h), col, 1.0))
+        shown.append((cyl_z(ri + t, k * h, (k + 1) * h), col, 1.0))
+    for k in range(1, 5):
+        seam = (tube_z(ri + t, ri + t + 15, k * h - 20, k * h + 20), "#7d8590", 1.0)
+        parts.append(seam)
+        shown.append(seam)
+    roof = (cq.Workplane("XY").circle(ri + 120).workplane(offset=1200).circle(350)
+            .loft().translate((0, 0, 5 * h)))
+    vent = cyl_z(300, 5 * h + 1200, 5 * h + 1500).union(cyl_z(500, 5 * h + 1500, 5 * h + 1560))
+    found = tube_z(ri - 400, ri + 400, -600, 0)
+    over = (rod((ri + t, 2200, 12000), (ri + 400, 2200, 12000), 80)
+            .union(rod((ri + 400, 2200, 12080), (ri + 400, 2200, 300), 80)))
+    lad = []
+    for dx in (-250, 250):
+        lad.append(rod((dx, -(ri + 350), 0), (dx, -(ri + 350), 5 * h + 200), 30))
+    rungs = None
+    for z in np.arange(600, 5 * h, 1200):
+        r_ = rod((-250, -(ri + 350), z), (250, -(ri + 350), z), 22)
+        rungs = r_ if rungs is None else rungs.union(r_)
+    rest = [(roof, "#8e969f", 1.0), (vent, DARK, 1.0), (found, "#d9d5cc", 1.0),
+            (over, "#5b6670", 1.0), (lad[0], "#5b6670", 1.0), (lad[1], "#5b6670", 1.0),
+            (rungs, "#5b6670", 1.0)]
+    save_cad(parts + rest, "hw9-p2-water-tank")
 
     def ann(ax):
-        ax.quiver(140, 0, 82, 150, 0, 0, color=FORCE, lw=2.2,
-                  arrow_length_ratio=0.22, zorder=12)
-        ax.text(215, 0, 104, "pull", color=FORCE, ha="center", va="bottom",
-                fontweight="bold", zorder=13)
-        leader(ax, (110, -12.5, 40), (40, -160, 0), "neck, 25 mm", ha="right")
-        leader(ax, (60, -32, 15), (20, -160, -60), "ball mount", ha="right")
-        return np.array([-270, -170, -70]), np.array([400, 40, 120])
+        leader(ax, (-4300, -4300, 1250), (-9000, -9000, 1000), "ring 1", ha="right")
+        leader(ax, (-4300, -4300, 11250), (-9000, -9000, 11300), "ring 5", ha="right")
+        leader(ax, (0, 0, 5 * h + 1500), (-3000, -9000, 15800), "vented roof", ha="right")
+        leader(ax, (ri + 400, 2200, 7000), (9000, -2000, 9500), "overflow")
+        return np.array([-9500, -9500, -700]), np.array([9800, 6500, 16200])
 
-    render(parts, "hw9-p4-hitch-ball", elev=16, azim=-80, annotate=ann,
-           size=(11.5, 5.6), max_edge=8, tol=0.2)
+    render(shown + rest, "hw9-p2-water-tank", elev=10, azim=-58, annotate=ann,
+           size=(8, 7.2), max_edge=700, tol=25)
+
+
+# ------------------------------ Homework 9, Problem 3: tie-rod cylinder
+def tie_rod_cylinder():
+    """An industrial tie-rod hydraulic cylinder: a barrel with a 100 mm bore
+    and 120 mm outside between two square end caps 160 mm across, four
+    16 mm tie rods at the corners, a piston and a 56 mm piston rod."""
+    barrel = quarter_cut(tube_x(50, 60, 0, 400), 60, 340, big=200)
+    cap = box(-45, 0, -80, 80, -80, 80)
+    head = box(400, 445, -80, 80, -80, 80).cut(cyl_x(28.5, 390, 455))
+    rods, nuts = None, None
+    for y in (-62, 62):
+        for z in (-62, 62):
+            r_ = cyl_x(8, -66, 466, y=y, z=z)
+            rods = r_ if rods is None else rods.union(r_)
+            for x0, x1 in ((-60, -45), (445, 460)):
+                n_ = cyl_x(13, x0, x1, y=y, z=z)
+                nuts = n_ if nuts is None else nuts.union(n_)
+    piston = cyl_x(50, 150, 200)
+    prod = cyl_x(28, 200, 640)
+    ports = cyl_z(11, 80, 100, x=-22).union(cyl_z(11, 80, 100, x=422))
+    parts = [(barrel, PAINT, 1.0), (cap, "#47648a", 1.0), (head, "#47648a", 1.0),
+             (rods, "#9aa3ad", 1.0), (nuts, DARK, 1.0), (piston, DARK, 1.0),
+             (prod, "#d7dce2", 1.0), (ports, "#9aa3ad", 1.0)]
+    save_cad(parts, "hw9-p3-tie-rod-cylinder")
+
+    def ann(ax):
+        leader(ax, (250, -10, 47), (330, -230, 250), "bore, 100 mm")
+        leader(ax, (120, -60, -10), (20, -230, -230), "barrel, 120 mm outside", ha="right")
+        leader(ax, (330, -62, -70), (500, -230, -230), "tie rod, one of four")
+        leader(ax, (-20, -80, 40), (-60, -230, 200), "end cap", ha="right")
+        return np.array([-520, -240, -240]), np.array([700, 90, 260])
+
+    render(parts, "hw9-p3-tie-rod-cylinder", elev=22, azim=-60, annotate=ann,
+           size=(12, 5.6), max_edge=12, tol=0.3)
+
+
+# -------------------------------- Homework 9, Problem 4: tie bars
+def tie_bars():
+    """The clamping unit of a die-casting machine: stationary, moving and rear
+    platens joined by four tie bars 120 mm across, each with an undercut
+    100 mm across where its thread ends, outside the stationary platen."""
+    fixed = box(0, 250, -700, 700, -700, 700)
+    moving = box(1100, 1350, -650, 650, -650, 650)
+    rear = box(2300, 2500, -700, 700, -700, 700)
+    die = box(250, 675, -330, 330, -330, 330)
+    die2 = box(675, 1100, -330, 330, -330, 330)
+    ram = cyl_x(160, 1350, 2300)
+    bars, nuts, grooves = None, None, None
+    for y in (-520, 520):
+        for z in (-520, 520):
+            b_ = cyl_x(60, -5, 2500, y=y, z=z)
+            g_ = cyl_x(50, -25, -5, y=y, z=z)
+            n_ = cyl_x(95, -125, -25, y=y, z=z).union(cyl_x(95, 2500, 2600, y=y, z=z))
+            bars = b_ if bars is None else bars.union(b_)
+            grooves = g_ if grooves is None else grooves.union(g_)
+            nuts = n_ if nuts is None else nuts.union(n_)
+    parts = [(fixed, "#2f6f8f", 1.0), (moving, "#2f6f8f", 1.0), (rear, "#2f6f8f", 1.0),
+             (die, "#b08d57", 1.0), (die2, "#9c7a49", 1.0), (ram, "#9aa3ad", 1.0),
+             (bars, "#d7dce2", 1.0), (grooves, DARK, 1.0), (nuts, DARK, 1.0)]
+    save_cad(parts, "hw9-p4-tie-bars")
+    shown = parts[:6] + [(bars.cut(fixed).cut(moving).cut(rear), "#d7dce2", 1.0)] + parts[7:]
+
+    def ann(ax):
+        leader(ax, (-15, -520, -570), (-700, -1400, -1400), "undercut, 100 mm", ha="right")
+        leader(ax, (1800, -520, -580), (1900, -1400, -1400), "tie bar, one of four")
+        leader(ax, (125, -700, 500), (-500, -1400, 1500), "stationary platen", ha="right")
+        leader(ax, (1225, -650, 550), (1700, -1400, 1500), "moving platen")
+        leader(ax, (680, -330, -250), (700, -1400, -1000), "die")
+        return np.array([-1900, -1450, -1500]), np.array([2650, 800, 1600])
+
+    render(shown, "hw9-p4-tie-bars", elev=16, azim=-58, annotate=ann,
+           size=(12, 6.2), max_edge=120, tol=2.0)
 
 
 ALL = [ladder, sign_arm, propane, bucket_cylinder, boom_cylinder, housing,
-       ramp, extinguisher, common_rail, hitch_ball]
+       post_hole_digger, water_tank, tie_rod_cylinder, tie_bars]
 
 if __name__ == "__main__":
     names = set(sys.argv[1:])

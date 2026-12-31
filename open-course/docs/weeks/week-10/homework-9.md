@@ -11,94 +11,122 @@ go in; the answer boxed, with units; and a one-line sanity check. **Problem 3
 must be worked in the full structured format:** Given, Find, Sketch,
 Assumptions, Equations, Solve, Sanity check.
 
-Every equation you need is in Shigley Chapters 1, 3, 5 and 6; the
+Every equation you need is on the [L26](l26-reliability.md),
+[L27](l27-pressure-vessels.md) and [L28](l28-thick-walled-cylinders.md)
+pages, with the modified Goodman line from [L22](../week-08/l22-goodman.md),
+from Shigley [§1-13, p. 22][S1-13], [§3-14, p. 138][S3-14],
+[§5-5, p. 261][S5-5], [§6-9, p. 321][S6-9] and [§6-13, p. 345][S6-13]; the
 [notation page](../../course/notation.md) lists the symbols. Each problem's
 points are in its heading; corrections to graded work are each instructor's
 policy, as the [syllabus](../../course/syllabus.md) says.
 
-## Problem 1: How often will the ramp bend? (20 points, about 12 minutes)
+## Problem 1: Will the shear bolt break before the gearbox? (20 points, about 15 minutes)
 
-A pair of aluminum loading ramps lets riders push motorcycles into a pickup.
-A beam calculation gives the bending stress at the middle of one ramp's rails
-as $\sigma = 0.075\,W$, with $\sigma$ in MPa and $W$ in N, where $W$ is the
-load on that ramp when the heavier wheel is at midspan. Over the motorcycles
-the ramps are sold for, $W$ is normally distributed with a mean of 2200 N and
-a standard deviation of 500 N. Lot tests of the 6061-T6 rail extrusion give a
-yield strength that is normally distributed with a mean of 290 MPa and a
-standard deviation of 15 MPa, independent of the load. A loading that yields
-the rails bends the ramp for good.
+A post-hole digger on a tractor's three-point hitch drives its auger from the
+tractor's power take-off through a right-angle gearbox. A shear bolt joins
+the auger to the gearbox's output shaft. It is a mechanical fuse: when the
+auger strikes a buried rock, the torque rises until something breaks, and the
+bolt is meant to break first, because a bolt costs far less than a gearbox.
 
-![CAD model of an aluminum loading ramp: two C-channel rails with cross members, inclined from the ground to the tailgate end of a pickup, with a wheel load pressing down at midspan](figures/hw9-p1-ramp.png)
+The three torques below are at the shear bolt. They are normally distributed
+and independent of each other:
 
-*One ramp, from the ground to the tailgate. CAD model and render:
+- the peak torque each time the auger bites into hard clay: mean 600 N m,
+  standard deviation 120 N m;
+- the breaking torque of the bolts, from lot tests: mean 1100 N m, standard
+  deviation 80 N m;
+- the breaking torque of the gearbox, from the maker's tests: mean 1600 N m,
+  standard deviation 150 N m.
+
+![CAD model of a tractor-mounted post-hole digger: a boom from the three-point hitch carrying a right-angle gearbox, a driveshaft from the power take-off to the gearbox, and an auger with a helical flight joined to the gearbox's output shaft by a shear bolt](figures/hw9-p1-post-hole-digger.png)
+
+*The post-hole digger's gearbox and auger. CAD model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
-([STEP file](figures/hw9-p1-ramp.step)).*
+([STEP file](figures/hw9-p1-post-hole-digger.step)).*
 
-What fraction of loadings will bend a ramp? The maker wants no more than one
-in 10,000. By what percentage must the section modulus of the rails grow to
-meet that, with the same alloy and the same motorcycles?
+How often will the bolt break needlessly in hard clay, and how often will a
+rock strike break the gearbox instead of the bolt? The maker wants no more
+than one needless break in 10,000 bites into hard clay, and no more than one
+broken gearbox in 1000 rock strikes. Could a bolt with a different mean
+breaking torque, and the same spread, meet both targets? If not, would a bolt
+whose breaking torque has half the spread, a standard deviation of 40 N m,
+meet both targets, and over what range of mean breaking torque?
 
-## Problem 2: What wall for the extinguisher shell? (20 points, about 12 minutes)
+## Problem 2: Which plate for each ring of the water tank? (20 points, about 12 minutes)
 
-A stored-pressure fire extinguisher has a cylindrical steel shell with an
-inside diameter of 150 mm, rolled from sheet and closed by a long seam weld
-along its length. The shell must survive the 2.5 MPa test pressure with a
-factor of safety of at least 1.5 against yielding by the distortion-energy
-theory. The sheet has $S_y = 240$ MPa and comes in thicknesses of 1.0, 1.2,
-1.5 and 2.0 mm. Treat the weld as being as strong as the sheet, and check the
-cylindrical part of the shell, away from the domed ends.
+A welded steel tank stores a small town's drinking water. It is 12 m across
+inside, and an overflow pipe stops the water at a depth of 12 m; a vented
+roof keeps the water surface at atmospheric pressure. The wall is five rings
+of steel plate, each 2.5 m tall, welded edge to edge and, at the bottom, to
+the floor. The floor rests on the foundation and carries the water's weight.
+Water weighs 9.81 kN per cubic meter. The plate has a minimum
+yield strength of 250 MPa and comes in thicknesses of 5, 6, 8, 10 and 12 mm.
+The rule for the wall is a factor of safety of at least 2.5 against yielding
+by the distortion-energy theory, with each ring checked as a thin cylinder
+under the water pressure at its bottom edge. Neglect the weight of the roof
+and of the wall, and leave out the joint to the floor, which is checked
+separately.
 
-![CAD model of a red fire extinguisher: a cylindrical shell with a long seam weld along its length, domed ends, a neck, a valve with a lever and a pressure gauge](figures/hw9-p2-extinguisher.png)
+![CAD model of a welded steel water tank on a concrete ring foundation: a cylindrical wall of five plate rings, a conical roof with a vent, an overflow pipe down the side and a caged ladder](figures/hw9-p2-water-tank.png)
 
-*The extinguisher. CAD model and render:
+*The water tank. CAD model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
-([STEP file](figures/hw9-p2-extinguisher.step)).*
+([STEP file](figures/hw9-p2-water-tank.step)).*
 
-Which sheet thickness do you specify? State which stress the long seam weld
-must carry.
+Which plate thickness does each ring need? What fraction of the wall's steel
+does stepping the rings save, compared with building all five rings from the
+bottom ring's plate?
 
-## Problem 3: Can the fuel rail hold 200 MPa? (35 points, about 20 minutes)
+## Problem 3: What pressure can the tie-rod cylinder be rated for? (35 points, about 20 minutes)
 
-The common rail of a diesel engine stores fuel at 200 MPa for the injectors.
-It is a forged steel tube with a 10 mm bore and a 26 mm outside diameter,
-plugged at both ends. The steel is quenched and tempered, with a supplier
-minimum yield strength of 860 MPa. The design rule for the rail is a factor
-of safety of at least 2.5 against yielding by the distortion-energy theory,
-checked in the tube away from the end plugs and the cross-drilled outlets.
+An industrial hydraulic cylinder of the tie-rod type has a honed steel barrel
+with a 100 mm bore and a 120 mm outside diameter. The barrel is clamped
+between two square end caps by four tie rods, one at each corner, tightened
+only enough to seal the barrel's ends; neglect their preload. When the piston
+is stalled against an end cap, the oil pushes the two caps apart with the
+pressure times the bore area, and the four tie rods share that force equally,
+so the barrel itself carries no force along its axis. The outside of the
+barrel is at atmospheric pressure. The barrel steel has a minimum yield
+strength of 480 MPa. The maker rates a cylinder at the highest pressure at
+which the barrel has a factor of safety of at least 3 against yielding by the
+distortion-energy theory, checked away from the ports and the end caps.
 
-![CAD model of a diesel common rail: a forged tube 26 mm outside with a 10 mm bore, four injector outlets along its length, an inlet, a pressure sensor, a relief valve and mounting tabs](figures/hw9-p3-rail.png)
+![CAD model of a tie-rod hydraulic cylinder, with a quarter of the barrel cut away to show the 100 mm bore: a round barrel 120 mm outside between two square end caps, four tie rods with nuts at the corners, a piston and a piston rod](figures/hw9-p3-tie-rod-cylinder.png)
 
-*The common rail. CAD model and render:
+*The tie-rod cylinder, cut away to show the wall. CAD model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
-([STEP file](figures/hw9-p3-rail.step)).*
+([STEP file](figures/hw9-p3-tie-rod-cylinder.step)).*
 
-Does the rail meet the rule? If it does not, could a larger outside diameter
-make it meet it, and if not, what would? Work this problem in the full
-structured format.
+What pressure can this cylinder be rated for, and what tension does each tie
+rod then carry? Work this problem in the full structured format.
 
-## Problem 4: Will the hitch ball's neck last? (25 points, about 16 minutes)
+## Problem 4: How reliable are the die-casting machine's tie bars? (25 points, about 16 minutes)
 
-A trailer hitch ball is bolted to a ball mount. Its neck, the narrowest
-section of the shank, is 25 mm in diameter and 45 mm below the center of the
-ball. Towing over rough roads, the horizontal pull on the ball surges between
-1.0 kN and 5.0 kN, millions of times over the hitch's life. The fillet at the
-neck has a fatigue stress-concentration factor $K_f = 1.7$; apply it to both
-the alternating and the midrange stress. The ball is AISI 1045 cold-drawn
-steel, $S_{ut} = 630$ MPa and $S_y = 530$ MPa
-([Shigley Table A-20, p. 1074][TA-20]). The neck's endurance limit at 50
-percent reliability, with every Marin factor except $k_e$ applied, is
-$S_e = 200$ MPa. Neglect the small compression from the trailer's tongue
-weight.
+A die-casting machine holds its die shut with a clamping force of 4000 kN,
+carried by four tie bars that join its platens. On each shot the four bars
+share the clamping force equally: each is loaded in tension from zero to a
+quarter of it and back to zero, several million times over the machine's
+life. A bar's critical section is the undercut where its thread ends, 100 mm
+in diameter, where the fatigue stress-concentration factor is $K_f = 2.2$;
+apply it to both the alternating and the midrange stress. The bars are a
+quenched and tempered alloy steel with $S_{ut} = 900$ MPa and
+$S_y = 750$ MPa, and a bar's endurance limit at 50 percent reliability, with
+every Marin factor except $k_e$ applied, is $S_e = 265$ MPa.
 
-![CAD model of a trailer hitch: a receiver tube, a ball mount with a pin, and a hitch ball whose 25 mm neck sits on the mount, with a horizontal pull acting at the ball center](figures/hw9-p4-hitch-ball.png)
+![CAD model of the clamping unit of a die-casting machine: a stationary platen, a moving platen and a rear platen joined by four round tie bars with nuts on their threaded ends, and the two die halves between the stationary and moving platens](figures/hw9-p4-tie-bars.png)
 
-*The hitch ball on its mount. CAD model and render:
+*The clamping unit and its four tie bars. CAD model and render:
 [make_cad_figures.py](figures/make_cad_figures.py)
-([STEP file](figures/hw9-p4-hitch-ball.step)).*
+([STEP file](figures/hw9-p4-tie-bars.step)).*
 
-The hitch maker requires a fatigue factor of safety of at least 1.2 by the
-modified Goodman criterion, at 99.9 percent reliability. Does the neck meet
-the rule?
+The maker's rule for a tie bar is a fatigue factor of safety of at least 1.25
+by the modified Goodman criterion. At 4000 kN, up to what reliability does a
+bar meet the rule? The plant asks for 99.9 percent reliability: what is the
+largest clamping force the machine could then be rated for?
 
 <!-- shigley-links -->
-[TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]
+[S1-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/58[data-uuid-d65c09d11a10416eb223feabe538927f]!/4
+[S3-14]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/148[data-uuid-4d23bd29553f49b6bc43346fa453bb28]!/4
+[S5-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4
+[S6-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4
+[S6-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4

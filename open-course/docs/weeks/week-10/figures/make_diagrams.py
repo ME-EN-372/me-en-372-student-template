@@ -155,51 +155,162 @@ def l28_housing():
     save(fig, "l28-ex2-housing-stresses")
 
 
-def key_p3_rail():
-    ri, ro, p, Sy, nreq = 5.0, 13.0, 200.0, 860.0, 2.5
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 3.8))
-    wall_plot(a, ri, ro, p, 0, sl=p * ri**2 / (ro**2 - ri**2))
-    a.legend(fontsize=9, loc="upper right", frameon=False)
-    k = np.linspace(1.2, 8, 300)
-    n = []
-    for kk in k:
-        o = kk * ri
-        st, sr = lame(ri, ri, o, p, 0)
-        sl = p * ri**2 / (o**2 - ri**2)
-        vm = math.sqrt(((st - sl)**2 + (sl - sr)**2 + (sr - st)**2) / 2)
-        n.append(Sy / vm)
-    b.plot(k, n, color=VIOLET, lw=2)
-    b.axhline(nreq, color=AMBER, lw=1.4, ls="--")
-    b.axhline(Sy / (math.sqrt(3) * p), color=GRAY, lw=1.2, ls=":")
-    b.plot([ro / ri], [Sy / 406.55], "o", color=INK)
-    b.text(ro / ri + 0.15, Sy / 406.55 - 0.08, "this rail, $n$ = 2.12", fontsize=10, va="top")
-    b.text(7.9, nreq + 0.015, "required, 2.5", color=AMBER, ha="right", va="bottom", fontsize=10)
-    b.text(1.1, Sy / (math.sqrt(3) * p) - 0.015, "limit, $S_y/(\\sqrt{3}\\,p)$ = 2.48",
-           color=GRAY, ha="left", va="top", fontsize=10)
-    b.set_xlabel("$r_o/r_i$")
-    b.set_ylabel("factor of safety at the bore, $n$")
-    b.set_ylim(1.2, 2.7)
+def key_p1_torques():
+    """The three torque distributions of the post-hole digger: the peak in hard
+    clay, the shear bolt's breaking torque and the gearbox's, with the two
+    overlaps that set the two failure probabilities shaded."""
+    fig, ax = plt.subplots(figsize=(8.6, 3.4))
+    x = np.linspace(100, 2200, 1500)
+    dists = [(600, 120, AMBER, "peak in hard clay"), (1100, 80, BLUE, "shear bolt breaks"),
+             (1600, 150, VIOLET, "gearbox breaks")]
+    for mu, sd, col, lab in dists:
+        y = norm.pdf(x, mu, sd)
+        ax.plot(x, y, color=col, lw=2)
+        ax.text(mu, y.max() * 1.05, f"{lab}\n{mu} $\\pm$ {sd} N m", ha="center",
+                va="bottom", color=col, fontsize=10)
+    for (m1, s1, _c, _l), (m2, s2, _c2, _l2) in ((dists[0], dists[1]), (dists[1], dists[2])):
+        ax.fill_between(x, np.minimum(norm.pdf(x, m1, s1), norm.pdf(x, m2, s2)),
+                        color=GRAY, alpha=0.45)
+    ax.set_ylim(0, norm.pdf(1100, 1100, 80) * 1.55)
+    ax.set_xlim(100, 2200)
+    ax.set_yticks([])
+    ax.set_xlabel("torque at the shear bolt, N m")
     fig.tight_layout()
-    save(fig, "key-p3-rail")
+    save(fig, "key-p1-torques")
 
 
-def key_p2_element():
-    fig, ax = plt.subplots(figsize=(4.2, 3.4))
-    ax.add_patch(plt.Rectangle((-1, -1), 2, 2, fill=False, lw=1.8, color=INK))
-    for sgn in (-1, 1):
-        ax.annotate("", xy=(sgn * 2.1, 0), xytext=(sgn * 1.05, 0),
-                    arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2.2))
-        ax.annotate("", xy=(0, sgn * 1.75), xytext=(0, sgn * 1.05),
-                    arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=1.8))
-    ax.text(2.15, 0.15, "$\\sigma_t$ = 157.5 MPa", color=BLUE, va="bottom", ha="left")
-    ax.text(0.12, 1.8, "$\\sigma_l$ = 78.1 MPa", color=GREEN, va="bottom")
-    ax.text(0, -0.05, "wall\nelement", ha="center", va="center", color=GRAY, fontsize=9)
-    ax.annotate("", xy=(-2.4, -1.7), xytext=(-2.4, -0.7),
-                arrowprops=dict(arrowstyle="-|>", color=INK, lw=1))
-    ax.text(-2.3, -0.75, "axis", fontsize=9, color=INK, va="top")
-    ax.set_xlim(-2.7, 4.6); ax.set_ylim(-2.0, 2.3)
-    ax.set_aspect("equal"); ax.axis("off")
-    save(fig, "key-p2-element")
+def key_p2_rings():
+    """Required wall thickness against height in the water tank, and the plate
+    chosen for each ring."""
+    gam, D, Sy, n, H, h = 9.81e-3, 12000.0, 250.0, 2.5, 12.0, 2.5
+    fig, ax = plt.subplots(figsize=(6.2, 4.4))
+    y = np.linspace(0, H, 50)
+    ax.plot(n * gam * (H - y) * D / (2 * Sy), y, color=AMBER, lw=2,
+            label="required, $t = n\\,p\\,d_i/(2S_y)$")
+    plates = [8, 6, 5, 5, 5]
+    for k, t in enumerate(plates):
+        y0, y1 = k * h, (k + 1) * h
+        ax.plot([t, t], [y0, y1], color=BLUE, lw=3, label="plate chosen" if k == 0 else None)
+        if k < 4:
+            ax.plot([t, plates[k + 1]], [y1, y1], color=BLUE, lw=1.2)
+        treq = n * gam * (H - y0) * D / (2 * Sy)
+        ax.plot([treq], [y0], "o", color=AMBER, ms=5)
+        ax.text(t + 0.25, (y0 + y1) / 2, f"ring {k + 1}: {t} mm", va="center", fontsize=10,
+                color=INK)
+    ax.axhline(H, color=GRAY, lw=1, ls=":")
+    ax.text(0.2, H + 0.1, "water surface, 12 m", color=GRAY, fontsize=9, va="bottom")
+    ax.set_xlim(0, 11)
+    ax.set_ylim(0, 13)
+    ax.set_xlabel("wall thickness $t$, mm")
+    ax.set_ylabel("height above the floor, m")
+    ax.legend(fontsize=9, loc="upper right", frameon=False)
+    fig.tight_layout()
+    save(fig, "key-p2-rings")
+
+
+def key_p3_sketch():
+    """Sketch for the tie-rod cylinder: the barrel's cross section with the
+    pressure on the bore, and a lengthwise section with the end caps pushed
+    apart and held by the tie rods."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 4.0),
+                               gridspec_kw={"width_ratios": [1.2, 1.6]})
+    th = np.linspace(0, 2 * np.pi, 200)
+    a.fill(np.r_[60 * np.cos(th), 50 * np.cos(th[::-1])],
+           np.r_[60 * np.sin(th), 50 * np.sin(th[::-1])], color="#b9c6d6", lw=0)
+    a.plot(60 * np.cos(th), 60 * np.sin(th), color=INK, lw=1.4)
+    a.plot(50 * np.cos(th), 50 * np.sin(th), color=INK, lw=1.4)
+    for ang in np.radians(np.arange(0, 360, 30)):
+        a.annotate("", xy=(49 * np.cos(ang), 49 * np.sin(ang)),
+                   xytext=(30 * np.cos(ang), 30 * np.sin(ang)),
+                   arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.4))
+    a.text(0, 0, "$p_i$", ha="center", va="center", color=BLUE, fontsize=13)
+    c45 = np.cos(np.radians(45))
+    a.plot([0, 50 * c45, 66], [0, -50 * c45, -66], color=INK, lw=0.8)
+    a.text(67, -68, "$r_i$ = 50 mm", fontsize=10, color=INK, ha="left", va="top")
+    a.plot([0, -60 * c45, -66], [0, 60 * c45, 66], color=INK, lw=0.8)
+    a.text(-67, 68, "$r_o$ = 60 mm", fontsize=10, color=INK, ha="right", va="bottom")
+    a.text(0, -66, "$p_o$ = 0", ha="center", va="top", fontsize=10, color=INK)
+    a.set_xlim(-130, 130); a.set_ylim(-85, 85)
+    a.set_aspect("equal"); a.axis("off")
+    # lengthwise section
+    L, ri, ro, cap = 300.0, 50.0, 60.0, 30.0
+    for sgn in (1, -1):
+        b.add_patch(plt.Rectangle((0, sgn * ri if sgn > 0 else -ro), L, ro - ri,
+                                  color="#b9c6d6", ec=INK, lw=1.2))
+        b.plot([-cap - 12, L + cap + 12], [sgn * 72, sgn * 72], color=GRAY, lw=2.4)
+    for x0 in (-cap, L):
+        b.add_patch(plt.Rectangle((x0, -80), cap, 160, color="#8796ab", ec=INK, lw=1.2))
+    for y in np.linspace(-40, 40, 5):
+        b.annotate("", xy=(-1, y), xytext=(28, y),
+                   arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.3))
+        b.annotate("", xy=(L + 1, y), xytext=(L - 28, y),
+                   arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.3))
+    b.text(L / 2, 0, "$p_i$", ha="center", va="center", color=BLUE, fontsize=13)
+    for xe, d in ((-cap - 12, -1), (L + cap + 12, 1)):
+        for sgn in (1, -1):
+            b.annotate("", xy=(xe + d * 34, sgn * 72), xytext=(xe, sgn * 72),
+                       arrowprops=dict(arrowstyle="-|>", color=AMBER, lw=1.6))
+    b.text(L / 2, 80, "tie rod, tension $F_{rod}$", ha="center", va="bottom", color=INK, fontsize=10)
+    b.text(L / 2, -84, "barrel, $\\sigma_l$ = 0", ha="center", va="top", color=INK, fontsize=10)
+    b.text(-cap / 2, -92, "end cap", ha="center", va="top", fontsize=10, color=INK)
+    b.text(L + cap / 2, -92, "end cap", ha="center", va="top", fontsize=10, color=INK)
+    b.set_xlim(-90, L + 90); b.set_ylim(-110, 105)
+    b.set_aspect("equal"); b.axis("off")
+    fig.tight_layout()
+    save(fig, "key-p3-sketch")
+
+
+def key_p3_wall():
+    ri, ro, Sy, nreq = 50.0, 60.0, 480.0, 3.0
+    kt = (ro**2 + ri**2) / (ro**2 - ri**2)
+    p = Sy / nreq / math.sqrt(kt**2 + kt + 1)
+    fig, ax = plt.subplots(figsize=(6.4, 3.8))
+    wall_plot(ax, ri, ro, p, 0)
+    ax.plot([ri, ro], [0, 0], color=GREEN, lw=1.6, ls="--", label="$\\sigma_l$ = 0, open ends")
+    ax.legend(fontsize=9, loc="center right", frameon=False)
+    ax.set_ylim(-45, 165)
+    fig.tight_layout()
+    save(fig, "key-p3-wall")
+
+
+def key_p4_goodman():
+    """Goodman lines for the tie bar at 50 percent, at the reliability where
+    n_f = 1.25 at 4000 kN, and at 99.9 percent, with the operating points."""
+    Se, Sut, Sy, n_req = 265.0, 900.0, 750.0, 1.25
+    s = 2.2 * 1.0e6 / (math.pi * 100**2 / 4) / 2
+    ke1 = s / (Se * (1 / n_req - s / Sut))
+    R1 = norm.cdf((1 - ke1) / 0.08)
+    ke9 = 0.753
+    n9 = 1 / (s / (ke9 * Se) + s / Sut)
+    s9 = s * 3730 / 4000          # the stated rating, 3730 kN
+    fig, ax = plt.subplots(figsize=(6.8, 4.4))
+    for S, col, ls, lab in ((Se, BLUE, "-", f"50%: $S_e$ = {Se:g} MPa"),
+                            (ke1 * Se, GREEN, "--", f"{100 * R1:.1f}%: $k_e S_e$ = {ke1 * Se:.1f} MPa"),
+                            (ke9 * Se, AMBER, "-.", f"99.9%: $k_e S_e$ = {ke9 * Se:.1f} MPa")):
+        ax.plot([0, Sut], [S, 0], color=col, lw=2, ls=ls, label=f"Goodman, {lab}")
+    ax.plot([0, Sy], [Sy, 0], color=GRAY, lw=1.2, ls=":", label=f"first-cycle yield: $S_y$ = {Sy:g} MPa")
+    ax.plot([0, 300], [0, 300], color=INK, lw=1, label="load line")
+    ax.plot([s], [s], "o", color=INK, ms=6)
+    ax.annotate(f"4000 kN: ({s:.1f}, {s:.1f})", xy=(s, s), xytext=(s + 60, s - 70),
+                arrowprops=dict(arrowstyle="-", color=INK, lw=0.8), fontsize=10)
+    ax.plot([n_req * s], [n_req * s], "o", color=GREEN, ms=5)
+    ax.annotate(f"{n_req:g} $\\times$ {s:.1f}", xy=(n_req * s, n_req * s),
+                xytext=(310, 268), fontsize=9, color=GREEN,
+                arrowprops=dict(arrowstyle="-", color=GREEN, lw=0.8))
+    ax.plot([s9], [s9], "s", color=AMBER, ms=5)
+    ax.plot([n_req * s9], [n_req * s9], "s", color=AMBER, ms=5, mfc="white")
+    ax.annotate(f"{n_req:g} $\\times$ {s9:.1f}", xy=(n_req * s9, n_req * s9),
+                xytext=(310, 243), fontsize=9, color=AMBER,
+                arrowprops=dict(arrowstyle="-", color=AMBER, lw=0.8))
+    ax.annotate(f"3730 kN: ({s9:.1f}, {s9:.1f})", xy=(s9, s9), xytext=(s9 + 60, s9 - 95),
+                arrowprops=dict(arrowstyle="-", color=AMBER, lw=0.8), fontsize=10, color=AMBER)
+    ax.legend(fontsize=8.5, loc="upper right", frameon=False)
+    ax.set_xlim(0, Sut * 1.03)
+    ax.set_ylim(0, 320)
+    ax.set_xlabel("midrange stress $\\sigma_m$, MPa")
+    ax.set_ylabel("alternating stress $\\sigma_a$, MPa")
+    fig.tight_layout()
+    save(fig, "key-p4-goodman")
 
 
 def deck_copies():
@@ -219,8 +330,9 @@ if __name__ == "__main__":
     l27_thin_thick()
     l28_boom()
     l28_housing()
-    interference("key-p1-interference", 165, 37.5, 290, 15, (20, 360), (-60, 300))
-    goodman("key-p4-goodman", 200, 0.753 * 200, "99.9%", 630, 530, 149.61, 99.74)
-    key_p3_rail()
-    key_p2_element()
+    key_p1_torques()
+    key_p2_rings()
+    key_p3_sketch()
+    key_p3_wall()
+    key_p4_goodman()
     deck_copies()

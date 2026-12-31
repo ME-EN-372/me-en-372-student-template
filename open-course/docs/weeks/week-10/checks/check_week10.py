@@ -45,6 +45,7 @@ def check(label, page, text, written, computed, decimals):
 def second(label, value, expected, tol=1e-9):
     """A second-way check that does not depend on any page text."""
     global failures
+    value, expected = float(value), float(expected)
     ok = abs(value - expected) <= tol
     failures += not ok
     rows.append((label, "(second way)", round(value, 6), round(expected, 6),
@@ -315,149 +316,214 @@ st_inf, sr_inf = lame(1.0, 0, 1.0, 1e4, 1.0)
 second("Thick-wall limit: von Mises at the bore tends to sqrt(3) p",
        vm3(st_inf, sr_inf, sigma_l(1.0, 0, 1.0, 1e4)), math.sqrt(3), 1e-6)
 
-# ---------------------------------------------- Homework 9 givens from Table A-20
-check("HW P4 S_ut of 1045 CD (MPa)", HW, "steel, $S_{ut} = 630$ MPa and $S_y = 530$ MPa", 630, 630, 0)
+# ---------------------------------------------- givens from Table A-20 on the lecture pages
 check("L28 S_y of 1040 CD (MPa)", L28, "cold-drawn steel, $S_y = 490$ MPa", 490, 490, 0)
 check("L26 S_ut of 1020 CD (MPa)", L26, "$S_{ut} = 470$ MPa and $S_y = 390$ MPa", 470, 470, 0)
 
-# ---------------------------------------------- Key, Problem 1, ramp
-muW, sdW, kW, muS5, sdS5 = 2200.0, 500.0, 0.075, 290.0, 15.0
-mus5, sds5 = kW * muW, kW * sdW
-z5, pf5 = interference(muS5, sdS5, mus5, sds5)
-z5t = norm.ppf(1e-4)
-CS5, Cs5 = sdS5 / muS5, sds5 / mus5
-n5 = design_factor(z5t, CS5, Cs5)
-mus5_new = muS5 / n5
-check("P1 mean stress (MPa)", KEY, r"$\mu_\sigma = 0.075(2200) = 165$ MPa", 165, mus5, 0)
-check("P1 stress sd (MPa)", KEY, r"$\hat\sigma_\sigma = 0.075(500) = 37.5$ MPa", 37.5, sds5, 1)
-check("P1 margin mean (MPa)", KEY, r"$\mu_m = 290 - 165 = 125$ MPa", 125, muS5 - mus5, 0)
-check("P1 margin sd (MPa)", KEY, r"\sqrt{15^2 + 37.5^2} = 40.4", 40.4, math.hypot(sdS5, sds5), 1)
-check("P1 z", KEY, "= -125/40.4 = -3.09$", -3.09, z5, 2)
-check("P1 p_f (x 1e-4)", KEY, r"$p_f = \Phi(-3.09) = 9.8 \times 10^{-4}$", 9.8, pf5 * 1e4, 1)
-check("P1 R", KEY, r"$p_f = \Phi(-3.09) = 9.8 \times 10^{-4}$ and $R = 0.99902$", 0.99902, 1 - pf5, 5)
-check("P1 answer p_f (x 1e-4)", KEY, r"($p_f = 9.8 \times 10^{-4}$, $R = 0.99902$)", 9.8, pf5 * 1e4, 1)
-check("P1 about 1 in (thousands)", KEY, "about 1 loading in 1000 bends a ramp", 1, 1 / pf5 / 1000, 0)
-check("P1 times the limit", KEY, "ten times the maker's limit", 10, pf5 / 1e-4, 0)
-check("P1 z for one in 10,000", KEY, "For $p_f = 10^{-4}$: $z = -3.72$.", -3.72, z5t, 2)
-check("P1 C_S", KEY, "$C_S = 15/290 = 0.0517$", 0.0517, CS5, 4)
-check("P1 C_sigma", KEY, r"$C_\sigma = 37.5/165 = 0.227$", 0.227, Cs5, 3)
-check("P1 design factor", KEY, r"{1 - z^2 C_S^2} = 1.92$", 1.92, n5, 2)
-check("P1 answer design factor", KEY, r"mean design factor $\bar n = 1.92$", 1.92, n5, 2)
-check("P1 mean stress allowed (MPa)", KEY, "$290/1.92 = 150.8$ MPa", 150.8, mus5_new, 1)
-check("P1 section modulus up (percent)", KEY, "$165/150.8 - 1 = 9.4$ percent", 9.4,
-      (mus5 / mus5_new - 1) * 100, 1)
-check("P1 answer section modulus (percent)", KEY, "**9.4 percent**", 9.4, (mus5 / mus5_new - 1) * 100, 1)
-check("P1 new stress sd (MPa)", KEY, "$0.227(150.8) = 34.3$", 34.3, Cs5 * mus5_new, 1)
-check("P1 sanity z", KEY, "= -3.72$, the target", -3.72,
-      interference(muS5, sdS5, mus5_new, Cs5 * mus5_new)[0], 2)
-second("P1 design factor solves the interference equation",
-       interference(muS5, sdS5, mus5_new, Cs5 * mus5_new)[0], z5t, 1e-9)
+# ---------------------------------------------- Homework 9, Problem 1, shear bolt
+muL, sdL, muB, sdB, muG, sdG = 600.0, 120.0, 1100.0, 80.0, 1600.0, 150.0
+check("HW P1 clay peak given", HW, "mean 600 N m,", 600, muL, 0)
+check("HW P1 bolt given", HW, "mean 1100 N m, standard", 1100, muB, 0)
+check("HW P1 gearbox given", HW, "mean 1600 N m,", 1600, muG, 0)
+check("HW P1 half spread given", HW, "a standard deviation of 40 N m,", 40, sdB / 2, 0)
+sdm1, sdm2 = math.hypot(sdB, sdL), math.hypot(sdG, sdB)
+z1, p1 = interference(muB, sdB, muL, sdL)
+z2, p2 = interference(muG, sdG, muB, sdB)
+zt1, zt2 = norm.ppf(1e-4), norm.ppf(1e-3)
+lo1, hi1 = muL - zt1 * sdm1, muG + zt2 * sdm2
+sdm1h, sdm2h = math.hypot(sdB / 2, sdL), math.hypot(sdG, sdB / 2)
+lo2, hi2 = muL - zt1 * sdm1h, muG + zt2 * sdm2h
+z1h, p1h = interference(muB, sdB / 2, muL, sdL)
+z2h, p2h = interference(muG, sdG, muB, sdB / 2)
+check("HW P1 answer p_f clay (x1e-4)", KEY, r"($p_f = 2.63 \times 10^{-4}$), and a rock strike", 2.63, p1 / 1e-4, 2)
+check("HW P1 answer 1 bite in", KEY, "breaks needlessly in about 1 bite in 3800", 3800, 1 / p1, -2)
+check("HW P1 answer 1 strike in", KEY, "1 strike in 610", 610, 1 / p2, -1)
+check("HW P1 answer p_f gearbox (x1e-3)", KEY, r"1 strike in 610 ($p_f = 1.63 \times 10^{-3}$)", 1.63, p2 / 1e-3, 2)
+check("HW P1 answer clay bound", KEY, "breaking torque of at least 1136 N m", 1136, lo1, 0)
+check("HW P1 answer gearbox bound", KEY, "1075 N m. A bolt with half the spread", 1075, hi1, 0)
+check("HW P1 answer window low", KEY, "for any mean from **1070 to", 1070, lo2, 0)
+check("HW P1 answer window high", KEY, "1120 N m**, which includes", 1120, hi2, 0)
+check("HW P1 sd margin, clay", KEY, r"$\hat\sigma_m = \sqrt{80^2 + 120^2} = 144.2$ N m", 144.2, sdm1, 1)
+check("HW P1 z, clay", KEY, r"$z = -500/144.2 = -3.47$", -3.47, z1, 2)
+check("HW P1 p_f, clay (x1e-4)", KEY, r"$p_f = \Phi(-3.47) = 2.63 \times 10^{-4}$", 2.63, p1 / 1e-4, 2)
+check("HW P1 sd margin, strike", KEY, r"$\hat\sigma_m = \sqrt{150^2 + 80^2} = 170.0$ N m", 170.0, sdm2, 1)
+check("HW P1 z, strike", KEY, r"$z = -500/170.0 = -2.94$", -2.94, z2, 2)
+check("HW P1 p_f, strike (x1e-3)", KEY, r"$p_f = \Phi(-2.94) = 1.63 \times 10^{-3}$", 1.63, p2 / 1e-3, 2)
+check("HW P1 target z, 1e-4", KEY, r"$\Phi(z) = 10^{-4}$ at $z = -3.72$", -3.72, zt1, 2)
+check("HW P1 target z, 1e-3", KEY, r"at $z = -3.09$.", -3.09, zt2, 2)
+check("HW P1 same spread, low bound", KEY, r"$\mu_B \ge 600 + 3.72(144.2) = 1136$ N m", 1136, lo1, 0)
+check("HW P1 same spread, high bound", KEY, r"$\mu_B \le 1600 - 3.09(170.0) = 1075$ N m", 1075, hi1, 0)
+check("HW P1 half spread sd, clay", KEY, r"$\sqrt{40^2 + 120^2} = 126.5$ N m", 126.5, sdm1h, 1)
+check("HW P1 half spread sd, strike", KEY, r"$\sqrt{150^2 + 40^2} = 155.2$ N m", 155.2, sdm2h, 1)
+check("HW P1 half spread, low bound", KEY, r"$\mu_B \ge 600 + 3.72(126.5) = 1070$ N m", 1070, lo2, 0)
+check("HW P1 half spread, high bound", KEY, r"$\mu_B \le 1600 - 3.09(155.2) = 1120$ N m", 1120, hi2, 0)
+check("HW P1 sanity z clay, half spread", KEY, r"$z = -500/126.5 = -3.95$", -3.95, z1h, 2)
+check("HW P1 sanity p_f clay (x1e-5)", KEY, r"$p_f = 3.9 \times 10^{-5}$", 3.9, p1h / 1e-5, 1)
+check("HW P1 sanity z strike, half spread", KEY, r"$z = -500/155.2 = -3.22$", -3.22, z2h, 2)
+check("HW P1 sanity p_f strike (x1e-4)", KEY, r"$p_f = 6.4 \times 10^{-4}$", 6.4, p2h / 1e-4, 1)
+check("HW P1 checklist p_f clay", KEY, r"$p_f = 2.6 \times 10^{-4}$ | 5", 2.6, p1 / 1e-4, 1)
+check("HW P1 checklist p_f strike", KEY, r"$p_f = 1.6 \times 10^{-3}$ | 5", 1.6, p2 / 1e-3, 1)
+second("HW P1 same spread: no window (low bound above high)", lo1 > hi1, True)
+second("HW P1 window edge back in: clay p_f at the low bound", interference(lo2, sdB / 2, muL, sdL)[1], 1e-4, 1e-10)
+second("HW P1 window edge back in: strike p_f at the high bound", interference(muG, sdG, hi2, sdB / 2)[1], 1e-3, 1e-9)
+second("HW P1 present mean inside the half-spread window", lo2 < muB < hi2, True)
+second("HW P1 both targets met at 1100 with half spread", p1h < 1e-4 and p2h < 1e-3, True)
+grid = [m for m in range(900, 1300) if interference(m, sdB, muL, sdL)[1] <= 1e-4
+        and interference(muG, sdG, m, sdB)[1] <= 1e-3]
+second("HW P1 grid search, same spread: no mean works", len(grid), 0)
+grid = [m for m in range(900, 1300) if interference(m, sdB / 2, muL, sdL)[1] <= 1e-4
+        and interference(muG, sdG, m, sdB / 2)[1] <= 1e-3]
+second("HW P1 grid search, half spread: lowest mean", grid[0], 1071)
+second("HW P1 grid search, half spread: highest mean", grid[-1], 1120)
 
-# ---------------------------------------------- Key, Problem 2, extinguisher
-p6, di6, Sy6, nreq6 = 2.5, 150.0, 240.0, 1.5
+# ---------------------------------------------- Homework 9, Problem 2, water tank
+gam, Dt, Sy2, n2, H2, hr = 9.81e-3, 12000.0, 250.0, 2.5, 12.0, 2.5
+stock = [5, 6, 8, 10, 12]
+check("HW P2 diameter given", HW, "It is 12 m across", 12, Dt / 1000, 0)
+check("HW P2 ring height given", HW, "each 2.5 m tall", 2.5, hr, 1)
+check("HW P2 water weight given", HW, "Water weighs 9.81 kN per cubic meter", 9.81, gam * 1000, 2)
+check("HW P2 yield given", HW, "yield strength of 250 MPa", 250, Sy2, 0)
+check("HW P2 rule given", HW, "at least 2.5 against yielding", 2.5, n2, 1)
+depths = [H2 - k * hr for k in range(5)]
+ps = [gam * d for d in depths]
+treq = [n2 * p * Dt / (2 * Sy2) for p in ps]
+chosen = [min(t for t in stock if t >= tr) for tr in treq]
+check("HW P2 thin check", KEY, "$r_i/t = 6000/12 = 500$", 500, Dt / 2 / 12, 0)
+check("HW P2 largest water pressure (MPa)", KEY, "than the 0.12 MPa water", 0.12, ps[0], 2)
+check("HW P2 allowed stress (MPa)", KEY, r"\dfrac{250}{2.5} = 100$ MPa", 100, Sy2 / n2, 0)
+check("HW P2 ring 1 pressure (MPa)", KEY, "$p = 0.00981(12.0) = 0.1177$ MPa", 0.1177, ps[0], 4)
+check("HW P2 ring 1 t required (mm)", KEY, r"{2(250)} = 7.06$ mm, so **8 mm**", 7.06, treq[0], 2)
+check("HW P2 ring 2 pressure (MPa)", KEY, "$p = 0.0932$ MPa and $t \\ge 5.59$ mm", 0.0932, ps[1], 4)
+check("HW P2 ring 2 t required (mm)", KEY, "$p = 0.0932$ MPa and $t \\ge 5.59$ mm", 5.59, treq[1], 2)
+check("HW P2 ring 3 pressure (MPa)", KEY, "$p = 0.0687$ MPa and $t \\ge 4.12$ mm", 0.0687, ps[2], 4)
+check("HW P2 ring 3 t required (mm)", KEY, "$p = 0.0687$ MPa and $t \\ge 4.12$ mm", 4.12, treq[2], 2)
+check("HW P2 ring 4 t required (mm)", KEY, "$t \\ge 2.65$ mm and 1.18 mm", 2.65, treq[3], 2)
+check("HW P2 ring 5 t required (mm)", KEY, "$t \\ge 2.65$ mm and 1.18 mm", 1.18, treq[4], 2)
+check("HW P2 total ring thickness (mm)", KEY, "$8 + 6 + 5 + 5 + 5 = 29$ mm", 29, sum(chosen), 0)
+check("HW P2 all at 8 mm (mm)", KEY, "$5(8) = 40$ mm", 40, 5 * chosen[0], 0)
+check("HW P2 saving (percent)", KEY, "$11/40 = 27.5$ percent", 27.5, 100 * (1 - sum(chosen) / (5 * chosen[0])), 1)
+check("HW P2 answer saving (percent)", KEY, "saves **27.5 percent**", 27.5, 100 * (1 - sum(chosen) / 40), 1)
+st2 = [p * Dt / (2 * t) for p, t in zip(ps, chosen)]
+check("HW P2 ring 1 stress (MPa)", KEY, r"(2 \times 8) = 88.3$ MPa and $n = 2.83$", 88.3, st2[0], 1)
+check("HW P2 ring 1 n", KEY, r"(2 \times 8) = 88.3$ MPa and $n = 2.83$", 2.83, Sy2 / st2[0], 2)
+check("HW P2 ring 2 stress (MPa)", KEY, "93.2 MPa and $n = 2.68$", 93.2, st2[1], 1)
+check("HW P2 ring 2 n", KEY, "93.2 MPa and $n = 2.68$", 2.68, Sy2 / st2[1], 2)
+check("HW P2 ring 3 stress (MPa)", KEY, "82.4 MPa and $n = 3.03$", 82.4, st2[2], 1)
+check("HW P2 ring 3 n", KEY, "82.4 MPa and $n = 3.03$", 3.03, Sy2 / st2[2], 2)
+check("HW P2 linear in depth (mm)", KEY, "$7.06(9.5/12) = 5.59$ mm", 5.59, treq[0] * 9.5 / 12, 2)
+second("HW P2 plates 8, 6, 5, 5, 5", chosen == [8, 6, 5, 5, 5], True)
+second("HW P2 every chosen plate meets n >= 2.5", all(Sy2 / s_ >= n2 for s_ in st2), True)
+second("HW P2 next thinner stock fails in rings 1 and 2",
+       all(Sy2 / (p * Dt / (2 * t)) < n2 for p, t in ((ps[0], 6), (ps[1], 5))), True)
+second("HW P2 mean-diameter formula changes ring 1 by under 0.1 percent",
+       (ps[0] * (Dt + 8) / 16) / st2[0] - 1 < 0.001, True)
+second("HW P2 radial stress under 0.2 percent of hoop in ring 1", ps[0] / st2[0] < 0.002, True)
 
+# ---------------------------------------------- Homework 9, Problem 3, tie-rod cylinder
+h_ri, h_ro, h_Sy, h_n = 50.0, 60.0, 480.0, 3.0
+check("HW P3 bore given", HW, "with a 100 mm bore and a 120 mm outside", 100, 2 * h_ri, 0)
+check("HW P3 yield given", HW, "strength of 480 MPa", 480, h_Sy, 0)
+check("HW P3 rule given", HW, "factor of safety of at least 3 against", 3, h_n, 0)
+h_kt = (h_ro**2 + h_ri**2) / (h_ro**2 - h_ri**2)
+h_vmp = vm3(h_kt, -1.0, 0.0)
+h_p = h_Sy / h_n / h_vmp
+h_st, h_sr = lame(h_p, 0, h_ri, h_ro, h_ri)
+h_sto, h_sro = lame(h_p, 0, h_ri, h_ro, h_ro)
+h_A = h_p * h_ri**2 / (h_ro**2 - h_ri**2)
+h_B = h_A * h_ro**2
+h_F = h_p * math.pi * h_ri**2
+check("HW P3 r_i/t", KEY, "$t = 10$ mm and $r_i/t = 5$, below 10", 5, h_ri / (h_ro - h_ri), 0)
+check("HW P3 sigma_t per unit p", KEY, r"{60^2 - 50^2} = 5.545$", 5.545, h_kt, 3)
+check("HW P3 von Mises per unit p", KEY, r"{2}} = 6.107$.", 6.107, h_vmp, 3)
+check("HW P3 allowed von Mises (MPa)", KEY, "$\\sigma' \\le S_y/n = 480/3 = 160$ MPa", 160, h_Sy / h_n, 0)
+check("HW P3 rated pressure (MPa)", KEY, "$p_i \\le 160/6.107 = 26.2$ MPa", 26.2, h_p, 1)
+check("HW P3 sigma_t at the bore (MPa)", KEY, "$\\sigma_t = 5.545(26.2) = 145.3$ MPa", 145.3, h_st, 1)
+check("HW P3 sigma_t outside (MPa)", KEY, r"{r_o^2 - r_i^2} = 119.1$ MPa", 119.1, h_sto, 1)
+check("HW P3 von Mises outside (MPa)", KEY, "so $\\sigma' = 119.1$ MPa there", 119.1, vm3(h_sto, h_sro, 0), 1)
+check("HW P3 force on the caps (kN)", KEY, r"$F = p_i\pi r_i^2 = 26.2\,\pi(50^2) = 205.8$ kN", 205.8, h_F / 1000, 1)
+check("HW P3 force per rod (kN)", KEY, "$F_{rod} = 205.8/4 = 51.4$ kN", 51.4, h_F / 4000, 1)
+check("HW P3 answer rated pressure", KEY, "rate the cylinder at **26.2 MPa**", 26.2, h_p, 1)
+check("HW P3 answer sigma_t", KEY, "$\\sigma_t = 145.3$ MPa, $\\sigma_r = -26.2$ MPa and $\\sigma_l = 0$", 145.3, h_st, 1)
+check("HW P3 answer sigma_r", KEY, "$\\sigma_t = 145.3$ MPa, $\\sigma_r = -26.2$ MPa and $\\sigma_l = 0$", -26.2, h_sr, 1)
+check("HW P3 answer von Mises", KEY, "$\\sigma' = 160.0$ MPa and $n = 3.00$", 160.0, vm3(h_st, h_sr, 0), 1)
+check("HW P3 answer n", KEY, "$\\sigma' = 160.0$ MPa and $n = 3.00$", 3.00, h_Sy / vm3(h_st, h_sr, 0), 2)
+check("HW P3 answer rod force", KEY, "each tie rod carries **51.4 kN**", 51.4, h_F / 4000, 1)
+check("HW P3 sanity A (MPa)", KEY, r"$A = p_i r_i^2/(r_o^2 - r_i^2) = 59.5$ MPa", 59.5, h_A, 1)
+check("HW P3 sanity B (MPa mm^2)", KEY, r"$B = A\,r_o^2 = 214\,400\ \text{MPa mm}^2$", 214400, h_B, -2)
+check("HW P3 sanity sigma_t from A, B", KEY, "$\\sigma_t = A + B/r_i^2 = 145.3$ MPa", 145.3, h_A + h_B / h_ri**2, 1)
+check("HW P3 sanity sigma_r from A, B", KEY, "$\\sigma_r = A - B/r_i^2 = -26.2$ MPa", -26.2, h_A - h_B / h_ri**2, 1)
+check("HW P3 sanity von Mises, two-stress form", KEY, r"\sigma_r + \sigma_r^2} = 160.0$ MPa", 160.0,
+      vm2(h_A + h_B / h_ri**2, h_A - h_B / h_ri**2), 1)
+check("HW P3 wall area (mm^2)", KEY, r"$\pi(60^2 - 50^2) = 3456$ mm²", 3456, math.pi * (h_ro**2 - h_ri**2), 0)
+check("HW P3 closed-end force (kN)", KEY, "205.8 kN. Had the barrel", 205.8, h_A * math.pi * (h_ro**2 - h_ri**2) / 1000, 1)
+h_vmc = vm3(h_kt, -1.0, h_ri**2 / (h_ro**2 - h_ri**2))
+check("HW P3 closed-end von Mises per unit p", KEY, r"(\sigma_t - \sigma_r) = 5.669\,p_i$", 5.669, h_vmc, 3)
+check("HW P3 closed-end rating (MPa)", KEY, "and the rating 28.2 MPa", 28.2, h_Sy / h_n / h_vmc, 1)
+check("HW P3 open ends cost (percent)", KEY, "the open ends cost about 7 percent", 7, 100 * (1 - h_vmc / h_vmp), 0)
+check("HW P3 thin-wall estimate per unit p", KEY, r"(2t) = 5.5\,p_i$", 5.5, (2 * h_ri + (h_ro - h_ri)) / (2 * (h_ro - h_ri)), 1)
+check("HW P3 thin-wall rating (MPa)", KEY, "rate the barrel at 29.1 MPa", 29.1, h_Sy / h_n / 5.5, 1)
+check("HW P3 thin-wall error (percent)", KEY, "29.1 MPa, 11 percent too high", 11, 100 * (h_Sy / h_n / 5.5 / h_p - 1), 0)
+second("HW P3 sigma_r at the bore = -p_i", h_sr, -h_p, 1e-9)
+second("HW P3 sigma_r outside = 0", h_sro, 0.0, 1e-9)
+second("HW P3 sigma_t + sigma_r = 2A at the bore", h_st + h_sr, 2 * h_A, 1e-9)
+second("HW P3 sigma_t + sigma_r = 2A outside", h_sto + h_sro, 2 * h_A, 1e-9)
+second("HW P3 closed ends: von Mises = (sqrt3/2)(sigma_t - sigma_r)", h_vmc, math.sqrt(3) / 2 * (h_kt + 1), 1e-9)
+second("HW P3 n = 3 at the rated pressure", h_Sy / vm2(h_st, h_sr), 3.0, 1e-9)
+second("HW P3 rated pressure by root finding",
+       brentq(lambda pp: vm3(*lame(pp, 0, h_ri, h_ro, h_ri), 0.0) - h_Sy / h_n, 1, 100), h_p, 1e-6)
 
-def shell(t, mean_diameter=True):
-    st = p6 * (di6 + t) / (2 * t) if mean_diameter else p6 * di6 / (2 * t)
-    sl = p6 * di6 / (4 * t)
-    return st, sl, vm2(st, sl), Sy6 / vm2(st, sl)
-
-
-st10, sl10, vm10, n10 = shell(1.0)
-st12, sl12, vm12, n12 = shell(1.2)
-tmin6 = brentq(lambda t: shell(t)[3] - nreq6, 0.5, 3.0)
-check("P2 allowed von Mises (MPa)", KEY, r"$\sigma' \le S_y/1.5 = 240/1.5 = 160$ MPa", 160, Sy6 / nreq6, 0)
-check("P2 hoop at 1.0 mm (MPa)", KEY, r"{2(1.0)} = 188.8$ MPa", 188.8, st10, 1)
-check("P2 longitudinal at 1.0 mm (MPa)", KEY, r"{4(1.0)} = 93.8$ MPa, so", 93.8, sl10, 1)
-check("P2 von Mises at 1.0 mm (MPa)", KEY, r"93.8^2} = 163.5$ MPa and", 163.5, vm10, 1)
-check("P2 n at 1.0 mm", KEY, "$n = 1.47$: **fails**", 1.47, n10, 2)
-check("P2 hoop at 1.2 mm (MPa)", KEY, r"{2(1.2)} = 157.5$ MPa", 157.5, st12, 1)
-check("P2 longitudinal at 1.2 mm (MPa)", KEY, r"{4(1.2)} = 78.1$ MPa, so", 78.1, sl12, 1)
-check("P2 von Mises at 1.2 mm (MPa)", KEY, r"78.1^2} = 136.4$ MPa and", 136.4, vm12, 1)
-check("P2 n at 1.2 mm", KEY, "$n = 240/136.4 = 1.76$", 1.76, n12, 2)
-check("P2 r_i/t at 1.2 mm", KEY, "$r_i/t = 62.5$", 62.5, di6 / 2 / 1.2, 1)
-check("P2 r_i/t at 2.0 mm", KEY, r"$r_i/t \ge 37.5$", 37.5, di6 / 2 / 2.0, 1)
-check("P2 thinnest wall (mm)", KEY, "meets it is 1.02 mm", 1.02, tmin6, 2)
-check("P2 answer n at 1.0 mm", KEY, "gives $n = 1.47$, below 1.5", 1.47, n10, 2)
-check("P2 answer von Mises (MPa)", KEY, r"$\sigma' = 136.4$ MPa", 136.4, vm12, 1)
-check("P2 sanity (sqrt 3/2) sigma_t (MPa)", KEY, "0.866(157.5) = 136.4", 136.4, math.sqrt(3) / 2 * st12, 1)
-check("P2 average formula n at 1.2 mm", KEY, "gives $n = 1.77$ at", 1.77, shell(1.2, False)[3], 2)
-check("P2 average formula n at 1.0 mm", KEY, "1.2 mm and 1.48 at 1.0 mm", 1.48, shell(1.0, False)[3], 2)
-second("P2 1.2 mm is the first stock size at or above the thinnest wall",
-       min(t for t in (1.0, 1.2, 1.5, 2.0) if t >= tmin6), 1.2)
-
-# ---------------------------------------------- Key, Problem 3, common rail
-ri7, ro7, p7, Sy7, nreq7 = 5.0, 13.0, 200.0, 860.0, 2.5
-st7, sr7 = lame(p7, 0, ri7, ro7, ri7)
-st7o, sr7o = lame(p7, 0, ri7, ro7, ro7)
-sl7 = sigma_l(p7, 0, ri7, ro7)
-vm7 = vm3(st7, sr7, sl7)
-n7 = Sy7 / vm7
-t7 = ro7 - ri7
-
-
-def n_rail(ro):
-    st, sr = lame(p7, 0, ri7, ro, ri7)
-    return Sy7 / vm3(st, sr, sigma_l(p7, 0, ri7, ro))
-
-
-st7_md = p7 * (2 * ri7 + t7) / (2 * t7)
-st7_av = p7 * 2 * ri7 / (2 * t7)
-sl7_th = p7 * 2 * ri7 / (4 * t7)
-check("P3 r_i/t", KEY, "$t = 8$ mm and $r_i/t = 0.63$", 0.63, ri7 / t7, 2)
-check("P3 hoop at bore (MPa)", KEY, r"200\,\dfrac{13^2 + 5^2}{13^2 - 5^2} = 269.4", 269.4, st7, 1)
-check("P3 radial at bore (MPa)", KEY, r"$\sigma_r = -200$ MPa at the bore.", -200, sr7, 0)
-check("P3 longitudinal (MPa)", KEY, r"\dfrac{200(5^2)}{13^2 - 5^2} = 34.7", 34.7, sl7, 1)
-check("P3 von Mises (MPa)", KEY, r"(34.7 - 269.4)^2}{2}} = 406.6", 406.6, vm7, 1)
-check("P3 n", KEY, "$n = 860/406.6 = 2.12 < 2.5$", 2.12, n7, 2)
-check("P3 answer n", KEY, "$n = 2.12$ at the bore", 2.12, n7, 2)
-check("P3 limit von Mises (MPa)", KEY, r"$\sigma' \to \sqrt{3}(200) = 346.4$ MPa", 346.4, math.sqrt(3) * p7, 1)
-check("P3 limit n", KEY, r"$n \to 860/346.4 = 2.48$", 2.48, Sy7 / (math.sqrt(3) * p7), 2)
-check("P3 answer limit (MPa)", KEY, r"$\sqrt{3}\,p_i = 346$ MPa", 346, math.sqrt(3) * p7, 0)
-check("P3 answer limit n", KEY, "gives $n = 2.48$", 2.48,
-      Sy7 / (math.sqrt(3) * p7), 2)
-check("P3 n at 52 mm outside", KEY, "to 52 mm gives only $n = 2.39$", 2.39, n_rail(26.0), 2)
-check("P3 yield strength needed (MPa)", KEY, r"$S_y \ge 2.5(406.6) = 1016$ MPa", 1016, nreq7 * vm7, 0)
-check("P3 answer yield strength (MPa)", KEY, r"$S_y \ge 1016$ MPa at the present size", 1016, nreq7 * vm7, 0)
-check("P3 sum at the bore (MPa)", KEY, "$269.4 - 200 = 69.4$ MPa", 69.4, st7 + sr7, 1)
-check("P3 hoop outside (MPa)", KEY, r"= 69.4$ MPa with $\sigma_r = 0$", 69.4, st7o, 1)
-check("P3 thin mean-diameter n", KEY, "$n = 4.28$ (mean diameter) or 7.94", 4.28,
-      Sy7 / vm2(st7_md, sl7_th), 2)
-check("P3 thin average n", KEY, "$n = 4.28$ (mean diameter) or 7.94", 7.94, Sy7 / vm2(st7_av, sl7_th), 2)
-second("P3 boundary condition at the bore", sr7, -p7)
-second("P3 boundary condition outside", sr7o, 0.0)
-second("P3 sum sigma_t + sigma_r constant", st7 + sr7, st7o + sr7o)
-second("P3 n stays below 2.5 for every outside radius up to 1 m",
-       float(max(n_rail(ro) for ro in (6, 8, 13, 26, 52, 100, 1000)) < nreq7), 1.0)
-
-# ---------------------------------------------- Key, Problem 4, hitch ball
-d8, h8, F8min, F8max, Kf8, Sut8, Sy8, Se8 = 25.0, 45.0, 1000.0, 5000.0, 1.7, 630.0, 530.0, 200.0
-Z8 = math.pi * d8**3 / 32
-smax8, smin8 = F8max * h8 / Z8, F8min * h8 / Z8
-sa8, sm8 = Kf8 * (smax8 - smin8) / 2, Kf8 * (smax8 + smin8) / 2
-nf8_50 = 1 / (sa8 / Se8 + sm8 / Sut8)
-nf8_999 = 1 / (sa8 / (ke999 * Se8) + sm8 / Sut8)
-ny8 = Sy8 / (sa8 + sm8)
-check("P4 section modulus (mm^3)", KEY, r"= 1534\ \text{mm}^3$.", 1534, Z8, 0)
-check("P4 sigma_max (MPa)", KEY, r"{1534} = 146.7$ MPa and", 146.7, smax8, 1)
-check("P4 sigma_min (MPa)", KEY, r"{1534} = 29.3$ MPa.", 29.3, smin8, 1)
-check("P4 sigma_a (MPa)", KEY, r"\dfrac{146.7 - 29.3}{2} = 99.7", 99.7, sa8, 1)
-check("P4 sigma_m (MPa)", KEY, r"\dfrac{146.7 + 29.3}{2} = 149.6", 149.6, sm8, 1)
-check("P4 z_a", KEY, "$z_a = 3.09$ and $k_e = 0.753$", 3.09, norm.ppf(0.999), 2)
-check("P4 k_e S_e (MPa)", KEY, "$k_e S_e = 0.753(200) = 150.6$ MPa", 150.6, ke999 * Se8, 1)
-check("P4 n_f at 99.9 percent", KEY, "$n_f = 1.11 < 1.2$", 1.11, nf8_999, 2)
-check("P4 n_f at 50 percent", KEY, "so $n_f = 1.36$.", 1.36, nf8_50, 2)
-check("P4 n_y", KEY, r"\dfrac{530}{249.4} = 2.13", 2.13, ny8, 2)
-check("P4 answer n_f", KEY, "$n_f = 1.11$ at 99.9 percent", 1.11, nf8_999, 2)
-check("P4 answer n_f at 50 percent", KEY, "it would be 1.36 and pass", 1.36, nf8_50, 2)
-check("P4 answer n_y", KEY, "concern, $n_y = 2.13$.", 2.13, ny8, 2)
-check("P4 load-line slope", KEY, r"$\sigma_a/\sigma_m = 0.667$", 0.667, sa8 / sm8, 3)
-sm8_lim = 1 / ((sa8 / sm8) / (ke999 * Se8) + 1 / Sut8)
-check("P4 load line meets Goodman at (MPa)", KEY, "= 166.3$ MPa, and", 166.3, sm8_lim, 1)
-check("P4 factor from the load line", KEY, "$166.3/149.6 = 1.11$", 1.11, sm8_lim / sm8, 2)
-check("P4 peak fillet stress (MPa)", KEY, r"$K_f\sigma_{\max} = 249.4$ MPa", 249.4, Kf8 * smax8, 1)
-second("P4 n_f from the load line equals Goodman", sm8_lim / sm8, nf8_999, 1e-9)
-second("P4 fillet stays elastic", float(Kf8 * smax8 < Sy8), 1.0)
+# ---------------------------------------------- Homework 9, Problem 4, tie bars
+Fc, d4, Kf4, Sut4, Sy4, Se4, nr4 = 4000.0, 100.0, 2.2, 900.0, 750.0, 265.0, 1.25
+check("HW P4 clamping force given", HW, "a clamping force of 4000 kN", 4000, Fc, 0)
+check("HW P4 S_ut, S_y given", HW, "$S_{ut} = 900$ MPa and", 900, Sut4, 0)
+check("HW P4 S_e given", HW, "is $S_e = 265$ MPa.", 265, Se4, 0)
+check("HW P4 rule given", HW, "of at least 1.25", 1.25, nr4, 2)
+A4 = math.pi * d4**2 / 4
+smax4 = Fc / 4 * 1000 / A4
+sa4 = Kf4 * smax4 / 2
+n50 = 1 / (sa4 / Se4 + sa4 / Sut4)
+ke4 = sa4 / (Se4 * (1 / nr4 - sa4 / Sut4))
+za4 = (1 - ke4) / 0.08
+R4 = norm.cdf(za4)
+n999 = 1 / (sa4 / (TABLE_6_4[0.999] * Se4) + sa4 / Sut4)
+check("HW P4 area (mm^2)", KEY, r"$A = \pi(100^2)/4 = 7854$ mm²", 7854, A4, 0)
+check("HW P4 peak force per bar (kN)", KEY, "$4000/4 = 1000$ kN", 1000, Fc / 4, 0)
+check("HW P4 sigma_max (MPa)", KEY, r"$\sigma_{\max} = 1\,000\,000/7854 = 127.3$ MPa", 127.3, smax4, 1)
+check("HW P4 sigma_a = sigma_m (MPa)", KEY, r"$\sigma_a = \sigma_m = 2.2(127.3/2) = 140.1$ MPa", 140.1, sa4, 1)
+check("HW P4 Goodman term a at 50%", KEY, r"= 0.529 + 0.156$", 0.529, sa4 / Se4, 3)
+check("HW P4 Goodman term m", KEY, r"= 0.529 + 0.156$", 0.156, sa4 / Sut4, 3)
+check("HW P4 n_f at 50%", KEY, "so $n_f = 1.46$.", 1.46, n50, 2)
+check("HW P4 term needed", KEY, "= 0.800 - 0.156 = 0.644$ and $k_e = 0.820$", 0.644, 1 / nr4 - sa4 / Sut4, 3)
+check("HW P4 k_e for n_f = 1.25", KEY, "= 0.800 - 0.156 = 0.644$ and $k_e = 0.820$", 0.820, ke4, 3)
+check("HW P4 z_a", KEY, "$z_a = (1 - 0.820)/0.08 = 2.25$", 2.25, za4, 2)
+check("HW P4 reliability", KEY, r"$R = \Phi(2.25) = 0.988$", 0.988, R4, 3)
+check("HW P4 k_e S_e at 99.9% (MPa)", KEY, "$k_e S_e = 199.5$ MPa and", 199.5, TABLE_6_4[0.999] * Se4, 1)
+check("HW P4 n_f at 99.9%", KEY, "$n_f = 1.166$, short of 1.25", 1.166, n999, 3)
+check("HW P4 largest clamping force (kN)", KEY, "$4000(1.166/1.25) = 3730$ kN", 3730, Fc * n999 / nr4, -1)
+check("HW P4 n_y", KEY, r"\dfrac{750}{280.1} = 2.68$", 2.68, Sy4 / (2 * sa4), 2)
+check("HW P4 answer reliability (percent)", KEY, "up to a reliability of **98.8", 98.8, 100 * R4, 1)
+check("HW P4 answer k_e", KEY, "($k_e = 0.820$, $z_a = 2.25$)", 0.820, ke4, 3)
+check("HW P4 answer z_a", KEY, "($k_e = 0.820$, $z_a = 2.25$)", 2.25, za4, 2)
+check("HW P4 answer n_f at 99.9%", KEY, "At 99.9 percent a bar has $n_f = 1.17$", 1.17, n999, 2)
+check("HW P4 answer force (kN)", KEY, "clamping force of **3730 kN**", 3730, Fc * n999 / nr4, -1)
+check("HW P4 answer n_y", KEY, "$n_y = 2.68$.", 2.68, Sy4 / (2 * sa4), 2)
+s125 = nr4 * sa4
+Sreq = s125 / (1 - s125 / Sut4)
+check("HW P4 sanity stresses at n_f = 1.25 (MPa)", KEY, "$1.25(140.1) = 175.1$ MPa", 175.1, s125, 1)
+check("HW P4 sanity required intercept (MPa)", KEY, "175.1/900) = 217.3$ MPa", 217.3, Sreq, 1)
+check("HW P4 sanity k_e from the intercept", KEY, "$217.3/265 = 0.820$", 0.820, Sreq / Se4, 3)
+s3730 = sa4 * 3730 / 4000
+check("HW P4 sanity stresses at 3730 kN (MPa)", KEY, "$140.1(3730/4000) = 130.6$ MPa", 130.6, s3730, 1)
+check("HW P4 sanity Goodman sum at 3730 kN", KEY, "$130.6/199.5 + 130.6/900 = 0.800$", 0.800,
+      s3730 / (TABLE_6_4[0.999] * Se4) + s3730 / Sut4, 3)
+check("HW P4 figure alt text 3730 kN point (MPa)", KEY, "the point at 130.6 MPa for 3730 kN", 130.6, s3730, 1)
+check("HW P4 figure alt text 98.8% intercept (MPa)", KEY, "the 98.8 percent line from 217.3 MPa", 217.3, ke4 * Se4, 1)
+second("HW P4 k_e from the intercept equals k_e from the rule", Sreq / Se4, ke4, 1e-9)
+second("HW P4 n_f = 1.25 at the reliability found", 1 / (sa4 / (ke4 * Se4) + sa4 / Sut4), nr4, 1e-9)
+second("HW P4 Table 6-4: 99 percent (0.814) is just below k_e", TABLE_6_4[0.99] < ke4 < TABLE_6_4[0.95], True)
+second("HW P4 rating by root finding (kN)",
+       brentq(lambda F: 1 / (Kf4 * F / 4 * 1000 / A4 / 2 * (1 / (TABLE_6_4[0.999] * Se4) + 1 / Sut4)) - nr4,
+              1000, 8000), Fc * n999 / nr4, 1e-6)
 
 # ---------------------------------------------- L26 presentation
 D26 = "slides/l26-reliability-pre-class.html"
