@@ -345,7 +345,7 @@ finished and checked.
   - Helpers (18:50): Week 4 piece; cold read of Weeks 3 and 5 (branch
     `campaign-17/coldread-weeks-03-05`, brief in tools17/coldread-brief.md,
     not in the repo). Still unread: Weeks 4, 6-10, 12; Labs 1, 2, 11, 12.
-  - 19:35: part-8 also has the Weeks 3 and 5 cold read (merge 981a360:
+  - 19:20: part-8 also has the Weeks 3 and 5 cold read (merge 981a360:
     L12's two block forces, CAD and CNC spelled out, Lab 3 lengths, a
     dangling "that factor"); notation rows for shear flow f = VQ/I, the cut
     height y_1 with A', y-bar' and the centroid y-bar, the ellipse
@@ -358,7 +358,7 @@ finished and checked.
     and 12 read by me: numbers agree, no change.
   - ledger_touch.py compares against the local `origin/open-course`: fetch
     it first, then check `git diff --stat -- open-course/ledger`.
-  - Helpers (19:25): cold reads of Weeks 6 and 7
+  - Helpers (19:20): cold reads of Weeks 6 and 7
     (`campaign-17/coldread-weeks-06-07`) and Weeks 8 and 9
     (`campaign-17/coldread-weeks-08-09`). Still unread: Weeks 4, 10, 12
     and Lab 2.
@@ -366,6 +366,44 @@ finished and checked.
     Example 1 is HW2 Problem 1 with new numbers (goal 2); deck figures lack
     credit lines (STYLE rule 4); Lab 3's self-study class plot; Lab 3
     repeats the hand-in steps.
+
+  - 19:45: merged into part-8 and pushed (head 9ac328f), each checked:
+    Weeks 6 and 7 cold read (merge bfd990e: delta -> |y| in the L14
+    deck, sigma_B/sigma_A for the stress ratio, R_B alt texts, named
+    lecture links, HW5 P1 a post, L19 Example 2's F and l given, the
+    L19 deck's brittle gap per material, Lab 7 links Lab 9's stated
+    values); Weeks 8 and 9 cold read (merge 76b5ce2: q_s in Lab 8, n_f in
+    the L23/L24 decks, n_i/N_i in L25 with two figures regenerated, L25's
+    K_f applied once as L21 says, upright max/min, Lab 9 key H/omega and
+    l, HW8 P3 figure n_d). My follow-ups: HW5 P1 says the 12 kN acts on
+    the post's axis (its figure hangs it from a short arm); Lab 7 key
+    "Gear-tooth contact", as the handout says; L17 deck names the Mamba
+    taffy the clip shows; notation e (load eccentricity, L18) and eps_f
+    (L19 in words, equation sheet); L20 deck one test speed (2,000
+    rev/min, 73 minutes; check updated); Labs 8 and 13 name the
+    template README their report replaces; beam-bending kit's weight
+    set from Flinn (OB2066), the old supplier page being gone. Lab 2
+    read: numbers agree, no change. The L9 deck's 17 slides render on
+    the shared engine with no script errors.
+  - External links (479 unique, outside VitalSource) checked from the
+    runner: all live except bot-blocked shops and BYU pages (403/503),
+    NASA NTRS (times out from here and from WebFetch: check by hand),
+    and two YouTube links in the GitBuilding tutorials that refuse
+    embedding (they are links, not players). Tools:
+    tools17/ext_links.py, browser_status.py, deck_sheet.py.
+  - Helpers (19:40): cold reads of Weeks 10 and 12
+    (`campaign-17/coldread-weeks-10-12`) and Week 4
+    (`campaign-17/coldread-week-04`). After them every week has had a
+    cold read.
+  - For the instructor (from the Weeks 6 to 9 reads): HW6 P3 repeats L19
+    Example 1 (goal 2); HW7 P2, HW8 P2 to P4 follow lecture examples step
+    by step with new parts; the Chapter 6 and 7 example and figure
+    numbers on HW7 and the Week 8 decks cannot be checked against
+    course/shigley-links.md (it lists none, and its Chapter 7 link is
+    Chapter 6's address); the template's CLAUDE.md gives Lab 9's
+    submission as Thu Oct 29, while the open course has Week 10's Wed
+    line (set by sgbaird). HW8's Fri 8:00 pm matches the as-taught
+    due-date list.
 
 ## Next (leg 3, in order; rewritten at the end of leg 2)
 
