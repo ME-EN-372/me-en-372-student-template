@@ -45,8 +45,8 @@ below it, while $\sigma_r$ stays $-p_i$. The von Mises stress at the bore
 then falls toward $\sqrt{3}\,p_i$, so no wall, however thick, keeps a
 cylinder elastic once $p_i$ reaches $S_y/\sqrt{3}$. Above that, a designer
 needs a stronger material or a prestressed cylinder: a shrink-fitted
-compound cylinder (Week 11) or an autofrettaged one, yielded once on purpose
-so that its bore is left in compression.
+compound cylinder ([Lecture 29](../week-11/index.md)) or an autofrettaged
+one, yielded once on purpose so that its bore is left in compression.
 
 ## The equations
 
@@ -184,7 +184,7 @@ $r_o = 80$ mm. What happens to $\sigma'$ at the bore and to $n$?
 ??? note "Answer"
     $\sigma_t = 30\,\dfrac{80^2 + 40^2}{80^2 - 40^2} = 50.0$ MPa,
     $\sigma_r = -30.0$ MPa and $\sigma_l = 10.0$ MPa, so $\sigma' = 69.3$ MPa
-    and $n = 7.07$. Twice the steel cut $\sigma'$ by only 26 percent, and no
+    and $n = 7.07$. Twice the wall cut $\sigma'$ by only 26 percent, and no
     wall can take it below $\sqrt{3}(30) = 52.0$ MPa.
 
 **2.** In Example 1, find $\sigma_t$ and $\sigma_r$ at mid-wall,

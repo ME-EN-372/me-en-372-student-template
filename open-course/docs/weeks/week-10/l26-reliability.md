@@ -4,15 +4,16 @@
 [L26 presentation](slides/l26-reliability-pre-class.html){target=_blank} and
 read Shigley [§1-12, p. 18][S1-12], [§1-13, p. 22][S1-13] and
 [§2-2, p. 46][S2-2]. The reliability factor $k_e$ is in [§6-9, p. 321][S6-9], with
-its values in [Table 6-4, p. 329][T6-4].
+its values in Table 6-4 (p. 329).
 
 ## What you already know
 
 A factor of safety divides a strength by a stress, $n = S/\sigma$
-([Shigley §1-11, p. 15][S1-11]), and in Week 8 the Marin factors corrected the
-endurance limit for a real part, with the reliability factor $k_e$ set to 1.
-You have also seen that parts made alike do not break at the same load or the
-same count. This lecture puts a number on that scatter: **what fraction of
+([Shigley §1-11, p. 15][S1-11]). In Week 8 the Marin factors corrected the
+endurance limit for a real part, with the reliability factor
+$k_e = 1 - 0.08\,z_a$ read from Table 6-4. You have also seen that parts made
+alike do not break at the same load or the same count. This lecture puts a
+number on that scatter, and shows where $k_e$ comes from: **what fraction of
 parts will fail?**
 
 ## The idea: strength and stress are distributions
@@ -104,15 +105,17 @@ $$
 
 **The reliability factor.** The endurance limit scatters with a standard
 deviation of about 8 percent of its mean, so moving from the 50 percent value
-to a reliability whose standard normal variable is $z_a$ takes
-([§6-9, p. 321][S6-9], [Table 6-4, p. 329][T6-4]):
+to a reliability $R$ takes ([§6-9, p. 321][S6-9], Table 6-4, p. 329):
 
 $$
 k_e = 1 - 0.08\,z_a
 $$
 
-Table 6-4 lists $k_e = 1.000$, 0.897, 0.868, 0.814, 0.753 and 0.702 for 50,
-90, 95, 99, 99.9 and 99.99 percent.
+Here $z_a = -z$ is the size of the standard normal variable that leaves the
+fraction $1 - R$ below it, a positive number: 3.09 for 99.9 percent, where
+$z = -3.09$. Table 6-4 lists $k_e = 1.000$,
+0.897, 0.868, 0.814, 0.753 and 0.702 for 50, 90, 95, 99, 99.9 and 99.99
+percent.
 
 **When they apply.** The interference equations assume normal, independent
 strength and stress and one application of the load. A lognormal model, which
@@ -175,8 +178,12 @@ design factor that would make it one in a million.
 ([STEP file](figures/l26-ex2-sign-arm.step)).*
 
 **Given.** The arm is a steel tube, 76 mm outside diameter with a 4 mm wall,
-clamped to the pole at its root. A tie rod carries the sign's weight, so the
-root carries only the wind's bending moment, which cycles between 180 N m and
+clamped to the pole at its root. A tie rod carries the sign's weight. The sign
+hangs from two hinged hangers, so the wind's push reaches the arm at its
+underside, 38 mm below the tube's axis, and on average 1.3 m out from the
+clamp. The push twists the arm with about 3 percent of the moment with which
+it bends it, which raises the von Mises stress by well under 1 percent, so the
+twist is neglected. The bending moment at the root cycles between 180 N m and
 720 N m as gusts pass. The fatigue stress-concentration factor at the clamp is
 $K_f = 2.2$, applied to the alternating and the midrange stress. The tube is
 AISI 1020 cold-drawn steel, $S_{ut} = 470$ MPa and $S_y = 390$ MPa
@@ -255,13 +262,13 @@ need 99.9 percent. By what factor do you multiply the quoted value?
 | Interference | $z = -\dfrac{\mu_S - \mu_\sigma}{\sqrt{\hat\sigma_S^2 + \hat\sigma_\sigma^2}}$, $R = 1 - \Phi(z)$ | reliability from the means and spreads of strength and stress | both normal and independent; one application of the load |
 | Mean design factor for a target | $\bar n = \dfrac{1 + \sqrt{1 - (1 - z^2 C_S^2)(1 - z^2 C_\sigma^2)}}{1 - z^2 C_S^2}$ | the ratio of means a target reliability needs | as above, with $C = \hat\sigma/\mu$ for each |
 | Parts in series | $R = R_1 R_2 \cdots R_k$ | a system that fails when any one part fails | the parts fail independently |
-| Reliability factor | $k_e = 1 - 0.08\,z_a$ | the endurance limit at a reliability above 50 percent | fatigue, with the 8 percent scatter of Table 6-4 |
+| Reliability factor | $k_e = 1 - 0.08\,z_a$, with $z_a = -z > 0$ | the endurance limit at a reliability above 50 percent | fatigue, with the 8 percent scatter of Table 6-4 |
 
 Symbols: $\mu$ mean, $\hat\sigma$ standard deviation, $z$ standard normal
 variable, $\Phi$ its cumulative distribution, $p_f$ probability of failure,
 $R$ reliability, $S$ strength, $\sigma$ stress, $m$ margin, $\bar n$ mean
-design factor, $C$ coefficient of variation, $z_a$ the standard normal
-variable of the reliability asked for, $k_e$ reliability factor. Shigley
+design factor, $C$ coefficient of variation, $z_a = -z$ the positive standard
+normal variable of the reliability asked for, $k_e$ reliability factor. Shigley
 [§1-12, p. 18][S1-12], [§1-13, p. 22][S1-13] and [§6-9, p. 321][S6-9].
 
 <!-- shigley-links -->
@@ -272,5 +279,4 @@ variable of the reliability asked for, $k_e$ reliability factor. Shigley
 [S6-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4
 [S6-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/256[data-uuid-1d7b185dd4c242aba29c6642e38325a7]!/4
 [S6-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4
-[T6-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4/2[data-uuid-95c0a2d9672b44f4b7cc44dc0a2e0e6e]/26[data-uuid-45fb686d6e2d4f3b844e1f8b4879e98e]/12[data-uuid-54a79d56c1a845f68671acb9e2d3e920]/2[data-uuid-dc081fbb4e134e5787cc39ec62731f62]/2[data-uuid-3e7ec3410249428abe10dcce65f4b99e]/2/2/4[data-uuid-cabbb6f3fb1546c389bbea13651608b8]
 [TA-20]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]
