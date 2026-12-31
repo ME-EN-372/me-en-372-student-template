@@ -21,8 +21,8 @@ and $k$ the radius of gyration. Grading and corrections follow the
 
 ## Problem 1: What will the scale read when the pipe bows? (20 points, about 10 minutes)
 
-In the L36 class demonstration a length of 3/4 in Schedule 40 PVC pipe is
-pushed end to end through a luggage scale until it bows. The pipe is 1.2 m
+A length of 3/4 in Schedule 40 PVC pipe is pushed end to end through a
+luggage scale until it bows. The pipe is 1.2 m
 long, and its ends sit in shallow cups that let them turn but not slide, so
 treat both ends as pinned. Its section has
 $I = 1.55 \times 10^4\ \text{mm}^4$ and $A = 215\ \text{mm}^2$. For rigid

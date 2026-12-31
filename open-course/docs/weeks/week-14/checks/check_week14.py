@@ -216,8 +216,9 @@ check("L37 Ex2 secant argument (rad)", L37, r"= 0.2354$ rad, so", 0.2354, th, 4)
 check("L37 Ex2 sec", L37, r"$\sec = 1.028$.", 1.028, 1 / math.cos(th), 3)
 check("L37 Ex2 sigma_c (MPa)", L37, r"= 63.5\ \text{MPa}$, 3.89 times", 63.5, sc, 1)
 check("L37 Ex2 sigma_c/(P/A)", L37, r"= 63.5\ \text{MPa}$, 3.89 times", 3.89, sc / (P / A), 2)
-check("L37 Ex2 load at first yield (kN)", L37, "by trial gives $P = 13.2$ kN", 13.2, Py / 1000, 1)
-check("L37 Ex2 n against first yield", L37, "so $n = 13.2/3.0 = 4.39$", 4.39, Py / P, 2)
+check("L37 Ex2 load at first yield (kN)", L37, "by trial gives $P = 13.16$ kN", 13.16, Py / 1000, 2)
+check("L37 Ex2 n against first yield", L37, "so $n = 13.16/3.0 = 4.39$", 4.39, Py / P, 2)
+check("L37 Ex2 n from the printed load", L37, "so $n = 13.16/3.0 = 4.39$", 4.39, 13.16 / 3.0, 2)
 check("L37 Ex2 stress ratio, as printed", L37, "The stress ratio $300/63.5 = 4.72$", 4.72, Sy / round(sc, 1), 2)
 check("L37 Ex2 centric l/k", L37, "Without the offset: $l/k = 53.0$", 53.0, l / k, 1)
 check("L37 Ex2 centric transition", L37, "against $(l/k)_1 = 116.7$", 116.7, trans(1, Sy), 1)
@@ -410,6 +411,21 @@ check("P4 d^4 scaling (kN)", KEY, r"$12.0\ \text{kN} \times (16/15.56)^4 = 13.41
 check("P4 answer n", KEY, "**$n = 3.35$**, at", 3.35, P16 / P4_, 2)
 check("P4 answer 15 mm", KEY, "The 15 mm rod gives only 2.59.", 2.59, P15 / P4_, 2)
 second("P4 yield is not the limit: S_y/(P/A) > n_d", float(Sy4 / (P4_ / (pi * 64)) > nd4), 1.0)
+
+# L36 page: the ruler, 1.000 by 0.030 in, 12 in, E = 30.0 Mpsi, clamps hold 1 in
+Iru = 1.000 * 0.030 ** 3 / 12
+pEI = pi ** 2 * 30.0e6 * Iru
+check("L36 ruler I (1e-6 in^4)", L36, r"$I = bt^3/12 = 2.25 \times 10^{-6}", 2.25, Iru * 1e6, 2)
+check("L36 ruler pi^2 EI (lbf in^2)", L36, r"so $\pi^2EI = 666\ \text{lbf", 666, pEI, 0)
+check("L36 ruler pinned load (lbf)", L36, "$666/12^2 = 4.6$ lbf, 2.1 kg", 4.6, pEI / 144, 1)
+check("L36 ruler pinned load (kg)", L36, "$666/12^2 = 4.6$ lbf, 2.1 kg", 2.1, pEI / 144 * 4.44822 / 9.80665, 1)
+for text, l, C, v in (("| V-grooves at both ends (pinned-pinned) | 12 | 1 | 4.6 |", 12, 1, 4.6),
+                      ("| Clamps at both ends (fixed-fixed) | 10 | 4 | 26.6 |", 10, 4, 26.6),
+                      ("| Clamp below, V-groove above (fixed-pinned) | 11 | 2 | 11.0 |", 11, 2, 11.0),
+                      ("| Clamp below, top free (fixed-free) | 11 | 1/4 | 1.4 |", 11, 0.25, 1.4)):
+    check(f"L36 ruler grip, C = {C} (lbf)", L36, text, v, C * pEI / l ** 2, 1)
+check("L36 ruler clamped over pinned", L36, "raises the load 5.8 times", 5.8, (4 * pEI / 100) / (pEI / 144), 1)
+second("L36 ruler stress at buckling far below yield (psi)", pEI / 144 / 0.030 < 0.01 * 30000, True)
 
 # ------------------------------------------------ presentations
 D36 = "slides/l36-euler-columns-pre-class.html"

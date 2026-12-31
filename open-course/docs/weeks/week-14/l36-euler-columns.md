@@ -91,6 +91,26 @@ fixed-free and pinned-pinned values stay as they are
 (Table 4-3, [§4-12, p. 219][S4-12]). Choosing $C$ is an engineering
 judgment about the real part, and it is stated as an assumption.
 
+**Try it with a ruler.** A 12-inch steel ruler, 1.000 in wide and 0.030 in
+thick with $E = 30.0$ Mpsi, has $I = bt^3/12 = 2.25 \times 10^{-6}\ \text{in}^4$
+about the axis it bows around, so $\pi^2EI = 666\ \text{lbf·in}^2$. Pressed
+end-on on a kitchen scale with its ends free to turn, it bows at
+$666/12^2 = 4.6$ lbf, 2.1 kg on the scale, at a stress far below yield. Held
+four ways, with each clamp gripping 1 in of the ruler:
+
+| Grip | $l$ (in) | Theoretical $C$ | $P_{cr}$ (lbf) |
+|---|---:|---:|---:|
+| V-grooves at both ends (pinned-pinned) | 12 | 1 | 4.6 |
+| Clamps at both ends (fixed-fixed) | 10 | 4 | 26.6 |
+| Clamp below, V-groove above (fixed-pinned) | 11 | 2 | 11.0 |
+| Clamp below, top free (fixed-free) | 11 | 1/4 | 1.4 |
+
+Clamping both ends raises the load 5.8 times, not the 4 that $C$ alone gives,
+because the clamps also shorten the ruler. The
+[ruler buckling activity](../../ruler-buckling/index.html) runs all four
+tests, and the [PVC pipe activity](../../pvc-pipe-buckling/index.html) buckles
+a pipe through a luggage scale.
+
 ## When the Euler load applies
 
 The derivation assumes a straight column, a load on its axis, and a material

@@ -156,7 +156,7 @@ against first yield, and what the offset costs.
 5. $\sigma_c = 16.30\,[1 + 2.814(1.028)] = 63.5\ \text{MPa}$, 3.89 times
    $P/A$.
 6. Load at first yield: solving the secant column formula with
-   $S_y = 300$ MPa by trial gives $P = 13.2$ kN, so $n = 13.2/3.0 = 4.39$.
+   $S_y = 300$ MPa by trial gives $P = 13.16$ kN, so $n = 13.16/3.0 = 4.39$.
    The stress ratio $300/63.5 = 4.72$ overstates it.
 7. Without the offset: $l/k = 53.0$ against $(l/k)_1 = 116.7$, so Johnson
    gives $P_{cr}/A = 269.0$ MPa, $P_{cr} = 49.5$ kN and $n = 16.5$.

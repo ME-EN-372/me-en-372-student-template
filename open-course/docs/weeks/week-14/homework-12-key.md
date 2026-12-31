@@ -34,7 +34,7 @@ the 50 MPa it would take to crush it.
 
 **Sanity check.** The Euler stress form gives the same load:
 $\pi^2(3000)/141.3^2 = 1.48$ MPa, times 215 mm², is 318.7 N. And a person can
-push 32 kg end to end by hand, which is why the demonstration works.
+push 32 kg end to end by hand, so the pipe can be buckled by hand.
 
 | Checklist | Points |
 |---|---:|
