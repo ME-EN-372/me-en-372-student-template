@@ -12,7 +12,8 @@ before numbers go in; the answer boxed, with units; and a one-line sanity
 check. **Problem 4 must be worked in the full structured format:** Given,
 Find, Sketch, Assumptions, Equations, Solve, Sanity check.
 
-Every equation you need is in Shigley Chapters 6 and 7 and on the
+Every equation you need is in Shigley [Chapter 6][C6] (p. 297) and
+Chapter 7 (p. 385) and on the
 [L23](l23-combined-fatigue.md), [L24](l24-shaft-fatigue-design.md) and
 [L25](l25-miners-rule.md) pages; the [notation page](../../course/notation.md)
 lists the symbols. Each problem's points are in its heading; corrections to
@@ -135,6 +136,7 @@ Sections to read for practice before you start (optional): Section 6-16
 ([§6-17, p. 363][S6-17]) on cumulative damage.
 
 <!-- shigley-links -->
+[C6]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/234[data-uuid-679da4c52d0b4c5fbdbbf607afe27e8d]!/4
 [S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
 [S6-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4
 [S7-4]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4

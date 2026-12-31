@@ -48,10 +48,10 @@ $$
 \frac{1}{n_f} = \frac{16}{\pi d^3}\left\{\frac{1}{S_e}\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2} + \frac{1}{S_{ut}}\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}\right\}
 $$
 
-Solved for the diameter that gives a chosen factor of safety $n$:
+Solved for the diameter that gives a chosen design factor $n_d$:
 
 $$
-d = \left(\frac{16\,n}{\pi}\left\{\frac{1}{S_e}\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2} + \frac{1}{S_{ut}}\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}\right\}\right)^{1/3}
+d = \left(\frac{16\,n_d}{\pi}\left\{\frac{1}{S_e}\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2} + \frac{1}{S_{ut}}\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}\right\}\right)^{1/3}
 $$
 
 Here $M_a$ and $M_m$ are the alternating and midrange bending moments and
@@ -111,8 +111,8 @@ though its moment is smaller. Drawn by
 3. Shoulder factors: $K_f = 1 + 0.83(1.63 - 1) = 1.52$ and
    $K_{fs} = 1 + 0.87(1.34 - 1) = 1.30$.
 4. Shoulder: $\sigma_a' = (1.52)(56.6) = 86.0$ MPa,
-   $\sigma_m' = \sqrt{3}(1.30)(22.6) = 51.0$ MPa, and
-   $1/n_f = 86.0/204 + 51.0/630 = 0.422 + 0.081$, so $n_f = 1.99$.
+   $\sigma_m' = \sqrt{3}(1.30)(22.6) = 50.9$ MPa, and
+   $1/n_f = 86.0/204 + 50.9/630 = 0.422 + 0.081$, so $n_f = 1.99$.
 5. Keyseat: $\sigma_a' = (2.14)(45.3) = 96.9$ MPa,
    $\sigma_m' = \sqrt{3}(3.0)(22.6) = 117.6$ MPa, and
    $1/n_f = 96.9/204 + 117.6/630 = 0.475 + 0.187$, so $n_f = 1.51$.
@@ -206,14 +206,14 @@ settle so fast?
 |---|---|---|---|
 | Resultant moment | $M = \sqrt{M_{xy}^2 + M_{xz}^2}$ | the moment at a section with loads in two planes | round shaft |
 | Distortion-energy Goodman check | $\dfrac{1}{n_f} = \dfrac{16}{\pi d^3}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}$ | $n_f$ at each feature | solid round shaft, no axial load, in phase |
-| Diameter for a factor of safety | $d = \left(\dfrac{16 n}{\pi}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}\right)^{1/3}$ | sizing a shaft | same; iterate on $k_b$ |
+| Diameter for a factor of safety | $d = \left(\dfrac{16 n_d}{\pi}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}\right)^{1/3}$ | sizing a shaft | same; iterate on $k_b$ |
 | Fatigue stress-concentration factors | $K_f = 1 + q(K_t - 1)$, $K_{fs} = 1 + q_s(K_{ts} - 1)$ | each feature | $q = 1$ for a first pass |
 | Size factor | $k_b = (d/7.62)^{-0.107}$ | $S_e$ at diameter $d$ in mm | rotating, $2.79 \le d \le 51$ mm |
 
 Symbols: $M_a$, $M_m$ alternating and midrange bending moments and $T_a$,
 $T_m$ alternating and midrange torques (N mm); $K_t$, $K_{ts}$ geometric and
 $K_f$, $K_{fs}$ fatigue stress-concentration factors for bending and torsion;
-$q$, $q_s$ notch sensitivities; $n$ design factor of safety; $d$ diameter
+$q$, $q_s$ notch sensitivities; $n_d$ design factor; $d$ diameter
 (mm).
 
 <!-- shigley-links -->

@@ -100,7 +100,10 @@ and render: [make_cad_figures.py](figures/make_cad_figures.py)
 ([STEP file](figures/l25-ex1-crane-trolley-axle.step)).*
 
 **Given.** The axle is a medium-carbon steel with $S_{ut} = 600$ MPa; at the
-fillet $S_e = 200$ MPa with every Marin factor applied, and $f = 0.868$. The
+fillet $S_e = 200$ MPa with every Marin factor applied, and $f = 0.868$,
+read from Shigley's chart of $f$ against $S_{ut}$ ([§6-8, p. 316][S6-8]). The
+fit above gives 0.8686 at 87.0 kpsi, which makes the life 0.2 percent longer.
+The
 fully reversed bending stresses at the fillet, with $K_f$ included, and the
 revolutions in one year of service are:
 
@@ -144,8 +147,8 @@ revolutions in one year of service are:
 **Given.** The link is forged from AISI 1045 hot-rolled steel,
 $S_{ut} = 570$ MPa and $S_y = 310$ MPa ([Table A-20, p. 1074][TA-20]). At the
 neck fillet $S_e = 110$ MPa with every Marin factor applied. Strain gauges on
-a link pulling a plow give the local stresses at the fillet, $K_f$ already
-included, for one hour of plowing:
+a link pulling a plow, converted to local stress at the fillet with $K_f$
+included, give the stresses for one hour of plowing:
 
 | Event | $\sigma_{min}$ (MPa) | $\sigma_{max}$ (MPa) | Cycles per hour |
 |---|---|---|---|

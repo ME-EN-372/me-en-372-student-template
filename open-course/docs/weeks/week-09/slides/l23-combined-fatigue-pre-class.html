@@ -216,7 +216,7 @@ a{color:inherit}
 
 <!-- 5 -->
 <section class="slide" data-menu="Everyday: a gear tooth">
-  <h2>A gear tooth is a short cantilever whose root fillet sees a repeated stress</h2>
+  <h2>A gear tooth is a short cantilever, loaded once each time it meshes</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
@@ -323,7 +323,7 @@ a{color:inherit}
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-mixer-pinion-shaft.png"
         alt="CAD model of a mixer pinion shaft on two pillow-block bearings, with the drive pulley at the right end and the overhung pinion at the left end pushed down by the gear force F; a leader marks the fillet on the 25 millimeter side of the shoulder"></div>
       <p class="credit">CAD model and render: <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
-      <div class="card"><p>At the fillet beside the inner bearing: \(M = 120\ \text{N}\cdot\text{m}\), fixed in space; \(T = 180\ \text{N}\cdot\text{m}\), steady; \(K_f = 1.65\), \(K_{fs} = 1.35\).</p>
+      <div class="card"><p>At the fillet between the pinion and the left bearing: \(M = 120\ \text{N}\cdot\text{m}\), fixed in space; \(T = 180\ \text{N}\cdot\text{m}\), steady; \(K_f = 1.65\), \(K_{fs} = 1.35\).</p>
         <p>Machined AISI 1050 cold drawn: \(S_{ut} = 690\), \(S_y = 580\ \text{MPa}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>).</p></div>
     </div>
     <div class="col narrow">
@@ -429,7 +429,7 @@ a{color:inherit}
 
 <!-- 13 -->
 <section class="slide" data-menu="Back to the fracture">
-  <h2>Read a fatigue fracture with the method: the notch, the alternating stress, the last overload</h2>
+  <h2>Read a fatigue fracture with the method: its origin, its beach marks and its final overload</h2>
   <div class="body">
     <div class="col wide" style="flex:1.5">
       <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-pedal-step4.png"
@@ -437,11 +437,11 @@ a{color:inherit}
       <p class="credit">Photo: Lokilech, <a href="https://commons.wikimedia.org/wiki/File:Pedalarm_Bruch.jpg">Pedalarm Bruch</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
     </div>
     <div class="col narrow" style="flex:0 0 440px">
+      <div class="q"><p><b>Q:</b> On a rotating shaft with steady torque, which load writes the beach marks?</p></div>
+      <div class="frag a"><p>The rotating bending. The steady torque never cycles, so it only raises the midrange stress.</p></div>
       <div class="frag card violet"><p><b>Origin:</b> a notch or flaw, where \(K_f\) and \(K_{fs}\) multiply the stress.</p></div>
       <div class="frag card blue"><p><b>Beach marks:</b> growth driven by the alternating stress \(\sigma_a'\); a midrange stress \(\sigma_m'\) lowers the amplitude the part can carry.</p></div>
       <div class="frag card amber"><p><b>Final overload:</b> the static failure of the last ligament, at the end of the fatigue life.</p></div>
-      <div class="frag q"><p><b>Q:</b> On a rotating shaft with steady torque, which load writes the beach marks?</p></div>
-      <div class="frag a"><p>The rotating bending. The steady torque never cycles, so it only raises the midrange stress.</p></div>
     </div>
   </div>
 </section>
