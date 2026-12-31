@@ -412,13 +412,13 @@ def sol_p2_fbd():
     for x, name, dx in [(0, "A", -0.2), (1.2, "B", -0.2), (3.0, "C", -0.2)]:
         ax.text(x + dx, 0.12, name, ha="center", va="bottom", color=INK,
                 fontweight="bold")
-    # reactions (results, red): A_y down, B_y up; A_x drawn as a component
+    # reactions (results, red): R_Ay down, R_B up; R_Ax drawn as a component
     # and labeled zero, because part (a) asks for both pin components
-    force(ax, (0, -0.72), (0, -0.12), "$A_y$ = 1050 N", color=REACT,
+    force(ax, (0, -0.72), (0, -0.12), "$R_{Ay}$ = 1050 N", color=REACT,
           dx=0.12, dy=-0.28, ha="left")
-    force(ax, (-0.04, -t / 2), (-0.62, -t / 2), "$A_x$ = 0", color=REACT,
+    force(ax, (-0.04, -t / 2), (-0.62, -t / 2), "$R_{Ax}$ = 0", color=REACT,
           dx=0.0, dy=-0.14, ha="center", va="top")
-    force(ax, (1.2, 0.72), (1.2, 0.05), "$B_y$ = 1750 N", color=REACT,
+    force(ax, (1.2, 0.72), (1.2, 0.05), "$R_B$ = 1750 N", color=REACT,
           dx=0.12, dy=0.35, ha="left")
     force(ax, (3.0, 0.02), (3.0, 0.72), "700 N", color=LOAD, dx=0.1,
           dy=-0.02, ha="left")

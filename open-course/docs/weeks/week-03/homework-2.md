@@ -14,11 +14,13 @@ its answer, or "None." ([AI-use policy](../../course/ai-use-policy.md)).
 **Problem 4 must be worked in the full structured format:** Given, Find,
 Sketch, Assumptions, Equations, Solve, Sanity check.
 
-Every equation you need is in Shigley [§3-10, p. 114][S3-10], and
-[§3-11, p. 118][S3-11], with the factor of safety in [§1-11, p. 15][S1-11];
-the [notation page](../../course/notation.md) gives the sign conventions, and
-each lecture page defines its symbols. Grading and corrections follow the
-[syllabus](../../course/syllabus.md).
+Every equation you need is in Shigley [§3-10, p. 114][S3-10], and [§3-11, p.
+118][S3-11], with the factor of safety in [§1-11, p. 15][S1-11]; the [notation
+page](../../course/notation.md) gives the sign conventions, and each lecture
+page defines its symbols. The [homework grading
+rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
+checklist is scored; corrections to graded work are each instructor's policy,
+as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: Will the barbell take a permanent bend? (20 points, about 10 minutes)
 

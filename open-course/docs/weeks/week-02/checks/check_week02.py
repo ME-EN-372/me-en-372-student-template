@@ -154,8 +154,8 @@ xB, xC, Fd = 1.2, 3.0, 700.0
 By = Fd * xC / xB
 Ay = Fd - By
 MBd = Ay * xB
-check("P4 B_y (N)", KEY, "$B_y = 1750$ N up", 1750, By, 0)
-check("P4 A_y (N)", KEY, "so $A_y = -1050$ N", -1050, Ay, 0)
+check("P4 R_B (N)", KEY, "$R_B = 1750$ N up", 1750, By, 0)
+check("P4 R_Ay (N)", KEY, "so $R_{Ay} = -1050$ N", -1050, Ay, 0)
 check("P4 M at B (N m)", KEY, r"= -1260\ \text{N m}$;", -1260, MBd, 0)
 second("P4 moments about B balance (N m)", -Ay * xB - Fd * (xC - xB), 0.0, 1e-9)
 second("P4 closure at the tip (N m)", MBd + (Ay + By) * (xC - xB), 0.0, 1e-9)

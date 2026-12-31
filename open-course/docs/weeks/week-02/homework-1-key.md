@@ -163,7 +163,7 @@ and the face in tension there.
 
 **Sketch.**
 
-![Solved free-body diagram of the board: A_x = 0, A_y = 1050 N down at A, B_y = 1750 N up at B, 700 N down at C](figures/key-p4-fbd.png)
+![Solved free-body diagram of the board: R_Ax = 0, R_Ay = 1050 N down at A, R_B = 1750 N up at B, 700 N down at C](figures/key-p4-fbd.png)
 
 *Free-body diagram with the solved reactions. Drawn by
 [make_hw1_figures.py](figures/make_hw1_figures.py).*
@@ -172,7 +172,7 @@ and the face in tension there.
 
 - No self-weight: "Neglect the board's own weight."
 - Supports: "held by a pin at the rear anchor A and rests on a roller, the
-  fulcrum, at B". The pin supplies $A_x$ and $A_y$, the roller only $B_y$.
+  fulcrum, at B". The pin supplies $R_{Ax}$ and $R_{Ay}$, the roller only $R_B$.
 - A static point load: "A 700 N swimmer stands at the tip."
 - Largest $|M|$ means first to break: "The board has the same cross section
   along its length", so the stress is largest where $|M|$ is.
@@ -184,10 +184,10 @@ and the face in tension there.
 
 **Solve.**
 
-1. $\sum F_x = 0$: $A_x = 0$.
-2. $\sum M_A = 0$: $B_y(1.2\ \text{m}) - (700\ \text{N})(3.0\ \text{m}) = 0$, so
-   $B_y = 1750$ N up.
-3. $\sum F_y = 0$: $A_y + 1750 - 700 = 0$, so $A_y = -1050$ N, that is 1050 N
+1. $\sum F_x = 0$: $R_{Ax} = 0$.
+2. $\sum M_A = 0$: $R_B(1.2\ \text{m}) - (700\ \text{N})(3.0\ \text{m}) = 0$, so
+   $R_B = 1750$ N up.
+3. $\sum F_y = 0$: $R_{Ay} + 1750 - 700 = 0$, so $R_{Ay} = -1050$ N, that is 1050 N
    **down**: the anchor holds the board down.
 4. Shear ($q = 0$ everywhere): $V = -1050$ N from A to B; the 1750 N reaction
    steps it to $+700$ N from B to C; the 700 N load steps it to zero at C.
@@ -209,8 +209,8 @@ tip piece gives $M_B = -(700)(1.8) = -1260$ N m directly.
 | Checklist | Points |
 |---|---:|
 | All seven parts of the structured format present | 5 |
-| Free-body diagram with $A_x$, $A_y$, $B_y$ and the 700 N load | 5 |
-| $B_y = 1750$ N up and $A_y = 1050$ N down | 5 |
+| Free-body diagram with $R_{Ax}$, $R_{Ay}$, $R_B$ and the 700 N load | 5 |
+| $R_B = 1750$ N up and $R_{Ay} = 1050$ N down | 5 |
 | Shear diagram: $-1050$ N, then $+700$ N, closing at C | 5 |
 | Moment diagram: $-1260$ N m at B, zero at A and C | 5 |
 | Critical section at B and top face in tension, with the reason | 5 |

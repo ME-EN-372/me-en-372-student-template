@@ -14,13 +14,14 @@ answer, or "None." ([AI-use policy](../../course/ai-use-policy.md)). **Problem
 4 must be worked in the full structured format:** Given, Find, Sketch,
 Assumptions, Equations, Solve, Sanity check.
 
-Every equation you need is in Shigley [Chapter 6][C6] (p. 297) and
-Chapter 7 (p. 385) and on the
-[L23](l23-combined-fatigue.md), [L24](l24-shaft-fatigue-design.md) and
-[L25](l25-miners-rule.md) pages; the [notation page](../../course/notation.md)
-lists the symbols. Each problem's points are in its heading; corrections to
-graded work are each instructor's policy, as the
-[syllabus](../../course/syllabus.md) says.
+Every equation you need is in Shigley [Chapter 6][C6] (p. 297) and Chapter 7
+(p. 385) and on the [L23](l23-combined-fatigue.md),
+[L24](l24-shaft-fatigue-design.md) and [L25](l25-miners-rule.md) pages; the
+[notation page](../../course/notation.md) lists the symbols. The [homework
+grading rubric](../../assessments/rubrics/homework-grading-rubric.md) says how
+a key's checklist is scored; corrections to graded work are each instructor's
+policy, as the
+[syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: Will the breaker bar's shank crack? (25 points, about 15 minutes)
 

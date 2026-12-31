@@ -101,10 +101,12 @@ More than one section can earn full marks; the points are for the reasons you gi
 
 ## Deliverable (required)
 
-One report per pair, written together in the
-[example report format](../../labs/figures/lab02-report-example-format.pdf), as a PDF. Each partner uploads it with
-their own Workbench archive to the `labs/lab-02/` folder of their course
-repository and submits the link to that folder. The report is due in the week
+One report per pair, at most three pages, written together in the
+[lab report format](../../labs/lab-writeup-rubric.md) (its
+[example layout](../../labs/figures/lab02-report-example-format.pdf) shows the
+parts), as a PDF. Each partner uploads it with their own Workbench archive to
+the `labs/lab-02/` folder of their course repository and submits the link to
+that folder. The report is due in the week
 after the lab; the day and time are listed on the
 [Week 3 page](../week-03/index.md). The report contains:
 
@@ -117,6 +119,9 @@ after the lab; the day and time are listed on the
   under it: why does chalk break on a 45 degree spiral, and why does a ductile
   bar under the same torque tear straight across?
 - **Conclusion:** what the agreement shows, and what it does not.
+- **AI use:** the one line the
+  [lab report format](../../labs/lab-writeup-rubric.md#what-a-report-contains)
+  asks for.
 
 | Scoring (10 points, graded for accuracy) | Points |
 |---|---:|

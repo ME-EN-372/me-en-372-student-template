@@ -16,9 +16,10 @@ Sketch, Assumptions, Equations, Solve, Sanity check.
 Every equation you need is in Shigley [§6-7 to §6-13][S6-7] and on the lecture
 pages for [L20](l20-fatigue-sn-curves.md), [L21](l21-marin-notch.md) and
 [L22](l22-goodman.md); the [notation page](../../course/notation.md) lists the
-symbols. Each problem's points are in its heading; corrections to graded
-work are each instructor's policy, as the [syllabus](../../course/syllabus.md)
-says.
+symbols. The [homework grading
+rubric](../../assessments/rubrics/homework-grading-rubric.md) says how a key's
+checklist is scored; corrections to graded work are each instructor's policy,
+as the [syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: Why do the feeder springs crack? (30 points, about 20 minutes)
 

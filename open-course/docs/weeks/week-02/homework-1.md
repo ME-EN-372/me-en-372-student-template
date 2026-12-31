@@ -13,10 +13,12 @@ its answer, or "None." ([AI-use policy](../../course/ai-use-policy.md)).
 **Problem 4 must be worked in the full structured format:** Given, Find,
 Sketch, Assumptions, Equations, Solve, Sanity check.
 
-Every equation you need is in Shigley Chapters 1 and 3; the
-[notation page](../../course/notation.md) lists the symbols and sign
-conventions. Grading and corrections follow the
-[syllabus](../../course/syllabus.md).
+Every equation you need is in Shigley Chapters 1 and 3; the [notation
+page](../../course/notation.md) lists the symbols and sign conventions. The
+[homework grading rubric](../../assessments/rubrics/homework-grading-rubric.md)
+says how a key's checklist is scored; corrections to graded work are each
+instructor's policy, as the
+[syllabus](../../course/syllabus.md#policies-each-instructor-sets) says.
 
 ## Problem 1: Is the hoist rod strong enough? (20 points, about 10 minutes)
 
