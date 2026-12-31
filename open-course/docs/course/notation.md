@@ -206,10 +206,13 @@ $i$ counts the load levels.
 | $l/k$; $(l/k)_1$ | slenderness ratio of a column; its value where the Euler and Johnson curves meet, $(l/k)_1 = (2\pi^2 CE/S_y)^{1/2}$ | none | Week 13, Lab 13 | same ([§4-12, p. 218][S4-12]; [§4-13, p. 221][S4-13]) |
 | $\sigma_c$; $e$ (column) | the largest compressive stress in an eccentrically loaded column, from the secant formula; the eccentricity of its load | MPa; mm | Week 14, L37 | same ([§4-14, p. 223][S4-14]) |
 
-### Rolling bearings (L40)
+### Gears and rolling bearings (L35, L40)
 
 | Symbol | Meaning | Units | First used | Shigley |
 |---|---|---|---|---|
+| $W^t$ | a gear's transmitted (tangential) load at the pitch circle in the Lewis equation; L9's $F_t$ | N | Week 13, L35 | same ([§14-1, p. 758][S14-1]) |
+| $F$ (gear), $m$, $N$ (gear), $Y$ | a gear tooth's face width; the module, pitch diameter per tooth; the number of teeth; the Lewis form factor | mm; mm; none; none | Week 13, L35 | same ([§14-1, p. 758][S14-1]) |
+| $K_v$, $V$, $n$ (gear) | the velocity factor; the pitch-line velocity; the gear's speed | none; m/s; rev/min | Week 13, L35 | same ([§14-1, p. 758][S14-1]) |
 | $C_{10}$, $L_{10}$ | a rolling bearing's catalog load rating; the rating life that goes with it, the revolutions that 90 percent of identical bearings reach | N; rev | Week 15, L40 | same ([§11-2, p. 593][S11-2]; [§11-3, p. 594][S11-3]) |
 | $F_D$, $L_D$ | the design load on a bearing; its life at that load, $L_D = (C_{10}/F_D)^a L_{10}$, with $a = 3$ for a ball bearing | N; rev | Week 15, L40 | same ([§11-3, p. 594][S11-3]) |
 
@@ -273,7 +276,12 @@ Shigley's. The rule the course follows for each:
 - **$D$**: the larger diameter at a shoulder, and the damage in Miner's rule,
   $D = \sum n_i/N_i$, only there.
 - **$F$ and $P$**: every force is $F$, except Shigley's $P$ for the external
-  load on a bolted joint and the axial load on a column.
+  load on a bolted joint and the axial load on a column. L35's Lewis equation
+  keeps Shigley's gear symbols ([§14-1, p. 758][S14-1]): $W^t$ the
+  transmitted load (L9's $F_t$), $F$ the face width, $m$ the module, $N$ the
+  number of teeth, $Y$ the form factor, $K_v$ the velocity factor, $V$ the
+  pitch-line velocity and $n$ the speed in rev/min. L35 names each where it
+  appears.
 - **$F_a$ and $F_m$**: in fatigue, the alternating and midrange force. On
   bolted-joint pages $F_m$ is the members' force and $F_b$ the bolt's, as in
   [§8-7][S8-7]. An axial force is $F$, except in Week 4's combined loading,
@@ -376,3 +384,4 @@ Shigley's. The rule the course follows for each:
 [S4-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/190[data-uuid-70c06c8698c243e0bbad42b10911d5df]!/4
 [S11-2]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4
 [S11-3]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4
+[S14-1]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/484[data-uuid-b979f3e631bf4c8e985301754e894ea3]!/4
