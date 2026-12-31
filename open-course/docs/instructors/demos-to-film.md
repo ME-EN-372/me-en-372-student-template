@@ -9,7 +9,7 @@ On the course's YouTube channel:
 - [Breaking chalk under tension and torsion](https://youtu.be/6IcgO29wcUk): flat across when pulled, a 45 degree helix when twisted.
 - [A Mamba Taffy breaks flat whether in tension or in torsion](https://youtu.be/JV3UbXFfEoI).
 - Ruler columns [fixed-fixed](https://youtu.be/EX0EY3cl2q8), [fixed-pinned](https://youtu.be/9itLobFl4yw) and [fixed-free](https://youtu.be/rxuMiIiiLAk), on the [ruler buckling tutorial](../ruler-buckling/index.html).
-- Photoelasticity at a notch and at a fillet: being prepared.
+- Photoelasticity [at a notch](https://youtu.be/JPdHLSSYpQc) (slowed and looped) and [at a fillet](https://youtu.be/vhfmSxrq-pg), on [Lecture 7](../weeks/week-03/l7-stress-concentrations.md).
 
 ## 1. Foam beam: plane sections stay plane
 
