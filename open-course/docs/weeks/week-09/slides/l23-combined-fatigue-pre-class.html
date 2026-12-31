@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L23 pre-class: combined-loading fatigue</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+
+<style>
+.slider-row{display:grid;grid-template-columns:118px 1fr 118px;align-items:center;gap:10px}
+.slider-row label{font-size:18px}
+.slider-row .val{font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+.slider-row input[type=range]{width:100%;accent-color:#7252a6}
+.plotwrap{position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.plotwrap .inner{position:relative;width:100%;aspect-ratio:1152/800}
+.plotwrap img{position:absolute;inset:0;width:100%;height:100%}
+.plotwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.readout .metric strong{font-size:24px}
+table.cols td,table.cols th{text-align:center}
+table.cols td:first-child{text-align:left}
+.gloss a{color:inherit}
+.card a,.a a,.q a,.callout a{color:inherit}
+.nw{white-space:nowrap}
+.eqblock .eq+.eq{margin-top:5px}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Combined-loading fatigue: one alternating and one midrange von Mises stress</h1>
+  <p class="sub">ME EN 372, Lecture 23, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <rect x="20" y="112" width="330" height="34" rx="3" fill="#d9e3ec" stroke="#14203f" stroke-width="3"/>
+    <path d="M10 129 H370" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="12 5 3 5"/>
+    <path d="M20 60 C45 10 70 10 95 60 S145 110 170 60 S220 10 245 60 S295 110 320 60" fill="none" stroke="#166487" stroke-width="5"/>
+    <path d="M20 85 H320" stroke="#b84f32" stroke-width="5"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="A broken crank arm">
+  <h2>Q: Where did the crack in this crank arm start, and what do its bands record?</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.7">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l23-deck-pedal-step1.png" alt="The fracture face of a broken aluminum bicycle crank arm: a dark banded region along the bottom edge and a bright rough region above it">
+        <img class="frag" data-step="1" src="../../../assets/figures/l23-deck-pedal-step2.png" alt="The curved bands in the dark region are beach marks">
+        <img class="frag" data-step="2" src="../../../assets/figures/l23-deck-pedal-step3.png" alt="The bands converge at the origin on the bottom edge">
+        <img class="frag" data-step="3" src="../../../assets/figures/l23-deck-pedal-step4.png" alt="The bright rough region is the final overload">
+      </div></div>
+      <p class="credit">Photo: Lokilech, <a href="https://commons.wikimedia.org/wiki/File:Pedalarm_Bruch.jpg">Pedalarm Bruch</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow" style="flex:0 0 400px">
+      <div class="q"><p><b>Q:</b> The dark zone grew slowly, over many cycles (Week 8). Where did the crack start, and what does each band mark?</p></div>
+      <div class="frag a" data-step="1"><p>Each curved band, a <b>beach mark</b>, records the progressive growth of the crack front: one position it held as it grew across the dark region.</p></div>
+      <div class="frag a" data-step="2"><p>The bands converge at the <b>origin</b>, on the bottom edge.</p></div>
+      <div class="frag a" data-step="3"><p>The bright, rough region is the <b>final overload</b>: what was left tore in one application of load.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/240[data-uuid-ee3e814d163440f78716949d2b2b3eac]!/4">Shigley Section 6-3, p. 300</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Beach marks up close">
+  <h2>Q: Does each beach mark on a fatigue fracture record one load cycle?</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.6">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-pedal-step2.png"
+        alt="The crank arm fracture face with the curved beach marks in the dark region labeled"></div>
+      <p class="credit">Photo: Lokilech, <a href="https://commons.wikimedia.org/wiki/File:Pedalarm_Bruch.jpg">Pedalarm Bruch</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> One band per load cycle, or many cycles per band? Pick one.</p></div>
+      <div class="frag a"><p>No. A band marks a stretch of many cycles, often where the loading changed or paused. The marks left by single cycles, striations, need a microscope to see.</p></div>
+      <div class="frag card amber"><p>In the L23 class meeting, failed shafts from the course specimen set are passed around: mark the origin, the beach marks and the final overload on each.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="Midrange and alternating">
+  <h2>Any cycling stress splits into a midrange part and an alternating part</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l23-deck-fluct-step1.png" alt="A stress cycling between a maximum and a minimum">
+        <img class="frag" data-step="1" src="../../../assets/figures/l23-deck-fluct-step2.png" alt="The midrange stress is the average of the maximum and minimum">
+        <img class="frag" data-step="2" src="../../../assets/figures/l23-deck-fluct-step3.png" alt="The alternating stress is the swing above and below the midrange">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(\sigma_m = \dfrac{\sigma_{\max} + \sigma_{\min}}{2}\)</div>
+        <p class="gloss">\(\sigma_m\): midrange stress. \(\sigma_{\max}\), \(\sigma_{\min}\): the largest and smallest stress in a cycle.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(\sigma_a = \left|\dfrac{\sigma_{\max} - \sigma_{\min}}{2}\right|\)</div>
+        <p class="gloss">\(\sigma_a\): alternating stress, the amplitude of the swing.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/256[data-uuid-1d7b185dd4c242aba29c6642e38325a7]!/4">Shigley Section 6-11, p. 337</a></p>
+      </div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> A stress cycles between 0 and 100 MPa. What are \(\sigma_m\) and \(\sigma_a\)?</p></div>
+      <div class="frag a" data-step="4"><p>Both 50 MPa. The same split applies to a shear stress: \(\tau_m\) and \(\tau_a\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Everyday: a gear tooth">
+  <h2>A gear tooth is a short cantilever, loaded once each time it meshes</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l23-deck-tooth-step0.png" alt="One gear tooth loaded near its tip by the mating tooth, above empty axes of bending stress against time">
+        <img class="frag" data-step="1" src="../../../assets/figures/l23-deck-tooth-step1.png" alt="The root fillet on the tension side is marked, and the axes are for the stress there">
+        <img class="frag" data-step="2" src="../../../assets/figures/l23-deck-tooth-step2.png" alt="The root stress rises and falls once per turn and is zero between meshes">
+        <img class="frag" data-step="3" src="../../../assets/figures/l23-deck-tooth-step3.png" alt="The midrange stress is half the peak, and so is the alternating stress">
+        <img class="frag" data-step="4" src="../../../assets/figures/l23-deck-tooth-step4.png" alt="The root stress history with its midrange and alternating parts">
+      </div></div>
+      <p class="credit">Drawn by <a href="../figures/make_deck_figures.py">make_deck_figures.py</a>.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Each tooth of a blender drive gear, or of the star ratchet in a bicycle hub, bends once every time it meshes.</p></div>
+      <div class="q"><p><b>Q:</b> Where on the tooth does a fatigue crack start?</p></div>
+      <div class="frag a" data-step="1"><p>At the <b>root fillet</b> on the loaded side. The bending moment is largest at the root, and the fillet is a notch.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/484[data-uuid-b979f3e631bf4c8e985301754e894ea3]!/4">Shigley Section 14-1, p. 758</a>, the tooth as a cantilever</p></div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq">\(\sigma_m = \sigma_a = \dfrac{\sigma_{\max}}{2}\)</div>
+        <p class="gloss">\(\sigma_{\min} = 0\) between meshes: a repeated stress, half of its peak in each part.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="A rotating shaft">
+  <h2>On a rotating shaft the bending stress fully reverses while the torsional shear holds steady</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l23-deck-rotation-step1.png" alt="A shaft on two bearings with a fixed load F at midspan and a torque T; point A on the surface">
+        <img class="frag" data-step="1" src="../../../assets/figures/l23-deck-rotation-step2.png" alt="The bending stress at A swings between tension and compression once per revolution">
+        <img class="frag" data-step="2" src="../../../assets/figures/l23-deck-rotation-step3.png" alt="The shear stress at A is constant">
+        <img class="frag" data-step="3" src="../../../assets/figures/l23-deck-rotation-step4.png" alt="Bending at A: 78.2 megapascals, fully reversed. Shear at A: 58.7 megapascals, steady">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The load \(F\) never changes. Why does the bending stress at A reverse?</p></div>
+      <div class="frag a" data-step="1"><p>The load stands still while the shaft turns through it. A passes the bottom (tension) and the top (compression) once per revolution: \(\sigma_m = 0\).</p></div>
+      <div class="frag a" data-step="2"><p>The torque is steady, and it stresses every point on the surface alike, so the shear at A stays constant as A goes round: \(\tau_a = 0\).</p></div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(\sigma = \dfrac{32M}{\pi d^3}\)</div>
+        <div class="eq small">\(\tau = \dfrac{16T}{\pi d^3}\)</div>
+        <p class="gloss">\(M\): bending moment at the section. \(T\): torque. \(d\): shaft diameter. Here \(M = 120\ \text{N}\cdot\text{m}\), \(T = 180\ \text{N}\cdot\text{m}\), \(d = 25\ \text{mm}\).</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="The method">
+  <h2>Sort each stress by how it changes in time, then run von Mises down each column</h2>
+  <div class="body">
+    <div class="col">
+      <table class="cols">
+        <thead><tr><th>Stress at A</th><th>alternating</th><th>midrange</th></tr></thead>
+        <tbody>
+          <tr class="frag" data-step="1"><td>bending, \(\sigma\)</td><td>\(\sigma_a\)</td><td>\(\sigma_m\)</td></tr>
+          <tr class="frag" data-step="1"><td>torsion, \(\tau\)</td><td>\(\tau_a\)</td><td>\(\tau_m\)</td></tr>
+          <tr class="frag" data-step="2"><td>von Mises</td><td>\(\sigma_a'\)</td><td>\(\sigma_m'\)</td></tr>
+        </tbody>
+      </table>
+      <div class="frag eqblock" data-step="2" style="margin-top:14px">
+        <div class="eq">\(\sigma_a' = \sqrt{\sigma_a^2 + 3\tau_a^2}\)</div>
+        <div class="eq">\(\sigma_m' = \sqrt{\sigma_m^2 + 3\tau_m^2}\)</div>
+        <p class="gloss">\(\sigma_a'\), \(\sigma_m'\): alternating and midrange von Mises stresses. Each is the distortion-energy stress \(\sqrt{\sigma^2 + 3\tau^2}\) of a shaft surface (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4">Shigley Section 5-5, p. 261</a>). So von Mises runs twice: once on the alternating components, once on the midrange components.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4">Shigley Section 6-16, p. 359</a></p>
+      </div>
+      <div class="frag callout" data-step="3"><p>Rotating shaft, fixed bending, steady torque: \(\sigma_m = 0\) and \(\tau_a = 0\), so \(\sigma_a' = \sigma_a\) and \(\sigma_m' = \sqrt{3}\,\tau_m\).</p></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Why not combine the peak bending stress with the steady shear into one stress and call it all alternating?</p></div>
+      <div class="frag a" data-step="4"><p>That would charge the steady torque against the endurance limit as though it cycled. The torque belongs in the midrange column.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Where the notch factors go">
+  <h2>Q: Does a notch factor lower the endurance limit, or raise the stress it concentrates?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-mixer-setup.png"
+        alt="The concrete mixer's pinion shaft in outline: the pinion overhung at the left end and pushed down by the gear force F, the 25 millimeter seat and the shoulder fillet up to the larger body, two bearings, and the drive pulley at the right end, which brings in the torque T"></div>
+      <p class="credit">Drawn by <a href="../figures/make_deck_figures.py">make_deck_figures.py</a>, laid out as the CAD model on the next slide.</p>
+    </div>
+    <div class="col narrow" style="flex:0 0 480px">
+      <div class="q"><p><b>Q:</b> At the shoulder fillet, does \(K_f\) reduce \(S_e\), or multiply a stress? And \(K_{fs}\)?</p></div>
+      <div class="frag a"><p>It multiplies the stress: the bending factor \(K_f\) on the bending stress, the torsional factor \(K_{fs}\) on the shear stress.</p></div>
+      <div class="frag eqblock">
+        <div class="eq small">\(\sigma_a' = \sqrt{(K_f\sigma_a)^2 + 3(K_{fs}\tau_a)^2}\)</div>
+        <div class="eq small">\(\sigma_m' = \sqrt{(K_f\sigma_m)^2 + 3(K_{fs}\tau_m)^2}\)</div>
+        <p class="gloss">\(K_f\), \(K_{fs}\): fatigue stress-concentration factors in bending and in torsion, each \(1 + q(K_t - 1)\) with its own \(K_t\) and \(q\). \(\sigma_a\), \(\tau_a\), \(\sigma_m\), \(\tau_m\): nominal stresses.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4">Shigley Section 6-16, p. 359</a>, without the axial term; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 332</a></p>
+      </div>
+      <div class="frag card amber"><p>Leave \(S_e\) alone: applying the notch to both the stress and the strength counts it twice. With von Mises carrying the torsion, the load factor is \(k_c = 1\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="A worked shaft: set up">
+  <h2>The pinion shaft of a concrete mixer: sort its stresses into the two columns before computing</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-mixer-pinion-shaft.png"
+        alt="CAD model of a mixer pinion shaft on two pillow-block bearings, with the drive pulley at the right end and the overhung pinion at the left end pushed down by the gear force F; a leader marks the fillet on the 25 millimeter side of the shoulder"></div>
+      <p class="credit">CAD model and render: <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+      <div class="card"><p>At the fillet between the pinion and the left bearing: \(M = 120\ \text{N}\cdot\text{m}\), fixed in space; \(T = 180\ \text{N}\cdot\text{m}\), steady; \(K_f = 1.65\), \(K_{fs} = 1.35\).</p>
+        <p>Machined AISI 1050 cold drawn: \(S_{ut} = 690\), \(S_y = 580\ \text{MPa}\) (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>).</p></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Which of \(\sigma_a\), \(\sigma_m\), \(\tau_a\), \(\tau_m\) are zero?</p></div>
+      <div class="frag a"><p>\(\sigma_m = 0\), because rotation reverses the bending; \(\tau_a = 0\), because the torque is steady.</p></div>
+      <div class="frag eqblock">
+        <p class="lead">The endurance limit of this shaft:</p>
+        <div class="eq small">\(S_e = k_a k_b S_e'\)</div>
+        <div class="eq small">\(= 0.736(0.881)(345) = 224\ \text{MPa}\)</div>
+        <p class="gloss">\(S_e' = 0.5S_{ut}\): the rotating-beam specimen's limit. \(k_a = 3.04S_{ut}^{-0.217}\): machined surface (Table 6-2 in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9</a>, p. 323). \(k_b = (d/7.62)^{-0.107}\): size. Other factors 1, at 50 percent reliability.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4">Shigley Section 6-8, p. 316</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/252[data-uuid-ef4a1c97405e476f90b30a44a7335c3d]!/4">Section 6-9, p. 321</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Worked shaft: the stresses">
+  <h2>The bending gives 129 MPa alternating and the torque 137 MPa midrange</h2>
+  <div class="body">
+    <div class="col">
+      <table class="cols">
+        <thead><tr><th>At the fillet (MPa)</th><th>alternating</th><th>midrange</th></tr></thead>
+        <tbody>
+          <tr><td>bending, \(K_f\sigma\)</td><td class="frag" data-step="1">129</td><td class="frag" data-step="1">0</td></tr>
+          <tr><td>torsion, \(K_{fs}\tau\)</td><td class="frag" data-step="2">0</td><td class="frag" data-step="2">79.2</td></tr>
+          <tr><td>von Mises</td><td class="frag" data-step="3">\(\sigma_a' = 129\)</td><td class="frag" data-step="3">\(\sigma_m' = 137\)</td></tr>
+        </tbody>
+      </table>
+      <div class="frag callout" data-step="4" style="margin-top:16px"><p>Both are well under \(S_y = 580\ \text{MPa}\). A static check would call this shaft lightly loaded.</p></div>
+    </div>
+    <div class="col">
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(K_f\sigma_a = 1.65\dfrac{32(120)}{\pi(0.025)^3}\ \text{Pa}\)</div>
+        <div class="eq small">\(= 1.65(78.2\ \text{MPa}) = 129\ \text{MPa}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(K_{fs}\tau_m = 1.35\dfrac{16(180)}{\pi(0.025)^3}\ \text{Pa}\)</div>
+        <div class="eq small">\(= 1.35(58.7\ \text{MPa}) = 79.2\ \text{MPa}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(\sigma_a' = \sqrt{129^2 + 3(0)^2} = 129\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_m' = \sqrt{0^2 + 3(79.2)^2} = 137\ \text{MPa}\)</div>
+        <p class="gloss">The \(\sqrt{3}\) turns 79.2 MPa of steady shear into 137 MPa of equivalent midrange stress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Worked shaft: Goodman">
+  <h2>The modified Goodman line gives the shaft a fatigue factor of safety of 1.29</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l23-deck-goodman-step1.png" alt="The modified Goodman line from the endurance limit, 224 megapascals, to the ultimate strength, 690 megapascals">
+        <img class="frag" data-step="1" src="../../../assets/figures/l23-deck-goodman-step2.png" alt="The shaft's point at a midrange stress of 137 and an alternating stress of 129 megapascals">
+        <img class="frag" data-step="2" src="../../../assets/figures/l23-deck-goodman-step3.png" alt="Scaling both stresses by 1.29 reaches the Goodman line">
+        <img class="frag" data-step="3" src="../../../assets/figures/l23-deck-goodman-step4.png" alt="The Goodman diagram with the first-cycle yield line added">
+      </div></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Which term uses up more of the margin, the alternating or the midrange?</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq">\(\dfrac{1}{n} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
+        <div class="eq small">\(= \dfrac{129}{224} + \dfrac{137}{690} = 0.577 + 0.199\)</div>
+        <p class="gloss">\(n\): fatigue factor of safety, here 1.29.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Shigley Section 6-12, p. 339</a>; for shafts, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Section 7-4, p. 392</a></p>
+      </div>
+      <div class="frag a" data-step="2"><p>The alternating bending: 0.577 of the budget against 0.199 for the torque.</p></div>
+      <div class="frag eqblock" data-step="3">
+        <div class="eq small">\(\sigma_{\max}' = \sqrt{(K_f\sigma_a)^2 + 3(K_{fs}\tau_m)^2}\)</div>
+        <div class="eq small">\(n_y = \dfrac{S_y}{\sigma_{\max}'} = \dfrac{580}{188} = 3.08\)</div>
+        <p class="gloss">\(\sigma_{\max}'\): von Mises stress at the peak of the cycle. \(n_y\): factor of safety against yield, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a>. The quicker, conservative line \(\sigma_a' + \sigma_m' = S_y\) gives 2.18. Fatigue governs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Try it: torque or bending">
+  <h2>Q: Double the torque or double the bending: which costs this shaft more?</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1">
+      <div class="plotwrap"><div class="inner">
+        <img id="gm-img" src="../../../assets/figures/l23-deck-goodman-base.png" alt="The shaft's Goodman diagram; the point moves as the sliders change the bending moment and the torque">
+        <canvas id="gm-canvas"></canvas>
+      </div></div>
+    </div>
+    <div class="col" style="flex:0 0 440px">
+      <div class="q"><p><b>Q:</b> Which drops \(n\) further: twice the torque, or twice the bending moment? Pick one, then move the sliders.</p></div>
+      <div class="slider-row"><label for="gm-M">\(M\), N·m</label><input id="gm-M" type="range" min="0" max="240" step="6" value="120"><span class="val" id="gm-Mv">120</span></div>
+      <div class="slider-row"><label for="gm-T">\(T\), N·m</label><input id="gm-T" type="range" min="0" max="360" step="9" value="180"><span class="val" id="gm-Tv">180</span></div>
+      <div class="readout">
+        <div class="metric"><strong id="gm-sa">129</strong><span>\(\sigma_a'\), MPa</span></div>
+        <div class="metric"><strong id="gm-sm">137</strong><span>\(\sigma_m'\), MPa</span></div>
+        <div class="metric"><strong id="gm-n">1.29</strong><span>\(n\)</span></div>
+      </div>
+      <div class="frag a"><p>Twice the torque: \(n = 1.03\). Twice the bending: \(n = 0.74\), below 1. Alternating stress is charged against \(S_e = 224\ \text{MPa}\), midrange against \(S_{ut} = 690\ \text{MPa}\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Back to the fracture">
+  <h2>Read a fatigue fracture with the method: its origin, its beach marks and its final overload</h2>
+  <div class="body">
+    <div class="col wide" style="flex:1.5">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l23-deck-pedal-step4.png"
+        alt="The crank arm fracture face with its origin, beach marks and final overload labeled"></div>
+      <p class="credit">Photo: Lokilech, <a href="https://commons.wikimedia.org/wiki/File:Pedalarm_Bruch.jpg">Pedalarm Bruch</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow" style="flex:0 0 440px">
+      <div class="q"><p><b>Q:</b> On a rotating shaft with steady torque, which load writes the beach marks?</p></div>
+      <div class="frag a"><p>The rotating bending. The steady torque never cycles, so it only raises the midrange stress.</p></div>
+      <div class="frag card violet"><p><b>Origin:</b> a notch or flaw, where \(K_f\) and \(K_{fs}\) multiply the stress.</p></div>
+      <div class="frag card blue"><p><b>Beach marks:</b> growth driven by the alternating stress \(\sigma_a'\); a midrange stress \(\sigma_m'\) lowers the amplitude the part can carry.</p></div>
+      <div class="frag card amber"><p><b>Final overload:</b> the static failure of the last ligament, at the end of the fatigue life.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Sections 6-16 and 7-4 carry the two von Mises stresses into shaft design</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Required: combinations of loading modes</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4">Section 6-16, p. 359</a>: the von Mises alternating and midrange stresses, with the axial term.</div>
+      <div class="card violet reading"><b>Optional: shaft stresses and the Goodman check</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Section 7-4, p. 392</a>, which Lecture 24 uses.</div>
+      <div class="card reading"><b>Review: midrange and alternating stresses</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/256[data-uuid-1d7b185dd4c242aba29c6642e38325a7]!/4">Section 6-11, p. 337</a>; the Goodman line, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4">Section 6-12, p. 339</a>.</div>
+      <div class="card amber reading"><b>Optional: reading a fracture surface</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/240[data-uuid-ee3e814d163440f78716949d2b2b3eac]!/4">Section 6-3, p. 300</a>; notch factors, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 332</a>.</div>
+      <div class="card green reading"><b>Optional: a gear tooth as a cantilever</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/484[data-uuid-b979f3e631bf4c8e985301754e894ea3]!/4">Section 14-1, p. 758</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Sort by time, apply each notch factor, then combine each column with von Mises</h1>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
+    <div class="card blue" style="flex:1.2">
+      <p class="mini"><b>Von Mises alternating and midrange stresses</b></p>
+      <div class="eq small">\(\sigma_a' = \sqrt{(K_f\sigma_a)^2 + 3(K_{fs}\tau_a)^2}\)</div>
+      <div class="eq small">\(\sigma_m' = \sqrt{(K_f\sigma_m)^2 + 3(K_{fs}\tau_m)^2}\)</div>
+      <p class="mini">For: the two stresses on the Goodman line. Applies when: ductile material, bending and torsion in phase at one point. \(K_f\), \(K_{fs}\): fatigue factors in bending and torsion.</p>
+    </div>
+    <div class="card violet" style="flex:1">
+      <p class="mini"><b>Rotating shaft</b></p>
+      <div class="eq small">\(\sigma_a' = K_f\dfrac{32M}{\pi d^3}\)</div>
+      <div class="eq small">\(\sigma_m' = \sqrt{3}K_{fs}\dfrac{16T}{\pi d^3}\)</div>
+      <p class="mini">For: a solid round shaft. Applies when: the bending moment \(M\) is fixed in space and the torque \(T\) is steady; \(d\), diameter.</p>
+    </div>
+    <div class="card green" style="flex:0.9">
+      <p class="mini"><b>Modified Goodman</b></p>
+      <div class="eq small">\(\dfrac{1}{n} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}\)</div>
+      <p class="mini">For: the fatigue factor of safety \(n\). Applies when: \(S_e\) is the bending endurance limit, \(k_c = 1\); \(S_{ut}\), ultimate strength.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">First-cycle yield: \(n_y = S_y/\sigma_{\max}'\), with \(\sigma_{\max}' = \sqrt{(K_f(\sigma_a+\sigma_m))^2 + 3(K_{fs}(\tau_a+\tau_m))^2}\); the quick check \(S_y/(\sigma_a' + \sigma_m')\) never overstates it.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// Goodman activity: the page computes the point from the sliders. Axes box as
+// fractions of the figure, from make_l23_deck_figures.py (GOODMAN_RECT).
+var BOX={left:0.25,bottom:0.17,width:0.68,height:0.66,xmax:720,ymax:320};
+var SE=223.6,SUT=690,KF=1.65,KFS=1.35,D=0.025,BASE={M:120,T:180};
+var img=document.getElementById("gm-img"),cv=document.getElementById("gm-canvas");
+var mS=document.getElementById("gm-M"),tS=document.getElementById("gm-T");
+if(!img||!cv)return;
+function stresses(M,T){
+  var sa=KF*32*M/(Math.PI*D*D*D)/1e6, sm=Math.sqrt(3)*KFS*16*T/(Math.PI*D*D*D)/1e6;
+  var inv=sa/SE+sm/SUT; return {sa:sa,sm:sm,n:inv>0?1/inv:Infinity};
+}
+var lastW=0;
+function draw(){
+  var W=cv.clientWidth,H=cv.clientHeight; if(!W||!H)return;
+  var r=window.devicePixelRatio||1; cv.width=Math.round(W*r); cv.height=Math.round(H*r);
+  var g=cv.getContext("2d"); g.setTransform(r,0,0,r,0,0); g.clearRect(0,0,W,H);
+  function px(sm){return (BOX.left+sm/BOX.xmax*BOX.width)*W;}
+  function py(sa){return (1-(BOX.bottom+sa/BOX.ymax*BOX.height))*H;}
+  g.save(); g.beginPath(); g.rect(px(0),py(BOX.ymax),px(BOX.xmax)-px(0),py(0)-py(BOX.ymax)); g.clip();
+  var b=stresses(BASE.M,BASE.T);
+  g.strokeStyle="#9aa3b5"; g.lineWidth=2; g.beginPath(); g.arc(px(b.sm),py(b.sa),7,0,2*Math.PI); g.stroke();
+  var s=stresses(+mS.value,+tS.value);
+  if(isFinite(s.n)){
+    g.setLineDash([7,5]); g.strokeStyle="#7252a6"; g.lineWidth=2;
+    g.beginPath(); g.moveTo(px(0),py(0)); g.lineTo(px(s.n*s.sm),py(s.n*s.sa)); g.stroke(); g.setLineDash([]);
+  }
+  g.fillStyle="#7252a6"; g.beginPath(); g.arc(px(s.sm),py(s.sa),9,0,2*Math.PI); g.fill();
+  g.restore();
+}
+function update(){
+  var s=stresses(+mS.value,+tS.value);
+  document.getElementById("gm-Mv").textContent=mS.value;
+  document.getElementById("gm-Tv").textContent=tS.value;
+  document.getElementById("gm-sa").textContent=s.sa.toFixed(0);
+  document.getElementById("gm-sm").textContent=s.sm.toFixed(0);
+  document.getElementById("gm-n").textContent=isFinite(s.n)?s.n.toFixed(2):"no load";
+  document.getElementById("gm-n").style.color=s.n<1?"#b84f32":"";
+  draw();
+}
+[mS,tS].forEach(function(el){
+  el.addEventListener("input",update);
+  // Arrow keys move the slider, not the deck.
+  el.addEventListener("keydown",function(e){e.stopPropagation();});
+});
+setInterval(function(){var w=cv.clientWidth;if(w!==lastW){lastW=w;draw();}},250);
+update();
+})();
+</script>
+</body>
+</html>
