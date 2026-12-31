@@ -240,7 +240,7 @@ check("E2 A2 Coulomb-Mohr n", K2, "so $n = 2.17$ ([§5-9", 2.17, 1 / (sA / Sut -
 check("E2 A2 option (b), S_ut for both", E2, "- (b) 1.11", 1.11, 1 / (sA / Sut - sB / Sut), 2)
 check("E2 A2 option (c), S_ut/sigma_A", E2, "- (c) 3.33", 3.33, Sut / sA, 2)
 check("E2 A2 option (d), sign of sigma_B lost", E2, "- (d) 7.14", 7.14, 1 / (sA / Sut + sB / Suc), 2)
-check("E2 A3 Goodman n_f", K2, "so $n_f = 3.0$ ([§6-12", 3.0, 1 / (50 / 200 + 50 / 600), 1)
+check("E2 A3 Goodman n_f", K2, "so $n_f = 3.0$ ([§6-13", 3.0, 1 / (50 / 200 + 50 / 600), 1)
 check("E2 A3 option (b), S_e/sigma_a", E2, "- (b) 4.0", 4.0, 200 / 50, 1)
 check("E2 A3 option (c), S_ut/sigma_m", E2, "- (c) 12.0", 12.0, 600 / 50, 1)
 check("E2 A3 option (a), S_e/(sigma_a + sigma_m)", E2, "- (a) 2.0", 2.0, 200 / 100, 1)

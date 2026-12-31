@@ -88,7 +88,7 @@ direction.
 | Von Mises stress | $\sigma' = \left[\dfrac{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}{2}\right]^{1/2}$ | any stress state | [§5-5, p. 261][S5-5] |
 | Von Mises stress, plane stress | $\sigma' = \left(\sigma_A^2 - \sigma_A\sigma_B + \sigma_B^2\right)^{1/2}$ | $\sigma_A$ and $\sigma_B$ are the in-plane principal stresses | [§5-5, p. 261][S5-5] |
 | Von Mises stress from components | $\sigma' = \left(\sigma_x^2 - \sigma_x\sigma_y + \sigma_y^2 + 3\tau_{xy}^2\right)^{1/2}$, and $\sigma' = (\sigma_x^2 + 3\tau_{xy}^2)^{1/2}$ when $\sigma_y = 0$ | plane stress | [§5-5, p. 261][S5-5] |
-| Distortion energy | $n = \dfrac{S_y}{\sigma'}$ | a ductile material (true strain at fracture $\varepsilon_f \ge 0.05$) under a static load | [§5-5, p. 261][S5-5] |
+| Distortion energy | $n = \dfrac{S_y}{\sigma'}$ | a ductile material (true strain at fracture $\epsilon_f \ge 0.05$) under a static load | [§5-5, p. 261][S5-5] |
 | Maximum shear stress | $n = \dfrac{S_y}{\sigma_1 - \sigma_3}$ | a ductile material; more conservative than distortion energy | [§5-4, p. 259][S5-4] |
 | Shear yield strength | $S_{sy} = 0.577\,S_y$ (distortion energy), $S_{sy} = 0.500\,S_y$ (maximum shear stress) | pure shear | [§5-5, p. 261][S5-5] |
 | Coulomb-Mohr, brittle | $\dfrac{\sigma_A}{S_{ut}} - \dfrac{\sigma_B}{S_{uc}} = \dfrac{1}{n}$ | a brittle material with $\sigma_A \ge 0 \ge \sigma_B$; $S_{uc}$ is a positive number | [§5-9, p. 275][S5-9] |
@@ -109,8 +109,8 @@ direction.
 | Fatigue stress-concentration factors | $K_f = 1 + q(K_t - 1)$, $K_{fs} = 1 + q_s(K_{ts} - 1)$ | $q$ and $q_s$: notch sensitivity in bending or axial loading and in torsion, given with the problem | [§6-10, p. 332][S6-10] |
 | S-N line | $S_f = aN^b$, $a = \dfrac{(fS_{ut})^2}{S_e}$, $b = -\dfrac{1}{3}\log\dfrac{fS_{ut}}{S_e}$ | steel, from $10^3$ to $10^6$ cycles; $f$ is the fraction of $S_{ut}$ reached at $10^3$ cycles, given with the problem | [§6-8, p. 316][S6-8] |
 | Life at a completely reversed stress | $N = \left(\dfrac{\sigma_{ar}}{a}\right)^{1/b}$ | $\sigma_{ar}$ is the completely reversed amplitude, $\sigma_a$ itself when $\sigma_m = 0$; the life is infinite when $\sigma_{ar} \le S_e$ | [§6-8, p. 316][S6-8] |
-| Modified Goodman | $\dfrac{1}{n_f} = \dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_{ut}}$ | infinite life, $\sigma_m \ge 0$ | [§6-12, p. 339][S6-12] |
-| First-cycle yield (Langer) | $n_y = \dfrac{S_y}{\sigma_a + \sigma_m}$ | the largest stress of the cycle against yielding | [§6-12, p. 339][S6-12] |
+| Modified Goodman | $\dfrac{1}{n_f} = \dfrac{\sigma_a}{S_e} + \dfrac{\sigma_m}{S_{ut}}$ | infinite life, $\sigma_m \ge 0$ | [§6-13, p. 345][S6-13] |
+| First-cycle yield (Langer) | $n_y = \dfrac{S_y}{\sigma_a + \sigma_m}$ | the largest stress of the cycle against yielding | [§6-13, p. 345][S6-13] |
 | Combined loading | $\sigma_a' = \sqrt{\sigma_a^2 + 3\tau_a^2}$, $\sigma_m' = \sqrt{\sigma_m^2 + 3\tau_m^2}$ | the alternating and midrange stresses at the point, with $K_f$ and $K_{fs}$ applied; then $\sigma_a'$ and $\sigma_m'$ take the places of $\sigma_a$ and $\sigma_m$ in the Goodman line, with $k_c = 1$ | [§6-16, p. 359][S6-16] |
 | Goodman, combined loading | $\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}}$ | as above | [§6-16, p. 359][S6-16] |
 | First-cycle yield, combined loading | $n_y = \dfrac{S_y}{\sigma_{\max}'}$ | $\sigma_{\max}'$ is the von Mises stress at the peak of the cycle, from $\sigma_a + \sigma_m$ and $\tau_a + \tau_m$ | [§6-16, p. 359][S6-16] |
@@ -158,7 +158,7 @@ direction.
 [S5-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/222[data-uuid-c54510c89e70451280a6b7aa659df7aa]!/4
 [S6-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4
 [S6-11]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/256[data-uuid-1d7b185dd4c242aba29c6642e38325a7]!/4
-[S6-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4
+[S6-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4
 [S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
 [S6-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4
 [S6-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4

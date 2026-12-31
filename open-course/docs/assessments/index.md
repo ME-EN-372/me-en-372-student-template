@@ -66,8 +66,8 @@ week page.
 | Curved beams | 2 | L30 ([Week 11](../weeks/week-11/index.md)) | 10 | |
 
 Taught before an exam but not on it: statically indeterminate members (L15,
-Week 6) and reliability (L26, Week 10). Bolted joints (L31, L33, L34) come
-after Exam 2.
+Week 6), reliability (L26, Week 10), and threads and preload (L31, Week 11),
+which start the bolted joints that L33 and L34 finish after Exam 2.
 
 ## Rubrics
 

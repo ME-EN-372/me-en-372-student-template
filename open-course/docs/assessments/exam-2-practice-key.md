@@ -22,7 +22,7 @@ so $n = 2.17$ ([§5-9, p. 275][S5-9]). Choice (b) uses $S_{ut}$ for both
 terms, (c) is $S_{ut}/\sigma_A$, and (d) loses the sign of $\sigma_B$.
 
 **A3: (d).** $1/n_f = \sigma_a/S_e + \sigma_m/S_{ut} = 50/200 + 50/600 = 0.250 + 0.083 = 0.333$,
-so $n_f = 3.0$ ([§6-12, p. 339][S6-12]). Choice (b), $S_e/\sigma_a$, leaves
+so $n_f = 3.0$ ([§6-13, p. 345][S6-13]). Choice (b), $S_e/\sigma_a$, leaves
 out the midrange stress.
 
 **A4: (b).** A ground surface has a larger surface factor $k_a$ than a
@@ -196,7 +196,7 @@ yield factor is **6.13**.
 9. Von Mises components ([§6-16, p. 359][S6-16]):
    $\sigma_a' = \sqrt{\sigma_a^2 + 3\tau_a^2} = 96.8$ MPa and
    $\sigma_m' = \sqrt{\sigma_m^2 + 3\tau_m^2} = \sqrt{3}(19.9) = 34.5$ MPa.
-10. Modified Goodman ([§6-12, p. 339][S6-12]; [§7-4, p. 392][S7-4]):
+10. Modified Goodman ([§6-13, p. 345][S6-13]; [§7-4, p. 392][S7-4]):
     $\dfrac{1}{n_f} = \dfrac{\sigma_a'}{S_e} + \dfrac{\sigma_m'}{S_{ut}} = \dfrac{96.8}{238} + \dfrac{34.5}{760} = 0.406 + 0.045 = 0.452$,
     so $n_f = 2.21$.
 11. First-cycle yield:
@@ -350,7 +350,7 @@ $e = 0.70$ mm and the bending part of $\sigma_i$ 3 percent low.
 [S5-5]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/214[data-uuid-8d2915d4bd5c4e61a635c05b5d388b71]!/4
 [S5-9]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/222[data-uuid-c54510c89e70451280a6b7aa659df7aa]!/4
 [S6-10]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4
-[S6-12]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/258[data-uuid-e94b054cc8b146b7942dcc1fd61c5e09]!/4
+[S6-13]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4
 [S6-16]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/266[data-uuid-1ced23a29182485cb0b939378295e4f7]!/4
 [S6-17]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/268[data-uuid-ef6db0f2aaeb4d5389fb2f87c30c725d]!/4
 [S6-8]: https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/250[data-uuid-e09ad60674fe4764801475114468a18e]!/4
