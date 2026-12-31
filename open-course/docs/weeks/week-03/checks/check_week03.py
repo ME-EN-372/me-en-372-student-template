@@ -583,6 +583,10 @@ check("L7 deck: stop hole n", D7, r"\(n = 325/273.6 = 1.19\)", 1.19, Sy_s / (Kh 
 check("L7 deck: stop hole peak rounded (MPa)", D7, "A peak of 274 MPa on a skin", 274, Kh * s_far, 0)
 second("L7 deck: round hole in Inglis gives Kirsch's 3", inglis(4.0, 4.0), 3.0, 1e-12)
 
+# ---------------------------------------------- interactive pieces (check_week03_pieces.py)
+import check_week03_pieces
+check_week03_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<34} {'written':>10} {'computed':>14}  result")

@@ -128,6 +128,8 @@ a{color:inherit}
 .readout span{font-variant-numeric:tabular-nums;font-weight:700}
 /* Page view (phones, and scripts off): the turn-the-element widget keeps its shape. */
 :is(html:not(.deck-js), html.deck-pages) .overlay{flex:none;aspect-ratio:1000/460}
+/* Interactive pieces: a long line of feedback pushes the rows below it down instead of running under them. */
+.piece .slot>:not(svg){flex-shrink:0}
 </style>
 <link rel="stylesheet" href="../../../assets/deck/deck.css">
 <script>

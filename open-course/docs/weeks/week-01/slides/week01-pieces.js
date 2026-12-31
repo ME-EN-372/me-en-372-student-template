@@ -156,8 +156,8 @@ Deck.piece("week01-l2-halfshaft", function (api) {
   var count = el("span", { "class": "small" });
   [showSol, again, badge, count].forEach(function (n) { foot.appendChild(n); });
   var sol = el("p", { "class": "read" }); sol.hidden = true;
-  [head, svg].forEach(function (n) { fig.appendChild(n); });
-  [row, fb, foot, sol].forEach(function (n) { ctl.appendChild(n); });
+  [head, svg, row, fb].forEach(function (n) { fig.appendChild(n); });
+  [foot, sol].forEach(function (n) { ctl.appendChild(n); });
   var P;
   var HINT = {
     rd: "Twice the answer. In Tr/J the distance r is the radius, d/2, and J = πd⁴/32 for a solid round section; πd⁴/64 is I, half of J.",
@@ -262,8 +262,8 @@ Deck.piece("week01-l2-can", function (api) {
   var out = el("output", { "for": api.id + "-phi" });
   [sLab, slider, out].forEach(function (n) { sRow.appendChild(n); });
   var fb = el("p", { "class": "fb", "aria-live": "polite" });
-  [svg, read].forEach(function (n) { fig.appendChild(n); });
-  [ask, pred, sRow, fb].forEach(function (n) { ctl.appendChild(n); });
+  [svg, read, sRow].forEach(function (n) { fig.appendChild(n); });
+  [ask, pred, fb].forEach(function (n) { ctl.appendChild(n); });
 
   // Fixed parts: the can, its twist, the clip for the wrinkles, and the axes of the circle.
   var defs = svgEl("defs", {}, svg);
