@@ -5,7 +5,7 @@
 # 3D-Printed FEA Validation Mini-Project: Design, Predict, Break
 
 **Course:** ME EN 372, Machine Design  
-**Activity:** 7.3 (= Cross-Cutting Activity 3) · Builds: defensible finite element analysis, alongside deflection, failure-theory, and structured-method skills · Shigley [Ch. 4](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/164[data-uuid-ee61bd98efdd41e19eec3e781557ff76]!/4), [§3-13](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4), Ch. 5, Ch. 19  
+**Activity:** 7.3 · Builds: defensible finite element analysis, alongside deflection, failure-theory, and structured-method skills · Shigley [Ch. 4](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/164[data-uuid-ee61bd98efdd41e19eec3e781557ff76]!/4), [§3-13](https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4), Ch. 5, Ch. 19  
 **Duration:** 2-3 class sessions plus homework (Session 1: design & analysis, 50 min · between sessions: print · Session 2: test & compare, 50 min)  
 **Group size:** teams of 3-4
 
@@ -17,12 +17,6 @@ SolidWorks, predicts its stiffness and strength three ways, hand
 calculation, FEA on the [FEA workstation]{Qty: 1, Cat: tool}, and a signed,
 committed number, then 3D-prints it from [PLA filament]{Qty: 1, Cat: part},
 clamps it to a bench, hangs a known load on it, and pulls it to failure.
-Design-Build-Test workflows like this are among the most impactful
-activities in the FEA-education literature: Bailey (2015) measured
-statistically significant gains in students' ability to *apply and evaluate*
-FEA results after fabricating and testing physical prototypes, and Paudel
-et al. (2015) showed that 3D-printed specimens let students learn "through
-failure" cheaply and early.
 
 The workflow follows the standardized **prediction, test, diagnose** structure:
 committed predictions signed *before* printing, required mesh-convergence
@@ -63,11 +57,10 @@ inherit from their material properties and boundary conditions.
 4. [.](04-load-test.md){step}
 5. [.](05-compare-and-diagnose.md){step}
 
-## As a semester project (Cross-Cutting Activity 3)
+## As a semester project
 
-This mini-project doubles as **Cross-Cutting Activity 3: FEA Validation
-Mini-Project**. A single artifact that exercises most of the course in one
-arc. Instructors running it in the larger role should grade each phase
+This mini-project can also run as a semester project: a single artifact
+that exercises most of the course in one arc. Instructors running it in the larger role should grade each phase
 against the matching learning outcome:
 
 | Phase (step page) | Learning outcomes exercised |

@@ -10,8 +10,8 @@ evidence.
 
 | Comparison | % error = \|pred − meas\| / meas × 100 % |
 |---|---:|
-| Hand prediction *P*<sub>fail,hand</sub> vs. measured | |
-| FEA *P*<sub>fail,FEA</sub> vs. measured | |
+| Hand prediction *F*<sub>fail,hand</sub> vs. measured | |
+| FEA *F*<sub>fail,FEA</sub> vs. measured | |
 | Team's C-4 predictions, mean vs. measured | |
 | Team's C-4 predictions, spread (max − min) | |
 

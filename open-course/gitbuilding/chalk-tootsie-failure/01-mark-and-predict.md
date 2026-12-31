@@ -47,7 +47,7 @@ Commit the table to [`scratch/predictions.md`](https://github.com/ME-EN-372/me-e
 ## What this shows
 
 The square element on the surface *is* the plane-stress element from lecture:
-in torsion its axial and circumferential faces carry pure shear $\tau = T c / J$
+in torsion its axial and circumferential faces carry pure shear $\tau = T r / J$
 and zero normal stress, while the 45° diamond's faces carry pure normal
 stresses $\sigma_1 = +\tau$ and $\sigma_3 = -\tau$ and zero shear.
 

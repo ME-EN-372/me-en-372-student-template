@@ -3,7 +3,7 @@
 [kitchen scale]:Parts.yaml#KitchenScale
 [push board]:Parts.yaml#PushBoard
 
-# Test 1: Pinned-Pinned (reference, K = 1.0, L = 12.0 in)
+# Test 1: Pinned-Pinned (reference, C = 1, l = 12.0 in)
 
 <p><strong>🎬 Stand-in video.</strong> The course recording for the pinned-pinned case has not been filmed yet, the other three end conditions below are ours. This is a real thin-column buckling test in the meantime: watch the column bow into a single half-sine and hold, which is exactly what your ruler should do.</p>
 
@@ -19,7 +19,7 @@
 single half-sine shape, match it as you load.*
 
 This is your **reference case**, every other measurement is reported as a
-ratio relative to this $P_{\mathrm{cr}}$. Unsupported length $L$ = **12.0 in**
+ratio relative to this $P_{\mathrm{cr}}$. Unsupported length $l$ = **12.0 in**
 (entire ruler is the column).
 
 1. Set a [V-groove block]{Qty: 1, Cat: tool} (or two pencils taped together
@@ -46,8 +46,8 @@ ratio relative to this $P_{\mathrm{cr}}$. Unsupported length $L$ = **12.0 in**
 6. Release the load and **repeat for a total of 3 trials**. Report the
    **mean ± standard deviation**.
 
-> **Why this is the reference:** with $K = 1.0$, the effective length equals
-> the actual length $L = 12$ in, so $P_{\mathrm{cr,pp}} = \pi^2 E I / L^2$ is
+> **Why this is the reference:** with $C = 1$, the effective length equals
+> the actual length $l = 12$ in, so $P_{\mathrm{cr,pp}} = \pi^2 E I / l^2$ is
 > the simplest case. All other end conditions scale this value by
-> $(12 / (K L))^2$, i.e., by **both** the *K* factor **and** the per-test *L*
-> (10 or 11 in), because the C-clamps consume some of the ruler.
+> $C(12/l)^2$, that is, by **both** the end-condition constant $C$ **and** the per-test $l$
+> (10 or 11 in), because the C-clamps take up some of the ruler.

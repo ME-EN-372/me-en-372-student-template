@@ -3,7 +3,7 @@
 [kitchen scale]:Parts.yaml#KitchenScale
 [push board]:Parts.yaml#PushBoard
 
-# Test 2: Fixed-Fixed (K = 0.5, L = 10.0 in)
+# Test 2: Fixed-Fixed (C = 4, l = 10.0 in)
 
 <p><strong>🎬 Demo video, Test 2 (fixed-fixed)</strong></p>
 
@@ -18,11 +18,11 @@
 *Finite element analysis (FEA) mode shape from a CalculiX eigenvalue buckling run. Note the vertical (zero-slope)
 tangents at both clamped ends and the single symmetric bulge, match this as you load.*
 
-In theory this case carries $(12/(0.5 \cdot 10))^2 \approx \mathbf{5.76} \times$ the load of the
-pinned-pinned reference (this is the *true* ratio, which accounts for both
-*K* and the per-test *L*; the equal-$L$ shortcut $1/K^2 = 4.00$ ignores that
-the C-clamps shrink *L* from 12 in to 10 in). Because the C-clamps each
-consume 1 in of the ruler, $L$ = **10.0 in** (between the inside faces of
+In theory this case carries $4(12/10)^2 = \mathbf{5.76} \times$ the load of the
+pinned-pinned reference (this ratio accounts for both
+$C$ and the per-test $l$; $C = 4$ alone ignores that
+the C-clamps shrink $l$ from 12 in to 10 in). Because the C-clamps each
+take 1 in of the ruler, $l$ = **10.0 in** (between the inside faces of
 the two clamps). In practice you will typically see less than 5.76× because
 real C-clamps allow a small amount of rotation, that gap is the point of
 the lab.
@@ -32,7 +32,7 @@ the lab.
    C-clamp body flat on the [kitchen scale]{Qty: 1, Cat: tool} platform with
    the ruler pointing straight up, then press **Tare**.
 2. Clamp the **top 1.0 in** of the ruler in a second [C-clamp]{Qty: 1, Cat: tool}.
-   Unsupported length $L$ = **10.0 in**.
+   Unsupported length $l$ = **10.0 in**.
 3. Press **straight down** on the top C-clamp through a [push board]{Qty: 1, Cat: tool}
    (a small board or thick book on top of the clamp makes a flat surface to
    push on). Apply load slowly. Record the **peak stable scale reading at the
