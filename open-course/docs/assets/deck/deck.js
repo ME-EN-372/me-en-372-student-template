@@ -365,7 +365,7 @@ function buildPanel() {
   });
   reset.addEventListener("click", function () {
     if (!window.confirm("Reset all progress for this course in this browser? Export it first if you may want it back.")) return;
-    try { window.localStorage.removeItem(KEY); } catch (e) {}
+    try { window.localStorage.removeItem(KEY); window.localStorage.removeItem(KEY + "-pages"); } catch (e) {}
     store = blank(); writeStore();
     msg.textContent = "Progress reset. The page reloads.";
     setTimeout(function () { location.href = location.pathname; }, 600);
@@ -403,15 +403,15 @@ function closePanel() {
 /* ------------------------------------------------------------ interactive pieces */
 function hashId(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 10000; return h; }
 function parseNumber(text) {
-  // Accepts "1.65", "1,650", "1,65", "-45", "45 N m". Returns NaN when no number is found.
+  // Accepts "1.65", "1,650", "1,65", "-45", "45 N m", "2.44e-9". Returns NaN when no number is found.
   var t = String(text || "").replace(/\u2212/g, "-").replace(/\s+/g, "");
-  var m = /-?[0-9][0-9.,]*|-?\.[0-9]+/.exec(t);
+  var m = /(-?[0-9][0-9.,]*|-?\.[0-9]+)([eE][-+]?[0-9]+)?/.exec(t);
   if (!m) return NaN;
-  var s = m[0];
+  var s = m[1];
   if (s.indexOf(".") < 0 && /,\d{3}(?!\d)/.test(s) && !/,\d{1,2}$/.test(s)) s = s.replace(/,/g, "");
   else if (s.indexOf(".") < 0) s = s.replace(",", ".");
   else s = s.replace(/,/g, "");
-  return parseFloat(s);
+  return parseFloat(s + (m[2] || ""));
 }
 function near(a, b, rel) { return Math.abs(a - b) <= rel * Math.max(Math.abs(a), Math.abs(b), 1e-12); }
 /* Classify an answer against the right value and a list of known mistakes,

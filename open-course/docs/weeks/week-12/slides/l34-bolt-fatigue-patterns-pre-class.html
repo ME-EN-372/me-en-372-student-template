@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-deck="week12-l34">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L34 pre-class: bolt fatigue and bolt patterns</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+.slider{display:grid;grid-template-columns:190px 1fr 70px;align-items:center;gap:10px;margin:4px 0}
+.slider label{font-size:18px}
+.slider input{width:100%;accent-color:var(--violet)}
+.slider output{font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:18px}
+.verdict{font-size:19px;font-weight:700;margin-top:4px}
+.verdict.holds{color:var(--green)}.verdict.slides{color:var(--amber)}
+.mini a{color:inherit}
+.gloss a{color:inherit}
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+<link rel="stylesheet" href="../../../assets/deck/deck.css">
+<script>
+// The deck script marks the page ready; until then, and whenever it fails,
+// deck.css shows the slides as one readable page.
+document.documentElement.classList.add("deck-js");
+addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.documentElement.classList.remove("deck-js");});
+</script>
+</head>
+<body>
+<div id="stage">
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Bolt fatigue and bolt patterns: why preload protects a bolt, and where a pattern is weakest</h1>
+  <p class="sub">ME EN 372, Lecture 34, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <path d="M20 150 H370" stroke="#14203f" stroke-width="3"/>
+    <path d="M20 60 C60 50 80 70 120 60 S180 50 220 60 S300 70 370 60" fill="none" stroke="#166487" stroke-width="5"/>
+    <path d="M20 150 C50 100 80 100 110 150 S170 200 200 150" fill="none" stroke="#b84f32" stroke-width="4" opacity=".8"/>
+    <circle cx="300" cy="115" r="9" fill="#c9d3e0" stroke="#14203f" stroke-width="3"/>
+    <circle cx="300" cy="85" r="9" fill="#c9d3e0" stroke="#14203f" stroke-width="3"/>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="Re-torque: the question">
+  <h2>Q: Why re-torque wheel nuts after the first 50 miles, when they never turned?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l34-deck-wheel-nut-indicators-photo.jpg" alt="A bus wheel whose ten wheel nuts carry yellow pointers, set tip to tip in a ring"></div>
+      <p class="credit">Photo: Herkie, <a href="https://commons.wikimedia.org/wiki/File:Wheel_nut_indicators.jpg">Wheel nut indicators</a>, CC BY-SA 2.0, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The pointers on this bus wheel are set tip to tip, so a nut that turns breaks the ring. Yet in tests, aluminum-alloy car wheels tightened to the maker's torque lost 10 percent of their clamp force, on average, within 24 hours at room temperature, with no nut turning.</p>
+        <p class="mini">J. D. Varin, <a href="https://doi.org/10.1007/s11668-017-0297-0">Wheel Attachment Failures in Light-Duty Vehicles</a>, J. Failure Analysis and Prevention 17 (2017), p. 663.</p></div>
+      <div class="q"><p><b>Q:</b> Vibration, heat, or something else? Where does clamp go when nothing turns?</p></div>
+      <div class="frag a"><p>Relaxation. The rough contact surfaces flatten under the clamp pressure (embedment), and the parts creep, an aluminum wheel most of all. The micrometers they give up come out of the stretch that holds the preload. The next slide prices them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="Embedment">
+  <h2>Q: The M12 joint settles by 10 µm. How much of its preload does it lose?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d5dbe5;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: The Efficient Engineer, <a href="https://youtu.be/XLzTB4KLCxU?t=877">The Incredible Strength of Bolted Joints</a>, 14:37 to 15:01.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The joint of the Lecture 33 presentation: \(k_b = 518.8\) kN/mm, \(k_m = 2235\) kN/mm, preload \(F_i = 52.48\) kN. Its contact surfaces flatten by \(\delta = 10\) µm. How much preload is lost?</p></div>
+      <div class="frag eqblock">
+        <div class="eq small">\(\dfrac{F_i}{k_b} + \dfrac{F_i}{k_m} = \dfrac{52.48}{518.8} + \dfrac{52.48}{2235} = 0.125\ \text{mm}\)</div>
+        <p class="gloss">The bolt's stretch plus the members' squeeze: all the deflection that holds the preload.</p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq small">\(\Delta F_i = \dfrac{k_bk_m}{k_b + k_m}\,\delta = 421(0.010) = 4.2\ \text{kN}\)</div>
+        <p class="gloss">\(\Delta F_i\): the preload lost. The bolt and the members relax together, as springs in series.</p>
+      </div>
+      <div class="frag a"><p>4.2 kN of 52.5 kN, 8 percent, from a hundredth of a millimeter. Re-tightening restores it once the surfaces have flattened.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="A cycling load">
+  <h2>When the external load cycles, the preloaded bolt's force swings by only \(CP\)</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l34-deck-cycle-step1.png" alt="An external load cycling from 0 to 24 kilonewtons">
+        <img class="frag" data-step="1" src="../../../assets/figures/l34-deck-cycle-step2.png" alt="The bolt force swings only from 52.5 to 57.0 kilonewtons">
+        <img class="frag" data-step="2" src="../../../assets/figures/l34-deck-cycle-step3.png" alt="The swing of the bolt force is CP, 4.52 kilonewtons">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <p class="gloss" style="border-top:none">The Lecture 33 joint: joint constant \(C = 0.188\), preload \(F_i = 52.48\) kN, and an external load per bolt \(P\) cycling from 0 to 24 kN. While the faces stay in contact, the bolt's tension \(F_b\) cycles from \(F_i\) to \(F_i + CP\).</p>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(\sigma_a = \dfrac{CP}{2A_t}\)</div>
+        <div class="eq small" style="margin-top:6px">\(\sigma_i = \dfrac{F_i}{A_t}, \qquad \sigma_m = \sigma_i + \sigma_a\)</div>
+        <p class="gloss">\(\sigma_a\): alternating stress, half the swing. \(\sigma_i\): preload stress. \(\sigma_m\): midrange stress. All on the tensile-stress area \(A_t\).</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Shigley Section 8-11, p. 468</a></p>
+      </div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> The preload \(F_i\) does not appear in \(\sigma_a\). So what does it do for fatigue?</p></div>
+      <div class="frag a" data-step="4"><p>It keeps the faces together, so that only \(C\) of each load swing reaches the bolt. Lose it, and the whole swing does.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Preload buys fatigue life">
+  <h2>A preloaded bolt carries a small part of each load cycle, so it lasts longer</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d5dbe5;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: The Efficient Engineer, <a href="https://youtu.be/XLzTB4KLCxU?t=262">The Incredible Strength of Bolted Joints</a>, 4:22 to 4:47.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The clip says fatigue life depends on the stress range, not the stress magnitude. Which bolt stress measures the range?</p></div>
+      <div class="frag a"><p>\(\sigma_a\), half the range. The midrange stress still matters, which is why the check on the next slide uses a Goodman line; but for a preloaded bolt the midrange stress is large and the range is small.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Goodman with preload">
+  <h2>On the Goodman diagram, a preloaded bolt starts at the preload stress and climbs at 45°</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l34-deck-loadline-step1.png" alt="The Goodman line from S_e equals 162 to S_ut equals 1040 megapascals">
+        <img class="frag" data-step="1" src="../../../assets/figures/l34-deck-loadline-step2.png" alt="The preload alone puts the bolt at 622.5 megapascals midrange and no alternating stress">
+        <img class="frag" data-step="2" src="../../../assets/figures/l34-deck-loadline-step3.png" alt="The load line leaves the preload point at 45 degrees in stress units, drawn steeper because the alternating axis is stretched, and meets the Goodman line">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <p class="gloss" style="border-top:none">\(S_e\): fully corrected endurance strength, given as 162 MPa for class 10.9 with rolled threads in Table 8-17, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Section 8-11, p. 468</a>. \(S_{ut}\): ultimate strength, given as 1040 MPa in Table 8-11, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/310[data-uuid-8af599f6292c4d7ba49573fc3b16d9a8]!/4">Section 8-6, p. 455</a>.</p>
+      <div class="frag eqblock" data-step="1"><p class="gloss">\(\sigma_i = F_i/A_t = 52\,480/84.3 = 622.5\) MPa, which is \(0.75S_p\).</p></div>
+      <div class="frag eqblock" data-step="2">
+        <p class="gloss">A load adds as much to \(\sigma_m\) as to \(\sigma_a\), because \(\sigma_m - \sigma_a = \sigma_i\): 45° in stress units, drawn steeper on the stretched alternating axis. The load line meets the Goodman line at the alternating strength \(S_a\):</p>
+        <div class="eq small">\(S_a = \dfrac{S_e(S_{ut} - \sigma_i)}{S_{ut} + S_e}, \qquad n_f = \dfrac{S_a}{\sigma_a}\)</div>
+        <p class="gloss">\(n_f\): fatigue factor of safety, measured along the load line from the preload point.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Shigley Section 8-11, p. 468</a>; the Goodman line of Lecture 22, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/260[data-uuid-545d436d62524d769e81901e8251b020]!/4">Section 6-13, p. 345</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Worked example: infinite life?">
+  <h2>Q: With \(P\) cycling from 0 to 24 kN, does the preloaded M12 have infinite life?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l34-deck-loadline-step3.png" alt="The Goodman line and the load line from the preload stress, 622.5 megapascals">
+        <img class="frag" data-step="1" src="../../../assets/figures/l34-deck-loadline-step4.png" alt="The stress point on the load line, at an alternating stress of 26.8 megapascals">
+        <img class="frag" data-step="2" src="../../../assets/figures/l34-deck-loadline-step5.png" alt="The load line meets the Goodman line at S_a equals 56.3 megapascals, so n_f equals 2.10">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> \(C = 0.188\), \(A_t = 84.3\) mm², \(\sigma_i = 622.5\) MPa, \(S_e = 162\) MPa, \(S_{ut} = 1040\) MPa. Work it out before advancing.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(\sigma_a = \dfrac{0.1884(24\,000)}{2(84.3)} = 26.8\ \text{MPa}\)</div>
+        <div class="eq small">\(\sigma_m = 622.5 + 26.8 = 649.3\ \text{MPa}\)</div>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(S_a = \dfrac{162(1040 - 622.5)}{1040 + 162} = 56.3\ \text{MPa}\)</div>
+        <div class="eq small" style="margin-top:6px">\(n_f = \dfrac{56.3}{26.8} = 2.10\)</div>
+      </div>
+      <div class="frag a" data-step="3"><p>Yes, with \(n_f = 2.10\). Without preload the joint opens at once and the bolt carries the whole 0 to 24 kN: \(\sigma_a = \sigma_m = 142.3\) MPa, 5.3 times the amplitude, and on a load line from the origin \(n_f = 0.98\), below 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Where bolts break">
+  <h2>Most bolts that fail in fatigue crack at the first engaged thread, at the nut face</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l34-deck-failures.png"
+        alt="A bolt through clamped plates, with its three failure locations marked: 15 percent under the head, 20 percent where the thread ends, 65 percent at the first engaged thread"></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Why the first engaged thread, rather than the middle of the shank?</p></div>
+      <div class="frag a"><p>The thread root is a notch, and the first thread in the nut carries the largest share of the load, so the stress concentrates there. The endurance strengths in Table 8-17 already include the thread's effect, so they are used with stresses on \(A_t\).</p></div>
+      <p class="src">Failure shares: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Shigley Section 8-11, p. 468</a>.</p>
+      <p class="mini">In class: the photoelasticity demonstration shows the stress flowing around a loaded bolt hole in a polystyrene sheet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="A soft gasket">
+  <h2>Q: What does a soft gasket in the grip do to the bolt's fatigue factor?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l34-deck-gasketnf-step1.png" alt="Steel on steel: C equals 0.188, alternating stress 26.8 megapascals, fatigue factor 2.10">
+        <img class="frag" data-step="1" src="../../../assets/figures/l34-deck-gasketnf-step2.png" alt="With a soft gasket: C equals 0.67, alternating stress 95.4 megapascals, fatigue factor 0.59, below 1">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Put a soft, full-face gasket between the plates: one more spring, in series with the members. What happens to \(C\), \(\sigma_a\) and \(n_f\) under the same 0 to 24 kN?</p></div>
+      <div class="frag a" data-step="1"><p>\(k_m\) falls, here to about half of \(k_b\), so \(C\) rises; take \(C = 0.67\), an assumed value for a soft gasket. The preload is unchanged, so \(S_a = 56.3\) MPa still, but \(\sigma_a = 95.4\) MPa and \(n_f = 0.59\): the bolt fails in fatigue while the joint stays closed (\(P_0 = 159\) kN).</p></div>
+      <div class="frag card" data-step="2"><p>Design responses: more bolts to share the load, or an O-ring in a groove so the flanges meet metal to metal. The gasket also needs enough clamp left to seal.</p>
+        <p class="src">Gasketed joints: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/318[data-uuid-b1a25e2ca1ae44ddbcbd8f52dd7f5bbd]!/4/2[data-uuid-31e273ce91b345a8a2d907be05e04a44]/10[data-uuid-d785c4641a4b42048aedc80426bf72a6]/2[data-uuid-f1044231a6fc4e6b95ca545ae43686b8]">Shigley Section 8-10, p. 467</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Try it: preload and C">
+  <h2>Q: Does more preload raise or lower the bolt's fatigue factor?</h2>
+  <div class="body">
+    <div class="col" style="flex:0 0 440px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l34-deck-loadline-step5.png"
+        alt="The Goodman diagram with the load line rising from the preload point"></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col">
+      <div class="q"><p><b>Q:</b> Raise the preload from 0.75 to 0.90 of the proof load. Does \(n_f\) go up or down? Decide, then move the slider. Then find the preload below which the faces part under the 24 kN.</p></div>
+      <div class="card">
+        <div class="slider"><label>joint constant, \(C\)</label><input id="l34-C" type="range" min="0.10" max="0.90" step="0.0001" value="0.1884"><output id="l34-C-out">0.188</output></div>
+        <div class="slider"><label>preload, \(F_i/F_p\)</label><input id="l34-fi" type="range" min="0.05" max="0.90" step="0.05" value="0.75"><output id="l34-fi-out">0.75</output></div>
+        <div class="readout" style="margin-top:8px">
+          <div id="l34-si"></div><div id="l34-sa"></div>
+          <div id="l34-P0"></div><div id="l34-nf"></div>
+        </div>
+        <p class="verdict" id="l34-verdict"></p>
+      </div>
+      <div class="frag a"><p>Down, from 2.10 to 1.47: a larger \(\sigma_i\) starts the load line closer to \(S_{ut}\) and leaves less room under the Goodman line. The preload earns its place another way: it keeps the faces together, so that \(C\), not all of the load, sets \(\sigma_a\). Below about \(0.28F_p\) the faces part under the 24 kN.</p></div>
+      <p class="mini">The M12 joint: \(A_t = 84.3\) mm², \(F_p = 69.97\) kN, \(P\) cycling from 0 to 24 kN, \(S_e = 162\) MPa, \(S_{ut} = 1040\) MPa. \(n_f = S_a/\sigma_a\) holds while the faces stay together.</p>
+    </div>
+  </div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var Cs = document.getElementById("l34-C"), fis = document.getElementById("l34-fi");
+    var At = 84.3, Fp = 69.97, P = 24, Se = 162, Sut = 1040;
+    function tex(id, s) { try { katex.render(s, document.getElementById(id)); } catch (e) { document.getElementById(id).textContent = s; } }
+    function update() {
+      var C = parseFloat(Cs.value), f = parseFloat(fis.value);
+      document.getElementById("l34-C-out").textContent = C.toFixed(3);
+      document.getElementById("l34-fi-out").textContent = f.toFixed(2);
+      var Fi = f * Fp, si = Fi * 1000 / At, P0 = Fi / (1 - C);
+      var sa = C * P * 1000 / (2 * At);
+      var Sa = Se * (Sut - si) / (Sut + Se), nf = Sa / sa;
+      tex("l34-si", "\\sigma_i = " + si.toFixed(1) + "\\ \\text{MPa}");
+      tex("l34-P0", "P_0 = " + P0.toFixed(1) + "\\ \\text{kN}");
+      var v = document.getElementById("l34-verdict");
+      if (P0 > P) {
+        tex("l34-sa", "\\sigma_a = " + sa.toFixed(1) + "\\ \\text{MPa}");
+        tex("l34-nf", "n_f = " + nf.toFixed(2));
+        if (nf >= 1) { v.textContent = "Faces together: infinite life predicted."; v.className = "verdict holds"; }
+        else { v.textContent = "Faces together, but the fatigue factor is below 1: finite life predicted."; v.className = "verdict slides"; }
+      } else {
+        tex("l34-sa", "\\sigma_a:\\ \\text{faces apart}");
+        tex("l34-nf", "n_f:\\ \\text{does not apply}");
+        v.textContent = "The faces part before the load reaches " + P + " kN: past that, the bolt carries all of it.";
+        v.className = "verdict slides";
+      }
+    }
+    [Cs, fis].forEach(function (s) {
+      s.addEventListener("input", update);
+      s.addEventListener("keydown", function (e) { e.stopPropagation(); });
+    });
+    update();
+  });
+  </script>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="Bolts in shear: a brake rotor">
+  <h2>Q: Six bolts hold a bike's brake rotor to its hub. In a hard stop, which bolt works hardest?</h2>
+  <div class="body piece" data-piece="week12-l34-rotor">
+    <div class="col wide">
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <div class="media-card dark"><img class="media" src="../../../assets/figures/l34-deck-disc-rotor-photo.jpg" alt="A bicycle disc brake rotor with six bolt holes on a circle around its center"></div>
+        <p class="credit">Photo: Hustvedt, <a href="https://commons.wikimedia.org/wiki/File:Bike_disc_brake_rotor.jpg">Bike disc brake rotor</a>, CC BY-SA 3.0, Wikimedia Commons.</p>
+        <p>With scripts on, this slide draws the rotor's six bolts, checks the bolt you choose, then shows each bolt's share of the pad force and lets you move the caliper.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>The caliper grips the rotor at one place near its rim, so the pads push on the rotor with one force, far from the center of the bolt circle. Suppose the friction between rotor and hub has let go, so that the bolts carry that force in shear.</p></div>
+      <div class="q"><p><b>Q:</b> One bolt, a pair, or all the same?</p></div>
+      <p class="mini live-only">The drawing puts the pad force 3 times as far from the center as the bolts.</p>
+      <div class="slot live-only" data-slot="controls"></div>
+      <div class="frag a"><p>The bolt nearest the caliper. The pad force is the same as that force at the center of the bolt circle plus a couple. The force gives every bolt an equal share, parallel to it; the couple gives each bolt a share at right angles to its radius. The two line up, and add, at the bolt nearest the caliper. The next slide shows the method on a bracket.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="An eccentric load on a bolt group">
+  <h2>An eccentric load on a bolt group is a direct shear plus a couple about the centroid</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l34-deck-bracket-step1.png" alt="A bracket bolted on by three bolts in a vertical line 75 millimeters apart, carrying a 6 kilonewton load 250 millimeters from the middle bolt">
+        <img class="frag" data-step="1" src="../../../assets/figures/l34-deck-bracket-step2.png" alt="Primary shear: 2 kilonewtons down on each bolt">
+        <img class="frag" data-step="2" src="../../../assets/figures/l34-deck-bracket-step3.png" alt="Secondary shear: 10 kilonewtons, to the right on the top bolt and to the left on the bottom bolt, none on the middle bolt">
+        <img class="frag" data-step="3" src="../../../assets/figures/l34-deck-bracket-step4.png" alt="Resultants: 10.2 kilonewtons on the top and bottom bolts">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <p class="gloss" style="border-top:none">\(V\): the load in the plane of the joint. \(e\): its distance from the centroid of the bolts, here the middle bolt. \(N\): the number of bolts. Arrows: the forces of the bracket on the bolts.</p>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(F' = \dfrac{V}{N} = \dfrac{6}{3} = 2\ \text{kN}\)</div>
+        <p class="gloss">\(F'\): primary shear, the same on each bolt and parallel to the load.</p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(F''_j = \dfrac{Mr_j}{\sum r^2} = \dfrac{1.5(0.075)}{2(0.075)^2} = 10\ \text{kN}\)</div>
+        <p class="gloss">\(M = Ve = 6(0.25) = 1.5\) kN·m. \(r_j\): bolt \(j\)'s distance from the centroid. \(F''_j\): secondary shear, at right angles to \(r_j\). The middle bolt, at \(r = 0\), gets none.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/322[data-uuid-1d9effdcd4394434b0f3ee194a205060]!/4">Shigley Section 8-12, p. 475</a></p>
+      </div>
+      <div class="frag a" data-step="3"><p>Top and bottom: \(\sqrt{10^2 + 2^2} = 10.2\) kN each, five times the direct share. Through an M12 shank of area \(A_d = 113.1\) mm², \(\tau = 10\,200/113.1 = 90\) MPa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-menu="Spread the bolts">
+  <h2>Q: Double the bolt spacing to 150 mm. What happens to the worst bolt's load?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l34-deck-bracket-step4.png" alt="The bracket with its bolts 75 millimeters apart: 10.2 kilonewtons on the top and bottom bolts">
+        <img class="frag" data-step="2" src="../../../assets/figures/l34-deck-bracket-step5.png" alt="The bolts 150 millimeters apart: secondary shear 5 kilonewtons, and 5.4 kilonewtons on the top and bottom bolts">
+      </div></div>
+      <p class="credit">Course figure, make_deck_figures_w12.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> \(r\) doubles, and \(\sum r^2\) grows four times. Work out the new resultant before advancing.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq small">\(F'' = \dfrac{1.5(0.150)}{2(0.150)^2} = 5\ \text{kN}\)</div>
+        <div class="eq small">\(\sqrt{5^2 + 2^2} = 5.4\ \text{kN}\)</div>
+      </div>
+      <div class="frag a" data-step="2"><p>Nearly halved. The eccentricity, not the load, sized these bolts: spread the pattern or move the load toward the centroid before buying bigger bolts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Case study: Challenger">
+  <h2>January 28, 1986: Challenger was lost when a joint in one of its boosters leaked</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark"><img class="media" src="../../../assets/figures/l34-deck-challenger-photo.jpg" alt="The smoke trail of the Space Shuttle Challenger after it broke apart"></div>
+      <p class="credit">Photo: NASA, Kennedy Space Center, <a href="https://commons.wikimedia.org/wiki/File:Challenger_explosion.jpg">Challenger explosion</a>, public domain, Wikimedia Commons.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Challenger broke apart 73 seconds after liftoff, and its seven crew died. Hot gas had escaped through a field joint of the right solid rocket booster, where two O-rings were meant to seal the joint between two segments.</p></div>
+      <div class="card"><p>36 °F at launch, 15 °F colder than any earlier launch.</p>
+        <p class="mini">Rogers Commission, <a href="https://ntrs.nasa.gov/citations/19860015255">Report</a>, Volume I, Chapter IV, Finding 6.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-menu="The field joint opened">
+  <h2>Q: Why did a joint sealed by two O-rings leak?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l34-deck-fieldjoint-step1.png" alt="The tang and clevis joint, assembled: a gap of about 0.004 inch, with two O-rings in grooves squeezed against the tang">
+        <img class="frag" data-step="1" src="../../../assets/figures/l34-deck-fieldjoint-step2.png" alt="At ignition, pressure bends the case and the gap at the O-rings opens by up to 0.029 inch within 0.6 second">
+        <img class="frag" data-step="2" src="../../../assets/figures/l34-deck-fieldjoint-step3.png" alt="A cold O-ring springs back too slowly to follow the tang">
+        <img class="frag" data-step="3" src="../../../assets/figures/l34-deck-fieldjoint-step4.png" alt="The joint with its gap open">
+      </div></div>
+      <p class="credit">Course figure: schematic, gap exaggerated.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The O-rings sat in grooves, squeezed between the tang and the clevis. What let the gas past them?</p></div>
+      <div class="frag card" data-step="1"><p>The gap at the primary O-ring opened by up to 0.029 in, beginning at ignition and essentially complete at 600 ms.</p></div>
+      <div class="frag card" data-step="2"><p>A compressed O-ring at 75 °F returns to shape five times faster than one at 30 °F.</p>
+        <p class="mini">Rogers Commission, <a href="https://ntrs.nasa.gov/citations/19860015255">Report</a>, Volume I, Chapter IV, Findings 8 and 9.</p></div>
+      <div class="frag a" data-step="3"><p>The joint, as a system: the steel deflected as steel does, and the cold seal could not keep contact while it did. Like a bolted joint's clamp, a seal works only while the faces stay together.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-menu="Feynman's ice water">
+  <h2>Feynman showed the commission that the cold seal material does not spring back</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d5dbe5;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: Rogers Commission hearing, February 11, 1986, via Brian O'Keefe, <a href="https://youtu.be/MWZs8l2AMps?t=9">Richard Feynman, Space Shuttle Challenger Testimony</a>, 0:09 to 0:33.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> What did the commission require of the redesigned joint?</p></div>
+      <div class="frag a"><p>That the integrity of the structure and of the seals of every joint be no less than that of the case walls, throughout the design envelope, tested over the full range of operating conditions, temperature included.</p>
+        <p class="mini">Rogers Commission, <a href="https://ntrs.nasa.gov/citations/19860015255">Report</a>, Volume I, Recommendation I.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley Sections 8-10 to 8-12 cover gaskets, bolt fatigue and bolt groups in shear</h2>
+  <div class="body">
+    <div class="col narrow">
+      <svg viewBox="0 0 430 470" width="100%" height="100%" aria-label="Open textbook with a bolt pattern on the right page">
+        <path d="M30 72 Q120 34 205 82 V416 Q120 369 30 407 Z" fill="#edf7fb" stroke="#166487" stroke-width="4"/>
+        <path d="M205 82 Q295 34 400 72 V407 Q305 369 205 416 Z" fill="#fff4ee" stroke="#b84f32" stroke-width="4"/>
+        <path d="M205 82 V416" stroke="#14203f" stroke-width="3"/>
+        <g stroke="#9aa3b5" stroke-width="3"><path d="M58 124 H176"/><path d="M58 157 H176"/><path d="M58 190 H176"/><path d="M58 223 H176"/></g>
+        <g fill="#c9d3e0" stroke="#14203f" stroke-width="3"><circle cx="300" cy="170" r="12"/><circle cx="300" cy="240" r="12"/><circle cx="300" cy="310" r="12"/></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card violet reading"><b>Required: fatigue loading of tension joints</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Section 8-11, p. 468</a>, with Table 8-17 for the endurance strengths of bolts with rolled threads.</div>
+      <div class="card amber reading"><b>Required: bolted and riveted joints loaded in shear</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/322[data-uuid-1d9effdcd4394434b0f3ee194a205060]!/4">Section 8-12, p. 475</a>: the primary and secondary shear of a bolt group.</div>
+      <div class="card blue reading"><b>Skim: gasketed joints</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/318[data-uuid-b1a25e2ca1ae44ddbcbd8f52dd7f5bbd]!/4/2[data-uuid-31e273ce91b345a8a2d907be05e04a44]/10[data-uuid-d785c4641a4b42048aedc80426bf72a6]/2[data-uuid-f1044231a6fc4e6b95ca545ae43686b8]">Section 8-10, p. 467</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Preload shrinks a bolt's load cycle; a wider pattern shrinks each bolt's share</h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;max-width:1180px">
+    <div class="card blue">
+      <p class="mini"><b>Bolt stresses</b></p>
+      <div class="eq small">\(\sigma_a = \dfrac{CP}{2A_t}, \quad \sigma_i = \dfrac{F_i}{A_t}\)</div>
+      <p class="mini">\(\sigma_m = \sigma_i + \sigma_a\). For a load per bolt cycling from 0 to \(P\), while the faces stay in contact.</p>
+    </div>
+    <div class="card violet">
+      <p class="mini"><b>Goodman strength on the load line</b></p>
+      <div class="eq small">\(S_a = \dfrac{S_e(S_{ut} - \sigma_i)}{S_{ut} + S_e}\)</div>
+      <p class="mini">The load line starts at \(\sigma_i\) and climbs at 45° in stress units. \(S_e\) from Table 8-17, rolled threads.</p>
+    </div>
+    <div class="card green">
+      <p class="mini"><b>Fatigue factor of safety</b></p>
+      <div class="eq small">\(n_f = \dfrac{S_a}{\sigma_a}\)</div>
+      <p class="mini">Infinite life predicted if \(n_f\) is at least 1, while the joint stays closed.</p>
+    </div>
+    <div class="card">
+      <p class="mini"><b>Primary shear</b></p>
+      <div class="eq small">\(F' = \dfrac{V}{N}\)</div>
+      <p class="mini">The same on each of \(N\) bolts of one size, parallel to the load \(V\).</p>
+    </div>
+    <div class="card amber">
+      <p class="mini"><b>Secondary shear</b></p>
+      <div class="eq small">\(F''_j = \dfrac{Mr_j}{\sum r^2}, \quad M = Ve\)</div>
+      <p class="mini">At right angles to bolt \(j\)'s radius \(r_j\) from the centroid; the plate taken as rigid.</p>
+    </div>
+    <div class="card">
+      <p class="mini"><b>Bolt shear stress</b></p>
+      <div class="eq small">\(\tau = \dfrac{F}{A}\)</div>
+      <p class="mini">\(F\): the vector sum of \(F'\) and \(F''_j\) at the worst bolt. \(A\): \(A_d\) for the shank, or the minor-diameter area \(A_r\) for threads in the shear plane.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">Keep the preload, and the bolt sees only \(C\) of each load cycle; spread the pattern, and each bolt sees less of the couple.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script src="../../../assets/deck/deck.js"></script>
+<script src="week12-pieces.js"></script>
+</body>
+</html>

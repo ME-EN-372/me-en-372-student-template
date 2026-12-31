@@ -92,7 +92,7 @@ Each asks for a prediction or a decision before it shows anything.
 | `docs/assets/deck/deck.js`, `deck.css` | The shared engine: slide view, page view (phones, and the layout with scripts off), saved progress with export, import and reset, the student's problem number, and `Deck.piece()`. Load it; do not copy it into a week. |
 | `slides/weekNN-pieces.js` | The week's pieces: the generators first, with no page access so Node can run them, then one `Deck.piece("weekNN-lK-name", init)` per piece. |
 | `checks/weekNN_pieces_ref.py`, `checks/dump_pieces.js` | The generators again in Python, and a script that prints the JavaScript's numbers for every problem number, so the check can compare the two. |
-| `checks/check_weekNN.py` | Also checks each piece's fixed numbers against the slide that states them, and all 10,000 problem numbers: equilibrium, the answer found a second way, one right answer, and every wrong answer a hint names kept clear of it. |
+| `checks/check_weekNN_pieces.py` | Checks each piece's fixed numbers against the slide that states them, and all 10,000 problem numbers: equilibrium, the answer found a second way, one right answer, and every wrong answer a hint names kept clear of it. `check_weekNN.py` runs it at its end, so one command checks the week (Week 2 keeps these checks inside `check_week02.py`). |
 | `checks/test_weekNN_pieces.py` | Playwright: desktop by keyboard only, a phone by touch in both orientations, scripts off, and offline. |
 
 A deck with pieces loads the engine in place of its inline script: copy the
@@ -137,3 +137,13 @@ about 570 lines, is the same length in either language. The pieces do
 arithmetic, so Python adds nothing a student sees, and the checks stay in
 Python. Use Pyodide only for a piece that needs NumPy or SciPy in the page,
 and load it when the student opens that piece.
+
+## Demonstration clips
+
+A clip goes on the page that teaches its idea, after a question the student
+answers before playing it, as on the [Lab 2 page](docs/weeks/week-02/lab-2.md).
+Put the YouTube player (the `youtube-nocookie.com` address, `loading="lazy"`)
+inside a closed `<details class="demo-video" markdown>` block, so nothing loads
+from YouTube until the student opens it, with a line under the player that
+says anything unusual about the clip and links it on YouTube. The answer
+follows in a `??? note "Answer"` block.

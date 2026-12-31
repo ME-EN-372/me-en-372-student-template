@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L35 pre-class: preparing for the teardown showcase</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+<style>
+:root{
+  --ink:#14203f; --paper:#fff; --muted:#687187; --rule:#d8dde8;
+  --blue:#166487; --amber:#b84f32; --violet:#7252a6; --green:#24784c;
+  --pale-blue:#edf7fb; --pale-amber:#fff4ee; --pale-violet:#f5f1fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0f1a;
+  font-family:"Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 48px 40px;background:#fff}
+.slide.on{display:flex}
+h1{font-size:45px;line-height:1.12;letter-spacing:-.012em;max-width:1110px}
+h2{font-size:27px;line-height:1.18;letter-spacing:-.004em;color:#000;
+  margin-bottom:16px;max-width:1180px}
+h3{font-size:20px;line-height:1.2;margin-bottom:7px}
+p,li{font-size:20px;line-height:1.38}
+.sub{font-size:22px;color:var(--muted);line-height:1.4;margin-top:15px;max-width:1080px}
+.body{flex:1;display:flex;gap:25px;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col.wide{flex:1.25}.col.narrow{flex:0 0 440px}
+.media{width:100%;height:100%;object-fit:contain;min-height:0}
+.media-card{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);border-radius:13px;background:#fbfcfe;overflow:hidden;padding:8px}
+.media-card.plain{background:#fff;border:none;padding:0}
+.media-card.dark{background:#121827;padding:0;border-color:#121827}
+video.media{max-width:100%;max-height:100%}
+.caption,.credit{font-size:14px;color:var(--muted);line-height:1.3}
+.credit a{color:inherit}
+.card{border:2px solid var(--rule);border-radius:12px;padding:13px 16px;background:#fbfcfe}
+.card.blue{border-color:var(--blue);background:var(--pale-blue)}
+.card.amber{border-color:var(--amber);background:var(--pale-amber)}
+.card.violet{border-color:var(--violet);background:var(--pale-violet)}
+.card.green{border-color:var(--green);background:#eff9f3}
+.card p,.card li{font-size:18px}
+.tag{display:inline-block;align-self:flex-start;color:#fff;border-radius:999px;padding:3px 9px;font-size:14px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}
+.tag.violet{background:var(--violet)}.tag.green{background:var(--green)}
+.eq{font-size:24px;line-height:1.5}
+.eq.big{font-size:30px}.eq.small{font-size:20px}
+.katex{font-size:1.08em}
+.build{position:relative;width:100%;height:100%}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.build img.frag{transform:none}
+.card>img.media{flex:1;min-height:0;margin:6px 0}
+.card>.build{flex:1;min-height:0;margin:6px 0}
+.gloss{font-size:16px;line-height:1.4;color:#333;border-top:1px solid var(--rule);padding-top:6px}
+.gloss .katex{font-size:1em}
+.eqblock{display:flex;flex-direction:column;gap:2px}
+.eqblock .lead{font-size:17px;color:#333}
+.eqblock .eq{font-size:22px}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+.eqblock .gloss{font-size:15px;border-top:none;padding-top:0}
+.q{border-left:6px solid #c98f00;background:#fff8e1;padding:9px 14px;border-radius:0 10px 10px 0}
+.q p{font-size:19px;color:#000}
+.a{border-left:6px solid var(--green);background:#eff9f3;padding:9px 14px;border-radius:0 10px 10px 0}
+.a p{font-size:18px}
+.step{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:start}
+.step .n{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
+.step .why{font-size:15px;color:var(--muted);margin-top:2px}
+.frag{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.frag.shown{opacity:1;transform:none}
+.callout{border-left:7px solid var(--violet);background:var(--pale-violet);
+  padding:13px 17px;border-radius:0 10px 10px 0}
+.callout p{font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-size:16px}td:first-child{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:2px solid var(--rule);border-radius:12px;padding:13px;text-align:center;background:#fff}
+.metric strong{display:block;font-size:28px;color:var(--violet);margin-bottom:3px}
+.metric span{font-size:15px;color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+  margin-top:23px;max-width:760px}
+.jump button{font:inherit;font-size:15px;text-align:left;padding:7px 11px;border-radius:8px;
+  border:1.5px solid var(--rule);background:#f4f6fa;color:#000;cursor:pointer}
+.jump button:hover{background:#e6ebf4;border-color:#91a5de}
+.title-slide{justify-content:center;background:#fff;color:#000}
+.title-slide h1{color:#000}.title-slide .sub{color:#333}
+.title-visual{position:absolute;right:42px;bottom:80px;width:390px;height:180px;opacity:.55}
+.nav{position:absolute;right:30px;bottom:10px;display:flex;gap:2px;align-items:center}
+.nav .num{font-size:13px;color:#a9b0bf;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.nav button{font:inherit;font-size:22px;line-height:1;color:#c2c8d4;background:none;
+  border:none;padding:0 8px;cursor:pointer}
+.nav button:hover{color:var(--ink)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);width:0;transition:width .18s}
+#blank{position:fixed;inset:0;background:#000;display:none;z-index:99}#blank.on{display:block}
+.compare{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:12px;flex:1}
+.plus{font-size:40px;text-align:center;color:var(--muted);font-weight:300}
+.mini{font-size:16px;color:var(--muted);line-height:1.32}
+.reading{font-size:17px;line-height:1.32}.reading a{color:var(--blue)}
+svg{display:block}
+</style>
+<style>
+/* Links take the color of the text around them; .reading keeps its blue. */
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide" data-menu="Title and menu">
+  <h1>Reading a torn-down product: follow the load to the element that gives up first</h1>
+  <p class="sub">ME EN 372, Lecture 35, pre-class presentation</p>
+  <div class="jump" id="jumpmenu"></div>
+  <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
+    <g fill="none" stroke="#14203f" stroke-width="5">
+      <circle cx="120" cy="92" r="62"/><circle cx="120" cy="92" r="16"/>
+    </g>
+    <g stroke="#14203f" stroke-width="12" stroke-linecap="butt">
+      <path d="M120 20 V34"/><path d="M120 150 V164"/><path d="M48 92 H62"/><path d="M178 92 H192"/>
+      <path d="M69 41 L79 51"/><path d="M161 133 L171 143"/><path d="M69 143 L79 133"/><path d="M161 51 L171 41"/>
+    </g>
+    <g fill="none" stroke="#166487" stroke-width="5">
+      <circle cx="292" cy="92" r="52"/><circle cx="292" cy="92" r="24"/>
+    </g>
+    <g fill="#166487"><circle cx="292" cy="54" r="9"/><circle cx="330" cy="92" r="9"/><circle cx="292" cy="130" r="9"/><circle cx="254" cy="92" r="9"/></g>
+  </svg>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-menu="The question">
+  <h2>Q: This electric knife is open on the bench. Which element would you point at first?</h2>
+  <div class="body" style="flex-direction:column;gap:10px">
+    <div class="media-card plain" style="flex:1"><div class="build">
+      <img src="../../../assets/figures/l35-deck-carving-knife-photo.jpg" alt="An electric carving knife with its case opened: blade holder on the left, gears in the middle, then the fan, the motor and the switch">
+      <img class="frag" data-step="1" src="../../../assets/figures/l35-deck-carving-knife-gears.jpg" alt="The same knife with the gears between the motor and the blades circled">
+    </div></div>
+    <p class="credit">Photo: Raimond Spekking, <a href="https://commons.wikimedia.org/wiki/File:Krups_Type_378_C_-_case_opened-0052.jpg">Krups Type 378 C, case opened</a>, CC BY-SA 4.0, Wikimedia Commons; circle added.</p>
+    <div style="display:flex;gap:14px">
+      <div class="q" style="flex:1"><p><b>Q:</b> The switch, the motor, the blade holder or the gears: which one carries the load that matters? Pick before advancing.</p></div>
+      <div class="frag a" data-step="1" style="flex:1.35"><p>The gears. They trade the motor's speed for force at the blades, and their teeth carry that force in bending on every stroke. One element, named, shown and explained, says more than a tour of every screw.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-menu="The idea: follow the load path">
+  <h2>Reading a product means following its load path and naming how each element would fail</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l35-deck-shredder-gears.png"
+        alt="CAD model of a paper shredder's last gear stage: a 15-tooth pinion on a short shaft meshing with a 60-tooth gear on the cutter shaft"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p><b>1. Follow the load path:</b> motor, gear stages, shafts, bearings, frame.</p>
+        <p><b>2. Name each failure mode:</b> a tooth cracks at its root, a shaft at a notch, a bearing's races pit.</p>
+        <p><b>3. Rank by peak stress or life,</b> not by load.</p></div>
+      <div class="q"><p><b>Q:</b> Why say "the failure mode we predict" rather than "the failure"?</p></div>
+      <div class="frag a" data-step="1"><p>Most of these products never failed. What a team has is a prediction of where and how the part would give up, and a number that backs it.</p></div>
+      <p class="mini">What the showcase asks of each team is in the <a href="../../../project/index.html">project brief</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-menu="One part, shown well">
+  <h2>Q: A good teardown talk repeats three moves for each part. What are they?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#d5dbe5;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: engineerguy, <a href="https://youtu.be/jiejNAUwcQ8?t=22">LCD Monitor Teardown</a>, 0:22 to 0:58.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Watch the presenter take the monitor apart. What happens to each layer before the next one comes out?</p></div>
+      <div class="frag a" data-step="1"><p>The presenter names it ("a diffuser film"), shows it to the camera, and says what it does ("it helps eliminate the dot pattern from the light"), then moves on to the next layer.</p></div>
+      <div class="frag card amber" data-step="2"><p>An engineering reading adds what this clip has no need for: the load path, the failure mode you predict, and one number.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-menu="Element bingo">
+  <h2>For every product you see, name an element, spot a stress raiser and guess a failure mode</h2>
+  <div class="body" style="flex-direction:column;gap:12px">
+    <div class="media-card plain" style="flex:1"><img class="media" src="../../../assets/figures/l35-deck-bingo.png"
+      alt="An element-bingo card with three columns: name the element, spot the stress raiser, guess the failure mode, each with four example squares and the lecture that covered it"></div>
+    <p class="credit">Course figure.</p>
+    <div style="display:flex;gap:14px">
+      <div class="card" style="flex:1.3"><p>Each column is one step of reading a product. Filling one square in each column for another team's product is practice for reading your own. Keep the sheet: at Lab 14 the class sets these guesses beside what each team's hand calculations and finite element analysis found.</p></div>
+      <div class="q" style="flex:0.8"><p><b>Q:</b> A team holds up a bolted bracket. Which squares can it fill?</p></div>
+      <div class="frag a" data-step="1" style="flex:1"><p>One in each column: the bolt is a threaded fastener, its first engaged thread is a stress raiser, and loosening is a failure mode.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-menu="Practice: name the element">
+  <h2>Practice at your desk: name the element at A, and say where a tooth at B would crack</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l35-deck-gearbox-elements-step1.png" alt="A gearbox output shaft in section: a spur gear keyed to the shaft between two ball bearings in a housing, with parts lettered A to D, and two gear teeth seen along the shaft">
+        <img class="frag" data-step="1" src="../../../assets/figures/l35-deck-gearbox-elements-step2.png" alt="A, the right-hand ball bearing, outlined">
+        <img class="frag" data-step="3" src="../../../assets/figures/l35-deck-gearbox-elements-step3.png" alt="B, the gear teeth: the root fillet on the loaded side is circled, with a crack starting there">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> What is A there to do?</p></div>
+      <div class="frag a" data-step="1"><p>A is a ball bearing. It carries load between the turning shaft and the stationary housing with very little friction, and it locates the shaft.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/384[data-uuid-fabc2997fd18481390a931d5e250933d]!/4">Shigley Section 11-1, p. 591</a></p></div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> The load \(W\) pushes on a tooth at B. Where does a crack start?</p></div>
+      <div class="frag a" data-step="3"><p>At the root fillet on the loaded side. The tooth bends like a short cantilever, so the bending stress is largest at its root, and the fillet concentrates it there.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/484[data-uuid-b979f3e631bf4c8e985301754e894ea3]!/4">Shigley Section 14-1, p. 758</a>, the Lewis bending equation</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-menu="Practice: stress raisers">
+  <h2>Practice at your desk: spot the stress raisers at C and D</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l35-deck-gearbox-raisers-step1.png" alt="The same gearbox output shaft, parts lettered A to D">
+        <img class="frag" data-step="1" src="../../../assets/figures/l35-deck-gearbox-raisers-step2.png" alt="C, the interface between the bearing's outer ring and the housing bore, highlighted">
+        <img class="frag" data-step="3" src="../../../assets/figures/l35-deck-gearbox-raisers-step3.png" alt="D, the end of the keyseat under the gear hub, circled">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The bearing's outer ring at C has no fastener or retaining ring. What holds it in the housing?</p></div>
+      <div class="frag a" data-step="1"><p>Interference. The ring is slightly larger than the bore it is pressed into, so it is a press fit, held by the pressure at the interface.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4">Shigley Section 3-16, p. 144</a></p></div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> Why is the keyseat at D worth pointing at?</p></div>
+      <div class="frag a" data-step="3"><p>Its sharp corner is a severe stress concentration, and in fatigue it often governs the whole shaft.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Shigley Section 6-10, p. 332</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Section 7-7, p. 412</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-menu="Which notch is worst">
+  <h2>A retaining-ring groove raises the stress most, almost twice as much as a sharp shoulder</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l35-deck-notches-step1.png" alt="Shigley Table 7-1 bending factors as bars: a well-rounded shoulder fillet, r/d = 0.1, K_t = 1.7; a sharp shoulder fillet, r/d = 0.02, K_t = 2.7; at a nominal 60 MPa, peaks of 102 and 162 MPa">
+        <img class="frag" data-step="1" src="../../../assets/figures/l35-deck-notches-step2.png" alt="Two keyseats added: sled-runner K_t = 1.7, 102 MPa; end-mill, r/d = 0.02, K_t = 2.14, 128 MPa">
+        <img class="frag" data-step="2" src="../../../assets/figures/l35-deck-notches-step3.png" alt="The retaining-ring groove added: K_t = 5.0, a peak of 300 MPa, the longest bar by far">
+      </div></div>
+      <p class="credit">Course figure, from the first-iteration factors of Shigley Table 7-1.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>\(K_t\): the stress-concentration factor, so the peak stress at the notch is \(\sigma_{\max} = K_t\sigma_0\), with \(\sigma_0\) the nominal bending stress. \(r\): the fillet radius; \(d\): the smaller diameter. These are first-iteration values, used before the real dimensions are known.</p>
+        <p class="src">Table 7-1 in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a></p></div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> The same 60 MPa nominal bending stress reaches a retaining-ring groove and an end-mill keyseat. Which one has the higher peak stress?</p></div>
+      <div class="frag a" data-step="3"><p>The groove: \(5.0 \times 60 = 300\) MPa against \(2.14 \times 60 = 128\) MPa at the keyseat. A sharp shoulder fillet, at \(2.7 \times 60 = 162\) MPa, comes second. The groove's small radius lowers its notch sensitivity, so its fatigue stress-concentration factor is less than 5.0 (Section 6-10), but in a torn-down shaft it is still the first place to look.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="The shredder shaft: work it">
+  <h2>Q: On this shredder's pinion shaft, which notch cracks first, the shoulder or the ring groove?</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l35-deck-pinion-shaft.png"
+        alt="CAD model of the pinion shaft between ball bearings A and B; the pinion sits near bearing A, located by a shoulder on one side and a retaining ring in a groove on the other"></div>
+      <p class="credit">CAD model and render: course figure, make_cad_figures.py.</p>
+      <div class="card"><p>Bearings at \(x = 0\) and \(40\) mm. The gear force \(W = 454.0\) N acts at the pinion's center, \(x = 11\) mm. Shoulder at \(x = 6\) mm on the 10 mm shaft, \(K_t = 1.7\). Ring groove at \(x = 17\) mm, root diameter 9.6 mm, \(K_t = 5.0\).</p></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> The groove has the larger \(K_t\). Is that enough to name it, or does the moment matter too?</p></div>
+      <div class="frag a" data-step="1"><p>Both matter. \(R_A = 329.19\) N and \(R_B = 124.86\) N, so \(M = 1975\) N mm at the shoulder and \(2872\) N mm at the groove.</p></div>
+      <div class="frag a" data-step="2"><p>With \(\sigma_0 = 32M/\pi d^3\): \(20.12\) MPa at the shoulder and \(33.06\) MPa at the groove. Peaks: \(1.7 \times 20.12 = 34.2\) MPa and \(5.0 \times 33.06 = 165\) MPa. The groove wins by a factor of 4.8.</p>
+        <p class="src">Worked in full as Example 2 on the L35 page; Table 7-1 in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Shigley Section 7-4, p. 392</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-menu="Where a bolt breaks">
+  <h2>Most bolts that break in fatigue break in the first thread engaged at the nut face</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l35-deck-bolt-step1.png" alt="A bolt through two clamped plates with a nut: 15 percent of fatigue failures under the head, 20 percent at the end of the thread, 65 percent in the thread at the nut face">
+        <img class="frag" data-step="2" src="../../../assets/figures/l35-deck-bolt-step2.png" alt="The same bolt with arrows: the bolt is in tension and stretches, the nut is in compression and shortens">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Where bolts break in fatigue: about 15 percent under the head, 20 percent at the end of the thread, and 65 percent in the thread at the nut face.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Shigley Section 8-11, p. 468</a></p></div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> Why does the first engaged thread carry the most load, instead of every thread in the nut taking an equal share?</p></div>
+      <div class="frag a" data-step="2"><p>The bolt is in tension and stretches; the nut is in compression and shortens. The threads nearest the nut face take up that mismatch first, so they carry the largest share, and every thread root is a notch. In a torn-down product, check that thread first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-menu="How a ball bearing wears out">
+  <h2>A clean, well-lubricated ball bearing still wears out, by fatigue of its races</h2>
+  <div class="body">
+    <div class="col wide">
+      <div class="media-card plain"><div class="build">
+        <img src="../../../assets/figures/l35-deck-bearing-step1.png" alt="Left: a ball bearing seen along its axis under a downward load F, with a spall on the inner race in the load zone. Right: load against life on log scales, a straight line through F1, L1">
+        <img class="frag" data-step="2" src="../../../assets/figures/l35-deck-bearing-step2.png" alt="The same plot: at twice the load, the life is one eighth of L1">
+      </div></div>
+      <p class="credit">Course figure.</p>
+    </div>
+    <div class="col narrow">
+      <div class="card"><p>Every ball that rolls past a point cycles the contact stress in the rings and the balls. In a clean, lubricated bearing, fatigue is the only way it fails: after enough cycles, a fatigue crack starts under the surface and a flake of the race spalls out.</p>
+        <div class="eq small">\(F L^{1/3} = \text{constant}\)</div>
+        <p class="gloss">\(F\): the bearing load (on this slide, not a face width). \(L\): the life, in revolutions. The exponent is \(1/3\) for ball bearings and \(3/10\) for roller bearings.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4">Shigley Section 11-2, p. 593</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4">Section 11-3, p. 594</a></p></div>
+      <div class="frag q" data-step="1"><p><b>Q:</b> A belt is tightened so its pulley's ball bearing carries 25 percent more load. What fraction of its life is left?</p></div>
+      <div class="frag a" data-step="2"><p>\(L_2/L_1 = (F_1/F_2)^3 = (1/1.25)^3 = 0.51\), about half. Doubling the load leaves one eighth.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-menu="Shigley reading">
+  <h2>Shigley's sections on each element say how it fails and which number to check</h2>
+  <div class="body">
+    <div class="col">
+      <div class="card blue reading"><b>Required: the elements and their stress raisers</b><br>
+        Press fits: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/152[data-uuid-7c02016449ee4cf298dc0dfda0d0c4bb]!/4">Section 3-16, p. 144</a>.
+        Notch sensitivity: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/254[data-uuid-8ce6afad177b482199b0a720276d73e1]!/4">Section 6-10, p. 332</a>.
+        Keys, retaining rings and set screws: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Section 7-7, p. 412</a>.
+        Bearing types: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/384[data-uuid-fabc2997fd18481390a931d5e250933d]!/4">Section 11-1, p. 591</a>.
+        Gear teeth: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/484[data-uuid-b979f3e631bf4c8e985301754e894ea3]!/4">Section 14-1, p. 758</a>, the Lewis bending equation.</div>
+      <div class="card violet reading"><b>For slides 8 to 11</b><br>
+        Notch factors: Table 7-1 in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/286[data-uuid-efe1f0910b4d4bef8ff2a750e3871c03]!/4">Section 7-4, p. 392</a>.
+        Bolt failures: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/320[data-uuid-4a3d91db8c98488b8233697eb638e31c]!/4">Section 8-11, p. 468</a>.
+        Bearing life: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/386[data-uuid-e6b8467517a0491c811495e384306404]!/4">Section 11-2, p. 593</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/388[data-uuid-7456b326324741b59c8504900398ab26]!/4">Section 11-3, p. 594</a>.</div>
+      <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide title-slide" data-menu="Summary">
+  <h1>Follow the load path, name each element's failure mode, and rank the candidates by peak stress</h1>
+  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
+    <div class="card blue" style="flex:1">
+      <div class="eq">\(\sigma = \dfrac{K_v W^t}{F m Y}\)</div>
+      <p class="mini">Lewis: the bending stress at a gear tooth's root. \(W^t\): transmitted load. \(F\): face width. \(m\): module. \(Y\): form factor. \(K_v\): velocity factor.</p>
+    </div>
+    <div class="card violet" style="flex:1">
+      <div class="eq">\(\sigma_{\max} = K_t\,\sigma_0\)</div>
+      <p class="mini">The peak at a notch: the nominal stress at the root diameter times \(K_t\). A ring groove's 5.0 usually beats a larger moment elsewhere.</p>
+    </div>
+    <div class="card green" style="flex:1">
+      <div class="eq">\(F L^{1/3} = \text{constant}\)</div>
+      <p class="mini">Ball-bearing life against the bearing load \(F\) (here not a face width): 25 percent more load leaves about half the life.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px">Every number needs a source: measured on the part, read from a named table, or assumed and said to be. What the showcase asks of each team is in the <a href="../../../project/index.html">project brief</a>.</p>
+</section>
+
+<div id="prog"></div>
+</div>
+<div id="blank"></div>
+
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
+addEventListener("resize",fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var si=0,fi=0;
+// Each click reveals one step. Elements that share a data-step value (a build
+// frame and the card that explains it) reveal together; without data-step,
+// fragments reveal one at a time in page order.
+function steps(n){
+  var fs=[].slice.call(slides[n].querySelectorAll(".frag"));
+  if(!fs.some(function(f){return f.hasAttribute("data-step");}))return fs.map(function(f){return [f];});
+  var keys=[],groups={};
+  fs.forEach(function(f){var k=parseInt(f.getAttribute("data-step"),10);
+    if(!groups[k]){groups[k]=[];keys.push(k);}groups[k].push(f);});
+  keys.sort(function(a,b){return a-b;});
+  return keys.map(function(k){return groups[k];});
+}
+function manageVideos(){
+  // A video plays from its data-start time once it is on screen: on entering
+  // the slide, or, inside a fragment, on the click that reveals it.
+  document.querySelectorAll("video").forEach(function(v){
+    var frag=v.closest(".frag");
+    var visible=v.closest(".slide").classList.contains("on")&&(!frag||frag.classList.contains("shown"));
+    if(!visible){v.pause();v.removeAttribute("data-started");return;}
+    if(v.hasAttribute("data-end")&&!v.hasAttribute("data-end-bound")){
+      v.setAttribute("data-end-bound","1");
+      v.addEventListener("timeupdate",function(){if(v.currentTime>=parseFloat(v.getAttribute("data-end")))v.pause();});
+    }
+    if(v.hasAttribute("data-autoplay")&&!v.hasAttribute("data-started")){
+      v.setAttribute("data-started","1");
+      v.currentTime=parseFloat(v.getAttribute("data-start")||"0");
+      var request=v.play();
+      if(request!==undefined)request.catch(function(){/* Controls remain available when autoplay is blocked. */});
+    }
+  });
+}
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("on",i===si);});
+  steps(si).forEach(function(g,i){g.forEach(function(f){f.classList.toggle("shown",i<fi);});});
+  var done=si+(steps(si).length?fi/steps(si).length:1);
+  document.getElementById("prog").style.width=(100*done/slides.length)+"%";
+  manageVideos();
+}
+function writeHash(){try{history.replaceState(null,"","#"+(si+1)+(fi?"."+fi:""));}catch(e){}}
+function next(){if(fi<steps(si).length){fi++;}else if(si<slides.length-1){si++;fi=0;}render();writeHash();}
+function prev(){if(fi>0){fi--;}else if(si>0){si--;fi=steps(si).length;}render();writeHash();}
+function go(n){si=Math.max(0,Math.min(slides.length-1,n));fi=0;render();writeHash();}
+function readHash(){var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash||"");if(!m)return false;
+  si=Math.max(0,Math.min(slides.length-1,parseInt(m[1],10)-1));
+  fi=m[2]?Math.min(parseInt(m[2],10),steps(si).length):0;return true;}
+
+addEventListener("keydown",function(e){
+  if(e.target&&/^(VIDEO|BUTTON|A)$/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;
+  var k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();next();}
+  else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();prev();}
+  else if(k==="ArrowDown"){e.preventDefault();go(si+1);}
+  else if(k==="ArrowUp"){e.preventDefault();go(si-1);}
+  else if(k==="Home"){go(0);}else if(k==="End"){go(slides.length-1);}
+  else if(k==="m"||k==="M"){go(0);}
+  else if(k==="a"||k==="A"){fi=steps(si).length;render();writeHash();}
+  else if(k==="b"||k==="B"){document.getElementById("blank").classList.toggle("on");}
+  else if(k==="f"||k==="F"){if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}
+});
+document.getElementById("blank").addEventListener("click",function(){this.classList.remove("on");});
+
+var jm=document.getElementById("jumpmenu");
+slides.forEach(function(slide,i){if(i===0)return;var b=document.createElement("button");
+  b.textContent=i+". "+slide.getAttribute("data-menu");b.addEventListener("click",function(){go(i);});jm.appendChild(b);});
+
+slides.forEach(function(slide,i){
+  if(slide.classList.contains("title-slide"))return;
+  var nav=document.createElement("div");nav.className="nav";
+  var back=document.createElement("button");back.textContent="\u2039";back.setAttribute("aria-label","Previous");back.addEventListener("click",prev);
+  var forward=document.createElement("button");forward.textContent="\u203a";forward.setAttribute("aria-label","Next");forward.addEventListener("click",next);
+  // The slide number sits between the arrows, small and gray, without the
+  // click step (the address bar carries 4.1; the reader only needs 4).
+  var num=document.createElement("span");num.className="num";num.textContent=String(i+1);
+  nav.appendChild(back);nav.appendChild(num);nav.appendChild(forward);slide.appendChild(nav);
+});
+
+// Links open in a new tab, so following one never loses the place in the deck.
+document.querySelectorAll("a[href]").forEach(function(a){a.target="_blank";a.rel="noopener";});
+readHash();render();
+addEventListener("hashchange",function(){if(readHash())render();});
+})();
+</script>
+</body>
+</html>
