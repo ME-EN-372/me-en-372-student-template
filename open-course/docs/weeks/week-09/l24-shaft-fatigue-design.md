@@ -56,8 +56,10 @@ $$
 
 Here $M_a$ and $M_m$ are the alternating and midrange bending moments and
 $T_a$ and $T_m$ the alternating and midrange torques at the feature, in
-N mm; $K_f$ and $K_{fs}$ are its fatigue stress-concentration factors; $S_e$
-and $S_{ut}$ are in MPa, so $d$ comes out in mm. The size factor for a
+N mm; $K_f$ and $K_{fs}$ are its fatigue stress-concentration factors;
+$n_f$ is the fatigue factor of safety, and $n_d$ the design factor, the
+value of $n_f$ the shaft is sized to reach; $S_e$ and $S_{ut}$ are in MPa,
+so $d$ comes out in mm. The size factor for a
 rotating round shaft is $k_b = (d/7.62)^{-0.107}$ for
 $2.79 \le d \le 51$ mm ([§6-9, p. 321][S6-9]); a shaft that does not rotate
 uses $d_e = 0.370d$ in place of $d$.
@@ -138,7 +140,8 @@ direction while it turns, and a steady torque $T = 300$ N m from the drive.
 Take the first-pass $K_f = 2.14$ and $K_{fs} = 3.0$ (Table 7-1 in [§7-4][S7-4], p. 398,
 $q = 1$). The shaft is machined from AISI 1040 cold-drawn steel,
 $S_{ut} = 590$ MPa and $S_y = 490$ MPa ([Table A-20, p. 1074][TA-20]), and
-must have $n_f = 2.0$ at 50 percent reliability. The bar stock comes in 40,
+must have $n_f \ge 2.0$ at 50 percent reliability, a design factor
+$n_d = 2.0$. The bar stock comes in 40,
 42, 45, 48 and 50 mm diameters.
 
 **Find.** The diameter at the keyseat, as one of the stock sizes.
@@ -206,7 +209,7 @@ settle so fast?
 |---|---|---|---|
 | Resultant moment | $M = \sqrt{M_{xy}^2 + M_{xz}^2}$ | the moment at a section with loads in two planes | round shaft |
 | Distortion-energy Goodman check | $\dfrac{1}{n_f} = \dfrac{16}{\pi d^3}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}$ | $n_f$ at each feature | solid round shaft, no axial load, in phase |
-| Diameter for a factor of safety | $d = \left(\dfrac{16 n_d}{\pi}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}\right)^{1/3}$ | sizing a shaft | same; iterate on $k_b$ |
+| Diameter for a design factor | $d = \left(\dfrac{16 n_d}{\pi}\left\{\dfrac{\left[4(K_f M_a)^2 + 3(K_{fs} T_a)^2\right]^{1/2}}{S_e} + \dfrac{\left[4(K_f M_m)^2 + 3(K_{fs} T_m)^2\right]^{1/2}}{S_{ut}}\right\}\right)^{1/3}$ | sizing a shaft | same; iterate on $k_b$ |
 | Fatigue stress-concentration factors | $K_f = 1 + q(K_t - 1)$, $K_{fs} = 1 + q_s(K_{ts} - 1)$ | each feature | $q = 1$ for a first pass |
 | Size factor | $k_b = (d/7.62)^{-0.107}$ | $S_e$ at diameter $d$ in mm | rotating, $2.79 \le d \le 51$ mm |
 
