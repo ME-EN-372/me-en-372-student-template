@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" font-family="sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" font-family="sans-serif" font-size="13">
   <title>Ruler buckling lab: physical setup for each end condition</title>
   <desc>Schematic of how to physically realize each of the four Euler end conditions using a 12-inch metal ruler, a desk surface, hand grip and binder/C-clamp boundary fixtures.</desc>
 
@@ -71,9 +71,8 @@
     <line x1="60" y1="0" x2="60" y2="16" stroke="#c0392b" stroke-width="3" marker-end="url(#arrRB)"/>
     <text x="70" y="8" font-size="11" fill="#c0392b">P</text>
     <text x="60" y="235" text-anchor="middle" font-size="11" fill="#444">C-clamp bottom only;</text>
-    <text x="60" y="250" text-anchor="middle" font-size="11" fill="#444">top free (press straight down)</text>
+    <text x="60" y="250" text-anchor="middle" font-size="11" fill="#444">top free (push down)</text>
     <text x="60" y="265" text-anchor="middle" font-size="11" fill="#444">C = 1/4</text>
   </g>
 
-  <text x="20" y="305" font-size="12" fill="#444">Apply axial load very slowly. The critical load P_cr is the load at which lateral deflection of the ruler grows rapidly and is no longer recovered when you back off slightly.</text>
 </svg>

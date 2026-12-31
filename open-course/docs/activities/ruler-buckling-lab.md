@@ -62,9 +62,9 @@ Work these before class, in your notes or in your head. Nothing is handed in and
 
 **P-2.** For a standard 12-inch steel ruler approximately 1.0 inch wide and 0.030 inch thick, compute $I$ for buckling about the **thin axis** (the axis that lets the ruler bend most easily, across its thickness $h$). Take $E = 30 \times 10^6$ psi.
 
-**P-3.** Using your $I$ from P-2, compute the theoretical $P_{cr}$ for each of the four end conditions using the **per-test unsupported length** $l$ from the Section 4 table (12.0, 10.0, 11.0, 11.0 in for pinned-pinned, fixed-fixed, fixed-pinned, fixed-free respectively). Convert to lb-force. (For the nominal ruler your four numbers should span roughly 1.4 lbf for fixed-free up to about 27 lbf for fixed-fixed, and the spread between them is the point of the lab.)
+**P-3. Committed prediction (do not revise later):** Using your $I$ from P-2, compute the theoretical $P_{cr}$ for each of the four end conditions using the **per-test unsupported length** $l$ from the Section 4 table (12.0, 10.0, 11.0, 11.0 in for pinned-pinned, fixed-fixed, fixed-pinned, fixed-free respectively). Convert to lb-force. (For the nominal ruler your four numbers should span roughly 1.4 lbf for fixed-free up to about 27 lbf for fixed-fixed, and the spread between them is the point of the lab.)
 
-**P-4.** Rank the four end conditions from highest $P_{cr}$ to lowest. Write your ranking explicitly: e.g., "fixed-fixed > fixed-pinned > pinned-pinned > fixed-free."
+**P-4. Committed prediction:** Rank the four end conditions from highest $P_{cr}$ to lowest. Write your ranking explicitly: e.g., "fixed-fixed > fixed-pinned > pinned-pinned > fixed-free."
 
 **P-5.** Real-world example: A vertical "Lally column" supporting a basement beam typically has a fixed plate at the bottom and is welded to a beam at the top, but with some rotational freedom. Which of the four end conditions best approximates this column? Justify in one sentence.
 

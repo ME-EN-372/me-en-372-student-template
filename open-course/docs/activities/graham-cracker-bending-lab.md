@@ -60,7 +60,7 @@ Work these before class, in your notes or in your head. Nothing is handed in and
 
 **P-4.** A graham cracker is about $h = 5$ mm thick and $b = 60$ mm wide. If you support it on pencils $l = 100$ mm apart and it breaks under a midspan force $F = 4$ N (the weight of about 400 g), what is the bending stress $\sigma = M/Z$ at the tensile face?
 
-**P-5.** Where do you predict a 3-pt cracker will break? Where do you predict a 4-pt cracker will break? Justify each in **one sentence** using your M-diagram from P-2 or P-3.
+**P-5. Committed prediction (do not revise later):** Where do you predict a 3-pt cracker will break? Where do you predict a 4-pt cracker will break? Justify each in **one sentence** using your M-diagram from P-2 or P-3.
 
 ---
 
@@ -180,7 +180,7 @@ Work as a group of three. Rotate roles every test so each student does **predict
 Each **group** commits one worksheet file, `scratch/graham-cracker-bending.md` in one member's repository, before the end of class:
 
 - All the blanks filled and all three sketches photographed in (data tables and class histogram).
-- Your P-2 and P-3 diagrams, photographed and committed to `scratch/predictions.md` in your repository before the first cracker breaks (individual).
+- Your P-2 and P-3 diagrams and your P-5 prediction, photographed and committed to `scratch/predictions.md` in your repository before the first cracker breaks (individual).
 
 Each **student** individually:
 

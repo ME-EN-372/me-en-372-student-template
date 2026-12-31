@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="sans-serif" font-size="13">
-  <title>Four standard Euler column end conditions and effective-length factors K</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" font-family="sans-serif" font-size="13">
+  <title>Four standard Euler column end conditions and their end-condition constants C</title>
   <desc>The four standard Euler buckling end conditions, drawn as schematic columns with their effective length factors K and ratios of critical buckling load Pcr relative to the pinned-pinned case.</desc>
 
   <text x="20" y="22" font-weight="bold" font-size="15" fill="#222">Euler Column End Conditions</text>
@@ -62,6 +62,6 @@
     <text x="10" y="298" text-anchor="middle" font-style="italic" fill="#c0392b">P_cr × 0.25</text>
   </g>
 
-  <text x="20" y="335" fill="#444" font-size="12">Critical load: P_cr = C π² E I / l².   Ratio is relative to pinned-pinned, at equal length.</text>
-  <text x="20" y="352" fill="#444" font-size="12">Dashed red = first buckling mode shape.</text>
+  <text x="20" y="385" fill="#444" font-size="12">Critical load: P_cr = C π² E I / l².   Ratio is relative to pinned-pinned, at equal length.</text>
+  <text x="20" y="402" fill="#444" font-size="12">Dashed red = first buckling mode shape.</text>
 </svg>

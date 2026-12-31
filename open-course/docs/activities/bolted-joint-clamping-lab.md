@@ -62,7 +62,7 @@ Work these before class, in your notes or in your head. Nothing is handed in and
 | Item | Qty | Notes |
 |---|---:|---|
 | Bolts: Grade 2, Grade 5, Grade 8 (3/8"-16, 2" long) with nuts | 3 | Head markings: none / 3 radial lines / 6 radial lines. |
-| Thread pitch gauge (or steel rule) | 1 | Verify 16 TPI. |
+| Thread pitch gauge (or steel rule) | 1 | Verify 16 threads per inch (TPI). |
 | Bolt grade identification chart (printed) | 1 | SAE J429 marking table. |
 | Calipers (shared, 1 per 2 teams) | n/a | Measure nominal d. |
 
@@ -162,7 +162,7 @@ Due: **end of class**.
 
 - **Class-pooled reveal recap:** prediction range vs. the six measured points; announce the closest team.
 - Why torque is a *proxy*: ~90% friction, ~10% stretch. A wrench measures the proxy, the joint cares about the stretch.
-- The scatter story: three "identical" dry tightenings did not repeat. This is why aerospace and structural practice uses turn-of-nut, DTI washers, or bolt-stretch measurement for critical joints.
+- The scatter story: three "identical" dry tightenings did not repeat. This is why aerospace and structural practice uses turn-of-nut tightening, direct-tension-indicating washers, or bolt-stretch measurement for critical joints.
 - Grade vs. K: bolt grade sets *capacity* (proof load); K sets the *conversion*. Students conflate these constantly.
 - Real failures: Hyatt Regency walkway (connection design) and wheel-separation incidents (preload loss) as motivation for Ch. 8's safety factors.
 
