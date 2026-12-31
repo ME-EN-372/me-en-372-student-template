@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Runtime test: Pyodide</title></head>
+<body>
+<p id="out">Loading.</p>
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script>
+(async function () {
+  var py = await loadPyodide();
+  // The check script's own Python copy of the arithmetic, unchanged.
+  var code = await (await fetch("/docs/weeks/week-02/checks/week02_pieces_ref.py")).text();
+  py.FS.writeFile("week02_pieces_ref.py", code);
+  var out = py.runPython("import week02_pieces_ref as ref\ns = ref.shaft(1234)\nf\"R_A = {s['RA']:.3f} kN, largest M = {s['Mmax']:.1f} N m\"");
+  document.getElementById("out").textContent = out;
+  window.__ready = performance.now();
+})();
+</script>
+</body></html>

@@ -76,7 +76,7 @@ effective length.
   cylinder rod, which of today's *K* values does each most resemble?
 - For the quantitative follow-on with all four Euler end conditions at desk
   scale, point students to the sibling activity
-  [Ruler Column Buckling](/ruler-buckling/).
+  <a href="/ruler-buckling/">Ruler Column Buckling</a>.
 
 ## Cross-references
 
