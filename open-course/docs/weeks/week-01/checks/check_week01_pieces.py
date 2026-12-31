@@ -21,7 +21,7 @@ import week01_pieces_ref as ref
 WEEK = Path(__file__).resolve().parents[1]
 DECK = "slides/l2-stress-review-pre-class.html"
 PIECES = "slides/week01-pieces.js"
-TOL = 0.01          # Deck.classify's default tolerance, used by both pieces' checks
+TOL = 0.01          # Deck.classify's default tolerance
 
 
 def rel(a, b):
@@ -61,6 +61,24 @@ def run(check, second):
     second("Can piece: only one slider position carries the largest compression",
            sum(1 for v in s.values() if v["s"] <= -1 + 1e-12), 1.0)
     second("Can piece: one right choice out of three", sum(1 for c in ("axis", "around", "diagonal") if c == "diagonal"), 1.0)
+    # Bolt: the one candidate element that has the preload's normal stress,
+    # the torque's shear, and moment equilibrium; and no value on the piece,
+    # since the slide's own question asks for the values.
+    b = {"sx": 30000 / (math.pi * 12 ** 2 / 4), "txy": 16 * 35000 / (math.pi * 12 ** 3)}
+    check("Bolt piece: sigma_x = F/A, as the slide works it (MPa)", DECK,
+          r"\dfrac{30\,000}{113.1} = 265\ \text{MPa}", 265, b["sx"], 0)
+    check("Bolt piece: tau_xy = 16T/(pi d^3), as the slide works it (MPa)", DECK,
+          r"\dfrac{16(35\,000)}{\pi (12)^3} = 103\ \text{MPa}", 103, b["txy"], 0)
+    second("Bolt piece: tau_xy from Tr/J (MPa)", 35000 * 6 / (math.pi * 12 ** 4 / 32), b["txy"], 1e-9)
+    src = (WEEK / PIECES).read_text(encoding="utf-8")
+    src = src[src.index('Deck.piece("week01-l2-bolt"'):]
+    second("Bolt piece: stress values it shows (the slide's question asks for them)",
+           sum(src.count(w) for w in ("MPa", "265", "103", "fmt(")), 0)
+    cand = {"A": (1, 0, 0), "B": (0, 1, 1), "C": (1, 1, 1), "D": (1, 1, 0)}
+    check("Bolt piece: the candidates as the piece draws them", PIECES,
+          "var CAND = { A: [1, 0, 0], B: [0, 1, 1], C: [1, 1, 1], D: [1, 1, 0] };", 4, len(cand), 0)
+    sound = [k for k, (sx, shx, shy) in cand.items() if sx == (b["sx"] > 0) and shx == (b["txy"] > 0) and shx == shy]
+    second("Bolt piece: exactly one candidate is right, and it is C", float(sound == ["C"]), 1.0)
 
     # ------------------------------------------------ every problem number
     bad, most_tries = 0, 0

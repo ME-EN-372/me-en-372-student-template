@@ -366,4 +366,61 @@ Deck.piece("week01-l2-can", function (api) {
   unlock(); update();
 });
 
+/* The bolt shank: pick the element that shows what acts at its surface.
+   Four candidates; the right one carries the preload's normal stress on
+   the x faces and the torque's shear on all four edges. The piece names
+   the stresses but never sizes them: the slide's own question asks for
+   their values, and its answer step shows them. */
+Deck.piece("week01-l2-bolt", function (api) {
+  var fig = api.slot("figure"), st = api.state;
+  var svg = svgEl("svg", { viewBox: "0 0 640 420", role: "img", "aria-label": "Four candidate stress elements, A to D, from the surface of the bolt's shank, with x along the bolt" });
+  var ask = el("p", { "class": "read" }, "The element at the shank's surface is:");
+  var OPTS = [["A", "A"], ["B", "B"], ["C", "C"], ["D", "D"]];
+  var pred = choiceGroup(api.id + "-pick", OPTS, st.pick, function (v) { choose(v); });
+  var fb = el("p", { "class": "fb", "aria-live": "polite" });
+  [svg, ask, pred, fb].forEach(function (n) { fig.appendChild(n); });
+  // What each candidate draws: normal stress on the x faces, shear on the x faces, shear on the y faces.
+  var CAND = { A: [1, 0, 0], B: [0, 1, 1], C: [1, 1, 1], D: [1, 1, 0] };
+  var CELL = { A: [0, 0], B: [320, 0], C: [0, 200], D: [320, 200] };
+  var HINT = {
+    A: "That leaves out the torque. The wrench twists the shank, and the twist shears the surface element.",
+    B: "That leaves out the preload. The tension along the bolt pulls on the faces across the shank.",
+    C: "Right: the preload pulls on the faces across the shank, which is σx, and the torque shears all four edges, which is τxy.",
+    D: "Shear on the x faces alone would turn the element. Moment equilibrium puts an equal shear on the y faces."
+  };
+  function drawCell(key) {
+    var o = CELL[key], c = CAND[key], picked = st.pick === key, right = picked && key === "C";
+    var g = svgEl("g", { "class": "cand", "data-pick": key, style: "cursor:pointer" }, svg);
+    svgEl("rect", { x: o[0] + 6, y: o[1] + 6, width: 308, height: 188, rx: 12, fill: picked ? "#f5f1fb" : "#fff",
+                    stroke: picked ? VIOLET : "#d8dde8", "stroke-width": picked ? 3 : 1.5 }, g);
+    svgText(g, o[0] + 20, o[1] + 34, key, { "font-size": 22, "font-weight": 700 });
+    var cx = o[0] + 160, cy = o[1] + 106, H = 38;
+    svgEl("rect", { x: cx - H, y: cy - H, width: 2 * H, height: 2 * H, fill: "#efeaf8", stroke: INK, "stroke-width": 3 }, g);
+    if (c[0]) { arrow(g, cx + H + 8, cy, cx + H + 50, cy, RED, 3.5); arrow(g, cx - H - 8, cy, cx - H - 50, cy, RED, 3.5); }
+    if (c[1]) { arrow(g, cx + H + 9, cy + 26, cx + H + 9, cy - 26, BLUE, 3.5); arrow(g, cx - H - 9, cy - 26, cx - H - 9, cy + 26, BLUE, 3.5); }
+    if (c[2]) { arrow(g, cx - 26, cy - H - 9, cx + 26, cy - H - 9, BLUE, 3.5); arrow(g, cx + 26, cy + H + 9, cx - 26, cy + H + 9, BLUE, 3.5); }
+    if (right) {
+      svgSub(g, cx + H + 58, cy + 7, "σ", "x", { fill: RED, "font-size": 20 });
+      svgSub(g, cx + 34, cy - H - 7, "τ", "xy", { fill: BLUE, "font-size": 20 });
+    }
+    g.addEventListener("click", function () {
+      var inp = pred.querySelector('input[value="' + key + '"]');
+      if (inp && !inp.checked) { inp.checked = true; inp.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+  }
+  function draw() {
+    clear(svg);
+    ["A", "B", "C", "D"].forEach(drawCell);
+    svgText(svg, 634, 414, "x along the bolt, y around it", { "text-anchor": "end", "font-size": 14, fill: MUTED });
+  }
+  function choose(v) {
+    st.pick = v; api.save();
+    if (v === "C") api.done();
+    setFb(fb, v === "C", HINT[v]);
+    draw();
+  }
+  draw();
+  if (st.pick) setFb(fb, st.pick === "C", HINT[st.pick]); else setFb(fb, null, "Choose an element, by its letter or by tapping it.");
+});
+
 })(typeof window !== "undefined" ? window : globalThis);

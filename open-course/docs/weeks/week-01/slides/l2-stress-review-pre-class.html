@@ -300,13 +300,16 @@ addEventListener("DOMContentLoaded",function(){if(!window.deckReady)document.doc
 <!-- 7 -->
 <section class="slide" data-menu="A bolt shank: the stress element">
   <h2>Q: As the wrench stops, a bolt's shank carries 30 kN of tension and 35 N m of torque. What acts on an element at its surface?</h2>
-  <div class="body">
+  <div class="body piece" data-piece="week01-l2-bolt">
     <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l2-ex1-bolt.png" alt="CAD model of a hex bolt with a plain 12 millimeter shank clamping two flanges, cut away to show the shank, with the nut on the far side">
-        <img class="frag" data-step="1" src="../../../assets/figures/l2-ex1-bolt-element.png" alt="A square element from the shank's surface, x along the bolt: sigma x of 265 megapascals pulling on the x faces and tau x y of 103 megapascals on all four edges">
-      </div></div>
-      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+      <div class="card slot live-only" data-slot="figure"></div>
+      <div class="piece-static">
+        <div class="media-card plain"><div class="build">
+          <img src="../../../assets/figures/l2-ex1-bolt.png" alt="CAD model of a hex bolt with a plain 12 millimeter shank clamping two flanges, cut away to show the shank, with the nut on the far side">
+          <img class="frag" data-step="1" src="../../../assets/figures/l2-ex1-bolt-element.png" alt="A square element from the shank's surface, x along the bolt: sigma x of 265 megapascals pulling on the x faces and tau x y of 103 megapascals on all four edges">
+        </div></div>
+        <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
+      </div>
     </div>
     <div class="col narrow">
       <div class="card"><p>An M12 bolt with a plain shank 12.0 mm across. Take \(x\) along the axis and \(y\) around the circumference. Nothing acts on the outer face, so the element is in plane stress.</p>

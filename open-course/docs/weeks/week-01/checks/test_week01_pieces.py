@@ -150,6 +150,21 @@ def desktop(browser, base: str, shots: Path):
     expect(piece.locator("p.read").last).to_contain_text(f"16({h['T']} × 1000 N·mm)")
     page.screenshot(path=str(shots / "desktop-l2-halfshaft.png"))
 
+    # Bolt: shear only first, then the right element, keyboard only.
+    page.goto(l2 + "#8")
+    piece = page.locator('[data-piece="week01-l2-bolt"]')
+    expect(piece).to_have_class(re.compile(r"\blive\b"))
+    expect(piece.locator(".fb")).to_contain_text("Choose an element")
+    tab_to(page, "e.name === 'week01-l2-bolt-pick'")
+    page.keyboard.press("ArrowRight")                      # A -> B
+    expect(piece.locator(".fb")).to_contain_text("That leaves out the preload")
+    page.keyboard.press("ArrowRight")                      # B -> C
+    expect(piece.locator(".fb")).to_contain_text("Right: the preload pulls on the faces across the shank")
+    expect(piece.locator("svg")).to_contain_text("\u03c4xy")
+    expect(piece.locator('[data-slot="figure"]')).not_to_contain_text("MPa")   # the slide's question asks for the values
+    assert page.evaluate("location.hash") == "#8", "arrow keys in the piece turned the slide"
+    page.screenshot(path=str(shots / "desktop-l2-bolt.png"))
+
     # The deck's own widget, which stays inline: 45 degrees of pure shear.
     page.goto(l2 + "#10")
     tab_to(page, "e.id === 'phi'")
@@ -192,7 +207,7 @@ def desktop(browser, base: str, shots: Path):
     expect(page.locator(".deck-toast")).to_contain_text("Picked up at slide 18")
     page.keyboard.press("p")
     panel = page.locator("#progress-panel")
-    expect(panel).to_contain_text("Interactive pieces done here: 2 of 2")
+    expect(panel).to_contain_text("Interactive pieces done here: 3 of 3")
     expect(panel).to_contain_text(f"Your problem number is {SEED}")
     page.keyboard.press("Escape")
     assert not errors, errors
@@ -223,6 +238,14 @@ def phone(browser, base: str, shots: Path):
         hs.get_by_role("button", name="Check").tap()
         expect(hs.locator(".fb")).to_contain_text("Right")
         page.locator(".slide").nth(6).screenshot(path=str(shots / f"phone-{name}-halfshaft.png"))
+        # Bolt, by tapping a candidate in the drawing, then a letter.
+        bolt = page.locator('[data-piece="week01-l2-bolt"]')
+        bolt.scroll_into_view_if_needed()
+        bolt.locator('g.cand[data-pick="D"]').tap()
+        expect(bolt.locator(".fb")).to_contain_text("Moment equilibrium puts an equal shear on the y faces")
+        bolt.locator("label", has_text="C").tap()
+        expect(bolt.locator(".fb")).to_contain_text("Right")
+        page.locator(".slide").nth(7).screenshot(path=str(shots / f"phone-{name}-bolt.png"))
         # Can, by tapping the choice and the slider.
         can = page.locator('[data-piece="week01-l2-can"]')
         can.scroll_into_view_if_needed()
@@ -250,7 +273,7 @@ def no_scripts(browser, base: str, shots: Path):
     assert slides.count() == SLIDES, slides.count()
     for k in range(SLIDES):
         assert slides.nth(k).is_visible(), f"slide {k + 1} hidden with scripts off"
-    for piece in ("week01-l2-halfshaft", "week01-l2-can"):
+    for piece in ("week01-l2-halfshaft", "week01-l2-bolt", "week01-l2-can"):
         el = page.locator(f'[data-piece="{piece}"]')
         assert el.locator(".piece-static").first.is_visible(), f"{piece}: fallback hidden"
         assert el.locator(".frag.a").first.is_visible(), f"{piece}: answer hidden"
