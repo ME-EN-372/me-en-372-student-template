@@ -47,7 +47,7 @@ Symbols and sign conventions for the whole course are on the
   a crane boom worked through. Pre-class presentation:
   [L11 presentation](slides/l11-deflection-pre-class.html){target=_blank}.
 - [L12: Deflection carried to a design decision](l12-deflection-design.md):
-  loads the table does not list, overhangs, and sizing a beam to a deflection
+  loads Table A-9 does not list, overhangs, and sizing a beam to a deflection
   limit. Pre-class presentation:
   [L12 presentation](slides/l12-worked-deflection-pre-class.html){target=_blank}.
 - [L13: Reactions, stress and deflection review](l13-review.md): the review

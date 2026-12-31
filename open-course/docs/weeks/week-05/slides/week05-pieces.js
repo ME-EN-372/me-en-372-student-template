@@ -527,7 +527,7 @@ Deck.piece("week05-l12-gauge", function (api) {
     var right = (v === "in") === P.inside;
     var band = "$E$ from 3.3 to 2.8 GPa puts the reading between " + fmt(P.lo, 2) + " and " + fmt(P.hi, 2) + " mm, so " +
       fmt(P.reading, 2) + " mm is " + (P.inside ? "inside the band: the model need not be wrong." :
-      "outside it. Check the span, the load and the supports before trusting the model.");
+      "outside it. Check the depth, the span, the load and the supports before trusting the model.");
     var text = (right ? "Right. " : "Not this time. ") + band;
     st.verdictFb = text; st.verdictOk = right;
     if (right) { st.solved = (st.solved || 0) + 1; api.done(); }
