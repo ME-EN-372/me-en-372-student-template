@@ -103,8 +103,8 @@ Say in the pull request what was checked and how.
 
 ## Figures
 
-Figures of physical parts come from real CAD models (CadQuery or another
-CAD tool), with the model file and the script beside the image. Diagrams
+Figures of physical parts come from real computer-aided design (CAD) models
+(CadQuery or another CAD tool), with the model file and the script beside the image. Diagrams
 (free bodies, shear and moment diagrams, Mohr's circles) are drawn with
 matplotlib. No sentence is drawn into an image: captions are text under the
 image, followed by a credit line naming the script or the source and license.

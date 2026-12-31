@@ -1,8 +1,8 @@
 # License and credits
 
 This page states the proposed licensing. It takes effect when the instructor
-confirms that BYU allows the course to be licensed this way. The full terms
-are in the license files,
+confirms that Brigham Young University (BYU) allows the course to be licensed
+this way. The full terms are in the license files,
 [LICENSE-CONTENT.md](https://github.com/ME-EN-372/me-en-372-student-template/blob/open-course/open-course/LICENSE-CONTENT.md)
 and
 [LICENSE-CODE.md](https://github.com/ME-EN-372/me-en-372-student-template/blob/open-course/open-course/LICENSE-CODE.md).

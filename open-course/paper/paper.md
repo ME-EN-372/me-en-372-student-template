@@ -47,14 +47,13 @@ Instructors who teach machine design from Shigley usually write their own
 lectures, problems and computer labs. Open materials exist, such as MIT
 OpenCourseWare's Elements of Mechanical Design, under a license that excludes
 commercial use [@culpepper2009]. This course is for an instructor who would
-rather adapt a complete course: every page is plain text in a public
-repository, proposed for CC BY 4.0 with code under MIT, and built into a
-website with MkDocs [@mkdocs; @mkdocsmaterial]. Each lab has a software
-tutorial, and from the second lab on, a hand calculation to check the model
-against. In revised weeks, parts are drawn from CadQuery models [@cadquery]
-and diagrams with matplotlib [@hunter2007], each beside its script, and a
-script recomputes every number the week states. A review ledger records
-whether a person has checked each page.
+rather adapt a complete course. Its pages are plain text in a public
+repository, proposed for CC BY 4.0 with code under MIT, and built with MkDocs
+[@mkdocs; @mkdocsmaterial]. Each lab has a software tutorial and, from the
+second lab on, a hand calculation to check the model against. Revised weeks
+draw parts from CadQuery models [@cadquery] and diagrams with matplotlib
+[@hunter2007], keep each script beside its figure, and recompute every number
+they state with a script.
 
 # Learning objectives and content
 
@@ -67,25 +66,25 @@ Topics follow Shigley chapters 1, 3 to 8 and 19.
 Counted on 31 December 2026 by `paper/count_course.py`, the open copy covers
 15 weeks: 40 lectures with 39 interactive presentations; 13 Thursday labs
 (8 finite element labs and 5 project labs), with keys for 11 of them; 44
-step-by-step tutorials; and keys for 9 homework sets. It holds no exam papers yet, and the course's third
-exam is not part of the open course. The folder has 2,350 files and 444 pages
-a reader can open, 22 of them revised.
+step-by-step tutorials; and keys for 9 homework sets. It holds no exam papers
+yet, and the course's third exam is not part of the open course. The folder
+has 2,350 files and 444 pages a reader can open, 22 of them revised.
 
 # Instructional design
 
-A week has three 50-minute lectures and a Thursday lab. Students step through
-a browser presentation before each lecture, in which each question hides its
-answer until a click. Homework uses one format: given, find, sketch,
+A week has three 50-minute lectures and a Thursday lab. Before each lecture,
+students step through a browser presentation that hides each answer until a
+click. Homework uses one format: given, find, sketch,
 assumptions, equations, solution and sanity check.
 
 Lab 1 introduces the software. From Lab 2 on, students in a finite element
 lab work a hand calculation, build the model in Ansys Workbench, compare the
 two, and defend one modeling decision, such as where to read a stress; many
-labs also collect a prediction before the model is solved. A walkthrough video recorded by a teaching assistant and a
-GitBuilding tutorial [@gitbuilding] carry the clicks, so the handout can give
-the reason for each step. Finite element software has been paired with hand
-analysis in machine design courses before [@ryan2004]; here the pairing runs
-through the semester.
+labs also collect a prediction before the model is solved. A walkthrough
+video recorded by a teaching assistant and a GitBuilding tutorial
+[@gitbuilding] carry the clicks, so the handout can give the reason for each
+step. Machine design courses have paired finite element software with hand
+analysis before [@ryan2004]; here the pairing runs through the semester.
 
 The project is a product teardown, a disassemble, analyze and assemble
 activity of the kind used in design education [@ogot2008; @dalrymple2011].
@@ -103,30 +102,30 @@ the materials at the instructor's request, one GitHub issue at a time, each
 change in a pull request. People steered the work, reviewed some of it and
 corrected what they found; there is no record that a person read every page
 before students saw it. A publication filter then copied the course into this
-repository, leaving out student data and grades, exams and keys waiting for a
+repository without student data and grades, exams and keys waiting for a
 person's decision, the third exam, other instructors' material, textbook text
-and figures, and passwords. A checker flags banned phrasing, links into
+and figures, or passwords. A checker flags banned phrasing, links into
 private systems, and pages missing from the review ledger, where every page
 starts as "AI only".
 
 # Revision goals
 
-The revised edition is written against 9 revision goals kept in the
-repository, among them: each concept explained before any worked example; one
-home for each kind of information, so a week's dates live only in its page's
-front matter; and labs that give the reason for each step and leave the
-student one decision. Week 2 was rebuilt first, as the model. These are goals
-for the materials, not findings about students.
+The revised edition follows 9 revision goals kept in the repository, such as
+explaining each concept before any worked example, giving each kind of
+information one home (a week's dates live only in its front matter), and
+having each lab give the reason for every step and leave the student one
+decision. Week 2 was rebuilt first, as the model. These are goals for the
+materials, not findings about students.
 
 # Adopting the course
 
 An instructor forks the repository with all its branches and works in the
 `open-course/` folder of the `open-course` branch (`main` is the student
 template). `pip install -r requirements.txt` and `mkdocs serve` build the
-site, and a Pages workflow, once moved into `.github/workflows/`, publishes
-it. Revised weeks keep their dates in front matter, so a new calendar is one
-edit per week. The keys are public and can be removed from a fork, and
-third-party images keep the licenses named beside them.
+site, and a Pages workflow, moved into `.github/workflows/`, publishes it.
+Revised weeks keep their dates in front matter, so a new calendar is one edit
+per week. The keys are public and can be removed from a fork. Third-party
+images keep their own licenses.
 
 # Experience of use
 
@@ -157,11 +156,11 @@ This section follows the Open Journals AI policy [@jossai].
 
 # Ethics statement
 
-This paper describes teaching materials and how they were made, and reports
+This paper describes teaching materials and how they were made; it reports
 no student feedback, survey results or grades. BYU policy does not allow the
 results of human subject research done without IRB review to be published,
 and the IRB, not the investigator, decides whether a study is exempt
-[@byuhrpp; @byuirb]; any evaluation will go through that process first.
+[@byuhrpp; @byuirb]. Any evaluation will go through that process first.
 Student names, grades, comments and work were filtered out before publication.
 
 # References

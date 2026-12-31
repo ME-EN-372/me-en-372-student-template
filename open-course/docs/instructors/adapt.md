@@ -23,9 +23,10 @@ from; the course itself is kept off it.
    on GitHub and on the site alike. Revised weeks keep their meeting days and
    due items in the front matter of the week page, so a change of schedule is
    one edit per week.
-4. **Change the logistics.** Pages still as taught describe Fall 2026 at BYU
-   (Monday, Wednesday and Friday lectures, a Thursday lab, its due dates and
-   its learning management system). Search for "2026" to find them.
+4. **Change the logistics.** Pages still as taught describe Fall 2026 at
+   Brigham Young University (BYU): Monday, Wednesday and Friday lectures, a
+   Thursday lab, its due dates and its learning management system. Search for
+   "2026" to find them.
 5. **Keep the credits.** Third-party photographs and figures carry their own
    licenses, named next to each one. Keep those lines when you copy a page.
 6. **Publish your copy.** In `open-course/mkdocs.yml`, change `site_url`,
