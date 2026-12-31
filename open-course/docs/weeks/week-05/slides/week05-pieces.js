@@ -352,7 +352,7 @@ Deck.piece("week05-l11-boom", function (api) {
     if (!st.prediction) { setFb(fb, null, "Choose an answer to unlock the slider."); return; }
     if (st.seen) {
       var right = st.prediction === "fail";
-      setFb(fb, right, (right ? "As you predicted: " : "You predicted it would still pass. ") +
+      setFb(fb, right, (right ? "As you predicted: " : "Not as you predicted: ") +
         "at 3.6 m the tip moves 17.15 mm, past the 14.4 mm limit. The force's part grows with the cube of the reach " +
         "and the weight's with its fourth power, but the limit only in proportion, so this boom passes up to about 3.3 m.");
       api.done();
@@ -390,7 +390,6 @@ Deck.piece("week05-l12-overhang", function (api) {
   var sliders = el("div", { "class": "piece-step" });
   [span.row, over.row].forEach(function (n) { sliders.appendChild(n); });
   sliders.style.display = "flex"; sliders.style.flexDirection = "column"; sliders.style.gap = "6px";
-  var LABEL = { spread: "spread the bearings", short: "shorten the overhang" };
   var pred = choiceGroup(api.id + "-pred", [["spread", "Spread the bearings"], ["short", "Shorten the overhang"]],
     st.prediction, function (v) { st.prediction = v; api.save(); unlock(); update(); });
   var fb = fbEl();
@@ -410,7 +409,7 @@ Deck.piece("week05-l12-overhang", function (api) {
     if (!st.prediction) { setFb(fb, null, "Choose an answer to unlock the sliders."); return; }
     if (st.triedL && st.triedA) {
       var right = st.prediction === "short";
-      setFb(fb, right, (right ? "As you predicted: " : "You chose " + LABEL[st.prediction] + ". ") +
+      setFb(fb, right, (right ? "As you predicted: " : "Not as you predicted: ") +
         "shortening the overhang helps, and spreading the bearings makes it worse. From Example 1, a span 50 mm " +
         "longer moves the impeller 16 percent more; an overhang 50 mm shorter moves it 71 percent less.");
       api.done();

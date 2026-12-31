@@ -294,13 +294,16 @@ def phone(browser, base: str, shots: Path):
         assert page.locator(".slide").nth(N11 - 1).is_visible(), "page view shows every slide"
         bm = page.locator('[data-piece="week05-l11-boom"]')
         bm.scroll_into_view_if_needed()
-        bm.locator("label", has_text="No, it fails").tap()
+        wrong = name == "landscape"                                  # one wrong answer, one right
+        bm.locator("label", has_text="Yes, it still passes" if wrong else "No, it fails").tap()
         cdp = ctx.new_cdp_session(page)
         touch_drag(page, cdp, "#week05-l11-boom-l", 0.9)
         l = int(page.locator("#week05-l11-boom-l").input_value())
         assert l >= 3600, l
         expect(bm.locator(".read")).to_contain_text(boom_text(l))
-        expect(bm.locator(".fb")).to_contain_text("As you predicted")
+        expect(bm.locator(".fb")).to_contain_text(("Not as you predicted" if wrong else "As you predicted") +
+                                                  ": at 3.6 m the tip moves 17.15 mm")
+        expect(bm.locator(".fb")).to_have_class(re.compile(r"\bno\b" if wrong else r"\bok\b"))
         page.locator(".slide").nth(15).screenshot(path=str(shots / f"week05-phone-{name}-boom.png"))
         page.goto(base + DECK)
         # A question slide's answer waits for its button.
