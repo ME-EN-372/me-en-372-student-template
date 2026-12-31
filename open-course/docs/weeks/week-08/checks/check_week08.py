@@ -517,6 +517,11 @@ check("D22 pen spring mean", D22, "(10 + 4)/2 = 7", 7, (10 + 4) / 2, 0)
 check("D22 pen spring amplitude", D22, "(10 - 4)/2 = 3", 3, (10 - 4) / 2, 0)
 second("D22 Gerber root satisfies its equation", gerber * B_ + A_ * gerber ** 2, 1.0, 1e-9)
 
+# ---------------------------------------------- interactive pieces (checks/check_week08_pieces.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_week08_pieces  # noqa: E402
+check_week08_pieces.run(check, second)
+
 # ---------------------------------------------------------------- report
 w = max(len(r[0]) for r in rows)
 print(f"{'check':<{w}}  {'where':<34} {'written':>10} {'computed':>12}  result")
