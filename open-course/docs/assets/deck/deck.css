@@ -70,6 +70,7 @@ html.deck-pages .deck-end{display:flex;padding:18px 18px 40px;margin-top:0}
    script fills) and its fallback .piece-static; deck.js adds .live once the
    piece's script has run. */
 .slot{display:flex;flex-direction:column;gap:9px;min-height:0}
+.slot>:not(svg){flex-shrink:0}
 .card.slot{flex:1}
 .piece:not(.live) .live-only{display:none!important}
 .piece.live .piece-static{display:none!important}
