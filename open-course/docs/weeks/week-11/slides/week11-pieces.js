@@ -1,7 +1,8 @@
-/* Week 11 interactive pieces for the L30 and L31 presentations.
+/* Week 11 interactive pieces for the L29, L30 and L31 presentations.
 
-   The top half is pure arithmetic with no page access: the curved-beam ratios
-   behind the L30 curvature slider and the seeded screw generator for L31.
+   The top half is pure arithmetic with no page access: the L29 fit across its
+   tolerance band, the curved-beam ratios behind the L30 curvature slider and
+   the seeded screw generator for L31.
    checks/check_week11_pieces.py runs it under Node (checks/dump_pieces.js)
    for every slider position and every problem number, 0 to 9999, and
    compares each result with its own Python version, week11_pieces_ref.py.
@@ -88,7 +89,25 @@ function screw(p) {
   throw new Error("screw: no problem for " + p);
 }
 
+/* L29: the worked 50 mm fit at diametral interference dd (mm): solid steel
+   shaft, R = 25 mm, hub r_o = 50 mm, l = 50 mm, f = 0.15, S_y = 490 MPa, made
+   to 50H7/s6, so dd runs from 0.018 to 0.059 mm. The slide's relations:
+   p = (E delta / 2R^3)(r_o^2 - R^2)(R^2 - r_i^2)/(r_o^2 - r_i^2) with
+   delta = dd/2; sigma_t = p (r_o^2 + R^2)/(r_o^2 - R^2) and sigma_r = -p at
+   the hub bore; T = (pi/2) f p l d^2. Returns p and stresses in MPa, T in kN m. */
+var FIT = { E: 207000, R: 25, ro: 50, ri: 0, l: 50, f: 0.15, Sy: 490, lo: 0.018, hi: 0.059 };
+// The end of the band each check needs: the least torque, the most hub stress.
+var BAND_END = { torque: "lo", stress: "hi" };
+function fit(dd) {
+  var R = FIT.R, ro = FIT.ro, ri = FIT.ri, d = 2 * R;
+  var p = FIT.E * (dd / 2) / (2 * R * R * R) * ((ro * ro - R * R) * (R * R - ri * ri) / (ro * ro - ri * ri));
+  var st = p * (ro * ro + R * R) / (ro * ro - R * R), sr = -p;
+  var vm = Math.sqrt(st * st - st * sr + sr * sr);
+  return { dd: dd, p: p, st: st, vm: vm, n: FIT.Sy / vm, T: Math.PI / 2 * FIT.f * p * FIT.l * d * d / 1e6 };
+}
+
 var W11 = { mulberry32: mulberry32, stream: stream, curve: curve, curveDone: curveDone, screw: screw, lowerTorque: lowerTorque,
+            FIT: FIT, BAND_END: BAND_END, fit: fit,
             CURVE_MIN: CURVE_MIN, CURVE_MAX: CURVE_MAX, CURVE_STEP: CURVE_STEP };
 if (typeof module !== "undefined" && module.exports) module.exports = W11;
 global.W11 = W11;
@@ -133,6 +152,106 @@ function choiceGroup(name, options, picked, onPick) {
 function rich(text) { return String(text).replace(/\b([Tdrc])_([Lmnci])\b/g, "$1<sub>$2</sub>"); }
 function lock(node, on) { node.classList.toggle("locked", !!on); node.inert = !!on; }
 function setFb(node, ok, text) { node.innerHTML = rich(text); node.className = "fb " + (ok === null ? "" : ok ? "ok" : "no"); }
+
+/* ================================================================ L29 piece */
+
+/* Choose the end of the tolerance band for each check, then explore the band. */
+Deck.piece("week11-l29-band", function (api) {
+  var fig = api.slot("figure"), ctl = api.slot("controls"), st = api.state;
+  // The static figure's build frames are hidden while the piece runs, so they
+  // stop counting as clicks.
+  api.el.querySelectorAll(".piece-static .frag").forEach(function (f) { f.classList.remove("frag"); });
+  var svg = svgEl("svg", { role: "img", viewBox: "0 0 520 330",
+    "aria-label": "Torque the fit holds and hub-bore von Mises stress against diametral interference, with the 50H7/s6 band shaded" });
+  var row = el("div", { "class": "row" });
+  var lab = el("label", { "for": api.id + "-dd" }, "Interference:");
+  var slider = el("input", { id: api.id + "-dd", type: "range", min: "18", max: "59", step: "1", value: String(st.um || 37) });
+  var out = el("output", { "for": api.id + "-dd" });
+  [lab, slider, out].forEach(function (n) { row.appendChild(n); });
+  var read = el("p", { "class": "read" });
+  [svg, row, read].forEach(function (n) { fig.appendChild(n); });
+  var END = [["lo", "loosest"], ["hi", "tightest"]];
+  function checkRow(text, group) {
+    var r = el("div", { "class": "row" });
+    r.appendChild(el("span", { "class": "read" }, text));
+    group.setAttribute("aria-label", text.replace(":", "") + ", end of the band");
+    r.appendChild(group);
+    return r;
+  }
+  var g1 = choiceGroup(api.id + "-torque", END, st.torque, function (v) { st.torque = v; api.save(); update(); });
+  var fb1 = el("p", { "class": "fb", "aria-live": "polite" });
+  var g2 = choiceGroup(api.id + "-stress", END, st.stress, function (v) { st.stress = v; api.save(); update(); });
+  var fb2 = el("p", { "class": "fb", "aria-live": "polite" });
+  [checkRow("Torque check:", g1), fb1, checkRow("Hub-stress check:", g2), fb2].forEach(function (n) { ctl.appendChild(n); });
+  var lo = fit(FIT.lo), hi = fit(FIT.hi);
+  var X0 = 62, X1 = 500, DMAX = 0.07;
+  function px(dd) { return X0 + (X1 - X0) * dd / DMAX; }
+  // Top panel: torque, 0 to 3.5 kN m; bottom panel: von Mises, 0 to 500 MPa.
+  function yT(T) { return 140 - 110 * T / 3.5; }
+  function yS(s) { return 290 - 110 * s / 500; }
+  function text(x, y, t, color, anchor, size) {
+    var e = svgEl("text", { x: x, y: y, "font-size": size || 16, "text-anchor": anchor || "start", fill: color || INK }, svg);
+    e.textContent = t; return e;
+  }
+  function draw(committed, dd) {
+    clear(svg);
+    [[30, 140], [180, 290]].forEach(function (b) {
+      svgEl("rect", { x: px(FIT.lo), y: b[0], width: px(FIT.hi) - px(FIT.lo), height: b[1] - b[0], fill: "#f5f1fb" }, svg);
+      svgEl("line", { x1: X0, y1: b[1], x2: X1, y2: b[1], stroke: INK, "stroke-width": 1.5 }, svg);
+      svgEl("line", { x1: X0, y1: b[0], x2: X0, y2: b[1], stroke: INK, "stroke-width": 1.5 }, svg);
+    });
+    text(X0 + 6, 24, "torque the fit holds, kN·m", "#166487", "start", 16);
+    text(X0 + 6, 174, "hub-bore von Mises stress, MPa", "#b84f32", "start", 16);
+    [[0, "0"], [3, "3"]].forEach(function (t) { text(X0 - 8, yT(t[0]) + 5, t[1], INK, "end", 14); });
+    [[0, "0"], [490, "490"]].forEach(function (t) { text(X0 - 8, yS(t[0]) + 5, t[1], INK, "end", 14); });
+    text(px(FIT.lo), 308, "0.018", INK, "middle", 14);
+    text(px(FIT.hi), 308, "0.059", INK, "middle", 14);
+    text((X0 + X1) / 2, 326, "diametral interference, mm (shaded: the 50H7/s6 band)", MUTED, "middle", 14);
+    svgEl("line", { x1: X0, y1: yS(FIT.Sy), x2: X1, y2: yS(FIT.Sy), stroke: "#b84f32", "stroke-width": 1.5, "stroke-dasharray": "6 5" }, svg);
+    text(X1, yS(FIT.Sy) - 6, "yield strength, 490 MPa", "#b84f32", "end", 14);
+    if (!committed) {
+      text((X0 + X1) / 2, 90, "Choose both ends to draw the fit across its band.", MUTED, "middle", 16);
+      return;
+    }
+    var top = fit(DMAX);
+    svgEl("line", { x1: px(0), y1: yT(0), x2: px(DMAX), y2: yT(top.T), stroke: "#166487", "stroke-width": 3 }, svg);
+    svgEl("line", { x1: px(0), y1: yS(0), x2: px(DMAX), y2: yS(top.vm), stroke: "#b84f32", "stroke-width": 3 }, svg);
+    svgEl("circle", { cx: px(FIT.lo), cy: yT(lo.T), r: 6, fill: "#166487" }, svg);
+    text(px(FIT.lo) + 9, yT(lo.T) + 18, "least torque, " + fmt(lo.T, 2), "#166487", "start", 15);
+    svgEl("circle", { cx: px(FIT.hi), cy: yS(hi.vm), r: 6, fill: "#b84f32" }, svg);
+    text(px(FIT.hi) - 9, yS(hi.vm) - 10, "most stress, " + fmt(hi.vm, 0), "#b84f32", "end", 15);
+    var c = fit(dd);
+    [[30, 140], [180, 290]].forEach(function (b) {
+      svgEl("line", { x1: px(dd), y1: b[0], x2: px(dd), y2: b[1], stroke: VIOLET, "stroke-width": 2.5, "stroke-dasharray": "5 4" }, svg);
+    });
+    svgEl("circle", { cx: px(dd), cy: yT(c.T), r: 4.5, fill: VIOLET }, svg);
+    svgEl("circle", { cx: px(dd), cy: yS(c.vm), r: 4.5, fill: VIOLET }, svg);
+  }
+  function update() {
+    var committed = !!(st.torque && st.stress);
+    var um = parseInt(slider.value, 10), dd = um / 1000, c = fit(dd);
+    slider.disabled = !committed;
+    row.classList.toggle("locked", !committed);
+    out.textContent = fmt(dd, 3) + " mm";
+    slider.setAttribute("aria-valuetext", fmt(dd, 3) + " millimeters");
+    read.textContent = committed ? "At " + fmt(dd, 3) + " mm: the fit holds " + fmt(c.T, 2) + " kN·m, and the hub bore sees " +
+      fmt(c.vm, 0) + " MPa, n = " + fmt(c.n, 1) + "." : "";
+    draw(committed, dd);
+    if (st.torque) {
+      var ok1 = st.torque === BAND_END.torque;
+      setFb(fb1, ok1, ok1 ? "Right: the loosest fit holds the least torque, 0.82 kN·m."
+                          : "No: the tightest fit holds the most torque, its best case.");
+    } else setFb(fb1, null, "");
+    if (st.stress) {
+      var ok2 = st.stress === BAND_END.stress;
+      setFb(fb2, ok2, ok2 ? "Right: the tightest fit stresses the hub most, 214 MPa, n = 2.3."
+                          : "No: the loosest fit stresses the hub least, its best case.");
+    } else setFb(fb2, null, st.torque ? "" : "Choose the loosest or the tightest fit for each check.");
+    if (st.torque === BAND_END.torque && st.stress === BAND_END.stress) api.done();
+  }
+  slider.addEventListener("input", function () { st.um = parseInt(slider.value, 10); api.save(); update(); });
+  update();
+});
 
 /* ================================================================ L30 piece */
 
@@ -231,8 +350,8 @@ Deck.piece("week11-l31-hold", function (api) {
   var count = el("span", { "class": "small" });
   foot.appendChild(showSol); foot.appendChild(again); foot.appendChild(badge); foot.appendChild(count);
   var sol = el("p", { "class": "read" }); sol.hidden = true;
-  [head, svg, key].forEach(function (n) { fig.appendChild(n); });
-  [row, fb1, step2, foot, sol].forEach(function (n) { ctl.appendChild(n); });
+  [head, svg, key, foot, sol].forEach(function (n) { fig.appendChild(n); });
+  [row, fb1, step2].forEach(function (n) { ctl.appendChild(n); });
   var S;
   var HINT = {
     pitch: "That uses the pitch. The lead is l = (number of starts) p, how far the nut moves in one turn.",
@@ -255,8 +374,10 @@ Deck.piece("week11-l31-hold", function (api) {
     if (showFriction) {
       var fr = (X1 - X0) * S.f;
       svgEl("line", { x1: X0, y1: Y0, x2: X1, y2: (Y0 - fr).toFixed(1), stroke: GREEN, "stroke-width": 3, "stroke-dasharray": "8 6" }, svg);
-      t = svgEl("text", { x: X1 - 4, y: (Y0 - fr - 8).toFixed(1), "font-size": 17, "text-anchor": "end", fill: GREEN }, svg);
-      t.textContent = "slope f = " + fmt(S.f, 2);
+      // The label sits above both lines, 60 percent of the way along.
+      var xl = X0 + 0.6 * (X1 - X0), yl = Y0 - 0.6 * Math.max(rise, fr) - 10;
+      t = svgEl("text", { x: xl.toFixed(1), y: yl.toFixed(1), "font-size": 17, "text-anchor": "middle", fill: GREEN }, svg);
+      t.textContent = "dashed: slope f = " + fmt(S.f, 2);
       key.textContent = "Drawn to scale. Solid: the thread, slope tan λ. Dashed: slope f. The screw holds when the dashed line is the steeper.";
     } else {
       key.textContent = "One turn of your thread, unwrapped and drawn to scale.";

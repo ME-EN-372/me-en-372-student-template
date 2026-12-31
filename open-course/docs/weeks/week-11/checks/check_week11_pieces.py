@@ -4,6 +4,11 @@ check_week11.py calls run(check, second), with its own two functions:
 check() compares a number printed on a page with the value recomputed here,
 and second() records a check made a second way.
 
+* L29 tolerance band (week11-l29-band): the numbers it shows against the
+  slides that state them; the end each check needs found independently; at
+  every slider position, the contact pressure by the slide's two-material
+  form, the torque as F d/2, the von Mises stress from all three principal
+  stresses, and both proportional to the interference.
 * L30 curvature slider (week11-l30-curve): the numbers it shows against the
   slide that states them; at every slider position, the neutral axis by
   numerical integration, zero net force and moment M from the stress the
@@ -27,6 +32,7 @@ from pathlib import Path
 import week11_pieces_ref as ref
 
 CHECKS = Path(__file__).resolve().parent
+L29 = "slides/l29-press-and-shrink-fits-pre-class.html"
 L30 = "slides/l30-curved-beams-pre-class.html"
 L31 = "slides/l31-threads-preload-pre-class.html"
 PIECES = "slides/week11-pieces.js"
@@ -56,6 +62,46 @@ def same(x, y, tol=1e-12):
 
 
 def run(check, second):
+    # ------------------------------------------------ L29 tolerance band
+    lo, hi, mid = ref.fit(ref.FIT["lo"]), ref.fit(ref.FIT["hi"]), ref.fit(0.05)
+    check("L29 piece: the slide's band starts at 0.018 mm", L29, "lands anywhere from 0.018 to 0.059 mm",
+          0.018, ref.FIT["lo"], 3)
+    check("L29 piece: the slide's band ends at 0.059 mm", L29, "lands anywhere from 0.018 to 0.059 mm",
+          0.059, ref.FIT["hi"], 3)
+    check("L29 piece: torque at 0.050 mm (slide 7)", L29, r"T = F\,\dfrac{d}{2} = 91.4(0.025) = 2.29", 2.29, mid["T"], 2)
+    check("L29 piece: hub-bore von Mises at 0.050 mm (slide 6)", L29, r"+ 77.6^2} = 181\ \text{MPa}", 181, mid["vm"], 0)
+    check("L29 piece: yield strength (slide 6)", L29, r"Given \(S_y = 490\) MPa", 490, ref.FIT["Sy"], 0)
+    check("L29 piece: torque at the loosest fit (slide)", L29, r"\dfrac{0.018}{0.050} = 0.82\ \text{kN}", 0.82, lo["T"], 2)
+    check("L29 piece: hub stress at the tightest fit (slide)", L29, r"\dfrac{0.059}{0.050} = 214\ \text{MPa}", 214, hi["vm"], 0)
+    check("L29 piece: n at the tightest fit (slide)", L29, r"= 214\ \text{MPa}, \quad n = 2.3", 2.3, hi["n"], 1)
+    check("L29 piece feedback: least torque 0.82 kN m", PIECES, "holds the least torque, 0.82 kN", 0.82, lo["T"], 2)
+    check("L29 piece feedback: most stress 214 MPa", PIECES, "stresses the hub most, 214 MPa", 214, hi["vm"], 0)
+    check("L29 piece feedback: n = 2.3", PIECES, "stresses the hub most, 214 MPa, n = 2.3", 2.3, hi["n"], 1)
+    # The end each check needs, found independently of the piece's answer key.
+    ends = {"lo": lo, "hi": hi}
+    second("L29 piece: the least torque is at the end the piece calls right",
+           float(min(ends, key=lambda k: ends[k]["T"]) == ref.BAND_END["torque"]), 1.0)
+    second("L29 piece: the most hub stress is at the end the piece calls right",
+           float(max(ends, key=lambda k: ends[k]["vm"]) == ref.BAND_END["stress"]), 1.0)
+    bad = 0
+    F, R, ro, l, f, d = ref.FIT, 25.0, 50.0, 50.0, 0.15, 50.0
+    for um in range(18, 60):
+        c = ref.fit(um / 1000)
+        delta = um / 1000 / 2
+        # Slide 5's two-material form with both materials steel (nu cancels).
+        hub = R / F["E"] * ((ro**2 + R**2) / (ro**2 - R**2) + 0.3)
+        shaft = R / F["E"] * ((R**2 + 0.0) / (R**2 - 0.0) - 0.3)
+        p_general = delta / (hub + shaft)
+        force = math.pi * f * c["p"] * l * d                     # N, slide 7
+        s1, s2, s3 = c["st"], 0.0, -c["p"]                       # principal stresses at the hub bore
+        vm3 = math.sqrt(((s1 - s2)**2 + (s2 - s3)**2 + (s3 - s1)**2) / 2)
+        ok = (abs(p_general - c["p"]) < 1e-9 * c["p"] and abs(force * d / 2 / 1e6 - c["T"]) < 1e-12 * c["T"]
+              and abs(vm3 - c["vm"]) < 1e-9 * c["vm"] and c["n"] > 1
+              and abs(c["T"] / c["dd"] - mid["T"] / 0.05) < 1e-9 * c["T"] / c["dd"]      # proportional to delta
+              and abs(c["vm"] / c["dd"] - mid["vm"] / 0.05) < 1e-9 * c["vm"] / c["dd"])
+        bad += not ok
+    second("L29 piece: slider positions failing a check", bad, 0)
+
     # ------------------------------------------------ L30 curvature slider
     c115, c15 = ref.curve(11.5), ref.curve(1.5)
     check("L30 piece: slide says the inner fiber reads 1.030 at r_c/h = 11.5", L30,
@@ -148,6 +194,9 @@ def run(check, second):
     second("L31 piece: problems where JavaScript and Python differ", diff_screw, 0)
     second("L30 piece: slider positions where they differ", diff_curve, 0)
     second("L30 piece: same done position in both", js["curveDone"], ref.curve_done(), 0)
+    diff_fit = sum(not same(j, ref.fit(um / 1000)) for j, um in zip(js["fit"], range(18, 60)))
+    diff_fit += (len(js["fit"]) != 42) + (not same(js["fit50"], ref.fit(0.05))) + (js["bandEnd"] != ref.BAND_END)
+    second("L29 piece: band positions where JavaScript and Python differ", diff_fit, 0)
     check("L31 piece, in JavaScript, on the slide's jack: T_L (N m)", L31, r"Lowering takes \(T_L = 0.52\) N·m",
           0.52, js["jack"]["TL"], 2)
     second("L31 piece: the slide's jack T_L in JavaScript and Python", js["jack"]["TL"], TLj, 1e-12)

@@ -1,4 +1,4 @@
-"""Python versions of the Week 11 interactive pieces' arithmetic.
+"""Python versions of the Week 11 interactive pieces' arithmetic (L29, L30, L31).
 
 They mirror slides/week11-pieces.js line for line (same random stream, same
 draw order, same order of operations), so check_week11_pieces.py can
@@ -15,6 +15,22 @@ M32 = 0xFFFFFFFF
 SALT = {"screw": 0x5C3E7}
 F_SCREW = 5000
 CURVE_MIN, CURVE_MAX, CURVE_STEP = 1.5, 20, 0.5
+
+
+FIT = {"E": 207000, "R": 25, "ro": 50, "ri": 0, "l": 50, "f": 0.15, "Sy": 490, "lo": 0.018, "hi": 0.059}
+BAND_END = {"torque": "lo", "stress": "hi"}
+
+
+def fit(dd: float) -> dict:
+    """The L29 worked fit at diametral interference dd (mm): MPa and kN m."""
+    R, ro, ri = FIT["R"], FIT["ro"], FIT["ri"]
+    d = 2 * R
+    p = FIT["E"] * (dd / 2) / (2 * R * R * R) * ((ro * ro - R * R) * (R * R - ri * ri) / (ro * ro - ri * ri))
+    st = p * (ro * ro + R * R) / (ro * ro - R * R)
+    sr = -p
+    vm = math.sqrt(st * st - st * sr + sr * sr)
+    return {"dd": dd, "p": p, "st": st, "vm": vm, "n": FIT["Sy"] / vm,
+            "T": math.pi / 2 * FIT["f"] * p * FIT["l"] * d * d / 1e6}
 
 
 def mulberry32(a: int):

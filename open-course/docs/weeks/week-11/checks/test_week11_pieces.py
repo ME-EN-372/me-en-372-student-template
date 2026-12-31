@@ -5,11 +5,11 @@
 
 Serves open-course/docs on a local port and checks, in this order:
 
-1. desktop slide view, keyboard only: the L30 curvature slider and the L31
-   screw answered, with the numbers on screen compared with
-   week11_pieces_ref.py for the student's problem;
-2. a phone (390 x 844, touch) in portrait and landscape: page view, both
-   pieces answered by tapping;
+1. desktop slide view, keyboard only: the L29 tolerance band, the L30
+   curvature slider and the L31 screw answered, with the numbers on screen
+   compared with week11_pieces_ref.py for the student's problem;
+2. a phone (390 x 844, touch) in portrait and landscape: page view, all
+   three pieces answered by tapping;
 3. scripts off: every slide reads as one page, answers and fallbacks shown;
 4. offline: no request leaves the local server.
 
@@ -35,9 +35,10 @@ WEEK = Path(__file__).resolve().parents[1]
 SEED = 1234
 KEY = "me-en-372-open-course"
 external: list[str] = []
+L29 = "weeks/week-11/slides/l29-press-and-shrink-fits-pre-class.html"
 L30 = "weeks/week-11/slides/l30-curved-beams-pre-class.html"
 L31 = "weeks/week-11/slides/l31-threads-preload-pre-class.html"
-L30_SLIDE, L31_SLIDE = 10, 10          # slide numbers of the pieces
+L29_SLIDE, L30_SLIDE, L31_SLIDE = 14, 10, 10          # slide numbers of the pieces
 
 
 def serve() -> int:
@@ -105,6 +106,36 @@ def desktop(browser, base: str, shots: Path):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     seed_store(page, base)
+
+    # L29 tolerance band: a wrong end first, then the right ends, keyboard only.
+    page.goto(base + L29 + f"#{L29_SLIDE}")
+    expect(page.locator("html")).to_have_class(re.compile(r"\bdeck-ready\b"))
+    piece = page.locator('[data-piece="week11-l29-band"]')
+    expect(piece).to_have_class(re.compile(r"\blive\b"))
+    assert page.locator("#week11-l29-band-dd").is_disabled(), "the slider should wait for both choices"
+    tab_to(page, "e.name === 'week11-l29-band-torque'")
+    page.keyboard.press("Space")                            # loosest
+    expect(piece.locator(".fb").nth(0)).to_contain_text("Right: the loosest fit holds the least torque, 0.82")
+    tab_to(page, "e.name === 'week11-l29-band-stress'")
+    page.keyboard.press("Space")                            # loosest: wrong
+    expect(piece.locator(".fb").nth(1)).to_contain_text("No: the loosest fit stresses the hub least")
+    page.keyboard.press("ArrowRight")                       # tightest
+    expect(piece.locator(".fb").nth(1)).to_contain_text("Right: the tightest fit stresses the hub most, 214 MPa, n = 2.3")
+    tab_to(page, "e.id === 'week11-l29-band-dd'")
+    page.keyboard.press("End")
+    hi = ref.fit(0.059)
+    expect(piece.locator('[data-slot="figure"] p.read')).to_contain_text(
+        f"At 0.059 mm: the fit holds {hi['T']:.2f} kN·m, and the hub bore sees {hi['vm']:.0f} MPa, n = {hi['n']:.1f}.")
+    page.keyboard.press("Home")
+    lo = ref.fit(0.018)
+    expect(piece.locator('[data-slot="figure"] p.read')).to_contain_text(f"the fit holds {lo['T']:.2f} kN·m")
+    assert page.evaluate("location.hash") == f"#{L29_SLIDE}", "keys in a piece turned the slide"
+    page.screenshot(path=str(shots / "w11-desktop-l29-band.png"))
+    # The hidden static build no longer takes clicks: three steps remain.
+    page.locator("body").click(position={"x": 5, "y": 5})
+    for _ in range(3):
+        page.keyboard.press("ArrowRight")
+    expect(piece.locator(".frag.a")).to_have_class(re.compile(r"\bshown\b"))
 
     # L30 curvature slider: locked until a prediction, then slid by keyboard.
     page.goto(base + L30 + f"#{L30_SLIDE}")
@@ -175,7 +206,7 @@ def desktop(browser, base: str, shots: Path):
     # The worked solution, then another screw, by keyboard.
     tab_to(page, "e.textContent === 'Show the worked solution'")
     page.keyboard.press("Enter")
-    expect(piece.locator("p.read").last).to_contain_text(f"= {s['tan']:.4f}")
+    expect(piece.locator('[data-slot="figure"] p.read').last).to_contain_text(f"= {s['tan']:.4f}")
     tab_to(page, "e.textContent === 'Another screw'")
     page.keyboard.press("Enter")
     p2 = problem("week11-l31-hold", rnd=1)
@@ -188,7 +219,7 @@ def desktop(browser, base: str, shots: Path):
     page.reload()
     expect(piece).to_contain_text(f"Problem {p2}:")
     state = page.evaluate(f"JSON.parse(localStorage.getItem('{KEY}')).pieces")
-    assert state["week11-l31-hold"]["done"] and state["week11-l30-curve"]["done"], state
+    assert all(state[k]["done"] for k in ("week11-l29-band", "week11-l30-curve", "week11-l31-hold")), state
     assert not errors, errors
     ctx.close()
 
@@ -201,6 +232,26 @@ def phone(browser, base: str, shots: Path):
         errors: list[str] = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         seed_store(page, base, seed=4321)
+
+        page.goto(base + L29)
+        expect(page.locator("html")).to_have_class(re.compile(r"\bdeck-pages\b"))
+        piece = page.locator('[data-piece="week11-l29-band"]')
+        piece.scroll_into_view_if_needed()
+        piece.locator(".choices").nth(0).locator("label", has_text="loosest").tap()
+        expect(piece.locator(".fb").nth(0)).to_have_class(re.compile(r"\bok\b"))
+        piece.locator(".choices").nth(1).locator("label", has_text="tightest").tap()
+        expect(piece.locator(".fb").nth(1)).to_have_class(re.compile(r"\bok\b"))
+        slider = page.locator("#week11-l29-band-dd")
+        expect(slider).to_be_enabled()
+        box = slider.bounding_box()
+        page.touchscreen.tap(box["x"] + 2, box["y"] + box["height"] / 2)
+        um = int(slider.input_value())
+        assert um <= 20, um
+        c = ref.fit(um / 1000)
+        expect(piece.locator('[data-slot="figure"] p.read')).to_contain_text(f"the fit holds {c['T']:.2f} kN·m")
+        svg = piece.locator("svg").bounding_box()
+        assert svg["height"] > 100 and svg["width"] <= vp["width"], svg
+        page.locator(".slide").nth(L29_SLIDE - 1).screenshot(path=str(shots / f"w11-phone-{name}-l29-band.png"))
 
         page.goto(base + L30)
         expect(page.locator("html")).to_have_class(re.compile(r"\bdeck-pages\b"))
@@ -241,14 +292,14 @@ def phone(browser, base: str, shots: Path):
 def no_scripts(browser, base: str, shots: Path):
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
     page = ctx.new_page()
-    for deck, short in ((L30, "l30"), (L31, "l31")):
+    for deck, short in ((L29, "l29"), (L30, "l30"), (L31, "l31")):
         n = (DOCS / deck).read_text().count('<section class="slide')
         page.goto(base + deck)
         slides = page.locator(".slide")
         assert slides.count() == n, (slides.count(), n)
         for k in range(n):
             assert slides.nth(k).is_visible(), f"{deck}: slide {k + 1} hidden with scripts off"
-        piece_slide = slides.nth((L30_SLIDE if short == "l30" else L31_SLIDE) - 1)
+        piece_slide = slides.nth({"l29": L29_SLIDE, "l30": L30_SLIDE, "l31": L31_SLIDE}[short] - 1)
         assert piece_slide.locator(".piece-static").first.is_visible()
         assert piece_slide.locator(".frag.a").first.is_visible(), "answers show with scripts off"
         assert not piece_slide.locator(".live-only").first.is_visible(), "live parts hide with scripts off"
