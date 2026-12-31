@@ -11,7 +11,7 @@ grade is in the [syllabus](../course/syllabus.md).
 |---|---|---|
 | Follows | the review in L13 ([Week 5](../weeks/week-05/index.md)) | the review in L32 ([Week 12](../weeks/week-12/index.md)) |
 | Where and how long | in class, 50 minutes, plus a take-home part | a testing center, 3 hours |
-| Format | in class (70 points): six multiple-choice questions and two of five problems, which you choose; take-home (30 points): the other three problems | multiple-choice questions and worked problems |
+| Format | in class (70 points): six multiple-choice questions and two of five problems, which you choose; take-home (30 points, 10 for each problem): the other three problems | multiple-choice questions and worked problems |
 | Coverage | the Exam 1 rows of the table below | cumulative: every row below |
 | Practice | [practice exam](exam-1-practice.md) and [key](exam-1-practice-key.md) | [practice exam](exam-2-practice.md) and [key](exam-2-practice-key.md) |
 
@@ -33,7 +33,10 @@ recomputes every number in the practice exams and keys.
 **How the exams are graded.** By the course format, so the process carries
 most of the credit: a sketch or free-body diagram, the assumptions, the
 equations in symbols before numbers, the result with units, and a sanity
-check.
+check. The open copy does not record how the 70 in-class points of Exam 1
+divide between the six questions and the two problems, or the points of
+each item on Exam 2; the instructor who gives the exam sets them, so the
+practice exams give times instead of points.
 
 ## Coverage
 
@@ -71,6 +74,6 @@ which start the bolted joints that L33 and L34 finish after Exam 2.
 
 ## Rubrics
 
-- [Homework grading rubric](rubrics/homework-grading-rubric.md)
-- [Pre-class check-in rubric](rubrics/preparation-check-in-rubric.md)
-- [About the rubrics](rubrics/README.md)
+- [How homework is graded](rubrics/homework-grading-rubric.md)
+- [How the pre-class check-ins work](rubrics/preparation-check-in-rubric.md)
+- [Every rubric in the course](rubrics/README.md)

@@ -36,12 +36,6 @@ week's meetings and due items are on its week page and in the
 | Fall semester grades due | Wednesday, December 23, 2026 |
 | Grades available online | Tuesday, December 29, 2026 |
 
-Notes:
-
-- There is no fall "Friday/Monday instruction" adjustment day on the official 2026 list (unlike Winter 2026, which has Monday Instruction on Feb 17).
-- No December commencement/convocation is listed on the 2026 calendar list view.
-- Christmas Eve (Dec 24) and Christmas Day (Dec 25) fall during the grading period, after the exam period ends.
-
 ## Week count
 
 Numbering weeks Monday-Friday, with Week 1 = the week containing the first day of classes:

@@ -24,7 +24,9 @@ their use is disclosed. Every assessment has one of three postures:
 | Oral defense of the project | Against | Bring printed copies of your project deliverables. | Use any device, or notes other than those printed deliverables. |
 
 The window for the Exam 1 take-home part is on the
-[Week 6 page](../weeks/week-06/index.md).
+[Week 6 page](../weeks/week-06/index.md). The pre-class check-ins, short
+quizzes on each week's presentations, had no AI rule of their own in Fall
+2026; the instructor who teaches the course sets one.
 
 ## The AI Use Statement (Adopt-category work)
 
@@ -39,8 +41,8 @@ Each project deliverable's page gives its points.
 
 ## Disclosure rules
 
-1. **Disclosure is never a violation.** Using AI on Adopt-category work
-   without disclosing it is. On the Exam 1 take-home part, your `@claude`
+1. **Disclosure is never a violation.** Using AI on Adopt- or
+   Explore-category work without disclosing it is. On the Exam 1 take-home part, your `@claude`
    issues are the disclosure, and help from any other tool or person counts
    the same as AI use during a proctored exam.
 2. **No AI on Against-category work.** AI use during a proctored exam or the
