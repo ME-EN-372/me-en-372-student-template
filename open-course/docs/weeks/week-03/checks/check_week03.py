@@ -573,6 +573,12 @@ check("L7 deck: net section yield load (kN)", D7, r"\(F = S_y (w - d)t = 250(270
 check("L7 deck: n on the net section", D7, r"\(n = 250/66.7 = 3.75\)", 3.75, Sy_t / s0, 2)
 check("L7 deck: n at the edge of the hole", D7, r"\(n = 250/161.5 = 1.55\) at the edge of the hole", 1.55, Sy_t / smax1, 2)
 check("L7 deck: stop hole radius (mm)", D7, r"radius \(r_h = 3\) mm, and \(a = 12 + r_h = 15\) mm", 15, a_c + r_h, 0)
+# the Comet frames: the figure script draws the pressure difference the deck states
+comet_dp = float(re.search(r"^COMET_DP = ([0-9.]+)",
+                           (WEEK / "figures" / "make_diagrams.py").read_text(),
+                           re.M).group(1))
+check("L7 deck: Comet cabin pressure difference, drawn (psi)", D7, "8.25 psi at cruise", 8.25, comet_dp, 2)
+check("L7 deck: Comet cabin pressure difference, alt text (psi)", D7, "pressurizes the cabin to 8.25 psi", 8.25, comet_dp, 2)
 check("L7 deck: notch 1 mm, rho 0.05 Kt", D7, r"\(K_t = 1 + 2\sqrt{20} = 9.9\)", 9.9, inglis(1.0, 0.05), 1)
 check("L7 deck: crack Kt", D7, r"\(K_t = 1 + 2\sqrt{12/0.01} = 70.28\)", 70.28, Kc, 2)
 check("L7 deck: crack peak (MPa)", D7, r"\(\sigma_{\max} = 70.28(50) = 3514\ \text{MPa}\)", 3514, Kc * s_far, 0)

@@ -525,6 +525,67 @@ def deck_slider_background(name, sx, sy, txy):
     print("wrote", name)
 
 
+def deck_wheel():
+    """Slide 6, the half shaft's answer: the front wheel on the road. Step 1
+    is the road's normal force N; step 2 adds the friction force fN at the
+    traction limit; step 3 adds the half shaft's torque T, which balances
+    fN's moment about the axle. The three frames share one canvas, in
+    pixels with y down. N and fN come from the slide's inputs: a 1500 kg
+    car, 60 percent of its weight on the two front tires, f = 0.9."""
+    m_car, front, g, f = 1500.0, 0.6, 9.81, 0.9
+    N = front * m_car * g / 2                  # N, one front tire
+    fN = f * N
+    fill, gray, rust, teal = "#e8ecf3", "#8a8a8a", "#b0533a", "#156082"
+    ink = "#0e2841"
+    cx, cy, rw, y_road = 516.0, 368.0, 210.0, 578.5
+
+    def zarrow(ax, p, q, color, lw, ms):
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=ms,
+                                     color=color, lw=lw, shrinkA=0, shrinkB=0,
+                                     zorder=5))
+
+    def frame(step):
+        fig = plt.figure(figsize=(864 / 200, 768 / 200), dpi=200)
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_xlim(0, 864)
+        ax.set_ylim(768, 0)
+        ax.axis("off")
+        ax.plot([30, 830], [y_road, y_road], color=gray, lw=1.6, zorder=1)
+        ax.add_patch(Circle((cx, cy), rw, fc=fill, ec=ink, lw=1.7, zorder=2))
+        ax.add_patch(Circle((cx, cy), 21, fc="white", ec=ink, lw=1.6,
+                            zorder=3))
+        th = math.radians(-40)
+        zarrow(ax, (cx + 24 * math.cos(th), cy - 24 * math.sin(th)),
+              (cx + rw * math.cos(th), cy - rw * math.sin(th)), gray, lw=1.0,
+              ms=11)
+        ax.text(632, 425, r"$r_w$", ha="center", va="center", fontsize=15,
+                color=ink)
+        zarrow(ax, (820, 40), (695, 40), gray, lw=1.2, ms=11)
+        ax.text(820, 95, "car moving left", ha="right", va="center",
+                fontsize=12.5, color=gray)
+        zarrow(ax, (cx, 760), (cx, y_road + 16), teal, lw=2.2, ms=16)
+        ax.text(535, 708, rf"$N = {N / 1000:.2f}$ kN", ha="left",
+                va="center", fontsize=15, color=teal)
+        if step >= 2:
+            zarrow(ax, (cx, y_road), (245, y_road), rust, lw=2.2, ms=16)
+            ax.text(45, 643, rf"$fN = {fN / 1000:.2f}$ kN", ha="left",
+                    va="center", fontsize=15, color=rust)
+        if step >= 3:
+            # counterclockwise, over the top: the drive torque on the wheel
+            a = np.radians(np.linspace(20, 225, 80))
+            xs, ys = cx + 85 * np.cos(a), cy - 85 * np.sin(a)
+            ax.plot(xs[:-5], ys[:-5], color=VIOLET, lw=2.2, zorder=4)
+            zarrow(ax, (xs[-6], ys[-6]), (xs[-1], ys[-1]), VIOLET, lw=2.2,
+                  ms=16)
+            ax.text(403, 255, r"$T$", ha="center", va="center", fontsize=17,
+                    color=VIOLET)
+        deck_save(fig, f"l2-deck-wheel-step{step}.png")
+
+    for step in (1, 2, 3):
+        frame(step)
+    return round(N / 1000, 2), round(fN / 1000, 2)
+
+
 if __name__ == "__main__":
     net_section()
     bolt_mohr()
@@ -535,3 +596,4 @@ if __name__ == "__main__":
     deck_bolt_circle()
     deck_bolt_angle()
     deck_slider_background("l2-deck-slider-mixed.png", -60.0, 0.0, -40.0)
+    print("wheel N and fN (kN):", deck_wheel())
