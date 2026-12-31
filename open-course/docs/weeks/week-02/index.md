@@ -9,6 +9,7 @@ meetings:
 due:
   - {day: Wed, time: "12:00", item: "Pre-class check-in on the L3 presentation and the AI-use policy", required: true}
   - {day: Fri, time: "17:00", item: "Homework 1", page: homework-1.md, required: true}
+  - {day: Fri, time: "17:00", item: "Assignment 0, part 2: open your repository and ask its AI assistant a first question", required: true}
 ---
 
 # Week 2: Internal loads and shear and moment diagrams; AI in engineering
