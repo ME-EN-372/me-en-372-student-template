@@ -132,7 +132,7 @@ a{color:inherit}
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
   <h1>Combined loading I: the critical point, its stress element, and Mohr's three circles</h1>
-  <p class="sub">ME EN 372, Lecture 8, pre-class for Monday, September 21</p>
+  <p class="sub">ME EN 372, Lecture 8, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <rect x="12" y="74" width="170" height="30" fill="#fff" stroke="#14203f" stroke-width="3"/>
@@ -147,42 +147,43 @@ a{color:inherit}
 </section>
 
 <!-- 2 -->
-<section class="slide" data-menu="A bicycle spindle: the question">
-  <h2>Q: Stand on a pedal. Is the stress in the spindle the bending stress, the torsional shear, or neither?</h2>
+<section class="slide" data-menu="A go-kart axle: the question">
+  <h2>Q: Where on a go-kart's rear axle is the steel most highly stressed, and is that stress the bending stress, the torsional shear, or neither?</h2>
   <div class="body">
     <div class="col" style="flex:0 0 560px">
-      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A rider on a city bicycle with one foot pushing a pedal; a label marks the spindle inside the bottom bracket, at the center of the chainring</div></div>
-      <p class="credit">Photo: Alfredo Borba, <a href="https://commons.wikimedia.org/wiki/File:Cycling_Amsterdam_03.jpg">Cycling Amsterdam 03</a>, CC BY-SA 4.0, Wikimedia Commons; label added.</p>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l8-ex1-gokart-axle.png"
+        alt="CAD model of a go-kart's live rear axle: a solid steel axle runs through a flange bearing, with the wheel and tire outboard of the bearing and the chain sprocket inboard; an upward arrow marks the ground force at the tire, 150 millimeters outboard of the bearing"></div>
+      <p class="credit">Computer-aided design (CAD) model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col">
-      <div class="card"><p>The spindle is the steel shaft through the bottom bracket that joins the two cranks. Every push on a pedal loads it.</p></div>
-      <div class="q"><p><b>Q:</b> Is its stress the bending stress, the torsional shear, or neither? Pick one before advancing.</p></div>
-      <div class="frag a"><p>Neither on its own. The same push bends the spindle and twists it, so one point carries a bending stress and a torsional shear at once. The largest normal stress and the largest shear stress there are neither of the two. Lecture 2 left the bending out to practice torsion alone; this deck works both out for a 25 mm spindle.</p></div>
+      <div class="card"><p>A go-kart's rear axle runs in a bearing near each wheel. The ground pushes up on the tire with \(F = 1.0\ \text{kN}\), 150 mm outboard of the bearing, and the chain drives the axle with \(T = 100\ \text{N}\cdot\text{m}\).</p></div>
+      <div class="q"><p><b>Q:</b> Where is the stress largest: at the tire, at the bearing, or at the sprocket? And is it the bending stress, the torsional shear, or neither? Pick before advancing.</p></div>
+      <div class="frag a"><p>At the bearing, where the bending moment is largest and the full torque passes. And neither: one point there carries a bending stress and a torsional shear at once, so its largest normal stress, 107.7 MPa, and its largest shear, 58.8 MPa, are neither of the two. This deck works them out for a 25 mm axle.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 3 -->
-<section class="slide" data-menu="One force, two internal loads">
-  <h2>One pedal force puts two internal loads on the spindle: a bending moment and a torque</h2>
+<section class="slide" data-menu="Loads at the bearing">
+  <h2>The ground force bends the axle and the chain twists it, and both are largest at the section beside the bearing</h2>
   <div class="body" style="flex-direction:column;gap:10px">
     <div class="media-card plain" style="flex:1"><div class="build">
-      <img src="../../../assets/figures/l8-deck-loads-step1.png" alt="Front view: the spindle runs through the bottom-bracket shell on two bearings, with the crank and pedal at its right end and the pedal force F pushing down a distance a past the bearing; end view: the crank sticks out from the spindle and F pushes down at its end">
-      <img class="frag" data-step="1" src="../../../assets/figures/l8-deck-loads-step2.png" alt="In the front view, the force bends the spindle: a bending moment M at the section beside the bearing">
-      <img class="frag" data-step="2" src="../../../assets/figures/l8-deck-loads-step3.png" alt="In the end view, the force at the end of the crank twists the spindle: a torque T">
+      <img src="../../../assets/figures/l8-deck-axle-loads-step1.png" alt="Side view: the axle runs through the bearing, with the sprocket inboard and the tire outboard; the ground force F of 1.0 kilonewtons pushes up on the tire a distance a of 150 millimeters from the bearing">
+      <img class="frag" data-step="1" src="../../../assets/figures/l8-deck-axle-loads-step2.png" alt="At the section beside the bearing, marked with a dashed line, the force bends the axle: a bending moment M equal to F a, 150 newton meters">
+      <img class="frag" data-step="2" src="../../../assets/figures/l8-deck-axle-loads-step3.png" alt="The chain's torque T, 100 newton meters, twists the axle between the sprocket and the wheel">
     </div></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;flex:0 0 auto">
-      <div class="card"><p>The section to check is beside the bearing nearer the pedal. Past that bearing the spindle hangs out like a cantilever.</p></div>
+      <div class="card"><p>Outboard of the bearing the axle hangs out like a cantilever, with the tire at its end.</p></div>
       <div class="frag eqblock" data-step="1">
-        <div class="eq">\(M = Fa\)</div>
-        <p class="gloss">\(M\): bending moment at the section. \(F\): the pedal force. \(a\): its distance along the spindle from the section.</p>
+        <div class="eq small">\(M = Fa = 1000(0.150) = 150\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(M\): bending moment beside the bearing. \(F\): the ground force. \(a\): its distance from that section.</p>
       </div>
       <div class="frag eqblock" data-step="2">
-        <div class="eq">\(T = F\,l_c\)</div>
-        <p class="gloss">\(T\): torque in the spindle. \(l_c\): crank length, from the spindle axis to the pedal.</p>
+        <div class="eq small">\(T = 100\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(T\): the chain's torque, the same at every section from the sprocket to the wheel.</p>
         <p class="src">Internal loads by statics: <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Shigley Section 3-2, p. 94</a></p>
       </div>
-      <div class="frag card violet" data-step="3"><p>The rest of this deck takes \(M = 150\ \text{N}\cdot\text{m}\) and \(T = 100\ \text{N}\cdot\text{m}\) at that section of a solid spindle, \(d = 25\ \text{mm}\).</p></div>
+      <div class="frag card violet" data-step="3"><p>The rest of this deck takes \(M = 150\ \text{N}\cdot\text{m}\), \(T = 100\ \text{N}\cdot\text{m}\) and the shear force \(V = 1.0\ \text{kN}\) at that section of a solid steel axle, \(d = 25\ \text{mm}\).</p></div>
     </div>
   </div>
 </section>
@@ -203,10 +204,10 @@ a{color:inherit}
           <li>where the bending moment is largest</li>
           <li>where the torque is carried</li>
           <li>where the section changes</li>
-          <li>at a stress concentration (Lecture 7, Friday, September 18)</li>
+          <li>at a stress concentration (L7)</li>
         </ul></div>
-      <div class="q"><p><b>Q:</b> On the spindle, which section?</p></div>
-      <div class="frag a"><p>The one beside the bearing nearer the pedal: the bending moment is largest there, and the full torque passes through it.</p></div>
+      <div class="q"><p><b>Q:</b> On the go-kart axle, which section?</p></div>
+      <div class="frag a"><p>The one beside the bearing. The bending moment grows from zero at the tire's center plane to \(Fa\) there, and the full torque passes through it.</p></div>
     </div>
   </div>
 </section>
@@ -219,7 +220,7 @@ a{color:inherit}
       <table>
         <thead><tr><th>Load</th><th>Stress</th><th>Largest at</th><th>Zero at</th></tr></thead>
         <tbody>
-          <tr><td>Axial, \(P\)</td><td>\(\sigma = P/A\)</td><td>uniform over the section</td><td>nowhere</td></tr>
+          <tr><td>Axial, \(F_a\)</td><td>\(\sigma = F_a/A\)</td><td>uniform over the section</td><td>nowhere</td></tr>
           <tr><td>Bending, \(M\)</td><td>\(\sigma = Mc/I\)</td><td>outer fiber</td><td>neutral axis</td></tr>
           <tr><td>Torsion, \(T\)</td><td>\(\tau = Tr/J\)</td><td>outer surface</td><td>the axis</td></tr>
           <tr><td>Transverse shear, \(V\)</td><td>\(\tau = VQ/(Ib)\)</td><td>neutral axis</td><td>outer fiber</td></tr>
@@ -239,50 +240,42 @@ a{color:inherit}
 
 <!-- 6 -->
 <section class="slide" data-menu="Two candidate points">
-  <h2>A round shaft leaves two candidate points: A on the top fiber and B on the neutral axis</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l8-deck-section-step1.png" alt="The round section beside the bearing with its horizontal neutral axis">
-        <img class="frag" data-step="1" src="../../../assets/figures/l8-deck-section-step2.png" alt="The bending stress beside the section: tension at the top, compression at the bottom, zero on the neutral axis">
-        <img class="frag" data-step="2" src="../../../assets/figures/l8-deck-section-step3.png" alt="The transverse shear stress: largest on the neutral axis, zero at the top and bottom">
-        <img class="frag" data-step="3" src="../../../assets/figures/l8-deck-section-step4.png" alt="The torsional shear: the same all around the surface, zero at the center">
-        <img class="frag" data-step="4" src="../../../assets/figures/l8-deck-section-step5.png" alt="Point A at the top of the section and point B at the side, on the neutral axis">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Where in the section can the combination be worst?</p></div>
-      <div class="frag card" data-step="4"><p><b>A</b>, top fiber: bending, axial and torsion. No transverse shear.</p></div>
-      <div class="frag card" data-step="4"><p><b>B</b>, neutral axis: torsion, transverse shear and axial. No bending.</p></div>
-      <div class="frag callout" data-step="5"><p>The critical point is the candidate where the surviving contributions stack rather than cancel. Keep their signs: on one side of the shaft bending and axial tension add, on the other they oppose.</p></div>
+  <h2>A round shaft leaves two candidate points: A on the outer fiber in tension and B on the neutral axis</h2>
+  <div class="body" style="flex-direction:column;gap:12px">
+    <div class="media-card plain" style="flex:0 0 260px"><img class="media" src="../../../assets/figures/l8-section-map.png"
+      alt="Three views of the axle's round section. Bending: linear, tension at the bottom and compression at the top, zero on the dashed neutral axis. Torsion: shear arrows around the outer surface, the same size everywhere. Transverse shear: parabolic, largest on the neutral axis and zero at the top and bottom. Point A is at the bottom and point B on the neutral axis at the side."></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <div class="q"><p><b>Q:</b> The upward force on the overhang puts the bottom fiber in tension. Which points can be critical?</p></div>
+      <div class="frag a"><p><b>A</b>, the bottom fiber: bending and torsion stack, and the transverse shear is zero. <b>B</b>, the side on the neutral axis: torsion and transverse shear add, and the bending stress is zero.</p></div>
+      <div class="frag callout"><p>The critical point is the candidate where the surviving contributions stack rather than cancel. With an axial force, keep its sign: it adds to the bending on one side and opposes it on the other.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 7 -->
 <section class="slide" data-menu="The stress element at A">
-  <h2>Put every stress acting at A on one element, then work with the element alone</h2>
+  <h2>At A on the 25 mm axle: 97.8 MPa of bending stress and 32.6 MPa of torsional shear, on one element</h2>
   <div class="body">
-    <div class="col" style="flex:0 0 590px">
+    <div class="col" style="flex:0 0 500px">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l8-deck-element-step1.png" alt="The spindle seen from above with a small square drawn on its surface at A, and the same square enlarged: x along the spindle, y around it">
-        <img class="frag" data-step="1" src="../../../assets/figures/l8-deck-element-step2.png" alt="The normal stress sigma x pulls on the x faces">
-        <img class="frag" data-step="2" src="../../../assets/figures/l8-deck-element-step3.png" alt="The torsional shear tau xy on all four faces">
-        <img class="frag" data-step="3" src="../../../assets/figures/l8-deck-element-step4.png" alt="The finished element: sigma x, tau xy, and sigma y equal to zero">
+        <img src="../../../assets/figures/l8-deck-axle-element-step1.png" alt="The axle seen from below with a small square drawn on its surface at A, and the same square enlarged: x along the axle, y around it">
+        <img class="frag" data-step="1" src="../../../assets/figures/l8-deck-axle-element-step2.png" alt="The bending stress sigma x, 97.8 megapascals, pulls on the x faces">
+        <img class="frag" data-step="2" src="../../../assets/figures/l8-deck-axle-element-step3.png" alt="The torsional shear tau x y, 32.6 megapascals, on all four faces; sigma y is zero">
       </div></div>
     </div>
     <div class="col">
       <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\sigma_x = \dfrac{Mc}{I} + \dfrac{P}{A}\)</div>
-        <p class="gloss">Bending and any axial force both act on the \(x\) faces, so they add into one \(\sigma_x\), each with its sign. The spindle has no axial force: \(P = 0\).</p>
+        <div class="eq small">\(\sigma_x = \dfrac{Mc}{I} = \dfrac{32M}{\pi d^3} = \dfrac{32(150)}{\pi(0.025)^3} = 97.8\ \text{MPa}\)</div>
+        <p class="gloss">\(c = d/2\) and \(I = \pi d^4/64\) for a solid round section. An axial force would add \(F_a/A\) to the same faces; the axle has none.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\tau_{xy} = \dfrac{Tr}{J}\)</div>
-        <p class="gloss">The torsion. The transverse shear adds nothing at A, because \(Q = 0\) at the outer fiber.</p>
+        <div class="eq small">\(\tau_{xy} = \dfrac{Tr}{J} = \dfrac{16T}{\pi d^3} = \dfrac{16(100)}{\pi(0.025)^3} = 32.6\ \text{MPa}\)</div>
+        <p class="gloss">\(r = d/2\) and \(J = \pi d^4/32\). The transverse shear adds nothing at A, because \(Q = 0\) at the outer fiber. \(\sigma_y = 0\): nothing squeezes the axle around its circumference.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/26[data-uuid-4a93923b499949a09fc8af8c222f2574]/2[data-uuid-1d3937441fe24ff3a62358ccd036a098]/2[data-uuid-c97fffca52624b56b1d92c99dca74c63]/2/2/4[data-uuid-b0f9e091ab1b4c55a241d923db3a7036]">Shigley Eq. (3-37), p. 127</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/42[data-uuid-cd586822889c4b1eb0b95ee1016b10a7]/6[data-uuid-4c96ef1deb9744e58f3e6dc30919d618]/2[data-uuid-fde9eb1d7dcc4b42a1ba1e93a98ef34e]/2[data-uuid-46ccba9a0fb8498ab0e39f958e35d135]/2/2/4[data-uuid-ea62141ff2494e2381758c5f53db4af0]">Eq. (3-40)</a></p>
       </div>
-      <div class="frag card" data-step="3"><p>\(\sigma_y = 0\): no load stretches or squeezes the spindle around its circumference, as a press fit or an internal pressure would. The surface itself is free, so the radial direction \(z\) carries \(\sigma_z = \tau_{zx} = \tau_{zy} = 0\).</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Shigley Section 3-5, p. 101</a></p></div>
-      <div class="frag callout" data-step="4"><p>Once the element is drawn, stop thinking about the loads. Every later step works only with the element's stress state.</p></div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> A 20 mm axle carries the same loads. How much larger is each stress?</p></div>
+      <div class="frag a" data-step="4"><p>\((25/20)^3 = 1.95\) times: both stresses go as \(1/d^3\), so 20 percent off the diameter nearly doubles them. Once the element is drawn, every later step works with its stresses alone.</p></div>
     </div>
   </div>
 </section>
@@ -301,42 +294,36 @@ a{color:inherit}
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> The square along the axis or the one at 45 degrees? Pick one before advancing.</p></div>
       <div class="frag a" data-step="2"><p>The square at 45 degrees. It becomes a rectangle, longer one way and shorter the other: its sides lie along the principal directions, where the shear is zero. The square along the axis becomes a rhombus, which is pure shear.</p></div>
-      <div class="frag card" data-step="2"><p>In class on Monday, September 21, you try it on a foam rod. To try it alone, the <a href="https://me-en-372.github.io/me-en-372-student-template/foam-rod-combined-loading/">foam-rod tutorial</a> uses half a pool noodle and a marker (optional).</p></div>
+      <div class="frag card" data-step="2"><p>In class you try it on a foam rod. To try it alone, the <a href="https://me-en-372.github.io/me-en-372-student-template/foam-rod-combined-loading/">foam-rod tutorial</a> uses half a pool noodle and a marker (optional).</p></div>
     </div>
   </div>
 </section>
 
 <!-- 9 -->
-<section class="slide" data-menu="The spindle's element">
-  <h2>At A on the 25 mm spindle: 97.8 MPa of bending stress and 32.6 MPa of torsional shear</h2>
+<section class="slide" data-menu="Point B, the other candidate">
+  <h2>At B the bending stress is zero and two shears add, but only to 35.3 MPa</h2>
   <div class="body">
-    <div class="col" style="flex:0 0 560px">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l8-deck-element-num-step0.png" alt="The stress element at A on the spindle, x along the spindle">
-        <img class="frag" data-step="1" src="../../../assets/figures/l8-deck-element-num-step1.png" alt="The element at A with sigma x equal to 97.8 megapascals">
-        <img class="frag" data-step="2" src="../../../assets/figures/l8-deck-element-num-step2.png" alt="The element at A with sigma x 97.8, tau xy 32.6 and sigma y zero megapascals">
-      </div></div>
-    </div>
     <div class="col">
-      <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\sigma_x = \dfrac{Mc}{I} = \dfrac{32M}{\pi d^3} = \dfrac{32(150)}{\pi(0.025)^3} = 97.8\ \text{MPa}\)</div>
-        <p class="gloss">\(c = d/2\) and \(I = \pi d^4/64\) for a solid round section.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, Eq. (3-29a), p. 114</a></p>
+      <div class="eqblock">
+        <div class="eq small">\(\tau_V = \dfrac{4V}{3A} = \dfrac{4(1000)}{3(490.9)} = 2.7\ \text{MPa}\)</div>
+        <p class="gloss">\(\tau_V\): the largest transverse shear in a solid round section, on its neutral axis. \(A = \pi d^2/4 = 490.9\ \text{mm}^2\). With forces in N and lengths in mm, stresses come out in MPa.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Shigley Table 3-1, p. 121</a></p>
       </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\tau_{xy} = \dfrac{Tr}{J} = \dfrac{16T}{\pi d^3} = \dfrac{16(100)}{\pi(0.025)^3} = 32.6\ \text{MPa}\)</div>
-        <p class="gloss">\(r = d/2\) and \(J = \pi d^4/32\). The 32 and the 16 are easy to swap.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Shigley Section 3-12, Eqs. (3-37) and (3-38), p. 127</a></p>
+      <div class="frag eqblock">
+        <div class="eq small">\(\tau_{xy} = 32.6 + 2.7 = 35.3\ \text{MPa},\quad \sigma_x = 0\)</div>
+        <p class="gloss">On the side where the transverse shear runs the same way as the torsional shear. That is pure shear, so \(\sigma_1 = 35.3\) MPa and \(\tau_{\max} = 35.3\) MPa.</p>
       </div>
-      <div class="frag q" data-step="3"><p><b>Q:</b> A 20 mm spindle carries the same loads. How much larger is each stress?</p></div>
-      <div class="frag a" data-step="4"><p>\((25/20)^3 = 1.95\) times: both stresses go as \(1/d^3\), so 20 percent off the diameter nearly doubles them.</p></div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> Can B beat A here?</p></div>
+      <div class="frag a"><p>No. A carries 97.8 MPa of bending on top of the same torsional shear; B adds only 2.7 MPa of transverse shear. B can govern only when the moment arm is short next to the diameter, which L10 works through.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 10 -->
 <section class="slide" data-menu="Mohr's circle">
-  <h2>Mohr's circle turns the element into in-plane principal stresses of 107.7 and \(-9.9\) MPa</h2>
+  <h2>Mohr's circle turns A's element into in-plane principal stresses of 107.7 and \(-9.9\) MPa</h2>
   <div class="body">
     <div class="col" style="flex:0 0 600px">
       <div class="media-card plain"><div class="build">
@@ -360,12 +347,12 @@ a{color:inherit}
       </div>
       <div class="frag eqblock" data-step="3">
         <div class="eq small">\(\sigma_A,\ \sigma_B = C \pm R = 48.9 \pm 58.8 = 107.7,\ -9.9\ \text{MPa}\)</div>
-        <p class="gloss">\(\sigma_A \ge \sigma_B\): the in-plane principal stresses. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Shigley's Eq. (3-14), Section 3-6, p. 104</a> calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked.</p>
+        <p class="gloss">\(\sigma_A \ge \sigma_B\): the in-plane principal stresses. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a> calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked.</p>
       </div>
       <div class="frag eqblock" data-step="4">
         <div class="eq small">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y} = \dfrac{2(32.6)}{97.8 - 0}\)</div>
         <div class="eq small">\(2\phi_p = 33.7^\circ,\quad \phi_p = 16.8^\circ\)</div>
-        <p class="gloss">\(\phi_p\): the angle from the \(x\) axis to the \(\sigma_A\) direction, measured on the part; the circle shows \(2\phi_p\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Shigley Eq. (3-13), Section 3-6, p. 104</a>.</p>
+        <p class="gloss">\(\phi_p\): the angle from the axle's axis to the \(\sigma_A\) direction, measured on the part; the circle shows \(2\phi_p\). <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/6[data-uuid-7e376cf8afc944c68a9fcaf1819e46cc]/2[data-uuid-ef55bb9b65824fd08c8860843d6ab380]/2[data-uuid-7553d3b8377f4b30b2a0b1174fbc0145]/2/2/4[data-uuid-5293d669ca144cf5886a8a594c64aafe]">Shigley Eq. (3-13), p. 104</a>.</p>
       </div>
     </div>
   </div>
@@ -388,9 +375,10 @@ a{color:inherit}
         <div class="eq small">\(\tau_{2/3} = \dfrac{\sigma_2 - \sigma_3}{2}\)</div>
         <div class="eq small">\(\tau_{1/3} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>
         <p class="gloss">The principal shear stresses, the radii of the three circles.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, Eq. (3-19), p. 110</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/14[data-uuid-7772f7e9cc254d22b99df521ea8f95ea]/4/2[data-uuid-e01b6261ae9e493b983b3e5682be0c70]/4/1:5[hr%E2%80%99%2Cs%20c]">Figure 3-14, p. 110</a></p>
       </div>
-      <div class="callout"><p>The largest, \(\tau_{\max} = \tau_{1/3} = (\sigma_1 - \sigma_3)/2\), is always the circle on the outer pair.</p></div>
+      <div class="q"><p><b>Q:</b> Which circle gives the largest shear at the point?</p></div>
+      <div class="frag a"><p>Always the circle on the outer pair: \(\tau_{\max} = \tau_{1/3} = (\sigma_1 - \sigma_3)/2\).</p></div>
     </div>
   </div>
 </section>
@@ -401,9 +389,9 @@ a{color:inherit}
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l8-deck-spindle-three-step1.png" alt="The spindle's in-plane circle through sigma A and sigma B, with a dot at zero for the free surface">
-        <img class="frag" data-step="2" src="../../../assets/figures/l8-deck-spindle-three-step2.png" alt="Ranked: sigma 1 equal to 107.7, sigma 2 equal to 0, sigma 3 equal to minus 9.9; a smaller circle on each neighboring pair">
-        <img class="frag" data-step="3" src="../../../assets/figures/l8-deck-spindle-three-step3.png" alt="The largest circle is still the in-plane one: tau max equal to 58.8 megapascals">
+        <img src="../../../assets/figures/l8-deck-axle-three-step1.png" alt="The axle's in-plane circle through sigma A and sigma B, with a dot at zero for the free surface">
+        <img class="frag" data-step="2" src="../../../assets/figures/l8-deck-axle-three-step2.png" alt="Ranked: sigma 1 equal to 107.7, sigma 2 equal to 0, sigma 3 equal to minus 9.9; a smaller circle on each neighboring pair">
+        <img class="frag" data-step="3" src="../../../assets/figures/l8-deck-axle-three-step3.png" alt="The largest circle is still the in-plane one: tau max equal to 58.8 megapascals">
       </div></div>
     </div>
     <div class="col narrow">
@@ -420,17 +408,19 @@ a{color:inherit}
 </section>
 
 <!-- 13 -->
-<section class="slide" data-menu="Quick check: 100 and 50 MPa">
-  <h2>Q: A wall element carries 100 MPa one way and 50 MPa the other, with no shear. What is its largest shear stress?</h2>
+<section class="slide" data-menu="Quick check: an air tank">
+  <h2>Q: An air tank's wall carries 100 MPa around and 50 MPa along, with no shear. What is its largest shear stress?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><img class="media" src="../../../assets/figures/l8-deck-wall-element.png"
-        alt="A sealed can with a small square marked on its wall, and that square enlarged: 100 megapascals pulling around the can and 50 megapascals pulling along it"></div>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l8-ex2-air-tank.png"
+        alt="CAD model of a horizontal air-compressor tank on two saddles, with gauges G1 and G2 on the shell between the saddles, G2 turned 30 degrees; arrows show x along the tank and y around it"></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>The wall of a sealed soda can, away from its ends, is close to this state: 99 MPa around and 49.5 MPa along. Lecture 27, on Wednesday, November 4, shows where those come from.</p></div>
-      <div class="card"><p>No shear acts on these faces, so 100 and 50 MPa are already the in-plane principal stresses. The outer face is free.</p></div>
+      <div class="card"><p>At gauge G1, between the saddles, the air pressure stretches the wall 100 MPa around the tank and 50 MPa along it. The inside pressure is small next to these, so the wall is close to plane stress.</p></div>
+      <div class="card"><p>No shear acts on these faces, so 100 and 50 MPa are already the in-plane principal stresses.</p></div>
       <div class="q"><p><b>Q:</b> 25 MPa, 50 MPa, or something else? Commit to a number before advancing.</p></div>
+      <div class="frag a"><p>50 MPa. The in-plane circle gives only 25; the next slide draws the circle that gives 50.</p></div>
     </div>
   </div>
 </section>
@@ -454,7 +444,8 @@ a{color:inherit}
         <div class="eq small">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2} = \dfrac{100 - 0}{2} = 50\ \text{MPa}\)</div>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/10/6[data-uuid-d2a446c3cb834e8dba0047b0fe1dc00f]">Shigley Figure 3-16, p. 111</a>, both nonzero principal stresses of one sign</p>
       </div>
-      <div class="frag a" data-step="3"><p>It acts on planes tilted 45 degrees through the wall's thickness, which no rotation in the plane of the wall reaches. Leaving out the third circle understates the largest shear by half.</p></div>
+      <div class="q"><p><b>Q:</b> On which planes does the 50 MPa act?</p></div>
+      <div class="frag a" data-step="4"><p>On planes tilted 45 degrees through the wall's thickness, which no rotation in the plane of the wall reaches. Leaving out the third circle understates the largest shear by half.</p></div>
     </div>
   </div>
 </section>
@@ -500,7 +491,7 @@ a{color:inherit}
   <h2>The route runs loads, section, element at the critical point, circle, then all three principal stresses ranked</h2>
   <div class="body" style="flex-direction:column;gap:14px">
     <div class="media-card plain" style="flex:0 0 310px"><img class="media" src="../../../assets/figures/l8-deck-pipeline.png"
-      alt="Five small pictures joined by arrows: a loaded spindle, a moment diagram with its peak, a section with a point and its stress element, a Mohr's circle, and three circles"></div>
+      alt="Five small pictures joined by arrows: a loaded shaft, a section, a point with its stress element, a Mohr's circle, and three circles"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 30px">
       <div class="step"><span class="n">1</span><p>Loads: the internal bending moment, torque, shear and axial force, by statics.</p></div>
       <div class="step"><span class="n">4</span><p>Circle: \(C\) and \(R\), then \(\sigma_A\), \(\sigma_B\) and \(\phi_p\).</p></div>
@@ -513,18 +504,18 @@ a{color:inherit}
 
 <!-- 17 -->
 <section class="slide" data-menu="Shigley reading">
-  <h2>Shigley Sections 3-5 to 3-7 build the element, the circle and the three circles</h2>
+  <h2>Shigley Sections 3-5 and 3-7 build the element and the three circles</h2>
   <div class="body">
     <div class="col">
-      <div class="card blue reading"><b>The stress element</b><br>
+      <div class="card blue reading"><b>Required: the stress element</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Section 3-5, p. 101</a>, Cartesian stress components.</div>
-      <div class="card violet reading"><b>Mohr's circle for plane stress</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, with worked Examples <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/32[data-uuid-fe39aedd869749f2bd84000a848c1a7e]/2[data-uuid-76624eabb9334c899f48777524fe3dde]/1:9[e%203%2C%E2%80%934]">3-4</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/30[data-uuid-4a53cb76dae2418d88309efdccd950ff]/2[data-uuid-31dd7072566e4e5da81f2793e807fe38]/1:9[e%203%2C%E2%80%935]">3-5</a>, pp. 104 to 107, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/18[data-uuid-f28628dbc4004e53999e5711364693ef]/4/2[data-uuid-a32f37b29fa844fca38917ffb31c41e5]/4">Figure 3-12, p. 106</a>.</div>
-      <div class="card amber reading"><b>Three principal stresses and three circles</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/14[data-uuid-7772f7e9cc254d22b99df521ea8f95ea]/4/2[data-uuid-e01b6261ae9e493b983b3e5682be0c70]/4/1:5[hr%E2%80%99%2Cs%20c]">Figure 3-14, p. 110</a>; worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/2[data-uuid-2393032c2ff64c139817de2a458c2071]/1:9[e%203%2C%E2%80%936]">Example 3-6, p. 111</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/10/6[data-uuid-d2a446c3cb834e8dba0047b0fe1dc00f]">Figure 3-16, p. 111</a>, both nonzero principal stresses of one sign.</div>
-      <div class="card reading"><b>The stress formulas</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Section 3-9, p. 112</a>, axial; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a>, bending; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>, transverse shear; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, torsion.</div>
-      <div class="card reading"><b>In class on Monday, September 21</b><br>
+      <div class="card amber reading"><b>Required: three principal stresses and three circles</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, general three-dimensional stress, with the three circles of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/14[data-uuid-7772f7e9cc254d22b99df521ea8f95ea]/4/2[data-uuid-e01b6261ae9e493b983b3e5682be0c70]/4/1:5[hr%E2%80%99%2Cs%20c]">Figure 3-14, p. 110</a>.</div>
+      <div class="card violet reading"><b>Optional: Mohr's circle for plane stress, again</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/32[data-uuid-fe39aedd869749f2bd84000a848c1a7e]/2[data-uuid-76624eabb9334c899f48777524fe3dde]/1:9[e%203%2C%E2%80%934]">Example 3-4, p. 104</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/30[data-uuid-4a53cb76dae2418d88309efdccd950ff]/2[data-uuid-31dd7072566e4e5da81f2793e807fe38]/1:9[e%203%2C%E2%80%935]">Example 3-5, p. 107</a>; worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/2[data-uuid-2393032c2ff64c139817de2a458c2071]/1:9[e%203%2C%E2%80%936]">Example 3-6, p. 111</a>, and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/10/6[data-uuid-d2a446c3cb834e8dba0047b0fe1dc00f]">Figure 3-16, p. 111</a>, both nonzero principal stresses of one sign.</div>
+      <div class="card reading"><b>Optional: the stress formulas, again</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Section 3-9, p. 112</a>, axial; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a>, bending; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>, transverse shear, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Table 3-1, p. 121</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, torsion.</div>
+      <div class="card reading"><b>In class</b><br>
         The combined-loading foam rod: a stress element drawn on the rod and rotated until the principal directions show.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
@@ -536,23 +527,23 @@ a{color:inherit}
   <h1>Pick the point, draw its element, then rank all three principal stresses</h1>
   <div style="display:grid;grid-template-columns:1fr 1.45fr;gap:14px;margin-top:22px;max-width:1180px">
     <div class="card blue">
-      <div class="eq">\(\sigma_x = \dfrac{32M}{\pi d^3},\quad \tau_{xy} = \dfrac{16T}{\pi d^3}\)</div>
-      <p class="mini">Surface of a solid round shaft. \(M\): bending moment. \(T\): torque. \(d\): diameter.</p>
+      <div class="eq">\(\sigma_x = \dfrac{F_a}{A} \pm \dfrac{32M}{\pi d^3},\quad \tau_{xy} = \dfrac{16T}{\pi d^3}\)</div>
+      <p class="mini">The stresses at a surface point of a solid round shaft. Use them at the outer fiber, point A, where bending and torsion stack. They hold away from shoulders, holes and the points where loads are applied.</p>
     </div>
     <div class="card violet">
       <div class="eq" style="font-size:21px;white-space:nowrap">\(\sigma_A, \sigma_B = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
-      <p class="mini">The in-plane principal stresses; the square root is \(R\), the largest in-plane shear.</p>
+      <p class="mini">Shigley Eq. (3-14): the in-plane principal stresses, \(C \pm R\). The square root is \(R\), the largest in-plane shear. Any plane stress element.</p>
     </div>
     <div class="card">
       <div class="eq">\(\tan 2\phi_p = \dfrac{2\tau_{xy}}{\sigma_x - \sigma_y}\)</div>
-      <p class="mini">\(\phi_p\): from the \(x\) axis to a principal direction.</p>
+      <p class="mini">Eq. (3-13): the angle \(\phi_p\) from the \(x\) axis to a principal direction, measured on the part.</p>
     </div>
     <div class="card green">
       <div class="eq">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>
-      <p class="mini">After ranking \(\sigma_A\), \(\sigma_B\) and the free-surface zero as \(\sigma_1 \ge \sigma_2 \ge \sigma_3\).</p>
+      <p class="mini">The largest shear at a point, from the biggest of the three circles. Rank \(\sigma_A\), \(\sigma_B\) and the free-surface zero as \(\sigma_1 \ge \sigma_2 \ge \sigma_3\) first.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 4 check-in, read this before Monday, September 21 at noon.</p>
+  <p class="sub" style="font-size:18px">Tension positive; \(\tau_{xy}\) positive in \(+y\) on the \(+x\) face; on Mohr's circle, clockwise shear is plotted up.</p>
 </section>
 
 <div id="prog"></div>

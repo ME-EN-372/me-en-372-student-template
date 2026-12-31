@@ -130,8 +130,8 @@ a{color:inherit}
 
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
-  <h1>One stub shaft in bending, tension and torsion, taken to all three principal stresses</h1>
-  <p class="sub">ME EN 372, Lecture 10, pre-class for Friday, September 25</p>
+  <h1>Combined loading III: one stub shaft in bending, tension and torsion, taken to all three principal stresses</h1>
+  <p class="sub">ME EN 372, Lecture 10, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <path d="M40 20 V160" stroke="#14203f" stroke-width="7"/>
@@ -145,74 +145,56 @@ a{color:inherit}
 </section>
 
 <!-- 2 -->
-<section class="slide" data-menu="A bolt on the wrench: the question">
-  <h2>Q: While the wrench is still turning, is a bolt more stressed than its preload alone?</h2>
+<section class="slide" data-menu="A robot wrist: the question">
+  <h2>Q: A robot wrist's stub shaft is bent, pulled and twisted at once. Which of the three loads makes the most stress?</h2>
   <div class="body">
-    <div class="col" style="flex:0 0 600px">
-      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A sailor kneels on an aircraft carrier deck and pulls a long torque wrench on one of a row of bolts along the catapult track</div></div>
-      <p class="credit">Photo: U.S. Navy, Shawn J. Stewart, <a href="https://commons.wikimedia.org/wiki/File:US_Navy_110805-N-EE987-129_Aviation_Boatswain%27s_Mate_(Equipment)_Airman_Troyphilip_Obuga,_from_the_Philippines,_uses_a_torque_wrench.jpg">US Navy 110805-N-EE987-129</a>, public domain, Wikimedia Commons.</p>
+    <div class="col" style="flex:0 0 580px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l10-ex1-robot-wrist.png"
+        alt="CAD model of a robot wrist: a solid 30 millimeter stub shaft leaves the face of a housing and carries a coupler flange 120 millimeters out; arrows show a 4.0 kilonewton force down on the coupler and an 8.0 kilonewton axial pull, and the coupler also carries a 150 newton meter torque"></div>
+      <p class="credit">Computer-aided design (CAD) model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col">
-      <div class="card"><p>Sailors torque the bolts along a catapult track on the USS Ronald Reagan, August 5, 2011. Turning the nut stretches each bolt, and that stretch is the bolt's preload.</p></div>
-      <div class="q"><p><b>Q:</b> While the wrench is still turning, is the bolt stressed the same as its preload alone, a little more, or a lot more? Pick one before advancing.</p></div>
-      <div class="frag a"><p>A lot more. Friction in the threads also twists the shank. For an M12 bolt with 37.9 kN of preload, the largest normal stress rises 24 percent and the largest shear 49 percent. The deck works it out after the stub shaft.</p></div>
+      <div class="card"><p>A solid steel stub shaft, \(d = 30\ \text{mm}\), leaves the wrist's housing. At the coupler, 120 mm out, the tool load gives a force \(F = 4.0\ \text{kN}\) down, an axial pull \(F_a = 8.0\ \text{kN}\) and a torque \(T = 150\ \text{N}\cdot\text{m}\).</p></div>
+      <div class="q"><p><b>Q:</b> The side force, the pull or the twist: which makes the most stress? Pick one before advancing.</p></div>
+      <div class="frag a"><p>The side force, through bending: 181.1 MPa at the top of the shaft at the housing face, against 11.3 MPa from the pull and 28.3 MPa of shear from the twist. Combined there, the largest shear is 100.3 MPa.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 3 -->
-<section class="slide" data-menu="The stub shaft">
-  <h2>One stub shaft carries bending, tension and torsion at the same time</h2>
+<section class="slide" data-menu="Loads at the housing face">
+  <h2>The housing face carries the largest bending moment, 480 N·m, with the same shear, pull and torque as every other section</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l10-deck-shaft-step1.png" alt="A solid shaft 30 millimeters in diameter, fixed in a wall and free 120 millimeters out">
-        <img class="frag" data-step="1" src="../../../assets/figures/l10-deck-shaft-step2.png" alt="At the free end: a 4 kilonewton force down, an 8 kilonewton pull along the axis, and a 150 newton meter torque about it">
+        <img src="../../../assets/figures/l10-deck-wrist-moment-step1.png" alt="The stub, fixed at the housing face, with the force F of 4.0 kilonewtons down, the pull F a of 8.0 kilonewtons and the torque T of 150 newton meters at its free end, above empty axes of bending moment against x">
+        <img class="frag" data-step="1" src="../../../assets/figures/l10-deck-wrist-moment-step2.png" alt="The moment is a straight line, zero at the free end and largest at the housing face">
+        <img class="frag" data-step="2" src="../../../assets/figures/l10-deck-wrist-moment-step3.png" alt="Minus 480 newton meters at the housing face">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A solid shaft, \(d = 30\ \text{mm}\), sticks out \(l = 120\ \text{mm}\) from a wall. At its free end it carries a transverse force \(F = 4\ \text{kN}\), an axial pull \(P = 8\ \text{kN}\) and a torque \(T = 150\ \text{N}\cdot\text{m}\).</p></div>
-      <div class="frag card violet" data-step="1"><p><b>The goal:</b> all three principal stresses and the largest shear at the worst point. The route is the same five steps every time:</p>
-        <p class="pipe"><span>loads</span> <span>section</span> <span>element</span> <span>circle</span> <span>rank</span></p></div>
-      <div class="frag q" data-step="2"><p><b>Q:</b> Cut the shaft anywhere. Which internal loads are the same at every cut, and which one changes?</p></div>
-      <div class="frag a" data-step="3"><p>\(P\), \(T\) and the shear force \(V = F\) are the same at every cut. Only the bending moment changes: it grows from zero at the free end to its largest at the wall.</p></div>
+      <div class="card"><p>Idealize the housing as a wall: the stub is a cantilever fixed at the housing face, with \(x\) measured from there.</p></div>
+      <div class="frag eqblock" data-step="1">
+        <div class="eq">\(M = -F(l - x)\)</div>
+        <p class="gloss">\(l = 120\ \text{mm}\): the stub's length. Negative because the stub bends down toward its free end, which puts the top in tension.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Shigley Section 3-2, p. 94</a></p>
+      </div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(M = -Fl = -4000(0.120) = -480\ \text{N}\cdot\text{m}\)</div>
+      </div>
+      <div class="frag q" data-step="2"><p><b>Q:</b> Which internal loads are the same at every cut along the stub?</p></div>
+      <div class="frag a" data-step="3"><p>\(F_a\), \(T\) and the shear force \(V = F\). Only \(M\) changes, so the housing face is the section to check.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 4 -->
-<section class="slide" data-menu="Loads at the wall section">
-  <h2>The wall section carries the largest bending moment, 480 N·m, with the same shear, pull and torque</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l10-deck-moment-step1.png" alt="The loaded shaft above empty axes of bending moment against x, measured from the wall">
-        <img class="frag" data-step="1" src="../../../assets/figures/l10-deck-moment-step2.png" alt="The moment is a straight line, zero at the free end and largest at the wall">
-        <img class="frag" data-step="2" src="../../../assets/figures/l10-deck-moment-step3.png" alt="Minus 480 newton meters at the wall">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="frag eqblock" data-step="1">
-        <div class="eq">\(M = -F(l - x)\)</div>
-        <p class="gloss">\(x\): distance from the wall. \(M\): bending moment, negative here because the shaft bends down toward its free end, which puts the top in tension.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Shigley Section 3-2, p. 94</a></p>
-      </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq">\(M = -Fl = -4000(0.120) = -480\ \text{N}\cdot\text{m}\)</div>
-        <p class="gloss">At the wall, \(x = 0\). The same section also carries \(V = 4\ \text{kN}\), \(P = 8\ \text{kN}\) and \(T = 150\ \text{N}\cdot\text{m}\).</p>
-      </div>
-      <div class="frag card" data-step="2"><p>So the wall is the section to check. The next question is which point inside it.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 5 -->
 <section class="slide" data-menu="Two candidate points">
-  <h2>Two points in the wall section compete: A on top and B on the neutral axis</h2>
+  <h2>Two points in the section at the housing face compete: A on top and B on the neutral axis</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l10-deck-section-step1.png" alt="The round wall section seen from the free end, with its neutral axis dashed">
+        <img src="../../../assets/figures/l10-deck-section-step1.png" alt="The round section at the housing face seen from the free end, with its neutral axis dashed">
         <img class="frag" data-step="1" src="../../../assets/figures/l10-deck-section-step2.png" alt="The normal stress through the height: 192.4 megapascals of tension at the top and 169.8 of compression at the bottom">
         <img class="frag" data-step="2" src="../../../assets/figures/l10-deck-section-step3.png" alt="Torsional shear of 28.3 megapascals all round the surface, and transverse shear from V that is zero at top and bottom and 7.5 on the neutral axis">
         <img class="frag" data-step="3" src="../../../assets/figures/l10-deck-section-step4.png" alt="Point A at the top of the section and point B at the side, on the neutral axis">
@@ -220,14 +202,14 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Bending is as large at the bottom as at the top. Why does the top win?</p></div>
-      <div class="frag a" data-step="1"><p>At the top the axial tension adds to the bending tension: 192.4 MPa. At the bottom it takes away from the bending compression: 169.8 MPa. At the top the surviving contributions stack rather than cancel.</p></div>
+      <div class="frag a" data-step="1"><p>At the top the axial tension adds to the bending tension: 192.4 MPa. At the bottom it takes away from the bending compression: 169.8 MPa.</p></div>
       <div class="frag card" data-step="3"><p><b>A</b>, the top: largest bending stress plus the axial stress, with the torsional shear. The transverse shear is zero there.</p></div>
       <div class="frag card" data-step="3"><p><b>B</b>, the side on the neutral axis: no bending stress, but the transverse shear is largest there and adds to the torsional shear.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 6 -->
+<!-- 5 -->
 <section class="slide" data-menu="Point A's stress element">
   <h2>At point A: 192.4 MPa of normal stress and 28.3 MPa of shear</h2>
   <div class="body">
@@ -240,25 +222,25 @@ a{color:inherit}
     </div>
     <div class="col">
       <div class="frag eqblock" data-step="1">
-        <div class="eq">\(\sigma_x = \dfrac{P}{A} + \dfrac{32|M|}{\pi d^3} = 11.3 + 181.1 = 192.4\ \text{MPa}\)</div>
-        <p class="gloss">\(A = \pi d^2/4 = 707\ \text{mm}^2\): area of the section. The bending term is \(|M|c/I\), with \(c = d/2\) and the second-area moment \(I = \pi d^4/64\). Both terms are tension at the top, so they add.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4/2[data-uuid-846113ae47a2418ca0a4cace257a9d6a]/22[data-uuid-3fb2302f557e4fa3b071e076da88dc25]/1:477[f%20t%2Che%20]">Shigley Eq. (3-25), p. 112</a> (written there with \(F\)); <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4/2[data-uuid-fc57dc125e9b44ddb3e2b958ae26edd0]/26[data-uuid-db43db164ee842bf8024f094f962d7b6]/2[data-uuid-3f958176cf2d48bfbaad89f0b633f9e6]/2[data-uuid-6cc78b24a1bc4950a3da0f230cfa6c38]/2/2/4[data-uuid-71bd5174bbce400485cc0349db2d666c]">Eq. (3-29a), p. 114</a></p>
+        <div class="eq">\(\sigma_x = \dfrac{F_a}{A} + \dfrac{32|M|}{\pi d^3} = 11.3 + 181.1 = 192.4\ \text{MPa}\)</div>
+        <p class="gloss">\(A = \pi d^2/4 = 706.9\ \text{mm}^2\). The bending term is \(|M|c/I\), with \(c = d/2\) and \(I = \pi d^4/64\). Both terms are tension at the top, so they add.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Shigley Section 3-9, p. 112</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq">\(\tau_{xy} = \dfrac{16T}{\pi d^3} = \dfrac{16(150)}{\pi(0.030)^3} = 28.3\ \text{MPa}\)</div>
-        <p class="gloss">This is \(Tr/J\) with \(r = d/2\) and \(J = \pi d^4/32\), the polar second-area moment. The transverse shear adds nothing at A, where it is zero.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/26[data-uuid-4a93923b499949a09fc8af8c222f2574]/2[data-uuid-1d3937441fe24ff3a62358ccd036a098]/2[data-uuid-c97fffca52624b56b1d92c99dca74c63]/2/2/4[data-uuid-b0f9e091ab1b4c55a241d923db3a7036]">Shigley Eq. (3-37), p. 127</a></p>
+        <p class="gloss">This is \(Tr/J\) with \(r = d/2\) and \(J = \pi d^4/32\). The transverse shear adds nothing at A, where it is zero.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/26[data-uuid-4a93923b499949a09fc8af8c222f2574]/2[data-uuid-1d3937441fe24ff3a62358ccd036a098]/2[data-uuid-c97fffca52624b56b1d92c99dca74c63]/2/2/4[data-uuid-b0f9e091ab1b4c55a241d923db3a7036]">Shigley Eq. (3-37), p. 127</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/42[data-uuid-cd586822889c4b1eb0b95ee1016b10a7]/6[data-uuid-4c96ef1deb9744e58f3e6dc30919d618]/2[data-uuid-fde9eb1d7dcc4b42a1ba1e93a98ef34e]/2[data-uuid-46ccba9a0fb8498ab0e39f958e35d135]/2/2/4[data-uuid-ea62141ff2494e2381758c5f53db4af0]">Eq. (3-40)</a></p>
       </div>
       <div class="frag card" data-step="2"><p>Once the element is drawn, the loads have done their job. Everything from here on works with the element's stresses alone.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 7 -->
+<!-- 6 -->
 <section class="slide" data-menu="The third principal stress">
   <h2>The free surface carries no stress, so point A has a third principal stress: zero</h2>
   <div class="body">
-    <div class="col" style="flex:0 0 500px">
+    <div class="col" style="flex:0 0 420px">
       <div class="media-card plain"><div class="build">
         <img src="../../../assets/figures/l10-deck-cube-a-step1.png" alt="Point A's element drawn as a cube: sigma x and the shear pair on the x and y faces; the z face on top is the shaft's surface">
         <img class="frag" data-step="1" src="../../../assets/figures/l10-deck-cube-a-step2.png" alt="The z face is the free surface: sigma z, tau zx and tau zy are all zero">
@@ -268,10 +250,10 @@ a{color:inherit}
       <div class="q"><p><b>Q:</b> What stress acts on the \(z\) face, the shaft's own surface?</p></div>
       <div class="frag a" data-step="1"><p>None: \(\sigma_z = \tau_{zx} = \tau_{zy} = 0\). A face with no shear on it is a principal plane, and its normal stress, zero, is a principal stress. Plane stress is still three dimensional.</p></div>
       <div class="frag eqblock" data-step="2">
-        <p class="lead">The principal stresses are the three roots of Shigley's cubic:</p>
-        <div class="eq small">\(\begin{aligned}\sigma^3 &amp;- (\sigma_x + \sigma_y + \sigma_z)\sigma^2 + (\sigma_x\sigma_y + \sigma_x\sigma_z + \sigma_y\sigma_z - \tau_{xy}^2 - \tau_{yz}^2 - \tau_{zx}^2)\sigma\\ &amp;- (\sigma_x\sigma_y\sigma_z + 2\tau_{xy}\tau_{yz}\tau_{zx} - \sigma_x\tau_{yz}^2 - \sigma_y\tau_{zx}^2 - \sigma_z\tau_{xy}^2) = 0\end{aligned}\)</div>
-        <p class="gloss">Its roots are the eigenvalues of the stress tensor, the 3 by 3 matrix of the six stress components.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/8[data-uuid-16bb339cd304400bbb50ded8d197a2d2]/2[data-uuid-909e6db99b3f4626a4e20556b8285f3f]/2[data-uuid-1958c805d9b04883984ec6e10ada2c9a]/2/2/4[data-uuid-c8ad102e35b84472a0f26f073bb84f0f]">Shigley Eq. (3-18), p. 109</a></p>
+        <p class="lead">The principal stresses are the three roots of a cubic:</p>
+        <div class="eq small" style="font-size:16px">\(\begin{aligned}\sigma^3 &amp;- (\sigma_x + \sigma_y + \sigma_z)\sigma^2 + (\sigma_x\sigma_y + \sigma_x\sigma_z + \sigma_y\sigma_z - \tau_{xy}^2 - \tau_{yz}^2 - \tau_{zx}^2)\sigma\\ &amp;- (\sigma_x\sigma_y\sigma_z + 2\tau_{xy}\tau_{yz}\tau_{zx} - \sigma_x\tau_{yz}^2 - \sigma_y\tau_{zx}^2 - \sigma_z\tau_{xy}^2) = 0\end{aligned}\)</div>
+        <p class="gloss">Its roots are the eigenvalues of the stress tensor, the 3 by 3 matrix of the six stress components. At A the matrix has \(\sigma_x = 192.4\) and \(\tau_{xy} = 28.3\) MPa and zeros elsewhere.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a></p>
       </div>
       <div class="frag eqblock" data-step="3">
         <p class="lead">At A, \(\sigma_y = \sigma_z = \tau_{yz} = \tau_{zx} = 0\), and it factors:</p>
@@ -282,7 +264,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 8 -->
+<!-- 7 -->
 <section class="slide" data-menu="The in-plane circle">
   <h2>The in-plane circle gives 196.5 MPa and \(-4.1\) MPa, and the free surface adds 0</h2>
   <div class="body">
@@ -298,7 +280,7 @@ a{color:inherit}
         <div class="eq">\(\sigma_A, \sigma_B = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}\)</div>
         <div class="eq small">\(= 96.2 \pm \sqrt{96.2^2 + 28.3^2} = 96.2 \pm 100.3\)</div>
         <div class="eq small">\(= 196.5,\ -4.1\ \text{MPa}\)</div>
-        <p class="gloss">\(\sigma_A\), \(\sigma_B\): the two in-plane principal stresses. Eq. (3-14) calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked. The center is \(C = 96.2\) MPa and the radius \(R = 100.3\) MPa.</p>
+        <p class="gloss">\(\sigma_A\), \(\sigma_B\): the two in-plane principal stresses. Eq. (3-14) calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked. \(C = 96.2\) MPa and \(R = 100.3\) MPa.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a></p>
       </div>
       <div class="frag card" data-step="2"><p>The two in-plane principal stresses straddle zero: one tension, one slight compression. The free surface's zero falls between them.</p></div>
@@ -306,7 +288,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 9 -->
+<!-- 8 -->
 <section class="slide" data-menu="Three circles and the largest shear">
   <h2>Ranked 196.5, 0 and \(-4.1\) MPa, the three circles give an absolute largest shear of 100.3 MPa</h2>
   <div class="body">
@@ -325,7 +307,7 @@ a{color:inherit}
       <div class="frag eqblock" data-step="2">
         <div class="eq">\(\begin{aligned}\tau_{1/3} &= \dfrac{\sigma_1 - \sigma_3}{2}\\[6pt] &= \dfrac{196.5 + 4.1}{2} = 100.3\ \text{MPa}\end{aligned}\)</div>
         <p class="gloss">\(\tau_{1/3}\): the principal shear stress from the largest circle, which is the largest shear at the point, \(\tau_{\max}\). It acts on planes at 45° to the \(\sigma_1\) and \(\sigma_3\) directions.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/24[data-uuid-25b044ac42ca40b0ba2edb63dd955354]/2[data-uuid-ce642691a7774b2cb8c07b09356a7686]/2[data-uuid-84c38d6bb33f4421bd4597814177f42e]/2/2/4[data-uuid-b1ebe439134b4d6cba027b1f920a681f]">Shigley Eq. (3-19), p. 110</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/14[data-uuid-7772f7e9cc254d22b99df521ea8f95ea]/4/2[data-uuid-e01b6261ae9e493b983b3e5682be0c70]/4/1:5[hr%E2%80%99%2Cs%20c]">Figure 3-14, p. 110</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/14[data-uuid-7772f7e9cc254d22b99df521ea8f95ea]/4/2[data-uuid-e01b6261ae9e493b983b3e5682be0c70]/4/1:5[hr%E2%80%99%2Cs%20c]">Figure 3-14, p. 110</a></p>
       </div>
       <div class="frag q" data-step="3"><p><b>Q:</b> Did counting the free surface's zero change \(\tau_{\max}\) here?</p></div>
       <div class="frag a" data-step="4"><p>No. The zero sits between \(\sigma_1\) and \(\sigma_3\), so the in-plane circle was already the largest. The check still costs only one line.</p></div>
@@ -333,7 +315,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 10 -->
+<!-- 9 -->
 <section class="slide" data-menu="When the zero matters">
   <h2>When both in-plane principal stresses are tension, the zero sets the largest circle</h2>
   <div class="body">
@@ -346,13 +328,13 @@ a{color:inherit}
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> A point on a free surface has in-plane principal stresses of 80 MPa and 30 MPa, both tension. What is the largest shear stress?</p></div>
       <div class="frag a" data-step="1"><p>40 MPa, not 25. Ranked, the principal stresses are 80, 30 and 0, so the largest circle runs from 0 to 80: \(\tau_{\max} = (80 - 0)/2 = 40\) MPa.</p></div>
-      <div class="frag card amber" data-step="1"><p>Leaving out the third circle understates the largest shear whenever both in-plane principal stresses have the same sign. Pressure vessels are the usual case.</p>
+      <div class="frag card amber" data-step="1"><p>Leaving out the third circle understates the largest shear whenever both in-plane principal stresses have the same sign. Pressurized walls, like the air tank of L8, are the usual case.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/10/6[data-uuid-d2a446c3cb834e8dba0047b0fe1dc00f]">Shigley Figure 3-16, p. 111</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- 11 -->
+<!-- 10 -->
 <section class="slide" data-menu="Point B's stress element">
   <h2>At point B the bending stress vanishes, but two shears add to 35.8 MPa</h2>
   <div class="body">
@@ -364,12 +346,12 @@ a{color:inherit}
     </div>
     <div class="col">
       <div class="eqblock">
-        <div class="eq">\(\sigma_x = \dfrac{P}{A} = \dfrac{8000}{707 \times 10^{-6}} = 11.3\ \text{MPa}\)</div>
-        <p class="gloss">B sits on the neutral axis, where the bending stress is zero.</p>
+        <div class="eq">\(\sigma_x = \dfrac{F_a}{A} = \dfrac{8000}{706.9} = 11.3\ \text{MPa}\)</div>
+        <p class="gloss">B sits on the neutral axis, where the bending stress is zero. With forces in N and areas in mm², stresses come out in MPa.</p>
       </div>
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(\tau_{xy} = \dfrac{16T}{\pi d^3} + \dfrac{4V}{3A} = 28.3 + 7.5 = 35.8\ \text{MPa}\)</div>
-        <p class="gloss">\(4V/(3A)\): the largest transverse shear stress in a solid round section, on its neutral axis. \(V = 4\ \text{kN}\): the shear force. On this side of the shaft it runs the same way as the torsional shear.</p>
+        <p class="gloss">\(4V/(3A)\): the largest transverse shear stress in a solid round section, on its neutral axis. \(V = 4.0\ \text{kN}\). On this side of the shaft it runs the same way as the torsional shear.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Shigley Table 3-1, p. 121</a></p>
       </div>
       <div class="frag card" data-step="1"><p>Stresses combine only at the same point. The 181.1 MPa of bending at A and the 7.5 MPa of transverse shear at B never meet.</p></div>
@@ -377,7 +359,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 12 -->
+<!-- 11 -->
 <section class="slide" data-menu="A against B">
   <h2>Point B reaches only 36.3 MPa of shear, so point A governs by a factor of 2.8</h2>
   <div class="body">
@@ -390,18 +372,18 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Before drawing B's circle: can 35.8 MPa of shear, with almost no normal stress, beat A's 100.3 MPa?</p></div>
+      <div class="frag a" data-step="2"><p>No. A nearly pure shear circle has a radius close to the shear itself, and 36 is far short of 100. A governs: \(100.3/36.3 = 2.8\).</p></div>
       <div class="frag eqblock" data-step="2">
         <div class="eq small">\(C = 5.7,\quad R = \sqrt{5.7^2 + 35.8^2} = 36.3\ \text{MPa}\)</div>
         <div class="eq small">\(\sigma_1 = 41.9,\quad \sigma_2 = 0,\quad \sigma_3 = -30.6\ \text{MPa}\)</div>
         <p class="gloss">The zero is in the middle again, so \(\tau_{\max} = R = 36.3\) MPa.</p>
       </div>
-      <div class="frag a" data-step="2"><p>No. A nearly pure shear circle has a radius close to the shear itself, and 36 is far short of 100. A governs: \(100.3/36.3 = 2.8\).</p></div>
-      <div class="frag card" data-step="2"><p>The check turns "A governs" from an assumption into a checked fact. When the shear is large next to the bending, check B.</p></div>
+      <div class="frag card" data-step="2"><p>The check turns "A governs" from an assumption into a checked fact. When the torque is large and the moment arm short, check B.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 13 -->
+<!-- 12 -->
 <section class="slide" data-menu="Shorten the stub yourself">
   <h2>Shortening the stub shrinks the shear at A but leaves the shear at B unchanged</h2>
   <div class="body">
@@ -436,56 +418,49 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 14 -->
-<section class="slide" data-menu="Back to the bolt">
-  <h2>Back to the bolt: the twist raises the largest normal stress from 450 to 560 MPa</h2>
+<!-- 13 -->
+<section class="slide" data-menu="Example 2: a countershaft sprocket">
+  <h2>Example 2: a motorcycle's countershaft carries a large chain torque on a very short overhang</h2>
   <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l10-deck-bolt-step1.png" alt="The preload alone: a circle from 0 to 450 megapascals, whose top is at 225">
-        <img class="frag" data-step="1" src="../../../assets/figures/l10-deck-bolt-step2.png" alt="With the thread torque: points at 450 and 248 counterclockwise and at 0 and 248 clockwise, and a much larger circle">
-        <img class="frag" data-step="2" src="../../../assets/figures/l10-deck-bolt-step3.png" alt="Principal stresses 560, 0 and minus 110; tau max 335">
-      </div></div>
+    <div class="col" style="flex:0 0 560px">
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l10-ex2-sprocket.png"
+        alt="CAD model of a motorcycle countershaft: a 25 millimeter shaft leaves a bearing housing; the front sprocket, held by a nut, sits just outboard of the bearing, and the chain leaves the top of the sprocket with an arrow for the 6.0 kilonewton chain pull; a dimension shows 15 millimeters from the bearing's center plane to the sprocket's"></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
+      <div class="card"><p>A solid steel countershaft, \(d = 25\ \text{mm}\). The front sprocket, pitch radius 35 mm, is centered 15 mm outboard of the bearing. Hard acceleration in first gear pulls the chain with \(F = 6.0\ \text{kN}\), which is also the shear force \(V\) at the bearing.</p></div>
       <div class="eqblock">
-        <div class="eq small">\(\sigma = \dfrac{F_i}{A_t} = \dfrac{37\,900}{84.3} = 450\ \text{MPa}\)</div>
-        <p class="gloss">\(F_i\): the preload of Lecture 33's M12 bolt (Wednesday, November 18). \(A_t = 84.3\ \text{mm}^2\): its tensile-stress area, from Shigley Table 8-1 (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/300[data-uuid-fb4e4edf4d0042dc9e38bad6c6583895]!/4">Section 8-1, p. 434</a>).</p>
+        <div class="eq small">\(T = 6000(0.035) = 210\ \text{N}\cdot\text{m}\)</div>
+        <div class="eq small">\(M = 6000(0.015) = 90\ \text{N}\cdot\text{m}\)</div>
       </div>
-      <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\tau = \dfrac{16T}{\pi d_r^3} = \dfrac{16(46.6)}{\pi(0.00985)^3} = 248\ \text{MPa}\)</div>
-        <p class="gloss">\(T = 46.6\ \text{N}\cdot\text{m}\): the torque to turn the nut against the thread friction (\(f = 0.15\)), from <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/302[data-uuid-17535baa46cb4f91acd7a52c3e5defd1]!/4/2[data-uuid-9a8a02f4c33c4effba70b6c9e41e96cb]/74[data-uuid-b65f1c8274cd41dc826adbc8746bc0a1]/2[data-uuid-8f896474d4de4dfc9d603f652a2fbf72]/2[data-uuid-7b7f9e4255744831b83e773ee3a2fb2e]/2/2/4[data-uuid-b81cd96539824ff7812ba6362cea8451]">Shigley Eq. (8-5), p. 440</a>, about half the wrench torque. \(d_r = 9.85\ \text{mm}\): the minor diameter.</p>
+      <div class="frag eqblock">
+        <p class="lead">A, the outer fiber in the plane of the pull: \(\sigma_x = 58.7\), \(\tau_{xy} = 68.4\), \(C = 29.3\), \(R = 74.5\) MPa, so \(\sigma_1 = 103.8\), \(\sigma_3 = -45.1\) and \(\tau_{\max} = 74.5\) MPa.</p>
       </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\sigma_1, \sigma_2, \sigma_3 = 560,\ 0,\ -110\ \text{MPa}\)</div>
-        <div class="eq small">\(\tau_{\max} = (560 + 110)/2 = 335\ \text{MPa}\)</div>
+      <div class="frag eqblock">
+        <p class="lead">B, on the neutral axis: \(\tau_V = 4(6000)/(3 \times 490.9) = 16.3\) MPa, so \(\tau_{xy} = 68.4 + 16.3 = 84.7\) MPa of pure shear, and \(\tau_{\max} = 84.7\) MPa.</p>
       </div>
-      <div class="frag a" data-step="2"><p>Against the preload alone, 450 and 225 MPa: 24 percent more normal stress and 49 percent more shear. Much of the twist relaxes once the wrench lets go, and the preload stays.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-menu="Example 2: B governs">
+  <h2>On the countershaft, point B has the larger shear: 84.7 MPa against 74.5 at A</h2>
+  <div class="body" style="flex-direction:column;gap:10px">
+    <div class="media-card plain" style="flex:0 0 340px"><img class="media" src="../../../assets/figures/l10-ex2-sprocket-mohr.png"
+      alt="Two three-circle Mohr's diagrams for the countershaft. Point A: in-plane circle from minus 45.1 to 103.8 megapascals, tau max 74.5. Point B: pure shear, circle from minus 84.7 to 84.7 centered at zero, tau max 84.7."></div>
+    <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px">
+      <div class="eqblock">
+        <div class="eq small">\(\dfrac{\tau_V}{\sigma_x} = \dfrac{16V/(3\pi d^2)}{32Vs/(\pi d^3)} = \dfrac{d}{6s}\)</div>
+        <p class="gloss">For a force at an overhang \(s\) on a solid round shaft: \(25/90 = 0.28\) here, \(25/900 = 0.03\) for the go-kart axle of L8.</p>
+      </div>
+      <div class="q"><p><b>Q:</b> B has the larger shear and A the larger tension. Which point would yield first in a steel shaft?</p></div>
+      <div class="frag a"><p>B. Steel is ductile and yields in shear, which Chapter 5 makes precise; a brittle part would crack at A. Setting the two largest shears equal gives an overhang of 25.5 mm: shorter than that, B governs. At only 0.6d from the sprocket the beam formulas are approximate, so this is an estimate.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 15 -->
-<section class="slide" data-menu="A screwdriver">
-  <h2>A screwdriver's shank carries the same three loads: a push, a twist and a lean</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l10-deck-screwdriver-step1.png" alt="A screwdriver in a screw: a push along the shank, a twist, and a sideways force at the tip from leaning on the handle">
-        <img class="frag" data-step="1" src="../../../assets/figures/l10-deck-screwdriver-step2.png" alt="Stress at the ferrule: 3.5 megapascals from the push, 47.2 from the lean, 70.7 of shear from the twist">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="media-card dark" style="flex:0 0 160px"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A flat screwdriver with a black and yellow handle marked 6 by 100</div></div>
-      <p class="credit">Photo: Jiří Sedláček, <a href="https://commons.wikimedia.org/wiki/File:Big_flat_screwdriver.jpg">Big flat screwdriver</a>, CC BY-SA 4.0, Wikimedia Commons.</p>
-      <div class="card"><p>The handle says 6 × 100: a 6 mm blade on a 100 mm shank; take the shank as 6 mm in diameter. Assumed: a push \(P = 100\ \text{N}\), a twist \(T = 3\ \text{N}\cdot\text{m}\), and a lean that puts \(F = 10\ \text{N}\) sideways on the tip, so \(M = 1.0\ \text{N}\cdot\text{m}\) at the ferrule.</p></div>
-      <div class="q"><p><b>Q:</b> Which of the three loads makes the most stress in the shank?</p></div>
-      <div class="frag a" data-step="1"><p>The twist: 70.7 MPa of shear, against 47.2 MPa from the lean and 3.5 MPa from the push you feel most. Combined at the ferrule, \(\tau_{\max} = 75\) MPa.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 16 -->
 <section class="slide" data-menu="All six components">
   <h2>Once shear acts on the third face as well, the cubic no longer factors and its roots are found numerically</h2>
   <div class="body">
@@ -496,51 +471,55 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col">
-      <div class="frag card" data-step="1"><p>A general state of stress has six components: \(\sigma_x\), \(\sigma_y\), \(\sigma_z\), \(\tau_{xy}\), \(\tau_{yz}\), \(\tau_{zx}\). With \(\tau_{yz}\) or \(\tau_{zx}\) present, Eq. (3-18) in general has no root at zero, and there is no Mohr's circle shortcut.</p>
+      <div class="frag card" data-step="1"><p>A general state of stress has six components: \(\sigma_x\), \(\sigma_y\), \(\sigma_z\), \(\tau_{xy}\), \(\tau_{yz}\), \(\tau_{zx}\). With \(\tau_{yz}\) or \(\tau_{zx}\) present, the cubic in general has no root at zero, and there is no Mohr's circle shortcut.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a></p></div>
       <div class="frag q" data-step="2"><p><b>Q:</b> A finite element model reports all six components at a node. What are the principal stresses there?</p></div>
       <div class="frag a" data-step="3"><p>The three roots of the same cubic, which are the eigenvalues of the stress tensor. A solver computes them in every element; its "maximum principal" and "minimum principal" plots are \(\sigma_1\) and \(\sigma_3\). Rank them and \(\tau_{\max} = (\sigma_1 - \sigma_3)/2\), as before.</p></div>
-      <div class="frag card violet" data-step="3"><p>Lab 8, on Thursday, October 22, reads these plots on a shaft with a keyway in Ansys.</p></div>
+      <div class="frag card violet" data-step="3"><p>Lab 8 reads these plots on a shaft with a keyway in Ansys.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 17 -->
+<!-- 16 -->
 <section class="slide" data-menu="Shigley reading">
   <h2>Shigley Section 3-7 holds the three-dimensional steps; Sections 3-9 to 3-12 hold the stresses</h2>
   <div class="body">
     <div class="col">
-      <div class="card violet reading"><b>Three principal stresses and the largest shear</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, general three-dimensional stress: the cubic, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/8[data-uuid-16bb339cd304400bbb50ded8d197a2d2]/2[data-uuid-909e6db99b3f4626a4e20556b8285f3f]/2[data-uuid-1958c805d9b04883984ec6e10ada2c9a]/2/2/4[data-uuid-c8ad102e35b84472a0f26f073bb84f0f]">Eq. (3-18)</a>, the principal shears, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/24[data-uuid-25b044ac42ca40b0ba2edb63dd955354]/2[data-uuid-ce642691a7774b2cb8c07b09356a7686]/2[data-uuid-84c38d6bb33f4421bd4597814177f42e]/2/2/4[data-uuid-b1ebe439134b4d6cba027b1f920a681f]">Eq. (3-19), p. 110</a>, <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/14[data-uuid-7772f7e9cc254d22b99df521ea8f95ea]/4/2[data-uuid-e01b6261ae9e493b983b3e5682be0c70]/4/1:5[hr%E2%80%99%2Cs%20c]">Figure 3-14, p. 110</a>, and worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/2[data-uuid-2393032c2ff64c139817de2a458c2071]/1:9[e%203%2C%E2%80%936]">Example 3-6, p. 111</a>, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/10/6[data-uuid-d2a446c3cb834e8dba0047b0fe1dc00f]">Figure 3-16</a>.</div>
-      <div class="card blue reading"><b>The in-plane circle</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, Mohr's circle for plane stress; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Eq. (3-14), p. 104</a>.</div>
-      <div class="card amber reading"><b>The stresses at A and B</b><br>
+      <div class="card violet reading"><b>Required: three principal stresses and the largest shear</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, general three-dimensional stress: the cubic, the principal shears and the three circles of <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/14[data-uuid-7772f7e9cc254d22b99df521ea8f95ea]/4/2[data-uuid-e01b6261ae9e493b983b3e5682be0c70]/4/1:5[hr%E2%80%99%2Cs%20c]">Figure 3-14, p. 110</a>; worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/2[data-uuid-2393032c2ff64c139817de2a458c2071]/1:9[e%203%2C%E2%80%936]">Example 3-6, p. 111</a>.</div>
+      <div class="card blue reading"><b>Optional: the in-plane circle, again</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, Mohr's circle for plane stress, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Eq. (3-14), p. 104</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/10/6[data-uuid-d2a446c3cb834e8dba0047b0fe1dc00f]">Figure 3-16, p. 111</a>, both nonzero principal stresses of one sign.</div>
+      <div class="card amber reading"><b>Optional: the stresses at A and B, again</b><br>
         <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Section 3-9, p. 112</a>, axial; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a>, bending; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>, transverse shear, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Table 3-1, p. 121</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, torsion.</div>
-      <div class="card reading"><b>In class on Friday, September 25</b><br>
+      <div class="card reading"><b>In class</b><br>
         The stub shaft worked start to finish at the whiteboard.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
 </section>
 
-<!-- 18 -->
+<!-- 17 -->
 <section class="slide title-slide" data-menu="Summary">
-  <h1>Loads, section, element, circle, rank: the same five steps for every combined load</h1>
-  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
-    <div class="card blue" style="flex:1">
-      <div class="eq" style="font-size:21px">\(\begin{aligned}\sigma_x &amp;= \dfrac{P}{A} + \dfrac{32|M|}{\pi d^3}\\[8pt] \tau_{xy} &amp;= \dfrac{16T}{\pi d^3} + \dfrac{4V}{3A}\end{aligned}\)</div>
-      <p class="mini">Solid round shaft, diameter \(d\), area \(A\). \(P\): axial load. \(M\): bending moment. \(T\): torque. \(V\): shear force. At the top, point A: both terms of \(\sigma_x\) and the torsion term alone. On the neutral axis, point B: \(P/A\) and both terms of \(\tau_{xy}\).</p>
+  <h1>Loads, section, element, circle, rank: and check point B when the overhang is short</h1>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:22px;width:1180px;max-width:1180px">
+    <div class="card blue">
+      <div class="eq" style="font-size:21px">\(\begin{aligned}\sigma_x &amp;= \dfrac{F_a}{A} + \dfrac{32|M|}{\pi d^3}\\[8pt] \tau_{xy} &amp;= \dfrac{16T}{\pi d^3} + \dfrac{4V}{3A}\end{aligned}\)</div>
+      <p class="mini">A solid round shaft. At the top, point A: both terms of \(\sigma_x\) and the torsion term alone. On the neutral axis, point B: \(F_a/A\) and both terms of \(\tau_{xy}\). Away from shoulders, holes and the load points.</p>
     </div>
-    <div class="card violet" style="flex:1.1">
+    <div class="card violet">
       <div class="eq" style="font-size:21px">\(\sigma\,(\sigma^2 - \sigma_x\sigma - \tau_{xy}^2) = 0\)</div>
-      <p class="mini">Shigley's cubic, Eq. (3-18), at a free-surface point: one root is the free surface's zero, the other two are the in-plane principal stresses of Eq. (3-14). Ranked, they are \(\sigma_1 \ge \sigma_2 \ge \sigma_3\).</p>
+      <p class="mini">The cubic of Section 3-7 at a free-surface point: one root is the zero, the other two are the in-plane principal stresses of Eq. (3-14). With shear on the third face, solve the full cubic.</p>
     </div>
-    <div class="card green" style="flex:0.9">
+    <div class="card green">
       <div class="eq" style="font-size:21px">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>
-      <p class="mini">After ranking all three principal stresses, the free surface's zero included.</p>
+      <p class="mini">The largest shear at a point, after ranking all three principal stresses, the free surface's zero included.</p>
+    </div>
+    <div class="card amber">
+      <div class="eq" style="font-size:21px">\(\dfrac{\tau_V}{\sigma_x} = \dfrac{d}{6s}\)</div>
+      <p class="mini">Transverse shear against bending stress, for a force at overhang \(s\) on a solid round shaft. When it is small, A governs; when the overhang is short and the torque large, check B.</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 4 check-in, read this before Monday, September 21 at noon.</p>
+  <p class="sub" style="font-size:18px">Tension positive; \(\tau_{xy}\) positive in \(+y\) on the \(+x\) face; on Mohr's circle, clockwise shear is plotted up.</p>
 </section>
 
 <div id="prog"></div>

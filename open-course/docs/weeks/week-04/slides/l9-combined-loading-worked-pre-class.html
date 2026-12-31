@@ -131,8 +131,8 @@ a{color:inherit}
 
 <!-- 1 -->
 <section class="slide title-slide" data-menu="Title and menu">
-  <h1>Combined loading, worked twice: from a gear force to the largest shear stress</h1>
-  <p class="sub">ME EN 372, Lecture 9, pre-class for Wednesday, September 23</p>
+  <h1>Combined loading, worked twice: from a machine's loads to the largest shear stress</h1>
+  <p class="sub">ME EN 372, Lecture 9, pre-class presentation</p>
   <div class="jump" id="jumpmenu"></div>
   <svg class="title-visual" viewBox="0 0 390 180" aria-hidden="true">
     <rect x="20" y="80" width="300" height="20" fill="#fff" stroke="#14203f" stroke-width="3"/>
@@ -147,16 +147,17 @@ a{color:inherit}
 
 <!-- 2 -->
 <section class="slide" data-menu="A mixer gearbox: the question">
-  <h2>Q: If a gear tooth pushes this mixer's output shaft with 300 N, can that make 100 MPa in the steel?</h2>
+  <h2>Q: If a gear tooth pushes a stand mixer's output shaft with 300 N, can that make 100 MPa in the steel?</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card dark"><div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Image not included in the open copy: A hand mixer with its case off: the electric motor, and at the front a plastic gear on a short steel output shaft that runs in a bearing</div></div>
-      <p class="credit">Photo: Raimond Spekking, <a href="https://commons.wikimedia.org/wiki/File:Krups_Type_378_C_-_motor_with_gears-0221.jpg">Krups Type 378 C - motor with gears-0221</a>, CC BY-SA 4.0, Wikimedia Commons.</p>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l9-ex1-mixer-shaft.png"
+        alt="CAD model of a small gearbox: a 10 millimeter steel shaft in two ball bearings, bearing 1 and bearing 2, in a U-shaped housing, with a spur gear 30 millimeters outboard of bearing 2 and an arrow for the 300 newton tangential force at the mesh"></div>
+      <p class="credit">Computer-aided design (CAD) model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A hand mixer with its case off. The motor turns a plastic gear, and the gear turns a short steel output shaft that runs in a bearing and drives a beater.</p></div>
+      <div class="card"><p>The output shaft of a stand mixer's gearbox runs in two bearings, with the drive gear overhung past bearing 2. The mating gear pushes on its teeth with 300 N at full load.</p></div>
       <div class="q"><p><b>Q:</b> 300 N is about the weight of a 30 kg bag. In a 10 mm steel shaft, is the largest stress well under 100 MPa, about 100 MPa, or well over? Pick one before advancing.</p></div>
-      <div class="frag a"><p>About 100 MPa: 100.9 MPa, with the gear 30 mm past the last bearing. That is over a quarter of the 370 MPa yield strength of cold-drawn 1018 steel (<a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/124[data-uuid-252a7b673f194aeaa0e9ffb00c1a4a77]/2[data-uuid-8456ce7fcbc24bec8c6373ce89bffc82]/2[data-uuid-01d5f1b8143046d4ae0e75a09e2d850d]/2/2[data-uuid-ef01188ea47941678d75b3b71c7bb4b2]/4/1:23[ini%2Cmum]">Shigley Table A-20, p. 1074</a>). Example 1 works it out step by step.</p></div>
+      <div class="frag a"><p>About 100 MPa: 100.9 MPa, with the gear 30 mm past bearing 2. The one force bends the thin shaft over the overhang and twists it at the gear's radius, both at once. Example 1 works it out step by step.</p></div>
     </div>
   </div>
 </section>
@@ -173,9 +174,9 @@ a{color:inherit}
       </div></div>
     </div>
     <div class="col">
-      <div class="step"><span class="n">1</span><div><p><b>Loads.</b> The free body and its reactions.</p></div></div>
-      <div class="step"><span class="n">2</span><div><p><b>Section.</b> Cut where the internal loads are largest and find them there: axial force \(P\), shear force \(V\), bending moment \(M\) and torque \(T\).</p></div></div>
-      <div class="frag step" data-step="1"><span class="n">3</span><div><p><b>Element.</b> First the critical point in that section, where the stress terms stack rather than cancel. Then the normal stresses \(\sigma_x\), \(\sigma_y\) and the shear stress \(\tau_{xy}\) at that point. From here on you work only with the element; the loads are done.</p></div></div>
+      <div class="step"><span class="n">1</span><div><p><b>Loads.</b> The free body and its reactions, starting from the machine: a gear force, a power and a speed, a thrust.</p></div></div>
+      <div class="step"><span class="n">2</span><div><p><b>Section.</b> Cut where the internal loads are largest and find them there: axial force \(F_a\), shear force \(V\), bending moment \(M\) and torque \(T\).</p></div></div>
+      <div class="frag step" data-step="1"><span class="n">3</span><div><p><b>Element.</b> First the critical point in that section, where the stress terms stack rather than cancel. Then \(\sigma_x\), \(\sigma_y\) and \(\tau_{xy}\) at that point. From here on you work only with the element.</p></div></div>
       <div class="frag step" data-step="2"><span class="n">4</span><div><p><b>Circle.</b> Mohr's circle gives the in-plane principal stresses \(\sigma_A\) and \(\sigma_B\).</p></div></div>
       <div class="frag step" data-step="2"><span class="n">5</span><div><p><b>Rank.</b> Add the free-surface zero, rank all three principal stresses, then take the largest shear.</p></div></div>
       <p class="frag src" data-step="2"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Shigley Section 3-5, p. 101</a>, the stress element; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, the circle; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, three principal stresses</p>
@@ -184,83 +185,61 @@ a{color:inherit}
 </section>
 
 <!-- 4 -->
-<section class="slide" data-menu="Example 1: the mixer shaft">
-  <h2>Example 1: a 300 N gear force on a 10 mm shaft, with the gear 30 mm past bearing B</h2>
+<section class="slide" data-menu="Example 1: loads at bearing 2">
+  <h2>Example 1: one 300 N gear force makes both a 9.0 N·m bending moment and a 6.0 N·m torque at bearing 2</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l9-deck-ex1-step1.png" alt="Side view: a 10 millimeter shaft on bearings A and B, with a gear 30 millimeters past B; end view: the gear, pitch radius 20 millimeters">
-        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-ex1-step2.png" alt="The tangential force W t acts down on the gear teeth, at the pitch radius in the end view">
+        <img src="../../../assets/figures/l9-deck-mixer-cut-step1.png" alt="The overhang cut free beside bearing 2, with the tangential force F t of 300 newtons on the gear, 30 millimeters from the cut">
+        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-mixer-cut-step2.png" alt="At the cut: the shear force V, 300 newtons, and the bending moment M, 9.0 newton meters">
+        <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-mixer-cut-step3.png" alt="At the cut: the torque T, 6.0 newton meters, as well">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A solid steel shaft, \(d = 10\ \text{mm}\), on bearings A and B. The gear, of pitch radius \(r = 20\ \text{mm}\), overhangs B by \(L = 30\ \text{mm}\).</p></div>
+      <div class="card"><p>A solid steel shaft, \(d = 10\ \text{mm}\). The gear, of pitch radius \(r_p = 20\ \text{mm}\), is centered 30 mm outboard of bearing 2, and its mesh carries a tangential force \(F_t = 300\ \text{N}\). The torque leaves beyond bearing 1.</p></div>
       <div class="frag eqblock" data-step="1">
-        <div class="eq">\(W_t = 300\ \text{N}\)</div>
-        <p class="gloss">\(W_t\): the tangential force the mating gear puts on the teeth, at the pitch radius. It is the only load on the shaft here.</p>
+        <div class="eq small">\(M = F_t(0.030) = 300(0.030) = 9.0\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(M\): bending moment beside bearing 2, with \(V = 300\ \text{N}\). The overhang bends the shaft down past the bearing, so the top of the shaft is in tension there.</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Shigley Section 3-2, p. 94</a></p>
       </div>
-      <div class="frag q" data-step="1"><p><b>Q:</b> Before advancing, find the torque and the bending moment that \(W_t\) puts into the shaft at bearing B.</p></div>
+      <div class="frag eqblock" data-step="2">
+        <div class="eq small">\(T = F_t r_p = 300(0.020) = 6.0\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(T\): the torque. The same force acts at the pitch radius, so it twists the shaft as well as bending it.</p>
+      </div>
+      <div class="frag q" data-step="3"><p><b>Q:</b> Why cut at bearing 2 and not partway along the overhang?</p></div>
+      <div class="frag a" data-step="4"><p>\(M\) grows from zero at the gear to its largest at bearing 2; \(T\) and \(V\) are the same all along the overhang. So bearing 2 is the critical section.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 5 -->
-<section class="slide" data-menu="Cut at bearing B">
-  <h2>One 300 N force makes both a bending moment of 9.0 N·m and a torque of 6.0 N·m at bearing B</h2>
+<section class="slide" data-menu="Critical point A, on top">
+  <h2>At bearing 2, bending and torsion stack at the top, point A, where the transverse shear is zero</h2>
   <div class="body">
     <div class="col wide">
       <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l9-deck-cut-step1.png" alt="The overhang cut free just beside bearing B, with W t on the gear">
-        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-cut-step2.png" alt="At the cut: the shear force V, 300 newtons, and the bending moment M, 9.0 newton meters">
-        <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-cut-step3.png" alt="At the cut: the torque T, 6.0 newton meters, as well">
+        <img src="../../../assets/figures/l9-deck-section-step2.png" alt="The round section at bearing 2: the bending stress grows linearly from zero at the axis, tension on top and compression below">
+        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-section-step3.png" alt="The torsional shear grows linearly from zero at the axis to its largest at the surface">
+        <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-section-step4.png" alt="The transverse shear from V is parabolic: largest at the neutral axis, zero at the top and bottom">
+        <img class="frag" data-step="3" src="../../../assets/figures/l9-deck-section-step5.png" alt="The critical point: the top of the section">
       </div></div>
     </div>
     <div class="col narrow">
-      <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(V = W_t = 300\ \text{N}\)</div>
-        <div class="eq small">\(M_B = -W_t L = -300(0.030) = -9.0\ \text{N}\cdot\text{m}\)</div>
-        <p class="gloss">\(V\): shear force at the cut. \(M_B\): bending moment at B, negative because the overhang bends the shaft down past B, so the top of the shaft at B is in tension.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/124[data-uuid-87851bc026194372be056b2973d2e791]!/4">Shigley Section 3-2, p. 94</a></p>
-      </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(T = W_t r = 300(0.020) = 6.0\ \text{N}\cdot\text{m}\)</div>
-        <p class="gloss">\(T\): the torque. The same force acts at the pitch radius, so it twists the shaft as well as bending it.</p>
-      </div>
-      <div class="frag q" data-step="3"><p><b>Q:</b> Why cut at B and not partway along the overhang?</p></div>
-      <div class="frag a" data-step="4"><p>\(M\) grows from zero at the gear to its largest at B; \(T\) and \(V\) are the same all along the overhang. So B is the critical section.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 -->
-<section class="slide" data-menu="Critical point: the top at B">
-  <h2>In the section at B, bending and torsion stack at the top, where the transverse shear is zero</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l9-deck-section-step1.png" alt="The round cross section at bearing B">
-        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-section-step2.png" alt="The bending stress grows linearly from zero at the axis: tension on top, compression below">
-        <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-section-step3.png" alt="The torsional shear grows linearly from zero at the axis to its largest at the surface">
-        <img class="frag" data-step="3" src="../../../assets/figures/l9-deck-section-step4.png" alt="The transverse shear from V is parabolic: largest at the neutral axis, zero at the top and bottom">
-        <img class="frag" data-step="4" src="../../../assets/figures/l9-deck-section-step5.png" alt="The critical point: the top of the section">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="q"><p><b>Q:</b> Which point is critical: the top, where the bending stress peaks, or the side, where the transverse shear peaks?</p></div>
-      <div class="frag a" data-step="4"><p>The top. The bending stress peaks there, the torsional shear is as large there as anywhere on the surface, and the transverse shear is exactly zero, not just small, so \(V\) drops out. The bottom is the same in compression; the top is taken for its tension.</p></div>
-      <div class="frag eqblock" data-step="4">
-        <p class="lead">At the side, on the neutral axis, the transverse shear is largest:</p>
-        <div class="eq small">\(\tau = \dfrac{4V}{3A} = \dfrac{4(300)}{3(78.5)} = 5.1\ \text{MPa}\)</div>
-        <p class="gloss">\(A = \pi d^2/4 = 78.5\ \text{mm}^2\). It adds to the torsional shear on one side, but the bending stress at the side is zero.</p>
+      <div class="q"><p><b>Q:</b> Which point is critical: the top, where the bending stress peaks, or the side, point B, where the transverse shear peaks?</p></div>
+      <div class="frag a" data-step="3"><p>The top, point A. The bending stress peaks there, the torsional shear is as large there as anywhere on the surface, and the transverse shear is exactly zero. The bottom is the same in compression; the top is taken for its tension.</p></div>
+      <div class="frag eqblock" data-step="3">
+        <p class="lead">At B, on the neutral axis, the transverse shear is largest:</p>
+        <div class="eq small">\(\tau_V = \dfrac{4V}{3A} = \dfrac{4(300)}{3(78.5)} = 5.1\ \text{MPa}\)</div>
+        <p class="gloss">\(A = \pi d^2/4 = 78.5\ \text{mm}^2\). It adds to the torsional shear on one side, \(30.6 + 5.1 = 35.7\) MPa, but the bending stress at B is zero.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Shigley Table 3-1, p. 121</a>, round section</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 7 -->
-<section class="slide" data-menu="The stress element">
-  <h2>At the critical point: 91.7 MPa of bending stress and 30.6 MPa of torsional shear</h2>
+<!-- 6 -->
+<section class="slide" data-menu="The stress element at A">
+  <h2>At point A: 91.7 MPa of bending stress and 30.6 MPa of torsional shear</h2>
   <div class="body">
     <div class="col" style="flex:0 0 520px">
       <div class="media-card plain"><div class="build">
@@ -272,20 +251,20 @@ a{color:inherit}
     <div class="col">
       <div class="frag eqblock" data-step="1">
         <div class="eq">\(\sigma_x = \dfrac{Mc}{I} = \dfrac{32M}{\pi d^3} = \dfrac{32(9.0)}{\pi(0.010)^3} = 91.7\ \text{MPa}\)</div>
-        <p class="gloss">\(M\): the size of the bending moment at B. \(c = d/2\): distance from the neutral axis to the surface. \(I = \pi d^4/64\): second-area moment of the round section.</p>
+        <p class="gloss">\(c = d/2\): distance from the neutral axis to the surface. \(I = \pi d^4/64\): second-area moment of the round section.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Shigley Section 3-10, p. 114</a></p>
       </div>
       <div class="frag eqblock" data-step="2">
         <div class="eq">\(\tau_{xy} = \dfrac{Tr}{J} = \dfrac{16T}{\pi d^3} = \dfrac{16(6.0)}{\pi(0.010)^3} = 30.6\ \text{MPa}\)</div>
         <p class="gloss">Here \(r = d/2\), the shaft's radius. \(J = \pi d^4/32\): polar second-area moment.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Shigley Section 3-12, p. 126</a></p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/26[data-uuid-4a93923b499949a09fc8af8c222f2574]/2[data-uuid-1d3937441fe24ff3a62358ccd036a098]/2[data-uuid-c97fffca52624b56b1d92c99dca74c63]/2/2/4[data-uuid-b0f9e091ab1b4c55a241d923db3a7036]">Shigley Eq. (3-37), p. 127</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4/2[data-uuid-15a9d78d08b1446cb871480aecdb85c1]/42[data-uuid-cd586822889c4b1eb0b95ee1016b10a7]/6[data-uuid-4c96ef1deb9744e58f3e6dc30919d618]/2[data-uuid-fde9eb1d7dcc4b42a1ba1e93a98ef34e]/2[data-uuid-46ccba9a0fb8498ab0e39f958e35d135]/2/2/4[data-uuid-ea62141ff2494e2381758c5f53db4af0]">Eq. (3-40)</a></p>
       </div>
       <div class="frag card" data-step="2"><p>\(\sigma_y = 0\): nothing presses on the shaft across its axis. From here on the element is all you need; the gear, the bearing and the 300 N are done with.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 8 -->
+<!-- 7 -->
 <section class="slide" data-menu="Mohr's circle">
   <h2>Mohr's circle gives in-plane principal stresses of 100.9 MPa in tension and 9.3 MPa in compression</h2>
   <div class="body">
@@ -310,13 +289,13 @@ a{color:inherit}
       <div class="frag eqblock" data-step="3">
         <div class="eq">\(\sigma_A, \sigma_B = C \pm R = 100.9,\ -9.3\ \text{MPa}\)</div>
         <p class="gloss">\(\sigma_A \ge \sigma_B\): the in-plane principal stresses, on faces that carry no shear. Shigley's Eq. (3-14) calls them \(\sigma_1\), \(\sigma_2\); those names wait until the third principal stress is ranked.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Shigley Section 3-6</a>, Eq. (3-14), p. 104</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/34[data-uuid-885c8c4dbe11463eab000eafb2a7b685]/10[data-uuid-38e081fa95c24f69884c746c4bd495e6]/2[data-uuid-a3be6201c9a24a7a83e3648cc77fc4d8]/2[data-uuid-ddabbb61ce0a46bba8ca5003f17566b7]/2/2/4[data-uuid-1842e481979a4b56994703b2ce9af42a]">Shigley Eq. (3-14), p. 104</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 9 -->
+<!-- 8 -->
 <section class="slide" data-menu="Rank all three">
   <h2>The free surface adds a third principal stress, zero, and here it falls between the other two</h2>
   <div class="body">
@@ -329,6 +308,7 @@ a{color:inherit}
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Does the free-surface zero change the largest shear stress here?</p></div>
+      <div class="frag a" data-step="2"><p>No. The in-plane principal stresses straddle zero, so the zero falls in the middle and the in-plane circle is already the biggest: \(\tau_{\max} = R\).</p></div>
       <div class="frag eqblock" data-step="1">
         <div class="eq small">\(\sigma_1 = 100.9,\quad \sigma_2 = 0,\quad \sigma_3 = -9.3\ \text{MPa}\)</div>
         <p class="gloss">With three principal stresses, Shigley numbers them so that \(\sigma_1 \ge \sigma_2 \ge \sigma_3\). The zero acts on the free surface.</p>
@@ -338,27 +318,51 @@ a{color:inherit}
         <p class="gloss">\(\tau_{\max}\): the largest shear stress at the point, the radius of the biggest of the three circles.</p>
         <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Shigley Section 3-7, p. 109</a></p>
       </div>
-      <div class="frag a" data-step="2"><p>No. The in-plane principal stresses straddle zero, so the zero falls in the middle and the in-plane circle is already the biggest: \(\tau_{\max} = R\).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-menu="The radial force">
+  <h2>The mesh also pushes the gear sideways, and that radial force raises the bending moment 6.4 percent</h2>
+  <div class="body">
+    <div class="col">
+      <div class="eqblock">
+        <div class="eq small">\(F_r = F_t \tan 20^\circ = 300 \tan 20^\circ = 109.2\ \text{N}\)</div>
+        <p class="gloss">\(F_r\): the radial force at the mesh of a spur gear with a 20 degree pressure angle, at right angles to \(F_t\).</p>
+        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/472[data-uuid-c468f7d57fe2418b942c89705c92866b]!/4">Shigley Section 13-14, p. 727</a></p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq small">\(\sqrt{300^2 + 109.2^2} = 319.3\ \text{N},\quad M = 319.3(0.030) = 9.58\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">Both forces bend the shaft, in planes at right angles, so the bending comes from their resultant. The torque is still \(F_t r_p\).</p>
+      </div>
+      <div class="frag eqblock">
+        <div class="eq small">\(\sigma_x = 97.6,\ C = 48.8,\ R = 57.6\ \Rightarrow\ \sigma_1 = 106.3\ \text{MPa},\ \tau_{\max} = 57.6\ \text{MPa}\)</div>
+        <p class="gloss">Point A moves to the outer fiber in the plane of the resultant.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="q"><p><b>Q:</b> How far off are \(\sigma_1\) and \(\tau_{\max}\) if the radial force is left out?</p></div>
+      <div class="frag a"><p>5 and 4 percent low: 100.9 against 106.3 MPa, and 55.1 against 57.6. Small here, because \(F_r\) is about a third of \(F_t\) and adds to it at right angles.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 10 -->
-<section class="slide" data-menu="When the zero governs">
-  <h2>When both in-plane principal stresses are tensile, the third circle sets the largest shear</h2>
+<section class="slide" data-menu="Where a key fails">
+  <h2>A key passes the whole torque through a small area, so it can shear across or crush its seat</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l9-deck-third-step1.png" alt="The in-plane circle from 30 to 120 megapascals">
-        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-third-step2.png" alt="The free-surface zero added, with the circles from 0 to 30 and from 0 to 120">
-        <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-third-step3.png" alt="The biggest circle runs from 0 to 120: tau max is 60">
-      </div></div>
+      <div class="media-card dark">
+        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+      </div>
+      <p class="credit">Clip: jacques maurel, <a href="https://www.youtube.com/watch?v=2ra-CapAQeg&amp;t=43">key coupling failure between shaft and hub</a>, 0:43 to 1:14.</p>
     </div>
     <div class="col narrow">
-      <div class="q"><p><b>Q:</b> A point on a free surface has in-plane principal stresses of 120 and 30 MPa. What is the largest shear stress?</p></div>
-      <div class="frag a" data-step="2"><p>60 MPa, not 45. Ranked, the principal stresses are 120, 30 and 0, so \(\tau_{\max} = (120 - 0)/2 = 60\) MPa. The in-plane radius, \((120 - 30)/2 = 45\) MPa, understates the maximum shear by a quarter.</p></div>
-      <div class="frag card" data-step="2"><p>Both tensile or both compressive: whenever the in-plane principal stresses have the same sign, the circle through the zero is the biggest.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/10/6[data-uuid-d2a446c3cb834e8dba0047b0fe1dc00f]">Shigley Figure 3-16, p. 111</a></p></div>
+      <div class="card"><p>A test rig turns a hub against a keyed shaft until the joint gives. The mixer's gear drives its shaft the same way, through a key or a flat.</p></div>
+      <div class="q"><p><b>Q:</b> The clip shows the joint failing in two ways. What are they?</p></div>
+      <div class="frag a"><p>First the key shears across, between the hub and the shaft. In the second test the key crushes the wall of the shaft's keyseat instead.</p></div>
+      <div class="frag card"><p>Example 1 checked the shaft body. A key gets its own checks, for shear and for crushing, in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Shigley Section 7-7, p. 412</a>, later in the course.</p></div>
     </div>
   </div>
 </section>
@@ -396,12 +400,12 @@ a{color:inherit}
           <output id="diamval">10</output>
         </div>
         <p class="readout" id="mohrread"></p>
-        <p class="mini" style="margin:0">Dashed gray circle: Example 1, \(L = 30\) mm and \(d = 10\) mm.</p>
+        <p class="mini" style="margin:0">Dashed gray circle: Example 1, \(L = 30\) mm and \(d = 10\) mm. The readout gives point A, the top of the section at bearing 2, which it calls the section at B.</p>
       </div>
     </div>
     <div class="col narrow">
       <div class="q"><p><b>Q:</b> Slide the overhang to zero. What is left, and where is the circle?</p></div>
-      <div class="frag a"><p>Torsion alone: \(M_B = 0\), so the circle is centered on the origin, with \(\sigma_1 = -\sigma_3 = \tau_{xy} = 30.6\) MPa.</p></div>
+      <div class="frag a"><p>Torsion alone: the moment at bearing 2 is zero, so the circle is centered on the origin, with \(\sigma_1 = -\sigma_3 = \tau_{xy} = 30.6\) MPa.</p></div>
       <div class="q"><p><b>Q:</b> Which lowers \(\sigma_1\) more: halving the overhang to 15 mm, or a 12 mm shaft in place of the 10 mm one?</p></div>
       <div class="frag a"><p>About the same, the 12 mm shaft slightly more: 58.4 MPa against 61.1 for the halved overhang. Both stresses fall as \(1/d^3\), so 20 percent more diameter cuts both by 42 percent; the shorter overhang cuts only the bending.</p></div>
     </div>
@@ -409,165 +413,110 @@ a{color:inherit}
 </section>
 
 <!-- 12 -->
-<section class="slide" data-menu="A shoulder at the bearing">
-  <h2>A shoulder fillet at bearing B nearly doubles the largest principal stress</h2>
+<section class="slide" data-menu="Example 2: a pump shaft">
+  <h2>Example 2: a pump shaft carries torque from the motor, bending from the impeller, and a thrust along its axis</h2>
   <div class="body">
     <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l9-deck-shoulder-step1.png" alt="The shaft steps from 12 to 10 millimeters beside bearing B, with a 0.5 millimeter fillet; below, the Example 1 circle from the nominal stresses">
-        <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-shoulder-step2.png" alt="A second, larger circle from the concentrated stresses at the fillet">
-        <img class="frag" data-step="3" src="../../../assets/figures/l9-deck-shoulder-step3.png" alt="The largest principal stress at the fillet, 192.8 megapascals, against 100.9 nominal">
-      </div></div>
+      <div class="media-card plain"><img class="media" src="../../../assets/figures/l9-ex2-pump-shaft.png"
+        alt="CAD model of an end-suction centrifugal pump's rotating parts: a 20 millimeter shaft in a bearing housing on a foot, with an open impeller overhung 60 millimeters beyond the nearer bearing; arrows show a 500 newton radial force down on the impeller and a 2.5 kilonewton axial force pulling it away from the housing"></div>
+      <p class="credit">CAD model: the course's <a href="../figures/make_cad_figures.py">make_cad_figures.py</a>.</p>
     </div>
     <div class="col narrow">
-      <div class="card"><p>A bearing usually sits against a shoulder. Here the shaft steps from \(D = 12\) mm to \(d = 10\) mm at B, with a fillet of radius \(r = 0.5\) mm, so \(D/d = 1.2\) and \(r/d = 0.05\).</p></div>
-      <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\sigma_{\max} = K_t\sigma_0, \qquad \tau_{\max} = K_{ts}\tau_0\)</div>
-        <p class="gloss">\(\sigma_{\max}\), \(\tau_{\max}\): the peak stresses at the fillet. \(K_t\), \(K_{ts}\): stress-concentration factors. \(\sigma_0\), \(\tau_0\): the nominal stresses on \(d\), 91.7 and 30.6 MPa.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">Shigley Section 3-13</a>, Eq. (3-48), p. 136</p>
+      <div class="card"><p>A solid 20 mm shaft drives the impeller with 3.8 kW at 1450 rev/min. The impeller, 60 mm past the nearer bearing, carries a radial force of 500 N and a thrust of 2.5 kN that pulls the shaft in tension.</p></div>
+      <div class="eqblock">
+        <div class="eq small">\(\omega = 2\pi(1450)/60 = 151.8\ \text{rad/s}\)</div>
+        <div class="eq small">\(T = H/\omega = 3800/151.8 = 25.0\ \text{N}\cdot\text{m}\)</div>
+        <div class="eq small">\(M = 500(0.060) = 30.0\ \text{N}\cdot\text{m}\)</div>
+        <p class="gloss">\(H\): power. \(\omega\): angular speed. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Shigley Section 3-12, p. 126</a></p>
       </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\sigma_x = 1.97(91.7) = 180.6\ \text{MPa}\)</div>
-        <div class="eq small">\(\tau_{xy} = 1.59(30.6) = 48.6\ \text{MPa}\)</div>
-        <p class="gloss">\(K_t = 1.97\): Figure A-15-9, bending, at \(r/d = 0.05\), between the \(D/d = 1.10\) curve (1.89) and the 1.5 curve (2.07). \(K_{ts} = 1.59\): Figure A-15-8, torsion, the \(D/d = 1.20\) curve.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Shigley Table A-15</a>, p. 1060 onward</p>
-      </div>
-      <div class="frag a" data-step="3"><p>\(\sigma_1 = C + R = 90.3 + 102.5 = 192.8\) MPa at the fillet, 1.9 times the 100.9 MPa nominal. A turning shaft sees this peak reverse every revolution, which is why shafts crack at fillets and keyseats.</p></div>
+      <div class="q"><p><b>Q:</b> On which side of the shaft do the axial and bending stresses add?</p></div>
+      <div class="frag a"><p>On top, where the bending is tension: \(7.96 + 38.2 = 46.2\) MPa. At the bottom they oppose: \(7.96 - 38.2 = -30.2\) MPa.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 13 -->
-<section class="slide" data-menu="Where a key fails">
-  <h2>A key passes the whole torque through a small area, so it can shear across or crush its seat</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card dark">
-        <div class="withheld" style="border:2px dashed #8a8a8a;border-radius:10px;padding:1em;color:#555;font-size:0.9em">Video clip not included in the open copy. The credit line below links to the source.</div>
+<section class="slide" data-menu="Example 2: which side governs">
+  <h2>The top governs, with 28.0 MPa of shear against 22.0 MPa at the bottom</h2>
+  <div class="body" style="flex-direction:column;gap:10px">
+    <div class="media-card plain" style="flex:0 0 330px"><img class="media" src="../../../assets/figures/l9-ex2-pump-mohr.png"
+      alt="Two three-circle Mohr's diagrams for the pump shaft. Top fiber: in-plane circle from minus 5.0 to 51.1 megapascals, tau max 28.0. Bottom fiber: in-plane circle from minus 37.1 to 6.8 megapascals, tau max 22.0."></div>
+    <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px">
+      <div class="eqblock">
+        <p class="lead">\(F_a/A = 2500/314.2 = 7.96\), \(32M/(\pi d^3) = 38.2\) and \(\tau_{xy} = 16T/(\pi d^3) = 15.9\) MPa.</p>
+        <p class="gloss">\(A = \pi d^2/4 = 314.2\ \text{mm}^2\), with \(d\) squared, not cubed. <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Section 3-9, p. 112</a></p>
       </div>
-      <p class="credit">Clip: jacques maurel, <a href="https://www.youtube.com/watch?v=2ra-CapAQeg&amp;t=43">key coupling failure between shaft and hub</a>, 0:43 to 1:14.</p>
-    </div>
-    <div class="col narrow">
-      <div class="card"><p>A test rig turns a hub against a keyed shaft until the joint gives. The mixer's gear drives its shaft the same way, through a key or a flat.</p></div>
-      <div class="q"><p><b>Q:</b> The clip shows the joint failing in two ways. What are they?</p></div>
-      <div class="frag a"><p>First the key shears across, between the hub and the shaft. In the second test the key crushes the wall of the shaft's keyseat instead.</p></div>
-      <div class="frag card"><p>Example 1 checked the shaft body. A key gets its own checks, for shear and for crushing, in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/292[data-uuid-78f572c089ae481db53414e8770087c4]!/4">Shigley Section 7-7, p. 412</a>, later in the course.</p></div>
+      <div class="eqblock">
+        <p class="lead">Top, \(\sigma_x = 46.2\):</p>
+        <div class="eq small">\(C = 23.1,\ R = 28.0 \Rightarrow 51.1,\ 0,\ -5.0\)</div>
+        <p class="lead">Bottom, \(\sigma_x = -30.2\):</p>
+        <div class="eq small">\(C = -15.1,\ R = 22.0 \Rightarrow 6.8,\ 0,\ -37.1\)</div>
+      </div>
+      <div>
+        <div class="q"><p><b>Q:</b> The bottom has the larger compressive principal stress. Why does the top govern?</p></div>
+        <div class="frag a"><p>Its circle is bigger. Both circles straddle zero, so \(\tau_{\max} = R\) on each side: 28.0 MPa against 22.0. The top also has the larger \(\sigma_1\). On the neutral axis, \(\tau_{\max}\) is only 18.5 MPa.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 14 -->
-<section class="slide" data-menu="Example 2: three loads on a rod">
-  <h2>Example 2: a 20 mm rod carries tension, bending and torsion at once, so its normal stress has two terms</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l9-deck-ex2-step1.png" alt="A 20 millimeter rod with the axial load P, the bending moment M and the torque T at both ends">
-        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-ex2-step2.png" alt="The axial stress P over A, the same across the depth">
-        <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-ex2-step3.png" alt="The bending stress, tension on top and compression below">
-        <img class="frag" data-step="3" src="../../../assets/figures/l9-deck-ex2-step4.png" alt="The sum: 95.5 megapascals on top, minus 31.8 at the bottom">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="card"><p>An axial load \(P = 10\) kN, a bending moment \(M = 50\) N·m and a torque \(T = 40\) N·m act at every section of the rod.</p></div>
-      <div class="q"><p><b>Q:</b> On which side of the rod do the axial and bending stresses add?</p></div>
-      <div class="frag eqblock" data-step="1">
-        <div class="eq small">\(\dfrac{P}{A} = \dfrac{10\,000}{\pi(0.020)^2/4} = 31.8\ \text{MPa}\)</div>
-        <p class="gloss">\(A = \pi d^2/4\): the area, with \(d\) squared, not cubed.</p>
-        <p class="src"><a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Shigley Section 3-9, p. 112</a></p>
-      </div>
-      <div class="frag eqblock" data-step="2">
-        <div class="eq small">\(\dfrac{32M}{\pi d^3} = \dfrac{32(50)}{\pi(0.020)^3} = 63.7\ \text{MPa}\)</div>
-      </div>
-      <div class="frag a" data-step="3"><p>On the tension side of the bending, where both terms pull: \(\sigma_x = 31.8 + 63.7 = 95.5\) MPa. On the other side they fight: \(31.8 - 63.7 = -31.8\) MPa.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 15 -->
-<section class="slide" data-menu="Example 2: which side governs">
-  <h2>The tension side governs, with 54.1 MPa of shear against 30.0 MPa on the other side</h2>
-  <div class="body">
-    <div class="col wide">
-      <div class="media-card plain"><div class="build">
-        <img src="../../../assets/figures/l9-deck-ex2-mohr-step1.png" alt="Mohr's circle for the tension side, through 95.5 and 25.5 counterclockwise">
-        <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-ex2-mohr-step2.png" alt="A second circle for the other side, through minus 31.8 and 25.5 counterclockwise">
-        <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-ex2-mohr-step3.png" alt="Tension side: principal stress 101.9, radius 54.1. Other side: minus 45.9, radius 30.0">
-      </div></div>
-    </div>
-    <div class="col narrow">
-      <div class="eqblock">
-        <div class="eq small">\(\tau_{xy} = \dfrac{16T}{\pi d^3} = \dfrac{16(40)}{\pi(0.020)^3} = 25.5\ \text{MPa}\)</div>
-        <p class="gloss">The same on both sides of the rod.</p>
-      </div>
-      <div class="eqblock">
-        <p class="lead">Tension side, \(\sigma_x = 95.5\) MPa:</p>
-        <div class="eq small">\(C = 47.7,\ R = 54.1\ \Rightarrow\ 101.9,\ 0,\ -6.4\ \text{MPa}\)</div>
-      </div>
-      <div class="frag eqblock" data-step="1">
-        <p class="lead">Other side, \(\sigma_x = -31.8\) MPa:</p>
-        <div class="eq small">\(C = -15.9,\ R = 30.0\ \Rightarrow\ 14.1,\ 0,\ -45.9\ \text{MPa}\)</div>
-      </div>
-      <div class="frag q" data-step="1"><p><b>Q:</b> The other side has the larger compressive principal stress, 45.9 MPa against 6.4. Why does it not govern?</p></div>
-      <div class="frag a" data-step="2"><p>Its circle is smaller. Both circles straddle zero, so on each side \(\tau_{\max} = R\): 54.1 MPa against 30.0. The tension side also has the larger \(\sigma_1\), 101.9 MPa against 14.1.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 16 -->
 <section class="slide" data-menu="Three slips">
-  <h2>Three slips cost the most: adding stresses from different points, dropping \(P/A\), and leaving out the third circle</h2>
+  <h2>Three slips cost the most: adding stresses from different points, dropping \(F_a/A\), and leaving out the third circle</h2>
   <div class="body" style="flex-direction:column;gap:12px">
     <div class="media-card plain" style="flex:1"><div class="build">
-      <img src="../../../assets/figures/l9-deck-mistakes-step1.png" alt="The largest bending stress at the top and the largest transverse shear at the side: two different points">
-      <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-mistakes-step2.png" alt="Example 2's largest principal stress with P over A, 101.9 megapascals, and without it, 72.6">
-      <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-mistakes-step3.png" alt="Three Mohr's circles for 120, 30 and 0 megapascals; the biggest runs from 0 to 120, so tau max is 60">
+      <img src="../../../assets/figures/l9-deck-slips-step1.png" alt="The largest bending stress at the top and the largest transverse shear at the side: two different points">
+      <img class="frag" data-step="1" src="../../../assets/figures/l9-deck-slips-step2.png" alt="The pump shaft's largest principal stress at the top with F a over A, 51.1 megapascals, and without it, 44.0">
+      <img class="frag" data-step="2" src="../../../assets/figures/l9-deck-slips-step3.png" alt="Three Mohr's circles for 120, 30 and 0 megapascals; the biggest runs from 0 to 120, so tau max is 60">
     </div></div>
     <div class="trio">
       <div class="card"><p>Stresses add only at the same point. The largest bending stress and the largest transverse shear sit at different points, so their sum describes no point in the part.</p></div>
-      <div class="frag card" data-step="1"><p>Leaving out \(P/A\) in Example 2 drops \(\sigma_1\) from 101.9 to 72.6 MPa, 29 percent low.</p></div>
+      <div class="frag card" data-step="1"><p>Leaving out \(F_a/A\) on the pump shaft drops \(\sigma_1\) at the top from 51.1 to 44.0 MPa, 14 percent low.</p></div>
       <div class="frag card" data-step="2"><p>When the in-plane principal stresses have the same sign, the circle through the zero is the biggest: 60 MPa, not 45, for 120 and 30 MPa.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 17 -->
+<!-- 15 -->
 <section class="slide" data-menu="Shigley reading">
-  <h2>Shigley Chapter 3 holds every step of both examples</h2>
+  <h2>Shigley Section 3-12 turns power into torque, and Section 13-14 turns torque into gear forces</h2>
   <div class="body">
     <div class="col">
-      <div class="card blue reading"><b>The stress at a point</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/138[data-uuid-5154b2b40db1422cb8ac0ae537a0244b]!/4">Section 3-9, p. 112</a>, axial stress; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/140[data-uuid-6f1f6542829446df8547c99613eede96]!/4">Section 3-10, p. 114</a>, bending; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>, transverse shear, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Table 3-1, p. 121</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, torsion.</div>
-      <div class="card violet reading"><b>From the element to the largest shear</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Section 3-5, p. 101</a>, the stress element; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>, Mohr's circle, with worked Examples <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/32[data-uuid-fe39aedd869749f2bd84000a848c1a7e]/2[data-uuid-76624eabb9334c899f48777524fe3dde]/1:9[e%203%2C%E2%80%934]">3-4, p. 104</a> and <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4/2[data-uuid-d629f411bebe426b9e36ce25ba1b0cb9]/36[data-uuid-460414f69c9a761300b194df6c6955a7]/30[data-uuid-4a53cb76dae2418d88309efdccd950ff]/2[data-uuid-31dd7072566e4e5da81f2793e807fe38]/1:9[e%203%2C%E2%80%935]">3-5, p. 107</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, three principal stresses, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/2[data-uuid-2393032c2ff64c139817de2a458c2071]/1:9[e%203%2C%E2%80%936]">Example 3-6, p. 111</a>.</div>
-      <div class="card amber reading"><b>Where the stress concentrates</b><br>
-        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4">Section 3-13, p. 136</a>, stress concentration, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/146[data-uuid-b5c1e944be304919909a5347c649aabc]!/4/2[data-uuid-d79de405ff5c40a9ada9511c4a95eb21]/34[data-uuid-f06a15aa872c49218b4957c7a9be20cf]/2[data-uuid-f989d49c6fb14f17ba43aacea15e822e]/1:10[%203%E2%80%93%2C16]">Example 3-16, p. 137</a>; the charts in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/668[data-uuid-7cac8d576e854ee2b85bdaa7ebd569b1]!/4/2[data-uuid-74b6291f54ef42d193479954c2b63c4d]/70[data-uuid-8f56cf9792c14501a4cc92e4b8bb3f8d]/2[data-uuid-f9cda5104a5a4fb19cd4ff359c449153]/2[data-uuid-72b935737b5a4129b6ee59e475ed7ffd]/2/2[data-uuid-b77def4fa12d4941be3f507d611f0556]/4/1:27[res%2Cs-C]">Table A-15, p. 1060</a> onward.</div>
-      <div class="card reading"><b>In class on Wednesday, September 23</b><br>
+      <div class="card blue reading"><b>Required: torsion, torque and power</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/144[data-uuid-327684bb534f4144bf04ce8dd84d24de]!/4">Section 3-12, p. 126</a>, again, for \(\tau = Tr/J\) and for the torque a shaft carries at a given power and speed.</div>
+      <div class="card amber reading"><b>Optional: the forces at a spur-gear mesh</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/472[data-uuid-c468f7d57fe2418b942c89705c92866b]!/4">Section 13-14, p. 727</a>, the tangential and radial forces of Example 1. Chapter 13 comes back later in the course.</div>
+      <div class="card violet reading"><b>Optional: from the element to the largest shear, again</b><br>
+        <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/130[data-uuid-4ad6d09ce8bb48aca14950692a3f6cb6]!/4">Section 3-5, p. 101</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/132[data-uuid-cb5b1908f56e45d6870cdcbda4c23d82]!/4">Section 3-6, p. 102</a>; <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4">Section 3-7, p. 109</a>, with worked <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/134[data-uuid-c35abcc8ef6c49edb9dac688bb7e2923]!/4/2[data-uuid-f51b1d89299d4996b33b8f400952372a]/38[data-uuid-0712393032c2ff64c139817de2a458c2]/2[data-uuid-2393032c2ff64c139817de2a458c2071]/1:9[e%203%2C%E2%80%936]">Example 3-6, p. 111</a>; transverse shear in <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4">Section 3-11, p. 118</a>, with <a href="https://byu.vitalsource.com/reader/books/9781260407679/epubcfi/6/142[data-uuid-d7e1c8fe1824457f9081df1c7cb241b5]!/4/2[data-uuid-9a169ff7014748ce94fb686ed2ece18d]/70[data-uuid-3b55811d1cec42d39dda477a7c599e3f]/3:6[he%20%2Cpro]">Table 3-1, p. 121</a>.</div>
+      <div class="card reading"><b>In class</b><br>
         Both examples at the whiteboard, and the load path traced through a torn-down kitchen appliance.</div>
       <p class="mini">The links require BYU VitalSource access. The printed pages work in any copy.</p>
     </div>
   </div>
 </section>
 
-<!-- 18 -->
+<!-- 16 -->
 <section class="slide title-slide" data-menu="Summary">
   <h1>Loads, section, element, circle, rank: the same five steps for any mix of loads</h1>
-  <div style="display:flex;gap:15px;margin-top:25px;max-width:1180px">
-    <div class="card blue" style="flex:0.8">
-      <div class="eq">\(T = W_t r,\quad M = W_t L\)</div>
-      <p class="mini">One gear force \(W_t\) at pitch radius \(r\), overhanging a bearing by \(L\), makes both a torque \(T\) and a bending moment \(M\) at the bearing.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;width:1180px;max-width:1180px">
+    <div class="card blue">
+      <div class="eq">\(T = \dfrac{H}{\omega} = F_t r_p,\quad F_r = F_t \tan 20^\circ\)</div>
+      <p class="mini">From the machine to the shaft: the torque from a power \(H\) at speed \(\omega\), and the tangential and radial forces at a spur gear with a 20 degree pressure angle, pitch radius \(r_p\).</p>
     </div>
-    <div class="card amber" style="flex:1.1">
-      <div class="eq">\(\sigma_x = \dfrac{P}{A} \pm \dfrac{32M}{\pi d^3},\quad \tau_{xy} = \dfrac{16T}{\pi d^3}\)</div>
-      <p class="mini">At the surface of a solid round shaft of diameter \(d\). \(P\): axial force; \(A = \pi d^2/4\). The terms add on one side and fight on the other.</p>
+    <div class="card amber">
+      <div class="eq">\(\sigma_x = \dfrac{F_a}{A} \pm \dfrac{32M}{\pi d^3},\quad \tau_{xy} = \dfrac{16T}{\pi d^3}\)</div>
+      <p class="mini">The outer fiber of a solid round shaft. The axial term adds on one side and opposes on the other, so take the sign that stacks. Away from shoulders and keyseats.</p>
     </div>
-    <div class="card violet" style="flex:1.1">
-      <div class="eq">\(\sigma_A, \sigma_B = C \pm R\)</div>
-      <div class="eq">\(\tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>
-      <p class="mini">\(C = (\sigma_x + \sigma_y)/2\); \(R\) is the circle's radius. Rank \(\sigma_A\), \(\sigma_B\) and the free-surface zero as \(\sigma_1 \ge \sigma_2 \ge \sigma_3\) before taking \(\tau_{\max}\).</p>
+    <div class="card green">
+      <div class="eq">\(\tau_{xy} = \dfrac{16T}{\pi d^3} + \dfrac{4V}{3A}\)</div>
+      <p class="mini">The neutral axis, point B, on the side where the two shears add; there \(\sigma_x = F_a/A\). It governs only when the moment arm is short next to the diameter.</p>
+    </div>
+    <div class="card violet">
+      <div class="eq">\(\sigma_A, \sigma_B = C \pm R,\quad \tau_{\max} = \dfrac{\sigma_1 - \sigma_3}{2}\)</div>
+      <p class="mini">Eq. (3-14) for any plane stress element, then rank \(\sigma_A\), \(\sigma_B\) and the free-surface zero as \(\sigma_1 \ge \sigma_2 \ge \sigma_3\) before taking \(\tau_{\max}\).</p>
     </div>
   </div>
-  <p class="sub" style="font-size:18px">For the Week 4 check-in, read this before Monday, September 21 at noon.</p>
+  <p class="sub" style="font-size:18px">Tension positive; \(\tau_{xy}\) positive in \(+y\) on the \(+x\) face; on Mohr's circle, clockwise shear is plotted up.</p>
 </section>
 
 <div id="prog"></div>
