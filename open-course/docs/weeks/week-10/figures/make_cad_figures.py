@@ -272,16 +272,16 @@ def hydraulic(stem, ri, ro, length, rod_r, ext, labels):
     xs = 0.62 * length
 
     def ann(ax):
-        leader(ax, (xs, -0.7 * ri, 0.7 * ri), (xs + 0.05 * length, -2.6 * ro, 2.3 * ro),
+        leader(ax, (xs, 0.94 * ri, 0.34 * ri), (xs + 0.05 * length, -2.6 * ro, 2.3 * ro),
                labels[0])
         leader(ax, (0.30 * length, -ro, -0.2 * ro), (0.34 * length, -2.6 * ro, -2.6 * ro),
                labels[1])
         leader(ax, (0.40 * length + 0.3 * ri, -0.6 * ri, 0.3 * ri),
-               (0.22 * length, -2.6 * ro, 2.3 * ro), "piston", ha="right")
+               (0.36 * length, -2.6 * ro, 3.0 * ro), "piston", ha="right")
         return (np.array([-0.30 * length, -2.8 * ro, -2.8 * ro]),
-                np.array([length + ext + 2.4 * rod_r, 1.2 * ro, 2.6 * ro]))
+                np.array([length + ext + 2.4 * rod_r, 1.2 * ro, 3.4 * ro]))
 
-    render(parts, stem, elev=22, azim=-60, annotate=ann, size=(9, 4.4),
+    render(parts, stem, elev=22, azim=-60, annotate=ann, size=(13, 5.6),
            max_edge=0.6 * ri)
 
 
@@ -415,7 +415,7 @@ def common_rail():
         leader(ax, (185, 0, 24), (235, -60, 95), "injector outlet")
         return np.array([-80, -110, -70]), np.array([360, 40, 110])
 
-    render(parts, "hw9-p3-rail", elev=24, azim=-62, annotate=ann, size=(9, 4),
+    render(parts, "hw9-p3-rail", elev=24, azim=-62, annotate=ann, size=(12, 5.4),
            max_edge=6, tol=0.15)
 
 
@@ -446,7 +446,7 @@ def hitch_ball():
         return np.array([-270, -170, -70]), np.array([400, 40, 120])
 
     render(parts, "hw9-p4-hitch-ball", elev=16, azim=-80, annotate=ann,
-           size=(8.5, 4.2), max_edge=8, tol=0.2)
+           size=(11.5, 5.6), max_edge=8, tol=0.2)
 
 
 ALL = [ladder, sign_arm, propane, bucket_cylinder, boom_cylinder, housing,

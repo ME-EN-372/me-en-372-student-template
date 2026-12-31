@@ -94,7 +94,9 @@ def goodman(stem, Se, Se_r, r_label, Sut, Sy, sm, sa):
     ax.annotate(f"($\\sigma_m$, $\\sigma_a$) = ({sm:.1f}, {sa:.1f}) MPa",
                 xy=(sm, sa), xytext=(sm + 0.10 * Sut, 0.3 * sa),
                 arrowprops=dict(arrowstyle="-", color=INK, lw=0.8), fontsize=10)
-    ax.text(Sut, 0.01 * Sy, f"$S_{{ut}}$ = {Sut:g}", ha="right", va="bottom", color=INK, fontsize=10)
+    ax.annotate(f"$S_{{ut}}$ = {Sut:g}", xy=(Sut, 0), xytext=(0.93 * Sut, 0.22 * Se),
+                ha="center", color=INK, fontsize=10,
+                arrowprops=dict(arrowstyle="-", color=INK, lw=0.8))
     ax.legend(fontsize=9, loc="upper right", frameon=False)
     ax.set_xlim(0, Sut * 1.03)
     ax.set_ylim(0, max(Se, Sy) * 1.1)
