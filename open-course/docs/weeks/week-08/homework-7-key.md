@@ -142,7 +142,7 @@ modified Goodman criterion, and $n_y = 2.97$ against first-cycle yield. Both
 exceed 1.5; the governing factor of safety is $n_f = 1.80$, against fatigue
 cracking at the shoulder fillet.
 
-**Given.** Machined AISI 1040 CD, $S_{ut} = 590$ MPa, $S_y = 490$ MPa; a
+**Given.** Machined AISI 1040 cold-drawn steel, $S_{ut} = 590$ MPa, $S_y = 490$ MPa; a
 non-rotating spindle with $D = 30$ mm, $d = 25$ mm, $r = 2.5$ mm and
 $K_t = 1.63$; the wheel load 60 mm from the shoulder, varying from 0.4 to
 2.8 kN about once per meter; 2000 hours at 8 km/h; room temperature; 99
